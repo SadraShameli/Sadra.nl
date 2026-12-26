@@ -73,11 +73,11 @@ services:
                 condition: service_completed_successfully
         networks:
             - backend
-            - dokploy-network
+            - edge
         stop_grace_period: 30s
         labels:
             - traefik.enable=${TRAEFIK_ENABLE:-true}
-            - traefik.docker.network=dokploy-network
+            - traefik.docker.network=${APP_NAME:?Dokploy sets the name of the service}
             - traefik.http.services.sadra-nl.loadbalancer.server.port=3000
             - traefik.http.routers.sadra-nl.rule=Host(`${SITE_HOST}`)
             - traefik.http.routers.sadra-nl.entrypoints=websecure
@@ -154,8 +154,9 @@ secrets:
 networks:
     backend:
         internal: true
-    dokploy-network:
+    edge:
         external: true
+        name: ${APP_NAME}
 
 volumes:
     postgres_data:
