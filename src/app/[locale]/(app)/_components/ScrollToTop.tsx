@@ -32,11 +32,11 @@ export default function ScrollToTop() {
             lastScrollY = scrollY;
             setIsVisible(
                 isScrollToTopVisible({
-                    footerTop:
+                    footerTop: () =>
                         document
                             .querySelector(FOOTER_SELECTOR)
                             ?.getBoundingClientRect().top ?? null,
-                    isOverKeptClear: isOverKeptClear(button),
+                    isOverKeptClear: () => isOverKeptClear(button),
                     isScrollingUp,
                     scrollY,
                     viewportHeight: window.innerHeight,

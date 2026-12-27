@@ -1,6 +1,6 @@
 export interface ScrollToTopSnapshot {
-    readonly footerTop: null | number;
-    readonly isOverKeptClear: boolean;
+    readonly footerTop: () => null | number;
+    readonly isOverKeptClear: () => boolean;
     readonly isScrollingUp: boolean;
     readonly scrollY: number;
     readonly viewportHeight: number;
@@ -13,16 +13,16 @@ export const KEPT_CLEAR_SELECTOR =
 
 const SHOW_AFTER_VIEWPORTS = 1;
 
-export function isScrollToTopVisible(snapshot: ScrollToTopSnapshot): boolean {
-    const hasScrolledFar =
-        snapshot.scrollY > snapshot.viewportHeight * SHOW_AFTER_VIEWPORTS;
-    const isFooterInView =
-        snapshot.footerTop !== null &&
-        snapshot.footerTop < snapshot.viewportHeight;
+export function isScrollToTopVisible({
+    footerTop,
+    isOverKeptClear,
+    isScrollingUp,
+    scrollY,
+    viewportHeight,
+}: ScrollToTopSnapshot): boolean {
+    if (!isScrollingUp || scrollY <= viewportHeight * SHOW_AFTER_VIEWPORTS)
+        return false;
     return (
-        hasScrolledFar &&
-        snapshot.isScrollingUp &&
-        !isFooterInView &&
-        !snapshot.isOverKeptClear
+        (footerTop() ?? viewportHeight) >= viewportHeight && !isOverKeptClear()
     );
 }
