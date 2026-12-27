@@ -61,8 +61,13 @@ const idInputSchema = z.object({ id: serialIdSchema });
 const idsInputSchema = z.object({
     ids: z.array(serialIdSchema).min(1),
 });
+const CLOCK_DIFFERENCE_MS = 5 * 60 * 1000;
+
 const adminReadingInputSchema = z.object({
-    createdAt: z.date().optional(),
+    createdAt: z
+        .date()
+        .refine((date) => date.getTime() <= Date.now() + CLOCK_DIFFERENCE_MS)
+        .optional(),
     deviceId: serialIdSchema,
     sensorId: serialIdSchema,
     value: z.number(),
