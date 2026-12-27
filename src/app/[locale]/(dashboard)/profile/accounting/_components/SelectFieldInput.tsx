@@ -184,7 +184,7 @@ export function SelectFieldInput({
                     </SelectContent>
                 </Select>
                 <Button
-                    aria-label={t('loadField', {
+                    aria-label={t(hasOptions ? 'refreshField' : 'loadField', {
                         field: credentialText(field.labelKey),
                     })}
                     disabled={!canLoad}

@@ -287,11 +287,17 @@ for (const { address, name, part, trigger, widths } of EARLY_OPENINGS) {
         });
         await page.goto(address, { waitUntil: 'commit' });
         const button = trigger(page);
-        const changes = await button.evaluateHandle((element) => {
+        await expect(button).toBeVisible();
+        const changes = await page.evaluateHandle(() => {
             const states: (null | string)[] = [];
-            new MutationObserver(() => {
-                states.push(element.getAttribute('aria-expanded'));
-            }).observe(element, { attributeFilter: ['aria-expanded'] });
+            new MutationObserver((records) => {
+                for (const { target } of records)
+                    if (target instanceof HTMLButtonElement)
+                        states.push(target.getAttribute('aria-expanded'));
+            }).observe(document, {
+                attributeFilter: ['aria-expanded'],
+                subtree: true,
+            });
             return states;
         });
         await button.click();

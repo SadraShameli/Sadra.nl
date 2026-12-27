@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { render, unmountAll } from '~tests/unit/app/auth/authScreen';
+import { spokenText } from '~tests/unit/components/spokenText';
 
 import {
     DashboardAccountMenu,
@@ -39,8 +40,8 @@ it('names an account without a name by its address', async () => {
             <DashboardAccountMenu user={user} />
         </SidebarProvider>,
     );
-    expect(document.querySelector('button')?.getAttribute('aria-label')).toBe(
-        'Account menu for nora@example.test',
+    expect(spokenText(document.querySelector('button'))).toBe(
+        'Account menu for nora@example.test nora@example.test',
     );
 });
 

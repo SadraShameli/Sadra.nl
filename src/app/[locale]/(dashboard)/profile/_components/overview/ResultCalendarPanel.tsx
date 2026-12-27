@@ -99,17 +99,9 @@ function DayCell({ cell }: { readonly cell: ResultCell }) {
     const result = resultR === null ? '-' : format.r(resultR, 1);
     return (
         <Link
-            aria-label={
-                resultR === null
-                    ? t('noResult', {
-                          count: tradeCount,
-                          date: format.dayMonth(date),
-                      })
-                    : t('day', { date: format.dayMonth(date), result })
-            }
             className={cn(
                 className,
-                'focus-camel transition-colors hover:border-ink motion-reduce:transition-none',
+                'relative focus-camel transition-colors hover:border-ink motion-reduce:transition-none',
                 resultR !== null && resultR > 0
                     ? 'border-transparent font-medium text-ink'
                     : 'text-ink',
@@ -120,10 +112,20 @@ function DayCell({ cell }: { readonly cell: ResultCell }) {
                 background: resultR === null ? undefined : fillOf(resultR),
             }}
         >
-            <span className="md:hidden">
+            <span className="sr-only">
+                {resultR === null
+                    ? t('noResult', {
+                          count: tradeCount,
+                          date: format.dayMonth(date),
+                      })
+                    : t('day', { date: format.dayMonth(date), result })}
+            </span>
+            <span aria-hidden className="md:hidden">
                 {resultR === null ? result : format.signed(resultR, 1)}
             </span>
-            <span className="max-md:hidden">{result}</span>
+            <span aria-hidden className="max-md:hidden">
+                {result}
+            </span>
         </Link>
     );
 }

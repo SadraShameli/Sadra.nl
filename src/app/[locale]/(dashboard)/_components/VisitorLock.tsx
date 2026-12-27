@@ -26,8 +26,11 @@ function LockForVisitor() {
     const t = useTranslations('profile.shell');
     return use(use(DashboardUserContext)) === null ? (
         <span className="ml-auto flex shrink-0 items-center text-ink-muted group-data-[collapsible=icon]:hidden">
-            <Lock aria-hidden className="size-3.5!" />
-            <span className="sr-only">{t('needsLogin')}</span>
+            <Lock
+                aria-label={t('needsLogin')}
+                className="size-3.5!"
+                role="img"
+            />
         </span>
     ) : null;
 }

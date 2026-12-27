@@ -17,7 +17,6 @@ export function keepPresses(readyEvent: string, missingPartId: string): void {
     let kept: Element | null = null;
     let endsAt: null | number = null;
     let nextTry: ReturnType<typeof setTimeout> | undefined;
-    let givesUp: ReturnType<typeof setTimeout> | undefined;
     let isPartMissing = false;
     let unheard: Element | null = null;
 
@@ -26,10 +25,6 @@ export function keepPresses(readyEvent: string, missingPartId: string): void {
     const showNotice = (isShown: boolean): void => {
         const shown = notice();
         if (shown !== null) shown.hidden = !isShown;
-    };
-    const missPart = (): void => {
-        isPartMissing = true;
-        showNotice(true);
     };
     const loadPageAgain = (): void => {
         if (notice()?.hidden === false) window.location.reload();
@@ -43,7 +38,7 @@ export function keepPresses(readyEvent: string, missingPartId: string): void {
         event.stopImmediatePropagation();
         const button = target.closest('button');
         if (button === null) return;
-        if (navigator.onLine) {
+        if (navigator.onLine || button.hasAttribute('aria-busy')) {
             loadPageAgain();
             return;
         }
@@ -87,7 +82,7 @@ export function keepPresses(readyEvent: string, missingPartId: string): void {
         unheard = null;
         if (wasHeard && isListening(control)) {
             kept = null;
-            if (!isAnswering(control)) showNotice(true);
+            if (isPartMissing && !isAnswering(control)) showNotice(true);
             return;
         }
         event.preventDefault();
@@ -95,7 +90,17 @@ export function keepPresses(readyEvent: string, missingPartId: string): void {
         kept = control;
         if (endsAt !== null) release();
         else if (isPartMissing) showNotice(true);
-        else givesUp ??= setTimeout(missPart, LONGEST_WAIT_MS);
+    };
+    const nameOf = (control: Element): string =>
+        `${control.getAttribute('aria-label') ?? ''}${control.textContent}`;
+    const twinOf = (gone: Element): Element | null => {
+        const [twin = null, ...others] = [
+            ...document.querySelectorAll(WAITS_FOR_CODE),
+        ].filter(
+            (control) =>
+                nameOf(control) === nameOf(gone) && control.checkVisibility(),
+        );
+        return others.length === 0 ? twin : null;
     };
     const stayOnPage = (event: Event): void => event.preventDefault();
     const pressAgain = (control: Element): void => {
@@ -120,29 +125,30 @@ export function keepPresses(readyEvent: string, missingPartId: string): void {
     const release = (): void => {
         clearTimeout(nextTry);
         if (endsAt === null) {
-            clearTimeout(givesUp);
             showNotice(false);
             endsAt = performance.now() + LONGEST_WAIT_MS;
         }
+        if (kept?.isConnected === false) kept = twinOf(kept);
         const control = kept;
         if (control === null) return;
-        const isWaiting = control.isConnected && !isAnswering(control);
+        const isWaiting = !isAnswering(control);
         if (isWaiting && performance.now() < endsAt) {
             nextTry = setTimeout(release, ASK_AGAIN_MS);
             return;
         }
         kept = null;
-        if (isWaiting) showNotice(true);
-        else if (control.isConnected) pressAgain(control);
+        if (!isWaiting) pressAgain(control);
+        else if (isPartMissing) showNotice(true);
     };
     const loseScript = (script: HTMLScriptElement): void => {
         const { src } = script;
-        if (endsAt !== null) {
-            keeping.abort();
+        if (fetchedAgain.has(src)) {
+            isPartMissing = true;
+            if (endsAt === null) showNotice(true);
             return;
         }
-        if (fetchedAgain.has(src)) {
-            missPart();
+        if (endsAt !== null && !early.some((known) => known.src === src)) {
+            keeping.abort();
             return;
         }
         fetchedAgain.add(src);
@@ -168,7 +174,7 @@ export function keepPresses(readyEvent: string, missingPartId: string): void {
                     entry.responseStatus >= FIRST_ERROR_STATUS),
         );
     const hasNeverCome = (script: HTMLScriptElement): boolean =>
-        endsAt === null && entriesOf(script).length === 0;
+        entriesOf(script).length === 0;
     const lookBack = (isLost: (script: HTMLScriptElement) => boolean): void => {
         for (const script of early)
             if (script.isConnected && isLost(script)) loseScript(script);

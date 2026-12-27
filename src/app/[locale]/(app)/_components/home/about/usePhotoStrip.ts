@@ -91,8 +91,11 @@ export function usePhotoStrip(
                 placed = null;
                 pinned.style.removeProperty('transform');
                 release(strip);
+                if (isPinned(strip)) strip.removeAttribute('tabindex');
+                else strip.tabIndex = 0;
                 return;
             }
+            strip.removeAttribute('tabindex');
             placed = photos(strip).map((photo) => ({
                 center: photo.offsetLeft + photo.offsetWidth / 2,
                 photo,

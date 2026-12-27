@@ -769,7 +769,7 @@ describe('OverviewView', () => {
         const region = sectionNamed(
             'Days until a payout',
         )?.querySelector<HTMLElement>(
-            '[role="region"][aria-label="Days per plan"]',
+            '[role="group"][aria-label="Days per plan"]',
         );
         expect(region?.getAttribute('tabindex')).toBe('0');
         expect(region?.textContent).toContain('20 days');

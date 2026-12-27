@@ -11,6 +11,7 @@ import {
     type DayButton,
     DayPicker,
     getDefaultClassNames,
+    labelDayButton,
 } from 'react-day-picker';
 import { enUS } from 'react-day-picker/locale/en-US';
 import { nl } from 'react-day-picker/locale/nl';
@@ -27,6 +28,7 @@ export type CalendarWeekStart = React.ComponentProps<
 >['weekStartsOn'];
 
 const MONDAY = 1;
+const ORDINAL_ENDING = /(?<=\d)(?:st|nd|rd|th)\b/u;
 
 function Calendar({
     buttonVariant = 'outline',
@@ -35,6 +37,7 @@ function Calendar({
     classNames,
     components,
     formatters,
+    labels,
     showOutsideDays = false,
     weekStartsOn = MONDAY,
     ...properties
@@ -199,6 +202,7 @@ function Calendar({
                 formatMonthDropdown: (date) => dropdownMonth.format(date),
                 ...formatters,
             }}
+            labels={{ labelDayButton: dayLabelIn(locale), ...labels }}
             locale={DAY_PICKER_LOCALES[locale]}
             showOutsideDays={showOutsideDays}
             weekStartsOn={weekStartsOn}
@@ -245,4 +249,12 @@ function CalendarDayButton({
     );
 }
 
-export { Calendar, CalendarDayButton };
+function dayLabelIn(locale: Locale): typeof labelDayButton {
+    const dutchLabel = nl.labels?.labelDayButton;
+    return typeof dutchLabel === 'function' && locale === Locale.Dutch
+        ? dutchLabel
+        : (...parameters) =>
+              labelDayButton(...parameters).replace(ORDINAL_ENDING, '');
+}
+
+export { Calendar, CalendarDayButton, dayLabelIn };

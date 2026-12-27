@@ -139,7 +139,9 @@ function NavbarView({
                 delayDuration={80}
                 onValueChange={(next) => {
                     if (next !== CLOSED_MENU)
-                        desktop.needPart(() => setOpenMenu(CLOSED_MENU));
+                        desktop.needPart((isShown) =>
+                            setOpenMenu(isShown ? next : CLOSED_MENU),
+                        );
                     setOpenMenu(next);
                 }}
                 value={openMenu}
@@ -251,9 +253,7 @@ function NavbarView({
                                 }}
                                 onClick={() => {
                                     if (!isPhoneMenuShown)
-                                        phone.needPart(() =>
-                                            phoneMenu.setIsOpen(false),
-                                        );
+                                        phone.needPart(phoneMenu.setIsOpen);
                                     phoneMenu.setIsOpen(!isPhoneMenuShown);
                                 }}
                                 onFocus={phone.loadPart}

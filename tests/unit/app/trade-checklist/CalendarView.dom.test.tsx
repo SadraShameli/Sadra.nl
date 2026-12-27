@@ -87,7 +87,7 @@ describe('the trade calendar', () => {
     it('names every trade of a day, also the open ones', () => {
         render('2026-12');
         expect(day('2026-12-02')?.textContent).toContain('1 loss, 1 open');
-        expect(day('2026-12-02')?.getAttribute('aria-label')).toBe(
+        expect(day('2026-12-02')?.querySelector('.sr-only')?.textContent).toBe(
             '2 Dec 2026: 2 trades, 1 loss, 1 open, -1R, best grade B-',
         );
         expect(day('2026-12-11')?.textContent).toContain('1 open');
@@ -107,7 +107,9 @@ describe('the trade calendar', () => {
 
     it('keeps a trade of the weekend reachable from its week', () => {
         render('2026-12');
-        expect(day('2026-12-13')?.textContent).toBe('Sun 13');
+        expect(
+            day('2026-12-13')?.querySelector('[aria-hidden]')?.textContent,
+        ).toBe('Sun 13');
         expect(container.textContent).toContain('4 trades \u{B7} +1R in total');
     });
 

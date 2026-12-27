@@ -268,7 +268,8 @@ describe('the journal assessments table', () => {
         address.query = 'date=2026-09-03';
         render([]);
         expect(
-            container.querySelector('button[aria-label="Date"]')?.textContent,
+            container.querySelector('button[aria-label="Date: 3 Sep 2026"]')
+                ?.textContent,
         ).toBe('3 Sep 2026');
         expect(buttonNamed('Clear filters')).toBeDefined();
         expect(container.querySelectorAll(':scope tbody tr')).toHaveLength(1);

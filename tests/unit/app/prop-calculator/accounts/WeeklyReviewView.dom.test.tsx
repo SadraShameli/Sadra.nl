@@ -390,18 +390,15 @@ describe('WeeklyReviewView adherence and violations', () => {
         const labels = [...container.querySelectorAll('button')].map(
             (button) => button.getAttribute('aria-label') ?? '',
         );
-        expect(labels).toContain('Add a violation for Eval missed');
-        expect(labels).not.toContain('Add a violation for Eval followed');
+        expect(labels).toContain('Add violation for Eval missed');
+        expect(labels).not.toContain('Add violation for Eval followed');
     });
 
     it('opens the violation form prefilled with the decision and records it linked to that decision', async () => {
         seed();
         render();
         await act(async () => {
-            buttonLabelled(
-                container,
-                'Add a violation for Eval missed',
-            ).click();
+            buttonLabelled(container, 'Add violation for Eval missed').click();
         });
         const dialog = dialogTitled('Add violation');
         expect(dialog.textContent).toContain('Decision on 14 Sep 2026');
@@ -530,17 +527,14 @@ describe('WeeklyReviewView adherence and violations', () => {
         const labels = [...container.querySelectorAll('button')].map(
             (button) => button.getAttribute('aria-label') ?? '',
         );
-        expect(labels).not.toContain('Add a violation for Eval missed');
+        expect(labels).not.toContain('Add violation for Eval missed');
     });
 
     it('renders the account page violation form, with its cost guidance and the decision as a linkable option', async () => {
         seed();
         render();
         await act(async () => {
-            buttonLabelled(
-                container,
-                'Add a violation for Eval missed',
-            ).click();
+            buttonLabelled(container, 'Add violation for Eval missed').click();
         });
         const form = dialogTitled('Add violation').querySelector('form');
         expect(form?.textContent).toContain(
@@ -571,7 +565,7 @@ describe('WeeklyReviewView adherence and violations', () => {
         const labels = [...container.querySelectorAll('button')].map(
             (button) => button.getAttribute('aria-label') ?? '',
         );
-        expect(labels).not.toContain('Add a violation for Eval missed');
+        expect(labels).not.toContain('Add violation for Eval missed');
         expect(container.textContent).toContain(
             'You already added a violation for this decision.',
         );
@@ -581,10 +575,7 @@ describe('WeeklyReviewView adherence and violations', () => {
         seed();
         render();
         await act(async () => {
-            buttonLabelled(
-                container,
-                'Add a violation for Eval missed',
-            ).click();
+            buttonLabelled(container, 'Add violation for Eval missed').click();
         });
         const form = dialogTitled('Add violation').querySelector('form');
         const trigger = [...(form?.querySelectorAll('button') ?? [])].find(
@@ -598,10 +589,7 @@ describe('WeeklyReviewView adherence and violations', () => {
         seed();
         render();
         await act(async () => {
-            buttonLabelled(
-                container,
-                'Add a violation for Eval missed',
-            ).click();
+            buttonLabelled(container, 'Add violation for Eval missed').click();
         });
         const active = document.activeElement;
         expect(
@@ -615,17 +603,14 @@ describe('WeeklyReviewView adherence and violations', () => {
         seed();
         render();
         await act(async () => {
-            buttonLabelled(
-                container,
-                'Add a violation for Eval missed',
-            ).click();
+            buttonLabelled(container, 'Add violation for Eval missed').click();
         });
         await act(async () => {
             buttonLabelled(dialogTitled('Add violation'), 'Cancel').click();
         });
         expect(findDialogTitled('Add violation')).toBeNull();
         expect(document.activeElement).toBe(
-            buttonLabelled(container, 'Add a violation for Eval missed'),
+            buttonLabelled(container, 'Add violation for Eval missed'),
         );
     });
 
@@ -633,10 +618,7 @@ describe('WeeklyReviewView adherence and violations', () => {
         seed();
         render();
         await act(async () => {
-            buttonLabelled(
-                container,
-                'Add a violation for Eval missed',
-            ).click();
+            buttonLabelled(container, 'Add violation for Eval missed').click();
         });
         await act(async () => {
             buttonLabelled(
@@ -666,10 +648,7 @@ describe('WeeklyReviewView adherence and violations', () => {
         seed();
         render();
         await act(async () => {
-            buttonLabelled(
-                container,
-                'Add a violation for Eval missed',
-            ).click();
+            buttonLabelled(container, 'Add violation for Eval missed').click();
         });
         harness.queries.set('violation.list', {
             data: [],

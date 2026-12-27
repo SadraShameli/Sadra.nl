@@ -30,6 +30,7 @@ export function PostingReport({
 }) {
     const t = useTranslations('accounting.runs.push');
     const loads = useTranslations('accounting.labels.loads');
+    const stages = useTranslations('accounting.runs.progress.stages');
     const translateError = useErrorText();
     return (
         <>
@@ -52,6 +53,7 @@ export function PostingReport({
                         </span>
                     </div>
                     <Progress
+                        aria-label={stages('post')}
                         value={
                             (progress.current / Math.max(progress.total, 1)) *
                             100

@@ -6,6 +6,7 @@ import { type ReactNode, useState } from 'react';
 import { HEAT_LEVEL_CLASS } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/heatLevelClass';
 import { WEEKDAY_HINTS } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/weekdayHints';
 import { HeatTip } from '~/components/ui/heat-tip';
+import { SCROLLED_BY_KEYS } from '~/components/ui/scrolledByKeys';
 import { TooltipProvider } from '~/components/ui/tooltip';
 import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
@@ -159,6 +160,8 @@ function HeatmapFrame({
         <TooltipProvider delayDuration={100}>
             <div className="@container flex flex-col gap-2">
                 <div
+                    {...SCROLLED_BY_KEYS}
+                    aria-label={t('analytics.dailyVolume')}
                     className="flex flex-row-reverse overflow-x-auto"
                     onScroll={({ currentTarget }) =>
                         setIsAtStart(

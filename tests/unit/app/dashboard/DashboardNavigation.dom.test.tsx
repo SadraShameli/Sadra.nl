@@ -22,6 +22,7 @@ const ROOT_USER: DashboardUser = {
     shownSession: { refreshAt: null, userId: 'ada' },
 };
 
+const LOCK = '[role="img"][aria-label="Needs a login"]';
 const LIFTING_SETTINGS = '/profile/lifting/settings';
 
 const navigation = vi.hoisted(() => ({ pathname: '' }));
@@ -191,7 +192,7 @@ describe('the dashboard navigation', () => {
     it('offers the language picker beside the other actions of the top bar', async () => {
         await render(Locale.Dutch);
         const picker = container.querySelector(
-            ':scope header [aria-label="Taal: Nederlands"]',
+            ':scope header [aria-label="Taal: Nederlands, NL"]',
         );
         expect(picker).not.toBeNull();
         expect(picker?.className).not.toContain('hidden');
@@ -270,7 +271,9 @@ describe('the dashboard navigation', () => {
 
     it('closes the account menu on another page', async () => {
         await render(Locale.English);
-        const trigger = container.querySelector('[aria-label^="Account menu"]');
+        const trigger = container.querySelector(
+            ':scope [data-sidebar="footer"] button',
+        );
         act(() => {
             trigger?.dispatchEvent(
                 new KeyboardEvent('keydown', { bubbles: true, key: 'Enter' }),
@@ -405,7 +408,7 @@ describe('the dashboard navigation', () => {
     it('shows a visitor a lock behind every tool that needs an account, and nobody else', async () => {
         const lockedTools = () =>
             [...container.querySelectorAll('a')]
-                .filter((link) => link.textContent.includes('Needs a login'))
+                .filter((link) => link.querySelector(LOCK) !== null)
                 .map((link) => link.getAttribute('href'));
         navigation.pathname = routes.propCalculator.simulator;
         await render(Locale.English, { user: null });
@@ -421,7 +424,7 @@ describe('the dashboard navigation', () => {
 
     it('locks nothing for somebody who is logged in', async () => {
         await render(Locale.English);
-        expect(container.textContent).not.toContain('Needs a login');
+        expect(container.querySelector(LOCK)).toBeNull();
     });
 
     it('offers a visitor Log in on the phone, not Account or Log out', async () => {

@@ -6,42 +6,70 @@ import {
     useCallback,
     useEffect,
     useMemo,
-    useRef,
     useState,
 } from 'react';
 
+import { isPageOnTheWay, onPageSettled } from '~/components/pageLeave';
 import { useOnLeave } from '~/components/useOnLeave';
 import { currentPathname } from '~/lib/i18n/currentPathname';
 
 export interface OpenedPart {
-    readonly openedAt: null | string;
+    readonly openedAt: null | OpenedPlace;
     readonly setIsOpen: (isOpen: boolean) => void;
-    readonly setOpenedAt: Dispatch<SetStateAction<null | string>>;
+    readonly setOpenedAt: Dispatch<SetStateAction<null | OpenedPlace>>;
+}
+
+interface OpenedPlace {
+    readonly isForNextPage: boolean;
+    readonly pathname: string;
 }
 
 export function useIsOpenHere(
     { openedAt, setOpenedAt }: Pick<OpenedPart, 'openedAt' | 'setOpenedAt'>,
     pathname: null | string,
 ): boolean {
-    const lastPathname = useRef(openedAt ?? pathname);
     useEffect(() => {
-        const left = lastPathname.current;
-        lastPathname.current = pathname;
-        if (left !== pathname)
-            setOpenedAt((place) => (place === left ? null : place));
+        setOpenedAt((place) => {
+            const settled = settledPlace(place);
+            return settled?.isForNextPage === true ||
+                settled?.pathname === pathname
+                ? settled
+                : null;
+        });
     }, [pathname, setOpenedAt]);
-    return openedAt !== null && openedAt === pathname;
+    useEffect(
+        () => onPageSettled(() => setOpenedAt(settledPlace)),
+        [setOpenedAt],
+    );
+    return (
+        openedAt !== null &&
+        (openedAt.isForNextPage || openedAt.pathname === pathname)
+    );
 }
 
 export function useOpenedPart(): OpenedPart {
-    const [openedAt, setOpenedAt] = useState<null | string>(null);
+    const [openedAt, setOpenedAt] = useState<null | OpenedPlace>(null);
     useOnLeave(() => setOpenedAt(null));
     const setIsOpen = useCallback(
-        (isOpen: boolean) => setOpenedAt(isOpen ? currentPathname() : null),
+        (isOpen: boolean) =>
+            setOpenedAt(
+                isOpen
+                    ? {
+                          isForNextPage: isPageOnTheWay(),
+                          pathname: currentPathname(),
+                      }
+                    : null,
+            ),
         [],
     );
     return useMemo(
         () => ({ openedAt, setIsOpen, setOpenedAt }),
         [openedAt, setIsOpen],
     );
+}
+
+function settledPlace(place: null | OpenedPlace): null | OpenedPlace {
+    return place?.isForNextPage === true && !isPageOnTheWay()
+        ? { isForNextPage: false, pathname: currentPathname() }
+        : place;
 }

@@ -26,9 +26,9 @@ export function useTryAgain(run: () => void): TryAgain {
     return {
         isWaiting,
         tryAgain: () => {
-            const { onLine } = navigator;
-            setIsWaiting(!onLine);
-            if (onLine) run();
+            const isTried = isWaiting || navigator.onLine;
+            setIsWaiting(!isTried);
+            if (isTried) run();
         },
     };
 }

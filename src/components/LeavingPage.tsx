@@ -1,21 +1,23 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useEffect, useSyncExternalStore } from 'react';
 
 import { LoadingStatus } from '~/components/LoadingStatus';
+import { usePathname } from '~/lib/i18n/navigation';
 
-import { pageLeave } from './pageLeave';
+import { arriveAt, pageLeave } from './pageLeave';
 
 const LONGEST_WAIT_MS = 15_000;
 
 export function LeavingPage() {
     const t = useTranslations('common.status');
-    const place = `${usePathname()}?${useSearchParams().toString()}`;
+    const pathname = usePathname();
+    const query = useSearchParams().toString();
     const isLeaving = useSyncExternalStore(subscribe, isOnTheWay, stays);
 
-    useEffect(() => pageLeave.set(false), [place]);
+    useEffect(() => arriveAt(pathname), [pathname, query]);
 
     useEffect(() => {
         const lifetime = new AbortController();

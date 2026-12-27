@@ -35,6 +35,7 @@ const SCRIPT = 'https://sadra.nl/_next/static/chunk.js';
 const OTHER = 'https://sadra.nl/_next/static/other.js';
 
 const fetched: string[] = [];
+const listened: Parameters<typeof window.addEventListener>[] = [];
 const pressed = vi.fn<(id: string) => void>();
 let root: null | Root = null;
 
@@ -65,6 +66,11 @@ beforeEach(() => {
         for (const node of nodes)
             if (node instanceof HTMLScriptElement) fetched.push(node.src);
     });
+    const listen = window.addEventListener.bind(window);
+    vi.spyOn(window, 'addEventListener').mockImplementation((...input) => {
+        listened.push(input);
+        listen(...input);
+    });
     document.body.innerHTML =
         '<button type="button" id="menu"></button><button type="button" id="other"></button><a href="#x">link</a>' +
         `<div hidden id="${MISSING_PART_ID}"><button type="button" id="again"></button></div>`;
@@ -75,7 +81,8 @@ beforeEach(() => {
 
 afterEach(() => {
     becomeReady();
-    failScript('https://sadra.nl/_next/static/stop.js');
+    for (const input of listened.splice(0))
+        window.removeEventListener(...input);
     act(() => root?.unmount());
     root = null;
     vi.unstubAllGlobals();
@@ -166,12 +173,15 @@ describe('a script that was asked for before anybody listened', () => {
         expect(left()).toEqual([SCRIPT]);
     });
 
-    it('stays when the page became ready without a record of it', () => {
+    it('is fetched again without a word when the page is ready by then', () => {
         pageWith({ [SCRIPT]: [] });
         becomeReady();
         window.dispatchEvent(new Event('load'));
-        expect(fetched).toEqual([]);
-        expect(left()).toEqual([SCRIPT]);
+        expect(fetched).toEqual([SCRIPT]);
+        expect(isNoticeShown()).toBe(false);
+        failScript(SCRIPT);
+        expect(fetched).toEqual([SCRIPT]);
+        expect(isNoticeShown()).toBe(false);
     });
 });
 
@@ -210,26 +220,27 @@ describe('when the code of the page does not come', () => {
         expect(isNoticeShown()).toBe(false);
     });
 
-    it('says so when a press has waited for twenty seconds', () => {
+    it('says nothing on a slow page, however long a press waits', () => {
         vi.useFakeTimers();
         press('#menu');
-        vi.advanceTimersByTime(15_000);
-        press('#other');
-        expect(isNoticeShown()).toBe(false);
-        vi.advanceTimersByTime(5000);
-        expect(isNoticeShown()).toBe(true);
-        vi.useRealTimers();
-    });
-
-    it('says nothing on a slow page that nobody pressed', () => {
-        vi.useFakeTimers();
         vi.advanceTimersByTime(60_000);
         expect(isNoticeShown()).toBe(false);
+        becomeReady();
+        expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
         vi.useRealTimers();
     });
 
     it('loads the page again on "Try again"', () => {
         loseForGood();
+        press('#again');
+        expect(reload).toHaveBeenCalledOnce();
+    });
+
+    it('loads the page again on a second press, whatever the browser says', () => {
+        vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+        loseForGood();
+        press('#again');
+        expect(reload).not.toHaveBeenCalled();
         press('#again');
         expect(reload).toHaveBeenCalledOnce();
     });
@@ -338,13 +349,46 @@ describe('on a part that gets its code later than the page', () => {
         becomeReady();
         vi.advanceTimersByTime(20_100);
         expect(pressed).not.toHaveBeenCalled();
-        expect(isNoticeShown()).toBe(true);
-
-        press('a');
         expect(isNoticeShown()).toBe(false);
+
         expect(press('#menu').defaultPrevented).toBe(false);
         expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
+        expect(isNoticeShown()).toBe(false);
+    });
+
+    function startWithPart(): void {
+        becomeReady();
+        failScript(OTHER);
+        const script = document.createElement('script');
+        script.type = 'text/plain';
+        script.src = SCRIPT;
+        document.body.append(script);
+        keepPresses(PRESSES_READY, MISSING_PART_ID);
+        becomeReady();
+    }
+
+    it('says so when a press waited for a part whose file is lost for good', () => {
+        startWithPart();
+        press('#menu');
+        failScript(SCRIPT);
+        expect(fetched).toEqual([SCRIPT]);
+        failScript(SCRIPT);
+        expect(isNoticeShown()).toBe(false);
+        vi.advanceTimersByTime(20_100);
         expect(isNoticeShown()).toBe(true);
+        press('a');
+        expect(isNoticeShown()).toBe(false);
+        press('#menu');
+        expect(isNoticeShown()).toBe(true);
+    });
+
+    it('leaves a file that was asked for later to its own loader', () => {
+        startWithPart();
+        press('#menu');
+        failScript(OTHER);
+        vi.advanceTimersByTime(20_100);
+        expect(fetched).toEqual([]);
+        expect(isNoticeShown()).toBe(false);
     });
 
     it('forgets a press on a button that is gone', () => {
@@ -354,6 +398,33 @@ describe('on a part that gets its code later than the page', () => {
         hasCode = () => true;
         vi.advanceTimersByTime(100);
         expect(vi.getTimerCount()).toBe(0);
+        expect(pressed).not.toHaveBeenCalled();
+    });
+});
+
+describe('on a button that the page replaces while it is loading', () => {
+    function replaceMenu(twins: number): void {
+        const menu = document.querySelector('#menu');
+        menu?.setAttribute('aria-label', 'Tools');
+        press('#menu');
+        const drawn = Array.from({ length: twins }, (_, index) => {
+            const twin = document.createElement('button');
+            twin.type = 'button';
+            twin.setAttribute('aria-label', 'Tools');
+            twin.addEventListener('click', () => pressed(`twin ${index}`));
+            return twin;
+        });
+        menu?.replaceWith(...drawn);
+        becomeReady();
+    }
+
+    it('presses the button that came in its place', () => {
+        replaceMenu(1);
+        expect(pressed).toHaveBeenCalledExactlyOnceWith('twin 0');
+    });
+
+    it('presses nothing when it could be more than one', () => {
+        replaceMenu(2);
         expect(pressed).not.toHaveBeenCalled();
     });
 });

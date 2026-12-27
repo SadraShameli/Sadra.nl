@@ -36,7 +36,7 @@ const PAGE_SLOTS = 7;
 const PAGES_AT_AN_END = 5;
 const TABLE_SELECTOR = '[data-slot="data-table"]';
 const PAGER_CLASS =
-    'flex min-h-10 items-center gap-4 text-sm text-muted-foreground md:min-h-8';
+    'flex min-h-10 flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground md:min-h-8';
 const PAGE_BUTTON_CLASS = 'max-md:size-10';
 
 enum PageGap {
@@ -186,8 +186,8 @@ function DataTablePager({
                 </div>
             )}
             {pageCount > 1 && (
-                <Pagination className="mx-0 w-auto shrink-0">
-                    <PaginationContent>
+                <Pagination className="mx-0 w-auto">
+                    <PaginationContent className="flex-wrap justify-end">
                         <PaginationItem>
                             <Button
                                 aria-label={t('pagination.previous')}

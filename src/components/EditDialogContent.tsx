@@ -5,7 +5,9 @@ import {
     type ComponentProps,
     createContext,
     type ReactNode,
+    type RefObject,
     use,
+    useEffect,
     useRef,
     useState,
 } from 'react';
@@ -14,6 +16,8 @@ import { useHoldUnsaved } from '~/components/NavigationBlocker';
 import { Button } from '~/components/ui/button';
 import { ConfirmDialog } from '~/components/ui/confirm-dialog';
 import { DialogContent } from '~/components/ui/dialog';
+
+import { holdUnsavedWindow } from './unsavedWindows';
 
 interface EditDialogState {
     readonly askToClose: () => void;
@@ -51,17 +55,20 @@ export function EditDialogCancel({
 
 export function EditDialogContent({
     children,
+    holdsSecret = false,
     isDirty,
     isSaving,
     onDiscard,
     ...properties
 }: ComponentProps<typeof DialogContent> & {
+    readonly holdsSecret?: boolean;
     readonly isDirty: boolean;
     readonly isSaving: boolean;
     readonly onDiscard: () => void;
 }) {
     const t = useTranslations('common.discardChanges');
     const [isAsking, setIsAsking] = useState(false);
+    const content = useRef<HTMLDivElement>(null);
     const lastFocused = useRef<HTMLElement | null>(null);
     const holdClose = (event: { preventDefault: () => void }) => {
         if (!isDirty && !isSaving) return;
@@ -71,6 +78,10 @@ export function EditDialogContent({
     return (
         <DialogContent
             {...properties}
+            onBlurCapture={(event) => {
+                if (!event.currentTarget.checkVisibility())
+                    event.stopPropagation();
+            }}
             onCloseClick={holdClose}
             onEscapeKeyDown={holdClose}
             onFocusCapture={({ currentTarget, target }) => {
@@ -82,8 +93,13 @@ export function EditDialogContent({
                 }
             }}
             onPointerDownOutside={holdClose}
+            ref={content}
         >
-            <HoldUnsaved isUnsaved={isDirty} />
+            <HoldUnsaved
+                content={content}
+                isUnsaved={isDirty}
+                staysOnLeave={!holdsSecret}
+            />
             <EditDialogContext
                 value={{
                     askToClose: () => {
@@ -113,7 +129,20 @@ export function EditDialogContent({
     );
 }
 
-function HoldUnsaved({ isUnsaved }: { readonly isUnsaved: boolean }) {
+function HoldUnsaved({
+    content,
+    isUnsaved,
+    staysOnLeave,
+}: {
+    readonly content: RefObject<HTMLElement | null>;
+    readonly isUnsaved: boolean;
+    readonly staysOnLeave: boolean;
+}) {
     useHoldUnsaved(isUnsaved);
+    useEffect(() => {
+        if (!isUnsaved || !staysOnLeave || content.current === null)
+            return undefined;
+        return holdUnsavedWindow(content.current);
+    }, [content, isUnsaved, staysOnLeave]);
     return null;
 }

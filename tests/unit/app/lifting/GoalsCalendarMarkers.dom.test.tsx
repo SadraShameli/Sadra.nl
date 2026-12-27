@@ -149,10 +149,10 @@ describe('GoalsView target calendar', () => {
     }
 
     it('names each marked day for what happened on it, so a screen reader hears the marker', () => {
-        expect(nameOf(5)).toBe('Monday, October 5th, 2026, Achieved');
-        expect(nameOf(10)).toBe('Saturday, October 10th, 2026, Late');
-        expect(nameOf(20)).toBe('Tuesday, October 20th, 2026, Planned');
-        expect(nameOf(12)).toBe('Monday, October 12th, 2026');
+        expect(nameOf(5)).toBe('Monday, October 5, 2026, Achieved');
+        expect(nameOf(10)).toBe('Saturday, October 10, 2026, Late');
+        expect(nameOf(20)).toBe('Tuesday, October 20, 2026, Planned');
+        expect(nameOf(12)).toBe('Monday, October 12, 2026');
     });
 
     it('draws one icon per marker inside the button, using phrasing content only', () => {

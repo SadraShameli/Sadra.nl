@@ -99,6 +99,7 @@ function ToggleCard({
                 )}
                 data-disabled={disabled}
                 orientation="horizontal"
+                role="none"
             >
                 {control}
                 <FieldContent>

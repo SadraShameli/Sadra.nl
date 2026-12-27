@@ -122,6 +122,19 @@ describe('SectionError', () => {
         },
     );
 
+    it('tries on a second press, whatever the browser says about the connection', async () => {
+        vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+        const retry = vi.fn<() => void>();
+        await render(SectionErrorScope.Page, retry);
+        pressTryAgain();
+        expect(retry).not.toHaveBeenCalled();
+        act(() => {
+            container.querySelector('button')?.click();
+        });
+        expect(retry).toHaveBeenCalledOnce();
+        expect(container.textContent).toContain('Try again');
+    });
+
     it('tries nothing any more once the person has left the page', async () => {
         const connection = vi.spyOn(navigator, 'onLine', 'get');
         connection.mockReturnValue(false);

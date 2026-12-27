@@ -40,6 +40,7 @@ export function ComponentScoreMeter({
             </div>
             {isScored && (
                 <Progress
+                    aria-label={label}
                     value={Math.min(
                         FULL_PERCENT,
                         (score.earned / score.max) * FULL_PERCENT,

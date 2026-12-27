@@ -60,13 +60,11 @@ export function DashboardAccountMenu({
     return (
         <DropdownMenu onOpenChange={menu.setIsOpen} open={isOpen}>
             <DropdownMenuTrigger asChild>
-                <SidebarMenuButton
-                    aria-label={t('accountMenu', { name })}
-                    className={ACCOUNT_ROW_CLASS}
-                >
+                <SidebarMenuButton className={ACCOUNT_ROW_CLASS}>
                     <AccountRow
                         email={user.email}
                         initial={name.charAt(0).toUpperCase()}
+                        label={t('accountMenu', { name })}
                         name={name}
                     />
                 </SidebarMenuButton>
@@ -112,16 +110,22 @@ export function DashboardAccountMenuSkeleton() {
 function AccountRow({
     email,
     initial,
+    label,
     name,
 }: {
     readonly email: ReactNode;
     readonly initial: null | string;
+    readonly label?: string;
     readonly name: ReactNode;
 }) {
     return (
         <>
             <Avatar className="size-8 shrink-0">
+                {label !== undefined && (
+                    <span className="sr-only">{label}</span>
+                )}
                 <AvatarFallback
+                    aria-hidden
                     className={cn(
                         'font-serif text-base',
                         initial === null ? 'bg-ink/10' : 'selected-pill',
@@ -132,7 +136,7 @@ function AccountRow({
             </Avatar>
             <span className="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
                 <span className="truncate type-dashboard-detail leading-4.5 font-semibold text-ink">
-                    <bdi>{name}</bdi>
+                    <bdi aria-hidden>{name}</bdi>
                 </span>
                 <span className="truncate text-xs text-ink-muted">{email}</span>
             </span>

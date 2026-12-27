@@ -196,11 +196,17 @@ function DayLink({
     return (
         <Link
             aria-current={isToday ? 'date' : undefined}
-            aria-label={dayLabel(text, cell)}
-            className={cn('app-trade-checklist__calendar-day-link', className)}
+            className={cn(
+                'app-trade-checklist__calendar-day-link',
+                'relative',
+                className,
+            )}
             href={withQuery(routes.tradeChecklist.journal, { date: cell.date })}
         >
-            {children}
+            <span className="sr-only">{dayLabel(text, cell)}</span>
+            <span aria-hidden className="contents">
+                {children}
+            </span>
         </Link>
     );
 }
@@ -249,7 +255,7 @@ function WeekTotal({
             {weekend.map((cell) => (
                 <DayLink
                     cell={cell}
-                    className="relative rounded-sm text-muted-foreground underline underline-offset-2 outline-none before:absolute before:-inset-1 hover:text-ink focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="rounded-sm text-muted-foreground underline underline-offset-2 outline-none before:absolute before:-inset-1 hover:text-ink focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     key={cell.date}
                 >
                     {format.weekday(dayOfWeek(`${cell.date}T12:00:00Z`))}{' '}

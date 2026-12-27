@@ -58,7 +58,7 @@ function firmNamed(isMatch: (firm: TradingFirm) => boolean): TradingFirm {
 }
 
 function planChooser(container: Element): Element | null {
-    return container.querySelector('button[aria-label="Plans to compare"]');
+    return container.querySelector('button[aria-label^="Plans to compare"]');
 }
 
 function rowOf(container: Element, label: string): Element | undefined {

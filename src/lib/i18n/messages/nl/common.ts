@@ -137,7 +137,7 @@ export const dutchCommonMessages: Translated<typeof commonMessages> = {
             'Deze cijfers werden nog berekend toen dit werd afgedrukt.',
     },
     languagePicker: {
-        current: 'Taal: {language}',
+        current: 'Taal: {language}, {code}',
     },
     listLimit: {
         assessments:
@@ -257,6 +257,7 @@ export const dutchCommonMessages: Translated<typeof commonMessages> = {
         filters: 'Filters',
         filtersActive: 'Filters staan aan',
         hideDetails: 'Details verbergen',
+        name: 'Tabel',
         noResults: 'Geen resultaten',
         pageSize: 'Rijen per pagina',
         range: '{first}-{last}',

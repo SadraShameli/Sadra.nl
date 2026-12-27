@@ -10,6 +10,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useRef } from 'react';
 
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
+import { SCROLLED_BY_KEYS } from '~/components/ui/scrolledByKeys';
 import type { LogLevel } from '~/lib/accounting/runner-types';
 import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
@@ -39,6 +40,7 @@ export function EventLog({
     maxHeight = 'max-h-72',
 }: Properties) {
     const { format, t } = useText('accounting.runs.log');
+    const progressText = useTranslations('accounting.runs.progress');
     const scrollReference = useRef<HTMLDivElement>(null);
     useEffect(() => {
         const element = scrollReference.current;
@@ -57,6 +59,8 @@ export function EventLog({
     }
     return (
         <div
+            {...SCROLLED_BY_KEYS}
+            aria-label={progressText('log')}
             className={cn(
                 'app-accounting__event-log',
                 'overflow-y-auto rounded-lg border border-line-faint bg-surface-sunken p-4 font-mono text-xs/relaxed',

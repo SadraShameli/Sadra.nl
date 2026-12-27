@@ -117,6 +117,7 @@ function NewCredentialForm({
     return (
         <FormDialog
             form={form}
+            holdsSecret
             onCancel={onClose}
             onSubmit={save}
             pending={creationMutation.isPending}

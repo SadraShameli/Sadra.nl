@@ -621,6 +621,7 @@ export default function TradingInputs({
                 }}
                 onReset={onResetCoupon}
                 plan={plan}
+                titleAs={isInWindow ? 'h4' : 'h3'}
             />
             {children}
             <FoldedFields label={t('inputs.advanced')}>

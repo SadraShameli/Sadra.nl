@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { type ReactNode, useEffect } from 'react';
+import type { ReactNode } from 'react';
 import {
     type FieldValues,
     type UseFormReturn,
@@ -20,6 +20,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '~/components/ui/dialog';
+import { useOnLeave } from '~/components/useOnLeave';
 
 export function FormDialog<
     TFieldValues extends FieldValues,
@@ -29,6 +30,7 @@ export function FormDialog<
     className,
     description,
     form,
+    holdsSecret = false,
     onCancel,
     onSubmit,
     pending,
@@ -41,6 +43,7 @@ export function FormDialog<
     className?: string;
     description?: string | undefined;
     form: UseFormReturn<TFieldValues, unknown, TTransformedValues>;
+    holdsSecret?: boolean;
     onCancel: () => void;
     onSubmit: (values: TTransformedValues) => unknown;
     pending: boolean;
@@ -54,6 +57,7 @@ export function FormDialog<
     return (
         <EditDialogContent
             className={className}
+            holdsSecret={holdsSecret}
             isDirty={isDirty}
             isSaving={pending}
             onDiscard={() => {
@@ -92,6 +96,6 @@ export function FormDialog<
 }
 
 function ForgetOnClose({ reset }: { readonly reset: () => void }) {
-    useEffect(() => () => reset(), [reset]);
+    useOnLeave(reset);
     return null;
 }

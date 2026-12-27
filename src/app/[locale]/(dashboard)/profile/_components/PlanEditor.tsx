@@ -377,6 +377,7 @@ export function PlanEditor({ plan }: { plan: TradingPlanRow }) {
                                         </span>
                                     </div>
                                     <Slider
+                                        aria-label={label}
                                         max={40}
                                         min={0}
                                         onValueChange={([v = 0]) =>

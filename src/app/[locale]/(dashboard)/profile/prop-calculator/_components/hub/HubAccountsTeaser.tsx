@@ -94,7 +94,7 @@ function SignInCallToAction() {
         >
             <div className="flex flex-col gap-4">
                 <p className="m-0 text-sm text-ink-muted">{t('signInLead')}</p>
-                <ul className="m-0 grid list-none gap-x-6 gap-y-4 p-0 text-sm text-ink md:grid-cols-3">
+                <ul className="m-0 grid list-none gap-x-6 gap-y-4 p-0 text-sm text-ink md:grid-cols-[repeat(auto-fit,minmax(max(min(100%,12rem),(100%-3rem)/3),1fr))]">
                     {VISITOR_REASONS.map(({ icon: Icon, id }) => (
                         <li className="flex items-start gap-2.5" key={id}>
                             <Icon

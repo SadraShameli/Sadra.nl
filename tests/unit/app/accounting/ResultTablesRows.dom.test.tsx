@@ -199,7 +199,7 @@ describe('the run result rows', () => {
         act(() => {
             container
                 .querySelector<HTMLButtonElement>(
-                    ':scope button[aria-label="Add a rule for UNKNOWN SHOP"]',
+                    ':scope button[aria-label="Add rule for UNKNOWN SHOP"]',
                 )
                 ?.click();
         });

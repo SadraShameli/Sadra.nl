@@ -134,7 +134,7 @@ export const commonMessages = {
             'These figures were still being calculated when this was printed.',
     },
     languagePicker: {
-        current: 'Language: {language}',
+        current: 'Language: {language}, {code}',
     },
     listLimit: {
         assessments: 'Only the newest {limit} assessments are listed.',
@@ -243,6 +243,7 @@ export const commonMessages = {
         filters: 'Filters',
         filtersActive: 'Filters are on',
         hideDetails: 'Hide details',
+        name: 'Table',
         noResults: 'No results',
         pageSize: 'Rows per page',
         range: '{first}-{last}',

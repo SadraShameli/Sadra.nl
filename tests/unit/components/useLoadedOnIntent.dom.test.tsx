@@ -1,4 +1,4 @@
-import { act } from 'react';
+import { act, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
@@ -22,10 +22,15 @@ function Menu() {
 const load = vi.fn<() => Promise<typeof Menu>>();
 
 function MenuButton() {
+    const [isOpen, setIsOpen] = useState(false);
     const { needPart, Part } = useLoadedOnIntent(load);
+    const open = () => {
+        setIsOpen(true);
+        needPart(setIsOpen);
+    };
     return (
-        <button onClick={() => needPart(vi.fn())} type="button">
-            {Part === null ? 'Open' : <Part />}
+        <button onClick={open} type="button">
+            {isOpen && Part !== null ? <Part /> : 'Open'}
         </button>
     );
 }
@@ -69,6 +74,29 @@ it('loads the page again when the part stays away', async () => {
     expect(reload).toHaveBeenCalledOnce();
 });
 
+it('opens the part when it comes at the second try', async () => {
+    const reload = vi.spyOn(window.location, 'reload').mockReturnValue();
+    load.mockRejectedValueOnce(new Error('gone'))
+        .mockRejectedValueOnce(new Error('gone'))
+        .mockResolvedValue(Menu);
+    await failAndTryAgain();
+    expect(container.textContent).toBe('Menu');
+    expect(reload).not.toHaveBeenCalled();
+});
+
+it('neither opens the part nor loads the page again on another page', async () => {
+    const reload = vi.spyOn(window.location, 'reload').mockReturnValue();
+    const connection = vi.spyOn(navigator, 'onLine', 'get');
+    connection.mockReturnValue(false);
+    await failAndTryAgain();
+    window.history.replaceState(null, '', '/contact');
+    connection.mockReturnValue(true);
+    await settle(() => window.dispatchEvent(new Event('online')));
+    window.history.replaceState(null, '', '/');
+    expect(reload).not.toHaveBeenCalled();
+    expect(container.textContent).toBe('Open');
+});
+
 it('keeps the page without a connection and fetches the part once it is back', async () => {
     const reload = vi.spyOn(window.location, 'reload').mockReturnValue();
     const connection = vi.spyOn(navigator, 'onLine', 'get');
@@ -84,4 +112,15 @@ it('keeps the page without a connection and fetches the part once it is back', a
     await settle(() => window.dispatchEvent(new Event('online')));
     expect(reload).not.toHaveBeenCalled();
     expect(container.textContent).toBe('Menu');
+});
+
+it('fetches the part at the second try in a browser that calls itself offline', async () => {
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    await failAndTryAgain();
+    expect(container.textContent).toBe('Open');
+    await settle(() => container.querySelector('button')?.click());
+    load.mockResolvedValue(Menu);
+    await settle(() => toast.error.mock.calls[1]?.[1].action.onClick());
+    expect(container.textContent).toBe('Menu');
+    expect(toast.info).toHaveBeenCalledOnce();
 });

@@ -23,10 +23,13 @@ export function LanguagePicker({ className }: { readonly className?: string }) {
     const isOpen = openedAt !== null;
     const { loadPart, needPart, Part: Menu } = useLoadedOnIntent(loadMenu);
     const isShown = isOpen && Menu !== null;
-    const label = t('current', { language: localeName(locale) });
+    const label = t('current', {
+        code: locale.toUpperCase(),
+        language: localeName(locale),
+    });
 
     const change = (next: boolean) => {
-        if (next) needPart(() => setIsOpen(false));
+        if (next) needPart(setIsOpen);
         setIsOpen(next);
     };
 

@@ -86,8 +86,8 @@ describe('LanguagePicker', () => {
     });
 
     it.each([
-        [Locale.English, 'Language: English'],
-        [Locale.Dutch, 'Taal: Nederlands'],
+        [Locale.English, 'Language: English, EN'],
+        [Locale.Dutch, 'Taal: Nederlands, NL'],
     ])('shows the current code %s and names it', async (locale, label) => {
         await open(locale);
 

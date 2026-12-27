@@ -61,7 +61,7 @@ export default function PlanStats({
     return (
         <DetailList
             className={cn(
-                'app-prop-calculator__plan-stats md:grid-cols-2 md:gap-x-4',
+                'app-prop-calculator__plan-stats md:grid-cols-[repeat(auto-fit,minmax(max(min(100%,18rem),50%-0.5rem),1fr))] md:gap-x-4',
                 className,
             )}
             items={stats.map(detailItem)}

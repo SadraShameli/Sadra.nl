@@ -105,6 +105,12 @@ function skeletons(within: ParentNode): number {
     return within.querySelectorAll('[data-slot="skeleton"]').length;
 }
 
+function linkSaying(name: string): HTMLAnchorElement | undefined {
+    return [...document.querySelectorAll('a')].find(
+        (link) => link.querySelector('.sr-only')?.textContent === name,
+    );
+}
+
 describe('OverviewView', () => {
     let container: HTMLDivElement;
     let root: Root;
@@ -216,7 +222,7 @@ describe('OverviewView', () => {
 
     it('links a traded day to its trades', () => {
         show(FULL);
-        const day = container.querySelector('a[aria-label="22 Dec: -1R"]');
+        const day = linkSaying('22 Dec: -1R');
         expect(day?.getAttribute('href')).toBe(
             '/profile/trade-checklist/journal?date=2026-12-22',
         );
@@ -233,9 +239,7 @@ describe('OverviewView', () => {
                 }),
             ],
         });
-        const day = container.querySelector(
-            'a[aria-label="22 Dec: 1 trade without a result in R"]',
-        );
+        const day = linkSaying('22 Dec: 1 trade without a result in R');
         expect(day?.getAttribute('href')).toBe(
             '/profile/trade-checklist/journal?date=2026-12-22',
         );

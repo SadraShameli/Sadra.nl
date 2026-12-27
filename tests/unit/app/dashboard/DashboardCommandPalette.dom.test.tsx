@@ -22,17 +22,20 @@ vi.mock('next/link', () => ({
         children,
         href,
         onClick,
+        inert,
         onNavigate,
         ref,
     }: {
-        readonly children: ReactNode;
+        readonly children?: ReactNode;
         readonly href: string;
+        readonly inert?: boolean;
         readonly onClick?: (event: MouseEvent) => void;
         readonly onNavigate?: (event: { preventDefault: () => void }) => void;
         readonly ref?: Ref<HTMLAnchorElement>;
     }) => (
         <a
             href={href}
+            inert={inert}
             onClick={(event: MouseEvent) => {
                 onClick?.(event);
                 event.preventDefault();
@@ -158,6 +161,17 @@ describe('DashboardCommandPalette', () => {
             routes.lifting.history,
         );
         expect(onOpenChange).toHaveBeenCalledWith(false);
+    });
+
+    it('holds no second control inside a choice', async () => {
+        await render(false);
+        const options = [...document.querySelectorAll('[role="option"]')];
+        expect(options.length).toBeGreaterThan(0);
+        for (const option of options) {
+            expect(option.querySelector('a')?.hasAttribute('inert')).toBe(true);
+            expect(option.querySelector('a')?.textContent).toBe('');
+            expect(option.textContent).not.toBe('');
+        }
     });
 
     it('names the first page of a tool once, and the tool behind its other pages', async () => {

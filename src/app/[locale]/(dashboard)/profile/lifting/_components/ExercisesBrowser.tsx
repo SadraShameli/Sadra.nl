@@ -243,7 +243,7 @@ export function ExercisesBrowser() {
                 onResetFilters={() => setIsOnlyOwn(false)}
                 rowId={(exercise) => exercise.id}
                 search={{ onChange: setSearch, value: search }}
-                tableClassName="md:table-fixed md:[&_th:first-child]:w-2/5 md:[&_th:last-child]:w-20"
+                tableClassName="md:[&_th:first-child]:w-2/5 md:[&_th:last-child]:w-20 md:[&_th:nth-child(2)]:w-1/4 md:[&_th:nth-child(3)]:w-1/4"
                 totalRows={library.data?.length}
             />
             <ListLimitNote

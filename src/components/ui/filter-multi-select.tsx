@@ -16,6 +16,7 @@ import {
     FILTER_CHOICE_TEXT_CLASS,
     FILTER_CONTROL_CLASS,
 } from '~/components/ui/filter-control';
+import { spokenName } from '~/components/ui/spokenName';
 import { cn } from '~/lib/utilities';
 
 export interface FilterMultiSelectOption<T extends string> {
@@ -70,8 +71,7 @@ export function FilterMultiSelect<T extends string>({
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
                 <Button
-                    aria-description={full}
-                    aria-label={label}
+                    aria-label={spokenName(label, full)}
                     className={cn(
                         FILTER_CONTROL_CLASS,
                         FILTER_CHOICE_HEIGHT_CLASS,

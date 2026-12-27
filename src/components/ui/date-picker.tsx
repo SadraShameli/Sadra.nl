@@ -30,6 +30,7 @@ import {
     SheetSide,
     SheetTitle,
 } from '~/components/ui/sheet';
+import { spokenName } from '~/components/ui/spokenName';
 import { useDoesMediaMatch } from '~/components/useDoesMediaMatch';
 import { useIsClient } from '~/components/useIsClient';
 import { useOnLeave } from '~/components/useOnLeave';
@@ -147,6 +148,13 @@ export function DateRangePicker({
     const isWide = useDoesMediaMatch(WIDE_SCREEN);
     const [isOpen, setIsOpen] = React.useState(false);
     useOnLeave(() => setIsOpen(false));
+    const chosen =
+        value?.from && isClient
+            ? formatRange(format, value.from, value.to)
+            : undefined;
+    const shown = value?.from
+        ? chosen
+        : (placeholder ?? t('datePicker.pickRange'));
     const pickCalendar = (
         <RangeCalendar
             {...calendar}
@@ -163,7 +171,7 @@ export function DateRangePicker({
         <Popover onOpenChange={setIsOpen} open={isOpen && isWide}>
             <PopoverTrigger asChild>
                 <Button
-                    aria-label={ariaLabel}
+                    aria-label={ariaLabel && spokenName(ariaLabel, shown)}
                     className={cn(
                         'h-10 justify-between gap-2 px-3 text-left font-normal text-ink has-[>svg]:px-3 md:h-9',
                         FIELD_SURFACE_CLASS,
@@ -174,12 +182,7 @@ export function DateRangePicker({
                     type="button"
                     variant={null}
                 >
-                    <span className="min-w-0 truncate">
-                        {value?.from
-                            ? isClient &&
-                              formatRange(format, value.from, value.to)
-                            : (placeholder ?? t('datePicker.pickRange'))}
-                    </span>
+                    <span className="min-w-0 truncate">{shown}</span>
                     <CalendarIcon className="size-4 text-muted-foreground" />
                 </Button>
             </PopoverTrigger>

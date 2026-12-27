@@ -141,7 +141,7 @@ function ImportedSettings({
     const text = useText('propAccountPages.rulebook');
     const { t, writeError } = text;
     return (
-        <Table>
+        <Table isScrolledByKeys>
             <TableHeader>
                 <TableRow>
                     <TableHead>{t('import.column.setting')}</TableHead>

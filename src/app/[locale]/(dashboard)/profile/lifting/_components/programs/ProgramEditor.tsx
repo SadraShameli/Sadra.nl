@@ -539,7 +539,11 @@ function WeekPicker({
                 <TabsStrip activeKey={shown.id}>
                     <TabsList className="w-max min-w-full justify-start">
                         {weeks.map(({ id, name }, index) => (
-                            <TabsTrigger key={id} value={id}>
+                            <TabsTrigger
+                                aria-controls={undefined}
+                                key={id}
+                                value={id}
+                            >
                                 <bdi>{programWeekName(t, name, index + 1)}</bdi>
                             </TabsTrigger>
                         ))}

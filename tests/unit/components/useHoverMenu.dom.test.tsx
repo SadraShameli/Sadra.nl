@@ -12,7 +12,7 @@ const LONGER_THAN_THE_DELAYS_MS = 200;
 let root: Root;
 
 function ExampleMenu() {
-    const { content, menu, trigger } = useHoverMenu();
+    const { content, menu, opened, trigger } = useHoverMenu();
     const { onCloseAutoFocus } = content;
     const list = useRef<HTMLDivElement>(null);
     useEffect(() => {
@@ -33,11 +33,19 @@ function ExampleMenu() {
             <div contentEditable id="note" suppressContentEditableWarning />
             <Button
                 id="trigger"
+                onPointerDown={trigger.onPointerDown}
                 onPointerEnter={trigger.onPointerEnter}
                 onPointerLeave={trigger.onPointerLeave}
                 type="button"
             >
                 Menu
+            </Button>
+            <Button
+                id="arrive"
+                onClick={() => opened.setOpenedAt(null)}
+                type="button"
+            >
+                Arrive
             </Button>
             <div
                 data-open={menu.open}
@@ -115,4 +123,21 @@ it.each([
         expected,
     );
     expect(document.activeElement?.id).toBe(focused);
+});
+
+it('answers a press after the page has closed it under the mouse', () => {
+    const press = () => {
+        const event = new PointerEvent('pointerdown', {
+            bubbles: true,
+            cancelable: true,
+        });
+        act(() => {
+            document.querySelector('#trigger')?.dispatchEvent(event);
+        });
+        return event;
+    };
+    movePointer('pointerover');
+    expect(press().defaultPrevented).toBe(true);
+    act(() => document.querySelector<HTMLElement>('#arrive')?.click());
+    expect(press().defaultPrevented).toBe(false);
 });

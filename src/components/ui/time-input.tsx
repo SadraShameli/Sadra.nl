@@ -11,6 +11,7 @@ import {
     PopoverContent,
     PopoverTrigger,
 } from '~/components/ui/popover';
+import { spokenName } from '~/components/ui/spokenName';
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
 import { useOnLeave } from '~/components/useOnLeave';
 import { cn } from '~/lib/utilities';
@@ -121,7 +122,9 @@ function TimeInput({
         <Popover onOpenChange={setIsOpen} open={isOpen}>
             <PopoverTrigger asChild>
                 <Button
-                    aria-label={ariaLabel}
+                    aria-label={
+                        ariaLabel && spokenName(ariaLabel, time.toString())
+                    }
                     className={cn(
                         'h-10 justify-between gap-2 px-3 font-normal text-ink tabular-nums has-[>svg]:px-3 md:h-9',
                         FIELD_SURFACE_CLASS,

@@ -93,18 +93,19 @@ function PaletteItem({
         >
             <entry.icon aria-hidden className="text-ink-muted" />
             <BlockableLink
-                className="pointer-events-none flex min-w-0 flex-1 items-baseline gap-2"
+                className="absolute inset-0"
                 href={page === null ? entry.href : subnavHref(page, '')}
+                inert
                 onClick={(event) => event.stopPropagation()}
-                tabIndex={-1}
-            >
+            />
+            <span className="flex min-w-0 flex-1 items-baseline gap-2">
                 <span className="truncate">{name}</span>
                 {page !== null && (
                     <span className="shrink-0 text-xs text-ink-muted">
                         {tool}
                     </span>
                 )}
-            </BlockableLink>
+            </span>
         </CommandItem>
     );
 }

@@ -51,6 +51,7 @@ import {
     type DataTableSubject,
 } from '~/components/ui/data-table.features';
 import { EmptyState } from '~/components/ui/empty-state';
+import { SCROLLED_BY_KEYS } from '~/components/ui/scrolledByKeys';
 import {
     Table,
     TableBody,
@@ -422,11 +423,13 @@ export function DataTable<TData extends RowData>({
                             ) && {
                                 'aria-label': regionLabel,
                                 'aria-labelledby': labelledBy,
-                                role: 'region',
-                                tabIndex: 0,
+                                ...SCROLLED_BY_KEYS,
                             }),
                             ref: scrollerReference,
                         }}
+                        isScrolledByKeys={
+                            isWiderThanFrame && kind === DataTableKind.Sequence
+                        }
                     >
                         {caption === undefined ? null : (
                             <TableCaption className="sr-only">

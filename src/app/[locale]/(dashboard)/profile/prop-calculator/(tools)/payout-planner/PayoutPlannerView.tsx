@@ -677,7 +677,7 @@ function PayoutPlannerInputs({
                 />
             )}
             <FieldRow
-                className="[&>[data-slot=field]:last-child:nth-child(odd)]:col-span-2"
+                className="[&>[data-slot=field]:last-child:nth-child(odd)]:col-span-full"
                 columns={2}
                 isPairedOnPhone
             >
@@ -722,7 +722,7 @@ function PayoutPlannerInputs({
                 label={t('more')}
             >
                 <FieldRow
-                    className="[&>[data-slot=field]:last-child:nth-child(odd)]:col-span-2"
+                    className="[&>[data-slot=field]:last-child:nth-child(odd)]:col-span-full"
                     columns={2}
                     isPairedOnPhone
                 >

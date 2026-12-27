@@ -344,6 +344,7 @@ function CreateUserDialog({
         >
             <FormDialog
                 form={form}
+                holdsSecret
                 onCancel={onClose}
                 onSubmit={onSubmit}
                 pending={pending}

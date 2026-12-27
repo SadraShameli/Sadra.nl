@@ -120,35 +120,40 @@ export function DashboardNavigation({ user }: SignedInProperties) {
                     variant="sidebar"
                 >
                     <SidebarHeader className="gap-1">
-                        <Button
-                            aria-label={t('search.placeholder')}
-                            className="mb-1 h-8.5 w-full justify-start px-3! font-normal text-ink-muted group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0! max-[1200px]:in-data-[starting=true]:justify-center max-[1200px]:in-data-[starting=true]:px-0!"
-                            onClick={() => void openPalette()}
-                            onFocus={() => prepareDialog(loadCommandPalette)}
-                            onPointerEnter={() =>
-                                prepareDialog(loadCommandPalette)
-                            }
-                            type="button"
-                            variant="outline"
-                        >
-                            <Search aria-hidden />
-                            <span
-                                className={cn(
-                                    'group-data-[collapsible=icon]:hidden',
-                                    FOLDED_BEFORE_START_CLASS,
-                                )}
+                        <div className="relative mb-1">
+                            <Button
+                                aria-label={t('search.placeholder')}
+                                className="h-8.5 w-full justify-start px-3! font-normal text-ink-muted group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0! max-[1200px]:in-data-[starting=true]:justify-center max-[1200px]:in-data-[starting=true]:px-0!"
+                                onClick={() => void openPalette()}
+                                onFocus={() =>
+                                    prepareDialog(loadCommandPalette)
+                                }
+                                onPointerEnter={() =>
+                                    prepareDialog(loadCommandPalette)
+                                }
+                                type="button"
+                                variant="outline"
                             >
-                                {t('search.title')}
-                            </span>
+                                <Search aria-hidden />
+                                <span
+                                    className={cn(
+                                        'group-data-[collapsible=icon]:hidden',
+                                        FOLDED_BEFORE_START_CLASS,
+                                    )}
+                                >
+                                    {t('search.title')}
+                                </span>
+                            </Button>
                             <Kbd
+                                aria-hidden
                                 className={cn(
-                                    'ml-auto bg-transparent group-data-[collapsible=icon]:hidden',
+                                    'pointer-events-none absolute inset-y-0 right-3 my-auto bg-transparent group-data-[collapsible=icon]:hidden',
                                     FOLDED_BEFORE_START_CLASS,
                                 )}
                             >
                                 {paletteHint}
                             </Kbd>
-                        </Button>
+                        </div>
                     </SidebarHeader>
                     <SidebarContent
                         className={cn(

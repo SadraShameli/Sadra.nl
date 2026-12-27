@@ -1,16 +1,25 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { type ComponentType, useState } from 'react';
+import { type ComponentType, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
+import { isWriting } from '~/components/isWriting';
 import { useTryAgain } from '~/components/useTryAgain';
+import { currentPathname } from '~/lib/i18n/currentPathname';
+
+type Show = (isShown: boolean) => void;
 
 type LoadPart<Properties> = () => Promise<ComponentType<Properties>>;
 
+interface FailedAsk {
+    readonly pathname: string;
+    readonly show: Show;
+}
+
 interface LoadedOnIntent<Properties> {
     readonly loadPart: () => void;
-    readonly needPart: (onMissing: () => void) => void;
+    readonly needPart: (show: Show) => void;
     readonly Part: ComponentType<Properties> | null;
 }
 
@@ -19,6 +28,7 @@ export function useLoadedOnIntent<Properties>(
 ): LoadedOnIntent<Properties> {
     const t = useTranslations('common');
     const [Part, setPart] = useState<ComponentType<Properties> | null>(null);
+    const failedAsk = useRef<FailedAsk | null>(null);
 
     const isLoaded = async (): Promise<boolean> => {
         const loaded = Part ?? (await partOrNull(load));
@@ -27,21 +37,29 @@ export function useLoadedOnIntent<Properties>(
         return true;
     };
 
-    const loadOrReload = async () => {
-        if (!(await isLoaded())) window.location.reload();
+    const loadAndShow = async () => {
+        const ask = failedAsk.current;
+        const isStillWanted = () =>
+            ask?.pathname === currentPathname() && !isWriting();
+        if (Part !== null || !isStillWanted()) return;
+        const isHere = await isLoaded();
+        if (!isStillWanted()) return;
+        if (isHere) ask?.show(true);
+        else window.location.reload();
     };
 
-    const { tryAgain } = useTryAgain(() => void loadOrReload());
+    const { isWaiting, tryAgain } = useTryAgain(() => void loadAndShow());
 
-    const needPart = async (onMissing: () => void) => {
+    const needPart = async (show: Show) => {
         if ((await isLoaded()) || (await isLoaded())) return;
-        onMissing();
+        show(false);
+        failedAsk.current = { pathname: currentPathname(), show };
         toast.error(t('error.globalTitle'), {
             action: {
                 label: t('actions.tryAgain'),
                 onClick: () => {
                     tryAgain();
-                    if (!navigator.onLine)
+                    if (!isWaiting && !navigator.onLine)
                         toast.info(t('actions.waitForConnection'));
                 },
             },
@@ -50,7 +68,7 @@ export function useLoadedOnIntent<Properties>(
 
     return {
         loadPart: () => void isLoaded(),
-        needPart: (onMissing) => void needPart(onMissing),
+        needPart: (show) => void needPart(show),
         Part,
     };
 }

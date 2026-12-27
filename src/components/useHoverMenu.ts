@@ -7,6 +7,7 @@ import {
     useRef,
 } from 'react';
 
+import { isWriting } from '~/components/isWriting';
 import { type OpenedPart, useOpenedPart } from '~/components/openedPart';
 import type {
     DropdownMenu,
@@ -17,8 +18,6 @@ import { isFocusElsewhere } from '~/components/ui/use-return-focus';
 
 const OPEN_DELAY_MS = 80;
 const CLOSE_DELAY_MS = 180;
-const WRITTEN =
-    'input, select, textarea, [contenteditable]:not([contenteditable="false"])';
 
 interface HoverMenu {
     readonly content: Pick<
@@ -59,9 +58,8 @@ export function useHoverMenu(): HoverMenu {
         clearTimeout(timer.current);
         if (isOpen) return;
         wait(() => {
-            const { activeElement } = document;
-            if (activeElement?.matches(WRITTEN)) return;
-            focusedBefore.current = activeElement;
+            if (isWriting()) return;
+            focusedBefore.current = document.activeElement;
             isHovering.current = true;
             hasLeft.current = false;
             setIsOpen(true);
@@ -110,7 +108,7 @@ export function useHoverMenu(): HoverMenu {
         opened,
         trigger: {
             onPointerDown: (event) => {
-                if (isHovering.current) event.preventDefault();
+                if (isHovering.current && isOpen) event.preventDefault();
             },
             onPointerEnter: enter,
             onPointerLeave: leave,

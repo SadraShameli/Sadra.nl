@@ -30,15 +30,15 @@ export function AccountMenu({ signedIn }: { readonly signedIn: boolean }) {
     const { loadPart, needPart, Part: Panel } = useLoadedOnIntent(loadPanel);
     const isOpen = menu.open === true;
     const isShown = isOpen && Panel !== null;
-    const close = () => menu.onOpenChange?.(false);
+    const show = (next: boolean) => menu.onOpenChange?.(next);
     const setIsOpen = (next: boolean) => {
-        if (next) needPart(close);
-        menu.onOpenChange?.(next);
+        if (next) needPart(show);
+        show(next);
     };
 
     const onPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
         pressHover?.(event);
-        if (event.defaultPrevented && isOpen && !isShown) needPart(close);
+        if (event.defaultPrevented && isOpen && !isShown) needPart(show);
         if (event.defaultPrevented || event.button !== 0 || event.ctrlKey)
             return;
         if (!isShown) event.preventDefault();
@@ -63,7 +63,7 @@ export function AccountMenu({ signedIn }: { readonly signedIn: boolean }) {
                 className="app-shell__account-menu aria-busy:opacity-60 data-[state=open]:bg-surface-high data-[state=open]:text-ink"
                 data-state={isShown ? 'open' : 'closed'}
                 onBlur={() => {
-                    if (isOpen && !isShown) close();
+                    if (isOpen && !isShown) show(false);
                 }}
                 onFocus={loadPart}
                 onKeyDown={onKeyDown}

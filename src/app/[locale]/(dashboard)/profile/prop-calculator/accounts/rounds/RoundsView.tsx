@@ -1042,6 +1042,7 @@ function SuggestionsCard({
                     <Item
                         className="flex-wrap rounded-lg border-line"
                         key={row.key}
+                        role="listitem"
                         size="sm"
                         variant="outline"
                     >

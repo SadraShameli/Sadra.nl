@@ -253,7 +253,7 @@ function PayoutSizeTable({
                 kind={DataTableKind.Sequence}
                 rowId={(row) => row.key}
                 skeletonRows={Math.max(1, rows.length)}
-                tableClassName="md:table-fixed"
+                tableClassName="md:[&_th]:w-1/4"
             />
         </div>
     );

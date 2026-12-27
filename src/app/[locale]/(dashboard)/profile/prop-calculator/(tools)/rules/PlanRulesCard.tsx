@@ -198,6 +198,7 @@ function PlanRulesGrid({
                     containerClassName="[--bars-start:12rem]"
                     containerProps={{ ref: scrollerReference }}
                     isFirstColumnFixed
+                    isScrolledByKeys={edges.hasMoreLeft || edges.hasMoreRight}
                 >
                     <TableHeader>
                         <TableRow>

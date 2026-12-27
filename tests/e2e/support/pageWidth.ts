@@ -167,5 +167,5 @@ function overlappingTexts(): string[] {
 
 function sidewaysPixels(): number {
     const { clientWidth, scrollWidth } = document.documentElement;
-    return scrollWidth - clientWidth;
+    return Math.max(0, scrollWidth - clientWidth);
 }

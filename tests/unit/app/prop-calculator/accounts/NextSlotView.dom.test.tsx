@@ -275,7 +275,7 @@ describe('NextSlotView', () => {
 
     function rankedPlans(): string[] {
         const region = container.querySelector(
-            '[role="region"][aria-labelledby="next-slot-ranked"]',
+            '[role="group"][aria-labelledby="next-slot-ranked"]',
         );
         return [...(region?.querySelectorAll(':scope tbody tr') ?? [])].map(
             (row) => row.querySelector(':scope > th')?.textContent ?? '',
@@ -369,7 +369,7 @@ describe('NextSlotView', () => {
         verifyEveryFirm();
         render();
         const region = container.querySelector<HTMLElement>(
-            '[role="region"][aria-labelledby="next-slot-ranked"]',
+            '[role="group"][aria-labelledby="next-slot-ranked"]',
         );
         expect(region).not.toBeNull();
         expect(region?.tabIndex).toBe(0);
@@ -406,7 +406,7 @@ describe('NextSlotView', () => {
         verifyEveryFirm();
         render();
         const region = container.querySelector(
-            '[role="region"][aria-labelledby="next-slot-ranked"]',
+            '[role="group"][aria-labelledby="next-slot-ranked"]',
         );
         if (region === null) throw new Error('no ranked region');
         expect(warningNotes(region).length).toBeGreaterThan(0);
@@ -417,7 +417,7 @@ describe('NextSlotView', () => {
         answerEverything();
         render();
         const region = container.querySelector<HTMLElement>(
-            '[role="region"][aria-labelledby="next-slot-listed"]',
+            '[role="group"][aria-labelledby="next-slot-listed"]',
         );
         expect(region?.tabIndex).toBe(0);
     });
@@ -438,6 +438,17 @@ describe('NextSlotView', () => {
         expect(source).not.toMatch(/<table\b/u);
     });
 
+    it('gives each heading one section, not a second landmark for its table', () => {
+        answerEverything();
+        verifyEveryFirm();
+        render();
+        const names = [
+            ...container.querySelectorAll('section, [role="region"]'),
+        ].map((part) => part.getAttribute('aria-labelledby'));
+        expect(names.length).toBeGreaterThan(1);
+        expect(new Set(names).size).toBe(names.length);
+    });
+
     it('banners the ranking as provisional while engine runs are still pending', () => {
         answerEverything();
         verifyEveryFirm();
@@ -448,7 +459,7 @@ describe('NextSlotView', () => {
         render();
         expect(
             container.querySelector(
-                '[aria-labelledby="next-slot-ranked"][role="region"], #next-slot-ranked',
+                '[aria-labelledby="next-slot-ranked"][role="group"], #next-slot-ranked',
             ),
         ).not.toBeNull();
         expect(
@@ -555,7 +566,7 @@ describe('NextSlotView', () => {
         const ranked = rankedPlans();
         expect(ranked.length).toBeGreaterThan(1);
         const region = container.querySelector(
-            '[role="region"][aria-labelledby="next-slot-ranked"]',
+            '[role="group"][aria-labelledby="next-slot-ranked"]',
         );
         if (region === null) throw new Error('no ranked region');
         clickColumnHeader(region, NEXT_SLOT_TEXT.t('columns.documented-net'));

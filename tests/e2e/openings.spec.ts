@@ -43,9 +43,7 @@ const OTHER_KINDS: readonly Opening[] = [
         name: 'the calendar of a phone',
         part: OpenedPart.Window,
         trigger: (page) =>
-            page
-                .locator('#readings')
-                .getByRole('button', { exact: true, name: 'Date' }),
+            page.locator('#readings').getByRole('button', { name: /^Date/u }),
         widths: [PHONE_WIDTH],
     },
 ];
