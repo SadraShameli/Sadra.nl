@@ -1,6 +1,6 @@
 import { act, type ReactNode, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { NumberStepper } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/NumberStepper';
 import {
@@ -49,6 +49,7 @@ beforeEach(() => {
 
 afterEach(() => {
     becomeReady();
+    failScript('https://sadra.nl/_next/static/stop.js');
     act(() => root?.unmount());
     root = null;
     vi.unstubAllGlobals();
@@ -96,6 +97,67 @@ it('keeps presses when a script of somebody else fails', () => {
     expect(press('#menu').defaultPrevented).toBe(true);
     becomeReady();
     expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
+});
+
+describe('on a part that gets its code later than the page', () => {
+    let hasCode = false;
+    const holding = new AbortController();
+
+    beforeEach(() => {
+        hasCode = false;
+        vi.useFakeTimers();
+        document.addEventListener(
+            'pointercancel',
+            (event) => {
+                if (!hasCode) event.stopPropagation();
+            },
+            { capture: true, signal: holding.signal },
+        );
+    });
+
+    afterEach(() => {
+        hasCode = true;
+        vi.useRealTimers();
+    });
+
+    afterAll(() => holding.abort());
+
+    it.each([
+        ['before the page is ready', true],
+        ['after the page is ready', false],
+    ])('a press %s waits for that part', (_name, isEarly) => {
+        if (!isEarly) becomeReady();
+        expect(press('#menu').defaultPrevented).toBe(true);
+        becomeReady();
+        vi.advanceTimersByTime(2000);
+        expect(pressed).not.toHaveBeenCalled();
+
+        hasCode = true;
+        vi.advanceTimersByTime(100);
+        expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
+
+        expect(press('#other').defaultPrevented).toBe(false);
+    });
+
+    it('lets presses through when that part never gets its code', () => {
+        press('#menu');
+        becomeReady();
+        vi.advanceTimersByTime(20_100);
+        expect(pressed).not.toHaveBeenCalled();
+
+        expect(press('#menu').defaultPrevented).toBe(false);
+        expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
+    });
+
+    it('forgets a press on a button that is gone', () => {
+        press('#menu');
+        becomeReady();
+        document.querySelector('#menu')?.remove();
+        hasCode = true;
+        vi.advanceTimersByTime(100);
+        expect(vi.getTimerCount()).toBe(0);
+        expect(pressed).not.toHaveBeenCalled();
+    });
 });
 
 it('brings the button into sight before it gives the press back', () => {
