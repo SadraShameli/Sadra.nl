@@ -62,7 +62,7 @@ function createPool(): pg.Pool {
         idleTimeoutMillis: 30_000,
         keepAlive: true,
         max: 20,
-        maxLifetimeSeconds: 60,
+        min: 10,
         ssl: databaseUrl ? databaseTls(databaseUrl) : false,
         statement_timeout: 15_000,
     });
