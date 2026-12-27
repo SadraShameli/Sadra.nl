@@ -1,4 +1,4 @@
-import { act, type ReactNode } from 'react';
+import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -18,14 +18,6 @@ vi.mock('next/navigation', () => ({
     useRouter: () => ({ replace: vi.fn() }),
     useSearchParams: () => new URLSearchParams(window.location.search),
 }));
-
-vi.mock(
-    '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/PropCalculatorSubnav',
-    () => ({
-        PropCalculatorSubnav: ({ children }: { children: ReactNode }) =>
-            children,
-    }),
-);
 
 vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: false }),
