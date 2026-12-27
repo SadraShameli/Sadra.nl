@@ -10,7 +10,6 @@
         "src/server/db/relations.ts",
         "src/server/db/seeds/**/*.ts"
     ],
-    "ignore": ["src/app/[locale]/(app)/_components/brand/GlitchBrand.tsx"],
     "ignoreDependencies": [
         "baseline-browser-mapping",
         "caniuse-lite",
