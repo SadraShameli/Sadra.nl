@@ -10,6 +10,7 @@ import {
     KEPT_CLEAR_SELECTOR,
 } from '~/app/[locale]/(app)/_components/scrollToTopVisibility';
 import { Button } from '~/components/ui/button';
+import { visibleElement } from '~/lib/site/visibleElement';
 import { cn } from '~/lib/utilities';
 
 const FOOTER_SELECTOR = 'footer';
@@ -33,9 +34,8 @@ export default function ScrollToTop() {
             setIsVisible(
                 isScrollToTopVisible({
                     footerTop: () =>
-                        document
-                            .querySelector(FOOTER_SELECTOR)
-                            ?.getBoundingClientRect().top ?? null,
+                        visibleElement(FOOTER_SELECTOR)?.getBoundingClientRect()
+                            .top ?? null,
                     isOverKeptClear: () => isOverKeptClear(button),
                     isScrollingUp,
                     scrollY,

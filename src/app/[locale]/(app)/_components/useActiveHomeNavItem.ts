@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { HOME_SECTIONS, type HomeSectionId } from '~/lib/site/homeSections';
+import { visibleElement } from '~/lib/site/visibleElement';
 
 const ACTIVATION_LINE_VIEWPORT_SHARE = 0.35;
 const SCROLL_IDLE_MS = 160;
@@ -72,7 +73,7 @@ function sectionAtActivationLine(): HomeSectionId | null {
     const line = window.innerHeight * ACTIVATION_LINE_VIEWPORT_SHARE;
     let current: HomeSectionId | null = null;
     for (const section of HOME_SECTIONS) {
-        const element = document.querySelector(
+        const element = visibleElement(
             `#${CSS.escape(section.id)}, [data-home-section="${CSS.escape(section.id)}"]`,
         );
         if (element !== null && element.getBoundingClientRect().top <= line)
