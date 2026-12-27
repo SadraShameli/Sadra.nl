@@ -57,6 +57,27 @@ it('reports a failure from before the page has loaded, once', async () => {
     });
 });
 
+it('sends what it kept once the reports can load after all', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(vi.fn());
+    sdk.init.mockImplementationOnce(() => {
+        throw new Error('the file is gone');
+    });
+    const { reportError, startBrowserReports } = await reports();
+    void startBrowserReports();
+    const [first, second] = [new Error('first'), new Error('second')];
+    reportError(first);
+    await vi.waitFor(() => {
+        expect(console.warn).toHaveBeenCalled();
+    });
+    expect(sdk.captureException).not.toHaveBeenCalled();
+
+    vi.resetModules();
+    reportError(second);
+    await vi.waitFor(() => {
+        expect(sdk.captureException.mock.calls).toEqual([[first], [second]]);
+    });
+});
+
 it('loads the reports for an error that a page caught itself', async () => {
     const { reportError } = await reports();
     const error = new Error('caught');

@@ -1,65 +1,59 @@
+import type * as browserSentry from './browserSentry';
+
+type BrowserSentry = typeof browserSentry;
+
 enum UncaughtType {
     Error = 'auto.browser.global_handlers.onerror',
     Rejection = 'auto.browser.global_handlers.onunhandledrejection',
 }
 
-import type * as browserSentry from './browserSentry';
-
-type BrowserSentry = typeof browserSentry;
-
-interface MissedFailure {
+interface KeptError {
     readonly thrown: unknown;
-    readonly type: UncaughtType;
+    readonly type?: UncaughtType;
 }
 
+const MOST_KEPT = 20;
 const QUIET_WITHIN_MS = 3000;
 
+const kept: KeptError[] = [];
+const listening = new AbortController();
 const sentry: { loading: null | Promise<BrowserSentry> } = { loading: null };
 
 export function reportError(error: unknown): void {
-    void withSentry(({ captureException }) => captureException(error));
+    report({ thrown: error });
 }
 
-export function reportRouterTransition(
+export async function reportRouterTransition(
     ...transition: Parameters<BrowserSentry['captureRouterTransitionStart']>
-): void {
-    void withSentry(({ captureRouterTransitionStart }) =>
-        captureRouterTransitionStart(...transition),
-    );
+): Promise<void> {
+    const sdk = await sentryOrNull();
+    sdk?.captureRouterTransitionStart(...transition);
+    await sendKept();
 }
 
 export async function startBrowserReports(): Promise<void> {
-    const missed: MissedFailure[] = [];
-    const listening = new AbortController();
     const { signal } = listening;
-    const firstFailure = new Promise<void>((resolve) => {
-        const miss = (failure: MissedFailure) => {
-            missed.push(failure);
-            resolve();
-        };
-        window.addEventListener(
-            'error',
-            ({ error, message }: ErrorEvent) =>
-                miss({ thrown: error ?? message, type: UncaughtType.Error }),
-            { signal },
-        );
-        window.addEventListener(
-            'unhandledrejection',
-            ({ reason }) =>
-                miss({ thrown: reason, type: UncaughtType.Rejection }),
-            { signal },
-        );
-    });
-    await Promise.race([firstFailure, quietPage()]);
-    await withSentry(({ captureException }) => {
-        listening.abort();
-        for (const { thrown, type } of missed)
-            captureException(thrown, { mechanism: { handled: false, type } });
-    });
+    window.addEventListener(
+        'error',
+        ({ error, message }: ErrorEvent) =>
+            report({ thrown: error ?? message, type: UncaughtType.Error }),
+        { signal },
+    );
+    window.addEventListener(
+        'unhandledrejection',
+        ({ reason }) =>
+            report({ thrown: reason, type: UncaughtType.Rejection }),
+        { signal },
+    );
+    window.addEventListener('online', () => void sendKept(), { signal });
+    await quietPage();
+    await sendKept();
 }
 
-function loadSentry(): Promise<BrowserSentry> {
-    return (sentry.loading ??= import('./browserSentry'));
+async function openSentry(): Promise<BrowserSentry> {
+    const sdk = await import('./browserSentry');
+    listening.abort();
+    return sdk;
 }
 
 async function quietPage(): Promise<void> {
@@ -74,12 +68,30 @@ async function quietPage(): Promise<void> {
     });
 }
 
-async function withSentry(use: (sdk: BrowserSentry) => unknown): Promise<void> {
-    if (!process.env.NEXT_PUBLIC_SENTRY_DSN) return;
+function report(error: KeptError): void {
+    if (kept.length < MOST_KEPT) kept.push(error);
+    void sendKept();
+}
+
+async function sendKept(): Promise<void> {
+    const sdk = await sentryOrNull();
+    if (sdk === null) return;
+    for (const { thrown, type } of kept.splice(0)) {
+        if (type === undefined) sdk.captureException(thrown);
+        else
+            sdk.captureException(thrown, {
+                mechanism: { handled: false, type },
+            });
+    }
+}
+
+async function sentryOrNull(): Promise<BrowserSentry | null> {
+    if (!process.env.NEXT_PUBLIC_SENTRY_DSN) return null;
     try {
-        use(await loadSentry());
+        return await (sentry.loading ??= openSentry());
     } catch (error) {
         sentry.loading = null;
         console.warn('The error reports could not load:', error);
+        return null;
     }
 }
