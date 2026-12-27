@@ -3,6 +3,9 @@ import { expect, it, vi } from 'vitest';
 
 import { asSseResponse } from '~/lib/accounting/sse';
 
+const after = vi.hoisted(() => vi.fn<(task: Promise<unknown>) => void>());
+
+vi.mock('next/server', () => ({ after }));
 vi.mock('server-only', () => ({}));
 vi.mock('~/lib/observability/logger', () => ({ captureError: vi.fn() }));
 
@@ -53,4 +56,30 @@ it('finishes the run when the browser stops listening', async () => {
             new Promise((resolve) => setTimeout(resolve, 200)),
         ]),
     ).toBe('status saved');
+});
+
+it('lets the server wait for a run that nobody listens to any more', async () => {
+    after.mockClear();
+    const { promise: isPosted, resolve: post } = Promise.withResolvers<null>();
+    async function* run(): AsyncGenerator<string> {
+        yield 'posting';
+        await isPosted;
+        yield 'posted';
+    }
+    const reader = asSseResponse(run()).body?.getReader();
+    const ended = vi.fn<() => void>();
+    const waiting = after.mock.calls[0]?.[0].then(ended);
+    await reader?.read();
+    await reader?.cancel();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(ended).not.toHaveBeenCalled();
+    post(null);
+    await waiting;
+    expect(ended).toHaveBeenCalledOnce();
+});
+
+it('lets the server go on once a run has failed', async () => {
+    after.mockClear();
+    await asSseResponse(failingRun).text();
+    await expect(after.mock.calls[0]?.[0]).resolves.toBeNull();
 });

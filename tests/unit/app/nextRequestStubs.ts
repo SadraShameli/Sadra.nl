@@ -16,3 +16,9 @@ export async function nextServerWithoutConnection(
         connection: vi.fn(() => Promise.resolve()),
     };
 }
+
+export async function nextServerWithoutAfter(
+    importOriginal: () => Promise<typeof NextServer>,
+): Promise<typeof NextServer> {
+    return { ...(await importOriginal()), after: vi.fn() };
+}

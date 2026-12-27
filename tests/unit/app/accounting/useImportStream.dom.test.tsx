@@ -10,6 +10,11 @@ import { asSseResponse } from '~/lib/accounting/sse';
 import { onRefusedLogin } from '~/lib/auth/refusedLogin';
 import { errorText } from '~/lib/i18n/ErrorText';
 
+vi.mock('next/server', async (importOriginal) => {
+    const stubs = await import('~tests/unit/app/nextRequestStubs');
+    return stubs.nextServerWithoutAfter(importOriginal);
+});
+
 interface StageEvent {
     kind: 'done' | 'stage';
 }

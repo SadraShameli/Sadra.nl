@@ -1,11 +1,15 @@
 import 'server-only';
 
+import { after } from 'next/server';
+
 import { explanationOf } from '~/lib/accounting/core/ExplainedError';
 import { captureError } from '~/lib/observability/logger';
 
 export function asSseResponse<T>(source: AsyncIterable<T>): Response {
     const encoder = new TextEncoder();
     const listener = new AbortController();
+    const { promise: ended, resolve: end } = Promise.withResolvers<null>();
+    after(ended);
     const stream = new ReadableStream<Uint8Array>({
         cancel() {
             listener.abort();
@@ -25,6 +29,7 @@ export function asSseResponse<T>(source: AsyncIterable<T>): Response {
                 })}\n\n`;
                 controller.enqueue(encoder.encode(payload));
             } finally {
+                end(null);
                 if (!listener.signal.aborted) controller.close();
             }
         },
