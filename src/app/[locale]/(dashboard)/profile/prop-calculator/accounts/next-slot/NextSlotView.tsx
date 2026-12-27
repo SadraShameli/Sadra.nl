@@ -365,6 +365,7 @@ function hasRanking({ listed, ranked }: NextSlotModel): boolean {
 function listedColumnsOf(
     { format, t }: NextSlotText,
     toolsT: ToolsText['t'],
+    isProvisional: boolean,
 ): DataTableColumn<NextSlotListedRow>[] {
     const figure = (
         id:
@@ -381,6 +382,7 @@ function listedColumnsOf(
                 text={figureOf(row).text}
             />
         ),
+        enableSorting: !isProvisional,
         header: t(`columns.${id}`),
         id,
         meta: { cardPriority, kind: DataTableColumnKind.Number },
@@ -466,7 +468,11 @@ function ListedSection({
             title={t(isRankingShown ? 'listed.others' : 'listed.all')}
         >
             <DataTable
-                columns={listedColumnsOf(text, toolsT)}
+                columns={listedColumnsOf(
+                    text,
+                    toolsT,
+                    model?.isProvisional !== false,
+                )}
                 data={[...(model?.listed ?? [])]}
                 initialSorting={[{ desc: true, id: ListedColumn.MonthlyNet }]}
                 isLoading={model === null}
@@ -696,7 +702,7 @@ function RankedTable({
     const { t: toolsT } = useText('propTools');
     const engineText = useText('propEngine');
     const { ranked } = model;
-    const isLoading = model.isProvisional && ranked.length === 0;
+    const isLoading = model.isProvisional;
     const choiceNotes = [
         model.objectiveChoiceNote,
         model.objectiveFallbackNote,

@@ -36,7 +36,7 @@ function PasswordRule({
     return (
         <li data-met={isMet}>
             <Mark aria-hidden />
-            {label}
+            <span>{label}</span>
             <span className="sr-only"> {t(isMet ? 'met' : 'notMet')}</span>
         </li>
     );

@@ -55,10 +55,11 @@ function TabsContent({
     return (
         <TabsPrimitive.Content
             className={cn(
-                'flex-1 outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=active]:animate-in data-[state=active]:fade-in-0',
+                'flex-1 outline-none data-[state=active]:animate-in data-[state=active]:fade-in-0',
                 className,
             )}
             data-slot="tabs-content"
+            tabIndex={-1}
             {...properties}
         />
     );

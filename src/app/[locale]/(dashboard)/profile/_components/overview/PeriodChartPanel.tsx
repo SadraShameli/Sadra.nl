@@ -10,6 +10,7 @@ import { SegmentedSwitch } from '~/components/dashboard';
 import { latePart } from '~/components/latePart';
 import { Button } from '~/components/ui/button';
 import { ChartEmpty } from '~/components/ui/chart/chart-empty';
+import { ChartsNamed } from '~/components/ui/chart/chart-name';
 import { SkeletonText } from '~/components/ui/skeleton';
 import type { PeriodSummary } from '~/lib/dashboard';
 import type { AppRoute } from '~/lib/i18n/AppRoute';
@@ -84,7 +85,9 @@ export function PeriodChartPanel({
                 {isLoading ? (
                     <ChartSkeleton size={ChartSize.Compact} />
                 ) : hasData ? (
-                    <OverviewChart measure={measure} summary={summary} />
+                    <ChartsNamed aria-label={t(`measures.${measure}`)}>
+                        <OverviewChart measure={measure} summary={summary} />
+                    </ChartsNamed>
                 ) : (
                     <ChartEmpty
                         action={

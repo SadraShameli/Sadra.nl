@@ -19,7 +19,7 @@ import { LEGAL_NAV_ENTRIES } from './navigation/siteNavigation';
 import { EverywhereExcept, OnlyOn } from './RoutePart';
 
 const ROW_LINK_CLASS =
-    'inline-flex min-h-10 items-center focus-camel underline-offset-4 hover:underline';
+    'inline-flex min-h-10 items-center underline-offset-4 hover:underline';
 
 interface FooterYearProperties {
     readonly year: number;
@@ -53,7 +53,7 @@ export default async function Footer() {
                         <div className="flex items-center gap-2">
                             <EverywhereExcept route={routes.contact}>
                                 <BlockableLink
-                                    className="inline-flex h-11 items-center rounded-full selected-pill px-5 text-sm font-semibold focus-camel md:h-10 dark:bg-camel-strong"
+                                    className="inline-flex h-11 items-center rounded-full selected-pill px-5 text-sm font-semibold md:h-10 dark:bg-camel-strong"
                                     href={routes.contact}
                                 >
                                     {t('footer.contactMe')}
@@ -66,7 +66,7 @@ export default async function Footer() {
                                 {socialLinks.map((profile) => (
                                     <BlockableLink
                                         aria-label={profile.title}
-                                        className="inline-flex size-11 items-center justify-center rounded-full text-ink-muted focus-camel transition-colors hover:text-ink md:size-10 [&_svg]:size-4.5"
+                                        className="inline-flex size-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:text-ink md:size-10 [&_svg]:size-4.5"
                                         href={profile.url}
                                         key={profile.url}
                                         rel="noreferrer"

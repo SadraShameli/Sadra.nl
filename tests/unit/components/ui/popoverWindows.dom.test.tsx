@@ -5,7 +5,7 @@ import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
-import { Command, CommandInput } from '~/components/ui/command';
+import { Command, CommandDialog, CommandInput } from '~/components/ui/command';
 import InfoPopover from '~/components/ui/info-popover';
 
 const COMPONENTS = path.join(process.cwd(), 'src', 'components', 'ui');
@@ -52,13 +52,31 @@ it('holds the page still behind an info window, also a short one', () => {
     act(() => root.unmount());
 });
 
+it('names the search field after its window', () => {
+    const container = document.createElement('div');
+    document.body.append(container);
+    const root = createRoot(container);
+    act(() =>
+        root.render(
+            <CommandDialog open title="Add exercise">
+                <CommandInput />
+            </CommandDialog>,
+        ),
+    );
+    const field = document.querySelector<HTMLInputElement>('[cmdk-input]');
+    expect(
+        [...(field?.labels ?? [])].map((label) => label.textContent),
+    ).toEqual(['Add exercise']);
+    act(() => root.unmount());
+});
+
 it('rings the search row while its field has the focus', () => {
     const container = document.createElement('div');
     document.body.append(container);
     const root = createRoot(container);
     act(() =>
         root.render(
-            <Command>
+            <Command label="Search">
                 <CommandInput />
             </Command>,
         ),

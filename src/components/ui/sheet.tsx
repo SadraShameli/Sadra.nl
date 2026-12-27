@@ -5,6 +5,7 @@ import { XIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type * as React from 'react';
 
+import { showFocused } from '~/components/ui/show-focused';
 import { cn } from '~/lib/utilities';
 
 enum SheetSide {
@@ -58,6 +59,7 @@ function SheetContent({
                     className,
                 )}
                 data-slot="sheet-content"
+                onFocus={showFocused}
                 {...properties}
             >
                 {children}

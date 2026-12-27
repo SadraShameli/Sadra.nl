@@ -15,7 +15,7 @@ export function ProjectSiteLink({
     return (
         <BlockableLink
             className={cn(
-                'inline-flex items-center gap-1 rounded-sm text-ink underline decoration-line-hover underline-offset-4 focus-camel hover:decoration-ink',
+                'inline-flex items-center gap-1 rounded-sm text-ink underline decoration-line-hover underline-offset-4 hover:decoration-ink',
                 className,
             )}
             href={url}

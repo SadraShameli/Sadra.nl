@@ -34,7 +34,7 @@ export function HubToolCards() {
                     return (
                         <li key={entry.id}>
                             <IntentLink
-                                className="app-prop-calculator__hub-tool hover:bg-surface-muted flex h-full items-start gap-3 rounded-lg p-2 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                className="app-prop-calculator__hub-tool hover:bg-surface-muted flex h-full items-start gap-3 rounded-lg p-2 transition-colors"
                                 href={hubCardHref(
                                     entry,
                                     lastQuery ?? undefined,

@@ -467,6 +467,48 @@ describe('NextSlotView', () => {
         ).not.toBeNull();
     });
 
+    it('keeps every plan in its place until the last figure is there', () => {
+        const answer = gradedAnswer();
+        const order = () =>
+            [
+                ...container.querySelectorAll(
+                    'table[aria-labelledby="next-slot-listed"] tbody tr > th',
+                ),
+            ].map((plan) => plan.textContent);
+        const sortedColumns = () =>
+            container.querySelectorAll(
+                'table[aria-labelledby="next-slot-listed"] [aria-sort="descending"]',
+            );
+        const phoneSort = () =>
+            container
+                .querySelector(
+                    '[data-slot="data-table-toolbar"] [role="combobox"]',
+                )
+                ?.textContent.trim();
+        const orderAfter = (known: number) => {
+            const answered = new Set<string>();
+            harness.answer.current = (request) => {
+                if (request.kind !== OverviewRequestKind.DocumentedRun)
+                    return answer(request);
+                answered.add(request.planSerial);
+                return answered.size > known ? undefined : answer(request);
+            };
+            act(() => root.unmount());
+            root = createRoot(container);
+            render();
+            return order();
+        };
+        answerEverything();
+        const atFirst = orderAfter(0);
+        expect(atFirst.length).toBeGreaterThan(10);
+        expect(orderAfter(5)).toEqual(atFirst);
+        expect(sortedColumns()).toHaveLength(0);
+        expect(phoneSort()).toBe('Sort by');
+        expect(orderAfter(Infinity)).not.toEqual(atFirst);
+        expect(sortedColumns()).toHaveLength(1);
+        expect(phoneSort()).toBe('Net per month');
+    });
+
     it('ranks nothing while the journal is loading so the scale gate never uses a zero trade count', () => {
         answerEverything();
         verifyEveryFirm();

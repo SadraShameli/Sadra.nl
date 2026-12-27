@@ -20,7 +20,7 @@ import { type ValueScale, valueScaleOf } from './value-scale';
 
 interface TimeLineChartProperties extends Pick<
     ComponentProps<typeof ChartContainer>,
-    'aria-label' | 'className' | 'role' | 'size'
+    'aria-label' | 'className' | 'size'
 > {
     readonly hasZero?: boolean;
     readonly label: string;

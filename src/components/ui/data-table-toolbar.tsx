@@ -219,7 +219,7 @@ export function DataTableToolbar<TData extends RowData>({
 
 function PhoneSort<TData extends RowData>({
     onSort,
-    sort,
+    sort: chosen,
     table,
 }: {
     readonly onSort: (sorting: SortingState) => void;
@@ -227,7 +227,6 @@ function PhoneSort<TData extends RowData>({
     readonly table: DataTableInstance<TData>;
 }) {
     const t = useTranslations('common.table');
-    const isDescending = sort?.desc === true;
     const fields = table
         .getVisibleLeafColumns()
         .filter((column) => column.getCanSort())
@@ -236,6 +235,10 @@ function PhoneSort<TData extends RowData>({
             return name === undefined ? [] : { label: name, value: id };
         });
     if (fields.length === 0) return null;
+    const sort = fields.some(({ value }) => value === chosen?.id)
+        ? chosen
+        : undefined;
+    const isDescending = sort?.desc === true;
     const Arrow = isDescending ? ArrowDown : ArrowUp;
     return (
         <div className="hidden flex-auto items-center gap-2 table-cards:flex">

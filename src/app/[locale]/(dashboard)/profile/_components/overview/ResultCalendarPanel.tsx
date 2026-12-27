@@ -101,7 +101,7 @@ function DayCell({ cell }: { readonly cell: ResultCell }) {
         <Link
             className={cn(
                 className,
-                'relative focus-camel transition-colors hover:border-ink motion-reduce:transition-none',
+                'relative transition-colors hover:border-ink motion-reduce:transition-none',
                 resultR !== null && resultR > 0
                     ? 'border-transparent font-medium text-ink'
                     : 'text-ink',

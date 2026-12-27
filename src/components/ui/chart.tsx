@@ -9,6 +9,7 @@ import {
     ChartHeader,
     ChartXAxisLabel,
 } from '~/components/ui/chart/chart-frame';
+import { ChartNameContext } from '~/components/ui/chart/chart-name';
 import {
     type SeriesLook,
     SeriesPatterns,
@@ -49,9 +50,7 @@ const PLOT_CLASS =
     'relative flex min-h-0 w-full flex-1 justify-center [&_.recharts-cartesian-axis-tick-value]:fill-ink-muted! [&_.recharts-cartesian-grid_line[stroke="#ccc"]]:stroke-line-strong [&_.recharts-curve.recharts-tooltip-cursor]:stroke-line-hover [&_.recharts-layer]:outline-none [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-surface-high [&_.recharts-rectangle.recharts-tooltip-cursor]:stroke-none [&_.recharts-sector]:outline-none [&_.recharts-surface]:overflow-visible [&_.recharts-surface]:outline-none';
 
 type ChartContainerProperties = React.ComponentProps<'div'> & {
-    readonly children: React.ComponentProps<
-        typeof RechartsPrimitive.ResponsiveContainer
-    >['children'];
+    readonly children: React.ReactElement<React.AriaAttributes>;
     readonly config: ChartConfig;
     readonly hasLegend?: boolean;
     readonly size?: ChartSize | undefined;
@@ -60,6 +59,9 @@ type ChartContainerProperties = React.ComponentProps<'div'> & {
 };
 
 export function ChartContainer({
+    'aria-describedby': describedBy,
+    'aria-label': label,
+    'aria-labelledby': labelledBy,
     children,
     className,
     config,
@@ -74,6 +76,9 @@ export function ChartContainer({
         () => ({ config, patternPrefix }),
         [config, patternPrefix],
     );
+    const panelName = React.use(ChartNameContext);
+    const ownName = { 'aria-label': label, 'aria-labelledby': labelledBy };
+    const hasOwnName = label !== undefined || labelledBy !== undefined;
     const named = Object.entries(config).filter(
         ([, series]) => series.isOutsideLegend !== true,
     );
@@ -119,7 +124,10 @@ export function ChartContainer({
                         minWidth={0}
                         width="100%"
                     >
-                        {children}
+                        {React.cloneElement(children, {
+                            ...(hasOwnName ? ownName : panelName),
+                            'aria-describedby': describedBy,
+                        })}
                     </RechartsPrimitive.ResponsiveContainer>
                 </div>
                 <ChartXAxisLabel>{xAxisLabel}</ChartXAxisLabel>

@@ -3,6 +3,7 @@
 import * as PopoverPrimitive from '@radix-ui/react-popover';
 import type * as React from 'react';
 
+import { showFocused } from '~/components/ui/show-focused';
 import { useClosedOnLeave } from '~/components/ui/use-closed-on-leave';
 import { useDoesMediaMatch } from '~/components/useDoesMediaMatch';
 import { cn } from '~/lib/utilities';
@@ -54,6 +55,7 @@ function PopoverContent({
                 )}
                 collisionPadding={collisionPadding ?? pageGutter}
                 data-slot="popover-content"
+                onFocus={showFocused}
                 sideOffset={sideOffset}
                 {...properties}
             />

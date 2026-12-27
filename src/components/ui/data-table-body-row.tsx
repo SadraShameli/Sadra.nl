@@ -192,7 +192,7 @@ export function DataTableBodyRow<TData extends RowData>({
                             <div className={cellTextClassOf(columnDef, value)}>
                                 {isLead && onOpen !== undefined ? (
                                     <button
-                                        className="cursor-pointer rounded-sm text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                        className="cursor-pointer rounded-sm text-left"
                                         data-row-open
                                         onClick={() => onOpen(row.original)}
                                         type="button"

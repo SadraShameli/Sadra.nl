@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import type * as React from 'react';
 
 import { Button } from '~/components/ui/button';
+import { showFocused } from '~/components/ui/show-focused';
 import { useClosedOnLeave } from '~/components/ui/use-closed-on-leave';
 import { useReturnFocus } from '~/components/ui/use-return-focus';
 import { WINDOW_BUTTONS_CLASS } from '~/components/ui/window-buttons';
@@ -55,6 +56,7 @@ function DialogContent({
                     className,
                 )}
                 data-slot="dialog-content"
+                onFocus={showFocused}
                 {...properties}
             >
                 {children}

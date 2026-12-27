@@ -368,6 +368,9 @@ export default function ReadingSection() {
                             {isChartNear ? (
                                 <Suspense fallback={<ReadingPlot />}>
                                     <TimeLineChart
+                                        aria-label={sensorText.nameOf(
+                                            reading.sensor.name,
+                                        )}
                                         className={cn(
                                             'app-reading__chart w-auto',
                                             CHART_CLASS,

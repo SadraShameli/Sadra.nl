@@ -26,8 +26,7 @@ const ROW_CLASS = 'grid grid-cols-6 gap-1';
 const CELL_CLASS =
     'flex h-full min-h-16 min-w-0 flex-col gap-0.5 rounded-sm border p-1 text-xs md:min-h-26 md:rounded-lg md:p-2.5';
 
-const LINK_CLASS =
-    'group rounded-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 md:rounded-lg';
+const LINK_CLASS = 'group rounded-sm md:rounded-lg';
 
 const RESULT_CLASS =
     'text-xs font-medium text-ink tabular-nums md:mt-1 md:text-lg/6 md:font-semibold';
@@ -255,7 +254,7 @@ function WeekTotal({
             {weekend.map((cell) => (
                 <DayLink
                     cell={cell}
-                    className="rounded-sm text-muted-foreground underline underline-offset-2 outline-none before:absolute before:-inset-1 hover:text-ink focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    className="rounded-sm text-muted-foreground underline underline-offset-2 before:absolute before:-inset-1 hover:text-ink"
                     key={cell.date}
                 >
                     {format.weekday(dayOfWeek(`${cell.date}T12:00:00Z`))}{' '}

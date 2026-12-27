@@ -45,7 +45,7 @@ function NavigationMenuItem(
 }
 
 const NAVIGATION_MENU_ITEM_CLASS =
-    'relative inline-flex items-center gap-1 rounded-full px-3.5 py-2.5 text-[15px] leading-[1.2] font-medium whitespace-nowrap text-ink-nav focus-camel transition-colors hover:text-ink';
+    'relative inline-flex items-center gap-1 rounded-full px-3.5 py-2.5 text-[15px] leading-[1.2] font-medium whitespace-nowrap text-ink-nav transition-colors hover:text-ink';
 
 const NavigationMenuLink = React.forwardRef<
     React.ComponentRef<typeof NavigationMenuPrimitive.Link>,

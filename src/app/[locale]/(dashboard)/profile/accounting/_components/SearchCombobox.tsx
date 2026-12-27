@@ -96,7 +96,10 @@ export function SearchCombobox<TOption extends SearchComboboxOption>({
                 aria-label={label ?? placeholder}
                 className="w-(--radix-popover-trigger-width) min-w-72 p-0"
             >
-                <Command {...(chosen && { defaultValue: chosen.label })}>
+                <Command
+                    label={searchText}
+                    {...(chosen && { defaultValue: chosen.label })}
+                >
                     <CommandInput placeholder={searchText} />
                     <CommandList>
                         <CommandEmpty>{emptyText}</CommandEmpty>

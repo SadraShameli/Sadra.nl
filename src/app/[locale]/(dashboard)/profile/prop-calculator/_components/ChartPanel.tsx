@@ -6,6 +6,7 @@ import { PendingSentence } from '~/app/[locale]/(dashboard)/profile/prop-calcula
 import { ChartSize } from '~/components/ChartSkeleton';
 import { latePart } from '~/components/latePart';
 import { NearViewport } from '~/components/NearViewport';
+import { ChartsNamed } from '~/components/ui/chart/chart-name';
 import { useText } from '~/lib/i18n/useText';
 import type { SimOutputs } from '~/lib/prop-calculator';
 import { ToolSectionId } from '~/lib/site/toolSectionIds';
@@ -145,9 +146,11 @@ export default function ChartPanel({
                 idleAfterMs={PRINT_READY_AFTER_MS}
                 margin={NEAR_PX}
             >
-                {result === null
-                    ? placeholder
-                    : chartOf(chartType, result, evalDayCap, totalTrials)}
+                <ChartsNamed aria-label={t(`chart.selector.${chartType}`)}>
+                    {result === null
+                        ? placeholder
+                        : chartOf(chartType, result, evalDayCap, totalTrials)}
+                </ChartsNamed>
             </NearViewport>
             <ChartPercentiles
                 accountSize={accountSize}

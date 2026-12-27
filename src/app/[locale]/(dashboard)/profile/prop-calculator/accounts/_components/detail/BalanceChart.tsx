@@ -36,7 +36,6 @@ export function BalanceChart({
                     : undefined
             }
             points={chartPoints}
-            role="group"
             size={ChartSize.Compact}
             tickTextOf={(scale) => currencyTicks(format, scale)}
             valueText={(value) => format.currency(value, 2)}

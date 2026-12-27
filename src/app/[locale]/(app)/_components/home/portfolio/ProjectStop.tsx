@@ -93,7 +93,7 @@ export function ProjectStop({
                             >
                                 {section === undefined ? null : (
                                     <HomeSectionLink
-                                        className="inline-flex min-h-10 items-center rounded-sm text-base text-ink underline decoration-line-hover underline-offset-4 focus-camel hover:decoration-ink"
+                                        className="inline-flex min-h-10 items-center rounded-sm text-base text-ink underline decoration-line-hover underline-offset-4 hover:decoration-ink"
                                         section={section}
                                     >
                                         {t('lookInside')}

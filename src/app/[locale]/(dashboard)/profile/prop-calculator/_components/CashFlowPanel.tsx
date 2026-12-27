@@ -5,6 +5,7 @@ import {
     lazy,
     type ReactNode,
     Suspense,
+    useId,
     useState,
 } from 'react';
 
@@ -16,6 +17,7 @@ import { PanelSubheading } from '~/components/PanelSubheading';
 import { StatStrip } from '~/components/StatStrip';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { ToolPanel } from '~/components/ToolPanel';
+import { ChartsNamed } from '~/components/ui/chart/chart-name';
 import { Field, FieldTitle } from '~/components/ui/field';
 import { useText } from '~/lib/i18n/useText';
 import { type SimInputs, TRADING_DAYS_PER_YEAR } from '~/lib/prop-calculator';
@@ -102,6 +104,8 @@ export default function CashFlowPanel({
     const pagesText = useText('propToolPages');
     const engineText = useText('propEngine');
     const chartText = useText('propToolPages.chart');
+    const paybackTitleId = useId();
+    const breakEvenTitleId = useId();
     const {
         commissionPerRoundTrip,
         dayStop,
@@ -366,28 +370,38 @@ export default function CashFlowPanel({
                     </CashFlowPlot>
                     <div className="grid gap-6 md:grid-cols-2">
                         <div className="flex min-w-0 flex-col gap-2">
-                            <PanelSubheading as="h4">
+                            <PanelSubheading as="h4" id={paybackTitleId}>
                                 {t('cashFlow.spendVsPayout')}
                             </PanelSubheading>
                             <CashFlowPlot
                                 xAxisLabel={chartText.t('axis.months')}
                             >
                                 {result && (
-                                    <CashFlowPaybackChartView result={result} />
+                                    <ChartsNamed
+                                        aria-labelledby={paybackTitleId}
+                                    >
+                                        <CashFlowPaybackChartView
+                                            result={result}
+                                        />
+                                    </ChartsNamed>
                                 )}
                             </CashFlowPlot>
                         </div>
                         <div className="flex min-w-0 flex-col gap-2">
-                            <PanelSubheading as="h4">
+                            <PanelSubheading as="h4" id={breakEvenTitleId}>
                                 {t('cashFlow.breakEvenDistribution')}
                             </PanelSubheading>
                             <CashFlowPlot
                                 xAxisLabel={chartText.t('axis.breakEvenMonth')}
                             >
                                 {result && (
-                                    <BreakevenMonthHistogramView
-                                        result={result}
-                                    />
+                                    <ChartsNamed
+                                        aria-labelledby={breakEvenTitleId}
+                                    >
+                                        <BreakevenMonthHistogramView
+                                            result={result}
+                                        />
+                                    </ChartsNamed>
                                 )}
                             </CashFlowPlot>
                         </div>

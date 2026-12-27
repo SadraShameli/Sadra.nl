@@ -167,7 +167,7 @@ export function DataTableHead<TData extends RowData>({
             {header.isPlaceholder ? null : isSortable ? (
                 <button
                     className={cn(
-                        '-mx-2 inline-flex min-h-7 items-center gap-1.5 rounded-md px-2 py-0.5 transition-colors hover:bg-surface-high hover:text-ink focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                        '-mx-2 inline-flex min-h-7 items-center gap-1.5 rounded-md px-2 py-0.5 transition-colors hover:bg-surface-high hover:text-ink focus-visible:-outline-offset-2!',
                         headingClass,
                         sorted !== false && 'text-ink',
                         align === DataTableAlign.End

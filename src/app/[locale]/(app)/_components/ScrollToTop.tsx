@@ -65,7 +65,7 @@ export default function ScrollToTop() {
                 'btn-transition ease-in-out hover:scale-110',
                 isVisible
                     ? 'translate-y-0 opacity-100'
-                    : 'pointer-events-none translate-y-3 opacity-0',
+                    : 'invisible translate-y-3 opacity-0',
             )}
             data-state={isVisible ? 'visible' : 'hidden'}
             onClick={() => window.scrollTo({ behavior: 'smooth', top: 0 })}

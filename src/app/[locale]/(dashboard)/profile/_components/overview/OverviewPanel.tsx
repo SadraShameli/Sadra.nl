@@ -28,7 +28,7 @@ export function OverviewPanel({
                     title
                 ) : (
                     <Link
-                        className="group/title relative inline-flex items-center gap-1 rounded-sm focus-camel max-md:before:absolute max-md:before:-inset-x-1 max-md:before:-inset-y-2"
+                        className="group/title relative inline-flex items-center gap-1 rounded-sm max-md:before:absolute max-md:before:-inset-x-1 max-md:before:-inset-y-2"
                         href={href}
                     >
                         {title}

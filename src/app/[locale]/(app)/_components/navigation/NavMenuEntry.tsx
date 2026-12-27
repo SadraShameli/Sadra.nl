@@ -56,7 +56,7 @@ export function NavMenuEntry({ entry }: { readonly entry: NavEntry }) {
                 id={paneId}
             >
                 <BlockableLink
-                    className="inline-block rounded-sm font-serif text-2xl/tight text-ink focus-camel"
+                    className="inline-block rounded-sm font-serif text-2xl/tight text-ink"
                     href={entry.href}
                 >
                     {t(entry.labelKey)}
@@ -68,7 +68,7 @@ export function NavMenuEntry({ entry }: { readonly entry: NavEntry }) {
                     {entry.links.map((page) => (
                         <li key={page.labelKey}>
                             <BlockableLink
-                                className="inline-block rounded-sm py-0.5 text-sm text-ink-soft underline-offset-4 focus-camel hover:text-ink hover:underline"
+                                className="inline-block rounded-sm py-0.5 text-sm text-ink-soft underline-offset-4 hover:text-ink hover:underline"
                                 href={page.href}
                             >
                                 {t(page.labelKey)}

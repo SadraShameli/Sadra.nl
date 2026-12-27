@@ -417,7 +417,7 @@ function PlanRow({
                 )}
                 <TableCell>
                     <Link
-                        className="font-medium wrap-anywhere text-ink focus-camel after:absolute after:inset-0"
+                        className="font-medium wrap-anywhere text-ink after:absolute after:inset-0"
                         href={href}
                     >
                         <bdi>{plan.name}</bdi>

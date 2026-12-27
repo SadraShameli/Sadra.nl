@@ -295,8 +295,7 @@
         }
 
         .photo-strip__row:focus-visible {
-            outline: 2px solid var(--camel);
-            outline-offset: -2px;
+            outline-offset: -2px !important;
         }
     }
 
@@ -717,6 +716,15 @@
 
         .section-rail__link:is(:hover, :focus-visible) .section-rail__tick {
             width: 1.25rem;
+        }
+
+        .section-rail__link:focus-visible {
+            outline: none !important;
+        }
+
+        .section-rail__link:focus-visible .section-rail__label {
+            outline: 2px solid var(--ring);
+            outline-offset: 2px;
         }
 
         body[data-scroll-locked] .section-rail__list {

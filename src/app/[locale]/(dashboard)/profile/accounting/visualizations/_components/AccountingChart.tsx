@@ -222,11 +222,9 @@ export function AccountingChart<T extends AccountingChartPeriod>({
             ) : (
                 <ChartContainer
                     aria-describedby={descriptionId}
-                    aria-labelledby={headingId}
                     config={config}
                     data-chart-type={style}
                     hasLegend={false}
-                    role="group"
                     size={size}
                 >
                     <ComposedChart

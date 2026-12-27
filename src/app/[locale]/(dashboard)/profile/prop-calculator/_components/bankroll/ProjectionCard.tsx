@@ -1,6 +1,6 @@
 'use client';
 
-import { lazy, Suspense, useCallback } from 'react';
+import { lazy, Suspense, useCallback, useId } from 'react';
 
 import { PlotPlaceholder } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/charts/PlotPlaceholder';
 import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
@@ -9,6 +9,7 @@ import { ToolsResponseKind } from '~/app/[locale]/(dashboard)/profile/prop-calcu
 import { latePart } from '~/components/latePart';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { StatStrip, type StatStripItem } from '~/components/StatStrip';
+import { ChartsNamed } from '~/components/ui/chart/chart-name';
 import {
     DataTable,
     DataTableCardPriority,
@@ -229,22 +230,25 @@ function MonthEndBands({
 }) {
     const { t } = useText('propToolPages.bankroll.projection');
     const chartText = useText('propToolPages.chart');
+    const titleId = useId();
     if (monthEnds?.length === 0) return null;
     const placeholder = (
         <PlotPlaceholder xAxisLabel={chartText.t('axis.months')} />
     );
     return (
         <div className="flex flex-col gap-3">
-            <PanelSubheading>{t('monthEnds')}</PanelSubheading>
+            <PanelSubheading id={titleId}>{t('monthEnds')}</PanelSubheading>
             {monthEnds === null ? (
                 placeholder
             ) : (
                 <>
                     <Suspense fallback={placeholder}>
-                        <MonthEndChart
-                            bankroll={bankroll ?? 0}
-                            monthEnds={monthEnds}
-                        />
+                        <ChartsNamed aria-labelledby={titleId}>
+                            <MonthEndChart
+                                bankroll={bankroll ?? 0}
+                                monthEnds={monthEnds}
+                            />
+                        </ChartsNamed>
                     </Suspense>
                     <FoldedFields label={t('showTable')}>
                         <p className="m-0 pb-3 text-sm text-ink-muted md:hidden">
