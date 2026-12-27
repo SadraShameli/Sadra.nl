@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { expect, it, vi } from 'vitest';
 
 vi.mock('~/environment', () => ({}));
@@ -20,14 +21,17 @@ it('never sends the query of a page address as referrer', async () => {
     ]);
 });
 
-it('keeps disk writes out of the read-only AOT filesystem', async () => {
+it('keeps optimised images beside the executable and all else out of the read-only AOT filesystem', async () => {
     vi.stubEnv('SITE_AOT', '1');
     vi.resetModules();
     try {
         const { default: config } = await import('../../next.config.js');
         expect(config.output).toBe('standalone');
         expect(config.cacheComponents).toBe(true);
-        expect(config.images?.maximumDiskCacheSize).toBe(0);
+        expect(config.cacheHandler).toBe(
+            path.resolve('src/server/ImageCache.ts'),
+        );
+        expect(config.images?.customCacheHandler).toBe(true);
         expect(config.experimental?.isrFlushToDisk).toBe(false);
     } finally {
         vi.unstubAllEnvs();

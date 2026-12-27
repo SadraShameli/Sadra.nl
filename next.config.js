@@ -1,5 +1,6 @@
 import { withSentryConfig } from '@sentry/nextjs/config';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { fileURLToPath } from 'node:url';
 
 import { developmentHosts } from './src/developmentHosts.js';
 import './src/environment.js';
@@ -48,7 +49,9 @@ const securityHeaders = [
 */
 const config = {
     ...(isAotBuild && {
-        images: { maximumDiskCacheSize: 0 },
+        cacheHandler: fileURLToPath(
+            new URL('src/server/ImageCache.ts', import.meta.url),
+        ),
         output: 'standalone',
     }),
     allowedDevOrigins: isProduction ? undefined : developmentHosts(),
@@ -65,6 +68,10 @@ const config = {
     },
     async headers() {
         return [{ headers: securityHeaders, source: '/:path*' }];
+    },
+    images: {
+        customCacheHandler: isAotBuild,
+        formats: ['image/avif', 'image/webp'],
     },
     logging: isProduction ? undefined : { browserToTerminal: true },
     partialPrefetching: true,

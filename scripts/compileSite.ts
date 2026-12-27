@@ -33,6 +33,8 @@ const initialisation: BunPlugin = {
     },
 };
 
+const IMAGE_CACHE = 'src/server/ImageCache.ts';
+
 async function stage(source: string, destination = source) {
     await cp(path.join(project, source), path.join(staging, destination), {
         recursive: true,
@@ -47,6 +49,7 @@ try {
     await stage('.next/static');
     await stage('public');
     await stage('src/assets/images/sadra-portrait.jpg');
+    await stage(IMAGE_CACHE);
     await stage('scripts/prepareRuntime.ts', 'prepareRuntime.ts');
     await symlink(
         path.join(project, 'node_modules'),
@@ -75,6 +78,7 @@ try {
         },
         entrypoints: [
             './launch.mjs',
+            `./${IMAGE_CACHE}`,
             ...chunks.scanSync({ dot: true }),
             ...fonts.scanSync({ followSymlinks: true }),
         ],

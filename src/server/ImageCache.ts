@@ -1,0 +1,86 @@
+import FileSystemCache from 'next/dist/server/lib/incremental-cache/file-system-cache';
+import { randomUUID } from 'node:crypto';
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { deserialize, serialize } from 'node:v8';
+import { z } from 'zod';
+
+type Found = Awaited<ReturnType<FileSystemCache['get']>>;
+type Image = Extract<
+    NonNullable<Found>['value'],
+    { readonly upstreamEtag: string }
+>;
+type Reading = Parameters<FileSystemCache['get']>;
+type Writing = Parameters<FileSystemCache['set']>;
+
+const IMAGE_KIND = 'IMAGE';
+
+const storedImageSchema = z.object({
+    buffer: z
+        .instanceof(Uint8Array)
+        .transform((bytes) =>
+            Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength),
+        ),
+    etag: z.string(),
+    extension: z.string(),
+    lastModified: z.number(),
+    revalidate: z.number().optional(),
+    upstreamEtag: z.string(),
+});
+
+export default class ImageCache extends FileSystemCache {
+    override get(...[key, context]: Reading): Promise<Found> {
+        const kind: string = context.kind;
+        return kind === IMAGE_KIND ? readImage(key) : super.get(key, context);
+    }
+
+    override set(...[key, value, context]: Writing): Promise<void> {
+        return isImage(value)
+            ? writeImage(key, value)
+            : super.set(key, value, context);
+    }
+}
+
+function imagePath(key: string): string {
+    return path.join(path.dirname(process.execPath), 'image-cache', key);
+}
+
+function isImage(value: unknown): value is Image {
+    return (
+        typeof value === 'object' &&
+        value !== null &&
+        'kind' in value &&
+        value.kind === IMAGE_KIND
+    );
+}
+
+async function readImage(key: string): Promise<Found> {
+    const stored: unknown = deserialize(await readFile(imagePath(key)));
+    const { lastModified, ...image } = storedImageSchema.parse(stored);
+    const value: unknown = { ...image, kind: IMAGE_KIND };
+    return isImage(value) ? { lastModified, value } : null;
+}
+
+async function writeImage(key: string, image: Image): Promise<void> {
+    const { buffer, etag, extension, revalidate, upstreamEtag } = image;
+    const target = imagePath(key);
+    const unfinished = `${target}.${randomUUID()}`;
+    await mkdir(path.dirname(target), { recursive: true });
+    try {
+        await writeFile(
+            unfinished,
+            serialize({
+                buffer,
+                etag,
+                extension,
+                lastModified: Date.now(),
+                revalidate,
+                upstreamEtag,
+            }),
+        );
+        await rename(unfinished, target);
+    } catch (error) {
+        await rm(unfinished, { force: true });
+        throw error;
+    }
+}

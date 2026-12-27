@@ -38,6 +38,7 @@ ENV NODE_ENV=production \
 COPY --link --from=build /app/drizzle ./drizzle
 COPY --link --from=build /app/dist/migrate.js ./migrate.js
 COPY --link --from=build /app/.next/site ./site
+RUN install --directory --owner=bun --group=bun image-cache
 USER bun
 EXPOSE 3000
 HEALTHCHECK --interval=15m --timeout=5s --start-period=5m --start-interval=2s --retries=3 \
