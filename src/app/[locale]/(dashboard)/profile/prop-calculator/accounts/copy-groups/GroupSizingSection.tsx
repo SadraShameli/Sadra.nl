@@ -15,6 +15,7 @@ import {
 import { DisclosureTrigger } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/DisclosureTrigger';
 import { EnterBalancesButton } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/EnterBalancesButton';
 import { InfoNote } from '~/components/InfoNote';
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { MissingValue } from '~/components/MissingValue';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { knownCaption, StatStrip } from '~/components/StatStrip';
@@ -92,35 +93,33 @@ export function GroupSizingSection({
 export function PendingGroupSizing() {
     const { t } = useText('propAccountPages.copyGroups');
     return (
-        <div
-            aria-busy="true"
-            aria-label={t('sizing.loading')}
-            className="flex flex-col gap-4"
-            role="status"
-        >
-            <StatStrip
-                isLoading
-                items={[
-                    {
-                        caption: '',
-                        id: 'size',
-                        info: '',
-                        label: t('sizing.groupSize'),
-                        value: null,
-                    },
-                    {
-                        ...knownCaption(t('sizing.allAccounts')),
-                        id: 'exposure',
-                        info: '',
-                        label: t('sizing.maxDailyLoss'),
-                        value: null,
-                    },
-                ]}
-            />
-            <div className={LAST_ROW_CLASS}>
-                <SkeletonText className="w-40" />
+        <>
+            <LoadingStatus>{t('sizing.loading')}</LoadingStatus>
+            <div aria-busy="true" className="flex flex-col gap-4">
+                <StatStrip
+                    isLoading
+                    items={[
+                        {
+                            caption: '',
+                            id: 'size',
+                            info: '',
+                            label: t('sizing.groupSize'),
+                            value: null,
+                        },
+                        {
+                            ...knownCaption(t('sizing.allAccounts')),
+                            id: 'exposure',
+                            info: '',
+                            label: t('sizing.maxDailyLoss'),
+                            value: null,
+                        },
+                    ]}
+                />
+                <div className={LAST_ROW_CLASS}>
+                    <SkeletonText className="w-40" />
+                </div>
             </div>
-        </div>
+        </>
     );
 }
 

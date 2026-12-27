@@ -11,6 +11,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useState } from 'react';
 
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { PagePending, useIsPagePending } from '~/components/pagePending';
 
 export { useIsPagePending } from '~/components/pagePending';
@@ -33,9 +34,7 @@ function HeldPage({ children }: { readonly children: ReactNode }) {
         <QueryClientProvider client={held}>
             <IsRestoringProvider value>
                 <PagePending value>
-                    <span className="sr-only" role="status">
-                        {t('loading')}
-                    </span>
+                    <LoadingStatus>{t('loading')}</LoadingStatus>
                     <div
                         aria-busy="true"
                         className="contents"

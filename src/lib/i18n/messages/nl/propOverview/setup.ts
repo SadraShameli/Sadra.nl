@@ -11,7 +11,6 @@ export const dutchPropOverviewSetupMessages: Translated<
         'firm-rules-verified': 'Regels controleren',
         'stages-captured': 'Saldo’s invullen',
     },
-    counting: 'Stappen controleren',
     detail: {
         budgetMissing:
             'Voeg een storting toe of vul een bankroll in je regelboek in.',

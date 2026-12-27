@@ -34,6 +34,7 @@ import {
 } from '~/components/FormFields';
 import { InfoNote } from '~/components/InfoNote';
 import { type LoadedQuery, LoadNotice } from '~/components/LoadedContent';
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { TypedNumberInput } from '~/components/TypedNumberInput';
 import { Button } from '~/components/ui/button';
 import {
@@ -556,13 +557,12 @@ function BacktestPreview({
     const days = String(BACKTEST_LOOKBACK_DAYS);
     if (query.isFetching && !query.data) {
         return (
-            <InfoNote
-                aria-busy
-                aria-label={t('checking', { days })}
-                role="status"
-            >
-                <SkeletonText className="w-64" />
-            </InfoNote>
+            <>
+                <LoadingStatus>{t('checking', { days })}</LoadingStatus>
+                <InfoNote aria-busy>
+                    <SkeletonText className="w-64" />
+                </InfoNote>
+            </>
         );
     }
     if (!query.data) {

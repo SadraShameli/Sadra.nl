@@ -156,6 +156,7 @@ const harness = vi.hoisted(() => {
     };
 });
 
+vi.mock('~/components/LoadingStatus', () => import('~tests/stubs/loadingStatus'));
 vi.mock(
     '~/components/PageTabs',
     () => import('~tests/stubs/openPageTabs'),

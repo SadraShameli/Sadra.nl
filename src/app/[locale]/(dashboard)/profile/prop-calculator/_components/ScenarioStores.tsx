@@ -16,6 +16,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
 
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { RetryFailedLoads } from '~/components/RetryFailedLoads';
 import {
@@ -566,14 +567,14 @@ function ScenarioStoreError({
 function ScenarioStoreLoading() {
     const t = useTranslations('propTools.savedScenarios');
     return (
-        <div aria-busy="true" className="flex flex-col gap-2">
-            <span className="sr-only" role="status">
-                {t('loading')}
-            </span>
-            {SCENARIO_SKELETON_ROWS.map((row) => (
-                <Skeleton className="h-8 w-full" key={row} />
-            ))}
-        </div>
+        <>
+            <LoadingStatus>{t('loading')}</LoadingStatus>
+            <div aria-busy="true" className="flex flex-col gap-2">
+                {SCENARIO_SKELETON_ROWS.map((row) => (
+                    <Skeleton className="h-8 w-full" key={row} />
+                ))}
+            </div>
+        </>
     );
 }
 

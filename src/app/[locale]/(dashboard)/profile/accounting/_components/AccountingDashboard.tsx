@@ -18,6 +18,7 @@ import type { UnreadImport } from '~/lib/accounting/runs/unreadImport';
 import { ChartSkeleton } from '~/components/ChartSkeleton';
 import { latePart } from '~/components/latePart';
 import { LoadNotice } from '~/components/LoadedContent';
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { BlockableLink, useHoldUnsaved } from '~/components/NavigationBlocker';
 import { PanelErrorBoundary } from '~/components/PanelErrorBoundary';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
@@ -366,18 +367,20 @@ export function AccountingDashboard() {
                                 {t('startDate')}
                             </FieldLabel>
                             {isStartDateResolving ? (
-                                <div
-                                    aria-busy="true"
-                                    className={cn(
-                                        FIELD_SURFACE_CLASS,
-                                        'flex h-10 items-center px-3 md:h-9',
-                                    )}
-                                >
-                                    <SkeletonText />
-                                    <span className="sr-only" role="status">
+                                <>
+                                    <LoadingStatus>
                                         {t('resolvingStart')}
-                                    </span>
-                                </div>
+                                    </LoadingStatus>
+                                    <div
+                                        aria-busy="true"
+                                        className={cn(
+                                            FIELD_SURFACE_CLASS,
+                                            'flex h-10 items-center px-3 md:h-9',
+                                        )}
+                                    >
+                                        <SkeletonText />
+                                    </div>
+                                </>
                             ) : (
                                 <IsoDatePicker
                                     aria-describedby={startDateNoteId}

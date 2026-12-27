@@ -83,6 +83,7 @@ const scenarioApi = vi.hoisted(() => ({
     },
 }));
 
+vi.mock('~/components/LoadingStatus', () => import('~tests/stubs/loadingStatus'));
 vi.mock('~/lib/auth/useSession', () => ({
     useSession: () =>
         useSyncExternalStore(harness.subscribe, () => harness.store.session),

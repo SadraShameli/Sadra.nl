@@ -101,14 +101,9 @@ function SetupCount({ model }: { readonly model: SetupChecklistCardModel }) {
 }
 
 function SetupProgress({ model }: { readonly model: SetupChecklistCardModel }) {
-    const isPending = useIsPagePending();
-    const { t } = useText('propOverview');
-    if (isPending) {
+    if (useIsPagePending()) {
         return (
             <div aria-busy="true" className="flex flex-col gap-2">
-                <span className="sr-only" role="status">
-                    {t('setup.counting')}
-                </span>
                 <Skeleton aria-hidden className="h-4 w-28" />
                 <Skeleton aria-hidden className="h-1.5 w-full" />
             </div>

@@ -2,18 +2,18 @@
 
 import { useTranslations } from 'next-intl';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
+
+import { LoadingStatus } from '~/components/LoadingStatus';
 
 import { pageLeave } from './pageLeave';
 
-const SAID_AFTER_MS = 700;
 const LONGEST_WAIT_MS = 15_000;
 
 export function LeavingPage() {
     const t = useTranslations('common.status');
     const place = `${usePathname()}?${useSearchParams().toString()}`;
     const isLeaving = useSyncExternalStore(subscribe, isOnTheWay, stays);
-    const [isLong, setIsLong] = useState(false);
 
     useEffect(() => pageLeave.set(false), [place]);
 
@@ -41,20 +41,15 @@ export function LeavingPage() {
         if (!isLeaving) return undefined;
         const { dataset } = document.documentElement;
         dataset.leaving = '';
-        const said = setTimeout(() => setIsLong(true), SAID_AFTER_MS);
         const stopped = setTimeout(() => pageLeave.set(false), LONGEST_WAIT_MS);
         return () => {
             delete dataset.leaving;
-            clearTimeout(said);
             clearTimeout(stopped);
-            setIsLong(false);
         };
     }, [isLeaving]);
 
     return (
-        <span className="sr-only" role="status">
-            {isLong ? t('loading') : ''}
-        </span>
+        <LoadingStatus isWaiting={isLeaving}>{t('loading')}</LoadingStatus>
     );
 }
 

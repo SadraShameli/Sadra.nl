@@ -54,6 +54,7 @@ const backend = vi.hoisted(() => {
     };
 });
 
+vi.mock('~/components/LoadingStatus', () => import('~tests/stubs/loadingStatus'));
 vi.mock('~/trpc/react', async () => {
     const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const invalidate = { invalidate: vi.fn() };
@@ -439,12 +440,10 @@ describe('the rules manager rows', () => {
             root.render(<RulesManager />);
         });
         chooseRowAction('amazon', 'Edit');
-        const status = dialogTitled('Edit rule').querySelector(
-            ':scope [role="status"][aria-busy="true"]',
-        );
-        expect(status?.getAttribute('aria-label')).toBe(
-            'Checking the last 90 days',
-        );
+        const status =
+            dialogTitled('Edit rule').querySelector('[role="status"]');
+        expect(status?.textContent).toBe('Checking the last 90 days');
+        expect(status?.closest('[aria-busy="true"]')).toBeNull();
     });
 
     it('asks before deleting a bank account', () => {

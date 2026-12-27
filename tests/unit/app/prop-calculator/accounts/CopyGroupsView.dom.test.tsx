@@ -166,6 +166,7 @@ const harness = await vi.hoisted(async () => {
     };
 });
 
+vi.mock('~/components/LoadingStatus', () => import('~tests/stubs/loadingStatus'));
 vi.mock('next/navigation', () => ({
     usePathname: () => '/profile/prop-calculator/accounts/copy-groups',
     useRouter: () => ({ replace: vi.fn() }),
@@ -1581,9 +1582,10 @@ describe('CopyGroupsView', () => {
             render();
             const status =
                 groupSection('Main copy').querySelector('[role="status"]');
-            expect(status?.getAttribute('aria-label')).toBe(
+            expect(status?.textContent).toBe(
                 'The size of the group is still loading.',
             );
+            expect(status?.closest('[aria-busy="true"]')).toBeNull();
 
             harness.queries.set('rulebook.get', {
                 data: undefined,

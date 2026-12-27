@@ -14,6 +14,7 @@ import type { TextContext } from '~/lib/i18n/Translator';
 
 import { FormDialog } from '~/components/FormDialog';
 import { FormSelectField } from '~/components/FormFields';
+import { LoadingStatus } from '~/components/LoadingStatus';
 import {
     deleteRowAction,
     downloadRowAction,
@@ -265,9 +266,7 @@ function PendingDocuments() {
     const { t } = useText('resume');
     return (
         <>
-            <span className="sr-only" role="status">
-                {t('documents.loading')}
-            </span>
+            <LoadingStatus>{t('documents.loading')}</LoadingStatus>
             <ItemGroup aria-busy="true">
                 {PENDING_TITLE_WIDTHS.map((width, index) => (
                     <Fragment key={width}>
