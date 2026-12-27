@@ -1,11 +1,12 @@
 'use client';
 
+import { TriangleAlert } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ComponentType, use, useState } from 'react';
 
 import { useAskBeforeLeavingSite } from '~/components/NavigationBlocker';
 import { SectionErrorScope } from '~/components/SectionError';
-import { StatusRow, StatusTone } from '~/components/StatusRow';
+import { Alert, AlertDescription, AlertTitle } from '~/components/ui/alert';
 import { Button } from '~/components/ui/button';
 import { reportError } from '~/lib/observability/browserReports';
 
@@ -30,21 +31,21 @@ function MissingPartNotice({
 }) {
     const t = useTranslations('common');
     return (
-        <StatusRow
-            actions={
-                <Button
-                    onClick={onTryAgain}
-                    size="sm"
-                    type="button"
-                    variant="outline"
-                >
-                    {t('actions.tryAgain')}
-                </Button>
-            }
-            detail={t('error.sectionLead', { scope: SectionErrorScope.Panel })}
-            title={t('error.globalTitle')}
-            tone={StatusTone.Fail}
-        />
+        <Alert variant="destructive">
+            <TriangleAlert aria-hidden />
+            <AlertTitle>{t('error.globalTitle')}</AlertTitle>
+            <AlertDescription>
+                {t('error.sectionLead', { scope: SectionErrorScope.Panel })}
+            </AlertDescription>
+            <Button
+                onClick={onTryAgain}
+                size="sm"
+                type="button"
+                variant="outline"
+            >
+                {t('actions.tryAgain')}
+            </Button>
+        </Alert>
     );
 }
 

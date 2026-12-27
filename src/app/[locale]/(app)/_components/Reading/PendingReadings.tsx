@@ -1,6 +1,10 @@
 import { useTranslations } from 'next-intl';
 
-import { knownCaption, StatStrip, StatStripSize } from '~/components/StatStrip';
+import {
+    knownCaption,
+    StatStripFrame,
+    StatStripSize,
+} from '~/components/StatStripFrame';
 import { Skeleton, SkeletonText } from '~/components/ui/skeleton';
 import { cn } from '~/lib/utilities';
 
@@ -33,7 +37,7 @@ export function PendingReadings() {
                     </span>
                 ))}
             </div>
-            <StatStrip
+            <StatStripFrame
                 className={FIGURES_CLASS}
                 isLoading
                 items={[
