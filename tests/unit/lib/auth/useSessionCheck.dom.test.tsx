@@ -2,6 +2,7 @@ import { act, Activity } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { pageOwner } from '~/lib/auth/pageOwner';
 import { useSessionCheck } from '~/lib/auth/useSessionCheck';
 
 const { getSession } = vi.hoisted(() => ({ getSession: vi.fn() }));
@@ -66,6 +67,12 @@ describe('the session check of a private page', () => {
         await pass(SLOW_MS);
         expect(getSession).toHaveBeenCalledOnce();
         expect(reload).not.toHaveBeenCalled();
+    });
+
+    it('names the owner of the page only while the page is shown', () => {
+        expect(pageOwner()).toBe('user-1');
+        act(() => root.render(<PublicPage userId={null} />));
+        expect(pageOwner()).toBeUndefined();
     });
 
     it('never asks by itself', async () => {

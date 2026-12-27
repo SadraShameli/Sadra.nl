@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useEffect, useRef, useTransition } from 'react';
 
+import { pageOwner } from '~/lib/auth/pageOwner';
 import { createDefaultTradingPlan } from '~/lib/trading/actions';
 
 export function DefaultTradingPlanSetup({
@@ -18,7 +19,7 @@ export function DefaultTradingPlanSetup({
         if (requested.current) return;
         requested.current = true;
         startTransition(async () => {
-            await createDefaultTradingPlan();
+            await createDefaultTradingPlan(pageOwner());
         });
     }, []);
 

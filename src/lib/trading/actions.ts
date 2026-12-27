@@ -3,6 +3,7 @@
 import { and, eq, sql } from 'drizzle-orm';
 import { refresh } from 'next/cache';
 
+import { type PageOwner, sessionForPage } from '~/lib/auth/pageOwner';
 import { getServerSession } from '~/lib/auth/server';
 import { redirect } from '~/lib/i18n/navigation';
 import { requestLocale } from '~/lib/i18n/requestLocale';
@@ -48,9 +49,10 @@ const DEFAULT_PLAN_LOCK_PREFIX = 'trading-default-plan:';
 
 export async function cloneTradingPlan(
     input: PlanIdActionInput,
+    owner: PageOwner,
 ): Promise<void> {
     const { planId } = planIdActionSchema.parse(input);
-    const userId = await requireUserId();
+    const userId = await requireUserId(owner);
 
     const [source] = await db
         .select()
@@ -92,8 +94,8 @@ export async function cloneTradingPlan(
     });
 }
 
-export async function createDefaultTradingPlan(): Promise<void> {
-    const userId = await requireUserId();
+export async function createDefaultTradingPlan(owner: PageOwner): Promise<void> {
+    const userId = await requireUserId(owner);
     await db.transaction(async (tx) => {
         await tx.execute(
             sql`select pg_advisory_xact_lock(hashtextextended(${`${DEFAULT_PLAN_LOCK_PREFIX}${userId}`}, 0))`,
@@ -116,9 +118,10 @@ export async function createDefaultTradingPlan(): Promise<void> {
 
 export async function createTradingPlan(
     input: CreateTradingPlanInput,
+    owner: PageOwner,
 ): Promise<void> {
     const data = tradingPlanCreationSchema.parse(input);
-    const userId = await requireUserId();
+    const userId = await requireUserId(owner);
 
     const existing = await db
         .select({ id: tradingPlans.id })
@@ -148,8 +151,8 @@ export async function createTradingPlan(
     });
 }
 
-export async function deleteAllAssessments(): Promise<void> {
-    const userId = await requireUserId();
+export async function deleteAllAssessments(owner: PageOwner): Promise<void> {
+    const userId = await requireUserId(owner);
     await db
         .delete(tradeAssessments)
         .where(eq(tradeAssessments.userId, userId));
@@ -158,9 +161,10 @@ export async function deleteAllAssessments(): Promise<void> {
 
 export async function deleteAssessment(
     input: AssessmentIdActionInput,
+    owner: PageOwner,
 ): Promise<void> {
     const { id } = assessmentIdActionSchema.parse(input);
-    const userId = await requireUserId();
+    const userId = await requireUserId(owner);
     await db
         .delete(tradeAssessments)
         .where(
@@ -172,9 +176,12 @@ export async function deleteAssessment(
     refresh();
 }
 
-export async function deletePrep(input: DeletePrepInput): Promise<void> {
+export async function deletePrep(
+    input: DeletePrepInput,
+    owner: PageOwner,
+): Promise<void> {
     const data = prepDeletionSchema.parse(input);
-    const userId = await requireUserId();
+    const userId = await requireUserId(owner);
     await db
         .delete(dailyPreparations)
         .where(
@@ -188,9 +195,10 @@ export async function deletePrep(input: DeletePrepInput): Promise<void> {
 
 export async function deleteTradingPlan(
     input: PlanIdActionInput,
+    owner: PageOwner,
 ): Promise<void> {
     const { planId } = planIdActionSchema.parse(input);
-    const userId = await requireUserId();
+    const userId = await requireUserId(owner);
 
     const all = await db
         .select({ id: tradingPlans.id, isActive: tradingPlans.isActive })
@@ -247,9 +255,10 @@ export async function deleteTradingPlan(
 
 export async function recordAssessmentOutcome(
     input: RecordAssessmentOutcomeInput,
+    owner: PageOwner,
 ): Promise<void> {
     const data = recordAssessmentOutcomeInputSchema.parse(input);
-    const userId = await requireUserId();
+    const userId = await requireUserId(owner);
     const updated = await db
         .update(tradeAssessments)
         .set({
@@ -276,9 +285,10 @@ export async function recordAssessmentOutcome(
 
 export async function reorderTradingPlans(
     input: ReorderTradingPlansInput,
+    owner: PageOwner,
 ): Promise<void> {
     const data = reorderTradingPlansInputSchema.parse(input);
-    const userId = await requireUserId();
+    const userId = await requireUserId(owner);
     await db.transaction(async (tx) => {
         for (const [index, id] of data.orderedIds.entries()) {
             await tx
@@ -297,9 +307,10 @@ export async function reorderTradingPlans(
 
 export async function saveAssessment(
     input: SaveAssessmentInput,
+    owner: PageOwner,
 ): Promise<{ id: string }> {
     const data = saveAssessmentInputSchema.parse(input);
-    const userId = await requireUserId();
+    const userId = await requireUserId(owner);
     const text = textIn(await requestLocale(), 'tradeChecklist');
     const [row] = await db
         .insert(tradeAssessments)
@@ -319,11 +330,14 @@ export async function saveAssessment(
     return { id: row.id };
 }
 
-export async function savePrep(input: SavePrepInput): Promise<void> {
+export async function savePrep(
+    input: SavePrepInput,
+    owner: PageOwner,
+): Promise<void> {
     const data = savePrepInputSchema.parse(input);
     if (data.date !== dateKey(new Date()))
         throw new Error('Only the preparation of today can be saved');
-    const userId = await requireUserId();
+    const userId = await requireUserId(owner);
     const completed = PREP_CHECK_KEYS.filter((k) => data.checks[k]).length;
     const score = (completed / PREP_CHECK_KEYS.length) * 100;
     await db
@@ -351,9 +365,10 @@ export async function savePrep(input: SavePrepInput): Promise<void> {
 
 export async function setActiveTradingPlan(
     input: PlanIdActionInput,
+    owner: PageOwner,
 ): Promise<void> {
     const { planId } = planIdActionSchema.parse(input);
-    const userId = await requireUserId();
+    const userId = await requireUserId(owner);
     await db.transaction(async (tx) => {
         await tx
             .update(tradingPlans)
@@ -374,9 +389,10 @@ export async function setActiveTradingPlan(
 
 export async function updateTradingPlan(
     input: UpdateTradingPlanInput,
+    owner: PageOwner,
 ): Promise<void> {
     const data = updateTradingPlanInputSchema.parse(input);
-    const userId = await requireUserId();
+    const userId = await requireUserId(owner);
     const text = textIn(await requestLocale(), 'tradeChecklist');
     const updated = await db
         .update(tradingPlans)
@@ -409,8 +425,8 @@ export async function updateTradingPlan(
     });
 }
 
-async function requireUserId(): Promise<string> {
-    const session = await getServerSession();
+async function requireUserId(owner: PageOwner): Promise<string> {
+    const session = sessionForPage(await getServerSession(), owner);
     if (!session?.user.id) {
         redirect({
             href: routes.auth.login,

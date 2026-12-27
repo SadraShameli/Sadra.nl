@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react';
 
+import { setPageOwner } from './pageOwner';
+
 const COVER_AFTER_MS = 100;
 const GIVE_UP_AFTER_MS = 5000;
 
@@ -15,6 +17,10 @@ export function useSessionCheck(
     { isPrivate = false }: { readonly isPrivate?: boolean } = {},
 ): void {
     const wasShown = useRef(false);
+    useEffect(() => {
+        setPageOwner(userId);
+        return () => setPageOwner(null);
+    }, [userId]);
     useEffect(() => {
         const lifetime = new AbortController();
         const { signal } = lifetime;

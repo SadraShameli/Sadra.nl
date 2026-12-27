@@ -3,13 +3,23 @@ import type { NextRequest } from 'next/server';
 import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
 
 import { environment } from '~/environment';
+import { PAGE_OWNER_HEADER, sessionForPage } from '~/lib/auth/pageOwner';
+import { auth } from '~/lib/auth/server';
 import { logger } from '~/lib/observability/logger';
 import { appRouter } from '~/server/api/root';
 import { createTRPCContext } from '~/server/api/trpc';
 
-const createContext = async (request: NextRequest) => {
+const createContext = async ({ headers, method }: NextRequest) => {
     return createTRPCContext({
-        headers: request.headers,
+        headers,
+        readSession: async () =>
+            sessionForPage(
+                await auth.api.getSession({
+                    headers,
+                    query: { disableRefresh: method === 'GET' },
+                }),
+                headers.get(PAGE_OWNER_HEADER),
+            ),
     });
 };
 

@@ -234,6 +234,7 @@ describe('the journal assessments table', () => {
         });
         expect(actions.recordAssessmentOutcome).toHaveBeenCalledWith(
             expect.objectContaining({ id: row.id, outcome: 'win' }),
+            undefined,
         );
     });
 

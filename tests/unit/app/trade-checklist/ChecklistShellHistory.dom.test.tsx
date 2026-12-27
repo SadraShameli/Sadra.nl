@@ -162,6 +162,7 @@ describe('ChecklistShell history', () => {
                 outcome: 'loss',
                 outcomeR: -1,
             }),
+            undefined,
         );
     });
 
@@ -184,8 +185,9 @@ describe('ChecklistShell history', () => {
             confirmButton('Delete').click();
             await new Promise((resolve) => setTimeout(resolve, 0));
         });
-        expect(actions.deleteAssessment).toHaveBeenCalledWith({
-            id: ASSESSMENT_ID,
-        });
+        expect(actions.deleteAssessment).toHaveBeenCalledWith(
+            { id: ASSESSMENT_ID },
+            undefined,
+        );
     });
 });

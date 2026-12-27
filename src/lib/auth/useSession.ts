@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { useIsClient } from '~/components/useIsClient';
 import { errorText } from '~/lib/i18n/ErrorText';
 
-const SESSION_URL = '/api/auth/get-session';
+const SESSION_URL = '/api/auth/get-session?disableRefresh=true';
 
 const knownSessionSchema = z
     .object({ user: z.object({ id: z.string() }) })

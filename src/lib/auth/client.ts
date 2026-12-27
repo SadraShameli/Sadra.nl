@@ -6,6 +6,7 @@ import {
 import { createAuthClient } from 'better-auth/react';
 
 import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
+import { namePageOwner } from '~/lib/auth/pageOwner';
 import { ac, roles } from '~/lib/auth/permissions';
 import { documentLocale } from '~/lib/i18n/documentLocale';
 import { LOCALE_HEADER } from '~/lib/i18n/localeHeader';
@@ -14,7 +15,7 @@ export const authClient = createAuthClient({
     fetchOptions: {
         customFetchImpl: async (input, init) => {
             try {
-                const headers = new Headers(init?.headers);
+                const headers = namePageOwner(new Headers(init?.headers));
                 headers.set(LOCALE_HEADER, documentLocale());
                 return await fetch(input, { ...init, headers });
             } catch (error) {

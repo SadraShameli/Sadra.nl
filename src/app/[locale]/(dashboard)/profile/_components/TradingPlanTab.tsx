@@ -54,6 +54,7 @@ import {
     TableRow,
 } from '~/components/ui/table';
 import { useIsClient } from '~/components/useIsClient';
+import { pageOwner } from '~/lib/auth/pageOwner';
 import { Link, usePathname, useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import {
@@ -282,18 +283,26 @@ function PlanListPage({
         onActivate: (planId) =>
             act(
                 planId,
-                () => setActiveTradingPlan({ planId }),
+                () => setActiveTradingPlan({ planId }, pageOwner()),
                 'activate',
                 (current) => activatePlan(current, planId),
             ),
         onDelete: (planId) =>
-            act(planId, () => deleteTradingPlan({ planId }), 'delete'),
+            act(
+                planId,
+                () => deleteTradingPlan({ planId }, pageOwner()),
+                'delete',
+            ),
         onDuplicate: (planId) =>
-            act(planId, () => cloneTradingPlan({ planId }), 'duplicate'),
+            act(
+                planId,
+                () => cloneTradingPlan({ planId }, pageOwner()),
+                'duplicate',
+            ),
         onReorder: (orderedIds) =>
             act(
                 null,
-                () => reorderTradingPlans({ orderedIds }),
+                () => reorderTradingPlans({ orderedIds }, pageOwner()),
                 'reorder',
                 (current) => reorderPlans(current, orderedIds),
             ),
@@ -303,7 +312,7 @@ function PlanListPage({
     const create = ({ name }: CreateTradingPlanInput) => {
         startCreate(async () => {
             try {
-                await createTradingPlan({ name });
+                await createTradingPlan({ name }, pageOwner());
             } catch (error) {
                 reportActionFailure(error, t('requestFailures.create'));
             }

@@ -12,6 +12,7 @@ import type {
 import { DefaultedPlanNotice } from '~/components/DefaultedPlanNotice';
 import { PendingPage } from '~/components/PendingPage';
 import { reportActionFailure } from '~/components/reportActionFailure';
+import { pageOwner } from '~/lib/auth/pageOwner';
 import { useText } from '~/lib/i18n/useText';
 import { deleteAllAssessments, deleteAssessment } from '~/lib/trading/actions';
 import { type GradeTallies, outcomeTally } from '~/lib/trading/analytics';
@@ -81,7 +82,7 @@ export function ChecklistShell({
     const handleDelete = (id: string) => {
         startDelete(async () => {
             try {
-                await deleteAssessment({ id });
+                await deleteAssessment({ id }, pageOwner());
                 setChecklist((current) =>
                     current.stage === ChecklistStage.Graded &&
                     current.savedId === id
@@ -97,7 +98,7 @@ export function ChecklistShell({
     const handleDeleteAll = () => {
         startDelete(async () => {
             try {
-                await deleteAllAssessments();
+                await deleteAllAssessments(pageOwner());
                 setChecklist((current) =>
                     current.stage === ChecklistStage.Graded &&
                     current.savedId !== null

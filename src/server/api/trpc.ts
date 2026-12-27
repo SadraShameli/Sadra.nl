@@ -3,8 +3,9 @@ import { initTRPC, TRPCError } from '@trpc/server';
 import superjson from 'superjson';
 import { z, ZodError } from 'zod';
 
+import type { Session } from '~/lib/auth/server';
+
 import { isAdminOrAbove, isRoot, resolveRole } from '~/lib/auth/roles';
-import { auth, type Session } from '~/lib/auth/server';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { errorTextIn } from '~/lib/i18n/errorTextIn';
 import { DEFAULT_LOCALE } from '~/lib/i18n/Locale';
@@ -25,12 +26,9 @@ export const createTRPCContext = async ({
     readSession,
 }: {
     headers: Headers;
-    readSession?: () => Promise<null | Session>;
+    readSession: () => Promise<null | Session>;
 }) => {
-    const session = readSession
-        ? await readSession()
-        : await auth.api.getSession({ headers });
-    return { db, headers, session };
+    return { db, headers, session: await readSession() };
 };
 
 export type ContextType = Awaited<ReturnType<typeof createTRPCContext>>;

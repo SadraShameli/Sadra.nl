@@ -273,6 +273,7 @@ describe('the answers of the checklist', () => {
                 executionDeviations: null,
                 followedPlan: true,
             }),
+            undefined,
         );
     });
 
@@ -319,6 +320,7 @@ describe('the answers of the checklist', () => {
         await press('Save');
         expect(actions.recordAssessmentOutcome).toHaveBeenCalledWith(
             expect.objectContaining({ outcome: 'win', outcomeR: 2 }),
+            undefined,
         );
     });
 

@@ -21,6 +21,7 @@ import {
 } from '~/components/ui/field';
 import { Textarea } from '~/components/ui/textarea';
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
+import { pageOwner } from '~/lib/auth/pageOwner';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { useText } from '~/lib/i18n/useText';
 import {
@@ -120,19 +121,22 @@ function OutcomeFormDialog({
     const save = (answers: OutcomeAnswers) => {
         startSave(async () => {
             try {
-                await recordAssessmentOutcome({
-                    actualRiskTaken: answers.actualRisk,
-                    executionDeviations:
-                        answers.followedPlan === false &&
-                        answers.deviations.length > 0
-                            ? answers.deviations
-                            : null,
-                    followedPlan: answers.followedPlan,
-                    id: assessmentId,
-                    notes: answers.notes.trim() || null,
-                    outcome: answers.outcome,
-                    outcomeR: answers.outcomeR,
-                });
+                await recordAssessmentOutcome(
+                    {
+                        actualRiskTaken: answers.actualRisk,
+                        executionDeviations:
+                            answers.followedPlan === false &&
+                            answers.deviations.length > 0
+                                ? answers.deviations
+                                : null,
+                        followedPlan: answers.followedPlan,
+                        id: assessmentId,
+                        notes: answers.notes.trim() || null,
+                        outcome: answers.outcome,
+                        outcomeR: answers.outcomeR,
+                    },
+                    pageOwner(),
+                );
                 onOpenChange(false);
             } catch (error) {
                 reportActionFailure(error, t('outcome.saveFailed'));

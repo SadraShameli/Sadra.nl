@@ -22,6 +22,7 @@ import {
     DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { pageOwner } from '~/lib/auth/pageOwner';
 import { useText } from '~/lib/i18n/useText';
 import { routes, withQuery } from '~/lib/site/routes';
 import { setActiveTradingPlan } from '~/lib/trading/actions';
@@ -44,7 +45,7 @@ export function ActivePlanRow({
         askBeforeLosing(() =>
             startSwitch(async () => {
                 try {
-                    await setActiveTradingPlan({ planId });
+                    await setActiveTradingPlan({ planId }, pageOwner());
                 } catch (error) {
                     reportActionFailure(error, t('history.switchPlanFailed'));
                 }

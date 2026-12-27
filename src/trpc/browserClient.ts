@@ -12,6 +12,7 @@ import SuperJSON from 'superjson';
 import type { AppRouter } from '~/server/api/root';
 
 import { isAbortError } from '~/lib/abort';
+import { namePageOwner } from '~/lib/auth/pageOwner';
 import { documentLocale } from '~/lib/i18n/documentLocale';
 import { LOCALE_HEADER } from '~/lib/i18n/localeHeader';
 import { apiRoutes } from '~/lib/site/routes';
@@ -22,10 +23,12 @@ import { unreachableLink } from './unreachableLink';
 export function createBrowserClient(unreachableText: string) {
     const options = {
         headers: () =>
-            new Headers({
-                [LOCALE_HEADER]: documentLocale(),
-                'x-trpc-source': 'nextjs-react',
-            }),
+            namePageOwner(
+                new Headers({
+                    [LOCALE_HEADER]: documentLocale(),
+                    'x-trpc-source': 'nextjs-react',
+                }),
+            ),
         transformer: SuperJSON,
         url: getBaseUrl() + apiRoutes.trpc,
     };

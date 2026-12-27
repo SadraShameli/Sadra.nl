@@ -1,0 +1,38 @@
+import { beforeEach, expect, it, vi } from 'vitest';
+
+import { GET, POST } from '~/app/api/auth/[...all]/route';
+import { PAGE_OWNER_HEADER } from '~/lib/auth/pageOwner';
+
+const { answered, getSession } = vi.hoisted(() => ({
+    answered: vi.fn(() => Promise.resolve(new Response('answered'))),
+    getSession: vi.fn(() => Promise.resolve({ user: { id: 'user-b' } })),
+}));
+
+vi.mock('better-auth/next-js', () => ({
+    toNextJsHandler: () => ({ GET: answered, POST: answered }),
+}));
+vi.mock('~/lib/auth/server', () => ({ auth: { api: { getSession } } }));
+
+const requestTo = (path: string, owner?: string) =>
+    new Request(`https://example.test/api/auth${path}`, {
+        headers: owner === undefined ? {} : { [PAGE_OWNER_HEADER]: owner },
+    });
+
+beforeEach(() => vi.clearAllMocks());
+
+it.each([
+    ['signing out', POST, '/sign-out'],
+    ['reading the users', GET, '/admin/list-users'],
+])('refuses %s from a page of somebody else', async (_name, ask, path) => {
+    expect((await ask(requestTo(path, 'user-a'))).status).toBe(401);
+    expect(answered).not.toHaveBeenCalled();
+});
+
+it.each([
+    ['the owner', POST, '/sign-out', 'user-b'],
+    ['a page that names nobody', POST, '/sign-in/email', undefined],
+    ['the question who is logged in', GET, '/get-session', 'user-a'],
+])('answers %s', async (_name, ask, path, owner) => {
+    expect((await ask(requestTo(path, owner))).status).toBe(200);
+    expect(answered).toHaveBeenCalledOnce();
+});

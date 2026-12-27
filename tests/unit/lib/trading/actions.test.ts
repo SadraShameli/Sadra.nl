@@ -89,7 +89,7 @@ describe('deleteTradingPlan', () => {
                       { id: PLAN_ID, is_active: true },
                       { id: OTHER_PLAN_ID, is_active: false },
                   ];
-        await expect(deleteTradingPlan({ planId: PLAN_ID })).rejects.toThrow(
+        await expect(deleteTradingPlan({ planId: PLAN_ID }, USER_ID)).rejects.toThrow(
             'NEXT_REDIRECT',
         );
         const writes = fake.queries.filter(
@@ -106,7 +106,7 @@ describe('updateTradingPlan', () => {
 
     async function redirectDigest(): Promise<string> {
         try {
-            await updateTradingPlan(input);
+            await updateTradingPlan(input, USER_ID);
         } catch (error) {
             return error instanceof Error && 'digest' in error
                 ? String(error.digest)
@@ -137,7 +137,7 @@ describe('createDefaultTradingPlan', () => {
     });
 
     it('creates the active default plan for a user who has none', async () => {
-        await createDefaultTradingPlan();
+        await createDefaultTradingPlan(USER_ID);
         const [insert] = inserts();
         if (!insert) throw new Error('no insert issued');
         expect(writeTable(insert)).toMatch(TRADING_PLAN_TABLE);
@@ -154,7 +154,7 @@ describe('createDefaultTradingPlan', () => {
 
     it('stores the standard plan in English for a Dutch reader too', async () => {
         request.headers = new Headers({ [LOCALE_HEADER]: Locale.Dutch });
-        await createDefaultTradingPlan();
+        await createDefaultTradingPlan(USER_ID);
         const [insert] = inserts();
         if (!insert) throw new Error('no insert issued');
         expect(insertedColumnValues(insert, 'name')).toEqual([
@@ -166,7 +166,7 @@ describe('createDefaultTradingPlan', () => {
     });
 
     it('takes a per-user lock before checking, inside one transaction', async () => {
-        await createDefaultTradingPlan();
+        await createDefaultTradingPlan(USER_ID);
         const [begin, lock, check] = fake.queries;
         expect(begin?.text).toBe(TransactionStep.Begin);
         expect(lock?.text).toBe(
@@ -191,7 +191,7 @@ describe('createDefaultTradingPlan', () => {
         expect(name).toBe('Mijn tradingplan');
 
         await expect(
-            updateTradingPlan({ config, name, planId: PLAN_ID }),
+            updateTradingPlan({ config, name, planId: PLAN_ID }, USER_ID),
         ).rejects.toThrow('NEXT_REDIRECT');
 
         const [update] = fake.queries;
@@ -204,7 +204,7 @@ describe('createDefaultTradingPlan', () => {
             (readTable(query) ?? '').endsWith('trading_plan')
                 ? [{ id: PLAN_ID }]
                 : [];
-        await createDefaultTradingPlan();
+        await createDefaultTradingPlan(USER_ID);
         expect(inserts()).toHaveLength(0);
         expect(refresh).toHaveBeenCalledOnce();
     });
@@ -220,51 +220,57 @@ describe('mutating trading actions refresh the router', () => {
 
     it.each([
         {
-            call: () => setActiveTradingPlan({ planId: PLAN_ID }),
+            call: () => setActiveTradingPlan({ planId: PLAN_ID }, USER_ID),
             name: 'setActiveTradingPlan',
         },
         {
-            call: () => reorderTradingPlans({ orderedIds: [PLAN_ID] }),
+            call: () => reorderTradingPlans({ orderedIds: [PLAN_ID] }, USER_ID),
             name: 'reorderTradingPlans',
         },
         {
-            call: () => deleteAssessment({ id: ASSESSMENT_ID }),
+            call: () => deleteAssessment({ id: ASSESSMENT_ID }, USER_ID),
             name: 'deleteAssessment',
         },
-        { call: () => deleteAllAssessments(), name: 'deleteAllAssessments' },
+        { call: () => deleteAllAssessments(USER_ID), name: 'deleteAllAssessments' },
         {
-            call: () => deletePrep({ date: '2026-10-15' }),
+            call: () => deletePrep({ date: '2026-10-15' }, USER_ID),
             name: 'deletePrep',
         },
         {
             call: () =>
-                savePrep({
-                    checks: {
-                        accountRiskReset: true,
-                        economicEventsChecked: true,
-                        htfBiasConfirmed: false,
-                        journalReviewed: false,
-                        keyLevelsMarked: true,
-                        mentalCheckIn: true,
-                        setupPlanWritten: false,
+                savePrep(
+                    {
+                        checks: {
+                            accountRiskReset: true,
+                            economicEventsChecked: true,
+                            htfBiasConfirmed: false,
+                            journalReviewed: false,
+                            keyLevelsMarked: true,
+                            mentalCheckIn: true,
+                            setupPlanWritten: false,
+                        },
+                        date: dateKey(new Date()),
+                        notes: null,
+                        planId: PLAN_ID,
                     },
-                    date: dateKey(new Date()),
-                    notes: null,
-                    planId: PLAN_ID,
-                }),
+                    USER_ID,
+                ),
             name: 'savePrep',
         },
         {
             call: () =>
-                recordAssessmentOutcome({
-                    actualRiskTaken: null,
-                    executionDeviations: null,
-                    followedPlan: true,
-                    id: ASSESSMENT_ID,
-                    notes: null,
-                    outcome: 'win',
-                    outcomeR: 2,
-                }),
+                recordAssessmentOutcome(
+                    {
+                        actualRiskTaken: null,
+                        executionDeviations: null,
+                        followedPlan: true,
+                        id: ASSESSMENT_ID,
+                        notes: null,
+                        outcome: 'win',
+                        outcomeR: 2,
+                    },
+                    USER_ID,
+                ),
             name: 'recordAssessmentOutcome',
         },
     ])('$name calls refresh once after writing', async ({ call }) => {
@@ -277,20 +283,23 @@ describe('mutating trading actions refresh the router', () => {
 it('refuses the preparation of another day than today', async () => {
     fake.queries.length = 0;
     await expect(
-        savePrep({
-            checks: {
-                accountRiskReset: true,
-                economicEventsChecked: true,
-                htfBiasConfirmed: true,
-                journalReviewed: true,
-                keyLevelsMarked: true,
-                mentalCheckIn: true,
-                setupPlanWritten: true,
+        savePrep(
+            {
+                checks: {
+                    accountRiskReset: true,
+                    economicEventsChecked: true,
+                    htfBiasConfirmed: true,
+                    journalReviewed: true,
+                    keyLevelsMarked: true,
+                    mentalCheckIn: true,
+                    setupPlanWritten: true,
+                },
+                date: '2026-10-15',
+                notes: null,
+                planId: PLAN_ID,
             },
-            date: '2026-10-15',
-            notes: null,
-            planId: PLAN_ID,
-        }),
+            USER_ID,
+        ),
     ).rejects.toThrow('today');
     expect(fake.queries).toEqual([]);
 });
@@ -308,15 +317,26 @@ describe('the result of a trade', () => {
     ] as const)('refuses $reason', async ({ reason: _, ...result }) => {
         fake.queries = [];
         await expect(
-            recordAssessmentOutcome({
-                actualRiskTaken: null,
-                executionDeviations: null,
-                followedPlan: null,
-                id: ASSESSMENT_ID,
-                notes: null,
-                ...result,
-            }),
+            recordAssessmentOutcome(
+                {
+                    actualRiskTaken: null,
+                    executionDeviations: null,
+                    followedPlan: null,
+                    id: ASSESSMENT_ID,
+                    notes: null,
+                    ...result,
+                },
+                USER_ID,
+            ),
         ).rejects.toThrow();
         expect(fake.queries).toEqual([]);
     });
+});
+
+it('changes nothing for a page that was made for somebody else', async () => {
+    fake.queries = [];
+    await expect(deleteAllAssessments('somebody-else')).rejects.toThrow(
+        'NEXT_REDIRECT',
+    );
+    expect(fake.queries).toEqual([]);
 });

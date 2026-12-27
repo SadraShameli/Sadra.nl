@@ -28,6 +28,7 @@ import {
 import { linkErrorRedirect } from '~/lib/auth/linkErrorRedirect';
 import { type CodeEmailLink, issueMailProof } from '~/lib/auth/mailProofs';
 import { mailText } from '~/lib/auth/mailText';
+import { PAGE_OWNER_HEADER, sessionForPage } from '~/lib/auth/pageOwner';
 import { adminPluginOptions } from '~/lib/auth/permissions';
 import {
     authIpAddressOptions,
@@ -205,8 +206,10 @@ function issueEmailCode(
 
 export const getServerSession = cache(async () => {
     await connection();
-    return auth.api.getSession({
-        headers: await headers(),
+    const requestHeaders = await headers();
+    const session = await auth.api.getSession({
+        headers: requestHeaders,
         query: { disableRefresh: true },
     });
+    return sessionForPage(session, requestHeaders.get(PAGE_OWNER_HEADER));
 });

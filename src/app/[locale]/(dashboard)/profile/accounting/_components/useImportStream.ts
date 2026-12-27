@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { z } from 'zod';
 
+import { namePageOwner } from '~/lib/auth/pageOwner';
 import { errorText, isErrorText } from '~/lib/i18n/ErrorText';
 import { useErrorText } from '~/lib/i18n/useText';
 
@@ -59,7 +60,11 @@ export function useImportStream<TEvent extends { kind: string }>(
     }, []);
 
     const start = useCallback(
-        async ({ url, ...init }: RequestInit & { url: string }) => {
+        async ({
+            headers,
+            url,
+            ...init
+        }: RequestInit & { url: string }) => {
             controllerReference.current?.abort();
             const controller = new AbortController();
             controllerReference.current = controller;
@@ -73,6 +78,7 @@ export function useImportStream<TEvent extends { kind: string }>(
             try {
                 const response = await fetch(url, {
                     ...init,
+                    headers: namePageOwner(new Headers(headers)),
                     signal: controller.signal,
                 });
                 if (!response.ok || !response.body) {
