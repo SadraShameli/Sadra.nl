@@ -6,9 +6,11 @@ import {
     hideFiguresInReport,
     isPrivateTool,
 } from '~/lib/observability/figures';
+import { reportWorkerCrashes } from '~/lib/observability/workerCrashes';
 
 const visit = { hadFigures: isPrivateTool(window.location.pathname) };
 
+reportWorkerCrashes();
 void startBrowserReports((client) => {
     client.addEventProcessor((report, { originalException }) => {
         if (visit.hadFigures) {

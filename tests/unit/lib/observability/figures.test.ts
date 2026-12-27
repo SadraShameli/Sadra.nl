@@ -97,7 +97,7 @@ describe('the browser', () => {
     async function openAt(pathname: string) {
         vi.resetModules();
         const location = { pathname };
-        vi.stubGlobal('window', { location });
+        vi.stubGlobal('window', { addEventListener: vi.fn(), location });
         const { onRouterTransitionStart } =
             await import('~/instrumentation-client');
         const processors: Processor[] = [];
