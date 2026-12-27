@@ -3,6 +3,7 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
 
+import { useIsClient } from '~/components/useIsClient';
 import { errorText } from '~/lib/i18n/ErrorText';
 
 const SESSION_URL = '/api/auth/get-session';
@@ -20,7 +21,10 @@ export const SESSION_QUERY = queryOptions({
 });
 
 export function useSession() {
+    const isHydrated = useIsClient();
     const { data, error, isPending, refetch } = useQuery(SESSION_QUERY);
+    if (!isHydrated)
+        return { data: null, error: null, isPending: true, refetch };
     return {
         data: data ?? null,
         error: data === undefined ? error : null,

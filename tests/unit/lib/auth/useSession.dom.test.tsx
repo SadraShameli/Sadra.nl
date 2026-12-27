@@ -1,6 +1,7 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
-import { createRoot, type Root } from 'react-dom/client';
+import { createRoot, hydrateRoot, type Root } from 'react-dom/client';
+import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SESSION_QUERY, useSession } from '~/lib/auth/useSession';
@@ -66,6 +67,27 @@ describe('the session of a page that is already open', () => {
         render(queryClient);
         expect(container.textContent).toBe('user-2');
         expect(fetchSession).not.toHaveBeenCalled();
+    });
+
+    it('starts as the server drew it when the session is already known', () => {
+        const page = (queryClient = createQueryClient()) => (
+            <QueryClientProvider client={queryClient}>
+                <ShownSession />
+            </QueryClientProvider>
+        );
+        const known = createQueryClient();
+        known.setQueryData(SESSION_QUERY.queryKey, USER);
+        const drawn = document.createElement('div');
+        drawn.innerHTML = renderToString(page());
+        expect(drawn.textContent).toBe('pending');
+        const onRecoverableError = vi.fn();
+        let hydrated: Root | undefined;
+        act(() => {
+            hydrated = hydrateRoot(drawn, page(known), { onRecoverableError });
+        });
+        expect(onRecoverableError).not.toHaveBeenCalled();
+        expect(drawn.textContent).toBe('user-1');
+        act(() => hydrated?.unmount());
     });
 
     it('says that the session is unknown when the server cannot be reached', async () => {
