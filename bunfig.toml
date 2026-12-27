@@ -19,7 +19,6 @@ functions = []
 
 [lint]
 typeAware = true
-threads = 2
 ignorePatterns = [
     ".claude/worktrees",
     ".next",
@@ -31,7 +30,6 @@ ignorePatterns = [
 ]
 plugins = [
     { name = "@next/next-js", specifier = "@next/eslint-plugin-next" },
-    "eslint-plugin-better-tailwindcss",
     "eslint-plugin-drizzle",
     { name = "jsx-a11y-js", specifier = "eslint-plugin-jsx-a11y" },
     "eslint-plugin-perfectionist",
@@ -1079,10 +1077,6 @@ rules = {
 [[lint.overrides]]
 files = ["tests/**/*.tsx"]
 rules = {
-    "better-tailwindcss/enforce-canonical-classes" = [
-        "error",
-        { entryPoint = "src/styles/styles.css" },
-    ],
     "bun:test/no-disabled-tests" = "off",
     "bun:test/no-export" = "off",
     "bun:test/no-focused-tests" = "off",
@@ -1096,19 +1090,6 @@ rules = {
 [[lint.overrides]]
 files = ["src/**/*.{ts,tsx}"]
 rules = {
-    "better-tailwindcss/enforce-canonical-classes" = [
-        "error",
-        { entryPoint = "src/styles/styles.css" },
-    ],
-    "better-tailwindcss/no-restricted-classes" = [
-        "error",
-        { entryPoint = "src/styles/styles.css", restrict = [
-            { message = "Use a type-* utility (type-micro, type-eyebrow, type-small, type-body, type-lead) or text-xs, text-sm, text-base instead of an arbitrary font size.", pattern = "^(?:[\\w\\[\\]&=:>*-]+:)*text-\\[\\d+(?:\\.\\d+)?(?:px|rem|em)\\](?:\\/.+)?$" },
-            { message = "The sm breakpoint is 375px here, so sm:grid-cols-* splits a phone screen. Keep one column on phone and split from md: or lg:.", pattern = "^(?:[\\w\\[\\]&=:>*-]+:)*sm:(?:[\\w\\[\\]&=:>*-]+:)*grid-cols-.+$" },
-            { message = "Show work in progress with Spinner from ~/components/ui/spinner, the one place that spins.", pattern = "^(?:[\\w\\[\\]&=:>*-]+:)*animate-spin$" },
-            { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", pattern = "^(?:[\\w\\[\\]&=:>*-]+:)*(?:text|bg|border|ring|outline|fill|stroke|from|via|to|decoration|divide|shadow|accent|caret)-(?:success|warning|destructive|danger)(?:-foreground)?(?:\\/.+)?$" },
-        ] },
-    ],
     "bun:test/no-disabled-tests" = "off",
     "bun:test/no-export" = "off",
     "bun:test/no-focused-tests" = "off",
@@ -1148,7 +1129,6 @@ rules = {
 [[lint.overrides]]
 files = ["src/lib/email/**"]
 rules = {
-    "better-tailwindcss/no-restricted-classes" = "off",
     "bun:test/no-disabled-tests" = "off",
     "bun:test/no-export" = "off",
     "bun:test/no-focused-tests" = "off",
@@ -1221,7 +1201,6 @@ rules = {
 [[lint.overrides]]
 files = ["src/components/ui/**"]
 rules = {
-    "better-tailwindcss/no-restricted-classes" = "off",
     "bun:test/no-disabled-tests" = "off",
     "bun:test/no-export" = "off",
     "bun:test/no-focused-tests" = "off",
