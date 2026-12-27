@@ -21,6 +21,8 @@ vi.mock('next/link', () => ({
 }));
 
 const REST_MS = 80;
+const FIXED_PREFETCH =
+    /\sprefetch(?=\s*\/?>|\s+[\w{]|=(?:["']|\{(?:true|false|["'])))/u;
 
 function ContactLink() {
     return <IntentLink href={routes.contact}>Go</IntentLink>;
@@ -111,12 +113,34 @@ describe('a page that is loaded ahead', () => {
         expect(isLoadedAhead()).toBe(false);
     });
 
-    it('is never switched off for good on a single link', () => {
+    it('waits for the pointer to rest when a menu focuses each item it passes', () => {
+        render(<ContactLink />);
+        point('pointerover');
+        act(() => link().focus());
+        expect(isLoadedAhead()).toBe(false);
+        point('pointerout');
+        wait(REST_MS);
+        expect(isLoadedAhead()).toBe(false);
+        act(() => link().blur());
+        act(() => link().focus());
+        expect(isLoadedAhead()).toBe(true);
+    });
+
+    it('is never switched on or off for good on a single link', () => {
+        for (const fixed of [
+            '<Link href={href} prefetch>',
+            '<Link prefetch href={href}>',
+            '<Link\n    prefetch\n>',
+            '<Link href={href} prefetch={true} />',
+            '<Link href={href} prefetch={false}>',
+            '<Link href={href} prefetch="auto">',
+        ])
+            expect(fixed).toMatch(FIXED_PREFETCH);
         const source = path.join(process.cwd(), 'src');
         expect(
             globSync('**/*.tsx', { cwd: source }).filter((name) =>
-                readFileSync(path.join(source, name), 'utf8').includes(
-                    'prefetch={false}',
+                FIXED_PREFETCH.test(
+                    readFileSync(path.join(source, name), 'utf8'),
                 ),
             ),
         ).toEqual([]);

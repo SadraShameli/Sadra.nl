@@ -2,6 +2,7 @@
 
 import { House, Menu, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useSelectedLayoutSegment } from 'next/navigation';
 import { type ReactNode, Suspense, useId, useRef, useState } from 'react';
 
 import { BlockableLink } from '~/components/NavigationBlocker';
@@ -16,6 +17,7 @@ import {
 } from '~/components/ui/navigation-menu';
 import { useLoadedOnIntent } from '~/components/useLoadedOnIntent';
 import { usePathname } from '~/lib/i18n/navigation';
+import { MISSING_SEGMENT } from '~/lib/site/missingPage';
 import { routes } from '~/lib/site/routes';
 import { cn } from '~/lib/utilities';
 
@@ -66,7 +68,11 @@ export default function Navbar(properties: NavbarProperties) {
 }
 
 function NavbarAtPath(properties: NavbarProperties) {
-    return <NavbarView {...properties} pathname={usePathname()} />;
+    const pathname = usePathname();
+    const isMissing = useSelectedLayoutSegment() === MISSING_SEGMENT;
+    return (
+        <NavbarView {...properties} pathname={isMissing ? null : pathname} />
+    );
 }
 
 function navbarHighlight(

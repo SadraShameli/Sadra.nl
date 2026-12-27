@@ -29,6 +29,13 @@ function press(selector: string): MouseEvent {
     return event;
 }
 
+function failScript(address: string): void {
+    const script = document.createElement('script');
+    Object.defineProperty(script, 'src', { value: address });
+    document.body.append(script);
+    script.dispatchEvent(new Event('error'));
+}
+
 const becomeReady = () => document.dispatchEvent(new Event(PRESSES_READY));
 
 beforeEach(() => {
@@ -71,11 +78,38 @@ it('leaves links and later presses alone', () => {
 });
 
 it('lets presses through when the code of the page cannot load', () => {
-    const script = document.createElement('script');
-    document.body.append(script);
-    script.dispatchEvent(new Event('error'));
+    failScript('https://sadra.nl/_next/static/chunk.js');
     press('#menu');
     expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
+});
+
+it('gives back the press it already held when a part then fails to load', () => {
+    press('#menu');
+    failScript('https://sadra.nl/_next/static/chunk.js');
+    expect(pressed).not.toHaveBeenCalled();
+    becomeReady();
+    expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
+});
+
+it('keeps presses when a script of somebody else fails', () => {
+    failScript('https://open.spotify.com/embed/iframe-api/v1');
+    expect(press('#menu').defaultPrevented).toBe(true);
+    becomeReady();
+    expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
+});
+
+it('brings the button into sight before it gives the press back', () => {
+    const button = document.querySelector('#menu');
+    if (button === null) throw new Error('no button');
+    const scroll = vi.fn(() => expect(pressed).not.toHaveBeenCalled());
+    button.scrollIntoView = scroll;
+    press('#menu');
+    becomeReady();
+    expect(scroll).toHaveBeenCalledExactlyOnceWith({
+        behavior: 'instant',
+        block: 'nearest',
+    });
+    expect(pressed).toHaveBeenCalledOnce();
 });
 
 it('never sends a form that is not ready yet', () => {

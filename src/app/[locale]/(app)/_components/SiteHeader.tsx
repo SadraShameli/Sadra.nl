@@ -1,5 +1,7 @@
 import { Suspense } from 'react';
 
+import { QuietErrorBoundary } from '~/components/QuietErrorBoundary';
+
 import Navbar from './Navbar';
 import { NavMenuId } from './navigation/navMenus';
 import { RootAccountingEntry } from './navigation/RootNavigationEntries';
@@ -11,9 +13,11 @@ export function SiteHeader() {
             accountMenu={<SessionAccountMenu />}
             menuExtras={{
                 [NavMenuId.Tools]: (
-                    <Suspense fallback={null}>
-                        <RootAccountingEntry />
-                    </Suspense>
+                    <QuietErrorBoundary>
+                        <Suspense fallback={null}>
+                            <RootAccountingEntry />
+                        </Suspense>
+                    </QuietErrorBoundary>
                 ),
             }}
         />

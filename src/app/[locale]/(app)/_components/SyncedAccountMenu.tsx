@@ -2,6 +2,7 @@
 
 import { Suspense, use, useEffect, useState } from 'react';
 
+import { QuietErrorBoundary } from '~/components/QuietErrorBoundary';
 import { type ShownSession, useSessionCheck } from '~/lib/auth/useSessionCheck';
 import { forgetLastFigures } from '~/lib/browserStorage';
 
@@ -19,9 +20,11 @@ export function SyncedAccountMenu({
     return (
         <>
             <AccountMenu signedIn={isSignedIn} />
-            <Suspense fallback={null}>
-                <SessionReader onRead={setIsSignedIn} session={session} />
-            </Suspense>
+            <QuietErrorBoundary>
+                <Suspense fallback={null}>
+                    <SessionReader onRead={setIsSignedIn} session={session} />
+                </Suspense>
+            </QuietErrorBoundary>
         </>
     );
 }

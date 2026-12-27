@@ -1,3 +1,5 @@
+import { formatUrl } from 'next/dist/shared/lib/router/utils/format-url';
+
 import type { AppHref } from '~/lib/i18n/AppRoute';
 
 import { splitLocale } from '~/lib/i18n/localePath';
@@ -15,13 +17,7 @@ export function targetOf(href: AppHref): URL {
         `${splitLocale(window.location.pathname).pathname}${search}${hash}`,
         origin,
     );
-    if (typeof href === 'string') return new URL(href, here);
-    const target = new URL(href.pathname ?? here.pathname, here);
-    target.search =
-        href.search ??
-        (typeof href.pathname === 'string' ? '' : here.search);
-    target.hash = href.hash ?? '';
-    return target;
+    return new URL(typeof href === 'string' ? href : formatUrl(href), here);
 }
 
 function isOtherPage({ pathname, search }: URL): boolean {

@@ -25,10 +25,11 @@ const SERVER_ENTRY =
 
 const SERVER_START =
     /^(?:app\/(?:.*\/)?(?:apple-icon|default|icon|layout|loading|manifest|not-found|opengraph-image|page|robots|route|sitemap|template)|instrumentation|proxy)\.tsx?$/u;
-const NAMED_IMPORT =
-    /^import\s+(?!type\s)(?:\w+,\s*)?\{(?<names>[^}]*)\}\s+from\s+'(?<from>[^']+)'/gmu;
+const VALUE_IMPORT =
+    /^import\s+(?!type\s)(?<clause>[^'"]*?)\s+from\s+'(?<from>[^']+)'/gmu;
 const NAMED_EXPORT =
-    /^export\s+\{(?<names>[^}]*)\}\s+from\s+'(?<from>[^']+)'/gmu;
+    /^export\s+(?<clause>\{[^}]*\})\s+from\s+'(?<from>[^']+)'/gmu;
+const NAMES_IN_BRACES = /\{(?<names>[^}]*)\}/u;
 const PASCAL_CASE = /^[A-Z][A-Z\d]*[a-z]/u;
 
 interface NamedEdge {
@@ -177,10 +178,22 @@ function filesDrawnOnServer(): ReadonlySet<string> {
 function isReadAsValue(name: string, file: string): boolean {
     return (
         !PASCAL_CASE.test(name) ||
-        new RegExp(String.raw`(?<![<\w/.])${name}[.(\[]`, 'u').test(
-            sources.get(file) ?? '',
-        )
+        new RegExp(
+            String.raw`(?<![<\w/.])${name}[.(\[]|\bObject\.\w+\(${name}\b`,
+            'u',
+        ).test(sources.get(file) ?? '')
     );
+}
+
+function namesIn(clause: string): readonly string[] {
+    const inBraces = NAMES_IN_BRACES.exec(clause)?.groups?.names ?? '';
+    const whole = clause
+        .replace(NAMES_IN_BRACES, '')
+        .split(',')
+        .map((name) => name.trim())
+        .filter((name) => name !== '')
+        .map((name) => (name.includes(' as ') ? name : `default as ${name}`));
+    return [...whole, ...inBraces.split(',').map((name) => name.trim())];
 }
 
 function namedEdgesOf(file: string, pattern: RegExp): readonly NamedEdge[] {
@@ -193,9 +206,7 @@ function namedEdgesOf(file: string, pattern: RegExp): readonly NamedEdge[] {
                 SOURCE_ROOT,
             );
             if (target === null) return [];
-            return (groups?.names ?? '')
-                .split(',')
-                .map((name) => name.trim())
+            return namesIn(groups?.clause ?? '')
                 .filter((name) => name !== '' && !name.startsWith('type '))
                 .map((name) => {
                     const [shared = name, local = shared] = name.split(' as ');
@@ -210,7 +221,7 @@ describe('the client boundary', () => {
         const files = filesDrawnOnServer();
         expect(files.size).toBeGreaterThan(500);
         const misread = [...files].flatMap((file) =>
-            namedEdgesOf(file, NAMED_IMPORT)
+            namedEdgesOf(file, VALUE_IMPORT)
                 .filter(
                     ({ local, shared, target }) =>
                         isReadAsValue(local, file) &&

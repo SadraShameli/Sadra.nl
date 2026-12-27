@@ -12,7 +12,7 @@ const LONGER_THAN_THE_DELAYS_MS = 200;
 let root: Root;
 
 function ExampleMenu() {
-    const { content, trigger } = useHoverMenu();
+    const { content, menu, trigger } = useHoverMenu();
     const { onCloseAutoFocus } = content;
     const list = useRef<HTMLDivElement>(null);
     useEffect(() => {
@@ -26,8 +26,11 @@ function ExampleMenu() {
     }, [onCloseAutoFocus]);
     return (
         <>
-            <Input aria-label="First" id="first" />
+            <Button id="first" type="button">
+                First
+            </Button>
             <Input aria-label="Second" id="second" />
+            <div contentEditable id="note" suppressContentEditableWarning />
             <Button
                 id="trigger"
                 onPointerEnter={trigger.onPointerEnter}
@@ -36,7 +39,13 @@ function ExampleMenu() {
             >
                 Menu
             </Button>
-            <div id="list" ref={list} role="menu" tabIndex={-1} />
+            <div
+                data-open={menu.open}
+                id="list"
+                ref={list}
+                role="menu"
+                tabIndex={-1}
+            />
         </>
     );
 }
@@ -75,7 +84,7 @@ afterEach(() => {
 });
 
 it.each([
-    ['gives the cursor back to the field it came from', 'list', 'first'],
+    ['gives the focus back to the button it came from', 'list', 'first'],
     [
         'leaves the cursor in the field the person is in by then',
         'second',
@@ -93,4 +102,17 @@ it.each([
             ?.dispatchEvent(new Event(CLOSING, { cancelable: true }));
     });
     expect(document.activeElement?.id).toBe(expected);
+});
+
+it.each([
+    ['opens under the mouse', 'first', 'true'],
+    ['stays closed while somebody types in a field', 'second', 'false'],
+    ['stays closed while somebody writes a note', 'note', 'false'],
+])('a menu %s', (_name, focused, expected) => {
+    act(() => focus(focused));
+    movePointer('pointerover');
+    expect(document.querySelector<HTMLElement>('#list')?.dataset.open).toBe(
+        expected,
+    );
+    expect(document.activeElement?.id).toBe(focused);
 });

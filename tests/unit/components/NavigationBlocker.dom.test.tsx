@@ -283,6 +283,22 @@ describe('NavigationBlocker', () => {
         expect(router.push).toHaveBeenCalledExactlyOnceWith('/#about');
     });
 
+    it('leaves for the choices a link names, in either form', async () => {
+        const root = mount();
+        for (const href of [
+            { pathname: routes.contact, query: { from: 'menu', step: 2 } },
+            { pathname: routes.contact, search: '?from=menu&step=2' },
+        ]) {
+            router.push.mockClear();
+            await renderInProvider(root, <SectionEditor href={href} />);
+            clickLeave();
+            answerDialog('Discard');
+            expect(router.push).toHaveBeenCalledExactlyOnceWith(
+                '/contact?from=menu&step=2',
+            );
+        }
+    });
+
     it('names the page without its language when a link only adds a section', async () => {
         window.history.replaceState(null, '', '/nl/contact?from=footer');
         await renderInProvider(

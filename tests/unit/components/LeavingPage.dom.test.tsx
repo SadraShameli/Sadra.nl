@@ -115,6 +115,7 @@ describe('the sign that a page is being left', () => {
         ['another page', routes.home],
         ['a section of another page', { hash: 'about', pathname: routes.home }],
         ['other results on the same page', '?from=menu'],
+        ['other results as an object', { query: { from: 'menu' } }],
     ])('shows after a press on a plain link to %s', (_name, href) => {
         show(<Link href={href}>Go</Link>);
         expect(isFaded()).toBe(false);
@@ -126,6 +127,10 @@ describe('the sign that a page is being left', () => {
         ['the same page', HERE],
         ['a section by its name', '#form'],
         ['a section as an object', { hash: 'form' }],
+        [
+            'the same results as an object',
+            { pathname: routes.contact, query: { from: 'footer' } },
+        ],
     ])('stays away after a press on a link to %s', (_name, href) => {
         show(<Link href={href}>Go</Link>);
         press('Go');

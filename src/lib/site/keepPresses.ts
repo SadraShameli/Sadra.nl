@@ -5,8 +5,9 @@ export function keepPresses(readyEvent: string): void {
         'button:not([type="submit"]), form[method="post" i]:not([action]) [type="submit"], [role="checkbox"], [role="radio"], [role="switch"]';
     const OPEN_MENU =
         '[aria-haspopup][aria-expanded="true"], [data-slot="navigation-menu-trigger"][aria-expanded="true"]';
-    const listening = new AbortController();
-    const { signal } = listening;
+    const SITE_SCRIPTS = '/_next/';
+    const keeping = new AbortController();
+    const { signal } = keeping;
     let kept: Element | null = null;
 
     const keep = (event: MouseEvent): void => {
@@ -29,9 +30,10 @@ export function keepPresses(readyEvent: string): void {
     };
     const stayOnPage = (event: Event): void => event.preventDefault();
     const release = (): void => {
-        listening.abort();
+        keeping.abort();
         if (!(kept instanceof HTMLElement) || !kept.isConnected) return;
         if (kept.matches(OPEN_MENU)) return;
+        kept.scrollIntoView({ behavior: 'instant', block: 'nearest' });
         const { height, left, top, width } = kept.getBoundingClientRect();
         const press = {
             bubbles: true,
@@ -49,10 +51,14 @@ export function keepPresses(readyEvent: string): void {
         window.removeEventListener('submit', stayOnPage);
     };
     const giveUp = ({ target }: Event): void => {
-        if (target instanceof HTMLScriptElement) listening.abort();
+        if (
+            target instanceof HTMLScriptElement &&
+            target.src.includes(SITE_SCRIPTS)
+        )
+            keeping.abort();
     };
 
     window.addEventListener('click', keep, { capture: true, signal });
     window.addEventListener('error', giveUp, { capture: true, signal });
-    document.addEventListener(readyEvent, release, { signal });
+    document.addEventListener(readyEvent, release, { once: true });
 }

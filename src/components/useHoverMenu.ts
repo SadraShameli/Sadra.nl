@@ -18,6 +18,8 @@ import { isFocusElsewhere } from '~/components/ui/use-return-focus';
 
 const OPEN_DELAY_MS = 80;
 const CLOSE_DELAY_MS = 180;
+const WRITTEN =
+    'input, select, textarea, [contenteditable]:not([contenteditable="false"])';
 
 interface HoverMenu {
     readonly content: Pick<
@@ -55,7 +57,9 @@ export function useHoverMenu(): HoverMenu {
         clearTimeout(timer.current);
         if (isOpen) return;
         wait(() => {
-            focusedBefore.current = document.activeElement;
+            const { activeElement } = document;
+            if (activeElement?.matches(WRITTEN)) return;
+            focusedBefore.current = activeElement;
             isHovering.current = true;
             hasLeft.current = false;
             setIsOpen(true);

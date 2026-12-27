@@ -11,10 +11,10 @@ import {
     splitLocale,
 } from '~/lib/i18n/localePath';
 import { routing } from '~/lib/i18n/routing';
+import { MISSING_SEGMENT } from '~/lib/site/missingPage';
 import { isPrivatePath, loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 
-const MISSING_PATH = '/missing';
 const TEMPORARY_REDIRECT_STATUS = 307;
 
 const localize = createIntlMiddleware({
@@ -67,7 +67,7 @@ export function proxyRedirect(
 
 export const config = {
     matcher: [
-        '/((?!api/|_next/|monitoring|apple-icon|icon|opengraph-image/|.*[.].*).*)',
+        '/((?!api/|_next/|monitoring|apple-icon|icon|opengraph-image|.*[.].*).*)',
         '/((?!api/|_next/).*%.*)',
         '/:locale(en|nl)?/(profile|profiel)/:path*',
     ],
@@ -89,7 +89,7 @@ function isResumePdf(pathname: string): boolean {
 
 function showMissingPage({ nextUrl, url }: NextRequest): NextResponse {
     const locale = splitLocale(nextUrl.pathname).locale ?? DEFAULT_LOCALE;
-    return NextResponse.rewrite(new URL(`/${locale}${MISSING_PATH}`, url));
+    return NextResponse.rewrite(new URL(`/${locale}/${MISSING_SEGMENT}`, url));
 }
 
 function temporaryRedirect(location: string): ProxyRedirect {
