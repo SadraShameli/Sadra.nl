@@ -20,10 +20,7 @@ function PublicPage({ userId }: { readonly userId: null | string }) {
 }
 
 function PrivatePage({ refreshAt = null }: { readonly refreshAt?: number }) {
-    useSessionCheck(
-        { refreshAt, userId: 'user-1' },
-        { isPrivate: true },
-    );
+    useSessionCheck({ refreshAt, userId: 'user-1' }, { isPrivate: true });
     return null;
 }
 
@@ -102,7 +99,9 @@ describe('the session check of a private page', () => {
 
     it('asks nothing when the login of an open page was extended', async () => {
         act(() =>
-            root.render(<PrivatePage refreshAt={Date.now() + 60 * 60 * 1000} />),
+            root.render(
+                <PrivatePage refreshAt={Date.now() + 60 * 60 * 1000} />,
+            ),
         );
         await pass(SLOW_MS);
         expect(getSession).not.toHaveBeenCalled();
