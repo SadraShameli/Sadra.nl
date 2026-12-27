@@ -7,6 +7,6 @@ import { RecordingCard } from './RecordingCard';
 export const LoadedRecordingPlayer = dynamic(
     () => import('./ConnectedRecordingPlayer'),
     {
-        loading: () => <RecordingCard aria-busy className="min-h-112" />,
+        loading: () => <RecordingCard aria-busy className="min-h-136" />,
     },
 );
