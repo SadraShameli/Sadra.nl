@@ -19,18 +19,16 @@ import {
 
 const state = vi.hoisted(() => ({
     info: vi.fn(),
-    settings: null as null | { from: string; token: string; url: string },
+    settings: null as null | object,
 }));
 
 vi.mock('~/lib/observability/logger', () => ({ logger: { info: state.info } }));
 vi.mock('~/server/email/mail', () => ({ mailSettings: () => state.settings }));
 
 const TEXT = textIn(Locale.English, 'email');
-const SENDER = 'Garden <garden@example.org>';
 const RESET_URL = 'https://sadra.nl/reset-password/abc123';
 
-const bodySchema = z.object({
-    from: z.string(),
+const bodySchema = z.looseObject({
     headers: z.record(z.string(), z.string()),
     html: z.string(),
     reply_to: z.array(z.string()).optional(),
@@ -54,7 +52,7 @@ async function keep(message: EmailMessage) {
 
 beforeEach(() => {
     vi.clearAllMocks();
-    state.settings = { from: SENDER, token: 'lm_key', url: 'http://127.0.0.1' };
+    state.settings = {};
 });
 
 describe('keepMail', () => {
@@ -68,7 +66,6 @@ describe('keepMail', () => {
         const [row] = rows;
         expect(row?.kind).toBe(EmailKind.PasswordReset);
         expect(row?.body).toMatchObject({
-            from: SENDER,
             headers: { 'Auto-Submitted': 'auto-generated' },
             to: ['jane@example.com'],
         });
@@ -77,6 +74,7 @@ describe('keepMail', () => {
         expect(row?.body.text).toContain(RESET_URL);
         expect(row?.body.text).not.toContain('<');
         expect(row?.body).not.toHaveProperty('reply_to');
+        expect(row?.body).not.toHaveProperty('from');
     });
 
     it('lets who gets notices switch them off from the mail', async () => {

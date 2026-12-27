@@ -15,14 +15,12 @@ export async function keepMail(
     db: MailQueueDatabase,
     message: EmailMessage,
 ): Promise<boolean> {
-    const settings = mailSettings();
-    if (settings === null) {
+    if (mailSettings() === null) {
         throw new Error('This site has no settings to send mail with.');
     }
     const { id, kind, replyTo, subject, to } = message;
     const isKept = await queue.add(db, {
         content: message.content(),
-        from: settings.from,
         headers: message.headers(),
         id,
         kind,

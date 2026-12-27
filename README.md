@@ -74,21 +74,21 @@ A report holds the kind of error, its cleaned words, its place in the code, the 
 
 ### Email
 
-Every mail is a row in the table `mail_outbox` before it is sent. The site looks every five seconds, sends what is due through [Lettermint](https://lettermint.co) and deletes the row as soon as Lettermint has taken it. A mail that could not be sent is tried again, also after a restart, and never sent twice. The text of a mail with a link or a code is emptied when the link expires, any other row goes after 28 days.
+Every mail is a row in the table `mail_outbox` before it is sent. The site looks every five seconds, sends what is due through [Lettermint](https://lettermint.co) and deletes the row as soon as Lettermint has taken it. A mail that could not be sent is tried again, also after a restart, and never sent twice. The text of a mail with a link or a code is emptied when the link expires. Any other mail that was refused stays for 28 days after its last try, and one that waits for at most 59 days, so none stays longer than 87 days unless somebody sends it again by hand.
 
-`EMAIL_FROM` is written as `Name <address>`. Only an address, as before, still works and gets the name of the owner; without it the site uses its own address. Without `LETTERMINT_PROJECT_TOKEN` nothing is sent: a production site then refuses every request for a mail, for a known and an unknown address alike, and reports it at its start. While developing, a password reset and a sign-up without mail settings only say so in the log. Real mail leaves only from a production site with an `https` address. Everything else sends only to `LETTERMINT_URL`, an inbox on this computer: `bun run email:inbox` shows what the local site sends on `http://127.0.0.1:3202`, and `bun run email:preview` shows every mail with invented texts on `http://localhost:3201`. Never start `email dev` itself: it sends each mail you open to an outside address.
+`EMAIL_FROM` is written as `Name <address>`. Only an address, as before, still works and gets the name of the owner; without it the site uses its own address. A corrected sender also counts for what waits. Without `LETTERMINT_PROJECT_TOKEN` nothing is sent: a production site then refuses every request for a mail, for a known and an unknown address alike, and reports it at its start. While developing, a password reset and a sign-up without mail settings only say so in the log. Real mail leaves only from a production site with an `https` address. Everything else sends only to `LETTERMINT_URL`, an inbox on this computer: `bun run email:inbox` shows what the local site sends on `http://127.0.0.1:3202`, and `bun run email:preview` shows every mail with invented texts on `http://localhost:3201`. Never start `email dev` itself: it sends each mail you open to an outside address.
 
 The free plan gives 300 mails a month to a whole Lettermint team, so all sites in one team share them. This site sends at most 200 in 31 days ([src/server/email/rules.ts](src/server/email/rules.ts)), divided in parts:
 
 - 40% for login, password and account mails of somebody whose browser logged in before. A cookie proves that. A stranger without an account cannot use this part, also not with the address of a member; with accounts of his own he can.
 - 25% for people the site does not know yet, 5% for login links of visitors who asked often, 15% for the contact form and 5% for loudness alerts. A member on a new device counts as unknown, so when strangers use up this part, that member gets no login mail there either.
-- The other notices take only what is left.
+- The other notices take only what is left. A kind without a part of its own has a ceiling (`mostAMonth`), so that none of them takes it all.
 
 [src/lib/auth/mailDoor.ts](src/lib/auth/mailDoor.ts) holds the limits for each visitor and address. They end within a day. What counts for 31 days only decides from which part a mail comes. When no part has room, the person reads that no mail can be sent.
 
 Lettermint having taken a mail does not mean that it arrived. Fill in **Bounce and complaint forwarding** in its project with an address that somebody reads, and look under **Suppressions** when somebody misses a mail.
 
-What waits, and what failed, is shown by these commands, in the terminal of the `web` container as `bun email.js list` and so on. When a message of the contact form cannot be sent, the log and Sentry say so, and `show` gives its text for 28 days:
+What waits, and what failed, is shown by these commands, in the terminal of the `web` container as `bun email.js list` and so on. When a message of the contact form cannot be sent, the log and Sentry say so, and `show` gives its text:
 
 ```sh
 bun run cli email list
@@ -96,6 +96,8 @@ bun run cli email show <number>
 bun run cli email retry <number>
 bun run cli email remove <number> --yes
 ```
+
+From a checkout, `retry` and `remove` refuse the live database unless `--live` is added. In the container they need nothing.
 
 `src/server/email/` holds files that every project of the owner shares, letter for letter; only `theme.tsx`, `rules.ts` and `mail.ts` belong to this site, and the mails themselves stand in `src/lib/email/messages`. `src/cli/base/email-group.ts` and the files `email-inbox.ts`, `email-preview.ts` and `fake-lettermint.ts` in `tests/stubs` are shared too.
 

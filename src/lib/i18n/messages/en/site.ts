@@ -148,7 +148,7 @@ export const siteMessages = {
             },
             contactMessages: {
                 name: 'Contact messages',
-                text: 'The name, email address and message you send through the contact form, together with your IP address. They reach me by email, in my mailbox at Google. The database keeps them until that email is sent, usually for a few seconds, and for at most 28 days if it cannot be sent.',
+                text: 'The name, email address and message you send through the contact form, together with your IP address. They reach me by email, in my mailbox at Google. The database keeps them until that email is sent, usually for a few seconds. If it cannot be sent, they stay for at most three months, counted again when I send them again by hand.',
             },
             errorReports: {
                 name: 'Error reports and logs',
@@ -208,7 +208,7 @@ export const siteMessages = {
             title: 'Who receives data',
         },
         retention: {
-            body: 'A session lasts 30 days and is extended while you use the site. A login link works for {signInLink}; links to verify your email, reset your password or delete your account work for {otherLinks}. What you save in your account stays until you delete it. The database keeps an email until it is sent. If that fails, it deletes the text of an email with a link when the link expires, and any other email after 28 days. Sentry keeps error reports and loading times for 30 days.',
+            body: 'A session lasts 30 days and is extended while you use the site. A login link works for {signInLink}; links to verify your email, reset your password or delete your account work for {otherLinks}. What you save in your account stays until you delete it. The database keeps an email until it is sent. If that fails, it deletes the text of an email with a link when the link expires, and any other email after three months at most, counted again when I send it again by hand. Sentry keeps error reports and loading times for 30 days.',
             title: 'How long it lasts',
         },
         rights: {

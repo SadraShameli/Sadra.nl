@@ -152,7 +152,7 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
             },
             contactMessages: {
                 name: 'Contactberichten',
-                text: 'De naam, het e-mailadres en het bericht die je via het contactformulier verstuurt, samen met je IP-adres. Ze bereiken mij per e-mail, in mijn mailbox bij Google. De database bewaart ze tot die e-mail is verstuurd, meestal een paar seconden, en hooguit 28 dagen als dat niet lukt.',
+                text: 'De naam, het e-mailadres en het bericht die je via het contactformulier verstuurt, samen met je IP-adres. Ze bereiken mij per e-mail, in mijn mailbox bij Google. De database bewaart ze tot die e-mail is verstuurd, meestal een paar seconden. Lukt dat niet, dan blijven ze hooguit drie maanden staan, opnieuw geteld als ik ze zelf nog eens verstuur.',
             },
             errorReports: {
                 name: 'Foutmeldingen en logs',
@@ -212,7 +212,7 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
             title: 'Wie gegevens ontvangt',
         },
         retention: {
-            body: 'Een sessie duurt 30 dagen en wordt verlengd zolang je de site gebruikt. Een inloglink werkt {signInLink}; links om je e-mailadres te bevestigen, je wachtwoord opnieuw in te stellen of je account te verwijderen werken {otherLinks}. Wat je in je account opslaat, blijft staan tot je het verwijdert. De database bewaart een e-mail tot die is verstuurd. Lukt dat niet, dan wist hij de tekst van een e-mail met een link zodra de link verloopt, en elke andere e-mail na 28 dagen. Sentry bewaart foutmeldingen en laadtijden 30 dagen.',
+            body: 'Een sessie duurt 30 dagen en wordt verlengd zolang je de site gebruikt. Een inloglink werkt {signInLink}; links om je e-mailadres te bevestigen, je wachtwoord opnieuw in te stellen of je account te verwijderen werken {otherLinks}. Wat je in je account opslaat, blijft staan tot je het verwijdert. De database bewaart een e-mail tot die is verstuurd. Lukt dat niet, dan wist hij de tekst van een e-mail met een link zodra de link verloopt, en elke andere e-mail na hooguit drie maanden, opnieuw geteld als ik die zelf nog eens verstuur. Sentry bewaart foutmeldingen en laadtijden 30 dagen.',
             title: 'Hoelang het bewaard blijft',
         },
         rights: {

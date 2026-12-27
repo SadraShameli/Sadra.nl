@@ -69,7 +69,10 @@ describe.skipIf(!hasMailDatabase)('the outbox (needs SITE_ROLE_DATABASE_URL)', (
     }
 
     function rows() {
-        return database.queries.select().from(mails).orderBy(mails.createdAt);
+        return database.queries
+            .select()
+            .from(mails)
+            .orderBy(mails.createdAt, mails.rank);
     }
 
     async function onlyRow() {
@@ -78,14 +81,29 @@ describe.skipIf(!hasMailDatabase)('the outbox (needs SITE_ROLE_DATABASE_URL)', (
         return row;
     }
 
+    async function cutOffBeforeAsking(): Promise<void> {
+        const { body } = await onlyRow();
+        desk.fake.answerWith({ isTaken: false, status: 401 });
+        await sendDueMail(desk.sending);
+        await database.queries.update(mails).set({
+            body,
+            nextTryAt: new Date(),
+            reason: null,
+            state: MailState.Sending,
+        });
+        desk.news.length = 0;
+    }
+
     it('keeps a mail before it is sent, and nothing of it afterwards', async () => {
         await add('question', { replyTo: 'visitor@example.org' });
-        const { body, id, state } = await onlyRow();
+        const { id, state } = await onlyRow();
 
         expect(state).toBe(MailState.Waiting);
         await sendDueMail(desk.sending);
 
-        expect(desk.fake.asked).toEqual([{ body, key: id, token: 'lm_a' }]);
+        expect(desk.fake.asked).toEqual([
+            { body: expect.any(String) as string, key: id, token: 'lm_a' },
+        ]);
         expect(desk.fake.delivered).toEqual([
             {
                 from: 'Garden <garden@example.org>',
@@ -97,7 +115,7 @@ describe.skipIf(!hasMailDatabase)('the outbox (needs SITE_ROLE_DATABASE_URL)', (
                 to: [RECEIVER],
             },
         ]);
-        expect(JSON.parse(body)).toMatchObject({
+        expect(JSON.parse(desk.fake.asked[0]?.body ?? '')).toMatchObject({
             settings: { track_clicks: false, track_opens: false },
         });
         await expect(rows()).resolves.toEqual([]);
@@ -217,6 +235,58 @@ describe.skipIf(!hasMailDatabase)('the outbox (needs SITE_ROLE_DATABASE_URL)', (
             reason: 'other_project',
             state: MailState.Doubtful,
         });
+    });
+
+    it('sends a waiting mail with the sender of today', async () => {
+        desk.fake.answerWith({
+            body: { errors: { from: ['unknown domain'] } },
+            isTaken: false,
+            status: 422,
+        });
+        await add('question');
+        await sendDueMail(desk.sending);
+        const { settings } = desk.sending;
+
+        desk.pass(MINUTE_MS);
+        await sendDueMail({
+            ...desk.sending,
+            settings: { ...settings, from: 'Orchard <orchard@example.org>' },
+        });
+
+        expect(desk.fake.delivered.map(({ from }) => from)).toEqual([
+            'Orchard <orchard@example.org>',
+        ]);
+    });
+
+    it('asks with the same words after a doubt, whoever the sender is by then', async () => {
+        desk.fake.answerWith({ isBroken: true, isTaken: true });
+        await add('question');
+        await sendDueMail(desk.sending);
+        const { settings } = desk.sending;
+
+        desk.pass(MINUTE_MS);
+        await sendDueMail({
+            ...desk.sending,
+            settings: { ...settings, from: 'Orchard <orchard@example.org>' },
+        });
+
+        const [first, second] = desk.fake.asked;
+        expect(second).toEqual(first);
+        expect(desk.fake.delivered.map(({ from }) => from)).toEqual([
+            settings.from,
+        ]);
+        await expect(rows()).resolves.toEqual([]);
+    });
+
+    it('gives a mail its sender that was cut off before it had one', async () => {
+        await add('question');
+        await cutOffBeforeAsking();
+
+        await sendDueMail(desk.sending);
+
+        expect(desk.fake.delivered.map(({ from }) => from)).toEqual([
+            desk.sending.settings.from,
+        ]);
     });
 
     it('sends with a new key what surely was not sent with the old one', async () => {
@@ -371,6 +441,38 @@ describe.skipIf(!hasMailDatabase)('the outbox (needs SITE_ROLE_DATABASE_URL)', (
         ]);
     });
 
+    it.each([
+        ['the connection broke', { isBroken: true, isTaken: false }],
+        [
+            'the answer was unreadable',
+            { body: 'no json', isTaken: false, status: 200 },
+        ],
+        ['the program was cut off', null],
+    ])(
+        'never says "refused" of a mail that may have left when %s',
+        async (_, answer) => {
+            await add('question');
+            if (answer === null) {
+                await cutOffBeforeAsking();
+            } else {
+                desk.fake.answerWith(answer);
+                await sendDueMail(desk.sending);
+            }
+
+            desk.fake.answerWith(MAIL_IS_LOST);
+            desk.pass(MINUTE_MS);
+            await sendDueMail(desk.sending);
+
+            await expect(onlyRow()).resolves.toMatchObject({
+                reason: 'status_422',
+                state: MailState.Doubtful,
+            });
+            expect(desk.serious).toEqual([
+                expect.stringContaining('may have been sent, nobody knows'),
+            ]);
+        },
+    );
+
     it('ends only the mail that is wrong itself, keeps its text and tells', async () => {
         desk.fake.answerWith(MAIL_IS_LOST);
         await add('question', { subject: 'Wrong' });
@@ -413,6 +515,60 @@ describe.skipIf(!hasMailDatabase)('the outbox (needs SITE_ROLE_DATABASE_URL)', (
             state: MailState.Late,
         });
         expect(desk.serious).toHaveLength(1);
+    });
+
+    it('empties a link that is over also while Lettermint asks to wait', async () => {
+        desk.fake.answerWith({
+            headers: { 'retry-after': '36000' },
+            isTaken: false,
+            status: 429,
+        });
+        await add('login');
+        await add('question');
+        await sendDueMail(desk.sending);
+
+        desk.pass(HOUR_MS);
+        await sendDueMail(desk.sending);
+
+        expect(desk.fake.asked).toHaveLength(1);
+        await expect(rows()).resolves.toMatchObject([
+            { body: '', kind: 'login', state: MailState.Late },
+            { kind: 'question', state: MailState.Waiting },
+        ]);
+    });
+
+    it('takes no link away from a program that is still sending it', async () => {
+        await add('login');
+        desk.pass(HOUR_MS);
+        await database.queries.update(mails).set({
+            nextTryAt: new Date(Date.now() + 2 * HOUR_MS),
+            state: MailState.Sending,
+            triedAt: new Date(),
+        });
+
+        await sendDueMail(desk.sending);
+
+        await expect(onlyRow()).resolves.toMatchObject({
+            state: MailState.Sending,
+        });
+    });
+
+    it('does not say of a link that may have arrived that it was not sent', async () => {
+        desk.fake.answerWith({ isBroken: true, isTaken: true });
+        await add('login');
+        await sendDueMail(desk.sending);
+
+        desk.pass(HOUR_MS);
+        await sendDueMail(desk.sending);
+
+        const { body, id, state } = await onlyRow();
+        expect({ body, state }).toEqual({
+            body: '',
+            state: MailState.Doubtful,
+        });
+        expect(desk.serious).toEqual([
+            `Mail ${id} (login) may have been sent, nobody knows: too_late.`,
+        ]);
     });
 
     it('sends first what somebody waits for', async () => {
@@ -462,6 +618,36 @@ describe.skipIf(!hasMailDatabase)('the outbox (needs SITE_ROLE_DATABASE_URL)', (
         ]);
     });
 
+    it('tells of every mail it removes that was not merely late', async () => {
+        desk.fake.answerWith({ isBroken: true, isTaken: true });
+        await add('login');
+        await sendDueMail(desk.sending);
+        await add('login');
+        desk.pass(HOUR_MS);
+        await sendDueMail(desk.sending);
+        await expect(rows()).resolves.toHaveLength(2);
+        desk.news.length = 0;
+
+        desk.pass(28 * DAY_MS);
+        await forgetOldMail(desk.sending);
+
+        await expect(rows()).resolves.toEqual([]);
+        expect(desk.serious).toEqual([
+            expect.stringContaining('It was doubtful: too_late.'),
+        ]);
+    });
+
+    it('keeps no waiting mail longer than 28 days where nothing waits for room', async () => {
+        await add('question');
+        desk.pass(28 * DAY_MS);
+        await forgetOldMail(desk.sending);
+
+        await expect(rows()).resolves.toEqual([]);
+        expect(desk.serious).toEqual([
+            expect.stringContaining('is removed after 28 days'),
+        ]);
+    });
+
     describe('the list for the maintainer', () => {
         it('shows a failed mail, sends it again under a new key and removes it', async () => {
             const list = mailList(database.queries);
@@ -492,6 +678,36 @@ describe.skipIf(!hasMailDatabase)('the outbox (needs SITE_ROLE_DATABASE_URL)', (
             ]);
             await expect(list.remove(again.id)).resolves.toBe(true);
             await expect(list.all()).resolves.toEqual([]);
+        });
+
+        it('sends no mail again whose text is gone', async () => {
+            const list = mailList(database.queries);
+            desk.fake.answerWith({ isBroken: true, isTaken: true });
+            await add('login');
+            await sendDueMail(desk.sending);
+            desk.pass(HOUR_MS);
+            await sendDueMail(desk.sending);
+            const { id } = await onlyRow();
+
+            await expect(list.sendAgain(id)).resolves.toBe(false);
+            await expect(list.remove(id)).resolves.toBe(true);
+        });
+
+        it('keeps a mail that is repeated by hand as long as a new one', async () => {
+            const list = mailList(database.queries);
+            desk.fake.answerWith(MAIL_IS_LOST, { isTaken: false, status: 401 });
+            await add('question');
+            await sendDueMail(desk.sending);
+            const { id } = await onlyRow();
+            await database.queries
+                .update(mails)
+                .set({ createdAt: new Date(Date.now() - 40 * DAY_MS) });
+
+            await list.sendAgain(id);
+            await sendDueMail(desk.sending);
+            await forgetOldMail(desk.sending);
+
+            await expect(rows()).resolves.toHaveLength(1);
         });
 
         it('forgets every mail to somebody who is gone, whatever others wrote', async () => {
@@ -566,6 +782,93 @@ describe.skipIf(!hasMailDatabase)('the outbox (needs SITE_ROLE_DATABASE_URL)', (
                 false,
             ]);
             await expect(rows()).resolves.toHaveLength(6);
+        });
+
+        it('do not count a mail whose transaction or part of it was undone', async () => {
+            const narrow = queueFor(tight);
+            const { queries } = database;
+            const undo = new Error('undone');
+            await expect(
+                queries.transaction(async (transaction) => {
+                    await narrow.add(transaction, newMail('login'));
+                    throw undo;
+                }),
+            ).rejects.toThrow('undone');
+            await queries.transaction(async (transaction) => {
+                await expect(
+                    transaction.transaction(async (part) => {
+                        await narrow.add(part, newMail('login'));
+                        throw undo;
+                    }),
+                ).rejects.toThrow('undone');
+                await expect(
+                    narrow.add(transaction, newMail('login')),
+                ).resolves.toBe(true);
+            });
+            await expect(rows()).resolves.toHaveLength(1);
+
+            await expect(narrow.add(queries, newMail('login'))).resolves.toBe(
+                true,
+            );
+            await expect(narrow.add(queries, newMail('login'))).resolves.toBe(
+                false,
+            );
+        });
+
+        it('count a mail whose transaction is still open', async () => {
+            const narrow = queueFor(tight);
+            const { queries } = database;
+            await queries.transaction(async (transaction) => {
+                await narrow.add(transaction, newMail('login'));
+                await narrow.add(transaction, newMail('login'));
+
+                await expect(
+                    narrow.add(queries, newMail('login')),
+                ).resolves.toBe(false);
+                await expect(
+                    narrow.add(transaction, newMail('login')),
+                ).resolves.toBe(false);
+            });
+        });
+
+        it('count a mail that was sent and is gone', async () => {
+            const narrow = queueFor(tight);
+            await narrow.add(database.queries, newMail('login'));
+            await narrow.add(database.queries, newMail('login'));
+            await sendDueMail(desk.sending);
+            await expect(rows()).resolves.toEqual([]);
+
+            await expect(
+                narrow.add(database.queries, newMail('login')),
+            ).resolves.toBe(false);
+        });
+
+        it('let a project send one more every few hours when a day is full', async () => {
+            const wide = queueFor(RULES);
+            const add = (most: number, withinMs: number) =>
+                wide.add(database.queries, newMail('login'), [
+                    { most, name: `reader in ${String(withinMs)}`, withinMs },
+                ]);
+            const ask = async () =>
+                (await add(3, DAY_MS)) || (await add(1, 4 * HOUR_MS));
+            const answers: boolean[] = [];
+            vi.useFakeTimers({ toFake: ['Date'] });
+            for (const hours of [0, 0, 0, 0, 0, 4, 0, 4]) {
+                vi.setSystemTime(Date.now() + hours * HOUR_MS);
+                answers.push(await ask());
+            }
+            vi.useRealTimers();
+
+            expect(answers).toEqual([
+                true,
+                true,
+                true,
+                true,
+                false,
+                true,
+                false,
+                true,
+            ]);
         });
 
         it('do not count what could not be kept', async () => {

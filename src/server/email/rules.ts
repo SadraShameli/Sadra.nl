@@ -18,6 +18,7 @@ const ACCOUNT_LINK = {
 const NOTICE = {
     canWait: true,
     mostADay: 10,
+    mostAMonth: 4,
     mostToOneAnHour: 10,
     usefulForMs: 3 * DAY_MS,
 };
@@ -32,8 +33,12 @@ export const MAIL_RULES = {
         [EmailKind.EmailVerification]: { ...ACCOUNT_LINK, share: 0.1 },
         [EmailKind.NewcomerMagicLink]: { ...LOGIN_LINK, share: 0.1 },
         [EmailKind.NewcomerPasswordReset]: { ...ACCOUNT_LINK, share: 0.05 },
-        [EmailKind.SpareLoginLink]: { ...LOGIN_LINK, share: 0.05 },
-        [EmailKind.SpareLink]: ACCOUNT_LINK,
+        [EmailKind.SpareLoginLink]: {
+            ...LOGIN_LINK,
+            mostAMonth: 15,
+            share: 0.05,
+        },
+        [EmailKind.SpareLink]: { ...ACCOUNT_LINK, mostAMonth: 5 },
         [EmailKind.LoudnessAlert]: {
             mostADay: 10,
             mostToOneAnHour: 3,
@@ -45,10 +50,15 @@ export const MAIL_RULES = {
             mostToOneAnHour: 50,
             share: 0.15,
         },
-        [EmailKind.SpareContact]: { mostADay: 20, mostToOneAnHour: 20 },
+        [EmailKind.SpareContact]: {
+            mostADay: 20,
+            mostAMonth: 5,
+            mostToOneAnHour: 20,
+        },
         [EmailKind.SignUpNotification]: {
             canWait: true,
             mostADay: 50,
+            mostAMonth: 10,
             mostToOneAnHour: 50,
         },
         [EmailKind.RecordingCreated]: NOTICE,

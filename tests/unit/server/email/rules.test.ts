@@ -62,6 +62,22 @@ describe('the limits for mail', () => {
         expect(sumOf(Object.values(EmailKind).map(shareOf))).toBeCloseTo(0.9);
     });
 
+    it('stop every kind without a part of its own before it takes all', () => {
+        const kept = sumOf(Object.values(EmailKind).map((kind) =>
+            Math.floor((kinds[kind].share ?? 0) * 200),
+        ));
+        const others = Object.values(EmailKind).filter(
+            (kind) => kinds[kind].share === undefined,
+        );
+
+        expect(others).toHaveLength(7);
+        for (const kind of others) {
+            expect(kinds[kind].mostAMonth).toBeLessThanOrEqual(
+                (200 - kept) / 2,
+            );
+        }
+    });
+
     it.each(NOTICES)('let %s take only what is kept for nobody', (kind) => {
         expect(kinds[kind].canWait).toBe(true);
         expect(kinds[kind].share).toBeUndefined();
