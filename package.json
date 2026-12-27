@@ -134,7 +134,6 @@
         "zxcvbn": "^4.4.2"
     },
     "devDependencies": {
-        "@next/eslint-plugin-next": "^16.5.3",
         "@next/playwright": "16.5.3",
         "@playwright/test": "^1.66.1",
         "@sentry/bun": "^11.28.0",
@@ -150,10 +149,6 @@
         "@vitest/coverage-v8": "^5.1.2",
         "cssnano": "^10.2.0",
         "drizzle-kit": "^0.31.11",
-        "eslint-plugin-drizzle": "^0.2.3",
-        "eslint-plugin-jsx-a11y": "^6.10.2",
-        "eslint-plugin-perfectionist": "^5.14.0",
-        "eslint-plugin-unicorn": "^81.0.2",
         "fontkit": "3.1.1",
         "happy-dom": "^21.0.4",
         "knip": "^6.57.0",
