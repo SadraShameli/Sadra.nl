@@ -1,4 +1,5 @@
-import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime';
+import { RouterContext } from 'next/dist/shared/lib/router-context.shared-runtime';
+import type { NextRouter } from 'next/router';
 import type { ComponentProps } from 'react';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -8,22 +9,7 @@ import { pageLeave } from '~/components/pageLeave';
 import { Link } from '~/lib/i18n/Link';
 import { routes } from '~/lib/site/routes';
 
-vi.mock('next/link', async () => {
-    const { default: Link } = await import('next/dist/client/app-dir/link');
-    return { default: Link };
-});
-
-type Router = NonNullable<ComponentProps<typeof AppRouterContext>['value']>;
-
-const ROUTER: Router = {
-    back: vi.fn(),
-    bfcacheId: 'page',
-    forward: vi.fn(),
-    prefetch: vi.fn(),
-    push: vi.fn(),
-    refresh: vi.fn(),
-    replace: vi.fn(),
-};
+const ROUTER = { push: vi.fn() } as unknown as NextRouter;
 
 function stayHere(event: Event): void {
     event.preventDefault();
@@ -41,7 +27,7 @@ describe('a press on a link', () => {
     ): readonly boolean[] {
         act(() => {
             root.render(
-                <AppRouterContext value={ROUTER}>
+                <RouterContext value={ROUTER}>
                     <Link
                         href={routes.contact}
                         onNavigate={(event) => event.preventDefault()}
@@ -50,7 +36,7 @@ describe('a press on a link', () => {
                     >
                         Go
                     </Link>
-                </AppRouterContext>,
+                </RouterContext>,
             );
         });
         act(() => {
