@@ -15,12 +15,18 @@ export function VisitorButtons({
     return (
         <div className="grid w-full grid-cols-2 gap-2">
             <Button asChild variant="outline">
-                <BlockableLink href={routes.auth.signup} onClick={onChoose}>
+                <BlockableLink
+                    href={routes.auth.signup}
+                    {...(onChoose && { onClick: onChoose })}
+                >
                     {t('signUp')}
                 </BlockableLink>
             </Button>
             <Button asChild>
-                <BlockableLink href={routes.auth.login} onClick={onChoose}>
+                <BlockableLink
+                    href={routes.auth.login}
+                    {...(onChoose && { onClick: onChoose })}
+                >
                     {t('logIn')}
                 </BlockableLink>
             </Button>

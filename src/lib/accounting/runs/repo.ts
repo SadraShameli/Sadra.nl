@@ -380,16 +380,14 @@ export class AccountingRunRepo {
         id: RunId,
         userId: UserId,
         txnId: string,
-        patch: Partial<
-            Pick<
-                Booking,
+        patch: {
+            [Name in
                 | 'counterpartLedger'
                 | 'counterpartName'
                 | 'direction'
                 | 'isRefund'
-                | 'taxCode'
-            >
-        >,
+                | 'taxCode']?: Booking[Name] | undefined;
+        },
     ): Promise<void> {
         const isEdited = await db.transaction(async (transaction) => {
             const [stored] = await transaction
@@ -451,7 +449,9 @@ export class AccountingRunRepo {
 function assertNoRefundOut(
     bookings: readonly Booking[] | undefined,
     txnId: string,
-    patch: Partial<Booking>,
+    patch: {
+        [Name in 'direction' | 'isRefund']?: Booking[Name] | undefined;
+    },
 ): void {
     if (patch.direction === undefined && patch.isRefund === undefined) return;
     const booking = bookings?.find((stored) => stored.txnId === txnId);

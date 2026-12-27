@@ -12,5 +12,7 @@ export async function GET(
 
     const result = await readPublicSensor({ id: parsed.data.id });
 
-    return NextResponse.json(result.data ?? result, { status: result.status });
+    return NextResponse.json(result.data ?? result, {
+        status: result.status ?? 200,
+    });
 }

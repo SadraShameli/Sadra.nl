@@ -54,7 +54,9 @@ const GOAL_CALENDAR_MARKERS: readonly {
 
 const CALENDAR_CLASS = 'w-full p-0';
 
-const CALENDAR_CLASS_NAMES: ComponentProps<typeof Calendar>['classNames'] = {
+const CALENDAR_CLASS_NAMES: NonNullable<
+    ComponentProps<typeof Calendar>['classNames']
+> = {
     day: 'relative h-12 flex-1 p-0 text-center select-none *:data-[day]:h-full',
     today: 'rounded-md bg-accent text-accent-foreground',
 };

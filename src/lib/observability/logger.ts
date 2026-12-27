@@ -55,7 +55,7 @@ function buildBaseLogger(): PinoLogger {
     const level = process.env.LOG_LEVEL ?? (isDevelopment ? 'debug' : 'info');
 
     return pino({
-        base: undefined,
+        base: null,
         formatters: {
             level: (label) => ({ level: label }),
         },

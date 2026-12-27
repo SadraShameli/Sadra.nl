@@ -4,7 +4,7 @@ import { errorText } from '~/lib/i18n/ErrorText';
 
 type PlainIssue = PlainSubject<z.core.$ZodIssue>;
 type PlainSubject<Issue> = Issue extends z.core.$ZodIssue
-    ? Omit<Issue, 'message' | 'path'>
+    ? Omit<Issue, 'input' | 'message' | 'path'>
     : never;
 
 const LIST_ORIGINS: ReadonlySet<string> = new Set(['array', 'map', 'set']);

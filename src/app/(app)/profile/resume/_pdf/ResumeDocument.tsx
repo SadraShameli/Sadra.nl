@@ -482,7 +482,7 @@ function Section({
     wrap?: boolean;
 }) {
     return (
-        <View style={title ? styles.sectionStart : undefined} wrap={wrap}>
+        <View {...(title && { style: styles.sectionStart })} wrap={wrap}>
             {title && <SectionLabel title={title} />}
             {children}
         </View>

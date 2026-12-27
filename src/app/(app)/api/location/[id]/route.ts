@@ -14,5 +14,7 @@ export async function GET(
         location_id: parsed.data.id,
     });
 
-    return NextResponse.json(result.data ?? result, { status: result.status });
+    return NextResponse.json(result.data ?? result, {
+        status: result.status ?? 200,
+    });
 }

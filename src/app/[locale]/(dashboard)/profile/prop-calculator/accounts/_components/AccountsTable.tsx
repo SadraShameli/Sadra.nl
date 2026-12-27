@@ -846,7 +846,7 @@ function valueCell(
         columns: AccountValueColumns,
         account: AccountListRow['account'],
     ) => React.ReactNode,
-): DataTableColumn<AccountListRow>['cell'] {
+): NonNullable<DataTableColumn<AccountListRow>['cell']> {
     return ({ row: { original: row } }) => {
         if (!isActiveAccount(row.account)) {
             return (

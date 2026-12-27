@@ -49,10 +49,9 @@ export function ResetPasswordForm({
         defaultValues: { confirm: '', password: '', token: '' },
         resetOptions: { keepDirtyValues: true },
         resolver: resetPasswordResolver,
-        values:
-            token === undefined
-                ? undefined
-                : { confirm: '', password: '', token },
+        ...(token !== undefined && {
+            values: { confirm: '', password: '', token },
+        }),
     });
     const { control } = form;
     const password = useWatch({ control, name: 'password' });

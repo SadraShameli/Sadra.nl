@@ -40,7 +40,7 @@ export function RichTextPdf({
     style?: PdfStyle;
 }) {
     return (
-        <View style={style}>
+        <View {...(style && { style })}>
             {document.content.map((block, index) => (
                 <Block
                     block={block}
@@ -135,7 +135,7 @@ function List({
     markerOf: (index: number) => string;
 }) {
     return (
-        <View style={isNested ? undefined : layout.list}>
+        <View {...(!isNested && { style: layout.list })}>
             {items.map((item, index) => (
                 <View key={index} style={styles.richTextListItem}>
                     <Text style={styles.richTextListMarker}>
