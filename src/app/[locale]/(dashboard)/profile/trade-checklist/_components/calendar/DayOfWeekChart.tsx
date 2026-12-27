@@ -11,12 +11,12 @@ import { ChartSkeleton } from '~/components/ChartSkeleton';
 import { useIsPagePending } from '~/components/PendingPage';
 import { ChartEmpty } from '~/components/ui/chart/chart-empty';
 import { useText } from '~/lib/i18n/useText';
-import { dayOfWeekStats, type LightAssessment } from '~/lib/trading/analytics';
+import { dayOfWeekStats, type CalendarAssessment } from '~/lib/trading/analytics';
 
 export function DayOfWeekChart({
     assessments,
 }: {
-    assessments: LightAssessment[];
+    assessments: CalendarAssessment[];
 }) {
     const { format, t } = useText('tradeChecklist');
     const isPending = useIsPagePending();

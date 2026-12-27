@@ -5,12 +5,12 @@ import { useMemo } from 'react';
 import { streakText } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/tradeText';
 import { StatStrip } from '~/components/StatStrip';
 import { useText } from '~/lib/i18n/useText';
-import { computeStreaks, type LightAssessment } from '~/lib/trading/analytics';
+import { computeStreaks, type CalendarAssessment } from '~/lib/trading/analytics';
 
 export function StreaksPanel({
     assessments,
 }: {
-    assessments: LightAssessment[];
+    assessments: CalendarAssessment[];
 }) {
     const { format, t } = useText('tradeChecklist');
     const stats = useMemo(() => computeStreaks(assessments), [assessments]);

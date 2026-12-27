@@ -1,6 +1,8 @@
 import { desc, eq } from 'drizzle-orm';
 import { Suspense } from 'react';
 
+import type { StoredAssessment } from '~/lib/trading/storedAssessment';
+
 import {
     pageMetadata,
     readPageName,
@@ -74,9 +76,20 @@ async function TradeJournalContent({
         id,
         name: shownPlanName(text, name),
     }));
-    const history = rawRows.map((row) =>
-        shownAssessment(text, readStoredAssessment(row)),
+    const history = withSharedPlans(
+        rawRows.map((row) => shownAssessment(text, readStoredAssessment(row))),
     );
 
     return <JournalView history={history} plans={plans} />;
+}
+
+function withSharedPlans(
+    assessments: readonly StoredAssessment[],
+): StoredAssessment[] {
+    const plans = new Map<string, StoredAssessment['planSnapshot']>();
+    return assessments.map((assessment) => {
+        const key = JSON.stringify(assessment.planSnapshot);
+        const planSnapshot = plans.getOrInsert(key, assessment.planSnapshot);
+        return Object.assign(assessment, { planSnapshot });
+    });
 }

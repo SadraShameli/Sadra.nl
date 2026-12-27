@@ -1,7 +1,7 @@
 import { desc, eq } from 'drizzle-orm';
 import { Suspense } from 'react';
 
-import type { LightAssessment } from '~/lib/trading/analytics';
+import type { CalendarAssessment } from '~/lib/trading/analytics';
 
 import {
     pageMetadata,
@@ -65,15 +65,12 @@ async function TradeCalendarContent({
             ? requestedMonth
             : today.slice(0, 7);
 
-    const assessments: LightAssessment[] = await db
+    const assessments: CalendarAssessment[] = await db
         .select({
             createdAt: tradeAssessments.createdAt,
             grade: tradeAssessments.grade,
-            id: tradeAssessments.id,
             outcome: tradeAssessments.outcome,
             outcomeR: tradeAssessments.outcomeR,
-            planId: tradeAssessments.planId,
-            score: tradeAssessments.score,
         })
         .from(tradeAssessments)
         .where(eq(tradeAssessments.userId, userId))
