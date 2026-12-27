@@ -32,7 +32,14 @@ vi.mock('~/trpc/server', () => ({ caller: {} }));
 const AUDIO = Buffer.from([1, 2, 3, 4]);
 
 async function download(rows: FakeRow[]): Promise<Response> {
-    current.database = createFakeDatabase(() => rows).database;
+    current.database = createFakeDatabase(() =>
+        rows.map((row) => ({
+            bytes: AUDIO,
+            created_at: new Date('2026-10-01T10:00:00Z'),
+            size: AUDIO.length,
+            ...row,
+        })),
+    ).database;
     return getRecordingRoute(
         new NextRequest('http://localhost/api/recording/7'),
         { params: Promise.resolve({ id: '7' }) },

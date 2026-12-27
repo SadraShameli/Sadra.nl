@@ -1,6 +1,7 @@
 import { act, type MouseEvent, type ReactNode, type Ref } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 import { DashboardCommandPalette } from '~/app/[locale]/(dashboard)/_components/DashboardCommandPalette';
 import { dashboardGroupsFor } from '~/app/[locale]/(dashboard)/_components/navigationItems';
@@ -138,6 +139,7 @@ describe('DashboardCommandPalette', () => {
     it('stays put when the user cancels, without asking again', async () => {
         await render(true);
         await chooseHistory();
+        await lazyPartsLoaded();
         expect(visited).toEqual([]);
         expect(document.body.textContent).toContain('Discard your changes?');
         await answer('Keep editing');
@@ -150,6 +152,7 @@ describe('DashboardCommandPalette', () => {
     it('leaves once when the user confirms', async () => {
         await render(true);
         await chooseHistory();
+        await lazyPartsLoaded();
         await answer('Discard');
         expect(router.push).toHaveBeenCalledExactlyOnceWith(
             routes.lifting.history,

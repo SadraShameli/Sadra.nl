@@ -172,9 +172,11 @@ describe('the dashboard navigation', () => {
         );
         expect(picker).not.toBeNull();
         expect(picker?.className).not.toContain('hidden');
-        expect(picker?.nextElementSibling?.getAttribute('aria-label')).toBe(
-            'Wisselen tussen licht en donker',
-        );
+        expect(
+            picker?.parentElement?.nextElementSibling?.getAttribute(
+                'aria-label',
+            ),
+        ).toBe('Wisselen tussen licht en donker');
     });
 
     it('opens the menu of a phone in Dutch', async () => {

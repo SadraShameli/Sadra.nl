@@ -59,7 +59,7 @@ it('says how long a page took and not what stood on it or was clicked', async ()
             hasWords: true,
             program: BROWSER,
         }),
-        tracesSampleRate: 1,
+        tracesSampler: () => 1,
         transport,
     });
     const button = document.createElement('button');

@@ -12,6 +12,7 @@ import { ResetPasswordScreen } from '~/app/[locale]/(auth)/reset-password/ResetP
 import { SignupForm } from '~/app/[locale]/(auth)/signup/SignupForm';
 import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
 import { EmailLink } from '~/lib/auth/EmailLink';
+import { inOwnWords } from '~/lib/i18n/addressWords';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
 
@@ -89,7 +90,7 @@ describe('account screens in Dutch', () => {
             expect(auth.magicLink).toHaveBeenCalledWith({
                 callbackURL: '/nl',
                 email: EMAIL,
-                errorCallbackURL: `/nl${routes.auth.error}`,
+                errorCallbackURL: `/nl${inOwnWords(routes.auth.error, Locale.Dutch)}`,
             });
         });
     });

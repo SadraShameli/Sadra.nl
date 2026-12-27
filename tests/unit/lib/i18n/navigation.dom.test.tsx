@@ -62,7 +62,10 @@ it('keeps a Dutch reader on Dutch pages and hides the prefix from the app', asyn
         ),
     ).toEqual(['/nl/contact', '/nl#about', 'https://example.com/x']);
     act(() => container.querySelector('button')?.click());
-    expect(nextRouter.push).toHaveBeenCalledWith('/nl/profiel?tab=a');
+    expect(nextRouter.push).toHaveBeenCalledWith(
+        '/nl/profiel?tab=a',
+        undefined,
+    );
     expect(nextRouter.replace).toHaveBeenCalledWith('?tab=b', {
         scroll: false,
     });

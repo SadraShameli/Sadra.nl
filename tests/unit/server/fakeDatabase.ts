@@ -141,6 +141,7 @@ export function writeTable(query: IssuedQuery): null | string {
 }
 
 function resolveExpression(expression: string, row: FakeRow): unknown {
+    if (expression.includes('pg_current_xact_id(')) return row.written_by;
     const notNull = /^(?:"\w+"\.)?"(\w+)" is not null$/i.exec(expression);
     if (notNull?.[1]) return row[notNull[1]] != null;
     const aliased = /\bas "(\w+)"$/i.exec(expression);

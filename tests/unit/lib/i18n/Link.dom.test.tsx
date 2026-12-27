@@ -8,6 +8,11 @@ import { pageLeave } from '~/components/pageLeave';
 import { Link } from '~/lib/i18n/Link';
 import { routes } from '~/lib/site/routes';
 
+vi.mock('next/link', async () => {
+    const { default: Link } = await import('next/dist/client/app-dir/link');
+    return { default: Link };
+});
+
 type Router = NonNullable<ComponentProps<typeof AppRouterContext>['value']>;
 
 const ROUTER: Router = {

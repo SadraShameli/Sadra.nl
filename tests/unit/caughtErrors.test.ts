@@ -69,6 +69,7 @@ const REPORTERS = [
     'lib/auth/authLogger.ts',
     'lib/observability/browser-reports.ts',
     'lib/observability/logger.ts',
+    'lib/observability/scrub.ts',
 ];
 
 const reportCaught = vi.hoisted(() =>

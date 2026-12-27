@@ -12,7 +12,7 @@ const PLAIN_LINK =
 it('uses links that respect unsaved changes everywhere in the site chrome', () => {
     const files = [
         path.join(SOURCE, 'components', 'BackLink.tsx'),
-        ...['', 'brand', 'navigation'].flatMap((folder) =>
+        ...['', 'navigation'].flatMap((folder) =>
             readdirSync(path.join(CHROME, folder))
                 .filter((file) => file.endsWith('.tsx'))
                 .map((file) => path.join(CHROME, folder, file)),

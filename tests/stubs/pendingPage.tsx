@@ -1,18 +1,17 @@
-import { createContext, type ReactNode, use } from 'react';
+import type { ReactNode } from 'react';
 
-const IsPagePending = createContext(false);
+import { LoadingStatus } from '~/components/LoadingStatus';
+import { PagePending } from '~/components/pagePending';
+
+export { useIsPagePending } from '~/components/pagePending';
 
 export function PendingPage({ children }: { readonly children: ReactNode }) {
     return (
-        <IsPagePending value>
-            <span role="status">Loading</span>
+        <PagePending value>
+            <LoadingStatus>Loading</LoadingStatus>
             <div aria-busy="true" data-slot="pending-page" inert>
                 {children}
             </div>
-        </IsPagePending>
+        </PagePending>
     );
-}
-
-export function useIsPagePending(): boolean {
-    return use(IsPagePending);
 }

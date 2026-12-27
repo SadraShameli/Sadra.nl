@@ -358,7 +358,8 @@ describe('useMeasuredHazards (PT-73, F-V26)', () => {
         harness.fees = { data: [] };
         harness.payouts = { data: rows.payouts };
 
-        const logged = vi.spyOn(console, 'error').mockImplementation(vi.fn());
+        const told = vi.fn();
+        vi.stubGlobal('reportError', told);
         expect(() => {
             renderProbe();
         }).not.toThrow();
@@ -370,7 +371,6 @@ describe('useMeasuredHazards (PT-73, F-V26)', () => {
             refreshFailed: false,
             unavailable: {},
         });
-        expect(logged).toHaveBeenCalledTimes(1);
-        logged.mockRestore();
+        expect(told).toHaveBeenCalledOnce();
     });
 });

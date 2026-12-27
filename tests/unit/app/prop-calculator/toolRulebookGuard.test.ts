@@ -20,7 +20,8 @@ const OBJECTIVE_CHIP_FILE = path.join(COMPONENTS_ROOT, 'ObjectiveChip.tsx');
 const COMPARE_VIEW_FILE = path.join(TOOLS_ROOT, 'compare', 'CompareView.tsx');
 const GATED_RULEBOOK_QUERY =
     /rulebook\.get\.queryOptions\(\s*undefined,\s*\{\s*enabled/;
-const BANKROLL_SUMMARY_QUERY = /bankroll\.summary\.queryOptions\(/;
+const BANKROLL_SUMMARY_QUERY =
+    /(?<!prefetch\()bankroll\.summary\.queryOptions\(/;
 const CHOSEN_AUTOMATICALLY = "t('objective.automatic', {";
 const SOURCE_FILE = /\.tsx?$/;
 

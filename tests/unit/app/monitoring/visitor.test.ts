@@ -98,8 +98,9 @@ it.each([
         );
 
         expect(status).toBe(200);
-        expect(await reportedPerson()).toMatchObject({ user });
-        expect(JSON.stringify(await reportedPerson())).not.toMatch(/omid|a@b/u);
+        const person = await reportedPerson();
+        expect(person).toMatchObject({ user });
+        expect(JSON.stringify(person)).not.toMatch(/omid|a@b/u);
         const [question] = getSession.mock.calls[0] ?? [];
         expect(question?.headers.get('cookie')).toBe('invented=session');
         expect(question?.query).toEqual({ disableRefresh: true });

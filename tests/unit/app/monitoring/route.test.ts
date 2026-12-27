@@ -131,6 +131,7 @@ describe('a report of a visitor', () => {
             contexts: {},
             environment: process.env.NODE_ENV,
             exception: BROKEN.exception,
+            message: 'invented words',
             release: RELEASE,
             tags: { door: '/en/contact/*', program: 'browser' },
             user: { ip_address: VISITOR },

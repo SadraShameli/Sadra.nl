@@ -70,11 +70,13 @@ describe('database indexes', () => {
         expect(uncoveredForeignKeys()).toEqual([]);
     });
 
-    it('serves reading range queries by location and by time', () => {
+    it('serves the readings of a sensor, a location and a device by time', () => {
         expect(indexColumns(reading)).toEqual(
             expect.arrayContaining([
+                ['sensor_id', 'created_at'],
                 ['location_id', 'created_at'],
-                ['created_at'],
+                ['location_id', 'sensor_id', 'created_at'],
+                ['device_id', 'created_at'],
             ]),
         );
     });

@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 import { withPageMessages } from '~tests/stubs/withMessages';
 import { typeInto } from '~tests/unit/components/formDialog';
 import { openLeavablePage } from '~tests/unit/components/leavablePage';
@@ -125,6 +126,7 @@ describe('AccountDetailsForm', () => {
         typeInto(input('name'), 'Someone Else');
         expect(container.textContent).toContain('Unsaved changes');
         await click('Cancel');
+        await lazyPartsLoaded();
         expect(input('name').value).toBe('Someone Else');
         await act(async () => {
             [...document.querySelectorAll('button')]

@@ -43,3 +43,4 @@ vi.mock(
 
 Element.prototype.scrollIntoView = vi.fn();
 globalThis.reportError = vi.fn();
+Reflect.deleteProperty(globalThis, 'Worker');

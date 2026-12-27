@@ -2,6 +2,7 @@ import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { toast } from 'sonner';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 import { CvEditor } from '~/app/[locale]/(dashboard)/profile/resume/_components/cvEditor/CvEditor';
 import { EMPTY_CV_ENTRY } from '~/app/[locale]/(dashboard)/profile/resume/_components/cvEditor/cvPaths';
@@ -138,6 +139,7 @@ describe('the undo of a removed part of a CV', () => {
 
     it('goes away when the changes are cancelled', async () => {
         await click('Cancel');
+        await lazyPartsLoaded();
         await click('Discard');
         expect(toast.dismiss).toHaveBeenCalledWith('cv-removal');
     });

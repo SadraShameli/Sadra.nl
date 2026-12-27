@@ -10,6 +10,7 @@ import { DrizzleQueryError } from 'drizzle-orm/errors';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { ReportReceiver } from '~tests/stubs/ReportReceiver';
 
+import { CHOICES } from '~/lib/observability/choices';
 import { reportOptions } from '~/lib/observability/scrub';
 
 const PLANTED = /noor|savings/iu;
@@ -21,11 +22,11 @@ beforeAll(async () => {
     receiver = await ReportReceiver.start();
     init({
         ...reportOptions({
+            ...CHOICES,
             dsn: receiver.dsn,
-            hasWords: true,
             program: 'web',
         }),
-        tracesSampleRate: 1,
+        tracesSampler: () => 1,
     });
 });
 
@@ -70,7 +71,7 @@ it('sends the times of the server without its addresses and refused queries', as
     expect(await receiver.errorsUntil(1)).toHaveLength(1);
     const sent = receiver.reports.map(({ text }) => text).join('\n');
 
-    expect(sent).toContain('GET /api/trpc/user.find');
+    expect(sent).toContain('GET /api/trpc/*');
     expect(sent).toContain('"db.query"');
     expect(sent).not.toMatch(PLANTED);
 });

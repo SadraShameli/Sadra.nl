@@ -8,6 +8,7 @@ import { SimulatorView } from '~/app/[locale]/(dashboard)/profile/prop-calculato
 import { CalculatorProvider } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
 import { SIM_DEBOUNCE_MS } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useCalculator';
 import type * as UseToolsWorkerModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
+import { inOwnWords } from '~/lib/i18n/addressWords';
 import { Locale } from '~/lib/i18n/Locale';
 import { SIM_INPUTS_REFUSAL_PREFIX, simulate } from '~/lib/prop-calculator';
 import { routes } from '~/lib/site/routes';
@@ -210,7 +211,7 @@ describe('CalculatorProvider mount', () => {
         await settle(SIM_DEBOUNCE_MS + 1);
         expect(window.location.search).toContain('firm=');
         expect(window.location.pathname).toBe(
-            `/nl${routes.propCalculator.simulator}`,
+            `/nl${inOwnWords(routes.propCalculator.simulator, Locale.Dutch)}`,
         );
     });
 });

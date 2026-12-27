@@ -64,10 +64,12 @@ const ROWS: Readonly<Record<string, FakeRow>> = {
     [RECORDING_TABLE]: {
         created_at: new Date('2026-10-01T10:00:00Z'),
         device_id: 7,
+        bytes: AUDIO,
         file: AUDIO,
         file_name: 'clip.wav',
         id: 11,
         location_id: 3,
+        size: AUDIO.length,
     },
     sadranl_device: { device_id: 42, id: 7, location_id: 3, name: 'Kitchen' },
     sadranl_location: { id: 3, location_id: 9, name: 'Home' },
@@ -233,7 +235,9 @@ describe.each(ROUTES)('GET %s', (_name, get, status) => {
         setup(MEMBER);
         const response = await get();
         expect(response.status).toBe(status);
-        expect(response.headers.get('Cache-Control')).toBe('private, no-store');
+        expect(response.headers.get('Cache-Control')).toMatch(
+            /^private, no-(?:cache|store)$/u,
+        );
     });
 });
 

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import {
     createFakeDatabase,
     insertedColumnValues,
+    writeTable,
 } from '~tests/unit/server/fakeDatabase';
 
 import { EmailKind } from '~/lib/email/EmailKind';
@@ -35,16 +36,20 @@ const bodySchema = z.looseObject({
 });
 
 async function keep(message: EmailMessage) {
-    const { database, queries } = createFakeDatabase(() => []);
+    const { database, queries } = createFakeDatabase((query) =>
+        writeTable(query) === null ? [] : [{ written_by: '1' }],
+    );
     const isKept = await keepMail(database, message);
     return {
         isKept,
-        rows: queries.map((query) => ({
-            body: bodySchema.parse(
-                JSON.parse(String(insertedColumnValues(query, 'body')[0])),
-            ),
-            kind: insertedColumnValues(query, 'kind')[0],
-        })),
+        rows: queries
+            .filter((query) => writeTable(query) !== null)
+            .map((query) => ({
+                body: bodySchema.parse(
+                    JSON.parse(String(insertedColumnValues(query, 'body')[0])),
+                ),
+                kind: insertedColumnValues(query, 'kind')[0],
+            })),
     };
 }
 
