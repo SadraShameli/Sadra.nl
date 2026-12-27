@@ -30,7 +30,9 @@ describe.each([[RootAccountingEntry, ACCOUNTING_NAV_ENTRY]])(
             const element = await RootEntry();
             act(() => {
                 root.render(
-                    <NavEntryView value={NavMenuEntry}>
+                    <NavEntryView
+                        value={(shown) => <NavMenuEntry entry={shown} />}
+                    >
                         {element}
                     </NavEntryView>,
                 );
