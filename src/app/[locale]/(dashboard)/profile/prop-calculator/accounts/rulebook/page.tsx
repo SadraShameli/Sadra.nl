@@ -53,10 +53,10 @@ async function PropRulebookContent({ title }: { readonly title: string }) {
     const user = await requireSessionUser(
         loginRedirectFor(routes.propCalculator.accounts.rulebook),
     );
-    await prefetch(trpc.propAccounts.rulebook.get.queryOptions());
     const [stored, checklistText] = await Promise.all([
         loadActiveTradingPlan(user.id),
         serverText('tradeChecklist'),
+        prefetch(trpc.propAccounts.rulebook.get.queryOptions()),
     ]);
     const tradingPlan = tradingPlanSourceFrom(
         stored && {
