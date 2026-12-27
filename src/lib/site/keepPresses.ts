@@ -1,17 +1,25 @@
 export const MISSING_PART_ID = 'missing-part';
 export const PRESSES_READY = 'site:presses-ready';
 
+interface AskingPlan {
+    isWaiting: boolean;
+    tries: number;
+}
+
 export function keepPresses(readyEvent: string, missingPartId: string): void {
     const WAITS_FOR_CODE =
         'button:not([type="submit"]), form[method="post" i]:not([action]) [type="submit"], [role="checkbox"], [role="radio"], [role="switch"]';
     const OPEN_MENU =
         '[aria-haspopup][aria-expanded="true"], [data-slot="navigation-menu-trigger"][aria-expanded="true"]';
-    const SITE_SCRIPTS = '/_next/';
+    const SITE_FILES = '/_next/';
+    const STYLES = `link[rel="stylesheet"][href*="${SITE_FILES}"]`;
     const FIRST_ERROR_STATUS = 400;
     const HARMLESS = 'pointercancel';
     const ASK_AGAIN_MS = 50;
     const LONGEST_WAIT_MS = 20_000;
-    const fetchedAgain = new Set<string>();
+    const PAUSES_MS = [1000, 2000, 4000];
+    const plans = new Map<string, AskingPlan>();
+    const hiddenScripts = new Map<string, HTMLScriptElement[]>();
     const keeping = new AbortController();
     const { signal } = keeping;
     let kept: Element | null = null;
@@ -143,44 +151,100 @@ export function keepPresses(readyEvent: string, missingPartId: string): void {
         if (!isWaiting) pressAgain(control);
         else if (isPartMissing) showNotice(true);
     };
-    const loseScript = (script: HTMLScriptElement): void => {
-        const { src } = script;
-        if (fetchedAgain.has(src)) {
-            isPartMissing = true;
-            if (endsAt === null) showNotice(true);
-            return;
-        }
-        if (endsAt !== null && !early.some((known) => known.src === src)) {
-            keeping.abort();
-            return;
-        }
-        fetchedAgain.add(src);
-        const again = document.createElement('script');
-        again.async = true;
-        again.src = script.getAttribute('src') ?? src;
+    const askLater = (address: string, ask: () => void): boolean => {
+        const plan = plans.get(address) ?? { isWaiting: false, tries: 0 };
+        plans.set(address, plan);
+        if (plan.isWaiting) return true;
+        const pause = PAUSES_MS[plan.tries];
+        if (pause === undefined) return false;
+        plan.isWaiting = true;
+        plan.tries += 1;
+        setTimeout(() => {
+            plan.isWaiting = false;
+            ask();
+        }, pause);
+        return true;
+    };
+    const addressOf = (script: HTMLScriptElement): string =>
+        script.getAttribute('src') ?? script.src;
+    const fetchScript = (address: string): void => {
+        const isThere = [...document.querySelectorAll('script')].some(
+            (script) => addressOf(script) === address,
+        );
+        if (isThere) return;
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = address;
+        document.head.append(script);
+    };
+    const willComeLater = (script: HTMLScriptElement): boolean => {
+        const address = addressOf(script);
+        const hidden = hiddenScripts.get(address) ?? [];
+        hiddenScripts.set(address, hidden);
         script.remove();
-        document.head.append(again);
+        if (askLater(address, () => fetchScript(address))) {
+            hidden.push(script);
+            return true;
+        }
+        isPartMissing = true;
+        if (endsAt === null) showNotice(true);
+        for (const lost of hidden.splice(0))
+            lost.dispatchEvent(new Event('error'));
+        return false;
+    };
+    const fetchStyleLater = (link: HTMLLinkElement): void => {
+        askLater(link.href, () => link.replaceWith(link.cloneNode()));
+    };
+    const hasRules = ({ sheet }: HTMLLinkElement): boolean => {
+        try {
+            return sheet !== null && sheet.cssRules.length > 0;
+        } catch {
+            return false;
+        }
     };
     const early = [
         ...document.querySelectorAll<HTMLScriptElement>(
-            `script[src*="${SITE_SCRIPTS}"]:not([nomodule])`,
+            `script[src*="${SITE_FILES}"]:not([nomodule])`,
         ),
     ];
     const entriesOf = ({ src }: HTMLScriptElement): PerformanceEntry[] =>
         performance.getEntriesByName(src, 'resource');
+    const isFailure = (entry: PerformanceEntry): boolean =>
+        'responseStatus' in entry &&
+        typeof entry.responseStatus === 'number' &&
+        (entry.responseStatus === 0 ||
+            entry.responseStatus >= FIRST_ERROR_STATUS);
+    const hasNothingCome = (script: HTMLScriptElement): boolean =>
+        entriesOf(script).every((entry) => isFailure(entry));
     const hasFailed = (script: HTMLScriptElement): boolean =>
-        entriesOf(script).some(
-            (entry) =>
-                'responseStatus' in entry &&
-                typeof entry.responseStatus === 'number' &&
-                (entry.responseStatus === 0 ||
-                    entry.responseStatus >= FIRST_ERROR_STATUS),
-        );
-    const hasNeverCome = (script: HTMLScriptElement): boolean =>
-        entriesOf(script).length === 0;
+        entriesOf(script).length > 0 && hasNothingCome(script);
     const lookBack = (isLost: (script: HTMLScriptElement) => boolean): void => {
         for (const script of early)
-            if (script.isConnected && isLost(script)) loseScript(script);
+            if (script.isConnected && isLost(script)) willComeLater(script);
+    };
+    const lookBackAtStyles = (): void => {
+        for (const link of document.querySelectorAll<HTMLLinkElement>(STYLES))
+            if (!hasRules(link)) fetchStyleLater(link);
+    };
+    const answerLoss = (event: ErrorEvent): void => {
+        const { target } = event;
+        if (target instanceof HTMLLinkElement && target.matches(STYLES))
+            fetchStyleLater(target);
+        if (
+            !(target instanceof HTMLScriptElement) ||
+            !target.src.includes(SITE_FILES)
+        )
+            return;
+        const address = addressOf(target);
+        if (
+            endsAt !== null &&
+            !plans.has(address) &&
+            !early.some((known) => addressOf(known) === address)
+        ) {
+            keeping.abort();
+            return;
+        }
+        if (willComeLater(target)) event.stopImmediatePropagation();
     };
 
     window.addEventListener('click', answerNotice, { capture: true });
@@ -189,20 +253,15 @@ export function keepPresses(readyEvent: string, missingPartId: string): void {
         signal,
     });
     window.addEventListener('click', keep, { capture: true, signal });
+    window.addEventListener('error', answerLoss, { capture: true });
     window.addEventListener(
-        'error',
-        ({ target }) => {
-            if (
-                target instanceof HTMLScriptElement &&
-                target.src.includes(SITE_SCRIPTS)
-            )
-                loseScript(target);
+        'load',
+        () => {
+            lookBack(hasNothingCome);
+            lookBackAtStyles();
         },
-        { capture: true },
+        { once: true },
     );
-    window.addEventListener('load', () => lookBack(hasNeverCome), {
-        once: true,
-    });
     lookBack(hasFailed);
     document.addEventListener(readyEvent, release, { once: true });
 }

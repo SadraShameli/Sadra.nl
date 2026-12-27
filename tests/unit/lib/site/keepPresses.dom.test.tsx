@@ -31,8 +31,15 @@ import {
     PRESSES_READY,
 } from '~/lib/site/keepPresses';
 
+interface BrowserDouble {
+    readonly happyDOM: {
+        readonly settings: { handleDisabledFileLoadingAsSuccess: boolean };
+    };
+}
+
 const SCRIPT = 'https://sadra.nl/_next/static/chunk.js';
 const OTHER = 'https://sadra.nl/_next/static/other.js';
+const PAUSES = [1000, 2000, 4000];
 
 const fetched: string[] = [];
 const listened: Parameters<typeof window.addEventListener>[] = [];
@@ -46,11 +53,21 @@ function press(selector: string): MouseEvent {
     return event;
 }
 
-function failScript(address: string): void {
+function failScript(address: string, tellLoader = vi.fn()): void {
     const script = document.createElement('script');
     Object.defineProperty(script, 'src', { value: address });
+    script.addEventListener('error', tellLoader);
     document.body.append(script);
     script.dispatchEvent(new Event('error'));
+}
+
+function loseForGood(tellLoader = vi.fn()): void {
+    for (const pause of PAUSES) {
+        failScript(SCRIPT, tellLoader);
+        vi.advanceTimersByTime(pause);
+    }
+    expect(tellLoader).not.toHaveBeenCalled();
+    failScript(SCRIPT, tellLoader);
 }
 
 const isNoticeShown = () =>
@@ -60,6 +77,7 @@ const isNoticeShown = () =>
 const becomeReady = () => document.dispatchEvent(new Event(PRESSES_READY));
 
 beforeEach(() => {
+    vi.useFakeTimers();
     pressed.mockReset();
     fetched.length = 0;
     vi.spyOn(document.head, 'append').mockImplementation((...nodes) => {
@@ -85,6 +103,7 @@ afterEach(() => {
         window.removeEventListener(...input);
     act(() => root?.unmount());
     root = null;
+    vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
     document.body.replaceChildren();
@@ -112,13 +131,113 @@ it('leaves links and later presses alone', () => {
     expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
 });
 
-it('fetches a lost script once more and keeps presses until then', () => {
-    failScript(SCRIPT);
-    expect(fetched).toEqual([SCRIPT]);
-    expect(document.querySelectorAll('script')).toHaveLength(0);
-    expect(press('#menu').defaultPrevented).toBe(true);
-    becomeReady();
-    expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
+describe('a script that gets lost while the page loads', () => {
+    it('is asked for again after one and after two more seconds, and holds presses until then', () => {
+        failScript(SCRIPT);
+        expect(document.querySelectorAll('script')).toHaveLength(0);
+        vi.advanceTimersByTime(999);
+        expect(fetched).toEqual([]);
+        vi.advanceTimersByTime(1);
+        expect(fetched).toEqual([SCRIPT]);
+
+        failScript(SCRIPT);
+        vi.advanceTimersByTime(1999);
+        expect(fetched).toHaveLength(1);
+        vi.advanceTimersByTime(1);
+        expect(fetched).toEqual([SCRIPT, SCRIPT]);
+
+        expect(press('#menu').defaultPrevented).toBe(true);
+        becomeReady();
+        expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
+    });
+
+    it('has one plan, however often it is missed meanwhile', () => {
+        failScript(SCRIPT);
+        failScript(SCRIPT);
+        failScript(SCRIPT);
+        vi.advanceTimersByTime(20_000);
+        expect(fetched).toEqual([SCRIPT]);
+    });
+
+    it('is not asked for twice when somebody else already did', () => {
+        failScript(SCRIPT);
+        const script = document.createElement('script');
+        script.type = 'text/plain';
+        script.src = SCRIPT;
+        document.body.append(script);
+        vi.advanceTimersByTime(1000);
+        expect(fetched).toEqual([]);
+    });
+
+    it('is still asked for when the page becomes ready in between', () => {
+        const tellLoader = vi.fn();
+        failScript(SCRIPT, tellLoader);
+        becomeReady();
+        vi.advanceTimersByTime(1000);
+        failScript(SCRIPT, tellLoader);
+        vi.advanceTimersByTime(2000);
+        expect(fetched).toEqual([SCRIPT, SCRIPT]);
+        expect(tellLoader).not.toHaveBeenCalled();
+    });
+
+    it('is only reported to the loader of the page once nobody asks again', () => {
+        const tellLoader = vi.fn();
+        loseForGood(tellLoader);
+        expect(tellLoader).toHaveBeenCalledTimes(PAUSES.length + 1);
+        expect(fetched).toHaveLength(PAUSES.length);
+    });
+});
+
+describe('a style file', () => {
+    const { settings } = (window as unknown as BrowserDouble).happyDOM;
+
+    beforeEach(() => {
+        settings.handleDisabledFileLoadingAsSuccess = true;
+    });
+
+    afterEach(() => {
+        settings.handleDisabledFileLoadingAsSuccess = false;
+    });
+
+    function addStyle(rules: object[]): HTMLLinkElement {
+        const link = document.createElement('link');
+        link.dataset.precedence = 'next';
+        link.setAttribute('href', '/_next/static/chunks/page.css');
+        document.body.append(link, document.createElement('hr'));
+        link.rel = 'stylesheet';
+        Object.defineProperty(link, 'sheet', { value: { cssRules: rules } });
+        return link;
+    }
+
+    it('that did not come is fetched again in its own place', () => {
+        const link = addStyle([]);
+        link.dispatchEvent(new Event('error'));
+        window.dispatchEvent(new Event('load'));
+        vi.advanceTimersByTime(999);
+        expect(link.isConnected).toBe(true);
+        vi.advanceTimersByTime(1);
+        expect(link.isConnected).toBe(false);
+        const [style, ...others] = document.querySelectorAll(
+            'link[rel="stylesheet"]',
+        );
+        expect(others).toEqual([]);
+        expect(style?.nextElementSibling?.tagName).toBe('HR');
+        expect(style?.getAttribute('data-precedence')).toBe('next');
+    });
+
+    it('that was lost before anybody listened is found when the page has loaded', () => {
+        const link = addStyle([]);
+        window.dispatchEvent(new Event('load'));
+        vi.advanceTimersByTime(1000);
+        expect(link.isConnected).toBe(false);
+    });
+
+    it('that came stays', () => {
+        const link = addStyle([{}]);
+        window.dispatchEvent(new Event('load'));
+        vi.advanceTimersByTime(20_000);
+        expect(link.isConnected).toBe(true);
+    });
 });
 
 describe('a script that was asked for before anybody listened', () => {
@@ -144,9 +263,10 @@ describe('a script that was asked for before anybody listened', () => {
 
     it.each([0, 404, 503])('is fetched again after status %s', (status) => {
         pageWith({
-            [OTHER]: [{ responseStatus: 200 }],
+            [OTHER]: [{ responseStatus: 0 }, { responseStatus: 200 }],
             [SCRIPT]: [{ responseStatus: status }],
         });
+        vi.advanceTimersByTime(1000);
         expect(fetched).toEqual([SCRIPT]);
         expect(left()).toEqual([OTHER]);
     });
@@ -154,14 +274,17 @@ describe('a script that was asked for before anybody listened', () => {
     it('stays when a browser names no status and no size, as Safari does from its cache', () => {
         pageWith({ [SCRIPT]: [{ decodedBodySize: 0 }] });
         window.dispatchEvent(new Event('load'));
+        vi.advanceTimersByTime(20_000);
         expect(fetched).toEqual([]);
         expect(left()).toEqual([SCRIPT]);
     });
 
     it('is fetched again when nothing of it came until the page had loaded', () => {
         pageWith({ [OTHER]: [{}], [SCRIPT]: [] });
+        vi.advanceTimersByTime(20_000);
         expect(fetched).toEqual([]);
         window.dispatchEvent(new Event('load'));
+        vi.advanceTimersByTime(1000);
         expect(fetched).toEqual([SCRIPT]);
         expect(left()).toEqual([OTHER]);
     });
@@ -169,6 +292,7 @@ describe('a script that was asked for before anybody listened', () => {
     it('stays when it is only for old browsers', () => {
         pageWith({ [SCRIPT]: [] }, true);
         window.dispatchEvent(new Event('load'));
+        vi.advanceTimersByTime(20_000);
         expect(fetched).toEqual([]);
         expect(left()).toEqual([SCRIPT]);
     });
@@ -177,10 +301,13 @@ describe('a script that was asked for before anybody listened', () => {
         pageWith({ [SCRIPT]: [] });
         becomeReady();
         window.dispatchEvent(new Event('load'));
+        vi.advanceTimersByTime(1000);
         expect(fetched).toEqual([SCRIPT]);
-        expect(isNoticeShown()).toBe(false);
-        failScript(SCRIPT);
-        expect(fetched).toEqual([SCRIPT]);
+        for (const _ of PAUSES) {
+            failScript(SCRIPT);
+            vi.advanceTimersByTime(4000);
+        }
+        expect(fetched).toHaveLength(PAUSES.length);
         expect(isNoticeShown()).toBe(false);
     });
 });
@@ -192,16 +319,13 @@ describe('when the code of the page does not come', () => {
         reload = vi.spyOn(window.location, 'reload').mockReturnValue();
     });
 
-    function loseForGood(): void {
+    it('says so once the last try has failed', () => {
+        for (const pause of PAUSES) {
+            failScript(SCRIPT);
+            vi.advanceTimersByTime(pause);
+            expect(isNoticeShown()).toBe(false);
+        }
         failScript(SCRIPT);
-        failScript(SCRIPT);
-    }
-
-    it('says so once a script is lost for the second time', () => {
-        failScript(SCRIPT);
-        expect(isNoticeShown()).toBe(false);
-        failScript(SCRIPT);
-        expect(fetched).toEqual([SCRIPT]);
         expect(isNoticeShown()).toBe(true);
     });
 
@@ -221,13 +345,11 @@ describe('when the code of the page does not come', () => {
     });
 
     it('says nothing on a slow page, however long a press waits', () => {
-        vi.useFakeTimers();
         press('#menu');
         vi.advanceTimersByTime(60_000);
         expect(isNoticeShown()).toBe(false);
         becomeReady();
         expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
-        vi.useRealTimers();
     });
 
     it('loads the page again on "Try again"', () => {
@@ -264,8 +386,7 @@ describe('when the code of the page does not come', () => {
 
 it('gives back the press it already held when a part then fails to load', () => {
     press('#menu');
-    failScript(SCRIPT);
-    failScript(SCRIPT);
+    loseForGood();
     expect(pressed).not.toHaveBeenCalled();
     becomeReady();
     expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
@@ -284,7 +405,6 @@ describe('on a part that gets its code later than the page', () => {
 
     beforeEach(() => {
         hasCode = () => false;
-        vi.useFakeTimers();
         document.addEventListener(
             'pointercancel',
             (event) => {
@@ -296,7 +416,6 @@ describe('on a part that gets its code later than the page', () => {
 
     afterEach(() => {
         hasCode = () => true;
-        vi.useRealTimers();
     });
 
     afterAll(() => holding.abort());
@@ -370,9 +489,7 @@ describe('on a part that gets its code later than the page', () => {
     it('says so when a press waited for a part whose file is lost for good', () => {
         startWithPart();
         press('#menu');
-        failScript(SCRIPT);
-        expect(fetched).toEqual([SCRIPT]);
-        failScript(SCRIPT);
+        loseForGood();
         expect(isNoticeShown()).toBe(false);
         vi.advanceTimersByTime(20_100);
         expect(isNoticeShown()).toBe(true);
@@ -385,7 +502,9 @@ describe('on a part that gets its code later than the page', () => {
     it('leaves a file that was asked for later to its own loader', () => {
         startWithPart();
         press('#menu');
-        failScript(OTHER);
+        const tellLoader = vi.fn();
+        failScript(OTHER, tellLoader);
+        expect(tellLoader).toHaveBeenCalledOnce();
         vi.advanceTimersByTime(20_100);
         expect(fetched).toEqual([]);
         expect(isNoticeShown()).toBe(false);
@@ -472,6 +591,7 @@ it('never sends a form that is not ready yet', () => {
 });
 
 async function pressEarly(page: ReactNode, selector: string): Promise<void> {
+    vi.useRealTimers();
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
     const container = document.createElement('div');
     document.body.append(container);
