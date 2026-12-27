@@ -41,6 +41,7 @@ export function AccountMenu({ signedIn }: { readonly signedIn: boolean }) {
 
     const onPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
         pressHover?.(event);
+        if (event.defaultPrevented && isOpen && !isShown) needPart(close);
         if (event.defaultPrevented || event.button !== 0 || event.ctrlKey)
             return;
         if (!isShown) event.preventDefault();
@@ -64,9 +65,6 @@ export function AccountMenu({ signedIn }: { readonly signedIn: boolean }) {
                 aria-label={t('menu')}
                 className="app-shell__account-menu aria-busy:opacity-60 data-[state=open]:bg-surface-high data-[state=open]:text-ink"
                 data-state={isShown ? 'open' : 'closed'}
-                onClick={({ isTrusted }) => {
-                    if (!isTrusted) setIsOpen(!isShown);
-                }}
                 onBlur={() => {
                     if (isOpen && !isShown) close();
                 }}

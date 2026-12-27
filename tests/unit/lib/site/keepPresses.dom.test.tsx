@@ -1,5 +1,16 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import type { ReactNode } from 'react';
 
+import { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import { afterEach, beforeEach, expect, it, onTestFinished, vi } from 'vitest';
+
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from '~/components/ui/dropdown-menu';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
 import { keepPresses, PRESSES_READY } from '~/lib/site/keepPresses';
 
 const pressed = vi.fn<(id: string) => void>();
@@ -55,4 +66,75 @@ it('lets presses through when the code of the page cannot load', () => {
     script.dispatchEvent(new Event('error'));
     press('#menu');
     expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
+});
+
+it('never sends a form that is not ready yet', () => {
+    const form = document.createElement('form');
+    form.method = 'post';
+    form.innerHTML = '<button type="submit" id="send"></button>';
+    document.body.append(form);
+    const sent = vi.fn<(event: Event) => void>();
+    form.addEventListener('submit', sent);
+    press('#send');
+    becomeReady();
+    expect(sent).toHaveBeenCalledOnce();
+    expect(sent.mock.calls[0]?.[0].defaultPrevented).toBe(true);
+});
+
+async function pressEarly(page: ReactNode, selector: string): Promise<void> {
+    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+    const container = document.createElement('div');
+    document.body.append(container);
+    const root = createRoot(container);
+    act(() => root.render(page));
+    press(selector);
+    await act(async () => {
+        becomeReady();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    onTestFinished(() => {
+        act(() => root.unmount());
+        vi.unstubAllGlobals();
+    });
+}
+
+function ExampleMenu({ defaultOpen }: { readonly defaultOpen: boolean }) {
+    return (
+        <DropdownMenu defaultOpen={defaultOpen} modal={false}>
+            <DropdownMenuTrigger data-example="menu">Menu</DropdownMenuTrigger>
+            <DropdownMenuContent>
+                <DropdownMenuItem>Item</DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
+    );
+}
+
+it.each([
+    ['opens a menu', false],
+    ['leaves a menu open that already is', true],
+])('%s', async (_name, defaultOpen) => {
+    await pressEarly(
+        <ExampleMenu defaultOpen={defaultOpen} />,
+        '[data-example="menu"]',
+    );
+    expect(document.querySelectorAll('[role="menuitem"]')).toHaveLength(1);
+});
+
+it('changes the tab', async () => {
+    await pressEarly(
+        <Tabs activationMode="manual" defaultValue="first">
+            <TabsList>
+                <TabsTrigger value="first">First</TabsTrigger>
+                <TabsTrigger data-example="tab" value="second">
+                    Second
+                </TabsTrigger>
+            </TabsList>
+            <TabsContent value="first">One</TabsContent>
+            <TabsContent value="second">Two</TabsContent>
+        </Tabs>,
+        '[data-example="tab"]',
+    );
+    expect(
+        document.querySelector('[role="tabpanel"]:not([hidden])')?.textContent,
+    ).toBe('Two');
 });
