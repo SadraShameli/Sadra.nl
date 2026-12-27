@@ -575,6 +575,26 @@ export class PropAccountRepo {
         );
     }
 
+    async listFeeAmounts(
+        accountIds: readonly string[],
+    ): Promise<Pick<PropFeeRow, 'amountCents' | 'kind'>[]> {
+        const rows = await this.database
+            .select({ amountCents: propFee.amountCents, kind: propFee.kind })
+            .from(propFee)
+            .where(
+                and(
+                    eq(propFee.userId, this.userId),
+                    inArray(propFee.accountId, [...accountIds]),
+                ),
+            )
+            .limit(PROP_QUOTA_LIMITS[PropQuota.Fees] + 1);
+        return boundedRows(
+            rows,
+            PROP_QUOTA_LIMITS[PropQuota.Fees],
+            PropRecord.Fee,
+        );
+    }
+
     async listFees(accountId?: string): Promise<PropFeeRow[]> {
         const rows = await this.database
             .select()

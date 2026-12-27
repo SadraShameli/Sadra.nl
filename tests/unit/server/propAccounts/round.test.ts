@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { isWithinRateLimit } from '~/lib/observability/rate-limit';
 import {
     AccountEventKind,
+    FeeKind,
     readAccountEventDetail,
     RoundStatus,
 } from '~/lib/prop-accounts';
@@ -237,6 +238,55 @@ describe('propAccounts.round', () => {
                 roundId: VIDEO_IDS.round,
             }),
         ).resolves.toMatchObject({ id: IDS.account });
+    });
+
+    it('assign counts the fees of all accounts in the round to the cent, with one question', async () => {
+        const joining = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
+        const members = [IDS.account, IDS.otherAccount];
+        const fees = [
+            { account_id: IDS.account, amount_cents: 16_501 },
+            {
+                account_id: IDS.account,
+                amount_cents: 5000,
+                kind: FeeKind.Refund,
+            },
+            { account_id: IDS.otherAccount, amount_cents: 99 },
+            {
+                account_id: IDS.otherAccount,
+                amount_cents: 12_345,
+                kind: FeeKind.Reset,
+            },
+            { account_id: joining, amount_cents: 1_000_000 },
+        ].map((fee) => feeRow(fee));
+        const spentCents = 16_501 - 5000 + 99 + 12_345;
+        const join = async (budgetCents: number) => {
+            const respond = membersResponder({
+                members,
+                owned: [joining],
+                round: roundRow({ budget_cents: budgetCents }),
+            });
+            const { caller, queries } = callerFor(SIGNED_IN, (query) =>
+                readTable(query) === TABLES.fee
+                    ? fees.filter((fee) =>
+                          query.params.includes(fee.account_id),
+                      )
+                    : respond(query),
+            );
+            const [outcome] = await Promise.allSettled([
+                caller.round.assign({
+                    accountId: joining,
+                    roundId: VIDEO_IDS.round,
+                }),
+            ]);
+            const reads = queries.filter(
+                (query) => readTable(query) === TABLES.fee,
+            );
+            expect(reads).toHaveLength(1);
+            assertUserScopedWhere(defined(reads[0]), USER_ID);
+            return outcome.status;
+        };
+        expect(await join(spentCents)).toBe('rejected');
+        expect(await join(spentCents + 1)).toBe('fulfilled');
     });
 
     it('assign never blocks a round with no budget, however much it has spent', async () => {

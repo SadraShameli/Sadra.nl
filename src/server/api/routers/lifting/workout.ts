@@ -38,6 +38,7 @@ import {
     liftingWorkout,
     liftingWorkoutExercise,
 } from '~/server/db';
+import { integerById } from '~/server/db/integerById';
 import {
     isUniqueViolation,
     retryOnUniqueViolation,
@@ -391,31 +392,37 @@ export const liftingWorkoutRouter = createTRPCRouter({
                     message: errorText('lifting.workoutNotFound'),
                 });
             }
-            if (input.orderedIds.length === 0) return { ok: true };
-            const negateChunks = input.orderedIds.map(
-                (id, index) =>
-                    sql`WHEN ${liftingWorkoutExercise.id} = ${id} THEN ${-(index + 1)}`,
-            );
-            const finalChunks = input.orderedIds.map(
-                (id, index) =>
-                    sql`WHEN ${liftingWorkoutExercise.id} = ${id} THEN ${index + 1}`,
-            );
-            const scope = and(
-                eq(liftingWorkoutExercise.workoutId, input.workoutId),
-                inArray(liftingWorkoutExercise.id, input.orderedIds),
-            );
-            await ctx.db
-                .update(liftingWorkoutExercise)
-                .set({
-                    order: sql`CASE ${sql.join(negateChunks, sql.raw(' '))} END`,
-                })
-                .where(scope);
-            await ctx.db
-                .update(liftingWorkoutExercise)
-                .set({
-                    order: sql`CASE ${sql.join(finalChunks, sql.raw(' '))} END`,
-                })
-                .where(scope);
+            await ctx.db.transaction(async (tx) => {
+                const ownWorkout = tx
+                    .select({ id: liftingWorkout.id })
+                    .from(liftingWorkout)
+                    .where(
+                        and(
+                            eq(liftingWorkout.id, input.workoutId),
+                            eq(liftingWorkout.userId, ctx.userId),
+                        ),
+                    );
+                const reordered = and(
+                    inArray(liftingWorkoutExercise.workoutId, ownWorkout),
+                    inArray(liftingWorkoutExercise.id, input.orderedIds),
+                );
+                await tx
+                    .update(liftingWorkoutExercise)
+                    .set({
+                        order: integerById(
+                            liftingWorkoutExercise.id,
+                            input.orderedIds.map((id, index) => [
+                                id,
+                                -(index + 1),
+                            ]),
+                        ),
+                    })
+                    .where(reordered);
+                await tx
+                    .update(liftingWorkoutExercise)
+                    .set({ order: sql`-${liftingWorkoutExercise.order}` })
+                    .where(reordered);
+            });
             return { ok: true };
         }),
 

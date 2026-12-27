@@ -161,16 +161,14 @@ describe('lifting program schedule validation', () => {
     });
 });
 
-function callerFollowing(currentWeek: number, isOwned = true) {
+function callerFollowing(currentWeeks: readonly number[], isOwned = true) {
     const { database, queries } = createFakeDatabase((query) => {
         if (readTable(query) === 'sadranl_lifting_user_program')
-            return [
-                {
-                    current_day: 1,
-                    current_week: currentWeek,
-                    id: 'enrollment',
-                },
-            ];
+            return currentWeeks.map((currentWeek, index) => ({
+                current_day: 1,
+                current_week: currentWeek,
+                id: `enrollment-${index}`,
+            }));
         return isOwned && writeTable(query) === PROGRAM_TABLE
             ? [{ slug: 'shorter-plan' }]
             : [];
@@ -194,7 +192,7 @@ describe('changing an own program', () => {
     } as const;
 
     it('only changes a program of the user that is not built in', async () => {
-        const { caller, queries } = callerFollowing(1);
+        const { caller, queries } = callerFollowing([1]);
         await expect(caller.updateCustom(INPUT)).resolves.toEqual({
             slug: 'shorter-plan',
         });
@@ -206,22 +204,24 @@ describe('changing an own program', () => {
     });
 
     it('refuses a program of somebody else', async () => {
-        const { caller, queries } = callerFollowing(1, false);
+        const { caller, queries } = callerFollowing([1], false);
         await expect(caller.updateCustom(INPUT)).rejects.toMatchObject({
             code: 'NOT_FOUND',
         });
         expect(writesOf(queries)).toHaveLength(1);
     });
 
-    it('moves somebody who was further along to the last day that is left', async () => {
-        const { caller, queries } = callerFollowing(5);
+    it('moves whoever was further along to the last day that is left, at once', async () => {
+        const { caller, queries } = callerFollowing([5, 1, 3]);
         await caller.updateCustom(INPUT);
+        expect(writesOf(queries)).toHaveLength(2);
         const [, moved] = writesOf(queries);
-        expect(writeTable(moved ?? { params: [], text: '' })).toBe(
-            'sadranl_lifting_user_program',
-        );
-        expect(moved?.params).toContain(USER_ID);
-        expect(moved?.params.slice(0, 2)).toEqual([1, 1]);
+        if (!moved) throw new Error('nobody was moved');
+        expect(writeTable(moved)).toBe('sadranl_lifting_user_program');
+        assertUserScopedWhere(moved, USER_ID);
+        const lastDay = ['enrollment-2', 1, 'enrollment-0', 1];
+        expect(moved.params.slice(0, 8)).toEqual([...lastDay, ...lastDay]);
+        expect(moved.params).not.toContain('enrollment-1');
     });
 });
 

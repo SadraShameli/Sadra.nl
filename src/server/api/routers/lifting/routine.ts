@@ -1,6 +1,6 @@
 import 'server-only';
 import { TRPCError } from '@trpc/server';
-import { and, asc, eq, getTableColumns, inArray, max, sql } from 'drizzle-orm';
+import { and, asc, eq, getTableColumns, inArray, max } from 'drizzle-orm';
 
 import { errorText } from '~/lib/i18n/ErrorText';
 import {
@@ -12,6 +12,7 @@ import {
 } from '~/lib/lifting/schemas';
 import { createTRPCRouter, protectedProcedure } from '~/server/api/trpc';
 import { liftingRoutine, liftingWorkout } from '~/server/db';
+import { positionById } from '~/server/db/integerById';
 
 export const liftingRoutineRouter = createTRPCRouter({
     create: protectedProcedure
@@ -78,15 +79,13 @@ export const liftingRoutineRouter = createTRPCRouter({
     reorder: protectedProcedure
         .input(reorderRoutinesInputSchema)
         .mutation(async ({ ctx, input }) => {
-            if (input.orderedIds.length === 0) return { ok: true };
-            const caseChunks = input.orderedIds.map(
-                (id, index) =>
-                    sql`WHEN ${liftingRoutine.id} = ${id} THEN ${index}`,
-            );
             await ctx.db
                 .update(liftingRoutine)
                 .set({
-                    sortOrder: sql`CASE ${sql.join(caseChunks, sql.raw(' '))} END`,
+                    sortOrder: positionById(
+                        liftingRoutine.id,
+                        input.orderedIds,
+                    ),
                 })
                 .where(
                     and(

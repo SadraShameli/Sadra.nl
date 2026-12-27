@@ -11,7 +11,11 @@ import {
     FakeEBoekhoudenApi,
     type FakeMutation,
 } from '~tests/unit/lib/accounting/eboekhouden-fake-api';
-import { assertUserScopedWhere, createFakeDatabase } from './fakeDatabase';
+import {
+    assertUserScopedWhere,
+    createFakeDatabase,
+    writeTable,
+} from './fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 const current = vi.hoisted(() => ({ database: {} }));
@@ -37,6 +41,8 @@ vi.mock('~/lib/notify', () => ({ scheduleFanOut: vi.fn() }));
 const ROOT_ID = 'root-1';
 const ROOT = { user: { email: 'root@x.test', id: ROOT_ID, role: 'root' } };
 const CREDENTIAL_ID = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
+const RULE_ID = '3f2504e0-4f89-41d3-9a0c-0305e82c3302';
+const OTHER_RULE_ID = '3f2504e0-4f89-41d3-9a0c-0305e82c3303';
 const TODAY = new Date('2026-10-18T12:00:00');
 const FIRST_BOOKING_DAY = IsoDate.parse('2025-06-01');
 const BOOKINGS_PER_DAY = 6;
@@ -240,4 +246,20 @@ describe('accounting mutations router', () => {
         expect(reads.length).toBeGreaterThan(0);
         for (const read of reads) assertUserScopedWhere(read, ROOT_ID);
     });
+});
+
+it('saves the order of the rules with one statement for the caller only', async () => {
+    const { caller, queries } = callerWithCredential();
+    await caller.accounting.rules.reorder({
+        credentialId: CREDENTIAL_ID,
+        orderedIds: [OTHER_RULE_ID, RULE_ID],
+    });
+    const writes = queries.filter((query) => writeTable(query) !== null);
+    const [update] = writes;
+    if (!update) throw new Error('no update issued');
+    expect(writes).toHaveLength(1);
+    assertUserScopedWhere(update, ROOT_ID);
+    expect(update.text).toMatch(/ where .*"credential_id" = \$\d+/u);
+    expect(update.params.slice(0, 4)).toEqual([RULE_ID, 1, OTHER_RULE_ID, 0]);
+    expect(update.params.slice(-2)).toEqual([CREDENTIAL_ID, ROOT_ID]);
 });

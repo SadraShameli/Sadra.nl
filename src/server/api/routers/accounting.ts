@@ -98,6 +98,7 @@ import {
     accountingRule,
     db,
 } from '~/server/db';
+import { positionById } from '~/server/db/integerById';
 
 enum VisualizationRead {
     History = 'mutation history',
@@ -993,23 +994,22 @@ export const accountingRouter = createTRPCRouter({
         reorder: rootProcedure
             .input(ruleReorderSchema)
             .mutation(async ({ ctx, input }) => {
-                await ctx.db.transaction(async (tx) => {
-                    for (const [index, id] of input.orderedIds.entries()) {
-                        await tx
-                            .update(accountingRule)
-                            .set({ sortOrder: index, updatedAt: new Date() })
-                            .where(
-                                and(
-                                    eq(accountingRule.id, id),
-                                    eq(
-                                        accountingRule.credentialId,
-                                        input.credentialId,
-                                    ),
-                                    eq(accountingRule.userId, ctx.userId),
-                                ),
-                            );
-                    }
-                });
+                await ctx.db
+                    .update(accountingRule)
+                    .set({
+                        sortOrder: positionById(
+                            accountingRule.id,
+                            input.orderedIds,
+                        ),
+                        updatedAt: new Date(),
+                    })
+                    .where(
+                        and(
+                            inArray(accountingRule.id, input.orderedIds),
+                            eq(accountingRule.credentialId, input.credentialId),
+                            eq(accountingRule.userId, ctx.userId),
+                        ),
+                    );
                 return { ok: true };
             }),
         update: rootProcedure

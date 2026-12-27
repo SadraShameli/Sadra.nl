@@ -1,9 +1,8 @@
 import 'server-only';
 import { and, asc, eq, isNull } from 'drizzle-orm';
-import { cacheLife, cacheTag } from 'next/cache';
+import { cacheLife } from 'next/cache';
 import { connection } from 'next/server';
 
-import { LiftingCacheTag } from '~/lib/lifting/cacheTags';
 import {
     db,
     liftingExercise,
@@ -48,7 +47,6 @@ export async function loadOfficialPrograms(): Promise<ProgramRow[]> {
 async function cachedOfficialExercises(): Promise<OfficialExerciseCatalog> {
     'use cache';
     cacheLife('days');
-    cacheTag(LiftingCacheTag.OfficialExercises);
     const [rows, aliasRows] = await retryOnPoolConnectionTimeout(() =>
         Promise.all([
             db
@@ -80,7 +78,6 @@ async function cachedOfficialExercises(): Promise<OfficialExerciseCatalog> {
 async function cachedOfficialPrograms(): Promise<ProgramRow[]> {
     'use cache';
     cacheLife('days');
-    cacheTag(LiftingCacheTag.OfficialPrograms);
     return retryOnPoolConnectionTimeout(() =>
         db
             .select()
