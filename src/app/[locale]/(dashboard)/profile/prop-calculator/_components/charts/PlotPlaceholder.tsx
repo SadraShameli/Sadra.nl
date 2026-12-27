@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
 
-import { ChartPlaceholderFrame } from '~/components/ui/chart';
+import { ChartPlaceholderFrame } from '~/components/ui/chart/chart-frame';
 import { Skeleton } from '~/components/ui/skeleton';
 
 export function PlotPlaceholder(
