@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 const checkImageLibrary = vi.hoisted(() => vi.fn());
 const startHousekeeping = vi.hoisted(() => vi.fn());
 const startMail = vi.hoisted(() => vi.fn());
+const endWithoutWaiting = vi.hoisted(() => vi.fn());
 const reports = vi.hoisted(() => ({
     reportRequestError: vi.fn(),
     startServerReports: vi.fn(),
@@ -14,6 +15,7 @@ vi.mock('~/lib/observability/server-sentry', () => reports);
 vi.mock('~/server/email/mail', () => ({ startMail }));
 vi.mock('~/server/housekeeping', () => ({ startHousekeeping }));
 vi.mock('~/server/imageLibrary', () => ({ checkImageLibrary }));
+vi.mock('~/server/stopping', () => ({ endWithoutWaiting }));
 
 beforeEach(() => {
     vi.resetModules();
@@ -73,6 +75,7 @@ it.each([
         expect(reports.reportRequestError).not.toHaveBeenCalled();
         expect(checkImageLibrary).toHaveBeenCalledTimes(checks);
         expect(startMail).toHaveBeenCalledTimes(checks);
+        expect(endWithoutWaiting).toHaveBeenCalledTimes(checks);
         expect(startHousekeeping).toHaveBeenCalledTimes(checks);
     },
 );

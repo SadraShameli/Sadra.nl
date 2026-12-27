@@ -45,6 +45,7 @@ const BROWSER_CANNOT_PLAY_OR_DRAW = [
 const EXPECTED_ANSWERS = [
     'lib/accounting/core/tellFailure.ts',
     'server/api/routers/iot/reading.ts',
+    'server/stopping.ts',
 ];
 const HAVE_ANOTHER_ANSWER = [
     'lib/accounting/core/api-client.ts',
