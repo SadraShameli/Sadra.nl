@@ -678,6 +678,19 @@ const SCENARIOS_KEY = 'propCalc.scenarios.v1';
 
 export type SavedScenarioRecord = SavedScenarioRecordSchema;
 
+export function forgetScenarios(copied: readonly SavedScenarioRecord[]): void {
+    if (copied.length === 0) return;
+    persistScenarios(
+        loadScenarios().filter(
+            ({ name, params }) =>
+                !copied.some(
+                    (scenario) =>
+                        scenario.name === name && scenario.params === params,
+                ),
+        ),
+    );
+}
+
 export function loadScenarios(): SavedScenarioRecord[] {
     if (typeof window === 'undefined') return [];
     try {

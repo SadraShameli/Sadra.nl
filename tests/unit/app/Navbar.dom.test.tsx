@@ -453,17 +453,28 @@ describe('Navbar', () => {
         );
     });
 
-    it('shows the phone Tools menu as a two-up grid of tiles', async () => {
+    async function openPhoneMenu(): Promise<void> {
         await render(routes.home);
         const toggle = document.querySelector<HTMLButtonElement>(
             'button[aria-label="Open menu"]',
         );
         if (toggle === null) throw new Error('no phone menu toggle');
         await act(async () => {
+            toggle.focus();
             toggle.click();
             await nextFrame();
         });
         await lazyPartsLoaded();
+    }
+
+    it('names the phone menu and moves the focus into it', async () => {
+        await openPhoneMenu();
+        expect(phoneMenu().getAttribute('aria-label')).toBe('Main');
+        expect(document.activeElement).toBe(phoneTrigger('Portfolio'));
+    });
+
+    it('shows the phone Tools menu as a two-up grid of tiles', async () => {
+        await openPhoneMenu();
         expect(
             [
                 ...phoneMenu().querySelectorAll(

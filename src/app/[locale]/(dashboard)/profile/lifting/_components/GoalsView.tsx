@@ -172,7 +172,7 @@ export function GoalsView() {
                                         goal.exerciseSlug,
                                     )}
                                 >
-                                    {goal.exerciseName}
+                                    <bdi>{goal.exerciseName}</bdi>
                                 </Link>
                             </>
                         )}

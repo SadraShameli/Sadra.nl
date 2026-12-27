@@ -52,7 +52,7 @@ function SignUpNotificationTemplate({
                         Name
                     </Text>
                     <Text className="m-0 text-sm/snug text-ink-soft">
-                        {name}
+                        <bdi>{name}</bdi>
                     </Text>
                 </>
             )}

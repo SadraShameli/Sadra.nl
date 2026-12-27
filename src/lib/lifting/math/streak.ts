@@ -5,10 +5,7 @@ import type { WeekStart } from '~/lib/lifting/types';
 export class StreakAnalyzer {
     constructor(private readonly weekStart: WeekStart = 'mon') {}
 
-    currentStreak(
-        workoutDates: readonly Date[],
-        now: Date = new Date(),
-    ): number {
+    currentStreak(workoutDates: readonly Date[], now: Date): number {
         const weeks = uniqueWeekStartTimes(workoutDates, this.weekStart);
         if (weeks.size === 0) return 0;
 
@@ -68,7 +65,7 @@ export class StreakAnalyzer {
     sessionsPerWeek(
         workoutDates: readonly Date[],
         trailingWeeks: number,
-        now: Date = new Date(),
+        now: Date,
     ): number {
         if (trailingWeeks <= 0) return 0;
         const weekStartIndex = this.weekStart === 'mon' ? 1 : 0;

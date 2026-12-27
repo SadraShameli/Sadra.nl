@@ -46,7 +46,7 @@ function useIsHardToGuess(password: string): boolean {
     const [hardPassword, setHardPassword] = useState<null | string>(null);
 
     useEffect(() => {
-        if (password === '') return;
+        if (password === '') return undefined;
         let isCurrent = true;
         void isHardToGuess(password).then((isHard) => {
             if (isCurrent) setHardPassword(isHard ? password : null);

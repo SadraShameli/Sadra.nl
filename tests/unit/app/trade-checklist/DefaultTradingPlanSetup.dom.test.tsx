@@ -3,9 +3,12 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DefaultTradingPlanSetup } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/DefaultTradingPlanSetup';
+import { ActionRefusal, onRefusedLogin } from '~/lib/auth/refusedLogin';
 
 const actions = vi.hoisted(() => ({
-    createDefaultTradingPlan: vi.fn(() => Promise.resolve()),
+    createDefaultTradingPlan: vi.fn(
+        (): Promise<unknown> => Promise.resolve(),
+    ),
 }));
 
 vi.mock('~/lib/trading/actions', () => actions);
@@ -52,6 +55,29 @@ describe('DefaultTradingPlanSetup', () => {
             await Promise.resolve();
         });
         expect(actions.createDefaultTradingPlan).toHaveBeenCalledOnce();
+    });
+
+    it('tells the session check that the login ended, without failing', async () => {
+        const told = vi.fn();
+        const lifetime = new AbortController();
+        onRefusedLogin(told, lifetime.signal);
+        actions.createDefaultTradingPlan.mockResolvedValueOnce(
+            ActionRefusal.LoginEnded,
+        );
+        const { container, root } = mount();
+        await act(async () => {
+            root.render(
+                <DefaultTradingPlanSetup>
+                    <p>Checklist</p>
+                </DefaultTradingPlanSetup>,
+            );
+            await Promise.resolve();
+        });
+        await vi.waitFor(() => {
+            expect(told).toHaveBeenCalledOnce();
+        });
+        expect(container.textContent).toContain('Checklist');
+        lifetime.abort();
     });
 
     it('keeps the loading screen and only tells that the plan is being set up', () => {

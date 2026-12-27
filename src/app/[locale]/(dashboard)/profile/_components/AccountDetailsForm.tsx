@@ -24,6 +24,7 @@ import {
 } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useOnLeave } from '~/components/useOnLeave';
 import { accountNameFor } from '~/lib/auth/accountName';
 import { authClient } from '~/lib/auth/client';
 import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
@@ -80,6 +81,12 @@ export function AccountDetailsForm({
     });
 
     useBlockNavigationWhile(form.formState.isDirty);
+    const forgetPasswords = () => {
+        for (const field of PASSWORD_FIELDS) {
+            form.resetField(field, { defaultValue: '' });
+        }
+    };
+    useOnLeave(forgetPasswords);
     const savePassword = async (data: UpdateAccountInput) => {
         const { error } = await authClient.changePassword({
             currentPassword: data.current,
@@ -87,9 +94,7 @@ export function AccountDetailsForm({
             revokeOtherSessions: true,
         });
         if (error) return authErrorText(error, t('passwordFailed'));
-        for (const field of PASSWORD_FIELDS) {
-            form.resetField(field, { defaultValue: '' });
-        }
+        forgetPasswords();
         await queryClient.invalidateQueries(
             api.user.sessions.list.pathFilter(),
         );
@@ -158,7 +163,8 @@ export function AccountDetailsForm({
                             parts: format.conjunctionList(parts),
                         }),
                     });
-                    router.refresh();
+                    const { data: session } = await authClient.getSession();
+                    if (session !== null) router.refresh();
                     return;
                 }
                 done.push(part);

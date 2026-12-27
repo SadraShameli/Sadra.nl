@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 
 import type { CvLanguageOption } from '~/lib/resume';
 
+import { useEndVisit } from '~/components/FreshVisit';
 import { useBlockNavigationWhile } from '~/components/NavigationBlocker';
 import { useRouter } from '~/lib/i18n/navigation';
 import { schemaResolver } from '~/lib/schemaResolver';
@@ -32,6 +33,7 @@ export function CvEditor({
     const api = useTRPC();
     const queryClient = useQueryClient();
     const router = useRouter();
+    const endVisit = useEndVisit();
     const form = useForm<CvInput>({
         defaultValues: initial,
         resolver: schemaResolver(cvInputSchema),
@@ -46,6 +48,7 @@ export function CvEditor({
             onSuccess: async (cv) => {
                 await refreshList();
                 toast.success(t('saved', { title: cv.title }));
+                endVisit();
                 router.replace(routes.resume.cv(cv.id));
             },
         }),
@@ -61,6 +64,7 @@ export function CvEditor({
                     locale: cv.locale,
                     title: cv.title,
                 });
+                router.refresh();
             },
         }),
     );

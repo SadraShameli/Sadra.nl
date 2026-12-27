@@ -39,7 +39,7 @@ export function useScrollStrip(
 
     useEffect(() => {
         const strip = stripReference.current;
-        if (strip === null) return;
+        if (strip === null) return undefined;
         const measure = () => {
             const next = edgesOf(strip);
             setEdges((current) =>

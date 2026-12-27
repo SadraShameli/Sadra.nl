@@ -6,6 +6,7 @@ import {
     pageMetadata,
     readPageName,
 } from '~/app/[locale]/(dashboard)/_components/readPageName';
+import { FreshVisit } from '~/components/FreshVisit';
 import { PageTransition } from '~/components/PageTransition';
 import { PendingPage } from '~/components/PendingPage';
 import { ScopedMessages } from '~/components/ScopedMessages';
@@ -68,7 +69,9 @@ async function PropRulebookContent({ title }: { readonly title: string }) {
     );
     return (
         <HydrateClient>
-            <RulebookView title={title} tradingPlan={tradingPlan} />
+            <FreshVisit>
+                <RulebookView title={title} tradingPlan={tradingPlan} />
+            </FreshVisit>
         </HydrateClient>
     );
 }

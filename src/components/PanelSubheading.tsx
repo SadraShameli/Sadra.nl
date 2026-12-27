@@ -4,7 +4,8 @@ import { useTranslations } from 'next-intl';
 
 import type { TitleTag } from '~/components/ui/title-tag';
 
-import InfoPopover, { INFO_ROOM_CLASS } from '~/components/ui/info-popover';
+import InfoPopover from '~/components/ui/info-popover';
+import { INFO_ROOM_CLASS } from '~/components/ui/info-room';
 import { cn } from '~/lib/utilities';
 
 export function PanelSubheading({

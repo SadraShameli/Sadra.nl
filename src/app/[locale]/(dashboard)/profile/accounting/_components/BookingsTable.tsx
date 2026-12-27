@@ -35,6 +35,7 @@ import {
     TooltipTrigger,
 } from '~/components/ui/tooltip';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useErrorText, useText } from '~/lib/i18n/useText';
 import { isIsoDateInRange } from '~/lib/localDate';
 
@@ -95,12 +96,12 @@ export function BookingsTable({
     postings = NO_POSTINGS,
     rules,
 }: {
-    bookingLocks?: Readonly<Record<string, string>>;
+    bookingLocks?: Readonly<Record<string, string>> | undefined;
     bookings: Booking[];
     credentialId: string;
     ledgerOptions: LedgerReference[];
     onEdit: (txnId: string, patch: Partial<Booking>) => void;
-    postedEarlier?: Readonly<Record<string, EarlierPosting>>;
+    postedEarlier?: Readonly<Record<string, EarlierPosting>> | undefined;
     postings?: ReadonlyMap<string, BookingPosting>;
     rules: PurchaseRule[];
 }) {
@@ -110,6 +111,7 @@ export function BookingsTable({
     const { labelOf, options: taxCodeOptions } = useTaxCodes(credentialId);
     const [dateRange, setDateRange] = useState<DateRange | undefined>();
     const [editing, setEditing] = useState<Booking | null>(null);
+    useOnLeave(() => setEditing(null));
     const isPending = useIsPagePending();
     const hasSeveralCurrencies =
         new Set(bookings.map(({ sourceCurrency }) => sourceCurrency)).size > 1;
@@ -414,7 +416,7 @@ function BookingLedgerCell({
     const t = useTranslations('accounting.bookings.table');
     const { onEdit, options } = use(BookingLedgerContext);
     return isLocked || options.length === 0 ? (
-        <span>{booking.counterpartLedger.label}</span>
+        <bdi>{booking.counterpartLedger.label}</bdi>
     ) : (
         <LedgerCombobox
             className="-mx-3.25 my-[-5px] min-h-8 w-[calc(100%+1.625rem)] border-transparent bg-transparent py-1 text-sm shadow-none hover:border-line-hover md:min-h-8 dark:border-transparent dark:bg-transparent dark:hover:border-line-hover table-cards:mr-0 table-cards:w-auto table-cards:text-right table-cards:has-[>svg]:pr-0"
@@ -460,11 +462,11 @@ function LockedName({
 }) {
     const translateError = useErrorText();
     if (reason === undefined)
-        return <span className="font-medium">{name}</span>;
+        return <bdi className="font-medium">{name}</bdi>;
     const text = translateError(reason);
     const words = name.split(' ');
     return (
-        <span className="font-medium">
+        <bdi className="font-medium">
             {words.slice(0, -1).map((word) => `${word} `)}
             <span className="whitespace-nowrap">
                 {words.at(-1)}
@@ -479,7 +481,7 @@ function LockedName({
                     <TooltipContent className="max-w-64">{text}</TooltipContent>
                 </Tooltip>
             </span>
-        </span>
+        </bdi>
     );
 }
 

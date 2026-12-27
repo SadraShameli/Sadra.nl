@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 
 import { pageMetadata } from '~/app/[locale]/(dashboard)/_components/readPageName';
 import { ScopedMessages } from '~/components/ScopedMessages';
+import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { loadProfileOverview } from '~/lib/dashboard/loadProfileOverview';
 import { serverText } from '~/lib/i18n/serverText';
@@ -44,5 +45,10 @@ async function OverviewContent() {
         { accounts, checklist, lifting },
         { now: new Date(), userId: user.id },
     );
-    return <OverviewView overview={overview} />;
+    return (
+        <>
+            <ContentOwnerMark userId={user.id} />
+            <OverviewView overview={overview} />
+        </>
+    );
 }

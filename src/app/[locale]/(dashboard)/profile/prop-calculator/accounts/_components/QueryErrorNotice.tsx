@@ -52,7 +52,7 @@ type ErrorNoticeBodyProperties =
 interface ErrorNoticeFrame {
     readonly actions?: ReactNode;
     readonly canRetry?: boolean;
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly onRetry?: () => void;
     readonly title?: string;
     readonly titleAs?: TitleTag;

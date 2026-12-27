@@ -310,10 +310,12 @@ function EntryRow({
             )}
         >
             <span className="flex min-w-0 flex-1 flex-col">
-                <span className="font-medium wrap-anywhere">{heading}</span>
+                <span className="font-medium wrap-anywhere">
+                    <bdi>{heading}</bdi>
+                </span>
                 {role !== '' && (
                     <span className="text-sm wrap-anywhere text-ink-muted">
-                        {role}
+                        <bdi>{role}</bdi>
                     </span>
                 )}
                 {isInvalid && (

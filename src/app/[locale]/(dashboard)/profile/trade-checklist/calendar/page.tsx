@@ -13,6 +13,7 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/CalendarView';
 import { DashboardPage } from '~/components/dashboard';
 import { PageTransition } from '~/components/PageTransition';
+import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { loginRedirectForPage } from '~/lib/site/privateRoutes';
@@ -77,6 +78,13 @@ async function TradeCalendarContent({
         .orderBy(desc(tradeAssessments.createdAt));
 
     return (
-        <CalendarView assessments={assessments} month={month} today={today} />
+        <>
+            <ContentOwnerMark userId={userId} />
+            <CalendarView
+                assessments={assessments}
+                month={month}
+                today={today}
+            />
+        </>
     );
 }

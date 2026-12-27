@@ -83,7 +83,7 @@ export const AttemptThroughputCard = memo(function AttemptThroughputCard({
             <OverviewTable
                 columns={[
                     {
-                        cell: ({ row }) => row.original.firm,
+                        cell: ({ row }) => <bdi>{row.original.firm}</bdi>,
                         header: t('columns.firm'),
                         id: AttemptsColumn.Firm,
                         meta: { isRowHeader: true },

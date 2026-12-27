@@ -136,13 +136,15 @@ export function FormSelectField<
                         ref={field.ref}
                     >
                         <SelectValue placeholder={placeholder}>
-                            {
-                                options.find(
-                                    (candidate) =>
-                                        keyOf(candidate.value) ===
-                                        keyOf(field.value),
-                                )?.label
-                            }
+                            <bdi>
+                                {
+                                    options.find(
+                                        (candidate) =>
+                                            keyOf(candidate.value) ===
+                                            keyOf(field.value),
+                                    )?.label
+                                }
+                            </bdi>
                         </SelectValue>
                     </SelectTrigger>
                     <SelectContent>

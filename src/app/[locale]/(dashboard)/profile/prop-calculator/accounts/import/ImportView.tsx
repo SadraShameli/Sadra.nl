@@ -25,6 +25,7 @@ import {
     QueryErrorNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import { messageWithConsequence } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
+import { useHoldUnsaved } from '~/components/NavigationBlocker';
 import { useIsPagePending } from '~/components/PendingPage';
 import { RetryFailedLoads } from '~/components/RetryFailedLoads';
 import { StaleDataNotice } from '~/components/StaleDataNotice';
@@ -945,6 +946,7 @@ function SnapshotImport({
 function useImportText(): ImportText {
     const [text, setText] = useState('');
     const committedText = useRef<null | string>(null);
+    useHoldUnsaved(text !== '');
     return {
         clearCommitted: () => {
             const committed = committedText.current;

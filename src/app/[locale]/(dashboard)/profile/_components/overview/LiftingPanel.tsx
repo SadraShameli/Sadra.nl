@@ -68,7 +68,9 @@ export function LiftingPanel({
                             end={t('lifting.next')}
                             href={routes.lifting.log}
                             icon={CalendarDays}
-                            title={programName(common, program.name)}
+                            title={
+                                <bdi>{programName(common, program.name)}</bdi>
+                            }
                         />
                     )}
                     {latest.map((workout) => (
@@ -78,7 +80,7 @@ export function LiftingPanel({
                             href={routes.lifting.workout(workout.id)}
                             icon={Dumbbell}
                             key={workout.id}
-                            title={workout.name}
+                            title={<bdi>{workout.name}</bdi>}
                         />
                     ))}
                     {record !== null && (

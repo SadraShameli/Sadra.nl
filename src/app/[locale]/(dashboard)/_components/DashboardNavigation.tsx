@@ -324,7 +324,7 @@ function NavigationItemLink({
             <BlockableLink
                 aria-current={isActive ? 'page' : undefined}
                 href={entry.href}
-                onClick={onClick}
+                onClick={() => onClick?.()}
             >
                 <entry.icon aria-hidden />
                 <span>{label}</span>

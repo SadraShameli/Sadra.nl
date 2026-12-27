@@ -18,7 +18,7 @@ import { DataTable } from '~/components/ui/data-table';
 import { EmptyState } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
-import { useIsClient } from '~/components/useIsClient';
+import { useToday } from '~/components/useToday';
 import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { StreakAnalyzer } from '~/lib/lifting/math/streak';
@@ -35,8 +35,8 @@ export function TodayHero() {
     const api = useTRPC();
     const summary = useQuery(api.lifting.analytics.summaryHero.queryOptions());
     const settings = useQuery(api.lifting.settings.get.queryOptions());
-    const isClient = useIsClient();
-    const training = isClient ? summary.data : undefined;
+    const today = useToday();
+    const training = today && summary.data;
     const streaks = new StreakAnalyzer(training?.weekStart);
     const unitWeight = settings.data?.unitWeight ?? 'kg';
     const recordColumns = useMemo(
@@ -81,6 +81,7 @@ export function TodayHero() {
                                     t('shared.weeks', {
                                         count: streaks.currentStreak(
                                             training.sessions,
+                                            today,
                                         ),
                                     }),
                             },
@@ -93,6 +94,7 @@ export function TodayHero() {
                                         streaks.sessionsPerWeek(
                                             training.sessions,
                                             1,
+                                            today,
                                         ),
                                     ),
                             },

@@ -59,6 +59,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '~/components/ui/select';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useLocaleFormat } from '~/lib/i18n/useText';
 import {
     type SensorCreateInput,
@@ -129,6 +130,11 @@ export function SensorsPanel() {
     const [newOpen, setNewOpen] = useState(false);
     const [editing, setEditing] = useState<null | SensorRow>(null);
     const [unitsOpen, setUnitsOpen] = useState(false);
+    useOnLeave(() => {
+        setNewOpen(false);
+        setEditing(null);
+        setUnitsOpen(false);
+    });
     const scope = useSensorHubScope();
     const { deviceId, locationId } = scope.scope;
 

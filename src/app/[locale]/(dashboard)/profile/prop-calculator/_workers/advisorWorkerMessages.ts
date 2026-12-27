@@ -68,7 +68,7 @@ export interface AdvisorWorkerRequest {
 
 export interface AdvisorWorkerResult {
     readonly outcomes: readonly AdvisorRequestOutcome[];
-    readonly values?: AdvisorValueResult;
+    readonly values?: AdvisorValueResult | undefined;
 }
 
 interface AdvisorRequestSucceeded {

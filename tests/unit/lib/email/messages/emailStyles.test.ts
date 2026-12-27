@@ -47,6 +47,9 @@ const EMAILS = [
     new SignUpNotificationEmail(TO, 'ann@b.test', 'Ann'),
 ];
 
+const ARABIC_NAME = 'سارة';
+const ARABIC_MESSAGE = 'مرحبا، متى تكون متاحا؟';
+
 const CLASS_ATTRIBUTE = /\sclass="([^"]*)"/gu;
 const FONT_FAMILY = /font-family:([^;"]+)/gu;
 const VALID_FONT_NAME = /^(?:'[^']+'|[a-z][\w-]*(?: [a-z][\w-]*)*)$/iu;
@@ -57,6 +60,22 @@ function rgb(hex: string): string {
     );
     return `rgb(${channels.join(',')})`;
 }
+
+describe('text in another direction in a mail from the contact form', () => {
+    it('stands apart from the address and reads its own way', async () => {
+        const html = await new ContactFormEmail(
+            TO,
+            ARABIC_NAME,
+            'ann@b.test',
+            '127.0.0.1',
+            ARABIC_MESSAGE,
+        ).render();
+        expect(html).toContain(`<bdi>${ARABIC_NAME}</bdi>`);
+        const [beforeMessage = ''] = html.split(ARABIC_MESSAGE);
+        const paragraph = beforeMessage.slice(beforeMessage.lastIndexOf('<p'));
+        expect(paragraph).toContain('dir="auto"');
+    });
+});
 
 describe('email styles', () => {
     it('covers every kind of email', () => {

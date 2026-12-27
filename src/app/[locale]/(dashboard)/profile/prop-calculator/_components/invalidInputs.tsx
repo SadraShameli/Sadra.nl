@@ -47,7 +47,7 @@ export function useHasInvalidInput(): boolean {
 export function useReportInvalidInput(id: string, isInvalid: boolean): void {
     const report = use(InvalidInputsContext)?.report;
     useEffect(() => {
-        if (report === undefined || !isInvalid) return;
+        if (report === undefined || !isInvalid) return undefined;
         report(id, true);
         return () => report(id, false);
     }, [id, isInvalid, report]);

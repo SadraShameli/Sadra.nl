@@ -23,6 +23,7 @@ import {
 } from '~/components/ui/dropdown-menu';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { pageOwner } from '~/lib/auth/pageOwner';
+import { answerOf } from '~/lib/auth/refusedLogin';
 import { useText } from '~/lib/i18n/useText';
 import { routes, withQuery } from '~/lib/site/routes';
 import { setActiveTradingPlan } from '~/lib/trading/actions';
@@ -45,7 +46,9 @@ export function ActivePlanRow({
         askBeforeLosing(() =>
             startSwitch(async () => {
                 try {
-                    await setActiveTradingPlan({ planId }, pageOwner());
+                    await answerOf(
+                        setActiveTradingPlan({ planId }, pageOwner()),
+                    );
                 } catch (error) {
                     reportActionFailure(error, t('history.switchPlanFailed'));
                 }
@@ -67,7 +70,7 @@ export function ActivePlanRow({
                     {isPagePending ? (
                         <SkeletonText className="w-40" />
                     ) : (
-                        activePlan.name
+                        <bdi>{activePlan.name}</bdi>
                     )}
                 </p>
             </div>
@@ -103,7 +106,7 @@ export function ActivePlanRow({
                                     key={plan.id}
                                     value={plan.id}
                                 >
-                                    {plan.name}
+                                    <bdi>{plan.name}</bdi>
                                 </DropdownMenuRadioItem>
                             ))}
                         </DropdownMenuRadioGroup>

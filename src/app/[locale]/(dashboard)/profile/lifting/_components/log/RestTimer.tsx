@@ -38,7 +38,7 @@ export function RestTimer({
     const isOver = left <= 0;
     const remaining = Math.max(0, left);
     useEffect(() => {
-        if (!isOver) return;
+        if (!isOver) return undefined;
         if ('vibrate' in navigator) navigator.vibrate(BUZZ_PATTERN);
         const close = setTimeout(onClose, CLOSE_AFTER_MS);
         return () => clearTimeout(close);

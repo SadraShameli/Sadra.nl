@@ -26,7 +26,7 @@ import { FilterDateRange } from '~/components/ui/filter-date-range';
 import { FilterSelect } from '~/components/ui/filter-select';
 import { ToolbarSelect } from '~/components/ui/toolbar-select';
 import { useIsClient } from '~/components/useIsClient';
-import { useToday } from '~/components/useToday';
+import { useLoadedNow, useToday } from '~/components/useToday';
 import { useText } from '~/lib/i18n/useText';
 import { WeightUnit } from '~/lib/lifting/format';
 import { bestE1rmByLocalDay } from '~/lib/lifting/localDayTrends';
@@ -173,18 +173,28 @@ function E1rmTrendChart({
     const { format, t } = useText('lifting');
     const api = useTRPC();
     const [range, setRange] = useState<E1rmRange>('90');
+    const [chosenAt, setChosenAt] = useState<Date | null>(null);
+    const to = useLoadedNow(chosenAt ?? initialTrend.to);
 
     const queryRange = useMemo(() => {
-        if (range === '90') return initialTrend;
         const { exerciseId } = initialTrend;
-        if (range === 'all') return { exerciseId };
-        const to = new Date();
-        return {
-            exerciseId,
-            from: range === '30' ? subDays(to, 30) : subMonths(to, 12),
-            to,
-        };
-    }, [initialTrend, range]);
+        switch (range) {
+            case '30': {
+                return { exerciseId, from: subDays(to, 30), to };
+            }
+            case '90': {
+                return to === initialTrend.to
+                    ? initialTrend
+                    : { exerciseId, from: subDays(to, 90), to };
+            }
+            case '365': {
+                return { exerciseId, from: subMonths(to, 12), to };
+            }
+            case 'all': {
+                return { exerciseId };
+            }
+        }
+    }, [initialTrend, range, to]);
 
     const isClient = useIsClient();
     const trend = useQuery(
@@ -209,7 +219,9 @@ function E1rmTrendChart({
                     label={t('exercises.trendPeriod')}
                     onValueChange={(v) => {
                         const next = E1RM_RANGE_VALUES.find((r) => r === v);
-                        if (next) setRange(next);
+                        if (next === undefined) return;
+                        setRange(next);
+                        setChosenAt(next === '90' ? null : new Date());
                     }}
                     options={E1RM_RANGE_VALUES.map((r) => ({
                         label: t(`labels.ranges.${E1RM_RANGE_LABELS[r]}`),

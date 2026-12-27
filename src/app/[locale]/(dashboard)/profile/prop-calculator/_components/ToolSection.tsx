@@ -13,7 +13,8 @@ import type { ToolSectionId } from '~/lib/site/toolSectionIds';
 import { HEADER_SCROLL_MARGIN } from '~/app/[locale]/(app)/_components/headerHeight';
 import { ToolPanel } from '~/components/ToolPanel';
 import { ToolSectionHeading } from '~/components/ToolSectionHeading';
-import InfoPopover, { INFO_ROOM_CLASS } from '~/components/ui/info-popover';
+import InfoPopover from '~/components/ui/info-popover';
+import { INFO_ROOM_CLASS } from '~/components/ui/info-room';
 import { cn } from '~/lib/utilities';
 
 type SectionComputingReporter = (isComputing: boolean) => void;
@@ -26,7 +27,7 @@ interface ToolSectionProperties {
     actions?: ReactNode;
     children: ReactNode;
     className?: string;
-    contentClassName?: string;
+    contentClassName?: string | undefined;
     description?: ReactNode;
     id: ToolSectionId;
     info?: ReactNode;
@@ -109,7 +110,7 @@ export function ToolSection({
 export function useSectionComputing(isComputing: boolean): void {
     const report = useContext(SectionComputingContext);
     useEffect(() => {
-        if (report === null) return;
+        if (report === null) return undefined;
         report(isComputing);
         return () => {
             report(false);

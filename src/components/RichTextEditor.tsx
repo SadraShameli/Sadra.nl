@@ -60,7 +60,10 @@ export function RichTextEditor({
             <EditorContent
                 aria-invalid={isInvalid}
                 aria-labelledby={labelId}
-                className={cn('min-h-0', contentClassName)}
+                className={cn(
+                    'min-h-0 [&_:is(blockquote,h1,h2,h3,p)]:[unicode-bidi:plaintext]',
+                    contentClassName,
+                )}
             />
         </Editor>
     );

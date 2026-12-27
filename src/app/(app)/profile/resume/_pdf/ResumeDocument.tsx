@@ -243,7 +243,7 @@ function Entry({
 }: {
     entry: CvEntry;
     format: ResumeFormat;
-    sectionTitle?: string;
+    sectionTitle?: string | undefined;
     startOnNewPage: boolean;
 }) {
     const depth = entry.depth ?? 0;

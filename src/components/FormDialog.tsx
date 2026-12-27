@@ -39,7 +39,7 @@ export function FormDialog<
 }: {
     children: ReactNode;
     className?: string;
-    description?: string;
+    description?: string | undefined;
     form: UseFormReturn<TFieldValues, unknown, TTransformedValues>;
     onCancel: () => void;
     onSubmit: (values: TTransformedValues) => unknown;

@@ -33,6 +33,7 @@ import {
 import { DataTableFacetSelect } from '~/components/ui/data-table-facet-select';
 import { Dialog } from '~/components/ui/dialog';
 import { EmptyState, NoMatchesState } from '~/components/ui/empty-state';
+import { useOnLeave } from '~/components/useOnLeave';
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { CredentialRole } from '~/lib/accounting/credentials/index';
 import { errorText } from '~/lib/i18n/ErrorText';
@@ -255,6 +256,7 @@ function BankAccountsCard({
     );
 
     const [form, setForm] = useState<'new' | BankAccountView | null>(null);
+    useOnLeave(() => setForm(null));
 
     const allAccounts = useMemo(
         () => (banksQ.data ?? []) as BankAccountView[],
@@ -271,6 +273,7 @@ function BankAccountsCard({
             },
             {
                 accessorFn: (r) => r.ledger.label,
+                cell: ({ row }) => <bdi>{row.original.ledger.label}</bdi>,
                 filterFn: DataTableFilterFunction.Equals,
                 header: t('ledger'),
                 id: 'ledger',
@@ -362,7 +365,7 @@ function RulesCard({
 }: {
     credentialId: string;
     ledgerOptions: LedgerReference[];
-    sourceCredentialId?: string;
+    sourceCredentialId?: string | undefined;
 }) {
     const { format, t } = useText('accounting.rules.list');
     const loads = useTranslations('accounting.labels.loads');
@@ -389,6 +392,10 @@ function RulesCard({
     );
     const [isOrdering, setIsOrdering] = useState(false);
     const [form, setForm] = useState<'new' | null | RuleView>(null);
+    useOnLeave(() => {
+        setForm(null);
+        setIsOrdering(false);
+    });
 
     const allRules = useMemo(
         () => (rulesQ.data ?? []) as RuleView[],
@@ -416,11 +423,13 @@ function RulesCard({
             },
             {
                 accessorKey: 'display',
+                cell: ({ row }) => <bdi>{row.original.display}</bdi>,
                 header: t('counterpart'),
                 meta: { cardPriority: DataTableCardPriority.Main },
             },
             {
                 accessorFn: (r) => r.ledger.label,
+                cell: ({ row }) => <bdi>{row.original.ledger.label}</bdi>,
                 filterFn: DataTableFilterFunction.Equals,
                 header: t('ledger'),
                 id: 'ledger',

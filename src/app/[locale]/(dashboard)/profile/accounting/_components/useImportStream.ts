@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from 'react';
 import { z } from 'zod';
 
 import { namePageOwner } from '~/lib/auth/pageOwner';
+import { tellRefusedLogin } from '~/lib/auth/refusedLogin';
 import { errorText, isErrorText } from '~/lib/i18n/ErrorText';
 import { useErrorText } from '~/lib/i18n/useText';
 
@@ -78,6 +79,7 @@ export function useImportStream<TEvent extends { kind: string }>(
                     signal: controller.signal,
                 });
                 if (!response.ok || !response.body) {
+                    if (response.status === FORBIDDEN) tellRefusedLogin();
                     isRefused = response.status <= INTERNAL_SERVER_ERROR;
                     throw new Error(
                         isRefused || connectionLost === undefined

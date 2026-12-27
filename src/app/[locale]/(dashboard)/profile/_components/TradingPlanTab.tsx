@@ -54,7 +54,9 @@ import {
     TableRow,
 } from '~/components/ui/table';
 import { useIsClient } from '~/components/useIsClient';
+import { useOnLeave } from '~/components/useOnLeave';
 import { pageOwner } from '~/lib/auth/pageOwner';
+import { type ActionRefusal, answerOf } from '~/lib/auth/refusedLogin';
 import { Link, usePathname, useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import {
@@ -155,7 +157,7 @@ export function TradingPlanTab({
                       ? 'activeNote'
                       : 'inactiveNote',
             )}
-            title={editing.name}
+            title={<bdi>{editing.name}</bdi>}
         >
             <PageCrumb name={editing.name} />
             <PlanEditor
@@ -251,6 +253,7 @@ function PlanListPage({
         (current: TradingPlanRow[], change: PlanListChange) => change(current),
     );
     const [isAdding, setIsAdding] = useState(false);
+    useOnLeave(() => setIsAdding(false));
     const form = useForm<CreateTradingPlanInput>({
         defaultValues: { name: '' },
         resolver: zodResolver(tradingPlanCreationSchema),
@@ -264,7 +267,7 @@ function PlanListPage({
 
     const act = (
         planId: null | string,
-        run: () => Promise<void>,
+        run: () => Promise<ActionRefusal | undefined>,
         failure: MessageKey<'profile.plans.requestFailures'>,
         change?: PlanListChange,
     ) => {
@@ -272,7 +275,7 @@ function PlanListPage({
         startPlanAction(async () => {
             if (change !== undefined) applyOptimisticChange(change);
             try {
-                await run();
+                await answerOf(run());
             } catch (error) {
                 reportActionFailure(error, t(`requestFailures.${failure}`));
             }
@@ -312,7 +315,7 @@ function PlanListPage({
     const create = ({ name }: CreateTradingPlanInput) => {
         startCreate(async () => {
             try {
-                await createTradingPlan({ name }, pageOwner());
+                await answerOf(createTradingPlan({ name }, pageOwner()));
             } catch (error) {
                 reportActionFailure(error, t('requestFailures.create'));
             }
@@ -418,7 +421,7 @@ function PlanRow({
                         className="font-medium wrap-anywhere text-ink focus-camel after:absolute after:inset-0"
                         href={href}
                     >
-                        {plan.name}
+                        <bdi>{plan.name}</bdi>
                     </Link>
                     <p className="m-0 text-xs text-ink-muted tabular-nums md:hidden">
                         {updated}

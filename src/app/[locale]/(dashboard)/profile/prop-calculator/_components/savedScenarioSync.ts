@@ -25,6 +25,7 @@ export enum ScenarioImportStatus {
     Anonymous = 'anonymous',
     Failed = 'failed',
     Imported = 'imported',
+    TakenByAnother = 'taken-by-another',
 }
 
 export enum ScenarioSkipReason {
@@ -67,7 +68,8 @@ export type ScenarioImportOutcome =
           status: ScenarioImportStatus.Imported;
       }
     | { status: ScenarioImportStatus.AlreadyImported }
-    | { status: ScenarioImportStatus.Anonymous };
+    | { status: ScenarioImportStatus.Anonymous }
+    | { status: ScenarioImportStatus.TakenByAnother };
 
 export interface ScenarioImportPlan {
     imports: ScenarioImport[];
@@ -75,6 +77,7 @@ export interface ScenarioImportPlan {
 }
 
 export interface ScenarioImportRequest {
+    forgetCopied: (copied: readonly SavedScenarioRecord[]) => void;
     importMany: (scenarios: ScenarioImport[]) => Promise<ScenarioImportResult>;
     local: readonly SavedScenarioRecord[];
     server: readonly Pick<StoredScenario, 'name' | 'query'>[];
@@ -104,7 +107,7 @@ export type StoredScenario = Pick<
 >;
 
 interface ScenarioImportBatch {
-    imported: number;
+    imported: string[];
     skipped: ScenarioImportSkip[];
 }
 
@@ -144,7 +147,11 @@ export class ScenarioImportRuns {
 }
 
 const IMPORT_FLAG_KEY_PREFIX = 'propCalc.scenarios.imported.v1:';
-const IMPORT_FLAG_VALUE = '1';
+
+enum ImportFlag {
+    Claimed = '0',
+    Done = '1',
+}
 
 const graphemes = new Intl.Segmenter('en', { granularity: 'grapheme' });
 
@@ -163,6 +170,17 @@ export function accountScenarioRecords(
         .toSorted((a, b) => b.savedAt - a.savedAt);
 }
 
+export function areScenariosOfAnother(
+    userId: string,
+    storage: KeyValueStorage | null = localStorageOrNull(),
+): boolean {
+    return Object.keys(storage ?? {}).some(
+        (key) =>
+            key.startsWith(IMPORT_FLAG_KEY_PREFIX) &&
+            key !== importFlagKey(userId),
+    );
+}
+
 export async function clearAccountScenarios(
     total: number,
     removeAll: () => Promise<{ removed: number }>,
@@ -178,23 +196,25 @@ export async function clearAccountScenarios(
 export async function importLocalScenarios(
     request: ScenarioImportRequest,
 ): Promise<ScenarioImportOutcome> {
-    const { userId } = request;
+    const { forgetCopied, local, server, userId } = request;
     if (userId === null) return { status: ScenarioImportStatus.Anonymous };
     const storage =
         request.storage === undefined ? localStorageOrNull() : request.storage;
+    if (areScenariosOfAnother(userId, storage)) {
+        return { status: ScenarioImportStatus.TakenByAnother };
+    }
     if (isScenarioImportDone(userId, storage)) {
+        forgetCopied(copiedScenarios(local, server));
         return { status: ScenarioImportStatus.AlreadyImported };
     }
-    const { imports, skipped } = planScenarioImport(
-        request.local,
-        request.server,
-    );
+    if (local.length > 0) writeFlag(userId, ImportFlag.Claimed, storage);
+    const { imports, skipped } = planScenarioImport(local, server);
     let batch: ScenarioImportBatch;
     try {
         batch = await importWithinQuota(
             request.importMany,
             imports,
-            request.server.length,
+            server.length,
         );
     } catch (error) {
         return {
@@ -204,9 +224,16 @@ export async function importLocalScenarios(
             status: ScenarioImportStatus.Failed,
         };
     }
-    markScenarioImportDone(userId, storage);
+    const imported = new Set(batch.imported);
+    forgetCopied(
+        copiedScenarios(local, [
+            ...server,
+            ...imports.filter(({ name }) => imported.has(name)),
+        ]),
+    );
+    if (local.length > 0) markScenarioImportDone(userId, storage);
     return {
-        imported: batch.imported,
+        imported: batch.imported.length,
         skipped: [...skipped, ...batch.skipped],
         status: ScenarioImportStatus.Imported,
     };
@@ -218,7 +245,9 @@ export function isScenarioImportDone(
 ): boolean {
     if (storage === null) return false;
     try {
-        return storage.getItem(importFlagKey(userId)) === IMPORT_FLAG_VALUE;
+        return (
+            storage.getItem(importFlagKey(userId)) === ImportFlag.Done.valueOf()
+        );
     } catch {
         return false;
     }
@@ -228,12 +257,7 @@ export function markScenarioImportDone(
     userId: string,
     storage: KeyValueStorage | null = localStorageOrNull(),
 ): void {
-    if (storage === null) return;
-    try {
-        storage.setItem(importFlagKey(userId), IMPORT_FLAG_VALUE);
-    } catch {
-        return;
-    }
+    writeFlag(userId, ImportFlag.Done, storage);
 }
 
 export function planScenarioImport(
@@ -263,7 +287,8 @@ export function scenarioImportNotice(
 ): null | string {
     switch (outcome.status) {
         case ScenarioImportStatus.AlreadyImported:
-        case ScenarioImportStatus.Anonymous: {
+        case ScenarioImportStatus.Anonymous:
+        case ScenarioImportStatus.TakenByAnother: {
             return null;
         }
         case ScenarioImportStatus.Failed: {
@@ -343,7 +368,7 @@ export function validateAccountScenario(
 
 function batchOf(result: ScenarioImportResult): ScenarioImportBatch {
     return {
-        imported: result.imported.length,
+        imported: result.imported.map(({ name }) => name),
         skipped: result.skippedNames.map((name) => ({
             name,
             reason: ScenarioSkipReason.NameTaken,
@@ -354,6 +379,14 @@ function batchOf(result: ScenarioImportResult): ScenarioImportBatch {
 function candidateName(name: string, attempt: number): string {
     const suffix = attempt === 1 ? '' : ` (${String(attempt)})`;
     return `${fitToLength(name.trim(), MAX_SCENARIO_NAME_LENGTH - suffix.length)}${suffix}`;
+}
+
+function copiedScenarios(
+    local: readonly SavedScenarioRecord[],
+    server: readonly Pick<StoredScenario, 'name' | 'query'>[],
+): SavedScenarioRecord[] {
+    const taken = new Map(server.map((row) => [row.name, row.query]));
+    return local.filter((record) => firstFreeName(record, taken) === null);
 }
 
 function firstFreeName(
@@ -389,7 +422,7 @@ async function importFitting(
     imports: readonly ScenarioImport[],
     storedCount: number,
 ): Promise<ScenarioImportBatch> {
-    if (imports.length === 0) return { imported: 0, skipped: [] };
+    if (imports.length === 0) return { imported: [], skipped: [] };
     try {
         return batchOf(await importMany([...imports]));
     } catch (error) {
@@ -397,14 +430,14 @@ async function importFitting(
         if (limit === null) throw error;
         const room = Math.max(0, limit - storedCount);
         if (room === 0 || room >= imports.length) {
-            return { imported: 0, skipped: overLimit(imports) };
+            return { imported: [], skipped: overLimit(imports) };
         }
         let retried: ScenarioImportResult;
         try {
             retried = await importMany(imports.slice(0, room));
         } catch (retryError) {
             if (scenarioQuotaLimit(retryError) === null) throw retryError;
-            return { imported: 0, skipped: overLimit(imports) };
+            return { imported: [], skipped: overLimit(imports) };
         }
         const batch = batchOf(retried);
         return {
@@ -487,4 +520,16 @@ function skippedSentence(
         )
         .join(', ');
     return t('savedScenarios.skipped', { items });
+}
+
+function writeFlag(
+    userId: string,
+    flag: ImportFlag,
+    storage: KeyValueStorage | null,
+): void {
+    try {
+        storage?.setItem(importFlagKey(userId), flag);
+    } catch {
+        return;
+    }
 }

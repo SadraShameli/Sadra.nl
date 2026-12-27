@@ -24,6 +24,7 @@ import {
 } from '~/components/ui/field';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { errorText } from '~/lib/i18n/ErrorText';
+import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { WeightUnit } from '~/lib/lifting/format';
 import { USUAL_BAR_KG, USUAL_PLATES_KG } from '~/lib/lifting/plates';
@@ -69,6 +70,7 @@ export function LiftingSettingsForm({ initial }: { initial: Settings }) {
         }),
     );
 
+    const router = useRouter();
     const [saved, setSaved] = useState<SettingsFormValues>(() =>
         settingsFormValuesOf(initial),
     );
@@ -121,6 +123,7 @@ export function LiftingSettingsForm({ initial }: { initial: Settings }) {
                 };
                 setSaved(next);
                 form.reset(next);
+                router.refresh();
             },
         });
     });

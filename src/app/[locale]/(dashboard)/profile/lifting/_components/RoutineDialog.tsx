@@ -14,6 +14,7 @@ import { FormDialog } from '~/components/FormDialog';
 import { FormTextField } from '~/components/FormFields';
 import { Button } from '~/components/ui/button';
 import { Dialog } from '~/components/ui/dialog';
+import { useOnLeave } from '~/components/useOnLeave';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { useText } from '~/lib/i18n/useText';
 import {
@@ -60,6 +61,7 @@ const routineFormSchema = z.object({
 export function AddRoutineButton() {
     const { t } = useText('lifting');
     const [isOpen, setIsOpen] = useState(false);
+    useOnLeave(() => setIsOpen(false));
     return (
         <>
             <Button onClick={() => setIsOpen(true)} type="button">

@@ -95,7 +95,7 @@ export function RuleOrderDialog({
                                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                                         <RuleSearchText rule={rule} />
                                         <span className="wrap-anywhere text-ink-muted">
-                                            {rule.display}
+                                            <bdi>{rule.display}</bdi>
                                         </span>
                                     </span>
                                 </li>

@@ -13,6 +13,7 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/AnalyticsDashboard';
 import { DashboardPage } from '~/components/dashboard';
 import { PageTransition } from '~/components/PageTransition';
+import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
@@ -101,13 +102,17 @@ async function TradeAnalyticsContent() {
     }));
 
     return (
-        <AnalyticsDashboard
-            assessments={assessments}
-            plans={plans}
-            unreadableCount={
-                stored.filter(({ details }) => hasUnreadableDetails(details))
-                    .length
-            }
-        />
+        <>
+            <ContentOwnerMark userId={userId} />
+            <AnalyticsDashboard
+                assessments={assessments}
+                plans={plans}
+                unreadableCount={
+                    stored.filter(({ details }) =>
+                        hasUnreadableDetails(details),
+                    ).length
+                }
+            />
+        </>
     );
 }

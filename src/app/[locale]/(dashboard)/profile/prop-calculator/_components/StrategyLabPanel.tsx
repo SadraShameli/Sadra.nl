@@ -29,6 +29,7 @@ import {
 } from '~/components/ui/data-table.features';
 import { Dialog } from '~/components/ui/dialog';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useErrorText, useLocaleFormat, useText } from '~/lib/i18n/useText';
 import {
     CorrelationMode,
@@ -202,6 +203,7 @@ export default function StrategyLabPanel({
         .map((result) => result.lifetimeCapPoolingGap)
         .find((gap) => gap !== null);
     const [editing, setEditing] = useState<LabScenarioEdit | null>(null);
+    useOnLeave(() => setEditing(null));
     const [columnsPlace, setColumnsPlace] = useState<HTMLElement | null>(null);
 
     return (
@@ -542,12 +544,12 @@ function StrategyLabTable({
                     labScenarioLabel(toolsText, r.scenario.label),
                 cell: ({ row: { original } }) => (
                     <span className="flex flex-col gap-1 lg:min-w-56">
-                        <span data-slot="scenario-name">
+                        <bdi data-slot="scenario-name">
                             {labScenarioLabel(
                                 toolsText,
                                 original.scenario.label,
                             )}
-                        </span>
+                        </bdi>
                         <span className="text-xs font-normal text-pretty whitespace-normal text-ink-muted">
                             {labSettingsText(toolsText, original.scenario)}
                         </span>

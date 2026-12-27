@@ -37,6 +37,7 @@ import {
 } from '~/components/ui/sortable';
 import { TimeInput } from '~/components/ui/time-input';
 import { pageOwner } from '~/lib/auth/pageOwner';
+import { answerOf } from '~/lib/auth/refusedLogin';
 import { useText } from '~/lib/i18n/useText';
 import {
     planEditorSchema,
@@ -117,7 +118,7 @@ export function PlanEditor({ plan }: { plan: TradingPlanRow }) {
         const saved = { ...values, name: values.name.trim() };
         startTransition(async () => {
             try {
-                await updateTradingPlan(saved, pageOwner());
+                await answerOf(updateTradingPlan(saved, pageOwner()));
             } catch (error) {
                 reportActionFailure(error, t('saveFailed'));
             }

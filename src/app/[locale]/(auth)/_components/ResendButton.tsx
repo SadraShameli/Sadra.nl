@@ -30,7 +30,7 @@ export function ResendButton({
     const [isPaused, setIsPaused] = useState(false);
 
     useEffect(() => {
-        if (!isPaused) return;
+        if (!isPaused) return undefined;
         const timer = setTimeout(() => setIsPaused(false), RESEND_PAUSE_MS);
         return () => clearTimeout(timer);
     }, [isPaused]);

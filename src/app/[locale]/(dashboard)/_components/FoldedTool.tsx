@@ -88,7 +88,7 @@ function FoldedPage({
     readonly isActive: boolean;
     readonly label: string;
 }) {
-    const intent = useIntentPrefetch();
+    const intent = useIntentPrefetch(href);
     return (
         <DropdownMenuItem
             asChild

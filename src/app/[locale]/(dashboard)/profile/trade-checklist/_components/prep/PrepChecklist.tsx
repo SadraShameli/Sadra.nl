@@ -20,6 +20,7 @@ import { Progress } from '~/components/ui/progress';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { Textarea } from '~/components/ui/textarea';
 import { pageOwner } from '~/lib/auth/pageOwner';
+import { answerOf } from '~/lib/auth/refusedLogin';
 import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { prepChecksSchema } from '~/lib/schemas/trading';
@@ -70,14 +71,16 @@ export function PrepChecklist({
     const save = form.handleSubmit((values) => {
         startAction(async () => {
             try {
-                await savePrep(
-                    {
-                        checks: values.checks,
-                        date,
-                        notes: values.notes.trim() || null,
-                        planId,
-                    },
-                    pageOwner(),
+                await answerOf(
+                    savePrep(
+                        {
+                            checks: values.checks,
+                            date,
+                            notes: values.notes.trim() || null,
+                            planId,
+                        },
+                        pageOwner(),
+                    ),
                 );
                 form.reset(values);
                 router.refresh();
@@ -90,7 +93,7 @@ export function PrepChecklist({
     const remove = () => {
         startAction(async () => {
             try {
-                await deletePrep({ date }, pageOwner());
+                await answerOf(deletePrep({ date }, pageOwner()));
                 router.refresh();
             } catch (error) {
                 reportActionFailure(error, t('prep.deleteFailed'));

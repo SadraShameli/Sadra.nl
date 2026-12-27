@@ -44,6 +44,7 @@ import {
 } from '~/components/ui/select';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { Textarea } from '~/components/ui/textarea';
+import { useOnLeave } from '~/components/useOnLeave';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { useText } from '~/lib/i18n/useText';
 import {
@@ -140,6 +141,7 @@ export function EventsSection({
     const externalFirms = externalFirmsQuery.data ?? [];
     const [movedLiveOn, setMovedLiveOn] = useState<null | string>(null);
     const [isAdding, setIsAdding] = useState(false);
+    useOnLeave(() => setIsAdding(false));
     const stopAdding = () => {
         setIsAdding(false);
     };
@@ -258,6 +260,7 @@ function EventEntry({
                 {details.map((detail) => (
                     <span
                         className="whitespace-pre-line text-ink-muted"
+                        dir="auto"
                         key={detail}
                     >
                         {detail}

@@ -37,6 +37,7 @@ import { Dialog, DialogTrigger } from '~/components/ui/dialog';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
+import { useOnLeave } from '~/components/useOnLeave';
 import { Link, useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { DurationFormat, WeightUnit } from '~/lib/lifting/format';
@@ -108,7 +109,7 @@ export function WorkoutDetailView({
                         <SkeletonText className="w-40" />
                     ) : (
                         <span className="inline-flex flex-wrap items-center gap-x-3">
-                            {name}
+                            <bdi>{name}</bdi>
                             {workout.endedAt === null && (
                                 <StatusBadge tone={StatusBadgeTone.Attention}>
                                     {t('history.inProgress')}
@@ -178,7 +179,10 @@ export function WorkoutDetailView({
                 )}
                 {workout.notes && (
                     <ToolPanel title={t('history.edit.notes')}>
-                        <p className="m-0 max-w-prose text-sm whitespace-pre-line">
+                        <p
+                            className="m-0 max-w-prose text-sm whitespace-pre-line"
+                            dir="auto"
+                        >
                             {workout.notes}
                         </p>
                     </ToolPanel>
@@ -194,6 +198,7 @@ function SaveAsRoutineButton({ workout }: { readonly workout: WorkoutDetail }) {
     type RoutineNameValues = z.infer<typeof routineNameSchema>;
     const api = useTRPC();
     const [isOpen, setIsOpen] = useState(false);
+    useOnLeave(() => setIsOpen(false));
     const queryClient = useQueryClient();
     const blocks = useMemo(
         () => RoutineDraft.blocksOf(workout.exercises),
@@ -462,7 +467,7 @@ function WorkoutSets({
                             className="hover:underline"
                             href={routes.lifting.exercise(exercise.slug)}
                         >
-                            {exercise.name}
+                            <bdi>{exercise.name}</bdi>
                         </Link>
                         {isEmpty && (
                             <span className="font-normal text-muted-foreground">

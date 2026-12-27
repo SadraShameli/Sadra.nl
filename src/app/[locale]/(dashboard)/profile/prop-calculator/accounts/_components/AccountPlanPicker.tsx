@@ -348,7 +348,7 @@ function PlanSelect({
     placeholder,
     value,
 }: {
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly disabled?: boolean;
     readonly disabledValues?: readonly string[];
     readonly error: string | undefined;

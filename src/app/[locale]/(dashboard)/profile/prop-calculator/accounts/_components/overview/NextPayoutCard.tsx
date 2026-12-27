@@ -141,7 +141,7 @@ function nextPayoutColumns(
             accessorFn: (row) => row.label,
             cell: ({ row: { original: row } }) => (
                 <>
-                    {row.label}
+                    <bdi>{row.label}</bdi>
                     <span className="block text-xs font-normal text-muted-foreground">
                         {row.plan}
                     </span>

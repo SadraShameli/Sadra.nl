@@ -7,6 +7,7 @@ import {
     useImportStream,
 } from '~/app/[locale]/(dashboard)/profile/accounting/_components/useImportStream';
 import { asSseResponse } from '~/lib/accounting/sse';
+import { onRefusedLogin } from '~/lib/auth/refusedLogin';
 import { errorText } from '~/lib/i18n/ErrorText';
 
 interface StageEvent {
@@ -97,6 +98,18 @@ describe('useImportStream', () => {
 
         expect(currentHandle().error).toBe(shown);
         expect(currentHandle().isCutOff).toBe(false);
+    });
+
+    it.each([
+        ['a refusal', 403, 1],
+        ['another failure', 429, 0],
+    ])('asks who is logged in after %s', async (_name, status, times) => {
+        const told = vi.fn();
+        const lifetime = new AbortController();
+        onRefusedLogin(told, lifetime.signal);
+        await startedWith(Response.json({ error: 'x' }, { status }));
+        lifetime.abort();
+        expect(told).toHaveBeenCalledTimes(times);
     });
 
     it('is not cut off when its last event arrived', async () => {

@@ -57,14 +57,14 @@ export interface RowSelectAction extends RowActionBase {
 interface RowActionBase {
     readonly hasVisibleLabel?: boolean;
     readonly icon?: LucideIcon;
-    readonly isDisabled?: boolean;
+    readonly isDisabled?: boolean | undefined;
     readonly label: RowActionLabel;
 }
 
 interface RowActionConfirm {
     readonly confirmLabel: RowActionLabel;
     readonly description: ReactNode;
-    readonly isBlocked?: boolean;
+    readonly isBlocked?: boolean | undefined;
     readonly title: ReactNode;
     readonly tone?: ConfirmTone;
 }
@@ -99,8 +99,8 @@ export function deleteRowAction({
     title,
 }: {
     readonly description: ReactNode;
-    readonly isBlocked?: boolean;
-    readonly isDisabled?: boolean;
+    readonly isBlocked?: boolean | undefined;
+    readonly isDisabled?: boolean | undefined;
     readonly onDelete: () => void;
     readonly title: ReactNode;
 }): RowSelectAction {
@@ -201,7 +201,7 @@ export function RowActionsMenu({
     label,
 }: {
     readonly actions: readonly RowAction[];
-    readonly isPending?: boolean;
+    readonly isPending?: boolean | undefined;
     readonly label: string;
 }) {
     const t = useTranslations('common');
@@ -321,7 +321,7 @@ function RowActionItem({
     switch (action.kind) {
         case RowActionKind.Download: {
             return (
-                <DropdownMenuItem asChild disabled={action.isDisabled}>
+                <DropdownMenuItem asChild disabled={action.isDisabled === true}>
                     <a download={action.fileName ?? ''} href={action.href}>
                         {content}
                     </a>
@@ -330,7 +330,7 @@ function RowActionItem({
         }
         case RowActionKind.Link: {
             return (
-                <DropdownMenuItem asChild disabled={action.isDisabled}>
+                <DropdownMenuItem asChild disabled={action.isDisabled === true}>
                     {action.link(content)}
                 </DropdownMenuItem>
             );
@@ -338,7 +338,7 @@ function RowActionItem({
         case RowActionKind.Select: {
             return (
                 <DropdownMenuItem
-                    disabled={action.isDisabled}
+                    disabled={action.isDisabled === true}
                     onSelect={() => onSelect(action)}
                     variant={
                         action.isDestructive === true

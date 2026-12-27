@@ -1577,7 +1577,6 @@ export function buildOverview(
         concentration: concentrationFor(
             text,
             accountsText,
-            engineText,
             load,
             context,
             firms,
@@ -1603,7 +1602,7 @@ export function buildOverview(
                       kpis: [
                           ...ledger.kpis,
                           worstDayKpi(text, accountsText, load, context),
-                          followedRecommendationsKpi(text, accountsText, load),
+                          followedRecommendationsKpi(text, load),
                       ],
                   }
                 : ledger,
@@ -1873,7 +1872,6 @@ function attemptEconomicsCard(
         rows: economics.perPlan.map((row) =>
             attemptEconomicsRow(
                 text,
-                accountsText,
                 engineText,
                 row,
                 names,
@@ -1887,7 +1885,6 @@ function attemptEconomicsCard(
 
 function attemptEconomicsRow(
     text: OverviewText,
-    accountsText: AccountsText,
     engineText: EngineText,
     row: PlanAttemptEconomics,
     names: PlanNames,
@@ -1980,14 +1977,12 @@ function attemptEconomicsRow(
         modeledUnavailableReason,
         passRate: formatSampledRate(
             text,
-            accountsText,
             row.passRate,
             SampleKind.EvalAttempts,
             sampleThresholds,
         ),
         payoutRate: formatSampledRate(
             text,
-            accountsText,
             row.payoutRate,
             SampleKind.FundedAccounts,
             sampleThresholds,
@@ -2451,7 +2446,6 @@ function checkedCountOf(
 
 function concentrationBasisDisclosure(
     text: OverviewText,
-    engineText: EngineText,
     retainedCushionDollars: null | number,
 ): string {
     return text.t('concentration.basis', {
@@ -2465,7 +2459,6 @@ function concentrationBasisDisclosure(
 function concentrationCard(
     text: OverviewText,
     accountsText: AccountsText,
-    engineText: EngineText,
     concentration: FirmProfitConcentration,
     rulebook: RulebookParameters,
     firms: FirmNames,
@@ -2477,7 +2470,6 @@ function concentrationCard(
         disclosures: [
             concentrationBasisDisclosure(
                 text,
-                engineText,
                 concentration.retainedCushionDollars,
             ),
             text.t('concentration.whereProfitSits'),
@@ -2584,7 +2576,6 @@ function concentrationCaveatOf(
 function concentrationFor(
     text: OverviewText,
     accountsText: AccountsText,
-    engineText: EngineText,
     load: PortfolioLoad,
     context: AlertContext | null,
     firms: FirmNames,
@@ -2609,7 +2600,6 @@ function concentrationFor(
                       model: concentrationCard(
                           text,
                           accountsText,
-                          engineText,
                           firmProfitConcentrationOfContext(context),
                           load.alerts.rows.rulebook,
                           firms,
@@ -2745,7 +2735,7 @@ function costCard(
                 sortValues: { amount: analytics.byKind[kind] },
             })),
         disclosures: [
-            ...costCardDisclosures(text, analytics, engine),
+            ...costCardDisclosures(text, engine),
             ...analytics.byFirmAttemptCost
                 .map((row) => firmImpliedAttemptsNote(text, row, firms))
                 .filter((note) => note !== null),
@@ -2847,7 +2837,6 @@ function costCard(
 
 function costCardDisclosures(
     text: OverviewText,
-    analytics: ReturnType<typeof costAnalytics>,
     engine: EngineView,
 ): string[] {
     const ready = readyDocumentedFigures(engine);
@@ -3953,7 +3942,6 @@ function firmTotalSourceOf(groups: readonly PlanGroup[]): null | PolicyQuote {
 
 function followedRecommendationsKpi(
     text: OverviewText,
-    accountsText: AccountsText,
     load: PortfolioLoad,
 ): OverviewKpi {
     const base = {
@@ -4068,7 +4056,6 @@ function formatSampledCount(
 
 function formatSampledRate(
     text: OverviewText,
-    accountsText: AccountsText,
     estimate: null | SampledEstimate,
     kind: SampleKind,
     thresholds: SampleThresholds,
@@ -4118,7 +4105,6 @@ function formatSessions(
 
 function formatShareOfMonths(
     text: OverviewText,
-    accountsText: AccountsText,
     estimate: SampledEstimate,
 ): string {
     return estimate.n < DEFAULT_MIN_RATE_SAMPLES
@@ -4239,7 +4225,6 @@ function fundedValueFlagOf(
 
 function funnelCard(
     text: OverviewText,
-    accountsText: AccountsText,
     ledger: PortfolioLedger,
     firms: FirmNames,
     names: PlanNames,
@@ -4309,7 +4294,6 @@ function funnelCard(
                 passed: stageCountText(text, row, FunnelCohortStage.Passed),
                 payoutRate: formatSampledRate(
                     text,
-                    accountsText,
                     payoutRate,
                     SampleKind.FundedAccounts,
                     sampleThresholds,
@@ -4779,7 +4763,6 @@ function knownNoiseVerdictOf(
 
 function kpiRow(
     text: OverviewText,
-    engineText: EngineText,
     ledger: PortfolioLedger,
     today: string,
     perSlot: RealizedNetPerSlot,
@@ -5009,7 +4992,6 @@ function ledgerCards(
         ),
         funnel: funnelCard(
             text,
-            accountsText,
             ledger,
             firms,
             names,
@@ -5021,7 +5003,6 @@ function ledgerCards(
         ),
         kpis: kpiRow(
             text,
-            engineText,
             ledger,
             today,
             perSlot,
@@ -5038,7 +5019,6 @@ function ledgerCards(
         notices: ledgerNotices(text, ledger, today, unreadableTagAccounts),
         outcomes: outcomesCard(
             text,
-            accountsText,
             ledger,
             names,
             sampleThresholds,
@@ -5060,7 +5040,6 @@ function ledgerCards(
         pooledCaps: pooledCapCard(text, ledger, names, firms, capUsage),
         repeatability: repeatabilityCard(
             text,
-            accountsText,
             statement,
             perSlot,
             statementTargets.monthlyPayoutTargetCents,
@@ -5822,7 +5801,6 @@ function optionalWholeDollars(
 
 function outcomesCard(
     text: OverviewText,
-    accountsText: AccountsText,
     ledger: PortfolioLedger,
     names: PlanNames,
     sampleThresholds: SampleThresholds,
@@ -5855,7 +5833,6 @@ function outcomesCard(
         rows: outcomes.perPlan.map((row) => ({
             fundedSurvival: formatSampledRate(
                 text,
-                accountsText,
                 row.fundedSurvival,
                 SampleKind.FundedAccounts,
                 sampleThresholds,
@@ -5905,7 +5882,6 @@ function outcomesCard(
                 ? text.t('outcomes.instantFunded')
                 : formatSampledRate(
                       text,
-                      accountsText,
                       row.passRate,
                       SampleKind.EvalAttempts,
                       sampleThresholds,
@@ -7456,7 +7432,6 @@ function readyTiltVarianceCard(
 
 function repeatabilityCard(
     text: OverviewText,
-    accountsText: AccountsText,
     statement: MonthlyStatement,
     slots: RealizedNetPerSlot,
     target: null | number,
@@ -7466,17 +7441,15 @@ function repeatabilityCard(
         basisNote: text.t('repeatability.basis'),
         overall: repeatabilityStatsRow(
             text,
-            accountsText,
             stats.overall,
             stats.overall?.shareAtOrAboveTarget ?? null,
         ),
-        perSlot: repeatabilityStatsRow(text, accountsText, stats.perSlot, null),
+        perSlot: repeatabilityStatsRow(text, stats.perSlot, null),
     };
 }
 
 function repeatabilityStatsRow(
     text: OverviewText,
-    accountsText: AccountsText,
     stats: null | RepeatabilityStats,
     shareAtOrAboveTarget: null | SampledEstimate,
 ): null | RepeatabilityStatsRow {
@@ -7491,12 +7464,10 @@ function repeatabilityStatsRow(
                       ? null
                       : formatShareOfMonths(
                             text,
-                            accountsText,
                             shareAtOrAboveTarget,
                         ),
               sharePositive: formatShareOfMonths(
                   text,
-                  accountsText,
                   stats.sharePositive,
               ),
               standardDeviation:

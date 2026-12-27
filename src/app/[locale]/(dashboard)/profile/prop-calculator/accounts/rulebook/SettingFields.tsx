@@ -172,7 +172,7 @@ export function SettingInput({
     id: string;
     isInvalid: boolean;
     kind: FieldKind;
-    placeholder?: string;
+    placeholder?: string | undefined;
 }) {
     const isPending = useAreStoredValuesPending();
     return (

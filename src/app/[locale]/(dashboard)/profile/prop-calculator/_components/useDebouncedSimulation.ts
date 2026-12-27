@@ -61,15 +61,15 @@ export function useDebouncedComputation<Id extends ComputationId>(
     useEffect(() => {
         if (isRefused) {
             resultKeyReference.current = null;
-            return;
+            return undefined;
         }
         if (resultKeyReference.current === key) {
             setPending(false);
-            return;
+            return undefined;
         }
         setPending(true);
         setError(null);
-        if (isHeld || debouncedKey !== key) return;
+        if (isHeld || debouncedKey !== key) return undefined;
         const controller = new AbortController();
         const { signal } = controller;
         const calculate = async () => {

@@ -12,9 +12,9 @@ type RuleNumberFieldProperties = Omit<
     ComponentProps<typeof CheckedField>,
     'error' | 'isWhole' | 'onTextChange' | 'shape' | 'text'
 > & {
-    readonly missingText?: string;
+    readonly missingText?: string | undefined;
     readonly onEmpty?: () => void;
-    readonly onInvalid?: () => void;
+    readonly onInvalid?: (() => void) | undefined;
     readonly onValid: (value: number) => void;
     readonly rule: NumberRule;
     readonly value: null | number;

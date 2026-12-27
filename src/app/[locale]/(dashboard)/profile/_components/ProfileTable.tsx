@@ -56,7 +56,7 @@ export function MutedCell({
 export function PrimaryCell({ children }: { children: ReactNode }) {
     return (
         <span className="font-medium text-foreground tabular-nums">
-            {children}
+            <bdi>{children}</bdi>
         </span>
     );
 }

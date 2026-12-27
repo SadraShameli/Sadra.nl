@@ -9,6 +9,9 @@ import type {
 import type { UnitWeight } from '~/lib/lifting/types';
 
 import { SetRow } from '~/app/[locale]/(dashboard)/profile/lifting/_components/log/SetRow';
+import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
+
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 const DONE_AT = new Date('2026-10-18T09:00:00Z');
 
@@ -61,17 +64,19 @@ describe('SetRow', () => {
     ) {
         act(() => {
             root.render(
-                <SetRow
-                    exerciseName="Deadlift"
-                    isBusy={false}
-                    isCardio={isCardio}
-                    onDelete={vi.fn()}
-                    onSave={onSave}
-                    onUnsavedChange={onUnsavedChange}
-                    set={set}
-                    unitDistance="m"
-                    unitWeight={unitWeight}
-                />,
+                <NavigationBlockerProvider>
+                    <SetRow
+                        exerciseName="Deadlift"
+                        isBusy={false}
+                        isCardio={isCardio}
+                        onDelete={vi.fn()}
+                        onSave={onSave}
+                        onUnsavedChange={onUnsavedChange}
+                        set={set}
+                        unitDistance="m"
+                        unitWeight={unitWeight}
+                    />
+                </NavigationBlockerProvider>,
             );
         });
     }
@@ -130,6 +135,20 @@ describe('SetRow', () => {
         expect(
             container.querySelector('[data-slot="set-done"]'),
         ).not.toBeNull();
+    });
+
+    it.each([
+        ['an open set', null],
+        ['a finished set', DONE_AT],
+    ])('holds what is typed in %s until it is saved', async (_name, at) => {
+        const isHeld = () =>
+            !dispatchEvent(new Event('beforeunload', { cancelable: true }));
+        render(loggedSet({ completedAt: at }));
+        expect(isHeld()).toBe(false);
+        type('weight', '150');
+        expect(isHeld()).toBe(true);
+        await submit();
+        expect(isHeld()).toBe(false);
     });
 
     it('keeps what is typed while the set is still being saved', async () => {

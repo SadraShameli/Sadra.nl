@@ -184,7 +184,11 @@ export function ExerciseCard({
                 )
             }
             title={
-                isPending ? <SkeletonText className="w-40" /> : exercise.name
+                isPending ? (
+                    <SkeletonText className="w-40" />
+                ) : (
+                    <bdi>{exercise.name}</bdi>
+                )
             }
         >
             {arePlatesOpen && (

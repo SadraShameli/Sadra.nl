@@ -9,6 +9,7 @@ import {
     accountPrefillQuery,
     parseAccountPrefill,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountPrefill';
+import { FreshVisit } from '~/components/FreshVisit';
 import { PageHeader } from '~/components/PageHeader';
 import { PageTransition } from '~/components/PageTransition';
 import { PendingPage } from '~/components/PendingPage';
@@ -84,11 +85,13 @@ async function NewPropAccountContent({
     ]);
     return (
         <HydrateClient>
-            <AccountCreator
-                initialFirm={prefill.firmId}
-                initialOptIns={prefill.optIns}
-                initialPlan={prefill.planSerial}
-            />
+            <FreshVisit>
+                <AccountCreator
+                    initialFirm={prefill.firmId}
+                    initialOptIns={prefill.optIns}
+                    initialPlan={prefill.planSerial}
+                />
+            </FreshVisit>
         </HydrateClient>
     );
 }

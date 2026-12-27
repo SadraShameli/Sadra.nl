@@ -18,6 +18,7 @@ import type { UnreadImport } from '~/lib/accounting/runs/unreadImport';
 import { ChartSkeleton } from '~/components/ChartSkeleton';
 import { latePart } from '~/components/latePart';
 import { LoadNotice } from '~/components/LoadedContent';
+import { useHoldUnsaved } from '~/components/NavigationBlocker';
 import { PanelErrorBoundary } from '~/components/PanelErrorBoundary';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { TabsStrip } from '~/components/TabsStrip';
@@ -198,6 +199,7 @@ export function AccountingDashboard() {
         new Map(),
     );
     const [payers, setPayers] = useState<Map<string, string>>(new Map());
+    useHoldUnsaved(fileContents.size > 0 && result === null);
     const changePayer = (id: string, payer: string | undefined) => {
         setPayers((previous) => {
             const next = new Map(previous);
@@ -866,7 +868,7 @@ function SourceOption({
                 )}
             >
                 <span className="min-w-0 py-1.5 wrap-anywhere">
-                    {source.label}
+                    <bdi>{source.label}</bdi>
                 </span>
                 <Switch checked={isChecked} onCheckedChange={onToggle} />
             </Label>

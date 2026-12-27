@@ -15,14 +15,14 @@ export interface PageHeaderBackLink {
 export interface PageHeaderProperties {
     readonly actions?: ReactNode;
     readonly actionsReference?: Ref<HTMLDivElement>;
-    readonly areActionsBesideTitle?: boolean;
-    readonly backLink?: PageHeaderBackLink;
+    readonly areActionsBesideTitle?: boolean | undefined;
+    readonly backLink?: PageHeaderBackLink | undefined;
     readonly className?: string;
     readonly lead?: ReactNode;
     readonly meta?: ReactNode;
     readonly tabs?: ReactNode;
     readonly title: ReactNode;
-    readonly titleReference?: Ref<HTMLHeadingElement>;
+    readonly titleReference?: Ref<HTMLHeadingElement> | undefined;
 }
 
 export function PageHeader({

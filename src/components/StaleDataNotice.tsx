@@ -17,7 +17,7 @@ export function StaleDataNotice({
     queries,
     subject,
 }: {
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly queries: readonly StaleCheckQuery[];
     readonly subject: StaleSubject;
 }) {

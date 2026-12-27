@@ -30,7 +30,7 @@ type TypedNumberInputProperties = Omit<
     readonly isGrouped?: boolean;
     readonly onChange: (canonical: string) => void;
     readonly shape?: TypedNumberShape;
-    readonly unit?: TypedNumberUnit;
+    readonly unit?: TypedNumberUnit | undefined;
     readonly value: string;
 };
 

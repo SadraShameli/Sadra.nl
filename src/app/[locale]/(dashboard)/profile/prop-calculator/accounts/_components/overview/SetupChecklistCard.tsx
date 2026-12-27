@@ -162,7 +162,7 @@ function SetupStepDetail({ step }: { readonly step: SetupStepModel }) {
                     {step.accounts.map((account) => (
                         <li key={account.key}>
                             <Link className={LINK_CLASS} href={account.href}>
-                                {account.label}
+                                <bdi>{account.label}</bdi>
                             </Link>
                             {account.note !== null && `: ${account.note}`}
                         </li>

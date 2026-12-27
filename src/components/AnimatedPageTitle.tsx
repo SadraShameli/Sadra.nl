@@ -11,7 +11,7 @@ export function AnimatedPageTitle({
 }: {
     readonly className?: string;
     readonly heading: EmphasisHeading;
-    readonly ref?: Ref<HTMLHeadingElement>;
+    readonly ref?: Ref<HTMLHeadingElement> | undefined;
 }) {
     return (
         <h1

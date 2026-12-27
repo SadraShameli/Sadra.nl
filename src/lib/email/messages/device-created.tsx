@@ -56,7 +56,9 @@ function DeviceCreatedTemplate({
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 {t('device.name')}
             </Text>
-            <Text className="m-0 text-sm/snug text-ink-soft">{deviceName}</Text>
+            <Text className="m-0 text-sm/snug text-ink-soft">
+                <bdi>{deviceName}</bdi>
+            </Text>
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 {t('device.id')}
             </Text>
@@ -65,7 +67,7 @@ function DeviceCreatedTemplate({
                 {t('labels.location')}
             </Text>
             <Text className="m-0 text-sm/snug text-ink-soft">
-                {locationName}
+                <bdi>{locationName}</bdi>
             </Text>
         </BaseEmail>
     );

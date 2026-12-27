@@ -1,9 +1,8 @@
 import {
     type KeyValueStorage,
+    LAST_TOOL_QUERY_KEY,
     sessionStorageOrNull,
 } from '~/lib/browserStorage';
-
-const LAST_TOOL_QUERY_KEY = 'propCalc.lastToolQuery.v1';
 
 export function readLastToolQuery(
     storage: KeyValueStorage | null = sessionStorageOrNull(),

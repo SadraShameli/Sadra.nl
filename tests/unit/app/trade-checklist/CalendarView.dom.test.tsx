@@ -1,3 +1,4 @@
+import { hoursToMilliseconds } from 'date-fns';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -6,7 +7,13 @@ import type { LightAssessment } from '~/lib/trading/analytics';
 
 import { CalendarView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/CalendarView';
 
+import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
+
 const TODAY = '2026-12-24';
+
+const router = vi.hoisted(() => ({ refresh: vi.fn() }));
+
+vi.mock('next/navigation', () => ({ useRouter: () => router }));
 
 function graded(
     createdAt: string,
@@ -38,6 +45,8 @@ describe('the trade calendar', () => {
 
     beforeEach(() => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+        vi.useFakeTimers({ now: new Date(`${TODAY}T17:00:00Z`) });
+        router.refresh.mockClear();
         container = document.createElement('div');
         document.body.append(container);
         root = createRoot(container);
@@ -48,16 +57,21 @@ describe('the trade calendar', () => {
             root.unmount();
         });
         document.body.replaceChildren();
+        vi.useRealTimers();
         vi.unstubAllGlobals();
     });
 
-    function render(month: string, assessments = ROWS): void {
+    function render(
+        month: string,
+        assessments = ROWS,
+        today: string = TODAY,
+    ): void {
         act(() => {
             root.render(
                 <CalendarView
                     assessments={assessments}
                     month={month}
-                    today={TODAY}
+                    today={today}
                 />,
             );
         });
@@ -118,6 +132,30 @@ describe('the trade calendar', () => {
             'month=2026-12',
         );
         expect(container.textContent).toContain('Today');
+    });
+
+    it('asks for the new day once it begins in New York', () => {
+        render('2026-12');
+        act(() => {
+            vi.advanceTimersByTime(hoursToMilliseconds(11));
+        });
+        expect(router.refresh).not.toHaveBeenCalled();
+        act(() => {
+            vi.advanceTimersByTime(hoursToMilliseconds(2));
+        });
+        expect(router.refresh).toHaveBeenCalledOnce();
+    });
+
+    it('counts the trading days in a row up to the day it is given', () => {
+        const rows = [graded('2026-12-23T15:00:00Z', 'win', 1)];
+        render('2026-12', rows);
+        expect(
+            statStripValue(container, 'Days traded in a row')?.textContent,
+        ).toBe('1');
+        render('2026-12', rows, '2026-12-28');
+        expect(
+            statStripValue(container, 'Days traded in a row')?.textContent,
+        ).toBe('0');
     });
 
     it('says that a month has no trades', () => {

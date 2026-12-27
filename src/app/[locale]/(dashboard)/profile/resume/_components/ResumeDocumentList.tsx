@@ -36,6 +36,7 @@ import {
     ItemTitle,
 } from '~/components/ui/item';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useOnLeave } from '~/components/useOnLeave';
 import { Locale } from '~/lib/i18n/Locale';
 import { useText } from '~/lib/i18n/useText';
 import { missingLocales, type ResumePdfKind } from '~/lib/resume';
@@ -177,6 +178,7 @@ export function ResumeDocumentList({
     const [addition, setAddition] = useState<LanguageAdditionRequest | null>(
         null,
     );
+    useOnLeave(() => setAddition(null));
     if (isLoading) return <PendingDocuments />;
     if (items.length === 0) {
         return <EmptyState icon={FileText} title={emptyTitle} />;
@@ -349,7 +351,7 @@ function ResumeDocumentRow({
             <ItemContent className="min-w-0 basis-56">
                 <ItemTitle className="text-base">
                     <span className="min-w-0 wrap-break-word">
-                        {version.title}
+                        <bdi>{version.title}</bdi>
                     </span>
                 </ItemTitle>
                 {!version.isReadable && (
@@ -358,7 +360,9 @@ function ResumeDocumentRow({
                     </ItemDescription>
                 )}
                 {version.subtitle !== null && (
-                    <ItemDescription>{version.subtitle}</ItemDescription>
+                    <ItemDescription>
+                        <bdi>{version.subtitle}</bdi>
+                    </ItemDescription>
                 )}
                 {version.locale !== locale && (
                     <ItemDescription>

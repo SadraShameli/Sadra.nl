@@ -51,6 +51,7 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from '~/components/ui/tooltip';
+import { useOnLeave } from '~/components/useOnLeave';
 import { accountLabel } from '~/lib/auth/accountName';
 import { authClient } from '~/lib/auth/client';
 import { resolveRole, ROLE, type Role } from '~/lib/auth/roles';
@@ -91,6 +92,7 @@ export function AccountManagement({ callerRole }: { callerRole: Role }) {
     const rows = useMemo(() => users.data ?? [], [users.data]);
     const [pending, setPending] = useState(false);
     const [isCreateOpen, setIsCreateOpen] = useState(false);
+    useOnLeave(() => setIsCreateOpen(false));
 
     const onSetRole = useCallback(
         async (userId: string, role: 'admin' | 'user') => {
@@ -155,7 +157,7 @@ export function AccountManagement({ callerRole }: { callerRole: Role }) {
                 accessorFn: accountLabel,
                 cell: ({ row }) => (
                     <span className="font-medium text-foreground">
-                        {accountLabel(row.original)}
+                        <bdi>{accountLabel(row.original)}</bdi>
                     </span>
                 ),
                 header: t('name'),

@@ -64,7 +64,9 @@ export const LiveProximityCard = memo(function LiveProximityCard({
                         {
                             accessorFn: (row) => row.firm,
                             cell: ({ row }) => (
-                                <FigureText text={row.original.firm} />
+                                <bdi>
+                                    <FigureText text={row.original.firm} />
+                                </bdi>
                             ),
                             header: t('columns.firm'),
                             id: FirmWideTriggerColumn.Firm,

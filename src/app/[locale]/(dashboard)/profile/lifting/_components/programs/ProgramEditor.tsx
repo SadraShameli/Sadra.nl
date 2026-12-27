@@ -5,7 +5,7 @@ import type { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Plus, Trash2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
 
@@ -19,6 +19,7 @@ import {
     FormSelectField,
     FormTextField,
 } from '~/components/FormFields';
+import { useEndVisit } from '~/components/FreshVisit';
 import {
     useAskBeforeLosingChanges,
     useBlockNavigationWhile,
@@ -78,6 +79,7 @@ export function ProgramEditor({
     const router = useRouter();
     const [shownWeekId, setShownWeekId] = useState(values.weeks[0]?.id ?? '');
     const [isAskingFirstWeek, setIsAskingFirstWeek] = useState(false);
+    const endVisit = useEndVisit();
     const form = useForm<
         z.input<typeof programDraftSchema>,
         unknown,
@@ -91,11 +93,10 @@ export function ProgramEditor({
     const isSame = useWatch({ control: form.control, name: 'isSameEveryWeek' });
     const save = useSaveProgram(program, () => {
         form.reset(form.getValues());
+        endVisit();
     });
     useBlockNavigationWhile(isDirty);
     const askBeforeLosing = useAskBeforeLosingChanges();
-    const { reset } = form;
-    useEffect(() => () => reset(values), [reset, values]);
 
     const shownWeek = weeks.find(({ id }) => id === shownWeekId) ?? weeks[0];
     const setWeeks = (next: readonly WeekDraft[]) =>
@@ -534,7 +535,7 @@ function WeekPicker({
                     <TabsList className="w-max min-w-full justify-start">
                         {weeks.map(({ id, name }, index) => (
                             <TabsTrigger key={id} value={id}>
-                                {programWeekName(t, name, index + 1)}
+                                <bdi>{programWeekName(t, name, index + 1)}</bdi>
                             </TabsTrigger>
                         ))}
                     </TabsList>

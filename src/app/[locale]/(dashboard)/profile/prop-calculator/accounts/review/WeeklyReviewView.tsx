@@ -712,7 +712,7 @@ export function WeeklyReviewView() {
                                     )}
                                     hidden={!isActive}
                                     key={row.accountId}
-                                    title={row.label}
+                                    title={<bdi>{row.label}</bdi>}
                                     titleReference={
                                         isActive
                                             ? activeHeadingReference
@@ -1655,7 +1655,11 @@ function WeekViolations({
                         {violation.costCents === null
                             ? ''
                             : ` ${t('violations.cost', { amount: usdCentsText(format, usdCents(violation.costCents)) })}`}
-                        {violation.note === null ? '' : `: ${violation.note}`}
+                        {violation.note !== null && (
+                            <>
+                                : <bdi>{violation.note}</bdi>
+                            </>
+                        )}
                     </li>
                 ))}
             </ul>
@@ -1698,7 +1702,7 @@ function ReviewAccountNav({
                         label: (
                             <span className="flex min-w-0 flex-col">
                                 <span className="wrap-anywhere">
-                                    {row.label}
+                                    <bdi>{row.label}</bdi>
                                 </span>
                                 <span className="text-xs text-muted-foreground">
                                     {t(`navigation.status.${statusOf(row)}`)}
@@ -1734,7 +1738,7 @@ function ReviewAccountNav({
                                     </span>
                                     <span className="flex min-w-0 flex-col gap-0.5">
                                         <span className="font-medium wrap-anywhere whitespace-normal">
-                                            {row.label}
+                                            <bdi>{row.label}</bdi>
                                         </span>
                                         <span className="text-xs font-normal text-muted-foreground">
                                             {t(`navigation.status.${status}`)}

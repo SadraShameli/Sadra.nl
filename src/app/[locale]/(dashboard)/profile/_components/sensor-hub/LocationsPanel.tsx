@@ -31,6 +31,7 @@ import {
 } from '~/components/ui/data-table';
 import { Dialog } from '~/components/ui/dialog';
 import { NoMatchesState } from '~/components/ui/empty-state';
+import { useOnLeave } from '~/components/useOnLeave';
 import {
     type LocationCreateInput,
     locationCreateSchema,
@@ -94,6 +95,10 @@ export function LocationsPanel() {
 
     const [newOpen, setNewOpen] = useState(false);
     const [editing, setEditing] = useState<LocationRow | null>(null);
+    useOnLeave(() => {
+        setNewOpen(false);
+        setEditing(null);
+    });
 
     const rows = useMemo(() => locs.data ?? [], [locs.data]);
 

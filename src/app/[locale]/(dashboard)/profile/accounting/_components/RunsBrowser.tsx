@@ -127,9 +127,11 @@ export function RunsBrowser() {
                               return id === null ? (
                                   <MissingValue />
                               ) : (
-                                  (labelByCredentialId.get(id) ?? (
-                                      <SkeletonText />
-                                  ))
+                                  <bdi>
+                                      {labelByCredentialId.get(id) ?? (
+                                          <SkeletonText />
+                                      )}
+                                  </bdi>
                               );
                           },
                           header: t('target'),

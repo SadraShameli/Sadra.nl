@@ -501,7 +501,11 @@ export function ViolationsSection({
                             {
                                 accessorFn: (row) => row.note,
                                 cell: ({ row: { original: row } }) =>
-                                    row.note ?? <MissingValue />,
+                                    row.note === null ? (
+                                        <MissingValue />
+                                    ) : (
+                                        <bdi>{row.note}</bdi>
+                                    ),
                                 header: t('ledgerRecords.note'),
                                 id: ViolationsSectionColumn.Note,
                                 meta: { isLongText: true },

@@ -797,12 +797,15 @@ function FirmReconciliationSection({
                                         entry.firmKey,
                                         externalFirms,
                                     ),
-                                cell: ({ row: { original: entry } }) =>
-                                    firmKeyLabel(
-                                        accountsText,
-                                        entry.firmKey,
-                                        externalFirms,
-                                    ),
+                                cell: ({ row: { original: entry } }) => (
+                                    <bdi>
+                                        {firmKeyLabel(
+                                            accountsText,
+                                            entry.firmKey,
+                                            externalFirms,
+                                        )}
+                                    </bdi>
+                                ),
                                 header: t('statement.firm'),
                                 id: ReconciliationColumn.Firm,
                                 meta: { isRowHeader: true },
@@ -1070,7 +1073,7 @@ function ledgerColumns(
                         {t('deletedAccount')}
                     </span>
                 ) : (
-                    accountName(text, entry.account)
+                    <bdi>{accountName(text, entry.account)}</bdi>
                 ),
             header: t('columns.account'),
             id: LedgerColumn.Account,
@@ -1278,7 +1281,10 @@ function LedgerTotals({
 function NoteText({ note }: { readonly note: null | string }) {
     if (note === null || note === '') return <MissingValue />;
     return (
-        <span className="whitespace-pre-line text-muted-foreground">
+        <span
+            className="whitespace-pre-line text-muted-foreground"
+            dir="auto"
+        >
             {note}
         </span>
     );
@@ -1302,6 +1308,7 @@ function PayoutLagCard({
                 columns={[
                     {
                         accessorFn: (row) => row.firm,
+                        cell: ({ row }) => <bdi>{row.original.firm}</bdi>,
                         header: t('payoutLag.firm'),
                         id: PayoutLagColumn.Firm,
                         meta: { isRowHeader: true },

@@ -236,7 +236,9 @@ function ContextStep({ config }: StepProperties) {
                     options={config.windows.map((window) => ({
                         hint: (
                             <>
-                                <span className="block">{window.label}</span>
+                                <span className="block">
+                                    <bdi>{window.label}</bdi>
+                                </span>
                                 <span className="block tabular-nums">
                                     {localHours(window)}
                                 </span>

@@ -26,6 +26,7 @@ import {
 import { Dialog } from '~/components/ui/dialog';
 import { EmptyState } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useErrorText, useText } from '~/lib/i18n/useText';
 import {
     annualisedRoiOnCost,
@@ -173,6 +174,7 @@ export default function PortfolioPanel({
     }, [simmed]);
 
     const [editing, setEditing] = useState<null | PortfolioEntryEdit>(null);
+    useOnLeave(() => setEditing(null));
 
     function saveEntry({ entry, isNew }: PortfolioEntryEdit) {
         onPortfolioChange(

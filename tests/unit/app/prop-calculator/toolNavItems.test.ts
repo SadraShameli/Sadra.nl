@@ -79,7 +79,6 @@ describe('toolNavItems', () => {
             expect(item.href).toBe(group.tools[0].route);
             expect(item.query).toBe(item.pages?.[0].query);
             expect(item.carriesQuery).toBe(item.pages?.[0].carriesQuery);
-            expect(item.prefetch).toBe(false);
         }
     });
 
@@ -100,13 +99,12 @@ describe('toolNavItems', () => {
         expect(hrefs.filter((href) => !hasToolPage(href))).toEqual([]);
     });
 
-    it('carries the calculator query to every tool page exactly as the flat nav did, without prefetch', () => {
+    it('carries the calculator query to every tool page exactly as the flat nav did', () => {
         for (const entry of LINKED_TOOL_CATALOG) {
             expect(toolNavPage(entry, QUERY)).toEqual({
                 carriesQuery: entry.usesCalculatorInputs,
                 href: entry.route,
                 labelKey: entry.labelKey,
-                prefetch: false,
                 query: withPageStateBlobsOnly(
                     QUERY,
                     pageStateBlobsOf(entry.id),

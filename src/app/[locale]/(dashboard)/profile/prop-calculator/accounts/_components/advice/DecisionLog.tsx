@@ -24,6 +24,7 @@ import {
 } from '~/components/ui/data-table';
 import { Dialog } from '~/components/ui/dialog';
 import { Field, FieldError, FieldLabel } from '~/components/ui/field';
+import { useOnLeave } from '~/components/useOnLeave';
 import { errorMessage } from '~/lib/errorMessage';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { TypedNumberUnit } from '~/lib/i18n/typedNumber';
@@ -95,6 +96,7 @@ export function DecisionLog({
     const api = useTRPC();
     const queryClient = useQueryClient();
     const [recording, setRecording] = useState<DecisionRow | null>(null);
+    useOnLeave(() => setRecording(null));
     const [failure, setFailure] = useState<null | string>(null);
     const recordActual = useMutation(
         api.propAccounts.decision.recordActual.mutationOptions({

@@ -139,7 +139,7 @@ function CurrentCrumb({
             )}
             <BreadcrumbItem className={cn('min-w-0', visibility)}>
                 <BreadcrumbPage className="truncate font-medium">
-                    {children}
+                    <bdi>{children}</bdi>
                 </BreadcrumbPage>
             </BreadcrumbItem>
         </>
@@ -188,7 +188,7 @@ function ParentCrumb({
             <BreadcrumbItem className="hidden shrink-0 lg:inline-flex">
                 <BreadcrumbLink asChild>
                     <BlockableLink href={crumb.href}>
-                        {crumb.name}
+                        <bdi>{crumb.name}</bdi>
                     </BlockableLink>
                 </BreadcrumbLink>
             </BreadcrumbItem>

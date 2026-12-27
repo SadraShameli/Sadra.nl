@@ -6,10 +6,12 @@ import { Suspense } from 'react';
 import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { loadProgram } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/loadProgram';
 import { ProgramEditor } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/ProgramEditor';
+import { FreshVisit } from '~/components/FreshVisit';
 import { PageHeader } from '~/components/PageHeader';
 import { PageTransition } from '~/components/PageTransition';
 import { PendingPage } from '~/components/PendingPage';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { loadExerciseNames } from '~/lib/lifting/loadExerciseNames';
@@ -52,7 +54,9 @@ async function EditProgramContent({
     params,
 }: Pick<EditProgramPageProperties, 'params'>) {
     const { slug } = await params;
-    await requireSessionUser(loginRedirectFor(routes.lifting.programEdit(slug)));
+    const user = await requireSessionUser(
+        loginRedirectFor(routes.lifting.programEdit(slug)),
+    );
     const { t } = await serverText('lifting');
     const common = await serverText('common.actions');
     const [program, exerciseNames] = await Promise.all([
@@ -62,6 +66,7 @@ async function EditProgramContent({
     if (program.isOfficial) notFound();
     return (
         <>
+            <ContentOwnerMark userId={user.id} />
             <PageCrumb
                 name={common.t('edit')}
                 parent={{
@@ -77,11 +82,13 @@ async function EditProgramContent({
                 lead={t('programs.editor.lead')}
                 title={t('programs.editNamed', { name: program.name })}
             />
-            <ProgramEditor
-                draft={programDraftOf(program, exerciseNames)}
-                key={program.updatedAt.toISOString()}
-                program={{ id: program.id, slug }}
-            />
+            <FreshVisit>
+                <ProgramEditor
+                    draft={programDraftOf(program, exerciseNames)}
+                    key={program.updatedAt.toISOString()}
+                    program={{ id: program.id, slug }}
+                />
+            </FreshVisit>
         </>
     );
 }

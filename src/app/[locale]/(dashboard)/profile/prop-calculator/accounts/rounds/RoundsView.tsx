@@ -60,6 +60,7 @@ import {
 } from '~/components/ui/item';
 import { Progress } from '~/components/ui/progress';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useOnLeave } from '~/components/useOnLeave';
 import { WarningNote } from '~/components/WarningNote';
 import { useSession } from '~/lib/auth/useSession';
 import { Link } from '~/lib/i18n/navigation';
@@ -157,6 +158,10 @@ export function RoundsView({ title }: { readonly title: string }) {
     const queryClient = useQueryClient();
     const [draft, setDraft] = useState<null | RoundDraft>(null);
     const [closing, setClosing] = useState<null | StoredRound>(null);
+    useOnLeave(() => {
+        setDraft(null);
+        setClosing(null);
+    });
     const remove = useMutation(
         api.propAccounts.round.remove.mutationOptions({
             onError: (error) => {
@@ -871,10 +876,12 @@ function roundColumns(
             accessorFn: (row) => row.label,
             cell: ({ row: { original: row } }) => (
                 <>
-                    <div>{row.label}</div>
+                    <div>
+                        <bdi>{row.label}</bdi>
+                    </div>
                     {hasFigure(row.firm) && (
                         <div className="text-xs font-normal text-muted-foreground">
-                            {row.firm}
+                            <bdi>{row.firm}</bdi>
                         </div>
                     )}
                 </>

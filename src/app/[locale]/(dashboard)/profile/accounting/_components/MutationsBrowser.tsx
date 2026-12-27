@@ -159,6 +159,9 @@ export function MutationsBrowser() {
                 ? [
                       {
                           accessorFn: titleOf,
+                          cell: ({ row }) => (
+                              <bdi>{titleOf(row.original)}</bdi>
+                          ),
                           header: t('description'),
                           id: 'description',
                           meta: { isRowHeader: true, isShortened: true },
@@ -238,7 +241,7 @@ export function MutationsBrowser() {
                             })}
                         />
                     ) : (
-                        <span>{label}</span>
+                        <bdi>{label}</bdi>
                     );
                 },
                 header: t('ledger'),

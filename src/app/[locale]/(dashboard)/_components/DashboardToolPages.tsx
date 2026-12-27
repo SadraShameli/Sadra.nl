@@ -56,13 +56,14 @@ function ToolPageLink({
     onChoose,
     page,
 }: {
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly isActive: boolean;
-    readonly onChoose?: () => void;
+    readonly onChoose?: (() => void) | undefined;
     readonly page: DashboardPageLink;
 }) {
     const t = useTranslations('navigation');
-    const intent = useIntentPrefetch();
+    const href = subnavHref(page, '');
+    const intent = useIntentPrefetch(href);
     const row = useRef<HTMLLIElement>(null);
     useEffect(() => {
         if (isActive) row.current?.scrollIntoView({ block: 'nearest' });
@@ -76,10 +77,9 @@ function ToolPageLink({
             >
                 <BlockableLink
                     aria-current={isActive ? 'page' : undefined}
-                    href={subnavHref(page, '')}
+                    href={href}
                     {...intent}
-                    onClick={onChoose}
-                    prefetch={page.prefetch ?? intent.prefetch}
+                    onClick={() => onChoose?.()}
                 >
                     <PendingLinkLabel>{t(page.labelKey)}</PendingLinkLabel>
                 </BlockableLink>

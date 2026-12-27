@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { act } from 'react';
+import { act, Activity } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -111,6 +111,27 @@ describe('useTodayIsoDate', () => {
             document.dispatchEvent(new Event('visibilitychange'));
         });
         expect(seen.at(-1)).toBe('2026-09-26');
+    });
+
+    it('shows the new day when Back shows the page after midnight', () => {
+        const show = (mode: 'hidden' | 'visible') =>
+            act(() => {
+                root.render(
+                    <Activity mode={mode}>
+                        <Harness seen={seen} />
+                    </Activity>,
+                );
+            });
+        show('visible');
+        show('hidden');
+        act(() => {
+            vi.advanceTimersByTime(9 * 60 * MS_PER_MINUTE);
+        });
+        show('visible');
+        act(() => {
+            vi.advanceTimersByTime(MS_PER_MINUTE);
+        });
+        expect(seen.at(-1)).toBe('2026-09-27');
     });
 
     describe('in the Netherlands', () => {

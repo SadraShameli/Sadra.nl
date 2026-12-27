@@ -46,6 +46,7 @@ import { Dialog } from '~/components/ui/dialog';
 import { NoMatchesState } from '~/components/ui/empty-state';
 import { Field, FieldError, FieldLabel } from '~/components/ui/field';
 import { FilePicker } from '~/components/ui/file-picker';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useLocaleFormat } from '~/lib/i18n/useText';
 import { DurationFormat } from '~/lib/lifting/format';
 import {
@@ -128,6 +129,10 @@ export function RecordingsPanel() {
     );
 
     const [renaming, setRenaming] = useState<null | RecordingRow>(null);
+    useOnLeave(() => {
+        setNewOpen(false);
+        setRenaming(null);
+    });
 
     const rows = recordings.data ?? [];
     const deviceNames = useDeviceNames(devices.data);
@@ -183,7 +188,11 @@ export function RecordingsPanel() {
                                 </PrimaryCell>
                                 {!isAutomaticRecordingName(
                                     original.file_name,
-                                ) && <MutedCell>{device}</MutedCell>}
+                                ) && (
+                                    <MutedCell>
+                                        <bdi>{device}</bdi>
+                                    </MutedCell>
+                                )}
                             </span>
                         </span>
                     );
@@ -197,7 +206,9 @@ export function RecordingsPanel() {
                     locationNames.get(row.location_id) ??
                     t('scope.unknownLocation', { id: String(row.location_id) }),
                 cell: ({ getValue }) => (
-                    <MutedCell>{String(getValue())}</MutedCell>
+                    <MutedCell>
+                        <bdi>{String(getValue())}</bdi>
+                    </MutedCell>
                 ),
                 header: t('recordings.location'),
                 id: 'location',

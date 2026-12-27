@@ -10,6 +10,7 @@ import { routes } from '~/lib/site/routes';
 
 import { withPageMessages } from '~tests/stubs/withMessages';
 import { typeInto } from '~tests/unit/components/formDialog';
+import { openLeavablePage } from '~tests/unit/components/leavablePage';
 
 const CURRENT = { email: 'member@example.test', name: 'Mia Member' };
 const PASSWORDS = {
@@ -20,9 +21,11 @@ const PASSWORDS = {
 const auth = vi.hoisted(() => ({
     changeEmail: vi.fn(),
     changePassword: vi.fn(),
+    getSession: vi.fn(),
     requestPasswordReset: vi.fn(),
     updateUser: vi.fn(),
 }));
+const refresh = vi.hoisted(() => vi.fn());
 const toast = vi.hoisted(() => ({
     error: vi.fn(),
     info: vi.fn(),
@@ -30,7 +33,7 @@ const toast = vi.hoisted(() => ({
 }));
 
 vi.mock('sonner', () => ({ toast }));
-vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh }) }));
 vi.mock('~/lib/auth/client', () => ({ authClient: auth }));
 vi.mock('~/trpc/react', () => ({
     useTRPC: () => ({
@@ -214,6 +217,23 @@ describe('AccountDetailsForm', () => {
         expect(container.textContent).not.toContain('Unsaved changes');
     });
 
+    it('leaves the rest on the page when the login ended halfway', async () => {
+        await render(true);
+        auth.changeEmail.mockResolvedValueOnce({
+            data: null,
+            error: { code: AuthErrorCode.SessionExpired },
+        });
+        auth.getSession.mockResolvedValueOnce({ data: null, error: null });
+        typeInto(input('name'), 'Mia Renamed');
+        typeInto(input('email'), 'new@example.test');
+        await click('Save');
+        await eventually(() => {
+            expect(auth.getSession).toHaveBeenCalledOnce();
+        });
+        expect(refresh).not.toHaveBeenCalled();
+        expect(input('email').value).toBe('new@example.test');
+    });
+
     it('asks for one approval only when the name is saved after a new email', async () => {
         await render(true);
         typeInto(input('email'), 'new@example.test');
@@ -301,6 +321,43 @@ describe('AccountDetailsForm', () => {
                 'Je wachtwoord kon niet worden gewijzigd.',
             );
         });
+    });
+
+    it('forgets the passwords when the page is left, not an unfinished name', async () => {
+        const page = await openLeavablePage(
+            () => (
+                <AccountDetailsForm
+                    currentName={CURRENT.name}
+                    email={CURRENT.email}
+                    hasPassword
+                />
+            ),
+            (shown) => (
+                <QueryClientProvider client={new QueryClient()}>
+                    <NavigationBlockerProvider>
+                        {shown}
+                    </NavigationBlockerProvider>
+                </QueryClientProvider>
+            ),
+        );
+        const field = (name: string) => {
+            const found = document.querySelector<HTMLInputElement>(
+                `input[name="${CSS.escape(name)}"]`,
+            );
+            if (found === null) throw new TypeError(`no ${name} input`);
+            return found;
+        };
+        typeInto(field('name'), 'Mia Renamed');
+        typeInto(field('current'), PASSWORDS.current);
+        typeInto(field('password'), PASSWORDS.next);
+        typeInto(field('confirm'), PASSWORDS.next);
+        await page.leave();
+        await page.show();
+        expect(
+            ['current', 'password', 'confirm'].map((name) => field(name).value),
+        ).toEqual(['', '', '']);
+        expect(field('name').value).toBe('Mia Renamed');
+        page.close();
     });
 
     it('refuses passwords that do not match', async () => {

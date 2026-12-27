@@ -289,7 +289,7 @@ function AccountChoices({
                                 />
                                 <span className="flex min-w-0 flex-1 flex-wrap justify-between gap-x-4">
                                     <span className="min-w-0 wrap-anywhere">
-                                        {account.label}
+                                        <bdi>{account.label}</bdi>
                                     </span>
                                     <span className="text-muted-foreground tabular-nums">
                                         {t('form.purchasedOn', {

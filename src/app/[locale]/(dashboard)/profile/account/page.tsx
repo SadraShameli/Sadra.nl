@@ -12,6 +12,7 @@ import {
 import { AccountScreen } from '~/app/[locale]/(dashboard)/profile/_components/AccountScreen';
 import { DashboardPage } from '~/components/dashboard';
 import { FlashToast } from '~/components/FlashToast';
+import { FreshVisit } from '~/components/FreshVisit';
 import { PendingPage } from '~/components/PendingPage';
 import { Alert, AlertDescription } from '~/components/ui/alert';
 import { requireSessionUser } from '~/lib/auth/guards';
@@ -93,12 +94,14 @@ async function AccountContent({
             {confirmation !== undefined && (
                 <FlashToast message={t(`successes.${confirmation}`)} />
             )}
-            <AccountScreen
-                currentName={user.name}
-                email={user.email}
-                hasPassword={hasPassword}
-                userId={user.id}
-            />
+            <FreshVisit>
+                <AccountScreen
+                    currentName={user.name}
+                    email={user.email}
+                    hasPassword={hasPassword}
+                    userId={user.id}
+                />
+            </FreshVisit>
         </HydrateClient>
     );
 }

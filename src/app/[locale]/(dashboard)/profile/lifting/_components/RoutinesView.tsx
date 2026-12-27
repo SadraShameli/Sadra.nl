@@ -18,6 +18,7 @@ import { Button } from '~/components/ui/button';
 import { Card, CardContent } from '~/components/ui/card';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useText } from '~/lib/i18n/useText';
 import {
     exerciseNameOf,
@@ -41,6 +42,7 @@ export function RoutinesView({
     const { t } = useText('lifting');
     const api = useTRPC();
     const [editing, setEditing] = useState<EditedRoutine | null>(null);
+    useOnLeave(() => setEditing(null));
     const routines = useQuery(api.lifting.routine.list.queryOptions());
     if (routines.isError && routines.data === undefined) {
         return <LoadNotice noun={t('nouns.routines')} query={routines} />;
@@ -130,7 +132,7 @@ function RoutineRow({
                     {isPagePending ? (
                         <SampledText>{name}</SampledText>
                     ) : blocks === null ? (
-                        name
+                        <bdi>{name}</bdi>
                     ) : (
                         <Button
                             className="h-auto justify-start p-0 text-left text-base font-medium text-balance whitespace-normal text-ink after:absolute after:inset-0"
@@ -138,7 +140,7 @@ function RoutineRow({
                             type="button"
                             variant="link"
                         >
-                            {name}
+                            <bdi>{name}</bdi>
                         </Button>
                     )}
                 </PanelSubheading>

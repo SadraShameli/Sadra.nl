@@ -103,7 +103,9 @@ function Lift({
     return (
         <div className="flex flex-col gap-0.5">
             <p className="m-0 text-sm font-medium text-ink">
-                <Value>{exerciseNameOf(context.names, slug)}</Value>
+                <Value>
+                    <bdi>{exerciseNameOf(context.names, slug)}</bdi>
+                </Value>
             </p>
             {sets.map((planned, index) => {
                 const detail = setsDetail(text, planned, slug, context);

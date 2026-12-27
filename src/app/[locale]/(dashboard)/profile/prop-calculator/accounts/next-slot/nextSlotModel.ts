@@ -96,7 +96,7 @@ export interface NextSlotModel {
 export interface NextSlotModelInputs {
     readonly engine: OverviewEngine;
     readonly ledger: PortfolioLedger;
-    readonly objective?: SizingObjective;
+    readonly objective?: SizingObjective | undefined;
     readonly requests: readonly OverviewRequest[];
     readonly rulebook: RulebookParameters;
     readonly sortKey?: NextSlotSortKey;

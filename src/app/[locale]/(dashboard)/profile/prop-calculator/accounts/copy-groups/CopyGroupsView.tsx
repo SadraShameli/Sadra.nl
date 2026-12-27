@@ -45,6 +45,7 @@ import { Button } from '~/components/ui/button';
 import { ConfirmDialog } from '~/components/ui/confirm-dialog';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useOnLeave } from '~/components/useOnLeave';
 import { WarningNote } from '~/components/WarningNote';
 import { errorMessage } from '~/lib/errorMessage';
 import { Link } from '~/lib/i18n/navigation';
@@ -121,6 +122,7 @@ export function CopyGroupsView({
     const isOutdated = groupsQuery.isError || accountsQuery.isError;
     const queryClient = useQueryClient();
     const [isAdding, setIsAdding] = useState(false);
+    useOnLeave(() => setIsAdding(false));
     const create = useMutation(
         api.propAccounts.copyGroup.create.mutationOptions({
             onSuccess: (_group, variables) => {
@@ -412,6 +414,10 @@ function GroupSection({
     const headingReference = useRef<HTMLHeadingElement>(null);
     const [isRenaming, setIsRenaming] = useState(false);
     const [isAdding, setIsAdding] = useState(false);
+    useOnLeave(() => {
+        setIsRenaming(false);
+        setIsAdding(false);
+    });
     const { group } = row;
     const assign = useAssignAccount();
     const update = useMutation(
@@ -487,7 +493,7 @@ function GroupSection({
                 className={CARD_HEAD_CLASS}
                 contentClassName="gap-4"
                 description={groupSummary(text, row)}
-                title={group.name}
+                title={<bdi>{group.name}</bdi>}
                 titleId={headingId}
                 titleReference={headingReference}
             >
@@ -595,13 +601,13 @@ function MemberItem({
                     href={routes.propCalculator.accounts.detail(member.id)}
                     title={member.label}
                 >
-                    {member.label}
+                    <bdi>{member.label}</bdi>
                 </Link>
                 <span className="flex min-w-0 flex-wrap items-center gap-x-2 md:flex-nowrap">
                     {isStageShown && <Badge>{member.stageLabel}</Badge>}
                     {member.isArchived && <Badge>{t('archived')}</Badge>}
                     <span className="shrink-0 text-ink-muted">
-                        {member.firmName}
+                        <bdi>{member.firmName}</bdi>
                     </span>
                     {note?.phoneText !== undefined && (
                         <WarningNote className="md:hidden">
@@ -815,6 +821,7 @@ function UnassignedSection({
         readonly hasGroups: boolean;
         readonly memberId: string;
     }>(null);
+    useOnLeave(() => setOpened(null));
     const closeUnless = (isOpen: boolean) => {
         if (!isOpen) setOpened(null);
     };

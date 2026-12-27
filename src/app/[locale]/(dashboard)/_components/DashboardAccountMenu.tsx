@@ -130,7 +130,7 @@ function AccountRow({
             </Avatar>
             <span className="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
                 <span className="truncate type-dashboard-detail leading-4.5 font-semibold text-ink">
-                    {name}
+                    <bdi>{name}</bdi>
                 </span>
                 <span className="truncate text-xs text-ink-muted">{email}</span>
             </span>

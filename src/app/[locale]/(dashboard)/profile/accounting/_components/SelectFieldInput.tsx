@@ -26,9 +26,9 @@ interface FieldOption {
 }
 
 interface Properties {
-    credentialId?: string;
+    credentialId?: string | undefined;
     credentialKind: string;
-    error?: string;
+    error?: string | undefined;
     field: CredentialMetaField;
     meta: Record<string, unknown>;
     onChange: (value?: string) => void;
@@ -167,10 +167,13 @@ export function SelectFieldInput({
                         id={fieldId}
                     >
                         <SelectValue placeholder={placeholderLabel}>
-                            {
-                                choices.find((o) => o.value === selectedValue)
-                                    ?.label
-                            }
+                            <bdi>
+                                {
+                                    choices.find(
+                                        (o) => o.value === selectedValue,
+                                    )?.label
+                                }
+                            </bdi>
                         </SelectValue>
                     </SelectTrigger>
                     <SelectContent>

@@ -222,7 +222,12 @@ function MeasurementsTable({
             },
             {
                 accessorFn: ({ notes }) => notes ?? undefined,
-                cell: ({ row }) => row.original.notes ?? <MissingValue />,
+                cell: ({ row }) =>
+                    row.original.notes === null ? (
+                        <MissingValue />
+                    ) : (
+                        <bdi>{row.original.notes}</bdi>
+                    ),
                 header: t('body.notes'),
                 id: 'notes',
                 meta: { cardPriority: DataTableCardPriority.Main },

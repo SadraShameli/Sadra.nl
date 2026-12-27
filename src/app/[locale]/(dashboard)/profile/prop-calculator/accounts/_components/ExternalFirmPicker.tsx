@@ -96,14 +96,19 @@ export function ExternalFirmPicker({
                         {...errorProperties}
                     >
                         <SelectValue placeholder={t('form.picker.pick')}>
-                            {isNaming
-                                ? t('form.picker.newFirm')
-                                : value === null
-                                  ? undefined
-                                  : options.find(
-                                        (option) =>
-                                            option.value === firmKeyId(value),
-                                    )?.label}
+                            {isNaming ? (
+                                t('form.picker.newFirm')
+                            ) : value === null ? undefined : (
+                                <bdi>
+                                    {
+                                        options.find(
+                                            (option) =>
+                                                option.value ===
+                                                firmKeyId(value),
+                                        )?.label
+                                    }
+                                </bdi>
+                            )}
                         </SelectValue>
                     </SelectTrigger>
                     <SelectContent>

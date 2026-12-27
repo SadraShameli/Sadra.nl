@@ -69,9 +69,13 @@ export function CounterpartNameSelect({
             >
                 <SelectTrigger>
                     <SelectValue placeholder={t('none')}>
-                        {selectedValue === SENTINEL_NONE
-                            ? t('none')
-                            : choices.find((name) => name === selectedValue)}
+                        {selectedValue === SENTINEL_NONE ? (
+                            t('none')
+                        ) : (
+                            <bdi>
+                                {choices.find((name) => name === selectedValue)}
+                            </bdi>
+                        )}
                     </SelectValue>
                 </SelectTrigger>
                 <SelectContent>

@@ -28,12 +28,12 @@ export function AtmosphereCanvas() {
     const isCovered = useIsAtmosphereCovered();
 
     useEffect(() => {
-        if (isCovered) return;
+        if (isCovered) return undefined;
         const renderer = openPointRenderer(
             reference.current,
             (canvas, gl) => new AtmosphereRenderer(canvas, gl),
         );
-        if (renderer === null) return;
+        if (renderer === null) return undefined;
         const lifetime = new AbortController();
         const { signal } = lifetime;
         const aim = { x: 0, y: 0 };

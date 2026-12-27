@@ -14,6 +14,13 @@ import { routes } from '~/lib/site/routes';
 import { signInAsRoot } from './support/rootSession';
 import { openPage, PRIVATE_ROUTES, PUBLIC_ROUTES } from './support/sitePages';
 
+const BROKEN_ADDRESSES = [
+    '/%E0%A4%A',
+    '/en/%E0%A4%A',
+    '/en/foo%zz.html',
+    '/nl/%E0%A4%A',
+    '/nl/profiel/%E0%A4%A',
+];
 const LANGUAGE_OF_PAGE = /<html[^>]*\slang="([a-z]+)"/u;
 const LEAST_LINKS = 15;
 const MENU_LINKS = '[data-slot="navigation-menu-content"][data-state="open"] a';
@@ -190,6 +197,14 @@ for (const route of TRANSLATED_ROUTES) {
 test('an address that nobody made answers 404', async ({ request }) => {
     expect(await answersOf(request, UNKNOWN_ADDRESSES)).toEqual(
         UNKNOWN_ADDRESSES.map((address) => `${address}: 404`),
+    );
+});
+
+test('an address with a broken percent code answers 404', async ({
+    request,
+}) => {
+    expect(await answersOf(request, BROKEN_ADDRESSES)).toEqual(
+        BROKEN_ADDRESSES.map((address) => `${address}: 404`),
     );
 });
 

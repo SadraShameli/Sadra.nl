@@ -9,7 +9,7 @@ import {
     Pencil,
     Upload,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 
 import type { AccountsText } from '~/lib/prop-accounts/core';
 
@@ -519,15 +519,19 @@ function accountColumns(
         },
         {
             accessorFn: ({ account }) => copyGroupNameOf(groupNames, account),
-            cell: ({ row: { original: row } }) =>
-                copyGroupNameOf(groupNames, row.account) ??
-                t('accounts.noCopyGroup'),
+            cell: ({ row: { original: row } }) => (
+                <bdi>
+                    {copyGroupNameOf(groupNames, row.account) ??
+                        t('accounts.noCopyGroup')}
+                </bdi>
+            ),
             header: t('accounts.column.copyGroup'),
             id: AccountColumn.CopyGroup,
         },
         {
             accessorFn: ({ account }) => account.notes ?? '',
-            cell: ({ row: { original: row } }) => row.account.notes,
+            cell: ({ row: { original: row } }) =>
+                row.account.notes ? <bdi>{row.account.notes}</bdi> : null,
             header: t('accounts.column.notes'),
             id: AccountColumn.Notes,
             meta: { isShortened: true },
@@ -680,7 +684,7 @@ function AccountNameCell({
                     href={routes.propCalculator.accounts.detail(account.id)}
                     prefetch
                 >
-                    {account.label}
+                    <bdi>{account.label}</bdi>
                 </Link>
                 {status !== null && (
                     <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
@@ -691,7 +695,11 @@ function AccountNameCell({
             </span>
             {account.tags.length > 0 && (
                 <span className="line-clamp-1 text-xs font-normal text-muted-foreground">
-                    {account.tags.map((tag) => `#${tag}`).join(' ')}
+                    {account.tags.map((tag, index) => (
+                        <Fragment key={tag}>
+                            {index > 0 && ' '}#<bdi>{tag}</bdi>
+                        </Fragment>
+                    ))}
                 </span>
             )}
             {row.planIssue !== null && (

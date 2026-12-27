@@ -78,7 +78,9 @@ function ReadingCreatedTemplate({
                     className="m-0 border-b border-line-faint py-1.5 text-sm/snug text-ink-soft"
                     key={String(index)}
                 >
-                    <span className="text-ink-muted">{r.name}: </span>
+                    <span className="text-ink-muted">
+                        <bdi>{r.name}</bdi>:{' '}
+                    </span>
                     {format.number(r.value, ALL_FRACTION_DIGITS)}
                     {r.unit ? ` ${r.unit}` : ''}
                 </Text>

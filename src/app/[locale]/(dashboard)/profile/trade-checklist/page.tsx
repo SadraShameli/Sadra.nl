@@ -8,7 +8,9 @@ import {
     readPageName,
 } from '~/app/[locale]/(dashboard)/_components/readPageName';
 import { DashboardPage } from '~/components/dashboard';
+import { FreshVisit } from '~/components/FreshVisit';
 import { PageTransition } from '~/components/PageTransition';
+import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
@@ -75,13 +77,18 @@ async function TradeChecklistContent() {
 
     const active = plans.find((p) => p.isActive) ?? plans[0];
     return active ? (
-        <ChecklistShell
-            activePlan={active}
-            gradeTallies={gradeTallies}
-            history={history}
-            historyTotal={counted?.total ?? history.length}
-            plans={plans}
-        />
+        <>
+            <ContentOwnerMark userId={userId} />
+            <FreshVisit>
+                <ChecklistShell
+                    activePlan={active}
+                    gradeTallies={gradeTallies}
+                    history={history}
+                    historyTotal={counted?.total ?? history.length}
+                    plans={plans}
+                />
+            </FreshVisit>
+        </>
     ) : (
         <DefaultTradingPlanSetup>
             <PendingChecklist />

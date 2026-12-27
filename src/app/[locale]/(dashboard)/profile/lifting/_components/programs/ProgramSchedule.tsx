@@ -111,7 +111,7 @@ export function ProgramSchedule({
                                     key={index}
                                     value={String(index + 1)}
                                 >
-                                    {weekLabel(t, week, index + 1)}
+                                    <bdi>{weekLabel(t, week, index + 1)}</bdi>
                                     <WeekMark
                                         position={position}
                                         week={index + 1}
@@ -171,7 +171,7 @@ function DayCard({
                     )}
                 </>
             }
-            title={dayTitle(t, day, dayNumber)}
+            title={<bdi>{dayTitle(t, day, dayNumber)}</bdi>}
         >
             <LiftList
                 blocks={day.blocks}

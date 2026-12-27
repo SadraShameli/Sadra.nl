@@ -31,7 +31,7 @@ export function Horizon() {
             canvas,
             (surface, gl) => new HorizonRenderer(surface, gl),
         );
-        if (canvas === null || renderer === null) return;
+        if (canvas === null || renderer === null) return undefined;
         const frames = new FrameLoop(
             (seconds) => renderer.draw({ ...LOOK[colorMode], seconds }),
             isStill ? STILL_SECONDS : null,

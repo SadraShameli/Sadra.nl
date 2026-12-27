@@ -36,7 +36,7 @@ function usePoweredRetry(retry: () => void) {
     const [isPowered, setIsPowered] = useState(false);
 
     useEffect(() => {
-        if (!isPowered) return;
+        if (!isPowered) return undefined;
         const timer = setTimeout(() => setIsPowered(false), POWERED_MS);
         return () => clearTimeout(timer);
     }, [isPowered]);

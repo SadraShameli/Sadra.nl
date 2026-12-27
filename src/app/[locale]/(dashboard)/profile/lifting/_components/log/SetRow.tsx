@@ -11,6 +11,7 @@ import {
     type SetUnits,
 } from '~/app/[locale]/(dashboard)/profile/lifting/_components/setText';
 import { NumberStepper } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/NumberStepper';
+import { useHoldUnsaved } from '~/components/NavigationBlocker';
 import {
     deleteRowAction,
     RowActionKind,
@@ -82,6 +83,7 @@ export function SetRow({
     });
     const [hasAllFields, setHasAllFields] = useState(false);
     const { defaultValues, errors, isDirty } = form.formState;
+    useHoldUnsaved(isDirty);
     const isUnsaved = isDirty && set.completedAt !== null;
     useEffect(() => {
         onUnsavedChange(set.id, isUnsaved);

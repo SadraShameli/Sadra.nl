@@ -7,6 +7,7 @@ import {
     PendingCvEditorPage,
 } from '~/app/[locale]/(dashboard)/profile/resume/_components/cvEditor/CvEditorPage';
 import { resumeEditorFormat } from '~/app/[locale]/(dashboard)/profile/resume/_components/resumeEditorFormat';
+import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { requireRootUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
@@ -39,22 +40,25 @@ const loadCv = cache((id: string) =>
 
 async function EditCvContent({ params }: Pick<EditCvPageProperties, 'params'>) {
     const { id } = await params;
-    await requireRootUser(loginRedirectFor(routes.resume.cv(id)));
+    const user = await requireRootUser(loginRedirectFor(routes.resume.cv(id)));
     const cv = await loadCv(id);
     const { format, t } = await serverText('resume.editor');
     const language = resumeEditorFormat(format.locale).format.languageName(
         cv.locale,
     );
     return (
-        <CvEditorPage
-            cvId={cv.id}
-            initial={{
-                document: cv.document,
-                locale: cv.locale,
-                title: cv.title,
-            }}
-            lead={t('version', { language })}
-            title={cv.title}
-        />
+        <>
+            <ContentOwnerMark userId={user.id} />
+            <CvEditorPage
+                cvId={cv.id}
+                initial={{
+                    document: cv.document,
+                    locale: cv.locale,
+                    title: cv.title,
+                }}
+                lead={t('version', { language })}
+                title={cv.title}
+            />
+        </>
     );
 }

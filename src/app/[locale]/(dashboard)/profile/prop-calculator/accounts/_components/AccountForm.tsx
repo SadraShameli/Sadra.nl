@@ -17,6 +17,7 @@ import { z } from 'zod';
 import { useTodayIsoDate } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
 import { SaveBar } from '~/components/dashboard';
 import { DetailList } from '~/components/DetailList';
+import { useEndVisit } from '~/components/FreshVisit';
 import { LabelWithInfo } from '~/components/LabelWithInfo';
 import { LoadNotice } from '~/components/LoadedContent';
 import {
@@ -2041,6 +2042,7 @@ function useAccountFormSubmit({
     const { t } = useText('propAccountDetail');
     const api = useTRPC();
     const router = useRouter();
+    const endVisit = useEndVisit();
     const queryClient = useQueryClient();
     const create = useMutation(
         api.propAccounts.account.create.mutationOptions(),
@@ -2177,6 +2179,7 @@ function useAccountFormSubmit({
             await queryClient.invalidateQueries(api.propAccounts.pathFilter());
         }
         form.reset(values);
+        endVisit();
         router.push(
             stored === null
                 ? routes.propCalculator.accounts.index

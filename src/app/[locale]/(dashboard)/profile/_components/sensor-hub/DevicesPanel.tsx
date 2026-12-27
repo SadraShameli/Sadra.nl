@@ -63,6 +63,7 @@ import {
 } from '~/components/ui/empty-state';
 import { FieldRow } from '~/components/ui/field';
 import { Skeleton } from '~/components/ui/skeleton';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useLocaleFormat } from '~/lib/i18n/useText';
 import { DurationFormat } from '~/lib/lifting/format';
 import {
@@ -171,6 +172,12 @@ export function DevicesPanel() {
         deviceName: string;
         token: string;
     }>(null);
+    useOnLeave(() => {
+        setNewOpen(false);
+        setEditing(null);
+        setManagingSensorsFor(null);
+        if (issuedToken !== null) forgetToken();
+    });
 
     const allRows = useMemo(() => devices.data ?? [], [devices.data]);
     const locOptions = useMemo(() => locations.data ?? [], [locations.data]);
@@ -193,7 +200,9 @@ export function DevicesPanel() {
                     locationNames.get(row.location_id) ??
                     t('scope.unknownLocation', { id: String(row.location_id) }),
                 cell: ({ getValue }) => (
-                    <MutedCell>{String(getValue())}</MutedCell>
+                    <MutedCell>
+                        <bdi>{String(getValue())}</bdi>
+                    </MutedCell>
                 ),
                 filterFn: DataTableFilterFunction.Equals,
                 header: t('devices.location'),

@@ -56,7 +56,7 @@ export function recentPrTableColumns(
                     className="font-medium text-foreground hover:underline"
                     href={routes.lifting.exercise(row.original.exerciseSlug)}
                 >
-                    {row.original.exerciseName}
+                    <bdi>{row.original.exerciseName}</bdi>
                 </Link>
             ),
             header: t('shared.exercise'),

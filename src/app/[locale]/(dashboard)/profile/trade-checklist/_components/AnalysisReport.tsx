@@ -25,6 +25,7 @@ import { Button } from '~/components/ui/button';
 import { Card, CardContent } from '~/components/ui/card';
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { pageOwner } from '~/lib/auth/pageOwner';
+import { answerOf } from '~/lib/auth/refusedLogin';
 import { useText } from '~/lib/i18n/useText';
 import { saveAssessment } from '~/lib/trading/actions';
 import { readAssessmentText } from '~/lib/trading/AssessmentText';
@@ -84,14 +85,16 @@ export function AnalysisReport({
     const save = (onDone?: () => void) => {
         startSave(async () => {
             try {
-                const { id } = await saveAssessment(
-                    {
-                        answers,
-                        planId: plan.id,
-                        planSnapshot: plan.config,
-                        result,
-                    },
-                    pageOwner(),
+                const { id } = await answerOf(
+                    saveAssessment(
+                        {
+                            answers,
+                            planId: plan.id,
+                            planSnapshot: plan.config,
+                            result,
+                        },
+                        pageOwner(),
+                    ),
                 );
                 onSaved(id);
                 onDone?.();

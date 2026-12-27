@@ -12,6 +12,7 @@ import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { UnbrokenFacts } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/UnbrokenFacts';
 import { WeightField } from '~/app/[locale]/(dashboard)/profile/lifting/_components/WeightField';
 import { LoadNotice } from '~/components/LoadedContent';
+import { useHoldUnsaved } from '~/components/NavigationBlocker';
 import { PageHeader } from '~/components/PageHeader';
 import { useIsPagePending } from '~/components/PendingPage';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
@@ -80,6 +81,7 @@ export function ProgramDetail({
     const { advance, enroll, resume, saveMaxes } = useProgramActions();
 
     const name = programName(common.t, program.name);
+    const description = programDescription(t, program);
     const schedule = useMemo(
         () => readSchedule(program.schedule),
         [program.schedule],
@@ -114,6 +116,7 @@ export function ProgramDetail({
             ),
         },
     });
+    useHoldUnsaved(form.formState.isDirty);
     const typedMaxes = useWatch({ control: form.control, name: 'oneRepMaxes' });
 
     const active =
@@ -207,13 +210,13 @@ export function ProgramDetail({
                     label: t('pages.programs.title'),
                 }}
                 className="mb-0"
-                lead={programDescription(t, program)}
+                lead={description === null ? null : <bdi>{description}</bdi>}
                 meta={
                     <p className="m-0 text-sm text-balance text-ink-muted tabular-nums">
                         <UnbrokenFacts facts={programFacts(t, program)} />
                     </p>
                 }
-                title={name}
+                title={<bdi>{name}</bdi>}
             />
             <LoadNotice noun={t('nouns.unitSettings')} query={settings} />
             <LoadNotice noun={t('nouns.programs')} query={mine} />

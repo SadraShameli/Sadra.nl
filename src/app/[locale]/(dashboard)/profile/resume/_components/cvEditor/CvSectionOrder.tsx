@@ -44,7 +44,7 @@ export function CvSectionOrder({
                                 <li className="flex items-center gap-2 rounded-lg border border-border bg-card py-1 pr-3 pl-1">
                                     <DragHandle label={title} />
                                     <span className="min-w-0 text-sm font-medium wrap-break-word">
-                                        {title}
+                                        <bdi>{title}</bdi>
                                     </span>
                                 </li>
                             </SortableItem>

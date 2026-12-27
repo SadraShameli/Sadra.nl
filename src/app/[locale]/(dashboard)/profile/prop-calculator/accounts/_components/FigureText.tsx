@@ -17,7 +17,7 @@ import { hasFigure, isMissingFigure, isPendingFigure } from './figureValues';
 export interface FigureColumn<Row extends RowData> {
     readonly align?: DataTableAlign;
     readonly cardPriority?: DataTableCardPriority;
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly header: string;
     readonly id: string;
     readonly isRowHeader?: boolean;
@@ -53,16 +53,23 @@ export function figureColumns<Row extends RowData>(
                 ),
         )
         .map((column) => ({
-            cell: ({ row }) => (
-                <FigureText
-                    className={column.className}
-                    reason={
-                        column.reasonOf?.(row.original) ??
-                        missingReasonOf(column, row.original)
-                    }
-                    text={column.textOf(row.original)}
-                />
-            ),
+            cell: ({ row }) => {
+                const figure = (
+                    <FigureText
+                        className={column.className}
+                        reason={
+                            column.reasonOf?.(row.original) ??
+                            missingReasonOf(column, row.original)
+                        }
+                        text={column.textOf(row.original)}
+                    />
+                );
+                return column.isRowHeader === true ? (
+                    <bdi>{figure}</bdi>
+                ) : (
+                    figure
+                );
+            },
             ...(column.sortValueOf !== undefined && {
                 accessorFn: column.sortValueOf,
             }),
@@ -83,7 +90,7 @@ export function FigureText({
     reason,
     text,
 }: {
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly reason?: ReactNode;
     readonly text: string;
 }) {

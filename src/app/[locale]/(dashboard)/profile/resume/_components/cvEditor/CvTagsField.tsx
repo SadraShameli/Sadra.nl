@@ -49,7 +49,7 @@ export function CvTagsField({
                         <TagsInputList>
                             {field.value.map((item) => (
                                 <TagsInputItem key={item} value={item}>
-                                    {item}
+                                    <bdi>{item}</bdi>
                                 </TagsInputItem>
                             ))}
                             <TagsInputInput

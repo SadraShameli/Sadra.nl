@@ -28,7 +28,6 @@ export function toolNavPage(
         carriesQuery: entry.usesCalculatorInputs,
         href: entry.route,
         labelKey: entry.labelKey,
-        prefetch: false,
         query: withPageStateBlobsOnly(query, pageStateBlobsOf(entry.id)),
     };
 }

@@ -14,8 +14,8 @@ export function ToolSectionHeading({
     readonly as?: TitleTag;
     readonly children: ReactNode;
     readonly className?: string;
-    readonly id?: string;
-    readonly ref?: Ref<HTMLHeadingElement>;
+    readonly id?: string | undefined;
+    readonly ref?: Ref<HTMLHeadingElement> | undefined;
 }) {
     return (
         <Tag

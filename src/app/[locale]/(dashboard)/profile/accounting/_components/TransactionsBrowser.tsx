@@ -123,6 +123,7 @@ export function TransactionsBrowser() {
         () => [
             {
                 accessorKey: 'merchant',
+                cell: ({ row }) => <bdi>{row.original.merchant}</bdi>,
                 header: t('merchant'),
                 meta: { isRowHeader: true },
             },
@@ -350,7 +351,7 @@ function TransactionMatchCell({
                 <Badge className="w-fit">{t('unknown')}</Badge>
             ) : (
                 <>
-                    <span>{match.display}</span>
+                    <bdi>{match.display}</bdi>
                     <TruncatedText
                         className="w-72 min-w-full table-cards:w-auto table-cards:min-w-0"
                         text={match.ledgerLabel}

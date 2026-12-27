@@ -262,7 +262,7 @@ class NoAccountPolicyOverrideFirm extends TradingFirm {
 }
 
 class OverriddenAccountPolicyFirm extends TradingFirm {
-    readonly accountPolicy = new CustomAccountPolicy();
+    override readonly accountPolicy = new CustomAccountPolicy();
     readonly displayName = 'OverriddenAccountPolicyFirm';
     readonly id = FirmId.TopStep;
     readonly plans: readonly Plan[] = [];

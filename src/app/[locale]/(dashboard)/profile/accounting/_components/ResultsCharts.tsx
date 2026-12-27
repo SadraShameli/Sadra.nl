@@ -104,7 +104,7 @@ export function ResultsCharts({ result }: { result: ConversionResult }) {
                         <li className="flex flex-col gap-1.5" key={row.name}>
                             <div className="flex items-baseline justify-between gap-4 text-sm">
                                 <span className="truncate text-ink">
-                                    {row.name}
+                                    <bdi>{row.name}</bdi>
                                 </span>
                                 <span className="shrink-0 text-ink-muted tabular-nums">
                                     {format.wholeEuros(row.value)}

@@ -74,6 +74,7 @@ import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { Badge } from '~/components/ui/badge';
 import { Button } from '~/components/ui/button';
 import { Dialog } from '~/components/ui/dialog';
+import { useOnLeave } from '~/components/useOnLeave';
 import { WarningNote } from '~/components/WarningNote';
 import { errorMessage } from '~/lib/errorMessage';
 import { Link, useRouter } from '~/lib/i18n/navigation';
@@ -463,6 +464,7 @@ export function AccountDetailView({
         isOutdatedByPlanRules(advice.input.input.advisor.staleness());
     const balanceDialog = useRecordDialog<BalanceRow>();
     const [isUpgrading, setIsUpgrading] = useState(false);
+    useOnLeave(() => setIsUpgrading(false));
 
     const resolution = useMemo(
         () => (account === undefined ? null : resolvePlanKey(account)),
@@ -1164,12 +1166,12 @@ function AccountHeader({
                         )}
                         {tags.map((tag) => (
                             <span className="text-xs text-ink-muted" key={tag}>
-                                #{tag}
+                                #<bdi>{tag}</bdi>
                             </span>
                         ))}
                     </>
                 }
-                title={account.label}
+                title={<bdi>{account.label}</bdi>}
             />
         </>
     );

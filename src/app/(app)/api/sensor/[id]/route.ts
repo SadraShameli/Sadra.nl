@@ -4,7 +4,7 @@ import { idPathParameterSchema, parseRouteParameters } from '~/lib/schemas/api';
 import { readPublicSensor } from '~/server/iot/IotPublicReads';
 
 export async function GET(
-    request: NextRequest,
+    _request: NextRequest,
     { params }: RouteContext<'/api/sensor/[id]'>,
 ) {
     const parsed = parseRouteParameters(idPathParameterSchema, await params);

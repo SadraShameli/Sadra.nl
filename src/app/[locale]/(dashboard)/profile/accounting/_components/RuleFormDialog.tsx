@@ -4,7 +4,7 @@ import type { DateRange } from 'react-day-picker';
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { parseISO } from 'date-fns';
+import { parseISO, subDays } from 'date-fns';
 import { ChevronDown } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useId, useMemo, useState } from 'react';
@@ -45,6 +45,7 @@ import { DateRangePicker } from '~/components/ui/date-picker';
 import { FieldError, FieldRow } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useToday } from '~/components/useToday';
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import {
     MATCH_TYPES,
@@ -286,15 +287,15 @@ export function RuleFormDialog({
     );
     const settledCandidate = useSettledValue(candidate);
 
-    const today = new Date();
-    const ninetyDaysAgo = new Date(today);
-    ninetyDaysAgo.setDate(today.getDate() - BACKTEST_LOOKBACK_DAYS);
+    const today = useToday();
     const backtestQ = useQuery(
         api.accounting.rules.backtest.queryOptions(
             {
                 credentialId: sourceCredentialId ?? '',
-                from: localIsoDate(ninetyDaysAgo),
-                to: localIsoDate(today),
+                from: today
+                    ? localIsoDate(subDays(today, BACKTEST_LOOKBACK_DAYS))
+                    : '',
+                to: today ? localIsoDate(today) : '',
                 ...settledCandidate,
                 currency: settledCandidate.currency ?? undefined,
                 dateFrom: settledCandidate.dateFrom ?? undefined,
@@ -304,6 +305,7 @@ export function RuleFormDialog({
             },
             {
                 enabled:
+                    today !== undefined &&
                     !!sourceCredentialId &&
                     settledCandidate.match.length > 0 &&
                     rulePatternProblem(

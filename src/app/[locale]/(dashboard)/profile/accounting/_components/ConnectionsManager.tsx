@@ -46,6 +46,7 @@ import {
     useDisplayDate,
     useDisplayDateTime,
 } from '~/components/useDisplayDateTime';
+import { useOnLeave } from '~/components/useOnLeave';
 import {
     CredentialRegistry,
     CredentialRole,
@@ -127,6 +128,7 @@ export function ConnectionsManager() {
         new Map(),
     );
     const [editing, setEditing] = useState<null | StoredCredential>(null);
+    useOnLeave(() => setEditing(null));
 
     const grouped = useMemo(() => {
         const byRole: Record<CredentialRole, StoredCredential[]> = {
@@ -234,7 +236,7 @@ export function ConnectionsManager() {
                     />
                 }
                 key={cred.id}
-                label={cred.label}
+                label={<bdi>{cred.label}</bdi>}
                 menu={
                     <RowActionsMenu
                         actions={actions}

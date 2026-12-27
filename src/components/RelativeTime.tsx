@@ -18,7 +18,6 @@ export function RelativeTime({
     readonly text?: string;
     readonly value: Date | string;
 }) {
-    const format = useLocaleFormat();
     const displayDateTime = useDisplayDateTime();
     const isClient = useIsClient();
     const date = new Date(value);
@@ -30,8 +29,14 @@ export function RelativeTime({
                 </time>
             </TooltipTrigger>
             {isClient && (
-                <TooltipContent>{format.distanceToNow(date)}</TooltipContent>
+                <TooltipContent>
+                    <TimeSince date={date} />
+                </TooltipContent>
             )}
         </Tooltip>
     );
+}
+
+function TimeSince({ date }: { readonly date: Date }) {
+    return useLocaleFormat().distanceToNow(date);
 }

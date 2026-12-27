@@ -26,7 +26,7 @@ export function AutoplayVideo({
 
     useLayoutEffect(() => {
         const element = videoRef.current;
-        if (!element || isSavingData()) return;
+        if (!element || isSavingData()) return undefined;
         const observer = new IntersectionObserver(([entry]) => {
             if (entry?.isIntersecting) {
                 void playUnlessInterrupted(element);

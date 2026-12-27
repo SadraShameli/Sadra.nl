@@ -14,6 +14,7 @@ import { FormDialog } from '~/components/FormDialog';
 import { Alert, AlertDescription } from '~/components/ui/alert';
 import { Button } from '~/components/ui/button';
 import { Dialog, DialogTrigger } from '~/components/ui/dialog';
+import { useOnLeave } from '~/components/useOnLeave';
 import {
     type CredentialDescriptor,
     CredentialRegistry,
@@ -31,6 +32,7 @@ import { useRefreshCredentials } from './useRefreshCredentials';
 export function NewCredentialDialog() {
     const t = useTranslations('accounting.connections.form');
     const [open, setOpen] = useState(false);
+    useOnLeave(() => setOpen(false));
     const [first] = CredentialRegistry.instance.list();
 
     if (!first) {

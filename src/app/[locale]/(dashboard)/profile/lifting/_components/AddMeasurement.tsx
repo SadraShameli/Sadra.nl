@@ -19,6 +19,7 @@ import { DatePicker } from '~/components/ui/date-picker';
 import { Dialog, DialogTrigger } from '~/components/ui/dialog';
 import { FieldRow } from '~/components/ui/field';
 import { Textarea } from '~/components/ui/textarea';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useToday } from '~/components/useToday';
 import { useText } from '~/lib/i18n/useText';
 import { calendarWeekStart } from '~/lib/lifting/localWeek';
@@ -46,6 +47,7 @@ const EXAMPLE_VALUES: Readonly<Record<MeasurementUnit, number>> = {
 export function AddMeasurement() {
     const { t } = useText('lifting');
     const [isOpen, setIsOpen] = useState(false);
+    useOnLeave(() => setIsOpen(false));
     return (
         <Dialog onOpenChange={setIsOpen} open={isOpen}>
             <DialogTrigger asChild>

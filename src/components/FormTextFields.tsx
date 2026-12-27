@@ -67,7 +67,7 @@ export function FormControlField<
     isOptional?: boolean;
     label: string;
     name: TName;
-    requirements?: FieldRequirements;
+    requirements?: FieldRequirements | undefined;
 }) {
     const id = useId();
     const errorId = `${id}-error`;

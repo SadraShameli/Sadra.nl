@@ -59,7 +59,7 @@ interface SnapshotFieldsEntry {
     readonly labelOf?: (field: SnapshotField) => string;
     readonly noteOf?: (field: SnapshotField) => null | string;
     readonly onChange: (field: SnapshotField, value: string) => void;
-    readonly unfoldedFields?: ReadonlySet<SnapshotField>;
+    readonly unfoldedFields?: ReadonlySet<SnapshotField> | undefined;
     readonly values: SnapshotFormValues;
 }
 

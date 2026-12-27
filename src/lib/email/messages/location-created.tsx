@@ -57,7 +57,7 @@ function LocationCreatedTemplate({
                 {t('location.name')}
             </Text>
             <Text className="m-0 text-sm/snug text-ink-soft">
-                {locationName}
+                <bdi>{locationName}</bdi>
             </Text>
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 {t('location.id')}

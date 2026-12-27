@@ -26,7 +26,7 @@ export function ObjectCard({
     readonly heading: EmphasisHeading;
     readonly lead?: ReactNode;
     readonly object: ReactNode;
-    readonly refusals?: number;
+    readonly refusals?: number | undefined;
     readonly size: ObjectCardSize;
     readonly titleReference?: Ref<HTMLHeadingElement>;
 }) {

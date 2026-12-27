@@ -30,6 +30,7 @@ import { EmptyStatePanel, NoMatchesState } from '~/components/ui/empty-state';
 import { FilterDateRange } from '~/components/ui/filter-date-range';
 import { FilterSelect } from '~/components/ui/filter-select';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useToday } from '~/components/useToday';
 import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
@@ -56,6 +57,7 @@ export function HistoryView() {
     const queryClient = useQueryClient();
     const [dateRange, setDateRange] = useState<DateRange | undefined>();
     const [editing, setEditing] = useState<null | WorkoutRow>(null);
+    useOnLeave(() => setEditing(null));
     const settings = useQuery(api.lifting.settings.get.queryOptions());
     const unitWeight = settings.data?.unitWeight ?? 'kg';
     const workouts = useQuery(
@@ -88,7 +90,7 @@ export function HistoryView() {
                         className="font-medium hover:underline"
                         href={routes.lifting.workout(row.original.id)}
                     >
-                        {workoutName({ t }, row.original)}
+                        <bdi>{workoutName({ t }, row.original)}</bdi>
                     </Link>
                 ),
                 header: t('history.workout'),

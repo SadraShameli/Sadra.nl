@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 
 import { FieldLabel } from '~/components/ui/field';
-import InfoPopover, { INFO_ROOM_CLASS } from '~/components/ui/info-popover';
+import InfoPopover from '~/components/ui/info-popover';
+import { INFO_ROOM_CLASS } from '~/components/ui/info-room';
 import { cn } from '~/lib/utilities';
 
 export function LabelWithInfo({

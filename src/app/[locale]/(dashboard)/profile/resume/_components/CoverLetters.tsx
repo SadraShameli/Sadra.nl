@@ -20,6 +20,7 @@ import { Button } from '~/components/ui/button';
 import { Dialog } from '~/components/ui/dialog';
 import { Field, FieldError, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useText } from '~/lib/i18n/useText';
 import { ResumePdfKind } from '~/lib/resume';
 import { schemaResolver } from '~/lib/schemaResolver';
@@ -68,6 +69,7 @@ export function CoverLetters({ resumeName }: { resumeName: string }) {
     const queryClient = useQueryClient();
     const lettersQuery = useQuery(api.resume.coverLetters.list.queryOptions());
     const [dialog, setDialog] = useState<LetterDialogState>(null);
+    useOnLeave(() => setDialog(null));
     const locale = useLocale();
     const text = useText('resume');
     const { t } = text;

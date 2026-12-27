@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type * as BrowserStorage from '~/lib/browserStorage';
+
 import { readLastToolQuery } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/lastToolQuery';
 import {
     isScenarioImportDone,
@@ -23,7 +25,8 @@ const stores = vi.hoisted(() => ({
     session: null as MemoryStorage | null,
 }));
 
-vi.mock('~/lib/browserStorage', () => ({
+vi.mock('~/lib/browserStorage', async (importOriginal) => ({
+    ...(await importOriginal<typeof BrowserStorage>()),
     localStorageOrNull: () => stores.local,
     sessionStorageOrNull: () => stores.session,
 }));

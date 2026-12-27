@@ -139,6 +139,20 @@ describe('weekly streaks in the time zone of the lifter', () => {
         );
     });
 
+    it('starts a new week while the page stays open', () => {
+        vi.useFakeTimers({ now: at('2026-06-07T23:58:00+02:00') });
+        harness.sessions = [
+            at('2026-06-02T18:00:00+02:00'),
+            at('2026-06-04T18:00:00+02:00'),
+        ];
+        expect(textOf(<TodayHero />)).toContain('Workouts this week2');
+        act(() => {
+            vi.advanceTimersByTime(5 * 60_000);
+        });
+        expect(container.textContent).toContain('Workouts this week0');
+        expect(container.textContent).toContain('Weeks in a row1 week');
+    });
+
     it('leaves the count open in the server markup, which has another time zone', () => {
         harness.sessions = [new Date()];
         expect(renderToString(<TodayHero />)).not.toMatch(/\d weeks?/);

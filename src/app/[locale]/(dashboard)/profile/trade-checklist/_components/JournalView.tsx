@@ -333,8 +333,10 @@ function JournalScreen({
                                     : undefined
                             }
                         >
-                            {row.original.windowLabel ??
-                                t('journal.outsideWindow')}
+                            <bdi>
+                                {row.original.windowLabel ??
+                                    t('journal.outsideWindow')}
+                            </bdi>
                         </span>
                     ) : (
                         <UnreadableDetail />
@@ -370,11 +372,11 @@ function JournalScreen({
                         <Tooltip>
                             <TooltipTrigger asChild>
                                 <span className="line-clamp-1 text-muted-foreground table-cards:line-clamp-none">
-                                    {row.original.notesSnippet}
+                                    <bdi>{row.original.notesSnippet}</bdi>
                                 </span>
                             </TooltipTrigger>
                             <TooltipContent className="max-w-96 whitespace-normal">
-                                {row.original.notesSnippet}
+                                <bdi>{row.original.notesSnippet}</bdi>
                             </TooltipContent>
                         </Tooltip>
                     ) : row.original.hasReadableNotes ? (

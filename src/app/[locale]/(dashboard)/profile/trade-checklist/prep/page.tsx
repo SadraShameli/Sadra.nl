@@ -13,7 +13,9 @@ import {
     PrepView,
 } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/PrepView';
 import { DashboardPage } from '~/components/dashboard';
+import { FreshVisit } from '~/components/FreshVisit';
 import { PageTransition } from '~/components/PageTransition';
+import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
@@ -82,12 +84,17 @@ async function PreMarketPrepContent() {
     const history = recent.map((row) => readStoredPreparation(row));
 
     return (
-        <PrepView
-            activePlanId={activePlan.id}
-            history={history}
-            today={today}
-            windows={readStoredPlan(activePlan).config.windows}
-        />
+        <>
+            <ContentOwnerMark userId={userId} />
+            <FreshVisit>
+                <PrepView
+                    activePlanId={activePlan.id}
+                    history={history}
+                    today={today}
+                    windows={readStoredPlan(activePlan).config.windows}
+                />
+            </FreshVisit>
+        </>
     );
 }
 

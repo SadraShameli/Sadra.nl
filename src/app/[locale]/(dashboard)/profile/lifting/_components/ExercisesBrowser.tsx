@@ -29,6 +29,7 @@ import {
 } from '~/components/ui/empty-state';
 import { FilterToggle } from '~/components/ui/filter-toggle';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useOnLeave } from '~/components/useOnLeave';
 import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
@@ -51,6 +52,7 @@ export function ExercisesBrowser() {
     const api = useTRPC();
     const queryClient = useQueryClient();
     const [editing, setEditing] = useState<Exercise | null>(null);
+    useOnLeave(() => setEditing(null));
     const [isOnlyOwn, setIsOnlyOwn] = useState(false);
     const [search, setSearch] = useState('');
     const [debouncedSearch, setDebouncedSearch] = useState('');
@@ -107,7 +109,7 @@ export function ExercisesBrowser() {
                                         original.slug,
                                     )}
                                 >
-                                    {original.name}
+                                    <bdi>{original.name}</bdi>
                                 </Link>
                                 {original.isCustom && (
                                     <Badge>{t('shared.custom')}</Badge>

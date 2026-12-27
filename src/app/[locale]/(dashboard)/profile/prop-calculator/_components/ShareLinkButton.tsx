@@ -26,7 +26,7 @@ export default function ShareLinkButton({
     const [width, setWidth] = useState<number>();
 
     useEffect(() => {
-        if (status === ShareStatus.Idle) return;
+        if (status === ShareStatus.Idle) return undefined;
         const timer = setTimeout(
             () => setStatus(ShareStatus.Idle),
             STATUS_RESET_MS,

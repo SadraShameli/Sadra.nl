@@ -6,7 +6,6 @@ import { useMemo, useState } from 'react';
 import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
 import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
 import type { FundedValueEstimateResult } from '~/lib/prop-calculator/advisor/value';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import { isAwaitingToolsResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/BankrollRunStatus';
 import { useToolsRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/useToolsRequest';
@@ -61,7 +60,6 @@ export function FundedValueCard({
     rulebookSampleThreshold: null | number;
 }) {
     const writeError = useErrorText();
-    const engineText = useText('propEngine');
     const toolText = useText('propToolPages');
     const toolsText = useText('propTools');
     const t = useTranslations('propToolPages.fundedValue');
@@ -165,7 +163,6 @@ export function FundedValueCard({
                         items={fundedValueItems(
                             toolText,
                             toolsText,
-                            engineText,
                             result,
                             result === null
                                 ? pendingSampleSize
@@ -223,7 +220,6 @@ function FundedValueAssumptions({
 function fundedValueItems(
     toolText: ToolPagesText,
     toolsText: ToolsText,
-    engineText: EngineText,
     result: FundedValueEstimateResult | null,
     sampleSize: null | number,
 ): StatStripItem[] {

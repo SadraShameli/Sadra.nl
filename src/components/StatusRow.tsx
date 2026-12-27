@@ -35,7 +35,7 @@ export function StatusRow({
     value,
 }: {
     readonly actions?: ReactNode;
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly detail?: ReactNode;
     readonly meter?: { readonly filled: number; readonly total: number };
     readonly title: ReactNode;

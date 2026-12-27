@@ -11,9 +11,12 @@ import { withPageMessages } from '~tests/stubs/withMessages';
 const harness = vi.hoisted(() => ({
     patches: [] as unknown[],
     refreshAnalytics: vi.fn(),
+    refreshPage: vi.fn(),
 }));
 
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock('next/navigation', () => ({
+    useRouter: () => ({ push: vi.fn(), refresh: harness.refreshPage }),
+}));
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('~/trpc/react', async () => {
@@ -75,6 +78,7 @@ describe('LiftingSettingsForm', () => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         harness.patches = [];
         harness.refreshAnalytics.mockReset();
+        harness.refreshPage.mockReset();
         container = document.createElement('div');
         document.body.append(container);
         root = createRoot(container);
@@ -215,6 +219,13 @@ describe('LiftingSettingsForm', () => {
         expect(harness.refreshAnalytics).not.toHaveBeenCalled();
         await save();
         expect(harness.refreshAnalytics).toHaveBeenCalledOnce();
+    });
+
+    it('loads the page again, so a rebuilt form starts from what was saved', async () => {
+        await typeRest('120');
+        expect(harness.refreshPage).not.toHaveBeenCalled();
+        await save();
+        expect(harness.refreshPage).toHaveBeenCalledOnce();
     });
 
     it('flags unsaved edits in the form footer and clears the flag once saved', async () => {

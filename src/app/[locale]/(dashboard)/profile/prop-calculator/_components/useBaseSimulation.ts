@@ -59,7 +59,7 @@ export function useBaseSimulation(
     );
 
     useEffect(() => {
-        if (!isEnabled || debouncedInputs !== simInputs) return;
+        if (!isEnabled || debouncedInputs !== simInputs) return undefined;
         const controller = new AbortController();
         void runBaseSimulation(
             debouncedInputs,

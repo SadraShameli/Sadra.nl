@@ -63,7 +63,7 @@ function ContactFormTemplate({
                 From
             </Text>
             <Text className="m-0 text-sm/snug text-ink-soft">
-                {name} &lt;{email}&gt;
+                <bdi>{name}</bdi> &lt;{email}&gt;
             </Text>
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 IP
@@ -73,7 +73,10 @@ function ContactFormTemplate({
             <Text className="mt-0 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 Message
             </Text>
-            <Text className="m-0 text-sm/6 whitespace-pre-wrap text-ink-soft">
+            <Text
+                className="m-0 text-sm/6 whitespace-pre-wrap text-ink-soft"
+                dir="auto"
+            >
                 {message}
             </Text>
         </BaseEmail>

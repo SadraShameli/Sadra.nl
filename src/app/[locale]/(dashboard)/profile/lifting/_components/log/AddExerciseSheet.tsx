@@ -166,7 +166,7 @@ function ExerciseItem({
     return (
         <CommandItem keywords={facts} onSelect={onPick} value={`${name}-${id}`}>
             <span className="flex flex-col">
-                <span className="font-medium">{name}</span>
+                <bdi className="font-medium">{name}</bdi>
                 <span className="text-xs text-muted-foreground">
                     {facts.join(' · ')}
                 </span>

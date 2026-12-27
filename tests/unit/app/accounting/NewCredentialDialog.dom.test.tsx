@@ -3,7 +3,7 @@ import {
     QueryClient,
     QueryClientProvider,
 } from '@tanstack/react-query';
-import { act } from 'react';
+import { act, Activity } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -64,8 +64,21 @@ async function settle(): Promise<void> {
 }
 
 describe('the new credential dialog', () => {
+    let client: QueryClient;
     let mutations: MutationCache;
     let root: Root;
+
+    function draw(mode: 'hidden' | 'visible') {
+        act(() =>
+            root.render(
+                <QueryClientProvider client={client}>
+                    <Activity mode={mode}>
+                        <NewCredentialDialog />
+                    </Activity>
+                </QueryClientProvider>,
+            ),
+        );
+    }
 
     function rememberedText(): string {
         return JSON.stringify(
@@ -80,17 +93,11 @@ describe('the new credential dialog', () => {
         if (wise === undefined) throw new Error('Wise is not registered');
         vi.spyOn(CredentialRegistry.instance, 'list').mockReturnValue([wise]);
         mutations = new MutationCache();
-        const client = new QueryClient({ mutationCache: mutations });
+        client = new QueryClient({ mutationCache: mutations });
         const container = document.createElement('div');
         document.body.append(container);
         root = createRoot(container);
-        act(() =>
-            root.render(
-                <QueryClientProvider client={client}>
-                    <NewCredentialDialog />
-                </QueryClientProvider>,
-            ),
-        );
+        draw('visible');
         openDialog();
     });
 
@@ -117,6 +124,17 @@ describe('the new credential dialog', () => {
         typeInto(dialogField('Key (API token)'), TOKEN);
         cancelDialog();
         confirmRowAction('Discard');
+        expect(isDialogOpen()).toBe(false);
+        openDialog();
+        expect(dialogField('Key (API token)').value).toBe('');
+        expect(dialogField('Name').value).toBe('');
+    });
+
+    it('is closed and empty after the page was left', () => {
+        typeInto(dialogField('Name'), 'Main');
+        typeInto(dialogField('Key (API token)'), TOKEN);
+        draw('hidden');
+        draw('visible');
         expect(isDialogOpen()).toBe(false);
         openDialog();
         expect(dialogField('Key (API token)').value).toBe('');

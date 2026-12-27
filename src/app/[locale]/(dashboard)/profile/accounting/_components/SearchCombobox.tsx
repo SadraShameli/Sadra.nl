@@ -84,7 +84,7 @@ export function SearchCombobox<TOption extends SearchComboboxOption>({
                     variant={null}
                 >
                     <span className="min-w-0 flex-1 wrap-anywhere">
-                        {value?.label ?? placeholder}
+                        <bdi>{value?.label ?? placeholder}</bdi>
                     </span>
                     <ChevronsUpDown className="size-4 opacity-50" />
                 </Button>
@@ -114,7 +114,7 @@ export function SearchCombobox<TOption extends SearchComboboxOption>({
                                     value={option.label}
                                 >
                                     <span className="min-w-0 flex-1">
-                                        {option.label}
+                                        <bdi>{option.label}</bdi>
                                     </span>
                                     {option.id === value?.id && (
                                         <Check aria-hidden />

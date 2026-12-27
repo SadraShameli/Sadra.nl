@@ -24,7 +24,7 @@ export function ProgramRow({
     readonly description: null | string;
     readonly facts: readonly string[];
     readonly name: string;
-    readonly note?: readonly string[];
+    readonly note?: readonly string[] | undefined;
     readonly slug: string;
 }) {
     return (
@@ -36,7 +36,7 @@ export function ProgramRow({
                             className="group-hover:underline after:absolute after:inset-0"
                             href={routes.lifting.program(slug)}
                         >
-                            {name}
+                            <bdi>{name}</bdi>
                         </Link>
                     </PanelSubheading>
                     {badge}
@@ -50,7 +50,10 @@ export function ProgramRow({
                     </p>
                 )}
                 {description !== null && description !== '' && (
-                    <p className="m-0 max-w-3xl text-sm text-pretty text-ink">
+                    <p
+                        className="m-0 max-w-3xl text-sm text-pretty text-ink"
+                        dir="auto"
+                    >
                         {description}
                     </p>
                 )}

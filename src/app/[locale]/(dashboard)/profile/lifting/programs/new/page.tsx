@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { ProgramEditor } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/ProgramEditor';
 import { DashboardPage } from '~/components/dashboard';
+import { FreshVisit } from '~/components/FreshVisit';
 import { PageTransition } from '~/components/PageTransition';
 import { PendingPage } from '~/components/PendingPage';
 import { requireSessionUser } from '~/lib/auth/guards';
@@ -52,5 +53,9 @@ export default async function NewProgramPage() {
 
 async function NewProgramContent() {
     await requireSessionUser(loginRedirectFor(routes.lifting.programNew));
-    return <ProgramEditor draft={EMPTY_PROGRAM_DRAFT} />;
+    return (
+        <FreshVisit>
+            <ProgramEditor draft={EMPTY_PROGRAM_DRAFT} />
+        </FreshVisit>
+    );
 }

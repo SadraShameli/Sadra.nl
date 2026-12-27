@@ -19,9 +19,9 @@ import { SelectFieldInput } from './SelectFieldInput';
 import { SwitchField } from './SwitchField';
 
 interface Properties {
-    credentialId?: string;
+    credentialId?: string | undefined;
     credentialKind: string;
-    error?: string;
+    error?: string | undefined;
     field: CredentialMetaField;
     meta: Record<string, unknown>;
     onChange: (value?: boolean | number | string) => void;

@@ -265,7 +265,7 @@ function ExerciseTitle({
                 </Button>
             </SortableItemHandle>
             <p className="m-0 min-w-0 flex-1 text-sm font-medium wrap-anywhere text-ink">
-                {name}
+                <bdi>{name}</bdi>
             </p>
             <Button
                 aria-label={t('exerciseList.remove', { name })}

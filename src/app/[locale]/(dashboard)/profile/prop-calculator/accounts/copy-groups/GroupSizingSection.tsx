@@ -63,7 +63,12 @@ const LAST_ROW_CLASS = 'flex min-h-10 items-center';
 export function GroupNote({ note }: { readonly note: null | string }) {
     if (note === null || note === '') return null;
     return (
-        <p className="m-0 text-sm whitespace-pre-line text-ink-muted">{note}</p>
+        <p
+            className="m-0 text-sm whitespace-pre-line text-ink-muted"
+            dir="auto"
+        >
+            {note}
+        </p>
     );
 }
 

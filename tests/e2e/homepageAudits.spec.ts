@@ -373,16 +373,14 @@ test('every page keeps one scroll bar after a visit to the homepage', async ({
     await expect(page.locator('.page-scrollbar')).toBeHidden();
     await page
         .getByRole('contentinfo')
-        .getByRole('link', { name: 'Contact' })
+        .getByRole('link', { name: 'Get in touch' })
         .first()
         .click();
     await expect(page).toHaveURL(/\/contact$/);
     await expect(page.locator('.page-scrollbar')).toHaveCSS('display', 'block');
 
-    await page
-        .getByRole('link', { name: /sign in|log in/i })
-        .first()
-        .click();
+    await page.getByRole('button', { name: 'Account and settings' }).click();
+    await page.getByRole('menuitem', { name: 'Log in' }).click();
     await expect(page).toHaveURL(/\/login/);
     await expect(page.locator('html')).toHaveCSS('scrollbar-width', 'auto');
 });
@@ -673,7 +671,7 @@ for (const isInBackground of [true, false]) {
         for (let visit = 0; visit < 2; visit++) {
             await page
                 .getByRole('contentinfo')
-                .getByRole('link', { name: 'Contact' })
+                .getByRole('link', { name: 'Get in touch' })
                 .first()
                 .click();
             await expect(page).toHaveURL(/\/contact$/);

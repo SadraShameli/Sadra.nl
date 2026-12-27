@@ -6,6 +6,7 @@ import {
     AccountCreator,
     AccountEditor,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountForm';
+import { FreshVisit } from '~/components/FreshVisit';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import {
     AccountStage,
@@ -33,6 +34,10 @@ import { MAX_ACCOUNT_LABEL_LENGTH } from '~/lib/schemas/propAccounts';
 
 import { chooseStage } from '~tests/stubs/planChoice';
 import { typeInto } from '~tests/unit/components/formDialog';
+import {
+    type LeavablePage,
+    openLeavablePage,
+} from '~tests/unit/components/leavablePage';
 
 const harness = vi.hoisted(() => ({
     create: vi.fn(() => Promise.resolve({ id: 'created-account' })),
@@ -835,3 +840,56 @@ function fieldErrorOf(control: HTMLElement): null | string {
             ?.querySelector('[data-slot="field-error"]')?.textContent ?? null
     );
 }
+
+describe('a new account page that was left', () => {
+    const label = () => inputIn(document.body, 'input[name="label"]');
+    let page: LeavablePage;
+
+    beforeEach(async () => {
+        vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+        harness.create.mockClear();
+        page = await openLeavablePage(
+            () => (
+                <FreshVisit>
+                    <AccountCreator
+                        initialFirm={fiftyKEval.firm.id}
+                        initialOptIns={NO_PLAN_OPT_INS}
+                        initialPlan={serializePlanId(fiftyKEval.plan.id)}
+                    />
+                </FreshVisit>
+            ),
+            (shown) => (
+                <NavigationBlockerProvider>{shown}</NavigationBlockerProvider>
+            ),
+        );
+        typeInto(label(), 'Second 50K');
+    });
+
+    afterEach(() => {
+        page.close();
+        vi.unstubAllGlobals();
+    });
+
+    it('still has the unfinished account', async () => {
+        await page.leave();
+        await page.show();
+        expect(label().value).toBe('Second 50K');
+    });
+
+    it('is empty once the account was added', async () => {
+        chooseStage(document.body, AccountStage.Eval);
+        chooseSelectValue(document.body, DashboardBalanceConvention.ZeroBased);
+        for (const [field, value] of [
+            [SnapshotField.Balance, '2,400'],
+            [SnapshotField.HighestEodBalance, '2,400'],
+            [SnapshotField.TradingDays, '3'],
+        ] as const) {
+            typeInto(inputIn(document.body, `#snapshot-${field}`), value);
+        }
+        await submitForm(document.body);
+        expect(harness.create).toHaveBeenCalledOnce();
+        await page.leave();
+        await page.show();
+        expect(label().value).toBe('');
+    });
+});

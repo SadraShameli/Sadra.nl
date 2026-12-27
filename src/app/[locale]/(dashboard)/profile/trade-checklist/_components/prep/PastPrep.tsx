@@ -38,7 +38,10 @@ export function PastPrep({ row }: { readonly row: DailyPreparationRow }) {
             {row.notes !== null && row.notes !== '' && (
                 <div>
                     <p className="m-0 font-medium">{t('shared.notes')}</p>
-                    <p className="m-0 mt-1 whitespace-pre-wrap text-ink-muted">
+                    <p
+                        className="m-0 mt-1 whitespace-pre-wrap text-ink-muted"
+                        dir="auto"
+                    >
                         {row.notes}
                     </p>
                 </div>

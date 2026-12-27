@@ -8,20 +8,21 @@ import { ComputingIndicator } from '~/components/ComputingIndicator';
 import { NotPrintedYet } from '~/components/NotPrintedYet';
 import { ToolSectionHeading } from '~/components/ToolSectionHeading';
 import { Card, CardContent, CardHeader } from '~/components/ui/card';
-import InfoPopover, { INFO_ROOM_CLASS } from '~/components/ui/info-popover';
+import InfoPopover from '~/components/ui/info-popover';
+import { INFO_ROOM_CLASS } from '~/components/ui/info-room';
 import { cn } from '~/lib/utilities';
 
 type ToolPanelProperties = Omit<ComponentProps<typeof Card>, 'title'> & {
     readonly actions?: ReactNode;
     readonly children: ReactNode;
-    readonly contentClassName?: string;
+    readonly contentClassName?: string | undefined;
     readonly description?: ReactNode;
     readonly info?: ReactNode;
     readonly isComputing?: boolean;
     readonly title: ReactNode;
     readonly titleAs?: TitleTag;
     readonly titleId?: string;
-    readonly titleReference?: Ref<HTMLHeadingElement>;
+    readonly titleReference?: Ref<HTMLHeadingElement> | undefined;
 };
 
 export function ToolPanel({

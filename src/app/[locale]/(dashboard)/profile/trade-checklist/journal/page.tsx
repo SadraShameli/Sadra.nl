@@ -13,6 +13,7 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/JournalView';
 import { DashboardPage } from '~/components/dashboard';
 import { PageTransition } from '~/components/PageTransition';
+import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { loginRedirectForPage } from '~/lib/site/privateRoutes';
@@ -80,7 +81,12 @@ async function TradeJournalContent({
         rawRows.map((row) => shownAssessment(text, readStoredAssessment(row))),
     );
 
-    return <JournalView history={history} plans={plans} />;
+    return (
+        <>
+            <ContentOwnerMark userId={userId} />
+            <JournalView history={history} plans={plans} />
+        </>
+    );
 }
 
 function withSharedPlans(

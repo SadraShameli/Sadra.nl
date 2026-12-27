@@ -151,7 +151,6 @@ export function rankComparison<Row extends ComparisonRankFigures>(
     switch (request.objective) {
         case SizingObjective.CycleCash: {
             return rankedBy(
-                engineText,
                 rows,
                 SizingObjective.CycleCash,
                 byCycleNet,
@@ -159,7 +158,6 @@ export function rankComparison<Row extends ComparisonRankFigures>(
         }
         case SizingObjective.MonthlyNet: {
             return rankedBy(
-                engineText,
                 rows,
                 SizingObjective.MonthlyNet,
                 byMonthlyNet,
@@ -174,7 +172,6 @@ export function rankComparison<Row extends ComparisonRankFigures>(
                 batchLoss: request.batchLoss,
             });
             return rankedAs(
-                engineText,
                 isRankedRuinFirst(ranking.fallback)
                     ? SizingObjective.RuinFirst
                     : SizingObjective.MonthlyNet,
@@ -235,7 +232,6 @@ function isRankedRuinFirst(fallback: null | RuinFirstFallback): boolean {
 }
 
 function rankedAs<Row>(
-    engineText: EngineText,
     effective: SizingObjective,
     note: null | string,
     rows: Row[],
@@ -248,10 +244,9 @@ function rankedAs<Row>(
 }
 
 function rankedBy<Row>(
-    engineText: EngineText,
     rows: readonly Row[],
     effective: SizingObjective,
     compare: (a: Row, b: Row) => number,
 ): RankedComparison<Row> {
-    return rankedAs(engineText, effective, null, rows.toSorted(compare));
+    return rankedAs(effective, null, rows.toSorted(compare));
 }

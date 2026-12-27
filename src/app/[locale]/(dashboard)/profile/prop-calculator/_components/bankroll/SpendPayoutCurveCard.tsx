@@ -145,7 +145,7 @@ function CurveTable({
     readonly attemptCost: null | number;
     readonly isLoading: boolean;
     readonly rows: readonly SpendPayoutCurveRow[];
-    readonly skeletonRows?: number;
+    readonly skeletonRows?: number | undefined;
 }) {
     const engineText = useText('propEngine');
     const text = useText('propToolPages.bankroll.curve');

@@ -42,6 +42,7 @@ import type { ScenarioImportOutcome } from './savedScenarioSync';
 import {
     type AccountScenarioRecord,
     accountScenarioRecords,
+    areScenariosOfAnother,
     clearAccountScenarios,
     importLocalScenarios,
     isScenarioImportDone,
@@ -55,6 +56,7 @@ import {
 } from './savedScenarioSync';
 import { isScenarioOf, type ScenarioTool } from './scenarioTool';
 import {
+    forgetScenarios,
     loadScenarios,
     persistScenarios,
     type SavedScenarioRecord,
@@ -156,7 +158,9 @@ function AccountScenarios({
         );
     });
     useEffect(() => {
-        if (isScenarioImportDone(userId)) return;
+        if (loadScenarios().length === 0 || areScenariosOfAnother(userId))
+            return;
+        const wasImported = isScenarioImportDone(userId);
         void scenarioImportRuns.run(userId, async () => {
             try {
                 const server = await queryClient.query(
@@ -165,17 +169,19 @@ function AccountScenarios({
                     }),
                 );
                 const outcome = await importLocalScenarios({
+                    forgetCopied: forgetScenarios,
                     importMany: importScenarios,
                     local: loadScenarios(),
                     server,
                     userId,
                 });
+                if (wasImported) return;
                 reportImport(outcome);
                 await queryClient.invalidateQueries(
                     api.propAccounts.scenario.list.pathFilter(),
                 );
             } catch (error) {
-                reportImportError(error);
+                if (!wasImported) reportImportError(error);
             }
         });
     }, [api, importScenarios, queryClient, userId]);
@@ -472,7 +478,7 @@ function ScenarioPanel<TRecord extends SavedScenarioRecord>({
                                     type="button"
                                     variant="ghost"
                                 >
-                                    {s.name}
+                                    <bdi>{s.name}</bdi>
                                 </Button>
                                 <RowActionsMenu
                                     actions={[

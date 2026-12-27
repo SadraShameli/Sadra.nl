@@ -20,7 +20,7 @@ export function SmoothScroll({ children }: { readonly children: ReactNode }) {
     const glide = useRef<Lenis | null>(null);
 
     useEffect(() => {
-        if (isStill || !hasFinePointer()) return;
+        if (isStill || !hasFinePointer()) return undefined;
         const lifetime = new AbortController();
         const { signal } = lifetime;
         const start = async () => {

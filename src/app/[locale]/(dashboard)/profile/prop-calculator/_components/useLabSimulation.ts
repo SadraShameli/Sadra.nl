@@ -41,9 +41,9 @@ interface Arguments {
     commissionPerRoundTrip: number;
     discountPercent?: number;
     fundedHorizonDays: number;
-    idleDayProbability?: number;
+    idleDayProbability?: number | undefined;
     linkActivationDiscount?: boolean;
-    liveTransferHazard?: number;
+    liveTransferHazard?: number | undefined;
     maxEvalDays: number;
     minRetainedCushion?: number;
     monthlySubscriptionDiscountPercent?: number;
@@ -154,11 +154,11 @@ export function useLabSimulation(arguments_: Arguments): {
         if (resultKeyReference.current === debouncedKey) {
             setPending(false);
             setError(settledErrorReference.current);
-            return;
+            return undefined;
         }
         setPending(true);
         setError(null);
-        if (isHeld) return;
+        if (isHeld) return undefined;
         const { accepted, key: computedKey, run: labRun } = readInputs();
         const queue = [...accepted];
         const collected = new Map<string, LabResult>();

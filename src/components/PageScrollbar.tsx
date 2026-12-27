@@ -27,7 +27,7 @@ export function PageScrollbar() {
 
     useEffect(() => {
         const [rail, handle] = [bar.current, thumb.current];
-        if (rail === null || handle === null) return;
+        if (rail === null || handle === null) return undefined;
         const measure = () => {
             const { clientHeight, scrollHeight } = document.documentElement;
             const measured = new ScrollbarTrack(

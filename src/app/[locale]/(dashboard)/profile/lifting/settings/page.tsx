@@ -7,7 +7,9 @@ import {
 import { LiftingSettingsForm } from '~/app/[locale]/(dashboard)/profile/_components/LiftingSettingsForm';
 import { PENDING_SETTINGS } from '~/app/[locale]/(dashboard)/profile/lifting/_components/pendingRecords';
 import { DashboardPage } from '~/components/dashboard';
+import { FreshVisit } from '~/components/FreshVisit';
 import { PendingPage } from '~/components/PendingPage';
+import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
@@ -40,8 +42,17 @@ export default async function LiftingSettingsPage() {
 }
 
 async function LiftingSettingsContent() {
-    await requireSessionUser(loginRedirectFor(routes.lifting.settings));
+    const user = await requireSessionUser(
+        loginRedirectFor(routes.lifting.settings),
+    );
     return (
-        <LiftingSettingsForm initial={await caller.lifting.settings.get()} />
+        <>
+            <ContentOwnerMark userId={user.id} />
+            <FreshVisit>
+                <LiftingSettingsForm
+                    initial={await caller.lifting.settings.get()}
+                />
+            </FreshVisit>
+        </>
     );
 }

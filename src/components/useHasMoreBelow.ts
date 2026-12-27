@@ -14,7 +14,7 @@ export function useHasMoreBelow(
     const [hasMore, setHasMore] = useState(false);
     useEffect(() => {
         const list = reference.current;
-        if (list === null || !isShown) return;
+        if (list === null || !isShown) return undefined;
         const measure = () => setHasMore(isContentBelow(list));
         measure();
         list.addEventListener('scroll', measure, { passive: true });

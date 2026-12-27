@@ -67,7 +67,7 @@ export function ActiveProgram({
                                     className="hover:underline"
                                     href={routes.lifting.program(program.slug)}
                                 >
-                                    {name}
+                                    <bdi>{name}</bdi>
                                 </Link>
                             )}
                         </PanelSubheading>

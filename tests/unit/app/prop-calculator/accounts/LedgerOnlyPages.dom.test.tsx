@@ -97,7 +97,7 @@ const harness = vi.hoisted(() => {
             {},
             {
                 get(_target, key) {
-                    if (typeof key !== 'string') return;
+                    if (typeof key !== 'string') return undefined;
                     const name = path.join('.');
                     if (key === 'query') {
                         return () => queries.get(name) ?? pending;

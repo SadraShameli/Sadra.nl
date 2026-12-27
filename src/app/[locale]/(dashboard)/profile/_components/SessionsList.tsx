@@ -3,7 +3,7 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { LogOut, Monitor, Smartphone } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
 import { sortByText } from '~/app/[locale]/(dashboard)/profile/_components/ProfileTable';
@@ -50,7 +50,7 @@ export function SessionsList({ userId }: { readonly userId: string }) {
             },
         ),
     );
-    const { data, error, isPending: loading, refetch } = sessions;
+    const { data, isPending: loading, refetch } = sessions;
     const { isPending: pending, mutate } = useMutation(
         api.user.sessions.revoke.mutationOptions({
             onError: (_, { targetId }) =>
@@ -70,9 +70,6 @@ export function SessionsList({ userId }: { readonly userId: string }) {
                 ),
         }),
     );
-    useEffect(() => {
-        if (error?.data?.code === 'UNAUTHORIZED') window.location.reload();
-    }, [error]);
     const allRows = useMemo(() => data ?? [], [data]);
     const currentId = allRows.find((row) => row.current)?.id;
     const revoke = useCallback(

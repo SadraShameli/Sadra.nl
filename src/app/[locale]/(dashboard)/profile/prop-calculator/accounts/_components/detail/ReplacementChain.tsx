@@ -111,7 +111,9 @@ export function ReplacementChain({
                                                         replacement.id,
                                                     )}
                                                 >
-                                                    {replacement.label}
+                                                    <bdi>
+                                                        {replacement.label}
+                                                    </bdi>
                                                 </Link>
                                             </span>
                                         ),
@@ -162,7 +164,7 @@ function ReplacedAccount({ account }: { readonly account: ListedAccount }) {
                 className="font-medium underline underline-offset-4"
                 href={routes.propCalculator.accounts.detail(account.id)}
             >
-                {chunks}
+                <bdi>{chunks}</bdi>
             </Link>
         ),
         name: account.label,

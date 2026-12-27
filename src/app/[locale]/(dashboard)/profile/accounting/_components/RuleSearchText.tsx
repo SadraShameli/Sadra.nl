@@ -18,7 +18,7 @@ export function RuleSearchText({ rule }: { readonly rule: RuleSearch }) {
     const searchTextOf = useRuleSearchText();
     return (
         <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 font-medium text-ink">
-            <span className="min-w-0 wrap-anywhere">{searchTextOf(rule)}</span>
+            <bdi className="min-w-0 wrap-anywhere">{searchTextOf(rule)}</bdi>
             {rule.matchType === 'regex' && (
                 <Tooltip>
                     <TooltipTrigger asChild>
@@ -29,7 +29,7 @@ export function RuleSearchText({ rule }: { readonly rule: RuleSearch }) {
                         </span>
                     </TooltipTrigger>
                     <TooltipContent className="max-w-80 wrap-anywhere whitespace-normal">
-                        {rule.match}
+                        <bdi>{rule.match}</bdi>
                     </TooltipContent>
                 </Tooltip>
             )}

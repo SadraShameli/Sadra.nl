@@ -251,7 +251,7 @@ function RulebookForm({
     }>(null);
     const { setFocus } = form;
     useEffect(() => {
-        if (target === null) return;
+        if (target === null) return undefined;
         const timer = setTimeout(() => {
             setFocus(target.name);
         }, 0);

@@ -123,7 +123,6 @@ export interface OutcomeTally {
 export interface StreakStats {
     bestLoss: number;
     bestWin: number;
-    consecutiveTradingDays: number;
     currentLoss: number;
     currentWin: number;
 }
@@ -255,43 +254,43 @@ export function computeStreaks(rows: CalendarAssessment[]): StreakStats {
         }
     }
 
+    return { bestLoss, bestWin, currentLoss, currentWin };
+}
+
+export function consecutiveTradingDays(
+    rows: readonly CalendarAssessment[],
+    now: Date,
+): number {
     const days = new Set<string>();
-    for (const r of sorted) {
+    for (const r of rows) {
+        if (!isCountedOutcome(r.outcome)) continue;
         const day = dateKey(r.createdAt);
         const dow = dayOfWeek(r.createdAt);
         if (dow === 0 || dow === 6) continue;
         days.add(day);
     }
-    let consecutiveTradingDays = 0;
-    if (days.size > 0) {
-        const cursor = new Date();
-        for (let index = 0; index < 365; index++) {
-            const k = dateKey(cursor);
-            const dow = dayOfWeek(cursor);
-            if (dow === 0 || dow === 6) {
+    if (days.size === 0) return 0;
+    let count = 0;
+    const cursor = new Date(now);
+    for (let index = 0; index < 365; index++) {
+        const k = dateKey(cursor);
+        const dow = dayOfWeek(cursor);
+        if (dow === 0 || dow === 6) {
+            cursor.setDate(cursor.getDate() - 1);
+            continue;
+        }
+        if (days.has(k)) {
+            count += 1;
+            cursor.setDate(cursor.getDate() - 1);
+        } else {
+            if (index === 0) {
                 cursor.setDate(cursor.getDate() - 1);
                 continue;
             }
-            if (days.has(k)) {
-                consecutiveTradingDays += 1;
-                cursor.setDate(cursor.getDate() - 1);
-            } else {
-                if (index === 0) {
-                    cursor.setDate(cursor.getDate() - 1);
-                    continue;
-                }
-                break;
-            }
+            break;
         }
     }
-
-    return {
-        bestLoss,
-        bestWin,
-        consecutiveTradingDays,
-        currentLoss,
-        currentWin,
-    };
+    return count;
 }
 
 export function cumulativeRSeries(

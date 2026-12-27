@@ -67,6 +67,7 @@ function firmReturnsColumns(
     return [
         {
             accessorFn: (row) => row.firm,
+            cell: ({ row }) => <bdi>{row.original.firm}</bdi>,
             header: t('columns.firm'),
             id: FirmReturnsColumn.Firm,
             meta: { isRowHeader: true },

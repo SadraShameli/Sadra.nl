@@ -37,7 +37,7 @@ export interface StatStripItem {
 }
 
 export interface StatStripProperties {
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly isLoading?: boolean;
     readonly isStackedOnPhone?: boolean;
     readonly items: readonly StatStripItem[];

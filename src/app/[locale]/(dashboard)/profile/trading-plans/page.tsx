@@ -12,7 +12,9 @@ import {
     PendingTradingPlans,
     TradingPlanTab,
 } from '~/app/[locale]/(dashboard)/profile/_components/TradingPlanTab';
+import { FreshVisit } from '~/components/FreshVisit';
 import { ScopedMessages } from '~/components/ScopedMessages';
+import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { loginRedirectForPage } from '~/lib/site/privateRoutes';
@@ -31,7 +33,10 @@ const loadShownPlans = cache(async (loginRoute: AppRoute) => {
     const user = await requireSessionUser(loginRoute);
     const text = await serverText('tradeChecklist');
     const plans = await loadTradingPlans(user.id);
-    return plans.map((plan) => shownPlan(text, plan));
+    return {
+        plans: plans.map((plan) => shownPlan(text, plan)),
+        userId: user.id,
+    };
 });
 
 export async function generateMetadata({
@@ -41,7 +46,7 @@ export async function generateMetadata({
     const { plan: planId } = query;
     const page = await pageMetadata(routes.profile.tradingPlans);
     if (planId === undefined) return page;
-    const plans = await loadShownPlans(
+    const { plans } = await loadShownPlans(
         loginRedirectForPage(routes.profile.tradingPlans, query),
     );
     const plan = plans.find(({ id }) => id === planId);
@@ -69,8 +74,15 @@ async function TradingPlansContent({
     searchParams,
     ...page
 }: PageTexts & Pick<TradingPlansProperties, 'searchParams'>) {
-    const plans = await loadShownPlans(
+    const { plans, userId } = await loadShownPlans(
         loginRedirectForPage(routes.profile.tradingPlans, await searchParams),
     );
-    return <TradingPlanTab {...page} plans={plans} />;
+    return (
+        <>
+            <ContentOwnerMark userId={userId} />
+            <FreshVisit>
+                <TradingPlanTab {...page} plans={plans} />
+            </FreshVisit>
+        </>
+    );
 }

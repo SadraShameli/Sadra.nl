@@ -23,11 +23,11 @@ export function useIsNearViewport(
     const [ready, setReady] = useState(false);
     useEffect(() => {
         const element = container.current;
-        if (!element || !isWaiting || ready) return;
+        if (!element || !isWaiting || ready) return undefined;
         const reveal = () => setReady(true);
         if (typeof IntersectionObserver === 'undefined') {
             queueMicrotask(reveal);
-            return;
+            return undefined;
         }
         const keyboard = (event: KeyboardEvent) => {
             if (

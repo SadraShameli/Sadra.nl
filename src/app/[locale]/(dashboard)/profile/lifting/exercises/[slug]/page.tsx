@@ -137,7 +137,7 @@ async function ExerciseOverview({
                         />
                     </p>
                 }
-                title={exercise.name}
+                title={<bdi>{exercise.name}</bdi>}
             />
             {children}
         </>

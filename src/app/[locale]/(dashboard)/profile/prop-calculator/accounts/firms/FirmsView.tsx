@@ -52,6 +52,7 @@ import { Dialog } from '~/components/ui/dialog';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { IsoDatePicker } from '~/components/ui/iso-date-picker';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useSession } from '~/lib/auth/useSession';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { Link } from '~/lib/i18n/navigation';
@@ -163,6 +164,7 @@ export function FirmsView() {
     const trades = edgeQuery.data?.summary.sampleSize ?? 0;
     const isHeld = useIsPagePending();
     const [editing, setEditing] = useState<FirmRosterEntry | null>(null);
+    useOnLeave(() => setEditing(null));
 
     const model = useMemo(() => {
         if (
@@ -285,11 +287,13 @@ export function FirmsView() {
                                 cell: ({ row: { original: entry } }) => (
                                     <>
                                         <div>
-                                            {firmKeyLabel(
-                                                accountsText,
-                                                entry.firmKey,
-                                                externalFirms,
-                                            )}
+                                            <bdi>
+                                                {firmKeyLabel(
+                                                    accountsText,
+                                                    entry.firmKey,
+                                                    externalFirms,
+                                                )}
+                                            </bdi>
                                         </div>
                                         {entry.firstPurchaseOn !== null && (
                                             <div className="text-xs font-normal whitespace-nowrap text-muted-foreground">

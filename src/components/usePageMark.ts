@@ -10,7 +10,7 @@ export enum PageMark {
 
 export function usePageMark(mark: null | PageMark): void {
     useLayoutEffect(() => {
-        if (mark === null) return;
+        if (mark === null) return undefined;
         const { dataset } = document.documentElement;
         dataset[mark] = 'true';
         return () => {

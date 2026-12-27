@@ -19,6 +19,7 @@ import { Button } from '~/components/ui/button';
 import { Dialog, DialogTrigger } from '~/components/ui/dialog';
 import { FieldRow } from '~/components/ui/field';
 import { IsoDatePicker } from '~/components/ui/iso-date-picker';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useToday } from '~/components/useToday';
 import { useText } from '~/lib/i18n/useText';
 import { WeightUnit } from '~/lib/lifting/format';
@@ -60,6 +61,7 @@ const EMPTY_GOAL: GoalFormValues = {
 export function AddGoal() {
     const { t } = useText('lifting');
     const [isOpen, setIsOpen] = useState(false);
+    useOnLeave(() => setIsOpen(false));
     return (
         <Dialog onOpenChange={setIsOpen} open={isOpen}>
             <DialogTrigger asChild>

@@ -166,14 +166,14 @@ export interface OverviewProjectionPlanInput extends OverviewPlanInput {
 }
 
 export interface OverviewRequest {
-    readonly account?: AccountSnapshotInput;
-    readonly accounts?: number;
+    readonly account?: AccountSnapshotInput | undefined;
+    readonly accounts?: number | undefined;
     readonly firmId: FirmId;
     readonly kind: OverviewRequestKind;
     readonly optIns: PlanOptIns;
-    readonly pendingPayoutCounts?: AccountPendingPayoutCounts;
+    readonly pendingPayoutCounts?: AccountPendingPayoutCounts | undefined;
     readonly planSerial: string;
-    readonly previous?: OverviewPreviousAccount;
+    readonly previous?: OverviewPreviousAccount | undefined;
     readonly spec: DocumentedPolicySpec;
 }
 
@@ -266,9 +266,9 @@ export type ValueChainStepOutcome =
       };
 
 interface DocumentedSpecInput {
-    readonly accountPolicy?: FirmAccountPolicy;
+    readonly accountPolicy?: FirmAccountPolicy | undefined;
     readonly fundedHorizonDays: number;
-    readonly measuredRebuyLag?: MeasuredRebuyLag | null;
+    readonly measuredRebuyLag?: MeasuredRebuyLag | null | undefined;
     readonly overrides: AccountPersonalPolicy;
     readonly plan: Plan;
     readonly positionSizing?: EnginePolicyPositionSizing | null;

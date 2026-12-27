@@ -24,7 +24,9 @@ import {
 
 interface CalculatorToolbarProperties {
     extraAction?: ReactNode;
-    ownTool?: { readonly id: OwnCodecToolId; readonly query: string };
+    ownTool?:
+        | { readonly id: OwnCodecToolId; readonly query: string }
+        | undefined;
     pageQuery?: string;
 }
 

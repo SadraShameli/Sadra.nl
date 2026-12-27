@@ -419,6 +419,46 @@ describe('SavedScenarios session stores', () => {
         expect(scenarioApi.save).not.toHaveBeenCalled();
     });
 
+    it('empties the browser once its scenarios are in the account', async () => {
+        window.localStorage.setItem(
+            'propCalc.scenarios.v1',
+            JSON.stringify([{ name: 'Apex', params: 'firm=apex', savedAt: 2 }]),
+        );
+        harness.store.session = {
+            ...harness.store.session,
+            data: { user: { id: 'user-1' } },
+        };
+        await openPanel();
+        await vi.waitFor(async () => {
+            await flush();
+            expect(
+                window.localStorage.getItem('propCalc.scenarios.v1'),
+            ).not.toContain('Apex');
+        });
+    });
+
+    it('leaves scenarios alone that another account took over', async () => {
+        const stored = JSON.stringify([
+            { name: 'Apex', params: 'firm=apex', savedAt: 2 },
+        ]);
+        window.localStorage.setItem('propCalc.scenarios.v1', stored);
+        window.localStorage.setItem(
+            'propCalc.scenarios.imported.v1:user-2',
+            '1',
+        );
+        harness.store.session = {
+            ...harness.store.session,
+            data: { user: { id: 'user-1' } },
+        };
+        await openPanel();
+        await flush();
+        expect(sectionHeadings()).toEqual([ACCOUNT_HEADING]);
+        expect(scenarioApi.importMany).not.toHaveBeenCalled();
+        expect(window.localStorage.getItem('propCalc.scenarios.v1')).toBe(
+            stored,
+        );
+    });
+
     it('keeps the loaded scenarios when a refresh fails', async () => {
         scenarioApi.listError = { message: 'scenarios down' };
         scenarioApi.listRows = [
