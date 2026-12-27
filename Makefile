@@ -26,20 +26,16 @@ install:
 	@if [ ! -f .env ]; then cp .env.example .env && echo "Created .env from .env.example"; fi
 	bun install
 	@echo "Starting PostgreSQL..."
-	@if docker ps -a --format '{{.Names}}' | grep -qx sadra-postgres-local; then \
-		docker start sadra-postgres-local; \
-	else \
-		docker-compose up -d postgres; \
-	fi
+	docker compose up -d postgres
 	@echo "Waiting for PostgreSQL..."
-	@until docker exec sadra-postgres-local pg_isready -U sadra >/dev/null 2>&1; do sleep 1; done
-	@docker exec sadra-postgres-local psql -U sadra -d postgres -c "ALTER ROLE sadra WITH PASSWORD 'sadra';" >/dev/null 2>&1 || true
+	@until docker compose exec -T postgres pg_isready -U sadra >/dev/null 2>&1; do sleep 1; done
+	@docker compose exec -T postgres psql -U sadra -d postgres -c "ALTER ROLE sadra WITH PASSWORD 'sadra';" >/dev/null 2>&1 || true
 	@set -a && . ./.env && set +a && \
 		url="$${DATABASE_URL%%\?*}" && \
 		db="$${url##*/}" && \
 		db="$${db%%$$'\r'}" && \
-		docker exec sadra-postgres-local psql -U sadra -d postgres -tc "SELECT 1 FROM pg_database WHERE datname = '$$db'" | grep -q 1 || \
-		docker exec sadra-postgres-local psql -U sadra -d postgres -c "CREATE DATABASE \"$$db\";"
+		docker compose exec -T postgres psql -U sadra -d postgres -tc "SELECT 1 FROM pg_database WHERE datname = '$$db'" | grep -q 1 || \
+		docker compose exec -T postgres psql -U sadra -d postgres -c "CREATE DATABASE \"$$db\";"
 	@echo "Applying database schema (drizzle push)..."
 	bun run db:push
 	@echo ""
