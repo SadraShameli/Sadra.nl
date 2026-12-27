@@ -128,7 +128,7 @@ export const dutchSensorHubMessages: Translated<typeof sensorHubMessages> = {
         deletedMany:
             '{count, plural, one {# meting} other {# metingen}} verwijderd.',
         deleteMany:
-            '{count, plural, one {# verwijderen: gekozen meting} other {# verwijderen: gekozen metingen}}',
+            '{count, plural, one {# verwijderen, gekozen meting} other {# verwijderen, gekozen metingen}}',
         deleteManyDescription: 'Dit kun je niet ongedaan maken.',
         deleteManyTitle:
             '{count, plural, one {# meting} other {# metingen}} verwijderen?',

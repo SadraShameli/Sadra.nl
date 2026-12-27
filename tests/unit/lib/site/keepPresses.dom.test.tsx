@@ -429,6 +429,21 @@ describe('on a button that the page replaces while it is loading', () => {
     });
 });
 
+it('forgets a press when the person is on another page by then', () => {
+    press('#menu');
+    window.history.replaceState(null, '', '/elsewhere');
+    becomeReady();
+    window.history.replaceState(null, '', '/');
+    expect(pressed).not.toHaveBeenCalled();
+});
+
+it('presses no other button for one that is gone and had no name', () => {
+    press('#menu');
+    document.querySelector('#menu')?.remove();
+    becomeReady();
+    expect(pressed).not.toHaveBeenCalled();
+});
+
 it('brings the button into sight before it gives the press back', () => {
     const button = document.querySelector('#menu');
     if (button === null) throw new Error('no button');

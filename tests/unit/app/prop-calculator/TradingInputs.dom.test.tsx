@@ -139,7 +139,9 @@ describe('TradingInputs', () => {
         for (const [first, second] of PAIRED_FIELD_IDS) {
             const grid = gridOf(first);
             expect(gridOf(second)).toBe(grid);
-            expect(grid.classList.contains('grid-cols-2')).toBe(true);
+            expect(grid.className).toContain(
+                'grid-cols-[repeat(auto-fit,minmax(max(min(100%,8rem),50%-0.5rem),1fr))]',
+            );
             expect(grid.classList.contains('md:grid-cols-2')).toBe(true);
         }
     });

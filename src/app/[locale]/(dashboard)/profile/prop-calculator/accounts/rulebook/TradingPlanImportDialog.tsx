@@ -24,6 +24,7 @@ import {
     TableHeader,
     TableRow,
 } from '~/components/ui/table';
+import { useIsScrollable } from '~/components/useIsScrollable';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useText } from '~/lib/i18n/useText';
 import type { RulebookParameters } from '~/lib/prop-calculator/advisor';
@@ -140,8 +141,9 @@ function ImportedSettings({
 }) {
     const text = useText('propAccountPages.rulebook');
     const { t, writeError } = text;
+    const [isScrollable, watch] = useIsScrollable();
     return (
-        <Table isScrolledByKeys>
+        <Table containerProps={{ ref: watch }} isScrolledByKeys={isScrollable}>
             <TableHeader>
                 <TableRow>
                     <TableHead>{t('import.column.setting')}</TableHead>

@@ -8,6 +8,7 @@ import { WEEKDAY_HINTS } from '~/app/[locale]/(dashboard)/profile/lifting/_compo
 import { HeatTip } from '~/components/ui/heat-tip';
 import { SCROLLED_BY_KEYS } from '~/components/ui/scrolledByKeys';
 import { TooltipProvider } from '~/components/ui/tooltip';
+import { useIsScrollable } from '~/components/useIsScrollable';
 import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
 import type { WeekStart } from '~/lib/lifting/types';
@@ -156,11 +157,11 @@ function HeatmapFrame({
 }) {
     const { format, t } = useText('lifting');
     const [isAtStart, setIsAtStart] = useState(false);
+    const [isScrollable, watch] = useIsScrollable();
     return (
         <TooltipProvider delayDuration={100}>
             <div className="@container flex flex-col gap-2">
                 <div
-                    {...SCROLLED_BY_KEYS}
                     aria-label={t('analytics.dailyVolume')}
                     className="flex flex-row-reverse overflow-x-auto"
                     onScroll={({ currentTarget }) =>
@@ -169,6 +170,11 @@ function HeatmapFrame({
                                 Math.abs(currentTarget.scrollLeft) >=
                                 currentTarget.scrollWidth - 1,
                         )
+                    }
+                    ref={watch}
+                    role={SCROLLED_BY_KEYS.role}
+                    tabIndex={
+                        isScrollable ? SCROLLED_BY_KEYS.tabIndex : undefined
                     }
                 >
                     <div className="flex min-w-full shrink-0">

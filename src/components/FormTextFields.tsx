@@ -25,6 +25,7 @@ import {
     FieldLabel,
 } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
+import { useOnLeave } from '~/components/useOnLeave';
 
 interface FieldRequirements {
     readonly covers: (error: string) => boolean;
@@ -138,6 +139,7 @@ export function FormPasswordField<
 }) {
     const t = useTranslations('common.passwordField');
     const [isShown, setIsShown] = useState(false);
+    useOnLeave(() => setIsShown(false));
     const Icon = isShown ? EyeOff : Eye;
     return (
         <FormControlField

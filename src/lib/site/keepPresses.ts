@@ -15,6 +15,7 @@ export function keepPresses(readyEvent: string, missingPartId: string): void {
     const keeping = new AbortController();
     const { signal } = keeping;
     let kept: Element | null = null;
+    let keptAt = '';
     let endsAt: null | number = null;
     let nextTry: ReturnType<typeof setTimeout> | undefined;
     let isPartMissing = false;
@@ -88,6 +89,7 @@ export function keepPresses(readyEvent: string, missingPartId: string): void {
         event.preventDefault();
         event.stopImmediatePropagation();
         kept = control;
+        keptAt = window.location.pathname;
         if (endsAt !== null) release();
         else if (isPartMissing) showNotice(true);
     };
@@ -100,7 +102,7 @@ export function keepPresses(readyEvent: string, missingPartId: string): void {
             (control) =>
                 nameOf(control) === nameOf(gone) && control.checkVisibility(),
         );
-        return others.length === 0 ? twin : null;
+        return nameOf(gone) === '' || others.length > 0 ? null : twin;
     };
     const stayOnPage = (event: Event): void => event.preventDefault();
     const pressAgain = (control: Element): void => {
@@ -128,6 +130,7 @@ export function keepPresses(readyEvent: string, missingPartId: string): void {
             showNotice(false);
             endsAt = performance.now() + LONGEST_WAIT_MS;
         }
+        if (keptAt !== window.location.pathname) kept = null;
         if (kept?.isConnected === false) kept = twinOf(kept);
         const control = kept;
         if (control === null) return;

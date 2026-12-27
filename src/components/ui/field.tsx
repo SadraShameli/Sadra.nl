@@ -210,7 +210,7 @@ function FieldRow({
             className={cn(
                 '-mb-4 grid gap-x-4',
                 isPairedOnPhone
-                    ? 'grid-cols-[repeat(auto-fit,minmax(max(min(100%,8.5rem),50%-0.5rem),1fr))] max-md:[&>[data-slot=field]:last-child:nth-child(odd)]:col-span-full'
+                    ? 'grid-cols-[repeat(auto-fit,minmax(max(min(100%,8rem),50%-0.5rem),1fr))] max-md:[&>[data-slot=field]:last-child:nth-child(odd)]:col-span-full'
                     : 'grid-cols-1',
                 FIELD_ROW_COLUMNS[columns],
                 '*:data-[slot=field]:row-span-4 *:data-[slot=field]:grid *:data-[slot=field]:min-w-0 *:data-[slot=field]:grid-rows-subgrid *:data-[slot=field]:gap-y-0 *:data-[slot=field]:pb-4',
