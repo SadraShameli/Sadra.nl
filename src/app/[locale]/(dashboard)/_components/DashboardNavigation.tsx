@@ -2,7 +2,15 @@
 
 import { ChevronDown, ChevronRight, Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { Suspense, use, useEffect, useRef, useState } from 'react';
+import {
+    type ComponentProps,
+    type ComponentType,
+    Suspense,
+    use,
+    useEffect,
+    useRef,
+    useState,
+} from 'react';
 
 import { BlockableLink } from '~/components/NavigationBlocker';
 import { Button } from '~/components/ui/button';
@@ -33,6 +41,7 @@ import { type Role, ROLE } from '~/lib/auth/roles';
 import { usePathname } from '~/lib/i18n/navigation';
 import { cn } from '~/lib/utilities';
 
+import type { DashboardCommandPalette } from './DashboardCommandPalette';
 import type { DashboardUser } from './DashboardUser';
 
 import {
@@ -174,7 +183,9 @@ function NavigationDialogs({
     readonly isPaletteOpen: boolean;
     readonly onPaletteOpenChange: (isOpen: boolean) => void;
     readonly onSearch: () => void;
-    readonly Palette: Awaited<ReturnType<typeof loadCommandPalette>> | null;
+    readonly Palette: ComponentType<
+        ComponentProps<typeof DashboardCommandPalette>
+    > | null;
 }) {
     const known = use(user);
     const groups = dashboardGroupsFor(known?.role ?? ROLE.USER);
