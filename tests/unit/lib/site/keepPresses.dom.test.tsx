@@ -131,6 +131,36 @@ it('leaves links and later presses alone', () => {
     expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
 });
 
+describe('a page that has all its files and never starts', () => {
+    it('says so to a press that waits, and takes it back once it does start', () => {
+        press('#menu');
+        window.dispatchEvent(new Event('load'));
+        vi.advanceTimersByTime(14_900);
+        expect(isNoticeShown()).toBe(false);
+        vi.advanceTimersByTime(200);
+        expect(isNoticeShown()).toBe(true);
+        becomeReady();
+        expect(isNoticeShown()).toBe(false);
+    });
+
+    it('says so to the first press that comes later', () => {
+        window.dispatchEvent(new Event('load'));
+        vi.advanceTimersByTime(15_100);
+        expect(isNoticeShown()).toBe(false);
+        press('#menu');
+        expect(isNoticeShown()).toBe(true);
+    });
+
+    it('says nothing on a page that did start', () => {
+        window.dispatchEvent(new Event('load'));
+        becomeReady();
+        vi.advanceTimersByTime(15_100);
+        press('#menu');
+        expect(isNoticeShown()).toBe(false);
+        expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
+    });
+});
+
 describe('a script that gets lost while the page loads', () => {
     it('is asked for again after one and after two more seconds, and holds presses until then', () => {
         failScript(SCRIPT);

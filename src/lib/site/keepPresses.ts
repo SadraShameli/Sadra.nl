@@ -17,6 +17,7 @@ export function keepPresses(readyEvent: string, missingPartId: string): void {
     const HARMLESS = 'pointercancel';
     const ASK_AGAIN_MS = 50;
     const LONGEST_WAIT_MS = 20_000;
+    const STARTS_WITHIN_MS = 15_000;
     const PAUSES_MS = [1000, 2000, 4000];
     const plans = new Map<string, AskingPlan>();
     const hiddenScripts = new Map<string, HTMLScriptElement[]>();
@@ -226,6 +227,11 @@ export function keepPresses(readyEvent: string, missingPartId: string): void {
         for (const link of document.querySelectorAll<HTMLLinkElement>(STYLES))
             if (!hasRules(link)) fetchStyleLater(link);
     };
+    const noteNoStart = (): void => {
+        if (endsAt !== null) return;
+        isPartMissing = true;
+        if (kept !== null) showNotice(true);
+    };
     const answerLoss = (event: ErrorEvent): void => {
         const { target } = event;
         if (target instanceof HTMLLinkElement && target.matches(STYLES))
@@ -259,6 +265,7 @@ export function keepPresses(readyEvent: string, missingPartId: string): void {
         () => {
             lookBack(hasNothingCome);
             lookBackAtStyles();
+            setTimeout(noteNoStart, STARTS_WITHIN_MS);
         },
         { once: true },
     );
