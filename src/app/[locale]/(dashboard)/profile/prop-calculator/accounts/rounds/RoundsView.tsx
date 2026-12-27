@@ -128,7 +128,7 @@ export function RoundsView({ title }: { readonly title: string }) {
     const accountsText = useText('propAccounts');
     const engineText = useText('propEngine');
     const api = useTRPC();
-    const session = useSession();
+    const userId = useSession().data?.user.id;
     const accountsQuery = useQuery(
         api.propAccounts.account.list.queryOptions(ACCOUNT_LIST_INPUT),
     );
@@ -180,7 +180,7 @@ export function RoundsView({ title }: { readonly title: string }) {
         if (
             isHeld ||
             isRulebookLoading ||
-            session.data?.user.id === undefined ||
+            userId === undefined ||
             accountsQuery.data === undefined ||
             eventsQuery.data === undefined ||
             feesQuery.data === undefined ||
@@ -189,7 +189,7 @@ export function RoundsView({ title }: { readonly title: string }) {
         ) {
             return null;
         }
-        return PortfolioLedger.fromRows(session.data.user.id, {
+        return PortfolioLedger.fromRows(userId, {
             accounts: accountsQuery.data,
             events: eventsQuery.data,
             fees: feesQuery.data,
@@ -204,7 +204,7 @@ export function RoundsView({ title }: { readonly title: string }) {
         isRulebookLoading,
         payoutsQuery.data,
         roundsQuery.data,
-        session.data?.user.id,
+        userId,
     ]);
 
     const today = useTodayIsoDate();

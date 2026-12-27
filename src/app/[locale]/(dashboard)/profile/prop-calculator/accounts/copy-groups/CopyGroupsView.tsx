@@ -323,28 +323,20 @@ function DeleteGroupDialog({
     readonly row: CopyGroupRow;
 }) {
     const { t } = useText('propAccountPages.copyGroups');
-    const api = useTRPC();
-    const queryClient = useQueryClient();
     const isDeletedReference = useRef(false);
     const [isOpen, setIsOpen] = useState(false);
     const { group } = row;
     const memberCount = row.members.length + row.otherMembers.length;
-    const remove = useMutation(
-        api.propAccounts.copyGroup.remove.mutationOptions({
-            onError: (error) => {
-                setIsOpen(false);
-                toast.error(error.message);
-            },
-            onSuccess: () => {
-                isDeletedReference.current = true;
-                setIsOpen(false);
-                toast.success(t('delete.deleted', { name: group.name }));
-                return queryClient.invalidateQueries(
-                    api.propAccounts.pathFilter(),
-                );
-            },
-        }),
-    );
+    const remove = useRemoveGroup({
+        onFailed: () => {
+            setIsOpen(false);
+        },
+        onRemoved: () => {
+            isDeletedReference.current = true;
+            setIsOpen(false);
+            toast.success(t('delete.deleted', { name: group.name }));
+        },
+    });
 
     return (
         <ConfirmDialog
@@ -446,27 +438,6 @@ function GroupSection({
         sizing.kind === GroupSizingViewKind.Ready
             ? memberNotesOf(text, accountsText, sizing.section)
             : NO_MEMBER_NOTES;
-    const memberList = (members: readonly CopyGroupMember[]) => (
-        <MemberList>
-            {members.map((member) => (
-                <MemberItem
-                    action={{
-                        icon: UserMinus,
-                        kind: RowActionKind.Select,
-                        label: t('members.removeFrom', { group: group.name }),
-                        onSelect: () => {
-                            removeMember(member);
-                        },
-                    }}
-                    isPending={assign.isPending || isOutdated}
-                    isStageShown={row.isMixedStage}
-                    key={member.id}
-                    member={member}
-                    note={notes.get(member.id)}
-                />
-            ))}
-        </MemberList>
-    );
 
     return (
         <section aria-labelledby={headingId}>
@@ -564,7 +535,15 @@ function GroupSection({
                         tone={StatusTone.Warn}
                     />
                 )}
-                {row.members.length > 0 && memberList(row.members)}
+                {row.members.length > 0 && (
+                    <RemovableMembers
+                        isPending={assign.isPending || isOutdated}
+                        members={row.members}
+                        notes={notes}
+                        onRemove={removeMember}
+                        row={row}
+                    />
+                )}
                 {row.members.length === 0 && <GroupNote note={group.notes} />}
                 {row.members.length > 0 && (
                     <GroupSizingSection row={row} sizing={sizing} />
@@ -574,7 +553,13 @@ function GroupSection({
                         <PanelSubheading info={t('members.inactiveInfo')}>
                             {t('members.inactive')}
                         </PanelSubheading>
-                        {memberList(row.otherMembers)}
+                        <RemovableMembers
+                            isPending={assign.isPending || isOutdated}
+                            members={row.otherMembers}
+                            notes={notes}
+                            onRemove={removeMember}
+                            row={row}
+                        />
                     </div>
                 )}
             </ToolPanel>
@@ -773,6 +758,45 @@ function PendingMembers({ rows }: { readonly rows: number }) {
     );
 }
 
+function RemovableMembers({
+    isPending,
+    members,
+    notes,
+    onRemove,
+    row,
+}: {
+    readonly isPending: boolean;
+    readonly members: readonly CopyGroupMember[];
+    readonly notes: ReadonlyMap<string, MemberNote>;
+    readonly onRemove: (member: CopyGroupMember) => void;
+    readonly row: CopyGroupRow;
+}) {
+    const { t } = useText('propAccountPages.copyGroups');
+    return (
+        <MemberList>
+            {members.map((member) => (
+                <MemberItem
+                    action={{
+                        icon: UserMinus,
+                        kind: RowActionKind.Select,
+                        label: t('members.removeFrom', {
+                            group: row.group.name,
+                        }),
+                        onSelect: () => {
+                            onRemove(member);
+                        },
+                    }}
+                    isPending={isPending}
+                    isStageShown={row.isMixedStage}
+                    key={member.id}
+                    member={member}
+                    note={notes.get(member.id)}
+                />
+            ))}
+        </MemberList>
+    );
+}
+
 function UnassignedSection({
     groups,
     isOutdated,
@@ -882,6 +906,31 @@ function useAssignAccount() {
         api.propAccounts.copyGroup.assign.mutationOptions({
             onSuccess: () =>
                 queryClient.invalidateQueries(api.propAccounts.pathFilter()),
+        }),
+    );
+}
+
+function useRemoveGroup({
+    onFailed,
+    onRemoved,
+}: {
+    readonly onFailed: () => void;
+    readonly onRemoved: () => void;
+}) {
+    const api = useTRPC();
+    const queryClient = useQueryClient();
+    return useMutation(
+        api.propAccounts.copyGroup.remove.mutationOptions({
+            onError: (error) => {
+                onFailed();
+                toast.error(error.message);
+            },
+            onSuccess: () => {
+                onRemoved();
+                return queryClient.invalidateQueries(
+                    api.propAccounts.pathFilter(),
+                );
+            },
         }),
     );
 }

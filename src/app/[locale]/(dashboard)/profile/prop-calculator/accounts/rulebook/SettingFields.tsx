@@ -159,7 +159,7 @@ export function SectionCard({
 }
 
 export function SettingInput({
-    field,
+    field: { name, onBlur, onChange, ref, value },
     id,
     isInvalid,
     kind,
@@ -181,14 +181,14 @@ export function SettingInput({
             id={id}
             inputMode={kind === FieldKind.Count ? 'numeric' : 'decimal'}
             isGrouped={kind === FieldKind.Money}
-            name={field.name}
-            onBlur={field.onBlur}
-            onChange={field.onChange}
+            name={name}
+            onBlur={onBlur}
+            onChange={onChange}
             placeholder={isPending ? undefined : placeholder}
-            ref={field.ref}
+            ref={ref}
             shape={typedShapeOf(kind)}
             unit={typedUnitOf(kind)}
-            value={isPending ? '' : field.value}
+            value={isPending ? '' : value}
         />
     );
 }

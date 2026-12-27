@@ -129,15 +129,13 @@ export function PortfolioEntryDialog({
             })),
         [firms],
     );
-    const planOptions = useMemo<readonly FormSelectOption<PlanId>[]>(
-        () =>
-            (firm?.plans ?? []).map((candidate) => ({
-                label: format.planName(candidate.label),
-                value: candidate.id,
-            })),
-        [firm, format],
-    );
     if (firm === undefined || plan === undefined) return null;
+    const planOptions: readonly FormSelectOption<PlanId>[] = firm.plans.map(
+        (candidate) => ({
+            label: format.planName(candidate.label),
+            value: candidate.id,
+        }),
+    );
     const maxAccounts = firm.maxFundedAccounts(plan);
     const coupon = {
         activationDiscountPercent,

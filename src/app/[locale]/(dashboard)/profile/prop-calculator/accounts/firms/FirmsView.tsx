@@ -128,7 +128,7 @@ export function FirmsView() {
     const accountsText = useText('propAccounts');
     const today = useTodayIsoDate();
     const api = useTRPC();
-    const session = useSession();
+    const userId = useSession().data?.user.id;
     const accountsQuery = useQuery(
         api.propAccounts.account.list.queryOptions(ACCOUNT_LIST_INPUT),
     );
@@ -167,7 +167,7 @@ export function FirmsView() {
     const model = useMemo(() => {
         if (
             isHeld ||
-            session.data?.user.id === undefined ||
+            userId === undefined ||
             accountsQuery.data === undefined ||
             eventsQuery.data === undefined ||
             feesQuery.data === undefined ||
@@ -175,7 +175,7 @@ export function FirmsView() {
         ) {
             return null;
         }
-        const ledger = PortfolioLedger.fromRows(session.data.user.id, {
+        const ledger = PortfolioLedger.fromRows(userId, {
             accounts: accountsQuery.data,
             events: eventsQuery.data,
             fees: feesQuery.data,
@@ -196,9 +196,9 @@ export function FirmsView() {
         isHeld,
         payoutsQuery.data,
         rulebook,
-        session.data?.user.id,
         today,
         trades,
+        userId,
     ]);
 
     const isRosterLoading =
