@@ -261,7 +261,9 @@ export default function LadderLabPanel({
             (field) => fieldErrors[field] !== undefined,
         );
         if (wrong !== undefined) {
-            document.querySelector<HTMLElement>(`#${fieldId(wrong)}`)?.focus();
+            [...document.querySelectorAll<HTMLElement>(`#${fieldId(wrong)}`)]
+                .find((field) => field.checkVisibility())
+                ?.focus();
             return;
         }
         if (isStopRuleValid) run(currentInputs);
