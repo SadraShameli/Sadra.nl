@@ -1,19 +1,23 @@
-import { catch as withFallback } from 'zod';
+import { custom, catch as withFallback } from 'zod';
 
 import type { AppRoute } from '~/lib/i18n/AppRoute';
 
 import {
+    isSameOriginRoute,
     type PathWithQuery,
     PRIVATE_PREFIXES,
     PUBLIC_PREFIXES,
     routes,
-    sameOriginRouteSchema,
+    SAME_ORIGIN_MESSAGE,
     withQuery,
 } from '~/lib/site/routes';
 
 const CALLBACK_URL_MAX_LENGTH = 512;
 
-export const callbackUrlSchema = sameOriginRouteSchema.refine(
+export const callbackUrlSchema = custom<AppRoute>(
+    isSameOriginRoute,
+    SAME_ORIGIN_MESSAGE,
+).refine(
     (route) => route.length <= CALLBACK_URL_MAX_LENGTH,
     'Callback URL is too long',
 );
