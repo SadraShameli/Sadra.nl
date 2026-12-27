@@ -26,7 +26,7 @@ async function login(context: BrowserContext, origin: string): Promise<void> {
             },
         );
         expect(answer.status()).toBe(200);
-    }).toPass({ intervals: [3000], timeout: 10_000 });
+    }).toPass({ intervals: [3300], timeout: 10_000 });
 }
 
 async function openAccount(page: Page, origin: string): Promise<void> {
@@ -65,6 +65,18 @@ test('Back shows nothing private once the session was ended elsewhere', async ({
     await page.locator('a[href="/profile/lifting"]').first().click();
     await page.waitForURL('**/profile/lifting');
     await endSessions(page, baseURL);
+    await page.evaluate(() => history.back());
+    await expectNothingPrivate(page);
+});
+
+test('Back from the public site shows nothing private', async ({
+    baseURL = '',
+    page,
+}) => {
+    await openAccount(page, baseURL);
+    await endSessions(page, baseURL);
+    await page.getByRole('link', { name: 'View site' }).click();
+    await page.waitForURL(`${baseURL}/`);
     await page.evaluate(() => history.back());
     await expectNothingPrivate(page);
 });

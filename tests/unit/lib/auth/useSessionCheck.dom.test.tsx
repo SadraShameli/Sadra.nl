@@ -1,4 +1,4 @@
-import { act } from 'react';
+import { act, Activity } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -71,6 +71,26 @@ describe('the session check of a private page', () => {
     it('never asks by itself', async () => {
         await pass(60 * 60 * 1000);
         expect(getSession).not.toHaveBeenCalled();
+    });
+
+    it('asks again when the page is shown again', async () => {
+        const show = (mode: 'hidden' | 'visible') =>
+            act(() =>
+                root.render(
+                    <Activity mode={mode}>
+                        <PrivatePage />
+                    </Activity>,
+                ),
+            );
+        show('visible');
+        show('hidden');
+        expect(getSession).not.toHaveBeenCalled();
+        answerAfter(ENDED, SLOW_MS);
+        show('visible');
+        await pass(110);
+        expect(isCovered()).toBe(true);
+        await pass(SLOW_MS);
+        expect(reload).toHaveBeenCalledOnce();
     });
 
     it('covers an earlier page only while the answer is late', async () => {

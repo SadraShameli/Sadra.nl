@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 const COVER_AFTER_MS = 100;
 const GIVE_UP_AFTER_MS = 5000;
@@ -14,6 +14,7 @@ export function useSessionCheck(
     { refreshAt, userId }: ShownSession,
     { isPrivate = false }: { readonly isPrivate?: boolean } = {},
 ): void {
+    const wasShown = useRef(false);
     useEffect(() => {
         const lifetime = new AbortController();
         const { signal } = lifetime;
@@ -59,7 +60,10 @@ export function useSessionCheck(
             }
             checkNow();
         };
-        if (refreshAt !== null && Date.now() >= refreshAt) checkNow();
+        const isShownAgain = isPrivate && wasShown.current;
+        wasShown.current = true;
+        if (isShownAgain) checkEarlierPage();
+        else if (refreshAt !== null && Date.now() >= refreshAt) checkNow();
         document.addEventListener('visibilitychange', checkNow, { signal });
         if (userId !== null) {
             window.addEventListener('focus', checkNow, { signal });
