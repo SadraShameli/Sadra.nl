@@ -85,6 +85,16 @@ describe('findCurrentWindow', () => {
         );
     });
 
+    it('reads midnight as 00:00, inside a window that starts the day', () => {
+        const [window] = DEFAULT_PLAN.windows;
+        if (!window) throw new Error('DEFAULT_PLAN must define a first window');
+        const plan = {
+            ...DEFAULT_PLAN,
+            windows: [{ ...window, end: '01:00', start: '00:00' }],
+        };
+        expect(findCurrentWindow(plan, nyDateAt('00:00'))).toBe(window.id);
+    });
+
     it('returns null when the time is between two windows', () => {
         const first = DEFAULT_PLAN.windows[0];
         const second = DEFAULT_PLAN.windows[1];

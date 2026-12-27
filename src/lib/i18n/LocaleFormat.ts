@@ -14,6 +14,8 @@ import {
 import { enUS } from 'date-fns/locale/en-US';
 import { nl } from 'date-fns/locale/nl';
 
+import { wallClockIn } from '~/lib/wallClock';
+
 import { Locale } from './Locale';
 
 export type DeltaKind = 'currency' | 'days' | 'number' | 'percent' | 'r';
@@ -26,6 +28,7 @@ export interface DeltaText {
 export type FormatDate = (value: Date | string) => string;
 
 interface LocaleConventions {
+    readonly at: string;
     readonly dailyLimit: string;
     readonly date: DateLocale;
     readonly day: PluralText;
@@ -54,6 +57,7 @@ const DUTCH_DATES: DateLocale = {
 
 const CONVENTIONS: Readonly<Record<Locale, LocaleConventions>> = {
     [Locale.Dutch]: {
+        at: 'om',
         dailyLimit: 'daglimiet',
         date: DUTCH_DATES,
         day: { one: 'dag', other: 'dagen' },
@@ -67,6 +71,7 @@ const CONVENTIONS: Readonly<Record<Locale, LocaleConventions>> = {
         to: 'tot',
     },
     [Locale.English]: {
+        at: 'at',
         dailyLimit: 'daily limit',
         date: enUS,
         day: { one: 'day', other: 'days' },
@@ -117,6 +122,7 @@ enum DatePattern {
     DayMonth = 'd MMM',
     DayMonthTime = 'd MMM, HH:mm',
     DayOfMonth = 'd',
+    LongDate = 'd MMMM yyyy',
     Month = 'MMM yyyy',
     MonthTitle = 'MMMM yyyy',
     Time = 'HH:mm',
@@ -130,6 +136,7 @@ export class LocaleFormat {
     private readonly dayOfMonth = this.dateIn(DatePattern.DayOfMonth);
     private readonly disjunction: Intl.ListFormat;
     private readonly dollarSign: string;
+    private readonly longDate = this.dateIn(DatePattern.LongDate);
     private readonly numberFormats = new Map<string, Intl.NumberFormat>();
     readonly collator: Intl.Collator;
     readonly hourUnit: string;
@@ -265,12 +272,10 @@ export class LocaleFormat {
             minimumFractionDigits: fractionDigits,
         }).format(rounded(value, fractionDigits));
 
-    readonly longUtcDateTime = (value: Date): string =>
-        new Intl.DateTimeFormat(this.conventions.prose, {
-            dateStyle: 'long',
-            timeStyle: 'short',
-            timeZone: 'UTC',
-        }).format(value);
+    readonly longUtcDateTime = (value: Date): string => {
+        const { date, time } = wallClockIn('UTC', value);
+        return `${this.longDate(date)} ${this.conventions.at} ${time}`;
+    };
 
     readonly month = this.dateIn(DatePattern.Month);
 

@@ -1,6 +1,7 @@
 import type { Grade, Outcome, WeightCategory } from '~/lib/trading/types';
 
 import { PLAN_TIMEZONE } from '~/lib/trading/defaults';
+import { wallClockIn } from '~/lib/wallClock';
 
 export type CalendarAssessment = Pick<
     LightAssessment,
@@ -314,12 +315,7 @@ export function cumulativeRSeries(
 }
 
 export function dateKey(d: Date | string, tz = PLAN_TIMEZONE): string {
-    return new Intl.DateTimeFormat('en-CA', {
-        day: '2-digit',
-        month: '2-digit',
-        timeZone: tz,
-        year: 'numeric',
-    }).format(toDate(d));
+    return wallClockIn(tz, toDate(d)).date;
 }
 
 export function dayCellGrid(

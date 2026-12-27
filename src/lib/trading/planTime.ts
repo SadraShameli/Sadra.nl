@@ -1,14 +1,9 @@
 import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 
 import { PLAN_TIMEZONE } from '~/lib/trading/defaults';
+import { wallClockIn } from '~/lib/wallClock';
 
 const PLAN_ZONE_NAME = 'ET';
-
-const PLAN_CLOCK = new Intl.DateTimeFormat('sv-SE', {
-    dateStyle: 'short',
-    timeStyle: 'short',
-    timeZone: PLAN_TIMEZONE,
-});
 
 export function planDateTime(
     format: Pick<LocaleFormat, 'date'>,
@@ -22,9 +17,6 @@ export function planMoment(value: Date | string): {
     readonly day: string;
     readonly time: string;
 } {
-    const [day = '', time = ''] = PLAN_CLOCK.format(new Date(value)).split(
-        ' ',
-        2,
-    );
-    return { day, time: `${time} ${PLAN_ZONE_NAME}` };
+    const { date, time } = wallClockIn(PLAN_TIMEZONE, new Date(value));
+    return { day: date, time: `${time} ${PLAN_ZONE_NAME}` };
 }

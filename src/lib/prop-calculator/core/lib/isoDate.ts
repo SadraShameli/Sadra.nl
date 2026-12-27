@@ -2,6 +2,7 @@ import {
     CALENDAR_DAYS_PER_WEEK,
     SESSION_DAYS_PER_CALENDAR_WEEK,
 } from '~/lib/prop-calculator/core/constants';
+import { wallClockIn } from '~/lib/wallClock';
 
 export const ISO_DATE_LENGTH = 10;
 export const MS_PER_DAY = 86_400_000;
@@ -81,12 +82,7 @@ export function daysInIsoMonth(isoMonth: string): number {
 }
 
 export function isoDateInZone(now: Date, timeZone: string): string {
-    return new Intl.DateTimeFormat('en-CA', {
-        day: '2-digit',
-        month: '2-digit',
-        timeZone,
-        year: 'numeric',
-    }).format(now);
+    return wallClockIn(timeZone, now).date;
 }
 
 export function isoDateOfDay(day: number): string {

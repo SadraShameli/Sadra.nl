@@ -9,7 +9,8 @@ import type {
 } from './types';
 
 import { assessmentText, codeList, MENTAL_FLAG_KEYS } from './AssessmentText';
-import { GRADE_THRESHOLDS, PLAN_TIMEZONE } from './defaults';
+import { GRADE_THRESHOLDS } from './defaults';
+import { planClock } from './planWindows';
 
 const EXCEPTIONAL_EXPECTED_R = 3;
 
@@ -17,12 +18,7 @@ export function findCurrentWindow(
     plan: TradingPlanConfig,
     now: Date = new Date(),
 ): null | string {
-    const hhmm = new Intl.DateTimeFormat('en-GB', {
-        hour: '2-digit',
-        hour12: false,
-        minute: '2-digit',
-        timeZone: PLAN_TIMEZONE,
-    }).format(now);
+    const hhmm = planClock(now);
 
     for (const window of plan.windows) {
         if (hhmm >= window.start && hhmm <= window.end) return window.id;
