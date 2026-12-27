@@ -31,7 +31,10 @@ import {
     shortPaymentReference,
 } from '~/lib/accounting/core/BookingReference';
 import { IsoDate } from '~/lib/accounting/core/date';
-import { ExplainedError } from '~/lib/accounting/core/ExplainedError';
+import {
+    ExplainedError,
+    UnforeseenError,
+} from '~/lib/accounting/core/ExplainedError';
 import {
     type LedgerMovement,
     LedgerMovementCategory,
@@ -112,7 +115,7 @@ interface SharedSession {
     readonly session: Promise<EBoekhoudenSession>;
 }
 
-class DuplicateMutationPageError extends ExplainedError {
+class DuplicateMutationPageError extends UnforeseenError {
     constructor() {
         super(errorText('accounting.duplicateMutationPages'));
     }

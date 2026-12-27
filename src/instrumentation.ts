@@ -1,5 +1,7 @@
 import type { Instrumentation } from 'next';
 
+import { hideFiguresAt } from '~/lib/observability/figures';
+
 export const onRequestError: Instrumentation.onRequestError = async (
     ...failure
 ) => {
@@ -9,6 +11,8 @@ export const onRequestError: Instrumentation.onRequestError = async (
     ) {
         return;
     }
+    const [error, , { routePath }] = failure;
+    hideFiguresAt(error, routePath);
     const { reportRequestError } =
         await import('~/lib/observability/server-sentry');
     await reportRequestError(...failure);

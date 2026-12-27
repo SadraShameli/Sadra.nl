@@ -11,7 +11,7 @@ import { reportToSentry } from '~/lib/observability/serverReports';
 type AuthLogger = NonNullable<BetterAuthOptions['logger']>;
 type AuthLogLevel = Parameters<NonNullable<AuthLogger['log']>>[0];
 
-const FIRST_SERVER_ERROR = 500;
+const SERVER_FAULT = 500;
 const STALE_STATE = /^state_(?!generation)/u;
 
 function describedDetail(detail: unknown): unknown {
@@ -27,7 +27,7 @@ function isExpected(error: Error): boolean {
 }
 
 function isRefusal(error: unknown): boolean {
-    return isAPIError(error) && error.statusCode < FIRST_SERVER_ERROR;
+    return isAPIError(error) && error.statusCode !== SERVER_FAULT;
 }
 
 function write(level: AuthLogLevel, message: string, details: Fields): void {

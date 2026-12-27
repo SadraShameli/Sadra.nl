@@ -9,7 +9,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
 import { GET as askTrpc } from '~/app/(app)/api/trpc/[trpc]/route';
-import { TimedOutError } from '~/lib/accounting/core/ExplainedError';
+import {
+    TimedOutError,
+    UnforeseenError,
+} from '~/lib/accounting/core/ExplainedError';
 import { RateLimitError } from '~/lib/accounting/core/provider-error';
 import { tellFailure } from '~/lib/accounting/core/tellFailure';
 import { closeSession } from '~/lib/accounting/providers/closeSession';
@@ -19,6 +22,7 @@ import { PAGE_OWNER_HEADER } from '~/lib/auth/pageOwner';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { logger } from '~/lib/observability/logger';
 import { holdsData } from '~/lib/observability/scrub';
+import { readForAll } from '~/server/api/readForAll';
 import { restErrorResponse } from '~/server/api/restRequest';
 import { prefetch } from '~/trpc/server';
 
@@ -28,6 +32,7 @@ const SOURCE = path.join(process.cwd(), 'src');
 const ONLY_LOGS = /\b(?:console|logger)\.(?:error|fatal|warn)\(/u;
 const SAYS_NOTHING = /\bcatch(?:\s*\(\w+\))?\s*\{\s*\}/u;
 const READS_DATABASE = "from '~/server/db'";
+const IGNORES_THE_ERROR = /\bcatch\s*\{/u;
 const ON_SERVER = /^(?:lib|server|trpc)\//u;
 const BROWSER_CANNOT_PLAY_OR_DRAW = [
     'app/[locale]/(app)/_components/Recording/RecordingPlayer.tsx',
@@ -40,6 +45,21 @@ const BROWSER_CANNOT_PLAY_OR_DRAW = [
 const EXPECTED_ANSWERS = [
     'lib/accounting/core/tellFailure.ts',
     'server/api/routers/iot/reading.ts',
+];
+const HAVE_ANOTHER_ANSWER = [
+    'lib/accounting/core/api-client.ts',
+    'lib/accounting/core/money.ts',
+    'lib/accounting/providers/eboekhouden/errors.ts',
+    'lib/accounting/providers/moneybird/errors.ts',
+    'lib/auth/askAuth.ts',
+    'lib/auth/lastPerson.ts',
+    'lib/auth/useSessionCheck.ts',
+    'lib/browserStorage.ts',
+    'lib/i18n/sectionCatalog.ts',
+    'lib/lazyResolver.ts',
+    'lib/observability/tunnel.ts',
+    'lib/prop-accounts/core/IsoDate.ts',
+    'server/email/lettermint.ts',
 ];
 const COMMAND_LINE = [
     'server/db/migrate.ts',
@@ -129,6 +149,7 @@ beforeEach(() => {
     vi.spyOn(logger, 'error').mockImplementation(errorLine);
     vi.spyOn(logger, 'warn').mockReturnValue(undefined);
     getSession.mockReset().mockResolvedValue(null);
+    forNobody.mockClear();
     nameVisitor.mockReset();
     reportCaught.mockReset();
 });
@@ -203,6 +224,10 @@ describe('an error that our own code answers still reaches Sentry, once', () => 
         ['a fault of our own', broken],
         ['a provider that is down', new MoneybirdApiError(503, 'gone')],
         ['no answer in time', new TimedOutError(errorText('trpc.internal'))],
+        [
+            'an answer that makes no sense',
+            new UnforeseenError(errorText('accounting.duplicateMutationPages')),
+        ],
     ])('when a step of an import fails: %s', async (_name, error) => {
         tellFailure(error, 'fetch');
         expect(await reported()).toEqual([[error, 'accounting.fetch']]);
@@ -226,6 +251,32 @@ describe('an error that our own code answers still reaches Sentry, once', () => 
     ])('when the login library names it %s', async (_name, log) => {
         log();
         expect(await reported()).toEqual([[broken, 'auth']]);
+    });
+
+    it('when a cache cannot be filled, with what broke and naming nobody', async () => {
+        const cause = new Error('Failed query');
+        const reads = [
+            () =>
+                Promise.reject(
+                    new TRPCError({ cause, code: 'INTERNAL_SERVER_ERROR' }),
+                ),
+            () => Promise.reject(new TRPCError({ code: 'NOT_FOUND' })),
+            () =>
+                Promise.reject(
+                    new TRPCError({
+                        cause: Object.assign(new Error('omitted'), {
+                            digest: '4521',
+                        }),
+                        code: 'INTERNAL_SERVER_ERROR',
+                    }),
+                ),
+        ];
+        for (const read of reads) {
+            await expect(readForAll('cache', read)).rejects.toThrow();
+        }
+
+        expect(await reported()).toEqual([[cause, 'cache']]);
+        expect(forNobody).toHaveBeenCalledTimes(reads.length);
     });
 
     it('when a connection to the database is lost', async () => {
@@ -272,6 +323,7 @@ describe('an expected answer is no error', () => {
             'a login that is refused',
             () => {
                 logApiError(new APIError('UNAUTHORIZED'));
+                logApiError(new APIError('SERVICE_UNAVAILABLE'));
                 authLogger.log(
                     'error',
                     'INVALID_CALLBACK_REQUEST',
@@ -327,12 +379,17 @@ describe('the code', () => {
     });
 
     it('names nobody while it reads the database for everybody', () => {
-        const shared = filesWith(/'use cache'/u).filter((file) =>
-            textOf(file).includes(READS_DATABASE),
-        );
-        expect(shared.length).toBeGreaterThan(2);
+        const reads = filesWith(/'use cache'/u)
+            .filter((file) => textOf(file).includes(READS_DATABASE))
+            .flatMap((file) =>
+                textOf(file)
+                    .split("'use cache';")
+                    .slice(1)
+                    .map((rest) => rest.slice(0, rest.indexOf('\n}\n'))),
+            );
+        expect(reads.length).toBeGreaterThan(10);
         expect(
-            shared.filter((file) => !textOf(file).includes('asNobody(')),
+            reads.filter((read) => !read.includes('readForAll(')),
         ).toEqual([]);
     });
 
@@ -340,5 +397,8 @@ describe('the code', () => {
         expect(
             filesWith(SAYS_NOTHING).filter((file) => ON_SERVER.test(file)),
         ).toEqual([]);
+        expect(
+            filesWith(IGNORES_THE_ERROR).filter((file) => ON_SERVER.test(file)),
+        ).toEqual(HAVE_ANOTHER_ANSWER.toSorted());
     });
 });

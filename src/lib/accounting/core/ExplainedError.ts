@@ -23,7 +23,14 @@ export class ExplainedError extends Error {
     }
 }
 
-export class TimedOutError extends ExplainedError {
+export class UnforeseenError extends ExplainedError {
+    constructor(detail: string) {
+        super(detail);
+        this.name = 'UnforeseenError';
+    }
+}
+
+export class TimedOutError extends UnforeseenError {
     constructor(detail: string) {
         super(detail);
         this.name = 'TimedOutError';

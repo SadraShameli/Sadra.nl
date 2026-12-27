@@ -126,11 +126,11 @@ async function explained<T>(read: () => Promise<T>): Promise<T> {
         return await read();
     } catch (error) {
         if (!(error instanceof ExplainedError)) throw error;
+        const isExpected = isExpectedAnswer(error);
+        if (isExpected) tellFailure(error, 'read');
         throw new TRPCError({
             cause: error,
-            code: isExpectedAnswer(error)
-                ? 'BAD_GATEWAY'
-                : 'INTERNAL_SERVER_ERROR',
+            code: isExpected ? 'BAD_GATEWAY' : 'INTERNAL_SERVER_ERROR',
             message: error.detail,
         });
     }

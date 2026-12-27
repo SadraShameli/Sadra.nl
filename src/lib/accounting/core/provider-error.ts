@@ -2,7 +2,7 @@ import { errorText } from '~/lib/i18n/ErrorText';
 import { withoutSecrets } from '~/lib/observability/Redaction';
 
 import { FIRST_SERVER_ERROR, REQUEST_TIMEOUT } from './answerText';
-import { ExplainedError, TimedOutError } from './ExplainedError';
+import { ExplainedError, UnforeseenError } from './ExplainedError';
 
 const FIRST_CLIENT_ERROR = 400;
 export const TOO_MANY_REQUESTS = 429;
@@ -43,7 +43,10 @@ export class RateLimitError extends AccountingProviderError {
 }
 
 export function isExpectedAnswer(error: unknown): boolean {
-    if (!(error instanceof ExplainedError) || error instanceof TimedOutError) {
+    if (
+        !(error instanceof ExplainedError) ||
+        error instanceof UnforeseenError
+    ) {
         return false;
     }
     return (

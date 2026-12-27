@@ -1,7 +1,12 @@
 import path from 'node:path';
 import { expect, it, vi } from 'vitest';
 
+const withSentryConfig = vi.hoisted(() =>
+    vi.fn((config: object, _options: object) => config),
+);
+
 vi.mock('~/environment', () => ({}));
+vi.mock('@sentry/nextjs/config', () => ({ withSentryConfig }));
 
 it('isolates PostCSS from source loaders during Turbopack builds', async () => {
     const { default: config } = await import('../../next.config.js');
@@ -10,17 +15,31 @@ it('isolates PostCSS from source loaders during Turbopack builds', async () => {
     );
 });
 
-it('builds nothing of Sentry into a site without an address to report to', async () => {
-    vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', undefined);
-    vi.resetModules();
-    try {
-        const { default: config } = await import('../../next.config.js');
-        expect(config.env).toEqual({ NEXT_PUBLIC_SENTRY_DSN: '' });
-    } finally {
-        vi.unstubAllEnvs();
+it.each([
+    ['', 0],
+    ['https://invented@errors.example.test/1', 1],
+])(
+    'lets Sentry change the build only with an address to report to: %j',
+    async (dsn, times) => {
+        vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', dsn);
         vi.resetModules();
-    }
-});
+        withSentryConfig.mockClear();
+        try {
+            const { default: config } = await import('../../next.config.js');
+            expect(config.env).toEqual({ NEXT_PUBLIC_SENTRY_DSN: dsn });
+            expect(withSentryConfig).toHaveBeenCalledTimes(times);
+            for (const [, options] of withSentryConfig.mock.calls) {
+                expect(options).toMatchObject({
+                    release: { inject: false },
+                    sourcemaps: { delete: true },
+                });
+            }
+        } finally {
+            vi.unstubAllEnvs();
+            vi.resetModules();
+        }
+    },
+);
 
 it('never sends the query of a page address as referrer', async () => {
     const { default: config } = await import('../../next.config.js');

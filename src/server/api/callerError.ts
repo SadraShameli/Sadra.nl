@@ -8,7 +8,6 @@ import { validationMessage } from '~/lib/validationMessage';
 
 const FAULT_CODES: ReadonlySet<TRPCError['code']> = new Set([
     'INTERNAL_SERVER_ERROR',
-    'PARSE_ERROR',
     'TIMEOUT',
 ]);
 
@@ -27,8 +26,9 @@ export function callerMessageOf(
         : translate(error.message);
 }
 
-export function isFault({ code }: TRPCError): boolean {
-    return FAULT_CODES.has(code);
+export function isFault({ cause, code }: TRPCError): boolean {
+    const isTold = cause !== undefined && 'digest' in cause;
+    return FAULT_CODES.has(code) && !isTold;
 }
 
 export function isStorageFailure(error: TRPCError): boolean {

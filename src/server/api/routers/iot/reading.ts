@@ -26,8 +26,8 @@ import { LoudnessAlertEmail, ReadingCreatedEmail } from '~/lib/email';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { scheduleFanOut } from '~/lib/notify';
 import { logger } from '~/lib/observability/logger';
-import { asNobody } from '~/lib/observability/serverReports';
 import { DEVICE_MISMATCH_MESSAGE } from '~/server/api/deviceAuthentication';
+import { readForAll } from '~/server/api/readForAll';
 import {
     adminProcedure,
     type ContextType,
@@ -368,7 +368,7 @@ async function readFirstView(input: ReadingsQuery) {
     'use cache';
     cacheLife({ expire: 5 * 60, revalidate: 60, stale: 30 });
     cacheTag(IotCacheTag.Readings, IotCacheTag.Registry);
-    return asNobody(() => readSeries(input, { db }));
+    return readForAll('iot.cache', () => readSeries(input, { db }));
 }
 
 async function readSeries(

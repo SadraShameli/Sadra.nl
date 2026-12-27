@@ -31,7 +31,10 @@ import type {
 } from '~/lib/accounting/runs/types';
 import type { ImportRecord } from '~/lib/accounting/runs/unreadImport';
 
-import { ExplainedError } from '~/lib/accounting/core/ExplainedError';
+import {
+    ExplainedError,
+    UnforeseenError,
+} from '~/lib/accounting/core/ExplainedError';
 import { CredentialId, RunId, UserId } from '~/lib/accounting/core/ids';
 import {
     bookingLock,
@@ -155,7 +158,7 @@ export class AccountingRunRepo {
             })
             .returning({ id: accountingRun.id });
         if (!row) {
-            throw new ExplainedError(errorText('accounting.runNotCreated'));
+            throw new UnforeseenError(errorText('accounting.runNotCreated'));
         }
         return RunId(row.id);
     }

@@ -1,5 +1,7 @@
 import { expect, it, vi } from 'vitest';
 
+import { cleanAddress } from '~/lib/observability/scrub';
+import { routes } from '~/lib/site/routes';
 import { liftingExerciseRouter } from '~/server/api/routers/lifting/exercise';
 import { createCallerFactory } from '~/server/api/trpc';
 
@@ -43,16 +45,19 @@ function callerWith(slugs: readonly string[]) {
 it('gives an own exercise another address than the library exercise with that name', async () => {
     const { caller, written } = callerWith([
         'barbell-bench-press',
-        'barbell-bench-press-2',
+        'barbell-bench-press-1',
     ]);
     await caller.createCustom(EXERCISE);
-    expect(written().params).toContain('barbell-bench-press-3');
+    expect(written().params).toContain('barbell-bench-press-2');
 });
 
-it('keeps the plain address when it is free', async () => {
+it('gives an own exercise an address that stays out of the reports', async () => {
     const { caller, written } = callerWith([]);
     await caller.createCustom(EXERCISE);
-    expect(written().params).toContain('barbell-bench-press');
+    expect(written().params).toContain('barbell-bench-press-1');
+    expect(
+        cleanAddress(routes.lifting.exercise('barbell-bench-press-1')),
+    ).toBe('/profile/lifting/exercises/*');
 });
 
 it('does not wipe the fields an edit leaves out', async () => {

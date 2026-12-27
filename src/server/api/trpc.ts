@@ -9,6 +9,7 @@ import { errorText, isErrorText } from '~/lib/i18n/ErrorText';
 import { errorTextIn } from '~/lib/i18n/errorTextIn';
 import { DEFAULT_LOCALE } from '~/lib/i18n/Locale';
 import { localeFromHeaders } from '~/lib/i18n/requestLocale';
+import { mayRepeatFigures } from '~/lib/observability/figures';
 import { withoutSecrets } from '~/lib/observability/Redaction';
 import { isPropRejectionSource } from '~/lib/schemas/propAccountOutputs';
 import {
@@ -77,7 +78,11 @@ export const createTRPCRouter = t.router;
 
 const withoutOwnWords = t.middleware(async ({ next, path }) => {
     const result = await next();
-    if (!result.ok && isErrorText(result.error.message)) {
+    if (
+        !result.ok &&
+        (isErrorText(result.error.message) ||
+            mayRepeatFigures(result.error.cause))
+    ) {
         Object.assign(result.error, { detail: path });
     }
     return result;

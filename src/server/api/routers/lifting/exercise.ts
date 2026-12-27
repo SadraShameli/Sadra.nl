@@ -39,8 +39,7 @@ async function freeSlug(
             ),
         );
     const taken = new Set(similar.map(({ slug }) => slug));
-    if (!taken.has(wanted)) return wanted;
-    let copy = 2;
+    let copy = 1;
     while (taken.has(`${wanted}-${String(copy)}`)) copy += 1;
     return `${wanted}-${String(copy)}`;
 }

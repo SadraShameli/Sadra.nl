@@ -3,7 +3,7 @@ import { and, asc, eq, isNull } from 'drizzle-orm';
 import { cacheLife } from 'next/cache';
 import { connection } from 'next/server';
 
-import { asNobody } from '~/lib/observability/serverReports';
+import { readForAll } from '~/server/api/readForAll';
 import {
     db,
     liftingExercise,
@@ -48,7 +48,7 @@ export async function loadOfficialPrograms(): Promise<ProgramRow[]> {
 async function cachedOfficialExercises(): Promise<OfficialExerciseCatalog> {
     'use cache';
     cacheLife('days');
-    const [rows, aliasRows] = await asNobody(() =>
+    const [rows, aliasRows] = await readForAll('lifting.cache', () =>
         retryOnPoolConnectionTimeout(() =>
             Promise.all([
                 db
@@ -81,7 +81,7 @@ async function cachedOfficialExercises(): Promise<OfficialExerciseCatalog> {
 async function cachedOfficialPrograms(): Promise<ProgramRow[]> {
     'use cache';
     cacheLife('days');
-    return asNobody(() =>
+    return readForAll('lifting.cache', () =>
         retryOnPoolConnectionTimeout(() =>
             db
                 .select()
