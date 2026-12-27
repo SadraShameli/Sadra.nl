@@ -20,6 +20,7 @@ export function useSessionCheck(
         let isChecking = false;
         let isLeaving = false;
         let cover: number | undefined;
+        let givingUp: number | undefined;
         const uncover = () => {
             window.clearTimeout(cover);
             if (!isLeaving) document.body.style.removeProperty('visibility');
@@ -31,7 +32,7 @@ export function useSessionCheck(
         const check = async () => {
             if (isChecking || document.visibilityState !== 'visible') return;
             isChecking = true;
-            const givingUp = window.setTimeout(release, GIVE_UP_AFTER_MS);
+            givingUp = window.setTimeout(release, GIVE_UP_AFTER_MS);
             const currentUserId = await readUserId();
             window.clearTimeout(givingUp);
             if (signal.aborted && isPrivate) return;
@@ -43,7 +44,7 @@ export function useSessionCheck(
                 isLeaving = true;
                 document.body.style.visibility = 'hidden';
                 leaveWithoutAsking();
-            } else release();
+            } else uncover();
             window.location.reload();
         };
         const checkNow = () => {
@@ -73,6 +74,7 @@ export function useSessionCheck(
         );
         return () => {
             lifetime.abort();
+            window.clearTimeout(givingUp);
             uncover();
         };
     }, [isPrivate, refreshAt, userId]);

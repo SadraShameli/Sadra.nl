@@ -86,7 +86,7 @@ describe('the session check of a private page', () => {
     });
 
     it('shows the page again when no answer ever comes, and asks anew', async () => {
-        getSession.mockImplementation(() => new Promise(() => {}));
+        getSession.mockImplementation(() => new Promise(vi.fn()));
         window.dispatchEvent(new PopStateEvent('popstate'));
         await pass(SLOW_MS);
         expect(isCovered()).toBe(true);
@@ -116,6 +116,9 @@ describe('the session check of a private page', () => {
         expect(isCovered()).toBe(false);
         window.dispatchEvent(new Event('beforeunload'));
         expect(ask).toHaveBeenCalledOnce();
+        document.dispatchEvent(new Event('visibilitychange'));
+        await pass(SLOW_MS);
+        expect(reload).toHaveBeenCalledOnce();
     });
 
     it.each([
