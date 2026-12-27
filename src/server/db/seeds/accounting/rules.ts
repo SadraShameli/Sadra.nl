@@ -258,6 +258,7 @@ const RULES: SeedRule[] = [
 ];
 
 export const accountingRulesSeed: Seed = {
+    isForLive: true,
     name: 'accounting:rules',
 
     async run(): Promise<void> {

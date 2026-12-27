@@ -433,6 +433,7 @@ const TRADING_FLAGS = Object.keys({
 });
 const LADDER_FLAGS = new Set(Object.keys(ladderArguments));
 const DROPPED_FLAGS = TRADING_FLAGS.filter((flag) => !LADDER_FLAGS.has(flag));
+const DROPPED_SWITCHES = new Set(['early-withdrawal', 'funded-reset']);
 const KEPT_FLAGS = TRADING_FLAGS.filter((flag) => LADDER_FLAGS.has(flag));
 
 function isAdvertised(usage: string, flag: string): boolean {
@@ -547,13 +548,15 @@ describe('prop ladder says which trading flags it does not support (WP46c, N-78 
     it.each([...DROPPED_FLAGS, 'live-transfer-hazard'])(
         'answers --%s with its own reason, not as an unknown flag (PT-73)',
         async (flag) => {
+            const given = DROPPED_SWITCHES.has(flag)
+                ? [`--${flag}`]
+                : [`--${flag}`, '1'];
             await expect(
-                findFlagFault(['ladder', `--${flag}`, '1'], propGroup, 'prop'),
+                findFlagFault(['ladder', ...given], propGroup, 'prop'),
             ).resolves.toBeNull();
             const { exitCode, output } = await capturedLadder([
                 ...smallRun,
-                `--${flag}`,
-                '1',
+                ...given,
             ]);
             expect(exitCode).toBe(1);
             expect(output).toContain(

@@ -5,6 +5,7 @@ import { loadResumeSeedDocuments } from '~/server/db/seeds/resume/ResumeSeedDocu
 import { seedForRootOwners } from '~/server/db/seeds/resume/rootOwners';
 
 export const cvsSeed: Seed = {
+    isForLive: true,
     name: 'resume:cvs',
 
     async run(): Promise<void> {

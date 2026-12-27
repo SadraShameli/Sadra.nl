@@ -5,6 +5,7 @@ import { loadResumeSeedDocuments } from '~/server/db/seeds/resume/ResumeSeedDocu
 import { seedForRootOwners } from '~/server/db/seeds/resume/rootOwners';
 
 export const coverLettersSeed: Seed = {
+    isForLive: true,
     name: 'resume:cover-letters',
 
     async run(): Promise<void> {

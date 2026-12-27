@@ -109,8 +109,8 @@ line.
 - **Deletes and updates always carry a `where` clause** for `db`/`ctx.db`.
 - **New accounting rules/booking logic are DB-editable seed data**, added to
   `src/server/db/seeds/accounting/rules.ts` and applied via
-  `bun run db:seed accounting:rules`, with `--remote` when the database is not
-  on this computer
+  `bun run db:seed accounting:rules`, on the live database with `--live`, which
+  only takes seeds that say `isForLive: true`
   — never a one-off raw SQL/DB script.
 - **Schema changes go through `drizzle-kit`**: `bun run db:generate` then
   `bun run db:migrate` / `db:push`, never a hand-edited migration or a direct

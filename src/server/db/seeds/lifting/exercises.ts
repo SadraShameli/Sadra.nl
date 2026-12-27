@@ -595,6 +595,7 @@ const EXERCISES: readonly SeedExercise[] = [
 ];
 
 export const exercisesSeed: Seed = {
+    isForLive: true,
     name: 'lifting:exercises',
 
     async run(): Promise<void> {

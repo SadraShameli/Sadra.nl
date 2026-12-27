@@ -12,6 +12,11 @@ const group = seedGroup({
         }
         return url;
     },
+    isLive: async () => {
+        const { db } = await import('~/server/db');
+        const { hasSiteRole } = await import('~/server/db/siteRole');
+        return hasSiteRole(db);
+    },
     load: async () => {
         const { SEEDS } = await import('~/server/db/seeds');
         return SEEDS;

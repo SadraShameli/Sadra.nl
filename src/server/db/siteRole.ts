@@ -19,10 +19,7 @@ export async function grantSiteRole(
     password: string,
 ): Promise<void> {
     await database.transaction(async (transaction) => {
-        const { rows } = await transaction.execute(
-            sql`select 1 from pg_roles where rolname = ${SITE_ROLE}`,
-        );
-        const verb = rows.length === 0 ? 'create' : 'alter';
+        const verb = (await hasSiteRole(transaction)) ? 'alter' : 'create';
         const secret = pg.escapeLiteral(password);
         const statements = [
             `${verb} role ${SITE_ROLE} with ${LIMITS} password ${secret}`,
@@ -32,6 +29,15 @@ export async function grantSiteRole(
             await transaction.execute(sql.raw(statement));
         }
     });
+}
+
+export async function hasSiteRole(
+    database: Pick<NodePgDatabase, 'execute'>,
+): Promise<boolean> {
+    const { rows } = await database.execute(
+        sql`select 1 from pg_roles where rolname = ${SITE_ROLE}`,
+    );
+    return rows.length > 0;
 }
 
 export function siteRolePassword(raw: string | undefined): null | string {

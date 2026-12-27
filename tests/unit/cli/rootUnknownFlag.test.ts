@@ -1,4 +1,4 @@
-import type { ArgsDef, CommandDef, Resolvable } from 'citty';
+import type { ArgDef, ArgsDef, CommandDef, Resolvable } from 'citty';
 
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -15,6 +15,27 @@ interface Leaf {
 
 const COLD_IMPORT_TIMEOUT_MS = 10_000;
 const leaves: Leaf[] = [];
+
+function exampleOf(name: string, def: ArgDef): string[] {
+    switch (def.type) {
+        case 'boolean': {
+            return [`--${name}`, `--no-${name}`];
+        }
+        case 'enum': {
+            return (def.options ?? []).flatMap((option) => [
+                `--${name}`,
+                option,
+            ]);
+        }
+        case 'positional': {
+            return ['word'];
+        }
+        case 'string':
+        case undefined: {
+            return [`--${name}`, '-5', `--${name}=1`];
+        }
+    }
+}
 
 function faultIn(line: string): Promise<null | string> {
     return findFlagFault(line.split(' '), main, 'cli');
@@ -80,24 +101,26 @@ describe('the commands of the site (N-78)', () => {
         ]);
     });
 
-    it('take each flag of their own: below zero, twice, and with --no-', async () => {
+    it('take each flag of their own: every choice, below zero, twice, and a switch with --no-', async () => {
         for (const { flags, words } of leaves) {
-            for (const [name, { type }] of Object.entries(flags)) {
-                if (type === 'positional') continue;
-                const value = type === 'boolean' ? [] : ['-5'];
-                const line = [
-                    ...words,
-                    `--${name}`,
-                    ...value,
-                    `--${name}=1`,
-                    `--no-${name}`,
-                ];
-                await expect(
-                    findFlagFault(line, main, 'cli'),
-                    line.join(' '),
-                ).resolves.toBeNull();
-            }
+            const given = Object.entries(flags).flatMap(([name, def]) =>
+                exampleOf(name, def),
+            );
+            await expect(
+                findFlagFault([...words, ...given], main, 'cli'),
+                words.join(' '),
+            ).resolves.toBeNull();
         }
+    });
+
+    it('take no more loose words than they have places', async () => {
+        const open: string[] = [];
+        for (const { words } of leaves) {
+            const line = [...words, 'one', 'two'];
+            const fault = await findFlagFault(line, main, 'cli');
+            if (fault === null) open.push(words.join(' '));
+        }
+        expect(open).toEqual(['seed run']);
     });
 
     it('refuse a flag they do not have', async () => {
@@ -112,10 +135,18 @@ describe('the commands of the site (N-78)', () => {
     });
 
     it.each([
-        ['prop sim --trals 100', 'Unknown flag --trals '],
+        ['prop sim --trals 100', 'Did you mean --trials?'],
         ['prop sim -trials 100', 'Unknown flag -t '],
-        ['prop sim --stop_points 4', 'Unknown flag --stop_points '],
+        ['prop sim --stop_points 4', 'Did you mean --stop-points?'],
         ['prop sim --trials 5 --version', 'Unknown flag --version '],
+        ['prop sim --version', 'Unknown flag --version '],
+        ['seed run -v', 'Unknown flag -v '],
+        ['seed run --remote', 'Unknown flag --remote '],
+        ['prop sim --trials', '--trials needs a value.'],
+        ['prop sim --no-trials', '--no-trials needs a value.'],
+        ['prop sim --stop-points 10 20', 'takes no loose words'],
+        ['prop advise --json=false', '--json is a switch'],
+        ['prop sim --instrument XX', '--instrument takes one of these: '],
         ['prop optimize dp --no-bogus', 'Unknown flag --no-bogus '],
         ['--bogus prop sim', 'after "cli <command>"'],
         ['prop --bogus', 'after "cli prop <command>"'],

@@ -45,6 +45,18 @@ describe('the seeds of the site', () => {
         ]);
     });
 
+    it('reach the live site only with what it needs, never with samples', () => {
+        const live = SEEDS.filter(({ isForLive }) => isForLive === true);
+
+        expect(live.map(({ name }) => name)).toEqual([
+            'lifting:exercises',
+            'lifting:programs',
+            'resume:cover-letters',
+            'resume:cvs',
+            'accounting:rules',
+        ]);
+    });
+
     it('run the booking rules alone by their name', () => {
         expect(namesOf('accounting:rules')).toEqual(['accounting:rules']);
     });

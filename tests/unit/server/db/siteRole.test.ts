@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
     grantSiteRole,
+    hasSiteRole,
     SITE_ROLE,
     siteRolePassword,
 } from '~/server/db/siteRole';
@@ -67,6 +68,14 @@ describe('grantSiteRole', () => {
             TransactionStep.Begin,
             TransactionStep.Rollback,
         ]);
+    });
+});
+
+describe('hasSiteRole', () => {
+    it.each([true, false])('answers %s as the server does', async (isKnown) => {
+        const { database } = createDatabase(isKnown);
+
+        await expect(hasSiteRole(database as never)).resolves.toBe(isKnown);
     });
 });
 

@@ -7,6 +7,7 @@ import { db } from '~/server/db';
 import { liftingProgram } from '~/server/db/schemas/lifting';
 
 export const programsSeed: Seed = {
+    isForLive: true,
     name: 'lifting:programs',
 
     async run(): Promise<void> {
