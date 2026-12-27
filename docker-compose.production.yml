@@ -13,18 +13,8 @@ x-service-defaults: &service-defaults
 
 x-app: &app
     <<: *service-defaults
-    build:
-        context: .
-        args:
-            AUTH_GITHUB_ID: ${AUTH_GITHUB_ID:-}
-            AUTH_GOOGLE_ID: ${AUTH_GOOGLE_ID:-}
-            NEXT_PUBLIC_SENTRY_DSN: ${SENTRY_DSN:-}
-            NEXT_PUBLIC_SERVER_URL: https://${SITE_HOST:?set the public host name, such as example.org}
-            SENTRY_ORG: ${SENTRY_ORG:-}
-            SENTRY_PROJECT: ${SENTRY_PROJECT:-}
-        secrets:
-            - SENTRY_AUTH_TOKEN
     image: localhost/sadra-nl/web:current
+    pull_policy: never
     init: true
     read_only: true
     cap_drop:
@@ -33,6 +23,17 @@ x-app: &app
 services:
     migrate:
         <<: *app
+        build:
+            context: .
+            args:
+                AUTH_GITHUB_ID: ${AUTH_GITHUB_ID:-}
+                AUTH_GOOGLE_ID: ${AUTH_GOOGLE_ID:-}
+                NEXT_PUBLIC_SENTRY_DSN: ${SENTRY_DSN:-}
+                NEXT_PUBLIC_SERVER_URL: https://${SITE_HOST:?set the public host name, such as example.org}
+                SENTRY_ORG: ${SENTRY_ORG:-}
+                SENTRY_PROJECT: ${SENTRY_PROJECT:-}
+            secrets:
+                - SENTRY_AUTH_TOKEN
         command: ['bun', 'migrate.js']
         environment:
             DATABASE_FOLDER: /database
@@ -70,7 +71,6 @@ services:
             LOG_LEVEL: ${LOG_LEVEL:-info}
             NEXT_PUBLIC_SENTRY_DSN: ${SENTRY_DSN:-}
             NEXT_PUBLIC_SERVER_URL: https://${SITE_HOST:?set the public host name, such as example.org}
-            RESEND_API_KEY: ${RESEND_API_KEY:?set the Resend key}
             SENTRY_DSN: ${SENTRY_DSN:-}
         tmpfs:
             - /tmp:size=64m
