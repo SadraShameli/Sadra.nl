@@ -1,7 +1,6 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
 
 import type { AppRoute } from '~/lib/i18n/AppRoute';
 
@@ -16,6 +15,7 @@ import {
     toolsByGroup,
 } from './toolCatalog';
 import { toolNavPage } from './toolNavItems';
+import { useReadOnShow } from './useReadOnShow';
 
 export function hubCardHref(entry: ToolCatalogEntry, query = ''): AppRoute {
     return subnavHref(toolNavPage(entry, query), '');
@@ -24,12 +24,7 @@ export function hubCardHref(entry: ToolCatalogEntry, query = ''): AppRoute {
 export function HubToolCards() {
     const t = useTranslations('navigation');
     const pagesT = useTranslations('propToolPages');
-    const [lastQuery, setLastQuery] = useState<null | string>(null);
-
-    useEffect(() => {
-        setLastQuery(readLastToolQuery());
-    }, []);
-
+    const lastQuery = useReadOnShow(readLastToolQuery);
     const groups = toolsByGroup(LINKED_TOOL_CATALOG);
 
     return groups.map(({ group, labelKey, tools }) => (

@@ -2,7 +2,9 @@
 
 import type { z } from 'zod';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+
+import { useReadOnShow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useReadOnShow';
 
 import {
     type LastFigures,
@@ -12,9 +14,10 @@ import {
 
 const MS_PER_SECOND = 1000;
 
-interface KnownFigures<T> {
+interface NewFigures<T> {
     readonly entry: LastFigures<T>;
     readonly key: string;
+    readonly stored: LastFigures<T> | null;
 }
 
 export function useLastFigures<T>({
@@ -26,14 +29,13 @@ export function useLastFigures<T>({
     readonly key: null | string;
     readonly schema: z.ZodType<T>;
 }): LastFigures<T> | null {
-    const [known, setKnown] = useState<KnownFigures<T> | null>(null);
+    const readStored = useCallback(
+        () => (key === null ? null : readLastFigures(schema, key)),
+        [key, schema],
+    );
+    const stored = useReadOnShow(readStored);
+    const [latest, setLatest] = useState<NewFigures<T> | null>(null);
     const startedAt = useRef<null | { at: number; key: string }>(null);
-
-    useEffect(() => {
-        if (key === null) return;
-        const entry = readLastFigures(schema, key);
-        if (entry !== null) setKnown({ entry, key });
-    }, [key, schema]);
 
     useEffect(() => {
         if (key === null) return;
@@ -53,8 +55,10 @@ export function useLastFigures<T>({
             seconds: (now - started.at) / MS_PER_SECOND,
         };
         writeLastFigures(key, entry);
-        setKnown({ entry, key });
-    }, [current, key]);
+        setLatest({ entry, key, stored });
+    }, [current, key, stored]);
 
-    return known !== null && known.key === key ? known.entry : null;
+    return latest !== null && latest.key === key && latest.stored === stored
+        ? latest.entry
+        : stored;
 }

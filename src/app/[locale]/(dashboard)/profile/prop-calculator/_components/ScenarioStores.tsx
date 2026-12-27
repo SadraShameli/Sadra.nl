@@ -59,10 +59,13 @@ import {
     persistScenarios,
     type SavedScenarioRecord,
 } from './urlState';
+import { useReadOnShow } from './useReadOnShow';
 
 const savedScenarioFormSchema = z.object({
     name: formNameSchema(MAX_SCENARIO_NAME_LENGTH),
 });
+
+const NO_SCENARIOS: readonly SavedScenarioRecord[] = [];
 
 const SCENARIO_SKELETON_ROWS = ['first', 'second', 'third'] as const;
 
@@ -70,6 +73,11 @@ const scenarioImportRuns = new ScenarioImportRuns();
 
 const subscribeToImportRuns = (listener: () => void) =>
     scenarioImportRuns.subscribe(listener);
+
+interface ChangedScenarios {
+    from: null | readonly SavedScenarioRecord[];
+    scenarios: readonly SavedScenarioRecord[];
+}
 
 interface ClearAllButtonProperties {
     busy: boolean;
@@ -311,11 +319,17 @@ function isTakenByOtherTool(
 
 function LocalScenarios({ onLoad, query, tool }: ScenarioStoreProperties) {
     const t = useTranslations('propTools.savedScenarios');
-    const [scenarios, setScenarios] = useState<SavedScenarioRecord[]>([]);
+    const stored = useReadOnShow(loadScenarios);
+    const [changed, setChanged] = useState<ChangedScenarios | null>(null);
+    const scenarios =
+        changed !== null && changed.from === stored
+            ? changed.scenarios
+            : (stored ?? NO_SCENARIOS);
 
-    useEffect(() => {
-        setScenarios(loadScenarios());
-    }, []);
+    const change = (next: SavedScenarioRecord[]) => {
+        persistScenarios(next);
+        setChanged({ from: stored, scenarios: next });
+    };
 
     const handleSave = (name: string) => {
         if (isTakenByOtherTool(scenarios, name, tool)) {
@@ -326,8 +340,7 @@ function LocalScenarios({ onLoad, query, tool }: ScenarioStoreProperties) {
             ...filtered,
             { name, params: query, savedAt: Date.now() },
         ].toSorted((a, b) => b.savedAt - a.savedAt);
-        persistScenarios(next);
-        setScenarios(next);
+        change(next);
         return Promise.resolve(null);
     };
 
@@ -337,19 +350,15 @@ function LocalScenarios({ onLoad, query, tool }: ScenarioStoreProperties) {
                 ? { ...s, params: query, savedAt: Date.now() }
                 : s,
         );
-        persistScenarios(next);
-        setScenarios(next);
+        change(next);
     };
 
     const handleDelete = (record: SavedScenarioRecord) => {
-        const next = scenarios.filter((s) => s.name !== record.name);
-        persistScenarios(next);
-        setScenarios(next);
+        change(scenarios.filter((s) => s.name !== record.name));
     };
 
     const handleClearAll = () => {
-        persistScenarios([]);
-        setScenarios([]);
+        change([]);
     };
 
     return (

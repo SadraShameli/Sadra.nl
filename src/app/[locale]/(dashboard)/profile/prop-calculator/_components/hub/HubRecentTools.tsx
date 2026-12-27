@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 import type { ToolCatalogEntry } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
 
@@ -12,6 +12,7 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/hub/recentTools';
 import { hubCardHref } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/HubToolCards';
 import { readLastToolQuery } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/lastToolQuery';
+import { useReadOnShow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useReadOnShow';
 import { Link, usePathname } from '~/lib/i18n/navigation';
 
 interface RecentToolsState {
@@ -22,14 +23,7 @@ interface RecentToolsState {
 export function HubRecentTools() {
     const hub = useTranslations('propToolPages.hub');
     const t = useTranslations('navigation');
-    const [recent, setRecent] = useState<null | RecentToolsState>(null);
-
-    useEffect(() => {
-        setRecent({
-            lastQuery: readLastToolQuery(),
-            tools: recentToolLinks(readRecentTools()),
-        });
-    }, []);
+    const recent = useReadOnShow(readRecentToolsState);
 
     if (recent === null || recent.tools.length === 0) return null;
     return (
@@ -62,4 +56,11 @@ export function RecentToolRecorder() {
     }, [pathname]);
 
     return null;
+}
+
+function readRecentToolsState(): RecentToolsState {
+    return {
+        lastQuery: readLastToolQuery(),
+        tools: recentToolLinks(readRecentTools()),
+    };
 }
