@@ -28,7 +28,7 @@ function textOf(file: string): string {
 describe('the containers', () => {
     it('come from images that cannot change under their name', () => {
         const images = [dockerfile, local, production].flatMap(imagesOf);
-        expect(images).toHaveLength(5);
+        expect(images).toHaveLength(4);
         for (const image of images) expect(image).toMatch(PINNED);
     });
 

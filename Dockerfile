@@ -1,9 +1,6 @@
 ARG BUN_IMAGE=oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d
-ARG NODE_IMAGE=node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
 
-FROM ${BUN_IMAGE} AS bun
-
-FROM ${NODE_IMAGE} AS build
+FROM ${BUN_IMAGE} AS build
 WORKDIR /app
 ARG NEXT_PUBLIC_SERVER_URL
 ARG NEXT_PUBLIC_SENTRY_DSN
@@ -12,11 +9,9 @@ ARG AUTH_GOOGLE_ID
 ARG SENTRY_ORG
 ARG SENTRY_PROJECT
 ENV NEXT_TELEMETRY_DISABLED=1
-COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
-COPY --from=bun /usr/local/bin/bunx /usr/local/bin/bunx
 COPY package.json bun.lock bunfig.toml ./
 RUN --mount=type=cache,target=/root/.bun/install/cache \
-    bun install --frozen-lockfile --ignore-scripts
+    bun install --frozen-lockfile
 COPY . .
 RUN --mount=type=cache,id=sadra-nl-next,sharing=locked,target=/app/.next/cache \
     --mount=type=secret,id=SENTRY_AUTH_TOKEN,env=SENTRY_AUTH_TOKEN \
