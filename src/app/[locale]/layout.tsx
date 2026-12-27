@@ -6,7 +6,9 @@ import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
 
 import { INITIAL_HEADER_HEIGHT } from '~/app/[locale]/(app)/_components/headerHeight';
+import { EarlyPresses } from '~/components/EarlyPresses';
 import { MeshBackground } from '~/components/MeshBackground';
+import { PressesReady } from '~/components/PressesReady';
 import { SiteThemeProvider } from '~/components/SiteThemeProvider';
 import { Toaster } from '~/components/ui/sonner';
 import { geist, geistMono, newsreader } from '~/fonts';
@@ -71,6 +73,7 @@ export default async function RootLayout({
             suppressHydrationWarning
         >
             <body className={cn('app-shell', 'flex min-h-screen flex-col')}>
+                <EarlyPresses />
                 <SiteThemeProvider>
                     <MeshBackground />
                     <NextIntlClientProvider
@@ -81,6 +84,7 @@ export default async function RootLayout({
                         <Toaster position="bottom-center" />
                     </NextIntlClientProvider>
                 </SiteThemeProvider>
+                <PressesReady />
             </body>
         </html>
     );

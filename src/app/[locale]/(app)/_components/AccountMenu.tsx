@@ -47,6 +47,11 @@ export function AccountMenu({ signedIn }: { readonly signedIn: boolean }) {
                 aria-label={t('menu')}
                 className="app-shell__account-menu data-[state=open]:bg-surface-high data-[state=open]:text-ink"
                 data-state={isOpen ? 'open' : 'closed'}
+                onClick={({ isTrusted }) => {
+                    if (isTrusted) return;
+                    loadPart();
+                    setIsOpen(!isOpen);
+                }}
                 onFocus={loadPart}
                 onKeyDown={onKeyDown}
                 onPointerDown={onPointerDown}
