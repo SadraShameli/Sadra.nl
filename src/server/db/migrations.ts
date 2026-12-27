@@ -36,9 +36,10 @@ export async function applyMigrations(
 export function failureText(
     error: unknown,
     rawUrl: string | undefined,
+    sitePassword = '',
 ): string {
     const lines = failureLines(error);
-    return secretsOf(rawUrl).reduce(
+    return secretsOf(rawUrl, sitePassword).reduce(
         (text, secret) => text.replaceAll(secret, '[hidden]'),
         lines.join('\n'),
     );
@@ -99,9 +100,11 @@ function failureLines(error: unknown): string[] {
     ];
 }
 
-function secretsOf(rawUrl: string | undefined): string[] {
-    if (!rawUrl) return [];
-    const url = URL.parse(rawUrl);
+function secretsOf(
+    rawUrl: string | undefined,
+    sitePassword: string,
+): string[] {
+    const url = rawUrl ? URL.parse(rawUrl) : null;
     const parts = url ? [url.password, url.hostname] : [];
-    return [rawUrl, ...parts].filter((part) => part !== '');
+    return [rawUrl ?? '', ...parts, sitePassword].filter((part) => part !== '');
 }

@@ -113,4 +113,19 @@ describe('failureText', () => {
         expect(text).not.toContain(PASSWORD);
         expect(text).not.toContain(HOST);
     });
+
+    it('hides the password of the site in a refused statement', () => {
+        const sitePassword = 'a1'.repeat(16);
+        const error = new DrizzleQueryError(
+            `alter role site with password '${sitePassword}'`,
+            [],
+            new pg.DatabaseError('permission denied', 1, 'error'),
+        );
+        expect(failureText(error, DATABASE_URL, sitePassword)).toBe(
+            [
+                'permission denied (no code)',
+                "Statement: alter role site with password '[hidden]'",
+            ].join('\n'),
+        );
+    });
 });
