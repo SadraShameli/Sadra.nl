@@ -29,6 +29,11 @@ describe('InfoPopover', () => {
             (element) => element.textContent === LONG_ADDRESS,
         );
 
+        expect(
+            document
+                .querySelector('[role="dialog"]')
+                ?.getAttribute('aria-label'),
+        ).toBe('Firm');
         expect(paragraph?.closest('.wrap-break-word')).toBeInstanceOf(
             HTMLElement,
         );

@@ -6,6 +6,11 @@ import { PanelLeftIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import * as React from 'react';
 
+import {
+    type OpenedPart,
+    useIsOpenHere,
+    useOpenedPart,
+} from '~/components/openedPart';
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import { Separator } from '~/components/ui/separator';
@@ -24,6 +29,7 @@ import {
     TooltipTrigger,
 } from '~/components/ui/tooltip';
 import { useDoesMediaMatch } from '~/components/useDoesMediaMatch';
+import { usePathname } from '~/lib/i18n/navigation';
 import { cn } from '~/lib/utilities';
 
 const COMPACT_LAYOUT_QUERY = '(width < 1024px)';
@@ -34,10 +40,9 @@ const SIDEBAR_KEYBOARD_SHORTCUT = 'b';
 
 type SidebarContextProps = {
     isMobile: boolean;
+    mobileMenu: OpenedPart;
     open: boolean;
-    openMobile: boolean;
     setOpen: (isOpen: boolean) => void;
-    setOpenMobile: (isOpen: boolean) => void;
     state: 'collapsed' | 'expanded';
     toggleSidebar: () => void;
 };
@@ -57,7 +62,7 @@ function Sidebar({
     variant?: 'floating' | 'inset' | 'sidebar';
 }) {
     const t = useTranslations('common.sidebar');
-    const { isMobile, openMobile, setOpenMobile, state } = useSidebar();
+    const { isMobile, state } = useSidebar();
 
     if (collapsible === 'none') {
         return (
@@ -76,7 +81,7 @@ function Sidebar({
 
     if (isMobile) {
         return (
-            <Sheet onOpenChange={setOpenMobile} open={openMobile} {...props}>
+            <MobileSheet {...props}>
                 <SheetContent
                     className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
                     data-mobile="true"
@@ -95,7 +100,7 @@ function Sidebar({
                     </SheetHeader>
                     <div className="flex size-full flex-col">{children}</div>
                 </SheetContent>
-            </Sheet>
+            </MobileSheet>
         );
     }
 
@@ -142,6 +147,14 @@ function Sidebar({
                 </div>
             </div>
         </div>
+    );
+}
+
+function MobileSheet(props: React.ComponentProps<typeof Sheet>) {
+    const { mobileMenu } = useSidebar();
+    const isOpen = useIsOpenHere(mobileMenu, usePathname());
+    return (
+        <Sheet onOpenChange={mobileMenu.setIsOpen} open={isOpen} {...props} />
     );
 }
 
@@ -316,7 +329,7 @@ function SidebarProvider({
     open?: boolean;
 }) {
     const isMobile = useDoesMediaMatch(COMPACT_LAYOUT_QUERY);
-    const [openMobile, setOpenMobile] = React.useState(false);
+    const mobileMenu = useOpenedPart();
     const [_open, _setOpen] = React.useState(defaultOpen);
     const open = openProp ?? _open;
     const setOpen = React.useCallback(
@@ -332,8 +345,10 @@ function SidebarProvider({
         [setOpenProp, open],
     );
     const toggleSidebar = React.useCallback(() => {
-        isMobile ? setOpenMobile((open) => !open) : setOpen((open) => !open);
-    }, [isMobile, setOpen, setOpenMobile]);
+        isMobile
+            ? mobileMenu.setIsOpen(mobileMenu.openedAt === null)
+            : setOpen((open) => !open);
+    }, [isMobile, mobileMenu, setOpen]);
     React.useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
             if (!(
@@ -355,22 +370,13 @@ function SidebarProvider({
     const contextValue = React.useMemo<SidebarContextProps>(
         () => ({
             isMobile,
+            mobileMenu,
             open,
-            openMobile,
             setOpen,
-            setOpenMobile,
             state,
             toggleSidebar,
         }),
-        [
-            state,
-            open,
-            setOpen,
-            isMobile,
-            openMobile,
-            setOpenMobile,
-            toggleSidebar,
-        ],
+        [state, open, setOpen, isMobile, mobileMenu, toggleSidebar],
     );
 
     return (

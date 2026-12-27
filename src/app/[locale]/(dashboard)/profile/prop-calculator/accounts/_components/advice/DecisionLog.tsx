@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { PencilLine } from 'lucide-react';
 import { useId, useState } from 'react';
@@ -38,6 +37,7 @@ import {
     isDecisionFollowed,
 } from '~/lib/prop-accounts/metrics';
 import type { AdviceSource } from '~/lib/prop-calculator/advisor';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 enum DecisionColumn {

@@ -1386,7 +1386,10 @@ function TransferTotals({
     const deposited = totalOf(BankrollTransferKind.Deposit);
     const withdrawn = totalOf(BankrollTransferKind.Withdrawal);
     return (
-        <p className="m-0 text-sm text-muted-foreground tabular-nums">
+        <p
+            aria-busy={rows === null || undefined}
+            className="m-0 text-sm text-muted-foreground tabular-nums"
+        >
             {rows === null ? (
                 <SkeletonText className="w-64" />
             ) : (

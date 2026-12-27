@@ -10,8 +10,8 @@ import {
     SectionErrorScope,
     type SectionErrorScreenProperties,
 } from '~/components/SectionError';
+import { TryAgainButton } from '~/components/TryAgainButton';
 import { Alert, AlertDescription, AlertTitle } from '~/components/ui/alert';
-import { Button } from '~/components/ui/button';
 
 interface PanelErrorProperties {
     readonly errorNumber: null | string;
@@ -70,22 +70,16 @@ function DashboardError({
     retry,
     title,
 }: PanelErrorProperties) {
-    const t = useTranslations('common.actions');
-
     return (
         <DashboardPage description={lead} title={title}>
             <PageCrumb name={title} />
             <ErrorNumber number={errorNumber} />
-            <Button onClick={retry} type="button" variant="outline">
-                {t('tryAgain')}
-            </Button>
+            <TryAgainButton onTryAgain={retry} variant="outline" />
         </DashboardPage>
     );
 }
 
 function PanelError({ errorNumber, lead, retry, title }: PanelErrorProperties) {
-    const t = useTranslations('common.actions');
-
     return (
         <Alert variant="destructive">
             <TriangleAlert aria-hidden className="size-4" />
@@ -94,15 +88,12 @@ function PanelError({ errorNumber, lead, retry, title }: PanelErrorProperties) {
                 <p>{lead}</p>
                 <ErrorNumber number={errorNumber} />
             </AlertDescription>
-            <Button
+            <TryAgainButton
                 className="mt-3 ml-7"
-                onClick={retry}
+                onTryAgain={retry}
                 size="sm"
-                type="button"
                 variant="outline"
-            >
-                {t('tryAgain')}
-            </Button>
+            />
         </Alert>
     );
 }

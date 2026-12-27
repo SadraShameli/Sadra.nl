@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { hasComputingIndicator } from '~tests/unit/app/prop-calculator/computingIndicator';
 import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 import {
     dialogTitled,
@@ -1712,13 +1713,11 @@ describe('AdvicePanel (PT-34, F-131, F-132)', () => {
 
             expect(container.textContent).toContain('Your rule');
             expect(
-                sectionOf('What the next trade can do').getAttribute(
-                    'aria-busy',
-                ),
-            ).toBe('true');
+                hasComputingIndicator(sectionOf('What the next trade can do')),
+            ).toBe(true);
             expect(
-                sectionOf('Other risks compared').getAttribute('aria-busy'),
-            ).toBe('true');
+                hasComputingIndicator(sectionOf('Other risks compared')),
+            ).toBe(true);
         });
 
         it('states a failed value run and retries it, keeping the advice', () => {

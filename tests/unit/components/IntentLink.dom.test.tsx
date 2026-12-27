@@ -1,6 +1,7 @@
 import { globSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
+import { Slot } from '@radix-ui/react-slot';
 import { act, type ComponentProps, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -96,6 +97,51 @@ describe('a page that is loaded ahead', () => {
         render(<ContactLink />);
         act(() => link().focus());
         expect(isLoadedAhead()).toBe(true);
+    });
+
+    it('is loaded ahead from the menu of a row, which keeps its own handlers', () => {
+        const passed = vi.fn();
+        render(
+            <Slot onFocus={passed} onPointerEnter={passed}>
+                <IntentLink href={routes.resume.cv('1')}>Edit</IntentLink>
+            </Slot>,
+        );
+        point('pointerover');
+        act(() => link().focus());
+        expect(passed).toHaveBeenCalledTimes(2);
+        expect(isLoadedAhead()).toBe(false);
+        wait(REST_MS);
+        expect(isLoadedAhead()).toBe(true);
+    });
+
+    it.each([
+        ['lifting/_components/HistoryView.tsx', 'routes.lifting.workout('],
+        [
+            'lifting/_components/programs/ProgramRow.tsx',
+            'routes.lifting.program(',
+        ],
+        [
+            'lifting/_components/ExercisesBrowser.tsx',
+            'routes.lifting.exercise(',
+        ],
+        ['accounting/_components/useRunColumns.tsx', 'routes.accounting.run('],
+        [
+            'prop-calculator/accounts/_components/AccountsTable.tsx',
+            'routes.propCalculator.accounts.detail(',
+        ],
+    ])('is what the list in %s opens its rows with', (list, address) => {
+        const source = readFileSync(
+            path.join(
+                process.cwd(),
+                'src/app/[locale]/(dashboard)/profile',
+                list,
+            ),
+            'utf8',
+        );
+        const [, opened = ''] = source.split(/<IntentLink\b/u);
+        expect(opened.slice(0, opened.indexOf('</IntentLink>'))).toContain(
+            address,
+        );
     });
 
     it('is not asked for again when the numbers in its address change', () => {

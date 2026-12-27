@@ -2,6 +2,8 @@
 
 import { type ReactNode, Suspense, useRef } from 'react';
 
+import { IsFarFromView } from '~/components/LoadingStatus';
+
 import {
     type NearViewportOptions,
     useIsNearViewport,
@@ -28,7 +30,7 @@ export function NearViewport({
             {ready ? (
                 <Suspense fallback={fallback}>{children}</Suspense>
             ) : (
-                fallback
+                <IsFarFromView value>{fallback}</IsFarFromView>
             )}
         </div>
     );

@@ -601,7 +601,7 @@ describe('from-state views', () => {
             HEAVY_TEST_TIMEOUT_MS,
         );
 
-        it('marks both panels as busy while the figures are calculated', () => {
+        it('says in both panels that it computes while the figures are calculated', () => {
             vi.stubGlobal('Worker', SilentWorker);
             render(
                 <NextPayoutSectionWithWorker
@@ -613,7 +613,7 @@ describe('from-state views', () => {
             );
             expect(
                 container.querySelectorAll(
-                    '.app-tool__panel[aria-busy="true"]',
+                    '.app-tool__panel [data-slot="computing-indicator"][aria-busy="true"]',
                 ),
             ).toHaveLength(2);
             for (const heading of [

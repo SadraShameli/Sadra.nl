@@ -24,6 +24,7 @@ import {
     TableHeader,
     TableRow,
 } from '~/components/ui/table';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useText } from '~/lib/i18n/useText';
 import type { RulebookParameters } from '~/lib/prop-calculator/advisor';
 import { routes } from '~/lib/site/routes';
@@ -51,6 +52,7 @@ export function TradingPlanImportDialog({
     const { t } = useText('propAccountPages.rulebook');
     const { t: commonT } = useText('common');
     const [isOpen, setIsOpen] = useState(false);
+    useOnLeave(() => setIsOpen(false));
     const imported =
         parsed === null || tradingPlan?.kind !== TradingPlanSourceKind.Ready
             ? null

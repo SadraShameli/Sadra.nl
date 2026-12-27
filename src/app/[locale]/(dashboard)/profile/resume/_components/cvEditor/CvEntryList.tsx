@@ -21,6 +21,7 @@ import {
     DialogTitle,
 } from '~/components/ui/dialog';
 import { FieldLegend, FieldRow, FieldSet } from '~/components/ui/field';
+import { useOnLeave } from '~/components/useOnLeave';
 import type { CvInput } from '~/lib/schemas/resume';
 import { cn } from '~/lib/utilities';
 
@@ -49,6 +50,7 @@ export function CvEntryList({
     const t = useTranslations('resume.editor.entries');
     const entries = useFieldArray({ control: form.control, name });
     const [editedIndex, setEditedIndex] = useState<null | number>(null);
+    useOnLeave(() => setEditedIndex(null));
 
     return (
         <>

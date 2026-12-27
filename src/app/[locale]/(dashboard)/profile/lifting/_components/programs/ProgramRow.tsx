@@ -2,8 +2,8 @@ import { ArrowRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { UnbrokenFacts } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/UnbrokenFacts';
+import { IntentLink } from '~/components/IntentLink';
 import { PanelSubheading } from '~/components/PanelSubheading';
-import { Link } from '~/lib/i18n/navigation';
 import { routes } from '~/lib/site/routes';
 
 export const PROGRAM_LIST_CLASS =
@@ -31,12 +31,12 @@ export function ProgramRow({
             <div className="flex min-w-0 flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <PanelSubheading className="text-base wrap-anywhere">
-                        <Link
+                        <IntentLink
                             className="group-hover:underline after:absolute after:inset-0"
                             href={routes.lifting.program(slug)}
                         >
                             <bdi>{name}</bdi>
-                        </Link>
+                        </IntentLink>
                     </PanelSubheading>
                     {badge}
                 </div>

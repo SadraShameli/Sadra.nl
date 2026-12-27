@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
 import { Plus, UserCog, Users } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -61,6 +60,7 @@ import {
     type AdminUserCreateInput,
     adminUserCreateInputSchema,
 } from '~/lib/schemas/auth';
+import { zodResolver } from '~/lib/zodResolver';
 
 import { type UserRow, USERS_PAGE_SIZE, USERS_QUERY_KEY } from './userList';
 

@@ -9,6 +9,7 @@ import {
     NavigationBlockerProvider,
     useBlockNavigationWhile,
 } from '~/components/NavigationBlocker';
+import { pageLeave } from '~/components/pageLeave';
 import { useSignOut } from '~/lib/auth/useSignOut';
 import { routes } from '~/lib/site/routes';
 import { currentQueryClient } from '~/trpc/currentQueryClient';
@@ -138,6 +139,7 @@ afterEach(async () => {
         });
         container.remove();
     }
+    pageLeave.set(false);
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
 });
@@ -148,6 +150,7 @@ describe('useSignOut', () => {
         await renderWith(seededClient(), true);
         await clickSignOut();
         expect(auth.signOut).not.toHaveBeenCalled();
+        expect(pageLeave.get()).toBe(false);
         await answerLeaveDialog('Keep editing');
         expect(auth.signOut).not.toHaveBeenCalled();
         expect(isUnloadPrevented()).toBe(true);
@@ -201,6 +204,22 @@ describe('useSignOut', () => {
             expected,
         );
         sessionStorage.clear();
+    });
+
+    it.each([
+        ['fades the page until the next one is here', true],
+        ['takes the fade back when signing out fails', false],
+    ])('%s', async (_name, success) => {
+        stubLocationAssign();
+        const fadedWhileAsking: boolean[] = [];
+        auth.signOut.mockImplementationOnce(() => {
+            fadedWhileAsking.push(pageLeave.get());
+            return Promise.resolve({ data: { success } });
+        });
+        await renderWith(seededClient());
+        await clickSignOut();
+        expect(fadedWhileAsking).toEqual([true]);
+        expect(pageLeave.get()).toBe(success);
     });
 
     it('does not pretend a rejected sign out succeeded', async () => {

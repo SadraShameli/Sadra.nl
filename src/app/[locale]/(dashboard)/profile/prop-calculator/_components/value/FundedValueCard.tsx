@@ -145,30 +145,40 @@ export function FundedValueCard({
                     text={sampleSizeText}
                 />
             </div>
-            <div aria-live="polite" className="flex flex-col gap-3">
-                {failureReason === null ? null : (
-                    <Alert variant="destructive">
-                        <AlertDescription>
-                            {writeError(failureReason)}
-                        </AlertDescription>
-                    </Alert>
-                )}
-                {cancelledText === null ? null : (
-                    <InfoNote>{cancelledText}</InfoNote>
-                )}
-                {result === null && !isComputing ? null : (
+            <div>
+                {isComputing && (
                     <StatStrip
-                        isLoading={result === null}
+                        isLoading
                         items={fundedValueItems(
                             toolText,
                             toolsText,
-                            result,
-                            result === null
-                                ? pendingSampleSize
-                                : settled.sampleSize,
+                            null,
+                            pendingSampleSize,
                         )}
                     />
                 )}
+                <div aria-live="polite" className="flex flex-col gap-3">
+                    {failureReason === null ? null : (
+                        <Alert variant="destructive">
+                            <AlertDescription>
+                                {writeError(failureReason)}
+                            </AlertDescription>
+                        </Alert>
+                    )}
+                    {cancelledText === null ? null : (
+                        <InfoNote>{cancelledText}</InfoNote>
+                    )}
+                    {result === null ? null : (
+                        <StatStrip
+                            items={fundedValueItems(
+                                toolText,
+                                toolsText,
+                                result,
+                                settled.sampleSize,
+                            )}
+                        />
+                    )}
+                </div>
             </div>
         </ValueBlock>
     );

@@ -315,7 +315,7 @@ describe('the new run start date', () => {
         ]);
         expect(
             container.querySelector(
-                ':scope [data-slot="stepper-indicator"] [role="status"]',
+                ':scope [data-slot="stepper-indicator"] .animate-spin',
             ),
         ).toBeNull();
         expect(container.textContent).toContain(

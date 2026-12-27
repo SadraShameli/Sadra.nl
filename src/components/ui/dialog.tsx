@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import type * as React from 'react';
 
 import { Button } from '~/components/ui/button';
+import { useClosedOnLeave } from '~/components/ui/use-closed-on-leave';
 import { useReturnFocus } from '~/components/ui/use-return-focus';
 import { WINDOW_BUTTONS_CLASS } from '~/components/ui/window-buttons';
 import { cn } from '~/lib/utilities';
@@ -13,7 +14,13 @@ import { cn } from '~/lib/utilities';
 function Dialog({
     ...properties
 }: React.ComponentProps<typeof DialogPrimitive.Root>) {
-    return <DialogPrimitive.Root data-slot="dialog" {...properties} />;
+    return (
+        <DialogPrimitive.Root
+            data-slot="dialog"
+            {...properties}
+            {...useClosedOnLeave(properties)}
+        />
+    );
 }
 
 function DialogClose({

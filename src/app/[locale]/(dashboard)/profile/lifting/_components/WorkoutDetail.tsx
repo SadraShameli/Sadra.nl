@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { BookmarkPlus, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -43,6 +42,7 @@ import type { UnitWeight } from '~/lib/lifting/types';
 import { WorkoutDuration } from '~/lib/lifting/workout-duration';
 import { workoutName } from '~/lib/lifting/workout-name';
 import { routes } from '~/lib/site/routes';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import { setResultText, setTypeText, type SetUnits } from './setText';

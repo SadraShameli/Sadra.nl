@@ -13,6 +13,7 @@ import type {
     FundedSweepProgress,
     FundedSweepResult,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/fundedSweepWorkerMessages';
+import { waits } from '~/components/waits';
 import { Locale } from '~/lib/i18n/Locale';
 import { findFirm, FirmId, serializePlanId } from '~/lib/prop-calculator';
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
@@ -426,18 +427,12 @@ describe('FundedOptimizerView renders the sweep table (F-27 (3), (5), (7), (10))
         expect(container.textContent).not.toContain('policies');
     });
 
-    it('announces the progress count politely and marks the running region busy', () => {
+    it('shows the progress count without reading each step of it aloud', () => {
         sweepBox.progress = { completed: 2, total: 6 };
         render({}, null);
-        const status = [...container.querySelectorAll('[role="status"]')].find(
-            (region) => region.textContent === '2 of 6 compared',
-        );
-        expect(status).toBeDefined();
-        expect(
-            container
-                .querySelector('[aria-busy="true"]')
-                ?.contains(status ?? null),
-        ).toBe(true);
+        expect(waits.get()[0]?.said).toBe('Computing');
+        expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
+        expect(container.querySelector('[role="status"]')).toBeNull();
     });
 
     it('leaves the busy mark and the status role off the finished table', () => {

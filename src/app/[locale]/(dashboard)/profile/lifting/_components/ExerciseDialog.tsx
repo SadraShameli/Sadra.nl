@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
@@ -30,6 +29,7 @@ import {
     MUSCLE_VALUES,
 } from '~/lib/lifting/types';
 import { formNameSchema, tooLongText } from '~/lib/schemas/formText';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 type Exercise = RouterOutputs['lifting']['exercise']['list'][number];

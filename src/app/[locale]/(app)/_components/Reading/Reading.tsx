@@ -8,6 +8,7 @@ import type { DateRange } from 'react-day-picker';
 
 import { ListLimitNote } from '~/components/ListLimitNote';
 import { LoadNotice } from '~/components/LoadedContent';
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { StatStrip, StatStripSize } from '~/components/StatStrip';
 import { TabsStrip } from '~/components/TabsStrip';
 import { ChartEmpty } from '~/components/ui/chart/chart-empty';
@@ -296,6 +297,9 @@ export default function ReadingSection() {
                     </div>
                 )}
 
+                <LoadingStatus isWaiting={currentReading.isPlaceholderData}>
+                    {t('loading')}
+                </LoadingStatus>
                 <div
                     className="shimmer"
                     data-loading={currentReading.isRefetching}

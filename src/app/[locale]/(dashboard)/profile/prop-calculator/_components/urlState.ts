@@ -1,3 +1,5 @@
+import '~/lib/plainZodWords';
+
 import { z } from 'zod';
 
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';

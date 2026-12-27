@@ -12,6 +12,7 @@ import {
     PopoverTrigger,
 } from '~/components/ui/popover';
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
+import { useOnLeave } from '~/components/useOnLeave';
 import { cn } from '~/lib/utilities';
 
 const HOURS_PER_DAY = 24;
@@ -113,6 +114,7 @@ function TimeInput({
 }) {
     const t = useTranslations('common.time');
     const [isOpen, setIsOpen] = React.useState(false);
+    useOnLeave(() => setIsOpen(false));
     const time = ClockTime.parse(value);
     const change = (next: ClockTime) => onValueChange(next.toString());
     return (
@@ -136,6 +138,7 @@ function TimeInput({
             </PopoverTrigger>
             <PopoverContent
                 align="start"
+                aria-label={ariaLabel}
                 className="flex w-auto gap-1 rounded-2xl p-1.5"
             >
                 <TimeColumn

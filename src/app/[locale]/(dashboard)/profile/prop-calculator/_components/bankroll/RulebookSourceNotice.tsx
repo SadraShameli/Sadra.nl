@@ -1,3 +1,4 @@
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { Alert, AlertDescription } from '~/components/ui/alert';
 import { useText } from '~/lib/i18n/useText';
 
@@ -17,8 +18,6 @@ export function RulebookSourceNotice({
             <AlertDescription>{notice.text}</AlertDescription>
         </Alert>
     ) : (
-        <p className="sr-only" role="status">
-            {notice.text}
-        </p>
+        <LoadingStatus>{notice.text}</LoadingStatus>
     );
 }

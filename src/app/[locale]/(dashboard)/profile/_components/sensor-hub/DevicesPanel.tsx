@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Copy, Cpu, Key, Radio, ShieldOff, Sliders } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -77,6 +76,7 @@ import {
 } from '~/lib/schemas/sensor-hub';
 import { DeviceSignal } from '~/lib/sensors/DeviceSignal';
 import { useSensorText } from '~/lib/sensors/useSensorText';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import { issuedDeviceToken, useIssuedDeviceToken } from './issuedDeviceToken';
@@ -682,7 +682,10 @@ function ManageSensorsDialog({
             <LoadNotice noun={hub('sensors.noun')} query={allSensors} />
             <LoadNotice noun={t('noun')} query={devices} />
             <LoadNotice noun={t('ownSensorsNoun')} query={deviceQuery} />
-            <div className="grid gap-2 md:grid-cols-2">
+            <div
+                aria-busy={allSensors.isPending || undefined}
+                className="grid gap-2 md:grid-cols-2"
+            >
                 {(allSensors.data ?? []).map((s) => (
                     <CheckboxCard
                         checked={selected?.has(s.id) ?? false}

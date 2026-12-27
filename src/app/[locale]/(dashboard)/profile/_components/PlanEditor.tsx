@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { GripVertical, Plus, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';
@@ -50,6 +49,7 @@ import type {
     TradingPlanRow,
 } from '~/lib/trading/types';
 import { cn } from '~/lib/utilities';
+import { zodResolver } from '~/lib/zodResolver';
 
 export function PlanEditor({ plan }: { plan: TradingPlanRow }) {
     const { format, t } = useText('profile.planEditor');

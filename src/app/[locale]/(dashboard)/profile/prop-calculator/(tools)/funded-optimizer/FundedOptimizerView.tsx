@@ -161,7 +161,7 @@ export function FundedOptimizerView() {
                                     <li key={note}>{sentenceOf(note)}</li>
                                 ))}
                                 {isPending && sweep.progress !== null && (
-                                    <li role="status">
+                                    <li>
                                         {t('fundedOptimizer.progress', {
                                             completed: format.count(
                                                 sweep.progress.completed,

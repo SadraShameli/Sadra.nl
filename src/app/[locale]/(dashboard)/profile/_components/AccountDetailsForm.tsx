@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
 import { type ComponentProps, useId, useState, useTransition } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -35,6 +34,7 @@ import {
     updateAccountInputSchema,
 } from '~/lib/schemas/auth';
 import { routes } from '~/lib/site/routes';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 const EMPTY_PASSWORDS = { confirm: '', current: '', password: '' } as const;

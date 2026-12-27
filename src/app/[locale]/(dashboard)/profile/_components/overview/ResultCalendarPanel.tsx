@@ -45,7 +45,10 @@ export function ResultCalendarPanel({
             href={routes.tradeChecklist.calendar}
             title={t('title')}
         >
-            <div className="flex flex-col gap-1.5">
+            <div
+                aria-busy={calendar === null || undefined}
+                className="flex flex-col gap-1.5"
+            >
                 <div aria-hidden className={gridClass}>
                     <span />
                     {Array.from({ length: dayCount }, (_, day) => (

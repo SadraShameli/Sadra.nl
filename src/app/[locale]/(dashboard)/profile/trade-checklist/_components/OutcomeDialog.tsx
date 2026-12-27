@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useTransition } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
@@ -35,6 +34,7 @@ import {
     EXECUTION_DEVIATION_VALUES,
     OUTCOME_VALUES,
 } from '~/lib/trading/types';
+import { zodResolver } from '~/lib/zodResolver';
 
 import { ChoiceCards } from './WizardFields';
 

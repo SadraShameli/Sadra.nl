@@ -175,6 +175,7 @@ export function PendingNow() {
         <>
             <StatusRow
                 detail={<PendingText characters={90} />}
+                isPending
                 title={<PendingText characters={30} />}
                 tone={StatusTone.Neutral}
             />

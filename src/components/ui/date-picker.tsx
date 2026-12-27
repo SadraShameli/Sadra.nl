@@ -32,6 +32,7 @@ import {
 } from '~/components/ui/sheet';
 import { useDoesMediaMatch } from '~/components/useDoesMediaMatch';
 import { useIsClient } from '~/components/useIsClient';
+import { useOnLeave } from '~/components/useOnLeave';
 import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
 import { localIsoDate, parseLocalDate } from '~/lib/localDate';
@@ -145,6 +146,7 @@ export function DateRangePicker({
     const isClient = useIsClient();
     const isWide = useDoesMediaMatch(WIDE_SCREEN);
     const [isOpen, setIsOpen] = React.useState(false);
+    useOnLeave(() => setIsOpen(false));
     const pickCalendar = (
         <RangeCalendar
             {...calendar}
@@ -181,7 +183,11 @@ export function DateRangePicker({
                     <CalendarIcon className="size-4 text-muted-foreground" />
                 </Button>
             </PopoverTrigger>
-            <PopoverContent align={align} className={CALENDAR_POPOVER_CLASS}>
+            <PopoverContent
+                align={align}
+                aria-label={ariaLabel ?? t('datePicker.pickRange')}
+                className={CALENDAR_POPOVER_CLASS}
+            >
                 {pickCalendar}
             </PopoverContent>
             <Sheet onOpenChange={setIsOpen} open={isOpen && !isWide}>

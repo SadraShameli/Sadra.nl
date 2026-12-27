@@ -33,7 +33,7 @@ import {
 } from '~/lib/prop-calculator';
 import { mean } from '~/lib/prop-calculator/stats';
 
-import { hasComputingIndicator } from './computingIndicator';
+import { hasComputingIndicator, hasSilencedVoice } from './computingIndicator';
 import { missingValueText } from './missingValue';
 import {
     statStripCaption,
@@ -186,11 +186,11 @@ describe('ResultsPanel says a recompute is running in words, not by dimming the 
     }
 
     it.each([true, false])(
-        'shows the Computing status and marks the panel busy only while pending (%s), never by opacity',
+        'shows that it computes only while pending (%s), never by opacity, and silences no voice',
         (isPending) => {
             const panel = renderedPanel(isPending);
             expect(hasComputingIndicator(panel)).toBe(isPending);
-            expect(panel?.getAttribute('aria-busy') === 'true').toBe(isPending);
+            expect(hasSilencedVoice(container)).toBe(false);
             expect(panel?.className).not.toMatch(/\bopacity-/);
         },
     );

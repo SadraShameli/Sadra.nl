@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
@@ -32,6 +31,7 @@ import { Label } from '~/components/ui/label';
 import { Switch } from '~/components/ui/switch';
 import { Tabs, TabsList, TabsTrigger } from '~/components/ui/tabs';
 import { Textarea } from '~/components/ui/textarea';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { programWeekName } from '~/lib/lifting/programs/BuiltInProgramText';
@@ -50,6 +50,7 @@ import { blockSummary } from '~/lib/lifting/programs/programLifts';
 import { isLightWeek } from '~/lib/lifting/programs/programWeeks';
 import type { ProgramCategory } from '~/lib/lifting/types';
 import { routes } from '~/lib/site/routes';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { DayGrid } from './ProgramSchedule';
@@ -77,6 +78,7 @@ export function ProgramEditor({
     const router = useRouter();
     const [shownWeekId, setShownWeekId] = useState(values.weeks[0]?.id ?? '');
     const [isAskingFirstWeek, setIsAskingFirstWeek] = useState(false);
+    useOnLeave(() => setIsAskingFirstWeek(false));
     const endVisit = useEndVisit();
     const form = useForm<
         z.input<typeof programDraftSchema>,

@@ -2,8 +2,9 @@
 
 import { ChevronDown } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { type KeyboardEvent, useId, useRef, useState } from 'react';
+import { type KeyboardEvent, useId, useRef } from 'react';
 
+import { useOpenedPart } from '~/components/openedPart';
 import { Button } from '~/components/ui/button';
 import { useLoadedOnIntent } from '~/components/useLoadedOnIntent';
 import { localeName } from '~/lib/i18n/localeName';
@@ -17,7 +18,9 @@ export function LanguagePicker({ className }: { readonly className?: string }) {
     const id = useId();
     const button = useRef<HTMLButtonElement>(null);
     const isLeftBehind = useRef(false);
-    const [isOpen, setIsOpen] = useState(false);
+    const opened = useOpenedPart();
+    const { openedAt, setIsOpen } = opened;
+    const isOpen = openedAt !== null;
     const { loadPart, needPart, Part: Menu } = useLoadedOnIntent(loadMenu);
     const isShown = isOpen && Menu !== null;
     const label = t('current', { language: localeName(locale) });
@@ -83,8 +86,7 @@ export function LanguagePicker({ className }: { readonly className?: string }) {
                         },
                     }}
                     id={id}
-                    isOpen={isOpen}
-                    onOpenChange={setIsOpen}
+                    opened={opened}
                 />
             )}
         </span>

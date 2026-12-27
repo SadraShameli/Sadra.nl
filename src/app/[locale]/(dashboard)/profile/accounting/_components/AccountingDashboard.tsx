@@ -414,7 +414,10 @@ export function AccountingDashboard() {
                                 query={connections}
                             />
                             {(isLoading || sources.length > 0) && (
-                                <ul className="m-0 flex list-none flex-wrap items-start gap-3 p-0">
+                                <ul
+                                    aria-busy={isLoading || undefined}
+                                    className="m-0 flex list-none flex-wrap items-start gap-3 p-0"
+                                >
                                     {isLoading &&
                                         PLACEHOLDER_SOURCES.map((id) => (
                                             <SourceItem key={id}>

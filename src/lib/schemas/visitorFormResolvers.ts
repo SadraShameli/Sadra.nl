@@ -1,7 +1,3 @@
-import { zodResolver } from '@hookform/resolvers/zod';
-import { config } from 'zod';
-
-import { plainIssueText } from '~/lib/plainIssueText';
 import {
     emailCodeInputSchema,
     forgotPasswordInputSchema,
@@ -10,8 +6,7 @@ import {
     signupInputSchema,
 } from '~/lib/schemas/auth';
 import { contactInputSchema } from '~/lib/schemas/contact';
-
-config({ localeError: plainIssueText });
+import { zodResolver } from '~/lib/zodResolver';
 
 export const contactResolver = zodResolver(contactInputSchema);
 

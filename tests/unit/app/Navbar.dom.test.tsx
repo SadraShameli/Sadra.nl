@@ -179,6 +179,7 @@ describe('Navbar', () => {
 
     async function render(pathname: string): Promise<void> {
         navigation.pathname = pathname;
+        window.history.replaceState(null, '', pathname);
         await act(async () => {
             root.render(
                 <Navbar
@@ -214,6 +215,7 @@ describe('Navbar', () => {
             root.unmount();
         });
         document.body.replaceChildren();
+        window.history.replaceState(null, '', routes.home);
         vi.restoreAllMocks();
         vi.unstubAllGlobals();
     });
@@ -471,8 +473,10 @@ describe('Navbar', () => {
         navigation.segment = null;
     });
 
-    async function openPhoneMenu(): Promise<void> {
-        await render(routes.home);
+    async function openPhoneMenu(
+        pathname: string = routes.home,
+    ): Promise<void> {
+        await render(pathname);
         const toggle = document.querySelector<HTMLButtonElement>(
             'button[aria-label="Open menu"]',
         );
@@ -489,6 +493,44 @@ describe('Navbar', () => {
         await openPhoneMenu();
         expect(phoneMenu().getAttribute('aria-label')).toBe('Main');
         expect(document.activeElement).toBe(phoneTrigger('Portfolio'));
+    });
+
+    const isPhoneMenuOpen = () =>
+        document.querySelector('[data-slot="popover-content"]') !== null;
+
+    it('closes the phone menu on another page and leaves it closed on the way back', async () => {
+        await openPhoneMenu();
+        expect(isPhoneMenuOpen()).toBe(true);
+        await render(routes.contact);
+        expect(isPhoneMenuOpen()).toBe(false);
+        expect(document.querySelector('[inert]')).toBeNull();
+        await openPhoneMenu();
+        expect(isPhoneMenuOpen()).toBe(true);
+        await render(routes.contact);
+        await render(routes.home);
+        expect(isPhoneMenuOpen()).toBe(false);
+    });
+
+    it('closes the main menu on another page', async () => {
+        await openMenu('Tools');
+        expect(entriesIn(document.body).length).toBeGreaterThan(0);
+        await render(routes.contact);
+        expect(desktopTrigger('Tools').getAttribute('aria-expanded')).toBe(
+            'false',
+        );
+        await render(routes.home);
+        expect(desktopTrigger('Tools').getAttribute('aria-expanded')).toBe(
+            'false',
+        );
+    });
+
+    it('opens the phone menu on a page that does not exist', async () => {
+        navigation.segment = 'missing';
+        await render('/nowhere');
+        expect(isPhoneMenuOpen()).toBe(false);
+        await openPhoneMenu('/nowhere');
+        expect(isPhoneMenuOpen()).toBe(true);
+        navigation.segment = null;
     });
 
     it('leads the keyboard from the phone menu to its close button and quiets the page', async () => {

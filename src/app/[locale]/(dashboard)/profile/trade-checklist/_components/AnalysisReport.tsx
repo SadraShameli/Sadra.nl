@@ -15,6 +15,7 @@ import { ToolSectionHeading } from '~/components/ToolSectionHeading';
 import { Button } from '~/components/ui/button';
 import { Card, CardContent } from '~/components/ui/card';
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
+import { useOnLeave } from '~/components/useOnLeave';
 import { pageOwner } from '~/lib/auth/pageOwner';
 import { answerOf } from '~/lib/auth/refusedLogin';
 import type { TextContext } from '~/lib/i18n/Translator';
@@ -71,6 +72,7 @@ export function AnalysisReport({
     const { format, t } = text;
     const [isSaving, startSave] = useTransition();
     const [isOutcomeOpen, setIsOutcomeOpen] = useState(false);
+    useOnLeave(() => setIsOutcomeOpen(false));
     const askBeforeLosing = useAskBeforeLosingChanges();
     useBlockNavigationWhile(savedId === null);
 

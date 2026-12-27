@@ -5,9 +5,9 @@ import {
     type PointerEvent,
     useEffect,
     useRef,
-    useState,
 } from 'react';
 
+import { type OpenedPart, useOpenedPart } from '~/components/openedPart';
 import type {
     DropdownMenu,
     DropdownMenuContent,
@@ -32,6 +32,7 @@ interface HoverMenu {
         ComponentProps<typeof DropdownMenu>,
         'modal' | 'onOpenChange' | 'open'
     >;
+    readonly opened: OpenedPart;
     readonly trigger: Pick<
         ComponentProps<typeof DropdownMenuTrigger>,
         'onPointerDown' | 'onPointerEnter' | 'onPointerLeave' | 'ref'
@@ -39,7 +40,9 @@ interface HoverMenu {
 }
 
 export function useHoverMenu(): HoverMenu {
-    const [isOpen, setIsOpen] = useState(false);
+    const opened = useOpenedPart();
+    const { openedAt, setIsOpen } = opened;
+    const isOpen = openedAt !== null;
     const button = useRef<HTMLButtonElement>(null);
     const isHovering = useRef(false);
     const hasLeft = useRef(false);
@@ -104,6 +107,7 @@ export function useHoverMenu(): HoverMenu {
             },
             open: isOpen,
         },
+        opened,
         trigger: {
             onPointerDown: (event) => {
                 if (isHovering.current) event.preventDefault();

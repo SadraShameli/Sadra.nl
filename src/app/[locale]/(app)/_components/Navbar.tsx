@@ -6,6 +6,7 @@ import { useSelectedLayoutSegment } from 'next/navigation';
 import { type ReactNode, Suspense, useId, useRef, useState } from 'react';
 
 import { BlockableLink } from '~/components/NavigationBlocker';
+import { useIsOpenHere, useOpenedPart } from '~/components/openedPart';
 import { Button } from '~/components/ui/button';
 import {
     NavigationMenu,
@@ -60,7 +61,11 @@ export default function Navbar(properties: NavbarProperties) {
             )}
             ref={headerReference}
         >
-            <Suspense fallback={<NavbarView {...properties} pathname={null} />}>
+            <Suspense
+                fallback={
+                    <NavbarView {...properties} isMissing pathname={null} />
+                }
+            >
                 <NavbarAtPath {...properties} />
             </Suspense>
         </header>
@@ -71,7 +76,7 @@ function NavbarAtPath(properties: NavbarProperties) {
     const pathname = usePathname();
     const isMissing = useSelectedLayoutSegment() === MISSING_SEGMENT;
     return (
-        <NavbarView {...properties} pathname={isMissing ? null : pathname} />
+        <NavbarView {...properties} isMissing={isMissing} pathname={pathname} />
     );
 }
 
@@ -89,13 +94,25 @@ function navbarHighlight(
 
 function NavbarView({
     accountMenu,
+    isMissing,
     menuExtras,
     pathname,
-}: NavbarProperties & { readonly pathname: null | string }) {
+}: NavbarProperties & {
+    readonly isMissing: boolean;
+    readonly pathname: null | string;
+}) {
     const t = useTranslations('navigation');
     const homePrefetch = useIntentPrefetch();
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [openMenu, setOpenMenu] = useState(CLOSED_MENU);
+    const phoneMenu = useOpenedPart();
+    const isMobileMenuOpen = useIsOpenHere(phoneMenu, pathname);
+    const desktopMenu = useOpenedPart();
+    const isDesktopMenuOpen = useIsOpenHere(desktopMenu, pathname);
+    const [lastMenu, setLastMenu] = useState(CLOSED_MENU);
+    const openMenu = isDesktopMenuOpen ? lastMenu : CLOSED_MENU;
+    const setOpenMenu = (next: string) => {
+        setLastMenu(next);
+        desktopMenu.setIsOpen(next !== CLOSED_MENU);
+    };
     const { activeItem, pin } = useActiveHomeNavItem(pathname === routes.home);
     const indicatorReference = useRef<HTMLSpanElement>(null);
     const barReference = useRef<HTMLDivElement>(null);
@@ -106,7 +123,7 @@ function NavbarView({
     const [Panel, PhoneMenu] = [desktop.Part, phone.Part];
     const isPhoneMenuShown = isMobileMenuOpen && PhoneMenu !== null;
     const itemReferences = useRef(new Map<NavbarHighlight, HTMLElement>());
-    const highlight = navbarHighlight(pathname, activeItem);
+    const highlight = navbarHighlight(isMissing ? null : pathname, activeItem);
     useSlidingIndicator(indicatorReference, itemReferences, highlight);
     const registerItem =
         (item: NavbarHighlight) => (element: HTMLElement | null) => {
@@ -230,14 +247,14 @@ function NavbarView({
                                 }
                                 onBlur={() => {
                                     if (!isPhoneMenuShown)
-                                        setIsMobileMenuOpen(false);
+                                        phoneMenu.setIsOpen(false);
                                 }}
                                 onClick={() => {
                                     if (!isPhoneMenuShown)
                                         phone.needPart(() =>
-                                            setIsMobileMenuOpen(false),
+                                            phoneMenu.setIsOpen(false),
                                         );
-                                    setIsMobileMenuOpen(!isPhoneMenuShown);
+                                    phoneMenu.setIsOpen(!isPhoneMenuShown);
                                 }}
                                 onFocus={phone.loadPart}
                                 onPointerDown={phone.loadPart}
@@ -258,7 +275,7 @@ function NavbarView({
                                     extras={menuExtras}
                                     id={phoneMenuId}
                                     isOpen={isMobileMenuOpen}
-                                    onOpenChange={setIsMobileMenuOpen}
+                                    onOpenChange={phoneMenu.setIsOpen}
                                     toggle={toggleReference}
                                 />
                             )}

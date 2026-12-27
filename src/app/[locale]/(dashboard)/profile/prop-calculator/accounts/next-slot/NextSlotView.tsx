@@ -290,6 +290,7 @@ function CapacityRow({ model }: { readonly model: NextSlotModel | null }) {
         return (
             <StatusRow
                 detail={<SkeletonText className="w-64" />}
+                isPending
                 title={<SkeletonText className="w-48" />}
                 tone={StatusTone.Neutral}
             />

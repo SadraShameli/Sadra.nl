@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Receipt } from 'lucide-react';
 import { useId } from 'react';
@@ -58,6 +57,7 @@ import {
     usdCentsToText,
 } from '~/lib/prop-accounts';
 import { feeCreateSchema } from '~/lib/schemas/propAccounts';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import {

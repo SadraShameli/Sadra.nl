@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { addMonths, startOfDay } from 'date-fns';
 import { Plus } from 'lucide-react';
@@ -36,6 +35,7 @@ import {
     WEIGHT_GOAL_KINDS,
 } from '~/lib/lifting/types';
 import { localIsoDate } from '~/lib/localDate';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { INITIAL_EXERCISES } from './initialQueries';

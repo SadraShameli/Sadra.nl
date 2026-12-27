@@ -8,7 +8,11 @@ import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 import { SiteHeader } from '~/app/[locale]/(app)/_components/SiteHeader';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
-import { keepPresses, PRESSES_READY } from '~/lib/site/keepPresses';
+import {
+    keepPresses,
+    MISSING_PART_ID,
+    PRESSES_READY,
+} from '~/lib/site/keepPresses';
 import { routes } from '~/lib/site/routes';
 
 const auth = vi.hoisted(() => ({
@@ -35,6 +39,7 @@ vi.mock('next/navigation', () => ({
 afterEach(() => {
     document.body.replaceChildren();
     localStorage.clear();
+    window.history.replaceState(null, '', routes.home);
     vi.unstubAllGlobals();
 });
 
@@ -57,12 +62,13 @@ it('keeps an early press on the account menu while the session is still read', a
         removeEventListener: vi.fn(),
         removeListener: vi.fn(),
     }));
+    window.history.replaceState(null, '', routes.contact);
     const session = Promise.withResolvers<unknown>();
     auth.getServerSession.mockReturnValue(session.promise);
     const container = document.createElement('div');
     document.body.append(container);
     const root = createRoot(container);
-    keepPresses(PRESSES_READY);
+    keepPresses(PRESSES_READY, MISSING_PART_ID);
     await act(async () => {
         root.render(
             <QueryClientProvider client={new QueryClient()}>

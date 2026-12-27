@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
 import { BlockableLink } from '~/components/NavigationBlocker';
+import { useIsOpenHere, useOpenedPart } from '~/components/openedPart';
 import { Avatar, AvatarFallback } from '~/components/ui/avatar';
 import {
     DropdownMenu,
@@ -16,6 +17,7 @@ import { SidebarMenuButton } from '~/components/ui/sidebar';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { accountLabel } from '~/lib/auth/accountName';
 import { useSignOut } from '~/lib/auth/useSignOut';
+import { usePathname } from '~/lib/i18n/navigation';
 import { routes } from '~/lib/site/routes';
 import { cn } from '~/lib/utilities';
 
@@ -33,6 +35,8 @@ export function DashboardAccountMenu({
     const t = useTranslations('profile.shell');
     const { isPending, label: signOutLabel, signOut } = useSignOut();
     const accountText = useTranslations('navigation.account');
+    const menu = useOpenedPart();
+    const isOpen = useIsOpenHere(menu, usePathname());
     if (user === null) {
         return (
             <>
@@ -54,7 +58,7 @@ export function DashboardAccountMenu({
     }
     const name = accountLabel(user);
     return (
-        <DropdownMenu>
+        <DropdownMenu onOpenChange={menu.setIsOpen} open={isOpen}>
             <DropdownMenuTrigger asChild>
                 <SidebarMenuButton
                     aria-label={t('accountMenu', { name })}

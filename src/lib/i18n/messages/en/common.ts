@@ -11,6 +11,7 @@ export const commonMessages = {
         previous: 'Previous',
         saving: 'Saving…',
         tryAgain: lastErrorText.tryAgain,
+        waitForConnection: lastErrorText.waitForConnection,
     },
     breadcrumb: {
         label: 'Breadcrumb',
@@ -108,6 +109,8 @@ export const commonMessages = {
         number: lastErrorText.number,
         page: 'This page',
         panelTitle: '{section} could not load',
+        partMissing:
+            'Part of this page did not load, so some buttons do not work yet.',
         propAccounts: 'Prop accounts',
         propCalculator: 'Prop calculator',
         sectionHeading: { before: '{section} could', emphasis: 'not load.' },

@@ -2,6 +2,7 @@ import { Loader2Icon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type * as React from 'react';
 
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { cn } from '~/lib/utilities';
 
 function Spinner({ className, ...properties }: React.ComponentProps<'svg'>) {
@@ -10,12 +11,15 @@ function Spinner({ className, ...properties }: React.ComponentProps<'svg'>) {
         properties['aria-hidden'] === true ||
         properties['aria-hidden'] === 'true';
     return (
-        <Loader2Icon
-            aria-label={isHidden ? undefined : t('loading')}
-            className={cn('size-4 animate-spin', className)}
-            role={isHidden ? undefined : 'status'}
-            {...properties}
-        />
+        <>
+            {!isHidden && <LoadingStatus>{t('loading')}</LoadingStatus>}
+            <Loader2Icon
+                aria-label={isHidden ? undefined : t('loading')}
+                className={cn('size-4 animate-spin', className)}
+                role={isHidden ? undefined : 'img'}
+                {...properties}
+            />
+        </>
     );
 }
 

@@ -116,18 +116,8 @@ export function ValueChainCard({
             isComputing={isComputing}
             title={t('valueChain.title')}
         >
-            <div aria-live="polite" className="flex flex-col gap-4">
-                {failureReason === null ? null : (
-                    <Alert variant="destructive">
-                        <AlertDescription>
-                            {writeError(failureReason)}
-                        </AlertDescription>
-                    </Alert>
-                )}
-                {cancelledText === null ? null : (
-                    <InfoNote>{cancelledText}</InfoNote>
-                )}
-                {isComputing && result === null ? (
+            <div>
+                {isComputing && (
                     <StatStrip
                         isLoading
                         items={VALUE_CHAIN_STEP_ORDER.filter((kind) =>
@@ -147,32 +137,44 @@ export function ValueChainCard({
                             value: null,
                         }))}
                     />
-                ) : null}
-                {stepFailures.filter(isShownStep).map((failure) => (
-                    <Alert key={failure.kind} variant="destructive">
-                        <AlertDescription>
-                            {writeError(failure.text)}
-                        </AlertDescription>
-                    </Alert>
-                ))}
-                {result === null ? null : (
-                    <StatStrip
-                        items={cardSteps.map((step) => ({
-                            caption: stepCaption(
-                                step.gapFromPrevious,
-                                step.creditInclusive,
-                            ),
-                            id: step.kind,
-                            label: engineText.t(
-                                `advisor.value.step.${step.kind}`,
-                            ),
-                            value: uncertainCurrencyText(
-                                format,
-                                step.creditFree,
-                            ),
-                        }))}
-                    />
                 )}
+                <div aria-live="polite" className="flex flex-col gap-4">
+                    {failureReason === null ? null : (
+                        <Alert variant="destructive">
+                            <AlertDescription>
+                                {writeError(failureReason)}
+                            </AlertDescription>
+                        </Alert>
+                    )}
+                    {cancelledText === null ? null : (
+                        <InfoNote>{cancelledText}</InfoNote>
+                    )}
+                    {stepFailures.filter(isShownStep).map((failure) => (
+                        <Alert key={failure.kind} variant="destructive">
+                            <AlertDescription>
+                                {writeError(failure.text)}
+                            </AlertDescription>
+                        </Alert>
+                    ))}
+                    {result === null ? null : (
+                        <StatStrip
+                            items={cardSteps.map((step) => ({
+                                caption: stepCaption(
+                                    step.gapFromPrevious,
+                                    step.creditInclusive,
+                                ),
+                                id: step.kind,
+                                label: engineText.t(
+                                    `advisor.value.step.${step.kind}`,
+                                ),
+                                value: uncertainCurrencyText(
+                                    format,
+                                    step.creditFree,
+                                ),
+                            }))}
+                        />
+                    )}
+                </div>
             </div>
         </ValueBlock>
     );

@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
@@ -32,6 +31,7 @@ import {
     type MeasurementKind,
     type MeasurementUnit,
 } from '~/lib/lifting/types';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { measurementKindName, measurementUnitFor } from './measurementText';

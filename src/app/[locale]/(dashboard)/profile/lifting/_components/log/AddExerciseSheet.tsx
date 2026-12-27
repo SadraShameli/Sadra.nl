@@ -22,6 +22,7 @@ import {
 } from '~/components/ui/command';
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { Skeleton } from '~/components/ui/skeleton';
+import { useOnLeave } from '~/components/useOnLeave';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 const EXERCISE_LIMIT = 100;
@@ -40,6 +41,7 @@ export function AddExerciseSheet({
     const t = useTranslations('lifting');
     const api = useTRPC();
     const [open, setOpen] = useState(false);
+    useOnLeave(() => setOpen(false));
     const [query, setQuery] = useState('');
     const [debouncedQuery, setDebouncedQuery] = useState('');
 
@@ -88,7 +90,10 @@ export function AddExerciseSheet({
                 />
                 <CommandList>
                     {open && exercises.isPending ? (
-                        <div className="flex flex-col gap-2 p-2">
+                        <div
+                            aria-busy="true"
+                            className="flex flex-col gap-2 p-2"
+                        >
                             {Array.from({ length: 6 }, (_, index) => (
                                 <Skeleton
                                     className="h-10 w-full rounded-lg"

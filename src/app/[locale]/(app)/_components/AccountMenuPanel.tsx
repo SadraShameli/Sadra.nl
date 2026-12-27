@@ -4,6 +4,7 @@ import { useTheme } from 'next-themes';
 import type { ComponentProps } from 'react';
 
 import { BlockableLink } from '~/components/NavigationBlocker';
+import { type OpenedPart, useIsOpenHere } from '~/components/openedPart';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -16,6 +17,7 @@ import { SocialIcon } from '~/components/ui/social-icon';
 import { useSignOut } from '~/lib/auth/useSignOut';
 import { LOCALES } from '~/lib/i18n/Locale';
 import { localeName } from '~/lib/i18n/localeName';
+import { usePathname } from '~/lib/i18n/navigation';
 import { useSwitchLanguage } from '~/lib/i18n/useSwitchLanguage';
 import { siteContent } from '~/lib/site/content';
 import { routes } from '~/lib/site/routes';
@@ -34,6 +36,7 @@ export interface AccountMenuPanelProperties {
     readonly content: ComponentProps<typeof DropdownMenuContent>;
     readonly id: string;
     readonly menu: ComponentProps<typeof DropdownMenu>;
+    readonly opened: OpenedPart;
     readonly signedIn: boolean;
 }
 
@@ -41,9 +44,11 @@ export function AccountMenuPanel({
     content,
     id,
     menu,
+    opened,
     signedIn,
 }: AccountMenuPanelProperties) {
     const t = useTranslations('navigation.account');
+    const isOpen = useIsOpenHere(opened, usePathname());
     const locale = useLocale();
     const switchLanguage = useSwitchLanguage();
     const { resolvedTheme, setTheme } = useTheme();
@@ -55,7 +60,7 @@ export function AccountMenuPanel({
         [ColorMode.Light]: t('light'),
     };
     return (
-        <DropdownMenu {...menu}>
+        <DropdownMenu {...menu} open={isOpen}>
             <DropdownMenuTrigger asChild>
                 <span
                     aria-hidden

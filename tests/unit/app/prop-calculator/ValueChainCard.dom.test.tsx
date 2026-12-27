@@ -28,7 +28,7 @@ import {
 } from '~/lib/prop-calculator/advisor/value';
 import { MffuVariant } from '~/lib/prop-calculator/core';
 
-import { hasComputingIndicator } from './computingIndicator';
+import { hasComputingIndicator, hasSilencedVoice } from './computingIndicator';
 import { infoContent } from './infoPopover';
 
 const DEBOUNCE_MS = 180;
@@ -622,7 +622,7 @@ describe('ValueChainCard (PT-66)', () => {
         }
     });
 
-    it('shows the computing indicator with skeletons, not a pending line, and marks the panel busy while the worker runs', () => {
+    it('shows the computing indicator with busy skeletons beside the silent result region while the worker runs', () => {
         act(() => {
             root.render(
                 <ValueChainCard
@@ -637,11 +637,16 @@ describe('ValueChainCard (PT-66)', () => {
             });
         });
         expect(container.textContent).not.toContain('Computing...');
-        const busy = container.querySelector('[aria-busy="true"]');
-        expect(hasComputingIndicator(busy)).toBe(true);
+        expect(hasComputingIndicator(container)).toBe(true);
         expect(
-            busy?.querySelectorAll('[data-slot="skeleton"]').length,
+            container.querySelectorAll(
+                '.app-stat-strip[aria-busy="true"] [data-slot="skeleton"]',
+            ).length,
         ).toBeGreaterThan(0);
+        expect(
+            container.querySelector('[aria-live="polite"]')?.textContent,
+        ).toBe('');
+        expect(hasSilencedVoice(container)).toBe(false);
     });
 
     it('says so when the computation was cancelled', () => {
@@ -932,7 +937,7 @@ describe('FundedValueCard (PT-66)', () => {
         }
     });
 
-    it('shows the computing indicator with skeletons, not a pending line, and marks the panel busy while the worker runs', () => {
+    it('shows the computing indicator with busy skeletons beside the silent result region while the worker runs', () => {
         act(() => {
             root.render(
                 <FundedValueCard
@@ -948,11 +953,16 @@ describe('FundedValueCard (PT-66)', () => {
             });
         });
         expect(container.textContent).not.toContain('Computing...');
-        const busy = container.querySelector('[aria-busy="true"]');
-        expect(hasComputingIndicator(busy)).toBe(true);
+        expect(hasComputingIndicator(container)).toBe(true);
         expect(
-            busy?.querySelectorAll('[data-slot="skeleton"]').length,
+            container.querySelectorAll(
+                '.app-stat-strip[aria-busy="true"] [data-slot="skeleton"]',
+            ).length,
         ).toBeGreaterThan(0);
+        expect(
+            container.querySelector('[aria-live="polite"]')?.textContent,
+        ).toBe('');
+        expect(hasSilencedVoice(container)).toBe(false);
     });
 
     it('says so when the computation was cancelled', () => {

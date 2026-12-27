@@ -63,6 +63,7 @@ import { Dialog } from '~/components/ui/dialog';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { ToolbarSelect } from '~/components/ui/toolbar-select';
+import { useOnLeave } from '~/components/useOnLeave';
 import { WarningNote } from '~/components/WarningNote';
 import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
@@ -177,6 +178,10 @@ export function WeeklyReviewView() {
     const [correctingAccountId, setCorrectingAccountId] = useState<
         null | string
     >(null);
+    useOnLeave(() => {
+        setLoggingAccountId(null);
+        setCorrectingAccountId(null);
+    });
     const [activeAccountId, setActiveAccountId] = useState<null | string>(null);
     const activeHeadingReference = useRef<HTMLHeadingElement>(null);
     const isHeadingFocusPendingReference = useRef(false);

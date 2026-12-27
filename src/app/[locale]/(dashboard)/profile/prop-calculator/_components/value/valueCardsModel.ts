@@ -1,3 +1,5 @@
+import '~/lib/plainZodWords';
+
 import { z } from 'zod';
 
 import { planReferenceOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/bankrollModel';

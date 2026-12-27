@@ -18,6 +18,7 @@ import {
     PopoverContent,
     PopoverTrigger,
 } from '~/components/ui/popover';
+import { useOnLeave } from '~/components/useOnLeave';
 import { cn } from '~/lib/utilities';
 
 export interface SearchComboboxField {
@@ -58,6 +59,7 @@ export function SearchCombobox<TOption extends SearchComboboxOption>({
     readonly value: null | SearchComboboxOption;
 }) {
     const [isOpen, setIsOpen] = useState(false);
+    useOnLeave(() => setIsOpen(false));
     const chosen = options.find((option) => option.id === value?.id);
     return (
         <Popover onOpenChange={setIsOpen} open={isOpen}>
@@ -91,6 +93,7 @@ export function SearchCombobox<TOption extends SearchComboboxOption>({
             </PopoverTrigger>
             <PopoverContent
                 align="start"
+                aria-label={label ?? placeholder}
                 className="w-(--radix-popover-trigger-width) min-w-72 p-0"
             >
                 <Command {...(chosen && { defaultValue: chosen.label })}>

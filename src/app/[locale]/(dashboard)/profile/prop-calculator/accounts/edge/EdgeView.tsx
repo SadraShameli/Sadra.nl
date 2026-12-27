@@ -1,5 +1,7 @@
 'use client';
 
+import '~/lib/plainZodWords';
+
 import { useQuery } from '@tanstack/react-query';
 import { ListChecks } from 'lucide-react';
 import { type ReactNode, useState } from 'react';

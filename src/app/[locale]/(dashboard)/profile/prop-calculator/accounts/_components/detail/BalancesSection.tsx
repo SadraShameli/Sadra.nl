@@ -6,6 +6,7 @@ import dynamic from 'next/dynamic';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
+import { PRINT_READY_AFTER_MS } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/printReady';
 import { ChartSize, ChartSkeleton } from '~/components/ChartSkeleton';
 import { SegmentedSwitch } from '~/components/dashboard';
 import { latePart } from '~/components/latePart';
@@ -280,6 +281,7 @@ function PeriodChart({ points }: { readonly points: readonly BalancePoint[] }) {
             )}
             <NearViewport
                 fallback={<ChartSkeleton size={ChartSize.Compact} />}
+                idleAfterMs={PRINT_READY_AFTER_MS}
                 margin={240}
             >
                 <BalanceChart points={shown} />

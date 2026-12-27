@@ -1,3 +1,5 @@
+import '~/lib/plainZodWords';
+
 import { type KeyValueStorage, localStorageOrNull } from '~/lib/browserStorage';
 import { errorMessage } from '~/lib/errorMessage';
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';

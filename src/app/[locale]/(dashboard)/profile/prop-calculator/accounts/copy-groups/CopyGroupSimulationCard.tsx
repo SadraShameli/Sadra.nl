@@ -17,6 +17,7 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/copyGroupWorkerMessages';
 import { QueryErrorNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import { InfoNote } from '~/components/InfoNote';
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { StatStrip } from '~/components/StatStrip';
 import { Button } from '~/components/ui/button';
@@ -220,7 +221,7 @@ function ReadyCard({ plan }: { readonly plan: ReadyPlan }) {
                     size="sm"
                     variant="outline"
                 >
-                    {isRunning && <Spinner />}
+                    {isRunning && <Spinner aria-hidden />}
                     {t(
                         isRunning
                             ? 'simulation.running'
@@ -230,12 +231,10 @@ function ReadyCard({ plan }: { readonly plan: ReadyPlan }) {
                     )}
                 </Button>
             </div>
-            <div aria-busy={isRunning} role="status">
-                {isStale && (
-                    <p className="text-muted-foreground">
-                        {t('simulation.changed')}
-                    </p>
-                )}
+            <LoadingStatus isWaiting={isRunning}>
+                {t('simulation.running')}
+            </LoadingStatus>
+            <div>
                 {isRunning && (
                     <StatStrip
                         isLoading
@@ -251,11 +250,18 @@ function ReadyCard({ plan }: { readonly plan: ReadyPlan }) {
                         }))}
                     />
                 )}
-                {state.phase === WorkerTaskPhase.Done &&
-                    state.result.kind ===
-                        CopyGroupWorkerOutcomeKind.Simulated && (
-                        <Outcome outcome={state.result} plan={plan} />
+                <div role="status">
+                    {isStale && (
+                        <p className="text-muted-foreground">
+                            {t('simulation.changed')}
+                        </p>
                     )}
+                    {state.phase === WorkerTaskPhase.Done &&
+                        state.result.kind ===
+                            CopyGroupWorkerOutcomeKind.Simulated && (
+                            <Outcome outcome={state.result} plan={plan} />
+                        )}
+                </div>
             </div>
             {state.phase === WorkerTaskPhase.Failed && (
                 <QueryErrorNotice

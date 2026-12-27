@@ -91,7 +91,7 @@ function render(onCompleted = vi.fn()): HTMLDivElement {
 }
 
 function spinnersIn(container: HTMLElement): number {
-    return container.querySelectorAll('[role="status"]').length;
+    return container.querySelectorAll('.animate-spin').length;
 }
 
 describe('posting an import', () => {

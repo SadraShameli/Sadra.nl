@@ -297,6 +297,7 @@ export function SetupCard({
                                 {t('noPositiveEdgeDetail')}
                             </SampledText>
                         }
+                        isPending
                         title={<SampledText>{t('noPositiveEdge')}</SampledText>}
                         tone={StatusTone.Neutral}
                     />
@@ -503,6 +504,7 @@ function PendingRealizedRisk({
         <div className="flex flex-col gap-3">
             <PanelSubheading>{t('heading')}</PanelSubheading>
             <StatusRow
+                isPending
                 title={
                     <SampledText>
                         {t('tooFew', {

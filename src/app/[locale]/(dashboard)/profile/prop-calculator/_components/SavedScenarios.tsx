@@ -17,6 +17,7 @@ import {
     PopoverTrigger,
 } from '~/components/ui/popover';
 import { Skeleton } from '~/components/ui/skeleton';
+import { useOnLeave } from '~/components/useOnLeave';
 
 import type { ScenarioStores } from './ScenarioStores';
 import { scenarioQueryOf, type ScenarioTool } from './scenarioTool';
@@ -42,6 +43,7 @@ export default function SavedScenarios({
 }: SavedScenariosProperties) {
     const t = useTranslations('propTools.savedScenarios');
     const [open, setOpen] = useState(false);
+    useOnLeave(() => setOpen(false));
     const [Stores, setStores] = useState<null | StoresView>(null);
 
     const handleLoad = (record: SavedScenarioRecord) => {
@@ -72,8 +74,16 @@ export default function SavedScenarios({
                     {t('title')}
                 </Button>
             </PopoverTrigger>
-            <PopoverContent align="start" className="w-80">
-                <Suspense fallback={<Skeleton className="h-40 w-full" />}>
+            <PopoverContent
+                align="start"
+                aria-label={t('title')}
+                className="w-80"
+            >
+                <Suspense
+                    fallback={
+                        <Skeleton aria-busy="true" className="h-40 w-full" />
+                    }
+                >
                     {Stores !== null && (
                         <Stores
                             onLoad={handleLoad}

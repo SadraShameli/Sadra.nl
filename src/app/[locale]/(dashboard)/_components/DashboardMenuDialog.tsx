@@ -38,19 +38,21 @@ const ROW_CLASS =
 
 export function DashboardMenuDialog({
     groups,
+    isOpen,
     isVisitor,
     onSearch,
 }: {
     readonly groups: readonly DashboardGroup[];
+    readonly isOpen: boolean;
     readonly isVisitor: boolean;
     readonly onSearch: () => void;
 }) {
     const t = useTranslations('profile');
-    const { openMobile, setOpenMobile } = useSidebar();
+    const { setIsOpen } = useSidebar().mobileMenu;
     const { isPending, label: signOutLabel, signOut } = useSignOut();
     const location = dashboardLocation(usePathname());
     return (
-        <Dialog onOpenChange={setOpenMobile} open={openMobile}>
+        <Dialog onOpenChange={setIsOpen} open={isOpen}>
             <DialogContent className="max-h-[85svh] [--dialog-gap:--spacing(3)] [--dialog-pad:--spacing(5)]">
                 <DialogHeader>
                     <DialogTitle>{t('shell.menu')}</DialogTitle>
@@ -60,7 +62,7 @@ export function DashboardMenuDialog({
                     <Button
                         className="mt-2 h-10 w-full justify-start px-3! font-normal text-ink-muted"
                         onClick={() => {
-                            setOpenMobile(false);
+                            setIsOpen(false);
                             onSearch();
                         }}
                         type="button"
@@ -97,9 +99,7 @@ export function DashboardMenuDialog({
                                             entry={entry}
                                             key={entry.href}
                                             location={location}
-                                            onChoose={() =>
-                                                setOpenMobile(false)
-                                            }
+                                            onChoose={() => setIsOpen(false)}
                                         />
                                     ))}
                             </div>
@@ -108,7 +108,7 @@ export function DashboardMenuDialog({
                 </nav>
                 <DialogFooter>
                     {isVisitor ? (
-                        <VisitorButtons onChoose={() => setOpenMobile(false)} />
+                        <VisitorButtons onChoose={() => setIsOpen(false)} />
                     ) : (
                         <Button
                             className="w-full"

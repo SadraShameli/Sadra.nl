@@ -9,6 +9,7 @@ import { PageGlide } from '~/components/pageGlide';
 import { PageScrollbar } from '~/components/PageScrollbar';
 import { useIsReducedMotion } from '~/components/useIsReducedMotion';
 import { hasFinePointer } from '~/lib/site/finePointer';
+import { holdPageUnderMenu } from '~/lib/site/wheelOverMenu';
 
 const CATCH_UP = 0.1;
 const INTERRUPTIONS = ['keydown', 'pointerdown'] as const;
@@ -49,7 +50,9 @@ async function openGlide(signal: AbortSignal): Promise<Lenis | null> {
         autoRaf: true,
         lerp: CATCH_UP,
         stopInertiaOnNavigate: true,
-        virtualScroll: () => !document.body.hasAttribute(LOCKED_PAGE_ATTRIBUTE),
+        virtualScroll: ({ event }) =>
+            !document.body.hasAttribute(LOCKED_PAGE_ATTRIBUTE) &&
+            !holdPageUnderMenu(event),
     });
     for (const type of INTERRUPTIONS)
         window.addEventListener(type, () => lenis.reset(), {

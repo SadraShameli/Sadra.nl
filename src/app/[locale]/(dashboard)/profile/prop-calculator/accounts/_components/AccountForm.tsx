@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { type BaseSyntheticEvent, useId, useRef, useState } from 'react';
 import {
@@ -88,6 +87,7 @@ import {
     MAX_ACCOUNT_LABEL_LENGTH,
 } from '~/lib/schemas/propAccounts';
 import { routes } from '~/lib/site/routes';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import { AccountActionsMenu } from './AccountActionsMenu';

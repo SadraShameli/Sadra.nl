@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
     AlertCircle,
@@ -17,6 +16,7 @@ import { toast } from 'sonner';
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { FormDialog } from '~/components/FormDialog';
 import { LoadNotice } from '~/components/LoadedContent';
+import { LoadingStatus } from '~/components/LoadingStatus';
 import {
     deleteRowAction,
     editRowAction,
@@ -57,6 +57,7 @@ import {
     type CredentialUpdateInput,
     credentialUpdateSchemaFor,
 } from '~/lib/schemas/accounting';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { CredentialFormFields } from './CredentialFormFields';
@@ -260,28 +261,33 @@ export function ConnectionsManager() {
                     </>
                 }
                 test={
-                    isTesting ? (
-                        <TestLine icon={<Spinner />}>{t('testing')}</TestLine>
-                    ) : (
-                        test && (
-                            <TestLine
-                                icon={
-                                    test.isPassed ? (
-                                        <CheckCircle2 aria-hidden />
-                                    ) : (
-                                        <TriangleAlert aria-hidden />
-                                    )
-                                }
-                            >
-                                {sentenceOf(
-                                    test.isPassed
-                                        ? t('testPassed', {
-                                              detail: test.detail,
-                                          })
-                                        : test.detail,
-                                )}
-                            </TestLine>
-                        )
+                    !isTesting &&
+                    test && (
+                        <TestLine
+                            icon={
+                                test.isPassed ? (
+                                    <CheckCircle2 aria-hidden />
+                                ) : (
+                                    <TriangleAlert aria-hidden />
+                                )
+                            }
+                        >
+                            {sentenceOf(
+                                test.isPassed
+                                    ? t('testPassed', {
+                                          detail: test.detail,
+                                      })
+                                    : test.detail,
+                            )}
+                        </TestLine>
+                    )
+                }
+                testing={
+                    isTesting && (
+                        <TestLine icon={<Spinner aria-hidden />}>
+                            <LoadingStatus>{t('testing')}</LoadingStatus>
+                            {t('testing')}
+                        </TestLine>
                     )
                 }
             />
@@ -329,6 +335,7 @@ export function ConnectionsManager() {
                                                 {pendingFacts[role]}
                                             </SampledText>
                                         }
+                                        isPending
                                         key={row}
                                         label={<SkeletonText />}
                                         menu={<SkeletonText className="w-4" />}
@@ -390,20 +397,27 @@ function ConnectionFacts({
 function ConnectionRow({
     dates,
     facts,
+    isPending = false,
     label,
     menu,
     status,
     test,
+    testing,
 }: {
     readonly dates: readonly ReactNode[];
     readonly facts: ReactNode;
+    readonly isPending?: boolean;
     readonly label: ReactNode;
     readonly menu: ReactNode;
     readonly status: ReactNode;
     readonly test?: ReactNode;
+    readonly testing?: ReactNode;
 }) {
     return (
-        <li className="flex items-start justify-between gap-4 border-b border-line-faint py-4 first:pt-0 last:border-b-0 last:pb-0">
+        <li
+            aria-busy={isPending || undefined}
+            className="flex items-start justify-between gap-4 border-b border-line-faint py-4 first:pt-0 last:border-b-0 last:pb-0"
+        >
             <div className="flex min-w-0 flex-col gap-1">
                 <div className="flex items-center gap-2">
                     <span className="min-w-0 type-small font-medium wrap-anywhere text-ink">
@@ -419,9 +433,12 @@ function ConnectionRow({
                         <span key={index}>{date}</span>
                     ))}
                 </div>
-                <div className="empty:hidden" role="status">
-                    {test}
-                </div>
+                {testing}
+                {!isPending && (
+                    <div className="empty:hidden" role="status">
+                        {test}
+                    </div>
+                )}
             </div>
             {menu}
         </li>

@@ -5,6 +5,7 @@ import { useTransition } from 'react';
 import { toast } from 'sonner';
 
 import { useAskBeforeLeavingSite } from '~/components/NavigationBlocker';
+import { pageLeave } from '~/components/pageLeave';
 import { forgetLastFigures, forgetLastToolQuery } from '~/lib/browserStorage';
 import { documentLocale } from '~/lib/i18n/documentLocale';
 import { localizedPath } from '~/lib/i18n/localePath';
@@ -19,8 +20,10 @@ export function useSignOut() {
     const { ask, stay } = useAskBeforeLeavingSite();
     const leave = () =>
         startTransition(async () => {
+            pageLeave.set(true);
             const result = await askAuth((client) => client.signOut());
             if (result.error || !result.data.success) {
+                pageLeave.set(false);
                 stay();
                 toast.error(t('signOutFailed'));
                 return;

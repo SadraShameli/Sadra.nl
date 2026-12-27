@@ -77,6 +77,7 @@ export default function InfoPopover({
             </PopoverTrigger>
             <PopoverContent
                 align="start"
+                aria-label={title}
                 className={cn(
                     WIDTH_CLASS[width],
                     'max-h-(--radix-popover-content-available-height) max-w-[calc(100vw-2rem)] overflow-y-auto',

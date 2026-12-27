@@ -1,8 +1,9 @@
 'use client';
 
-import { createContext, type ReactNode, use } from 'react';
+import { createContext, type ReactNode, use, useState } from 'react';
 
 import type { LastFigures } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/lastFigures';
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { useIsPagePending } from '~/components/PendingPage';
 import { Spinner } from '~/components/ui/spinner';
 import { useText } from '~/lib/i18n/useText';
@@ -26,7 +27,17 @@ export function FiguresRunProvider({
     readonly children: ReactNode;
     readonly state: FiguresRunState;
 }) {
-    return <FiguresRunContext value={state}>{children}</FiguresRunContext>;
+    const { t } = useText('propOverview');
+    const [hasRun, setHasRun] = useState(state.isRunning);
+    if (state.isRunning && !hasRun) setHasRun(true);
+    return (
+        <FiguresRunContext value={state}>
+            <p className="sr-only" role="status">
+                {hasRun && !state.isRunning && t('figures.ready')}
+            </p>
+            {children}
+        </FiguresRunContext>
+    );
 }
 
 export function FiguresState() {
@@ -34,16 +45,25 @@ export function FiguresState() {
     const { isRunning, last } = use(FiguresRunContext);
     const { format, t } = useText('propOverview');
     const isBusy = isPending || isRunning;
+    const updating =
+        last === null
+            ? null
+            : t('figures.again', {
+                  date: format.dateTime(new Date(last.savedAt)),
+              });
     return (
-        <span className="flex min-h-5 items-start gap-2" role="status">
+        <span className="flex min-h-5 items-start gap-2">
             {isBusy && (
-                <Spinner aria-hidden className="mt-0.5 size-4 shrink-0" />
+                <>
+                    <LoadingStatus>
+                        {updating ?? t('figures.first')}
+                    </LoadingStatus>
+                    <Spinner aria-hidden className="mt-0.5 size-4 shrink-0" />
+                </>
             )}
             {isBusy && last !== null ? (
                 <span>
-                    {t('figures.again', {
-                        date: format.dateTime(new Date(last.savedAt)),
-                    })}{' '}
+                    {updating}{' '}
                     <span className="max-md:sr-only">
                         {t('figures.duration', {
                             minutes: Math.max(

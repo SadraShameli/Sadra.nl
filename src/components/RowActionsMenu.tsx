@@ -5,6 +5,7 @@ import { type LucideIcon, MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, type RefObject, useRef, useState } from 'react';
 
+import { IntentLink } from '~/components/IntentLink';
 import { Button } from '~/components/ui/button';
 import {
     ConfirmDialog,
@@ -27,8 +28,8 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from '~/components/ui/tooltip';
+import { useOnLeave } from '~/components/useOnLeave';
 import type { AppRoute } from '~/lib/i18n/AppRoute';
-import { Link } from '~/lib/i18n/navigation';
 import type { Translator } from '~/lib/i18n/Translator';
 import { cn } from '~/lib/utilities';
 
@@ -147,7 +148,7 @@ export function linkRowAction({
     return {
         ...action,
         kind: RowActionKind.Link,
-        link: (content) => <Link href={href}>{content}</Link>,
+        link: (content) => <IntentLink href={href}>{content}</IntentLink>,
     };
 }
 
@@ -205,6 +206,7 @@ export function RowActionsMenu({
     const t = useTranslations('common');
     const triggerReference = useRef<HTMLButtonElement>(null);
     const [confirming, setConfirming] = useState<null | RowSelectAction>(null);
+    useOnLeave(() => setConfirming(null));
     const [menuOffset, setMenuOffset] = useState(MENU_GAP_PX);
     if (actions.length === 0) return null;
     const select = (action: RowSelectAction) => {

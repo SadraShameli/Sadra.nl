@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Building2, Pencil, Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -84,6 +83,7 @@ import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 import { firmEngagementSetSchema } from '~/lib/schemas/propAccounts';
 import type { propFirmEngagementOutputSchema } from '~/lib/schemas/propRecordOutputs';
 import { routes } from '~/lib/site/routes';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { firmsModelOf } from './firmsModel';

@@ -1,3 +1,5 @@
+import '~/lib/plainZodWords';
+
 import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import type { AccountListAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';

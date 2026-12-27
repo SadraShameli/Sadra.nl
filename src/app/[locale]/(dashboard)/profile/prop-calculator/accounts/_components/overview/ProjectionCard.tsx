@@ -224,7 +224,10 @@ function ProjectionChart({
     const { t } = useText('propOverview');
     const isPending = useIsPagePending();
     const [chosen, setChosen] = useState<null | string>(null);
-    const row = rows.find(({ key }) => key === chosen) ?? rows[0];
+    const charted = rows.filter(
+        (entry) => entry.result !== null || entry.isPending,
+    );
+    const row = charted.find(({ key }) => key === chosen) ?? charted[0];
     if (row === undefined && !isPending) return null;
     return (
         <div className="flex min-w-0 flex-col gap-3">
@@ -232,7 +235,7 @@ function ProjectionChart({
                 <PanelSubheading>{t('projection.chartTitle')}</PanelSubheading>
                 <PlanSelect
                     onValueChange={setChosen}
-                    plans={rows}
+                    plans={charted}
                     value={row?.key}
                 />
             </div>

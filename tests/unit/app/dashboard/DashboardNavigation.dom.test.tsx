@@ -105,9 +105,31 @@ describe('the dashboard navigation', () => {
             removeEventListener: vi.fn(),
         }));
         const user = Promise.resolve(signedIn);
+        window.history.replaceState(null, '', navigation.pathname);
         await act(async () => {
             root.render(shell(locale, user));
             await user;
+        });
+    }
+
+    async function goTo(pathname: string, isPhone: boolean): Promise<void> {
+        navigation.pathname = pathname;
+        await render(Locale.English, { isPhone });
+    }
+
+    async function gone(selector: string): Promise<void> {
+        await vi.waitFor(async () => {
+            await act(() => Promise.resolve());
+            expect(document.querySelector(selector)).toBeNull();
+        });
+    }
+
+    async function pressShortcut(): Promise<void> {
+        await act(async () => {
+            window.dispatchEvent(
+                new KeyboardEvent('keydown', { ctrlKey: true, key: 'k' }),
+            );
+            await Promise.resolve();
         });
     }
 
@@ -124,6 +146,7 @@ describe('the dashboard navigation', () => {
     afterEach(() => {
         act(() => root.unmount());
         document.body.replaceChildren();
+        window.history.replaceState(null, '', '/');
         vi.unstubAllGlobals();
     });
 
@@ -227,20 +250,53 @@ describe('the dashboard navigation', () => {
 
     it('opens the search with the keyboard and closes it again', async () => {
         await render(Locale.English);
-        const press = () =>
-            act(async () => {
-                window.dispatchEvent(
-                    new KeyboardEvent('keydown', { ctrlKey: true, key: 'k' }),
-                );
-                await Promise.resolve();
-            });
-        await press();
+        await pressShortcut();
         await shown('[cmdk-input]');
-        await press();
-        await vi.waitFor(async () => {
-            await act(() => Promise.resolve());
-            expect(document.querySelector('[cmdk-input]')).toBeNull();
+        await pressShortcut();
+        await gone('[cmdk-input]');
+    });
+
+    it('closes the search on another page, and opens it there with one press', async () => {
+        await render(Locale.English);
+        await pressShortcut();
+        await shown('[cmdk-input]');
+        await goTo(routes.profile.index, false);
+        await gone('[cmdk-input]');
+        await goTo(LIFTING_SETTINGS, false);
+        expect(document.querySelector('[cmdk-input]')).toBeNull();
+        await pressShortcut();
+        await shown('[cmdk-input]');
+    });
+
+    it('closes the account menu on another page', async () => {
+        await render(Locale.English);
+        const trigger = container.querySelector('[aria-label^="Account menu"]');
+        act(() => {
+            trigger?.dispatchEvent(
+                new KeyboardEvent('keydown', { bubbles: true, key: 'Enter' }),
+            );
         });
+        await shown('[role="menu"]');
+        await goTo(routes.profile.index, false);
+        await gone('[role="menu"]');
+    });
+
+    it('closes the menu of a phone on another page, and opens it there with one press', async () => {
+        const openMenu = () =>
+            act(() =>
+                container
+                    .querySelector<HTMLButtonElement>(
+                        ':scope header [aria-label="Open navigation"]',
+                    )
+                    ?.click(),
+            );
+        await render(Locale.English, { isPhone: true });
+        openMenu();
+        await shown('[role="dialog"]');
+        await goTo(routes.profile.index, true);
+        await gone('[role="dialog"]');
+        openMenu();
+        await shown('[role="dialog"]');
     });
 
     it('does not open the search on a covered page', async () => {

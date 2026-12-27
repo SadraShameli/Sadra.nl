@@ -238,7 +238,7 @@ function SetsPerMuscle({
     const { format, t } = useText('lifting');
     if (volume === undefined) {
         return (
-            <ul className="flex flex-col gap-2">
+            <ul aria-busy="true" className="flex flex-col gap-2">
                 {MUSCLE_VALUES.map((muscle) => (
                     <MuscleRow
                         bar={<Skeleton className="h-1.5 flex-1" />}

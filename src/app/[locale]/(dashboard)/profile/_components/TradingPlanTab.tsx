@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { Check, Copy, GripVertical, Pencil, Plus } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import {
@@ -71,6 +70,7 @@ import {
 } from '~/lib/trading/actions';
 import { isStarterPlan } from '~/lib/trading/planText';
 import type { TradingPlanRow } from '~/lib/trading/types';
+import { zodResolver } from '~/lib/zodResolver';
 
 import { PlanEditor } from './PlanEditor';
 

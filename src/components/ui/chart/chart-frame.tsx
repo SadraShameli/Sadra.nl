@@ -1,6 +1,8 @@
+import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
 import { CHART_SIZE_CLASS, ChartSize } from '~/components/ChartSkeleton';
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { cn } from '~/lib/utilities';
 
 export const CHART_FRAME_CLASS =
@@ -34,12 +36,14 @@ export function ChartPlaceholderFrame({
     readonly xAxisLabel?: string;
     readonly yAxisLabel?: string;
 }) {
+    const t = useTranslations('common.status');
     return (
         <div
             aria-busy="true"
             className={cn(CHART_FRAME_CLASS, CHART_SIZE_CLASS[size])}
             data-slot="chart"
         >
+            <LoadingStatus>{t('loading')}</LoadingStatus>
             <ChartHeader yAxisLabel={yAxisLabel} />
             {children}
             <ChartXAxisLabel>{xAxisLabel}</ChartXAxisLabel>

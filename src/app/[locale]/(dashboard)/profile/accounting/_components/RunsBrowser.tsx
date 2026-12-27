@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
 import { LoadNotice } from '~/components/LoadedContent';
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { MissingValue } from '~/components/MissingValue';
 import { StaleDataNotice } from '~/components/StaleDataNotice';
 import { Button } from '~/components/ui/button';
@@ -42,6 +43,7 @@ export function RunsBrowser() {
     const t = useTranslations('accounting.runs.browser');
     const statusText = useTranslations('accounting.labels.runStatus');
     const loads = useTranslations('accounting.labels.loads');
+    const waitText = useTranslations('common.status');
     const api = useTRPC();
     const [offset, setOffset] = useState<number>(INITIAL_RUN_LIST.offset);
     const [pageSize, setPageSize] = useState<number>(INITIAL_RUN_LIST.limit);
@@ -164,6 +166,9 @@ export function RunsBrowser() {
             <CardContent>
                 <LoadNotice noun={loads('connections')} query={credentialsQ} />
                 <StaleDataNotice queries={[runsQ]} subject="runs" />
+                <LoadingStatus isWaiting={runsQ.isPlaceholderData}>
+                    {waitText('loading')}
+                </LoadingStatus>
                 <DataTable
                     className={cn(
                         'transition-opacity',

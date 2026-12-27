@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Plus, X } from 'lucide-react';
 import { useId, useState } from 'react';
@@ -41,6 +40,7 @@ import {
     WEEK_START_VALUES,
 } from '~/lib/lifting/types';
 import { cn } from '~/lib/utilities';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 type ChoiceName = 'unitDistance' | 'unitLength' | 'unitWeight' | 'weekStart';

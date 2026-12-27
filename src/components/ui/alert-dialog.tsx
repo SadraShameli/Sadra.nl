@@ -4,6 +4,7 @@ import * as AlertDialogPrimitive from '@radix-ui/react-alert-dialog';
 import type * as React from 'react';
 
 import { Button } from '~/components/ui/button';
+import { useClosedOnLeave } from '~/components/ui/use-closed-on-leave';
 import { useReturnFocus } from '~/components/ui/use-return-focus';
 import { WINDOW_BUTTONS_CLASS } from '~/components/ui/window-buttons';
 import { cn } from '~/lib/utilities';
@@ -12,7 +13,11 @@ function AlertDialog({
     ...properties
 }: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
     return (
-        <AlertDialogPrimitive.Root data-slot="alert-dialog" {...properties} />
+        <AlertDialogPrimitive.Root
+            data-slot="alert-dialog"
+            {...properties}
+            {...useClosedOnLeave(properties)}
+        />
     );
 }
 

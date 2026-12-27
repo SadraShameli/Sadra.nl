@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Bookmark, RotateCcw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -37,6 +36,7 @@ import { useErrorText, useText } from '~/lib/i18n/useText';
 import { formNameSchema } from '~/lib/schemas/formText';
 import { MAX_SCENARIO_NAME_LENGTH } from '~/lib/schemas/propAccounts';
 import { cn } from '~/lib/utilities';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import type { ScenarioImportOutcome } from './savedScenarioSync';

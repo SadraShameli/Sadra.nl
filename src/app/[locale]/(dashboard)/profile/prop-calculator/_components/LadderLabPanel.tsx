@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { z } from 'zod';
 
@@ -7,6 +8,7 @@ import { HEADER_SCROLL_MARGIN } from '~/app/[locale]/(app)/_components/headerHei
 import { ChartSize } from '~/components/ChartSkeleton';
 import { LabelWithInfo } from '~/components/LabelWithInfo';
 import { latePart } from '~/components/latePart';
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { ToolPanel } from '~/components/ToolPanel';
 import { Alert, AlertDescription } from '~/components/ui/alert';
@@ -568,15 +570,17 @@ export default function LadderLabPanel({
                 )}
 
                 <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6">
-                    <div
-                        className="flex min-h-10 min-w-0 flex-1 flex-col justify-center gap-2 text-sm text-ink-muted"
-                        role="status"
-                    >
-                        <LadderRunStatus
-                            onShowResults={showResults}
-                            state={state}
-                            view={view}
-                        />
+                    <div className="flex min-h-10 min-w-0 flex-1 flex-col justify-center text-sm text-ink-muted">
+                        {state.phase === LadderRunPhase.Running && (
+                            <RunningLadderProgress progress={state.progress} />
+                        )}
+                        <div role="status">
+                            <LadderRunStatus
+                                onShowResults={showResults}
+                                state={state}
+                                view={view}
+                            />
+                        </div>
                     </div>
                     {state.phase === LadderRunPhase.Running ? (
                         <Button
@@ -783,6 +787,28 @@ function ladderProgressText(
           });
 }
 
+function RunningLadderProgress({
+    progress,
+}: {
+    readonly progress: LadderProgress;
+}) {
+    const toolsText = useText('propTools');
+    const { t } = toolsText;
+    const computing = useTranslations('common.status')('computing');
+    return (
+        <div className="flex flex-col gap-2">
+            <LoadingStatus>{computing}</LoadingStatus>
+            <span className="tabular-nums">
+                {ladderProgressText(toolsText, progress)}
+            </span>
+            <Progress
+                aria-label={t('ladderLab.progress')}
+                value={ladderProgressPercent(progress)}
+            />
+        </div>
+    );
+}
+
 function LadderRunStatus({
     onShowResults,
     state,
@@ -792,21 +818,8 @@ function LadderRunStatus({
     readonly state: LadderSearchState;
     readonly view: LadderLabView;
 }) {
-    const toolsText = useText('propTools');
-    const { format, t } = toolsText;
-    if (state.phase === LadderRunPhase.Running) {
-        return (
-            <>
-                <span className="tabular-nums">
-                    {ladderProgressText(toolsText, state.progress)}
-                </span>
-                <Progress
-                    aria-label={t('ladderLab.progress')}
-                    value={ladderProgressPercent(state.progress)}
-                />
-            </>
-        );
-    }
+    const { format, t } = useText('propTools');
+    if (state.phase === LadderRunPhase.Running) return null;
     switch (view.kind) {
         case LadderLabViewKind.Cancelled:
         case LadderLabViewKind.InputsChanged: {

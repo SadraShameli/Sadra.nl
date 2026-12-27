@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AudioLines, Download, Pause, Pencil, Play } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -62,6 +61,7 @@ import {
     recordingTitle,
 } from '~/lib/sensors/recordingTitle';
 import { apiRoutes } from '~/lib/site/routes';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import { NewItemAction } from './NewItemAction';

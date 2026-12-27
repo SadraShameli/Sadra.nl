@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -12,6 +11,7 @@ import { IsoDatePicker } from '~/components/ui/iso-date-picker';
 import { useText } from '~/lib/i18n/useText';
 import { compareText } from '~/lib/prop-accounts';
 import { roundCloseSchema } from '~/lib/schemas/propAccounts';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import type { StoredRound } from './roundRecords';

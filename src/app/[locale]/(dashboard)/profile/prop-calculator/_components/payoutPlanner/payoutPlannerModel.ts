@@ -1,3 +1,5 @@
+import '~/lib/plainZodWords';
+
 import { ZodError } from 'zod';
 
 import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 
 import { ErrorNumber } from '~/components/ErrorNumber';
 import { ObjectCard, ObjectCardSize } from '~/components/ObjectCard';
+import { TryAgainButton } from '~/components/TryAgainButton';
 import { Button } from '~/components/ui/button';
 import { Link } from '~/lib/i18n/navigation';
 import type { EmphasisHeading } from '~/lib/site/content';
@@ -50,9 +51,7 @@ function StatusCard({
             <ErrorNumber number={errorNumber} />
             <div className="object-card__actions object-card__rise">
                 {retry === undefined ? null : (
-                    <Button onClick={retry} type="button">
-                        {t('actions.tryAgain')}
-                    </Button>
+                    <TryAgainButton onTryAgain={retry} />
                 )}
                 <Button
                     asChild

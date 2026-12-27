@@ -1,3 +1,5 @@
+import '~/lib/plainZodWords';
+
 import {
     AccountStage,
     accountStageLabel,

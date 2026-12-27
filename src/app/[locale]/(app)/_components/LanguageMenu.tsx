@@ -1,6 +1,7 @@
 import { useLocale } from 'next-intl';
 import type { ComponentProps } from 'react';
 
+import { type OpenedPart, useIsOpenHere } from '~/components/openedPart';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -10,25 +11,25 @@ import {
 } from '~/components/ui/dropdown-menu';
 import { LOCALES } from '~/lib/i18n/Locale';
 import { localeName } from '~/lib/i18n/localeName';
+import { usePathname } from '~/lib/i18n/navigation';
 import { useSwitchLanguage } from '~/lib/i18n/useSwitchLanguage';
 
 export interface LanguageMenuProperties {
     readonly content: ComponentProps<typeof DropdownMenuContent>;
     readonly id: string;
-    readonly isOpen: boolean;
-    readonly onOpenChange: (isOpen: boolean) => void;
+    readonly opened: OpenedPart;
 }
 
-export function LanguageMenu({
-    content,
-    id,
-    isOpen,
-    onOpenChange,
-}: LanguageMenuProperties) {
+export function LanguageMenu({ content, id, opened }: LanguageMenuProperties) {
+    const isOpen = useIsOpenHere(opened, usePathname());
     const locale = useLocale();
     const switchLanguage = useSwitchLanguage();
     return (
-        <DropdownMenu modal={false} onOpenChange={onOpenChange} open={isOpen}>
+        <DropdownMenu
+            modal={false}
+            onOpenChange={opened.setIsOpen}
+            open={isOpen}
+        >
             <DropdownMenuTrigger asChild>
                 <span
                     aria-hidden

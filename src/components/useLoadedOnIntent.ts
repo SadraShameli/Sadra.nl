@@ -4,6 +4,8 @@ import { useTranslations } from 'next-intl';
 import { type ComponentType, useState } from 'react';
 import { toast } from 'sonner';
 
+import { useTryAgain } from '~/components/useTryAgain';
+
 type LoadPart<Properties> = () => Promise<ComponentType<Properties>>;
 
 interface LoadedOnIntent<Properties> {
@@ -25,13 +27,23 @@ export function useLoadedOnIntent<Properties>(
         return true;
     };
 
+    const loadOrReload = async () => {
+        if (!(await isLoaded())) window.location.reload();
+    };
+
+    const { tryAgain } = useTryAgain(() => void loadOrReload());
+
     const needPart = async (onMissing: () => void) => {
         if ((await isLoaded()) || (await isLoaded())) return;
         onMissing();
         toast.error(t('error.globalTitle'), {
             action: {
                 label: t('actions.tryAgain'),
-                onClick: () => window.location.reload(),
+                onClick: () => {
+                    tryAgain();
+                    if (!navigator.onLine)
+                        toast.info(t('actions.waitForConnection'));
+                },
             },
         });
     };

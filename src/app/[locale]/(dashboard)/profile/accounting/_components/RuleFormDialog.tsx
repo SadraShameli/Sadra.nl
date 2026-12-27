@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { parseISO, subDays } from 'date-fns';
 import { ChevronDown } from 'lucide-react';
@@ -55,6 +54,7 @@ import { errorText } from '~/lib/i18n/ErrorText';
 import { useText } from '~/lib/i18n/useText';
 import { localIsoDate } from '~/lib/localDate';
 import { formNameSchema, formRequiredTextSchema } from '~/lib/schemas/formText';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { CurrencyCombobox } from './CurrencyCombobox';

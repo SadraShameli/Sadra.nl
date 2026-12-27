@@ -677,6 +677,7 @@ export interface ProjectionRow {
     readonly finalNet: ProjectionFinalNet;
     readonly finalPayoutMedian: string;
     readonly finalSpendMedian: string;
+    readonly isPending: boolean;
     readonly key: string;
     readonly labels: ProjectionLabels;
     readonly notHonoured: readonly string[];
@@ -6569,6 +6570,7 @@ function projectionRow(
         },
         finalPayoutMedian: timelineText((timeline) => timeline.payoutP50),
         finalSpendMedian: timelineText((timeline) => timeline.spendP50),
+        isPending: slot.kind === EngineSlotKind.Pending,
         key: policyKeyOf(request.planSerial, request.optIns),
         labels: projectionLabels(text, request, slot),
         notHonoured:

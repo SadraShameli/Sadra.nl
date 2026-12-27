@@ -4,13 +4,18 @@ import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import { CheckIcon, ChevronRightIcon } from 'lucide-react';
 import type * as React from 'react';
 
+import { useClosedOnLeave } from '~/components/ui/use-closed-on-leave';
 import { cn } from '~/lib/utilities';
 
 function DropdownMenu({
     ...properties
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
     return (
-        <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...properties} />
+        <DropdownMenuPrimitive.Root
+            data-slot="dropdown-menu"
+            {...properties}
+            {...useClosedOnLeave(properties)}
+        />
     );
 }
 

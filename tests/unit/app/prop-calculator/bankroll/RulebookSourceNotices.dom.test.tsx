@@ -8,6 +8,7 @@ import {
     rulebookSourceNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/rulebookSource';
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
+import { waits } from '~/components/waits';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 
 interface Harness {
@@ -197,13 +198,15 @@ describe('the bankroll page says which rulebook it used (PT-63e, F-V24)', () => 
                 return container.textContent;
             }
 
-            it('says the default rulebook is used because the session is still pending, as a status, once', () => {
+            it('says the default rulebook is used because the session is still pending, by the one voice of the page', () => {
                 harness.sessionPending = true;
                 const text = render();
-                expect(occurrences(text, SESSION_PENDING_TEXT ?? '')).toBe(1);
+                expect(text).not.toContain(SESSION_PENDING_TEXT);
                 expect(
-                    container.querySelector('[role="status"]')?.textContent,
-                ).toBe(SESSION_PENDING_TEXT);
+                    waits
+                        .get()
+                        .filter(({ said }) => said === SESSION_PENDING_TEXT),
+                ).toHaveLength(1);
             });
 
             it('says the default rulebook is used because the session request failed, as an alert, once', () => {
@@ -225,13 +228,13 @@ describe('the bankroll page says which rulebook it used (PT-63e, F-V24)', () => 
                 ).toBe(FAILED_TEXT);
             });
 
-            it('says the default rulebook is used until the signed-in query loads, as a status, once', () => {
+            it('says the default rulebook is used until the signed-in query loads, by the one voice of the page', () => {
                 harness.userId = 'user-1';
                 const text = render();
-                expect(occurrences(text, LOADING_TEXT ?? '')).toBe(1);
+                expect(text).not.toContain(LOADING_TEXT);
                 expect(
-                    container.querySelector('[role="status"]')?.textContent,
-                ).toBe(LOADING_TEXT);
+                    waits.get().filter(({ said }) => said === LOADING_TEXT),
+                ).toHaveLength(1);
             });
 
             it('says nothing for a signed-out visitor', () => {

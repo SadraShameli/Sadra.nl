@@ -1,5 +1,8 @@
 'use client';
 
+import { LoadingStatus } from '~/components/LoadingStatus';
+import '~/lib/plainZodWords';
+
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { CircleCheck, FileUp } from 'lucide-react';
 import {
@@ -578,10 +581,10 @@ function CsvImportPanel<Column extends ImportColumn, Value>({
                 )}
                 <div className="flex flex-wrap items-center justify-end gap-2">
                     {preview === null && text.trim() !== '' && (
-                        <p
-                            className="m-0 mr-auto text-sm text-ink-muted"
-                            role="status"
-                        >
+                        <p className="m-0 mr-auto text-sm text-ink-muted">
+                            <LoadingStatus>
+                                {t('preview.checking')}
+                            </LoadingStatus>
                             {t('preview.checking')}
                         </p>
                     )}

@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
@@ -20,6 +19,7 @@ import {
     writeWeight,
 } from '~/lib/lifting/weightText';
 import { tooLongText } from '~/lib/schemas/formText';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import { WeightField } from './WeightField';

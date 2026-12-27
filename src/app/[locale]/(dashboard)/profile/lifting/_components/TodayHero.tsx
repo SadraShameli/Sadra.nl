@@ -125,7 +125,7 @@ function WorkoutCard() {
     const routines = useQuery(api.lifting.routine.list.queryOptions());
     const workout = active.data;
     return (
-        <Card>
+        <Card aria-busy={active.isPending || undefined}>
             <CardContent className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div className="flex min-w-0 flex-col gap-1">
                     <ToolSectionHeading>

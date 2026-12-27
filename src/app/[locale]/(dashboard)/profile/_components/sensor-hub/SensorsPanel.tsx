@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Pencil, Plus, Radio, Ruler } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -70,6 +69,7 @@ import {
     sensorUnitUpdateSchema,
 } from '~/lib/schemas/sensor-hub';
 import { useSensorText } from '~/lib/sensors/useSensorText';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import { NewItemAction } from './NewItemAction';

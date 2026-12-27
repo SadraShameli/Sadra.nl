@@ -1,8 +1,10 @@
 'use client';
 
-import { useEffect } from 'react';
+import { createContext, use, useEffect } from 'react';
 
 import { beginWait } from '~/components/waits';
+
+export const IsFarFromView = createContext(false);
 
 export function LoadingStatus({
     children,
@@ -11,9 +13,11 @@ export function LoadingStatus({
     readonly children: string;
     readonly isWaiting?: boolean;
 }): null {
+    const isFar = use(IsFarFromView);
+    const isAwaited = isWaiting && !isFar;
     useEffect(
-        () => (isWaiting ? beginWait(children) : undefined),
-        [children, isWaiting],
+        () => (isAwaited ? beginWait(children) : undefined),
+        [children, isAwaited],
     );
     return null;
 }

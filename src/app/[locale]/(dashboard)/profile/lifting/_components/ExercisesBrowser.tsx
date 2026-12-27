@@ -2,12 +2,15 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ChevronRight } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
 import { labelColumn } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/labelColumn';
+import { IntentLink } from '~/components/IntentLink';
 import { ListLimitNote } from '~/components/ListLimitNote';
 import { LoadNotice } from '~/components/LoadedContent';
+import { LoadingStatus } from '~/components/LoadingStatus';
 import {
     deleteRowAction,
     editRowAction,
@@ -30,7 +33,6 @@ import {
 import { FilterToggle } from '~/components/ui/filter-toggle';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useOnLeave } from '~/components/useOnLeave';
-import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
@@ -49,6 +51,7 @@ const ExerciseColumn = {
 export function ExercisesBrowser() {
     type Exercise = RouterOutputs['lifting']['exercise']['list'][number];
     const { format, t } = useText('lifting');
+    const waitText = useTranslations('common.status');
     const api = useTRPC();
     const queryClient = useQueryClient();
     const [editing, setEditing] = useState<Exercise | null>(null);
@@ -103,14 +106,14 @@ export function ExercisesBrowser() {
                     <div className="flex items-center justify-between gap-3">
                         <div className="flex min-w-0 flex-col gap-1">
                             <div className="flex flex-wrap items-center gap-2">
-                                <Link
+                                <IntentLink
                                     className="font-medium text-foreground hover:underline"
                                     href={routes.lifting.exercise(
                                         original.slug,
                                     )}
                                 >
                                     <bdi>{original.name}</bdi>
-                                </Link>
+                                </IntentLink>
                                 {original.isCustom && (
                                     <Badge>{t('shared.custom')}</Badge>
                                 )}
@@ -193,6 +196,9 @@ export function ExercisesBrowser() {
     return (
         <ToolPanel title={t('exercises.library')}>
             <LoadNotice noun={t('exercises.noun')} query={found} />
+            <LoadingStatus isWaiting={found.isPlaceholderData}>
+                {waitText('loading')}
+            </LoadingStatus>
             <DataTable<Exercise>
                 columns={columns}
                 data={rows}

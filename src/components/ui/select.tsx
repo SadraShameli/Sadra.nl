@@ -5,6 +5,7 @@ import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
 import * as React from 'react';
 
 import { FIELD_SURFACE_CLASS } from '~/components/ui/field-surface';
+import { useClosedOnLeave } from '~/components/ui/use-closed-on-leave';
 import { cn } from '~/lib/utilities';
 
 type ListAlign = 'end' | 'start';
@@ -42,10 +43,15 @@ function Select({
         },
     };
     const listAlign = React.useState<ListAlign>('start');
+    const closedOnLeave = useClosedOnLeave(properties);
     return (
         <PressedTriggerContext value={pressedTrigger}>
             <ListAlignContext value={listAlign}>
-                <SelectPrimitive.Root data-slot="select" {...properties} />
+                <SelectPrimitive.Root
+                    data-slot="select"
+                    {...properties}
+                    {...closedOnLeave}
+                />
             </ListAlignContext>
         </PressedTriggerContext>
     );

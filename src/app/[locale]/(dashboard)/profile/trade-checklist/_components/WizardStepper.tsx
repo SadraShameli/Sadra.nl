@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { AnimatePresence, LazyMotion, m } from 'framer-motion';
 import {
     ArrowLeft,
@@ -35,6 +34,7 @@ import { useText } from '~/lib/i18n/useText';
 import type { Answers, AssessmentResult } from '~/lib/schemas/trading';
 import type { TradingPlanRow } from '~/lib/schemas/tradingRows';
 import { findCurrentWindow, scoreAssessment } from '~/lib/trading/scoring';
+import { zodResolver } from '~/lib/zodResolver';
 
 import { ChecklistFrame } from './ChecklistFrame';
 import {

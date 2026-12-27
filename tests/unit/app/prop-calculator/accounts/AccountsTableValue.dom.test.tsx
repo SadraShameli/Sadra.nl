@@ -809,21 +809,14 @@ describe('account list and detail header lead with value and next action (PT-68)
             expect(rowOf('Zulu').textContent).toContain('$2,500');
         });
 
-        it('keeps the table cells as cells while values compute and announces the work once', () => {
+        it('keeps the table cells as cells while values compute and gives the table no voice of its own', () => {
             answerEverything(
                 [fundedAccount('a', 'Alpha'), fundedAccount('z', 'Zulu')],
                 [snapshotOf('a', 52_000), snapshotOf('z', 53_000)],
             );
             render(<AccountsTable userId={USER_ID} />);
-            expect(
-                container.querySelectorAll(':scope tbody [role="status"]'),
-            ).toHaveLength(0);
             expect(container.querySelectorAll('td[role]')).toHaveLength(0);
-            expect(
-                container.querySelectorAll(
-                    '[role="status"]:not([aria-hidden="true"])',
-                ),
-            ).toHaveLength(1);
+            expect(container.querySelector('[role="status"]')).toBeNull();
         });
 
         it('derives the owner from its own accounts when no user id is given', () => {

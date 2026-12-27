@@ -13,6 +13,11 @@ import {
 } from 'react';
 
 import { BlockableLink } from '~/components/NavigationBlocker';
+import {
+    type OpenedPart,
+    useIsOpenHere,
+    useOpenedPart,
+} from '~/components/openedPart';
 import { Button } from '~/components/ui/button';
 import {
     Collapsible,
@@ -82,13 +87,14 @@ export function DashboardNavigation({ user }: SignedInProperties) {
     const { isMobile } = useSidebar();
     const palette = useDialogOnDemand(loadCommandPalette);
     const paletteHint = usePaletteHint();
-    const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+    const search = useOpenedPart();
     const openPalette = async () => {
-        if (await palette.demand()) setIsPaletteOpen(true);
+        search.setIsOpen(true);
+        if (!(await palette.demand())) search.setIsOpen(false);
     };
     usePaletteShortcut(() => {
-        if (isPaletteOpen) setIsPaletteOpen(false);
-        else void openPalette();
+        if (search.openedAt === null) void openPalette();
+        else search.setIsOpen(false);
     });
     const list = useRef<HTMLDivElement>(null);
     const hasMoreBelow = useHasMoreBelow(list, !isMobile);
@@ -96,10 +102,9 @@ export function DashboardNavigation({ user }: SignedInProperties) {
         <DashboardUserContext value={user}>
             <Suspense fallback={null}>
                 <NavigationDialogs
-                    isPaletteOpen={isPaletteOpen}
-                    onPaletteOpenChange={setIsPaletteOpen}
                     onSearch={() => void openPalette()}
                     Palette={palette.Dialog}
+                    search={search}
                     user={user}
                 />
             </Suspense>
@@ -173,42 +178,45 @@ export function DashboardNavigation({ user }: SignedInProperties) {
 }
 
 function NavigationDialogs({
-    isPaletteOpen,
-    onPaletteOpenChange,
     onSearch,
     Palette,
+    search,
     user,
 }: SignedInProperties & {
-    readonly isPaletteOpen: boolean;
-    readonly onPaletteOpenChange: (isOpen: boolean) => void;
     readonly onSearch: () => void;
     readonly Palette: ComponentType<
         ComponentProps<typeof DashboardCommandPalette>
     > | null;
+    readonly search: OpenedPart;
 }) {
     const known = use(user);
     const groups = dashboardGroupsFor(known?.role ?? ROLE.USER);
     const { demand, Dialog: Menu } = useDialogOnDemand(loadMenuDialog);
-    const { openMobile, setOpenMobile } = useSidebar();
-    const isMenuMissing = openMobile && Menu === null;
+    const { mobileMenu } = useSidebar();
+    const { setIsOpen: setIsMenuOpen } = mobileMenu;
+    const pathname = usePathname();
+    const isMenuOpen = useIsOpenHere(mobileMenu, pathname);
+    const isSearchOpen = useIsOpenHere(search, pathname);
+    const isMenuMissing = isMenuOpen && Menu === null;
     useEffect(() => {
         if (!isMenuMissing) return;
         void (async () => {
-            if (!(await demand())) setOpenMobile(false);
+            if (!(await demand())) setIsMenuOpen(false);
         })();
-    }, [demand, isMenuMissing, setOpenMobile]);
+    }, [demand, isMenuMissing, setIsMenuOpen]);
     return (
         <>
             {Palette !== null && (
                 <Palette
                     groups={groups}
-                    isOpen={isPaletteOpen}
-                    onOpenChange={onPaletteOpenChange}
+                    isOpen={isSearchOpen}
+                    onOpenChange={search.setIsOpen}
                 />
             )}
             {Menu !== null && (
                 <Menu
                     groups={groups}
+                    isOpen={isMenuOpen}
                     isVisitor={known === null}
                     onSearch={onSearch}
                 />

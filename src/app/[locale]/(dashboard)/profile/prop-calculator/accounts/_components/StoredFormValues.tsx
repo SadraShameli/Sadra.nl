@@ -1,8 +1,10 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { createContext, type ReactNode, use } from 'react';
 
 import { PendingText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/PendingText';
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { SelectValue } from '~/components/ui/select';
 import { SkeletonText } from '~/components/ui/skeleton';
 
@@ -15,8 +17,10 @@ export function StoredFormValues({
     readonly children: ReactNode;
     readonly isPending: boolean;
 }) {
+    const t = useTranslations('common.status');
     return (
         <AreStoredValuesPending value={isPending}>
+            <LoadingStatus isWaiting={isPending}>{t('loading')}</LoadingStatus>
             {children}
         </AreStoredValuesPending>
     );

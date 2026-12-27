@@ -25,7 +25,11 @@ import {
     NavigationMenuTrigger,
 } from '~/components/ui/navigation-menu';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
-import { keepPresses, PRESSES_READY } from '~/lib/site/keepPresses';
+import {
+    keepPresses,
+    MISSING_PART_ID,
+    PRESSES_READY,
+} from '~/lib/site/keepPresses';
 
 const SCRIPT = 'https://sadra.nl/_next/static/chunk.js';
 const OTHER = 'https://sadra.nl/_next/static/other.js';
@@ -48,6 +52,10 @@ function failScript(address: string): void {
     script.dispatchEvent(new Event('error'));
 }
 
+const isNoticeShown = () =>
+    document.querySelector<HTMLElement>(`#${MISSING_PART_ID}`)?.hidden ===
+    false;
+
 const becomeReady = () => document.dispatchEvent(new Event(PRESSES_READY));
 
 beforeEach(() => {
@@ -58,10 +66,11 @@ beforeEach(() => {
             if (node instanceof HTMLScriptElement) fetched.push(node.src);
     });
     document.body.innerHTML =
-        '<button type="button" id="menu"></button><button type="button" id="other"></button><a href="#x">link</a>';
+        '<button type="button" id="menu"></button><button type="button" id="other"></button><a href="#x">link</a>' +
+        `<div hidden id="${MISSING_PART_ID}"><button type="button" id="again"></button></div>`;
     for (const button of document.querySelectorAll('button'))
         button.addEventListener('click', () => pressed(button.id));
-    keepPresses(PRESSES_READY);
+    keepPresses(PRESSES_READY, MISSING_PART_ID);
 });
 
 afterEach(() => {
@@ -106,17 +115,21 @@ it('fetches a lost script once more and keeps presses until then', () => {
 });
 
 describe('a script that was asked for before anybody listened', () => {
-    function pageWith(scripts: Readonly<Record<string, object[]>>): void {
+    function pageWith(
+        scripts: Readonly<Record<string, object[]>>,
+        isForOldBrowsers = false,
+    ): void {
         for (const src of Object.keys(scripts)) {
             const script = document.createElement('script');
             script.type = 'text/plain';
+            script.toggleAttribute('nomodule', isForOldBrowsers);
             script.src = src;
             document.body.append(script);
         }
         vi.spyOn(performance, 'getEntriesByName').mockImplementation(
             (name) => (scripts[name] ?? []) as never,
         );
-        keepPresses(PRESSES_READY);
+        keepPresses(PRESSES_READY, MISSING_PART_ID);
     }
 
     const left = () =>
@@ -146,6 +159,13 @@ describe('a script that was asked for before anybody listened', () => {
         expect(left()).toEqual([OTHER]);
     });
 
+    it('stays when it is only for old browsers', () => {
+        pageWith({ [SCRIPT]: [] }, true);
+        window.dispatchEvent(new Event('load'));
+        expect(fetched).toEqual([]);
+        expect(left()).toEqual([SCRIPT]);
+    });
+
     it('stays when the page became ready without a record of it', () => {
         pageWith({ [SCRIPT]: [] });
         becomeReady();
@@ -155,12 +175,80 @@ describe('a script that was asked for before anybody listened', () => {
     });
 });
 
-it('lets presses through when the code of the page cannot load', () => {
-    failScript(SCRIPT);
-    failScript(SCRIPT);
-    expect(fetched).toEqual([SCRIPT]);
-    press('#menu');
-    expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
+describe('when the code of the page does not come', () => {
+    let reload = vi.fn<() => void>();
+
+    beforeEach(() => {
+        reload = vi.spyOn(window.location, 'reload').mockReturnValue();
+    });
+
+    function loseForGood(): void {
+        failScript(SCRIPT);
+        failScript(SCRIPT);
+    }
+
+    it('says so once a script is lost for the second time', () => {
+        failScript(SCRIPT);
+        expect(isNoticeShown()).toBe(false);
+        failScript(SCRIPT);
+        expect(fetched).toEqual([SCRIPT]);
+        expect(isNoticeShown()).toBe(true);
+    });
+
+    it('goes away with a press beside it, and comes back on a dead button', () => {
+        loseForGood();
+        press('a');
+        expect(isNoticeShown()).toBe(false);
+        expect(press('#menu').defaultPrevented).toBe(true);
+        expect(isNoticeShown()).toBe(true);
+        expect(pressed).not.toHaveBeenCalled();
+    });
+
+    it('goes away when the page becomes ready after all', () => {
+        loseForGood();
+        becomeReady();
+        expect(isNoticeShown()).toBe(false);
+    });
+
+    it('says so when a press has waited for twenty seconds', () => {
+        vi.useFakeTimers();
+        press('#menu');
+        vi.advanceTimersByTime(15_000);
+        press('#other');
+        expect(isNoticeShown()).toBe(false);
+        vi.advanceTimersByTime(5000);
+        expect(isNoticeShown()).toBe(true);
+        vi.useRealTimers();
+    });
+
+    it('says nothing on a slow page that nobody pressed', () => {
+        vi.useFakeTimers();
+        vi.advanceTimersByTime(60_000);
+        expect(isNoticeShown()).toBe(false);
+        vi.useRealTimers();
+    });
+
+    it('loads the page again on "Try again"', () => {
+        loseForGood();
+        press('#again');
+        expect(reload).toHaveBeenCalledOnce();
+    });
+
+    it.each([
+        ['loads the page again at the first connection', false, 1],
+        ['stays when the page became ready meanwhile', true, 0],
+    ])('%s', (_name, isReadyMeanwhile, reloads) => {
+        const connection = vi.spyOn(navigator, 'onLine', 'get');
+        connection.mockReturnValue(false);
+        loseForGood();
+        press('#again');
+        expect(reload).not.toHaveBeenCalled();
+        expect(isNoticeShown()).toBe(true);
+        if (isReadyMeanwhile) becomeReady();
+        connection.mockReturnValue(true);
+        window.dispatchEvent(new Event('online'));
+        expect(reload).toHaveBeenCalledTimes(reloads);
+    });
 });
 
 it('gives back the press it already held when a part then fails to load', () => {
@@ -250,9 +338,13 @@ describe('on a part that gets its code later than the page', () => {
         becomeReady();
         vi.advanceTimersByTime(20_100);
         expect(pressed).not.toHaveBeenCalled();
+        expect(isNoticeShown()).toBe(true);
 
+        press('a');
+        expect(isNoticeShown()).toBe(false);
         expect(press('#menu').defaultPrevented).toBe(false);
         expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
+        expect(isNoticeShown()).toBe(true);
     });
 
     it('forgets a press on a button that is gone', () => {

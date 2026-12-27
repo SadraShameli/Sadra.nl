@@ -3,6 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DefaultTradingPlanSetup } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/DefaultTradingPlanSetup';
+import { waits } from '~/components/waits';
 import { ActionRefusal, onRefusedLogin } from '~/lib/auth/refusedLogin';
 
 const actions = vi.hoisted(() => ({
@@ -88,11 +89,9 @@ describe('DefaultTradingPlanSetup', () => {
             );
         });
         expect(container.textContent).toContain('Checklist');
-        expect(container.querySelector('[role="status"]')?.classList).toContain(
-            'sr-only',
-        );
-        expect(container.querySelector('[role="status"]')?.textContent).toBe(
+        expect(container.querySelector('[role="status"]')).toBeNull();
+        expect(waits.get().map(({ said }) => said)).toEqual([
             'Adding your first trading plan.',
-        );
+        ]);
     });
 });

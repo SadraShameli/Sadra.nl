@@ -10,8 +10,10 @@ import {
     type SortingState,
     useTable,
 } from '@tanstack/react-table';
+import { useTranslations } from 'next-intl';
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { useIsPagePending } from '~/components/pagePending';
 import { Button } from '~/components/ui/button';
 import {
@@ -165,6 +167,7 @@ export function DataTable<TData extends RowData>({
     totalRows,
 }: DataTableProperties<TData>) {
     const { format, t } = useText('common.table');
+    const statusText = useTranslations('common.status');
     const isLoading = useIsPagePending() || isLoadingRows;
     const scrollerReference = useRef<HTMLDivElement>(null);
     const edges = useScrollStrip(scrollerReference, {
@@ -354,6 +357,9 @@ export function DataTable<TData extends RowData>({
                 )}
                 data-slot="data-table"
             >
+                <LoadingStatus isWaiting={isLoading}>
+                    {statusText('loading')}
+                </LoadingStatus>
                 {(hasTools ||
                     hasFilters ||
                     hasMenu ||

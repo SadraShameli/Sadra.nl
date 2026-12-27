@@ -1046,6 +1046,7 @@ function EditorLink({
             </PopoverTrigger>
             <PopoverContent
                 align="start"
+                aria-label={labels.link}
                 className="w-80 p-1"
                 collisionPadding={8}
                 data-slot="editor-link-content"

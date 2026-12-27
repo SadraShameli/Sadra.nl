@@ -26,6 +26,7 @@ describe('SectionError', () => {
             root.unmount();
         });
         container.remove();
+        vi.restoreAllMocks();
         vi.unstubAllGlobals();
     });
 
@@ -94,6 +95,46 @@ describe('SectionError', () => {
             expect(report).not.toHaveBeenCalled();
         },
     );
+
+    it.each(Object.values(SectionErrorScope))(
+        'waits for a connection in the %s scope and then tries once by itself',
+        async (scope) => {
+            const connection = vi.spyOn(navigator, 'onLine', 'get');
+            connection.mockReturnValue(false);
+            const retry = vi.fn<() => void>();
+            await render(scope, retry);
+
+            pressTryAgain();
+            expect(retry).not.toHaveBeenCalled();
+            expect(container.textContent).toContain(
+                'Waiting for a connection…',
+            );
+
+            connection.mockReturnValue(true);
+            act(() => {
+                window.dispatchEvent(new Event('online'));
+            });
+            act(() => {
+                window.dispatchEvent(new Event('online'));
+            });
+            expect(retry).toHaveBeenCalledOnce();
+            expect(container.textContent).toContain('Try again');
+        },
+    );
+
+    it('tries nothing any more once the person has left the page', async () => {
+        const connection = vi.spyOn(navigator, 'onLine', 'get');
+        connection.mockReturnValue(false);
+        const retry = vi.fn<() => void>();
+        await render(SectionErrorScope.Page, retry);
+        pressTryAgain();
+        act(() => {
+            root.render(null);
+        });
+        connection.mockReturnValue(true);
+        window.dispatchEvent(new Event('online'));
+        expect(retry).not.toHaveBeenCalled();
+    });
 
     it('throws the switch on for a retry and lets it trip again', async () => {
         await render(SectionErrorScope.Page);

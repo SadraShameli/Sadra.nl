@@ -19,6 +19,7 @@ export function AccountMenu({ signedIn }: { readonly signedIn: boolean }) {
     const {
         content,
         menu,
+        opened,
         trigger: {
             onPointerDown: pressHover,
             onPointerEnter,
@@ -99,6 +100,7 @@ export function AccountMenu({ signedIn }: { readonly signedIn: boolean }) {
                     }}
                     id={id}
                     menu={menu}
+                    opened={opened}
                     signedIn={signedIn}
                 />
             )}

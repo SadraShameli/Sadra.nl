@@ -1621,6 +1621,7 @@ function PendingReadiness({ result }: PendingReadinessProperties) {
                     <SampledText>{lines.detail}</SampledText>
                 )
             }
+            isPending
             title={
                 lines === null ? (
                     <SkeletonText className="w-full max-w-sm" />

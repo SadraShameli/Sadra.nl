@@ -1,6 +1,7 @@
+export const MISSING_PART_ID = 'missing-part';
 export const PRESSES_READY = 'site:presses-ready';
 
-export function keepPresses(readyEvent: string): void {
+export function keepPresses(readyEvent: string, missingPartId: string): void {
     const WAITS_FOR_CODE =
         'button:not([type="submit"]), form[method="post" i]:not([action]) [type="submit"], [role="checkbox"], [role="radio"], [role="switch"]';
     const OPEN_MENU =
@@ -16,7 +17,39 @@ export function keepPresses(readyEvent: string): void {
     let kept: Element | null = null;
     let endsAt: null | number = null;
     let nextTry: ReturnType<typeof setTimeout> | undefined;
+    let givesUp: ReturnType<typeof setTimeout> | undefined;
+    let isPartMissing = false;
     let unheard: Element | null = null;
+
+    const notice = (): HTMLElement | null =>
+        document.querySelector<HTMLElement>(`#${missingPartId}`);
+    const showNotice = (isShown: boolean): void => {
+        const shown = notice();
+        if (shown !== null) shown.hidden = !isShown;
+    };
+    const missPart = (): void => {
+        isPartMissing = true;
+        showNotice(true);
+    };
+    const loadPageAgain = (): void => {
+        if (notice()?.hidden === false) window.location.reload();
+    };
+    const answerNotice = (event: MouseEvent): void => {
+        const { target } = event;
+        if (!(target instanceof Element) || !notice()?.contains(target)) {
+            showNotice(false);
+            return;
+        }
+        event.stopImmediatePropagation();
+        const button = target.closest('button');
+        if (button === null) return;
+        if (navigator.onLine) {
+            loadPageAgain();
+            return;
+        }
+        button.setAttribute('aria-busy', 'true');
+        window.addEventListener('online', loadPageAgain, { once: true });
+    };
 
     const isAnswering = (control: Element): boolean => {
         let hasArrived = false;
@@ -54,12 +87,15 @@ export function keepPresses(readyEvent: string): void {
         unheard = null;
         if (wasHeard && isListening(control)) {
             kept = null;
+            if (!isAnswering(control)) showNotice(true);
             return;
         }
         event.preventDefault();
         event.stopImmediatePropagation();
         kept = control;
         if (endsAt !== null) release();
+        else if (isPartMissing) showNotice(true);
+        else givesUp ??= setTimeout(missPart, LONGEST_WAIT_MS);
     };
     const stayOnPage = (event: Event): void => event.preventDefault();
     const pressAgain = (control: Element): void => {
@@ -83,7 +119,11 @@ export function keepPresses(readyEvent: string): void {
     };
     const release = (): void => {
         clearTimeout(nextTry);
-        endsAt ??= performance.now() + LONGEST_WAIT_MS;
+        if (endsAt === null) {
+            clearTimeout(givesUp);
+            showNotice(false);
+            endsAt = performance.now() + LONGEST_WAIT_MS;
+        }
         const control = kept;
         if (control === null) return;
         const isWaiting = control.isConnected && !isAnswering(control);
@@ -92,12 +132,17 @@ export function keepPresses(readyEvent: string): void {
             return;
         }
         kept = null;
-        if (control.isConnected && !isWaiting) pressAgain(control);
+        if (isWaiting) showNotice(true);
+        else if (control.isConnected) pressAgain(control);
     };
     const loseScript = (script: HTMLScriptElement): void => {
         const { src } = script;
-        if (endsAt !== null || fetchedAgain.has(src)) {
+        if (endsAt !== null) {
             keeping.abort();
+            return;
+        }
+        if (fetchedAgain.has(src)) {
+            missPart();
             return;
         }
         fetchedAgain.add(src);
@@ -109,7 +154,7 @@ export function keepPresses(readyEvent: string): void {
     };
     const early = [
         ...document.querySelectorAll<HTMLScriptElement>(
-            `script[src*="${SITE_SCRIPTS}"]`,
+            `script[src*="${SITE_SCRIPTS}"]:not([nomodule])`,
         ),
     ];
     const entriesOf = ({ src }: HTMLScriptElement): PerformanceEntry[] =>
@@ -129,6 +174,7 @@ export function keepPresses(readyEvent: string): void {
             if (script.isConnected && isLost(script)) loseScript(script);
     };
 
+    window.addEventListener('click', answerNotice, { capture: true });
     window.addEventListener('pointerdown', noteUnheard, {
         capture: true,
         signal,

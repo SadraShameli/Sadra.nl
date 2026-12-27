@@ -40,7 +40,6 @@ export function ToolPanel({
     const t = useTranslations('common.info');
     return (
         <Card
-            aria-busy={isComputing || undefined}
             className={cn('app-tool__panel', 'min-w-0', className)}
             {...properties}
         >

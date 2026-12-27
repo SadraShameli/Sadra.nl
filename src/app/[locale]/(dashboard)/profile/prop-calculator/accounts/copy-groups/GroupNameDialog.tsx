@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -10,6 +9,7 @@ import { FormTextField } from '~/components/FormFields';
 import { Dialog } from '~/components/ui/dialog';
 import { errorMessage } from '~/lib/errorMessage';
 import { useText } from '~/lib/i18n/useText';
+import { zodResolver } from '~/lib/zodResolver';
 
 const groupNameFormSchema = z
     .object({ name: z.string() })

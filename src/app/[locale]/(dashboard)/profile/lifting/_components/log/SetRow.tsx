@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { Check, ListPlus } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -25,6 +24,7 @@ import { useOnDiscard } from '~/components/useOnDiscard';
 import { useErrorText, useText } from '~/lib/i18n/useText';
 import { ClockDuration } from '~/lib/lifting/format';
 import { cn } from '~/lib/utilities';
+import { zodResolver } from '~/lib/zodResolver';
 
 import {
     type LoggedSet,

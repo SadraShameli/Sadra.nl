@@ -21,8 +21,10 @@ const auth = vi.hoisted(() => ({
 vi.mock('~/lib/auth/client', () => ({
     authClient: { signOut: auth.signOut },
 }));
+const navigation = vi.hoisted(() => ({ pathname: '/contact' }));
+
 vi.mock('next/navigation', () => ({
-    usePathname: () => routes.contact,
+    usePathname: () => navigation.pathname,
     useRouter: () => ({ push: vi.fn() }),
 }));
 
@@ -117,7 +119,7 @@ describe('AccountMenu', () => {
     let container: HTMLDivElement;
     let root: Root;
 
-    async function open(isSignedIn: boolean, locale = Locale.English) {
+    function draw(isSignedIn: boolean, locale = Locale.English) {
         act(() => {
             root.render(
                 withMessages(
@@ -132,6 +134,10 @@ describe('AccountMenu', () => {
                 ),
             );
         });
+    }
+
+    async function open(isSignedIn: boolean, locale = Locale.English) {
+        draw(isSignedIn, locale);
         const trigger = container.querySelector('button');
         if (trigger === null) throw new Error('no menu button');
         await pressEnter(trigger);
@@ -147,6 +153,7 @@ describe('AccountMenu', () => {
             removeEventListener: vi.fn(),
             removeListener: vi.fn(),
         }));
+        navigation.pathname = routes.contact;
         window.history.replaceState(null, '', routes.contact);
         container = document.createElement('div');
         document.body.append(container);
@@ -177,6 +184,20 @@ describe('AccountMenu', () => {
 
         await movePointer(trigger, 'pointerout', 'mouse');
         expect(menuItems()).toHaveLength(0);
+    });
+
+    it('closes on another page and stays closed on the way back', async () => {
+        await open(false);
+        expect(isOpen()).toBe(true);
+        navigation.pathname = routes.home;
+        draw(false);
+        expect(isOpen()).toBe(false);
+        expect(menuButton().getAttribute('aria-expanded')).toBe('false');
+        navigation.pathname = routes.contact;
+        draw(false);
+        expect(isOpen()).toBe(false);
+        await open(false);
+        expect(isOpen()).toBe(true);
     });
 
     it('waits for a tap on a touch screen', async () => {

@@ -9,6 +9,7 @@ import { PressesReady } from '~/components/PressesReady';
 import type { SectionErrorProperties } from '~/components/SectionError';
 import { Button } from '~/components/ui/button';
 import { useReportedError } from '~/components/useReportedError';
+import { useTryAgain } from '~/components/useTryAgain';
 import { geist, geistMono } from '~/fonts';
 import { documentLocale } from '~/lib/i18n/documentLocale';
 import { DEFAULT_LOCALE, Locale } from '~/lib/i18n/Locale';
@@ -70,6 +71,7 @@ function PlainErrorScreen({
     locale,
 }: GlobalErrorScreenProperties) {
     const text = LAST_ERROR_TEXTS[locale];
+    const { isWaiting, tryAgain } = useTryAgain(() => window.location.reload());
     return (
         <main className="m-auto flex flex-col items-center gap-6 p-6">
             <AnimatedPageTitle
@@ -81,8 +83,8 @@ function PlainErrorScreen({
                     {text.number.replace('{number}', errorNumber)}
                 </p>
             )}
-            <Button onClick={() => window.location.reload()} type="button">
-                {text.tryAgain}
+            <Button onClick={tryAgain} type="button">
+                {isWaiting ? text.waitForConnection : text.tryAgain}
             </Button>
         </main>
     );

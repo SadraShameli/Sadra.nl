@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { hasComputingIndicator } from '~tests/unit/app/prop-calculator/computingIndicator';
 
 import { advisorWorkerCacheKey } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/advisorWorkerMessages';
 import { writeLastFigures } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/lastFigures';
@@ -551,10 +552,10 @@ describe('the advice panel passes the entered instrument and stop to the advisor
             panelOf(container, 'Your trades for today').textContent,
         ).toContain('$250');
         expect(
-            panelOf(container, 'Best choices in the simulation').getAttribute(
-                'aria-busy',
+            hasComputingIndicator(
+                panelOf(container, 'Best choices in the simulation'),
             ),
-        ).toBe('true');
+        ).toBe(true);
         expect(
             container.querySelector('[data-slot="pending-page"]'),
         ).toBeNull();

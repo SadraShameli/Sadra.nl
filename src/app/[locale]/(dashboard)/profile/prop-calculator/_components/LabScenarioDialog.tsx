@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
@@ -22,6 +21,7 @@ import {
     type InstrumentSymbol,
 } from '~/lib/prop-calculator';
 import { LAB_SCENARIO_BOUNDS, labScenarioSchema } from '~/lib/schemas/url';
+import { zodResolver } from '~/lib/zodResolver';
 
 import DayStopRulePicker from './DayStopRulePicker';
 import { labScenarioLabel, storedLabScenarioLabel } from './labScenarioLabel';

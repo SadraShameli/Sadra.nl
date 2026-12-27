@@ -2,6 +2,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { withMessages } from '~tests/stubs/withMessages';
+import { hasComputingIndicator } from '~tests/unit/app/prop-calculator/computingIndicator';
 import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 import { labelledSelect } from '~tests/unit/app/prop-calculator/labelledControl';
 import { typeInto } from '~tests/unit/components/formDialog';
@@ -183,9 +184,8 @@ function isLiveTransferCardBusy(scope: HTMLElement): boolean {
         (candidate) =>
             candidate.textContent === 'Chance to go live after a payout',
     );
-    return (
-        heading?.closest('[data-slot="card"]')?.getAttribute('aria-busy') ===
-        'true'
+    return hasComputingIndicator(
+        heading?.closest('[data-slot="card"]') ?? null,
     );
 }
 

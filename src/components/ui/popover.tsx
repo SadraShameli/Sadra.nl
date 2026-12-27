@@ -3,6 +3,7 @@
 import * as PopoverPrimitive from '@radix-ui/react-popover';
 import type * as React from 'react';
 
+import { useClosedOnLeave } from '~/components/ui/use-closed-on-leave';
 import { useDoesMediaMatch } from '~/components/useDoesMediaMatch';
 import { cn } from '~/lib/utilities';
 
@@ -16,7 +17,13 @@ export const CALENDAR_POPOVER_CLASS =
 function Popover({
     ...properties
 }: React.ComponentProps<typeof PopoverPrimitive.Root>) {
-    return <PopoverPrimitive.Root data-slot="popover" {...properties} />;
+    return (
+        <PopoverPrimitive.Root
+            data-slot="popover"
+            {...properties}
+            {...useClosedOnLeave(properties)}
+        />
+    );
 }
 
 function PopoverAnchor({

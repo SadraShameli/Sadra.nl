@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { type ComponentType, lazy, Suspense } from 'react';
 
 import { ErrorNumber } from '~/components/ErrorNumber';
-import { Button } from '~/components/ui/button';
+import { TryAgainButton } from '~/components/TryAgainButton';
 import { useReportedError } from '~/components/useReportedError';
 
 export enum SectionErrorScope {
@@ -75,9 +75,7 @@ function PlainSectionError({
                 {t('error.sectionLead', { scope })}
             </p>
             <ErrorNumber number={errorNumber} />
-            <Button onClick={() => window.location.reload()} type="button">
-                {t('actions.tryAgain')}
-            </Button>
+            <TryAgainButton onTryAgain={() => window.location.reload()} />
         </div>
     );
 }

@@ -14,6 +14,7 @@ import {
     PopoverContent,
     PopoverTrigger,
 } from '~/components/ui/popover';
+import { useOnLeave } from '~/components/useOnLeave';
 import { readTypedDate } from '~/lib/i18n/typedDate';
 import { useText } from '~/lib/i18n/useText';
 import { parseLocalDate } from '~/lib/localDate';
@@ -56,6 +57,7 @@ export function IsoDatePicker({
 }) {
     const { format, t } = useText('common');
     const [isOpen, setIsOpen] = React.useState(false);
+    useOnLeave(() => setIsOpen(false));
     const [typed, setTyped] = React.useState<null | string>(null);
     const stored = value ?? '';
     const selected = parseLocalDate(stored);
@@ -112,7 +114,11 @@ export function IsoDatePicker({
                     </PopoverTrigger>
                 </div>
             </PopoverAnchor>
-            <PopoverContent align="start" className={CALENDAR_POPOVER_CLASS}>
+            <PopoverContent
+                align="start"
+                aria-label={ariaLabel ?? t('datePicker.pickDate')}
+                className={CALENDAR_POPOVER_CLASS}
+            >
                 <Calendar
                     {...(selected && { defaultMonth: selected })}
                     disabled={[

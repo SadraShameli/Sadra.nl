@@ -83,7 +83,7 @@ import {
 } from '~/lib/prop-calculator/simulator';
 import { PayoutPlannerUrlParameter } from '~/lib/schemas/payoutPlannerUrlParameter';
 
-import { hasComputingIndicator } from './computingIndicator';
+import { hasComputingIndicator, hasSilencedVoice } from './computingIndicator';
 import { infoText, withInfoTexts } from './infoPopover';
 import { statStripValue } from './statStripValue';
 
@@ -544,10 +544,9 @@ describe('PayoutPlannerView (PT-31e)', () => {
 
     function isShowingLoadingSkeleton(heading: string): boolean {
         const section = sectionOf(heading);
-        const busy = section.querySelector(':scope [aria-busy="true"]');
         return (
-            busy !== null &&
-            hasComputingIndicator(busy) &&
+            hasComputingIndicator(section) &&
+            !hasSilencedVoice(section) &&
             section.querySelector('[data-slot="skeleton"]') !== null
         );
     }

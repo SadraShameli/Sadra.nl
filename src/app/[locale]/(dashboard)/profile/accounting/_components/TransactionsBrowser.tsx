@@ -304,6 +304,7 @@ export function TransactionsBrowser() {
                             />
                             {today === undefined ? (
                                 <Button
+                                    aria-busy="true"
                                     aria-label={t('dateFilter')}
                                     className={cn(
                                         FILTER_CONTROL_CLASS,

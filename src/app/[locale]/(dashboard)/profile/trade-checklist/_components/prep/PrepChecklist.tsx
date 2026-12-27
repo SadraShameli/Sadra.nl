@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { Save, Trash2 } from 'lucide-react';
 import { type ReactNode, useEffect, useTransition } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
@@ -25,6 +24,7 @@ import { prepChecksSchema } from '~/lib/schemas/trading';
 import { deletePrep, savePrep } from '~/lib/trading/actions';
 import type { PrepCheckKey, PrepChecks } from '~/lib/trading/types';
 import { PREP_CHECK_KEYS } from '~/lib/trading/types';
+import { zodResolver } from '~/lib/zodResolver';
 
 const FULL_PERCENT = 100;
 

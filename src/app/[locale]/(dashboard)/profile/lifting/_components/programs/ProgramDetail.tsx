@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check, Copy, Pencil, Play, Trash2 } from 'lucide-react';
 import { useMemo } from 'react';
@@ -50,6 +49,7 @@ import {
 } from '~/lib/lifting/weightText';
 import { localIsoDate } from '~/lib/localDate';
 import { routes } from '~/lib/site/routes';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { DETAIL_ACTIONS_CLASS } from './detailActionsClass';

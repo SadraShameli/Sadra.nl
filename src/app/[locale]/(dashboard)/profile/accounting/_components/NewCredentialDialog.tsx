@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { AlertCircle, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -22,6 +21,7 @@ import {
     type CredentialCreateInput,
     credentialCreateSchema,
 } from '~/lib/schemas/accounting';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { CredentialFormFields, defaultMetaFor } from './CredentialFormFields';

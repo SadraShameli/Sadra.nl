@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowUpDown, Filter, Landmark, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -38,6 +37,7 @@ import { CredentialRole } from '~/lib/accounting/credentials/index';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
 import { useErrorText, useText } from '~/lib/i18n/useText';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { CurrencyCombobox } from './CurrencyCombobox';

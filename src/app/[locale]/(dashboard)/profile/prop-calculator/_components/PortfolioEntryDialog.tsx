@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMemo } from 'react';
 import { type FieldErrors, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
@@ -26,6 +25,7 @@ import {
     type TradingFirm,
 } from '~/lib/prop-calculator';
 import { portfolioEntrySchema } from '~/lib/schemas/url';
+import { zodResolver } from '~/lib/zodResolver';
 
 import { CouponFields, type CouponPercentName } from './CouponFields';
 import type { PortfolioEntry } from './types';

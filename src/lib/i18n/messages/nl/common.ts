@@ -13,6 +13,7 @@ export const dutchCommonMessages: Translated<typeof commonMessages> = {
         previous: 'Vorige',
         saving: 'Opslaan…',
         tryAgain: dutchLastErrorText.tryAgain,
+        waitForConnection: dutchLastErrorText.waitForConnection,
     },
     breadcrumb: {
         label: 'Kruimelpad',
@@ -111,6 +112,8 @@ export const dutchCommonMessages: Translated<typeof commonMessages> = {
         number: dutchLastErrorText.number,
         page: 'Deze pagina',
         panelTitle: '{section}: laden mislukt',
+        partMissing:
+            'Een deel van deze pagina is niet geladen, dus sommige knoppen werken nog niet.',
         propAccounts: 'Prop-accounts',
         propCalculator: 'Prop-calculator',
         sectionHeading: { before: '{section} kon', emphasis: 'niet laden.' },

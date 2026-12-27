@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 
 import { labelColumn } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/labelColumn';
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
+import { IntentLink } from '~/components/IntentLink';
 import { ListLimitNote } from '~/components/ListLimitNote';
 import { LoadNotice } from '~/components/LoadedContent';
 import { MissingValue } from '~/components/MissingValue';
@@ -31,7 +32,6 @@ import { FilterSelect } from '~/components/ui/filter-select';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useToday } from '~/components/useToday';
-import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { DurationFormat, WeightUnit } from '~/lib/lifting/format';
 import { calendarWeekStart } from '~/lib/lifting/localWeek';
@@ -85,12 +85,12 @@ export function HistoryView() {
                     workoutName({ t }, workout),
                 ),
                 cell: ({ row }) => (
-                    <Link
+                    <IntentLink
                         className="font-medium hover:underline"
                         href={routes.lifting.workout(row.original.id)}
                     >
                         <bdi>{workoutName({ t }, row.original)}</bdi>
-                    </Link>
+                    </IntentLink>
                 ),
                 header: t('history.workout'),
                 id: 'name',

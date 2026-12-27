@@ -82,7 +82,11 @@ export function ScaleGateCard({
                     })}
                 </p>
             ) : (
-                <StepList>
+                <StepList
+                    aria-busy={
+                        inputs === null || scaleGate === null || undefined
+                    }
+                >
                     {CONDITIONS.map((condition) => (
                         <StepRow
                             detail={

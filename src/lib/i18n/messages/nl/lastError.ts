@@ -5,4 +5,5 @@ export const dutchLastErrorText: Translated<typeof lastErrorText> = {
     heading: { before: 'Er ging iets', emphasis: 'mis.' },
     number: 'Foutnummer: {number}',
     tryAgain: 'Opnieuw proberen',
+    waitForConnection: 'Wachten op verbinding…',
 };

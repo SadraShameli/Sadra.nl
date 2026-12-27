@@ -1,3 +1,6 @@
+import { useTranslations } from 'next-intl';
+
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { Skeleton } from '~/components/ui/skeleton';
 import { cn } from '~/lib/utilities';
 
@@ -18,7 +21,14 @@ export function ChartSkeleton({
 }: {
     readonly size?: ChartSize;
 }) {
+    const t = useTranslations('common.status');
     return (
-        <Skeleton className={cn('w-full rounded-md', CHART_SIZE_CLASS[size])} />
+        <>
+            <LoadingStatus>{t('loading')}</LoadingStatus>
+            <Skeleton
+                aria-busy="true"
+                className={cn('w-full rounded-md', CHART_SIZE_CLASS[size])}
+            />
+        </>
     );
 }
