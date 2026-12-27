@@ -16,7 +16,6 @@ export type KnownSession = z.infer<typeof knownSessionSchema>;
 export const SESSION_QUERY = queryOptions({
     queryFn: readKnownSession,
     queryKey: ['auth', 'session'],
-    refetchOnWindowFocus: 'always',
     retry: false,
 });
 

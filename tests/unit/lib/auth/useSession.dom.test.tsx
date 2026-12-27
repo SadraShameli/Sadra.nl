@@ -1,4 +1,4 @@
-import { focusManager, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -30,7 +30,6 @@ describe('the session of a page that is already open', () => {
 
     afterEach(() => {
         act(() => root.unmount());
-        focusManager.setFocused(undefined);
         vi.unstubAllGlobals();
     });
 
@@ -67,18 +66,6 @@ describe('the session of a page that is already open', () => {
         render(queryClient);
         expect(container.textContent).toBe('user-2');
         expect(fetchSession).not.toHaveBeenCalled();
-    });
-
-    it('notices a session that ended once the page is looked at again', async () => {
-        fetchSession.mockResolvedValueOnce(Response.json(USER));
-        render();
-        await shows('user-1');
-        fetchSession.mockResolvedValueOnce(Response.json(null));
-        act(() => {
-            focusManager.setFocused(false);
-            focusManager.setFocused(true);
-        });
-        await shows('signed out');
     });
 
     it('says that the session is unknown when the server cannot be reached', async () => {
