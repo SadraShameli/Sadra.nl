@@ -87,7 +87,7 @@ const config = {
                         value: 'public, max-age=86400, stale-while-revalidate=2592000',
                     },
                 ],
-                source: '/:file(.+\\.(?:ico|mp4|png|webp))',
+                source: '/:file([^/]+\\.(?:ico|mp4|png|webp))',
             },
         ];
     },
