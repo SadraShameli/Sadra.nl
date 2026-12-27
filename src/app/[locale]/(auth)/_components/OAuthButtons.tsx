@@ -7,7 +7,7 @@ import { Button } from '~/components/ui/button';
 import GithubIcon from '~/components/ui/icons/github';
 import GoogleIcon from '~/components/ui/icons/google';
 import { Spinner } from '~/components/ui/spinner';
-import { authClient } from '~/lib/auth/client';
+import { askAuth } from '~/lib/auth/askAuth';
 import { currentCallbackUrl } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 
@@ -47,12 +47,14 @@ export function OAuthButtons({
 }
 
 async function isLeavingFor(provider: OAuthProvider): Promise<boolean> {
-    const result = await authClient.signIn.social({
-        callbackURL: currentCallbackUrl(),
-        errorCallbackURL: withCurrentCallbackUrl(routes.auth.error),
-        provider,
-    });
-    return !result.error;
+    const { error } = await askAuth((client) =>
+        client.signIn.social({
+            callbackURL: currentCallbackUrl(),
+            errorCallbackURL: withCurrentCallbackUrl(routes.auth.error),
+            provider,
+        }),
+    );
+    return !error;
 }
 
 function OAuthButton({

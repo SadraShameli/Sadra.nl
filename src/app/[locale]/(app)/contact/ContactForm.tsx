@@ -17,6 +17,8 @@ import { Spinner } from '~/components/ui/spinner';
 import { Textarea } from '~/components/ui/textarea';
 import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
 
+import { preloadMessageForm } from './useSendMessage';
+
 export function ContactForm({
     failure,
     form,
@@ -51,6 +53,7 @@ export function ContactForm({
             className="contact-form"
             method="post"
             noValidate
+            onFocus={() => void preloadMessageForm()}
             onSubmit={submit}
             {...typedFieldChecks}
         >

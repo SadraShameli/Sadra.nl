@@ -21,7 +21,7 @@ import { ObjectCardNotice } from '~/components/ObjectCardNotice';
 import { MemberCard } from '~/components/objects';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
-import { authClient } from '~/lib/auth/client';
+import { askAuth } from '~/lib/auth/askAuth';
 import { EmailLink } from '~/lib/auth/EmailLink';
 import { isListedPasswordError } from '~/lib/auth/passwordRules';
 import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
@@ -67,12 +67,14 @@ export function SignupForm({
 
     const signUp = (data: SignupInput) =>
         attempt.run(async () => {
-            const { error } = await authClient.signUp.email({
-                callbackURL: mailLinkPath(currentCallbackUrl()),
-                email: data.email,
-                name: data.name,
-                password: data.password,
-            });
+            const { error } = await askAuth((client) =>
+                client.signUp.email({
+                    callbackURL: mailLinkPath(currentCallbackUrl()),
+                    email: data.email,
+                    name: data.name,
+                    password: data.password,
+                }),
+            );
             if (error) return authErrorText(error, t('signup.failed'));
             savePendingEmail({
                 email: data.email,

@@ -1,10 +1,8 @@
 'use client';
 
 import { useMemo, useSyncExternalStore } from 'react';
-import { z } from 'zod';
 
 import { EmailLink } from '~/lib/auth/EmailLink';
-import { emailSchema } from '~/lib/schemas/auth';
 
 import {
     type PendingEmail,
@@ -19,15 +17,11 @@ export {
     savePendingEmail,
 } from './pendingEmailStore';
 
-const pendingEmailSchema = z.object({
-    email: emailSchema,
-    link: z.enum([
-        EmailLink.PasswordReset,
-        EmailLink.SignIn,
-        EmailLink.Verification,
-    ]),
-    sentAt: z.number().int().nonnegative(),
-});
+const PENDING_LINKS: ReadonlySet<unknown> = new Set<PendingLink>([
+    EmailLink.PasswordReset,
+    EmailLink.SignIn,
+    EmailLink.Verification,
+]);
 
 export function usePendingEmail(
     links: readonly PendingLink[],
@@ -46,10 +40,25 @@ export function usePendingEmail(
         : pendingEmail;
 }
 
+function isPendingEmail(value: unknown): value is PendingEmail {
+    return (
+        typeof value === 'object' &&
+        value !== null &&
+        'email' in value &&
+        typeof value.email === 'string' &&
+        value.email.includes('@') &&
+        'link' in value &&
+        PENDING_LINKS.has(value.link) &&
+        'sentAt' in value &&
+        Number.isSafeInteger(value.sentAt)
+    );
+}
+
 function parsePendingEmail(value: null | string): null | PendingEmail {
     if (value === null) return null;
     try {
-        return pendingEmailSchema.safeParse(JSON.parse(value)).data ?? null;
+        const stored: unknown = JSON.parse(value);
+        return isPendingEmail(stored) ? stored : null;
     } catch {
         return null;
     }

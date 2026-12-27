@@ -21,7 +21,7 @@ import { Padlock } from '~/components/objects';
 import { Button } from '~/components/ui/button';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
-import { authClient } from '~/lib/auth/client';
+import { askAuth } from '~/lib/auth/askAuth';
 import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
 import { lazyResolver } from '~/lib/lazyResolver';
 import { routes } from '~/lib/site/routes';
@@ -71,10 +71,12 @@ export function LoginForm({
     const signIn = (data: LoginInput) => {
         setUnverifiedEmail(null);
         attempt.run(async () => {
-            const { error } = await authClient.signIn.email({
-                email: data.email,
-                password: data.password,
-            });
+            const { error } = await askAuth((client) =>
+                client.signIn.email({
+                    email: data.email,
+                    password: data.password,
+                }),
+            );
             if (error?.code === UNVERIFIED_EMAIL_CODE) {
                 setUnverifiedEmail(data.email);
                 attempt.refuse(null);

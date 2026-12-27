@@ -1,4 +1,4 @@
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 
 import type { ContactInput } from '~/lib/schemas/contact';
 
@@ -20,10 +20,14 @@ export function useSendMessage({
 }): MessageSender {
     const [failure, setFailure] = useState<null | string>(null);
     const [isPending, startTransition] = useTransition();
+    const isSending = useRef(false);
     const send = (input: ContactInput) => {
+        if (isSending.current) return;
+        isSending.current = true;
         setFailure(null);
         startTransition(async () => {
             const refusal = await sendMessage(input);
+            isSending.current = false;
             if (refusal === null) {
                 onSent();
                 return;
@@ -33,6 +37,13 @@ export function useSendMessage({
         });
     };
     return { failure, forgetFailure: () => setFailure(null), isPending, send };
+}
+
+export async function preloadMessageForm(): Promise<void> {
+    await Promise.allSettled([
+        import('./deliverMessage'),
+        import('~/lib/schemas/visitorFormResolvers'),
+    ]);
 }
 
 async function sendMessage(input: ContactInput): Promise<null | string> {

@@ -17,7 +17,7 @@ import { ObjectCardNotice } from '~/components/ObjectCardNotice';
 import { CutKey } from '~/components/objects';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
-import { authClient } from '~/lib/auth/client';
+import { askAuth } from '~/lib/auth/askAuth';
 import { PASSWORD_LENGTH } from '~/lib/auth/passwordLength';
 import { isListedPasswordError } from '~/lib/auth/passwordRules';
 import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
@@ -66,10 +66,12 @@ export function ResetPasswordForm({
 
     const reset = (data: ResetPasswordInput) =>
         attempt.run(async () => {
-            const { error } = await authClient.resetPassword({
-                newPassword: data.password,
-                token: data.token,
-            });
+            const { error } = await askAuth((client) =>
+                client.resetPassword({
+                    newPassword: data.password,
+                    token: data.token,
+                }),
+            );
             if (error?.code === INVALID_TOKEN_CODE) {
                 onExpired();
                 return null;
