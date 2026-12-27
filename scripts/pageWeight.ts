@@ -36,10 +36,8 @@ function weightOf(file: string): number {
     return weight;
 }
 
-if (!existsSync(PAGES)) {
-    console.error('There is no build to weigh. Run bun run build first.');
-    process.exit(1);
-}
+if (!existsSync(PAGES))
+    throw new Error('There is no build to weigh. Run bun run build first.');
 
 const { rootMainFiles } = buildSchema.parse(
     JSON.parse(readFileSync(path.join(BUILD, 'build-manifest.json'), 'utf8')),

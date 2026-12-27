@@ -26,7 +26,7 @@ async function login(context: BrowserContext, origin: string): Promise<void> {
             },
         );
         expect(answer.status()).toBe(200);
-    }).toPass({ intervals: [3000], timeout: 30_000 });
+    }).toPass({ intervals: [3000], timeout: 10_000 });
 }
 
 async function openAccount(page: Page, origin: string): Promise<void> {

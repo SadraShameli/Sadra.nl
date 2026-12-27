@@ -91,7 +91,7 @@ describe.skipIf(!DATABASE_URL)('the figures of the imports list', () => {
         expect(listed).toHaveLength(RUNS);
         const expected = new Map(
             stored.map((run) => [
-                String(run.id),
+                run.id,
                 {
                     count: run.bookings.length,
                     hasUncertainBooking: Object.values(run.outcomes).some(

@@ -45,7 +45,9 @@ it('lets browsers keep the files of the public folder for a day', async () => {
     const rule = rules?.find(({ headers }) =>
         headers.some(({ key }) => key === 'Cache-Control'),
     );
-    expect(rule?.source).toBe('/:file([^/]+\\.(?:ico|mp4|png|webp))');
+    expect(rule?.source).toBe(
+        String.raw`/:file([^/]+\.(?:ico|mp4|png|webp))`,
+    );
     expect(rule?.headers).toEqual([
         {
             key: 'Cache-Control',

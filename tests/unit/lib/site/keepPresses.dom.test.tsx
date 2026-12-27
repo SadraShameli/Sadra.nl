@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { keepPresses, PRESSES_READY } from '~/lib/site/keepPresses';
 
-const pressed = vi.fn();
+const pressed = vi.fn<(id: string) => void>();
 
 function press(selector: string): MouseEvent {
     const event = new MouseEvent('click', { bubbles: true, cancelable: true });

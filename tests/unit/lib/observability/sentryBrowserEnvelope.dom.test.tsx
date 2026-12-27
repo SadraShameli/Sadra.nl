@@ -30,7 +30,7 @@ it('sends no secret of the page from the browser', async () => {
         expect(Sentry.getClient()).toBeDefined();
     });
     history.pushState(null, '', `${page}&step=2`);
-    onRouterTransitionStart(page, 'push');
+    await onRouterTransitionStart(page, 'push');
     await Sentry.startSpan({ name: `open ${RESET_URL}` }, () =>
         fetch(REQUESTED_URL, {
             body: JSON.stringify({

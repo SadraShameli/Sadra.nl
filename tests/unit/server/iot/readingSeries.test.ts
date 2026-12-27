@@ -11,7 +11,7 @@ import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 import { createFakeDatabase, type FakeRow } from '~tests/unit/server/fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
-const stored = vi.hoisted(() => ({ database: {} as object }));
+const stored = vi.hoisted((): { database: object } => ({ database: {} }));
 
 vi.mock('next/cache', () => ({ cacheLife: vi.fn(), cacheTag: vi.fn() }));
 vi.mock('~/server/db', () => ({

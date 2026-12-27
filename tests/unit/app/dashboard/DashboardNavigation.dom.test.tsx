@@ -227,14 +227,15 @@ describe('the dashboard navigation', () => {
     it('opens the search with the keyboard and closes it again', async () => {
         await render(Locale.English);
         const press = () =>
-            act(() =>
+            act(async () => {
                 window.dispatchEvent(
                     new KeyboardEvent('keydown', { ctrlKey: true, key: 'k' }),
-                ),
-            );
-        press();
+                );
+                await Promise.resolve();
+            });
+        await press();
         await shown('[cmdk-input]');
-        press();
+        await press();
         await vi.waitFor(async () => {
             await act(() => Promise.resolve());
             expect(document.querySelector('[cmdk-input]')).toBeNull();

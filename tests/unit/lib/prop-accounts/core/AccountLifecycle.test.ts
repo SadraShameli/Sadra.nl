@@ -509,8 +509,10 @@ describe('applyLifecycleEvent', () => {
     });
 
     it('covers every event kind in the table', () => {
-        const covered = new Set(CASES.map((row) => row[3]));
-        covered.add(AccountEventKind.Edited);
+        const covered = new Set([
+            AccountEventKind.Edited,
+            ...CASES.map((row) => row[3]),
+        ]);
         expect([...covered].toSorted(byName)).toEqual(
             Object.values(AccountEventKind).toSorted(byName),
         );
