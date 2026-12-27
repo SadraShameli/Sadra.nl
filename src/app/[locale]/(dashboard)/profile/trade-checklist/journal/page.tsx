@@ -89,7 +89,8 @@ function withSharedPlans(
     const plans = new Map<string, StoredAssessment['planSnapshot']>();
     return assessments.map((assessment) => {
         const key = JSON.stringify(assessment.planSnapshot);
-        const planSnapshot = plans.getOrInsert(key, assessment.planSnapshot);
+        const planSnapshot = plans.get(key) ?? assessment.planSnapshot;
+        plans.set(key, planSnapshot);
         return Object.assign(assessment, { planSnapshot });
     });
 }
