@@ -1,6 +1,14 @@
 import FileSystemCache from 'next/dist/server/lib/incremental-cache/file-system-cache';
 import { randomUUID } from 'node:crypto';
-import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import {
+    mkdir,
+    readdir,
+    readFile,
+    rename,
+    rm,
+    stat,
+    writeFile,
+} from 'node:fs/promises';
 import path from 'node:path';
 import { deserialize, serialize } from 'node:v8';
 import { z } from 'zod';
@@ -14,6 +22,7 @@ type Reading = Parameters<FileSystemCache['get']>;
 type Writing = Parameters<FileSystemCache['set']>;
 
 const IMAGE_KIND = 'IMAGE';
+const UNUSED_AFTER_MS = 30 * 24 * 60 * 60 * 1000;
 
 const storedImageSchema = z.object({
     buffer: z
@@ -61,6 +70,18 @@ async function readImage(key: string): Promise<Found> {
     return isImage(value) ? { lastModified, value } : null;
 }
 
+async function removeUnused(folder: string): Promise<void> {
+    const oldest = Date.now() - UNUSED_AFTER_MS;
+    const names = await readdir(folder);
+    await Promise.all(
+        names.map(async (name) => {
+            const file = path.join(folder, name);
+            const found = await stat(file).catch(() => null);
+            if (found && found.mtimeMs < oldest) await rm(file, { force: true });
+        }),
+    );
+}
+
 async function writeImage(key: string, image: Image): Promise<void> {
     const { buffer, etag, extension, revalidate, upstreamEtag } = image;
     const target = imagePath(key);
@@ -83,4 +104,5 @@ async function writeImage(key: string, image: Image): Promise<void> {
         await rm(unfinished, { force: true });
         throw error;
     }
+    await removeUnused(path.dirname(target));
 }

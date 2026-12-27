@@ -1,6 +1,6 @@
 import type { CacheFs } from 'next/dist/shared/lib/utils';
 
-import { mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readdir, rm, utimes, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterAll, expect, it, vi } from 'vitest';
@@ -76,4 +76,13 @@ it('rejects a damaged file, which Next.js takes as a miss', async () => {
     await cache.set(KEY, image('bytes'), WRITE);
     await writeFile(path.join(stored, KEY), 'damaged');
     await expect(cache.get(KEY, READ)).rejects.toThrow();
+});
+
+it('removes images that nobody asked for in a month', async () => {
+    const cache = newCache();
+    await cache.set('forgotten', image('old'), WRITE);
+    const longAgo = new Date(Date.now() - 31 * 24 * 60 * 60 * 1000);
+    await utimes(path.join(stored, 'forgotten'), longAgo, longAgo);
+    await cache.set(KEY, image('new'), WRITE);
+    expect(await readdir(stored)).toEqual([KEY]);
 });

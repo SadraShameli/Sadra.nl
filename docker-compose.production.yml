@@ -66,6 +66,8 @@ services:
             NEXT_PUBLIC_SERVER_URL: https://${SITE_HOST:?set the public host name, such as example.org}
             RESEND_API_KEY: ${RESEND_API_KEY:?set the Resend key}
             SENTRY_DSN: ${SENTRY_DSN:-}
+        volumes:
+            - image_cache:/app/image-cache
         expose:
             - '3000'
         depends_on:
@@ -159,4 +161,5 @@ networks:
         name: ${APP_NAME}
 
 volumes:
+    image_cache:
     postgres_data:
