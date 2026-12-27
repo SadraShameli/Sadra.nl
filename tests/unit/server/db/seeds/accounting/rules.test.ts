@@ -70,7 +70,7 @@ async function seeded({
         if (isRefused && writeTable(query) === RULES) {
             throw new Error('refused');
         }
-        switch (readTable(query)) {
+        switch (readTable(query) ?? '') {
             case BANK_ACCOUNTS: {
                 return [...accounts];
             }
@@ -87,7 +87,6 @@ async function seeded({
             case RULES: {
                 return [...rules];
             }
-            case null:
             default: {
                 return [];
             }

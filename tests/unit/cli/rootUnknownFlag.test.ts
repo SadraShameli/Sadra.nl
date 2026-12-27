@@ -31,11 +31,11 @@ function exampleOf(name: string, def: ArgDef): string[] {
             return ['word'];
         }
         case 'string':
-        case undefined:
-        default: {
-            return [`--${name}`, '-5', `--${name}=1`];
+        case undefined: {
+            break;
         }
     }
+    return [`--${name}`, '-5', `--${name}=1`];
 }
 
 function faultIn(line: string): Promise<null | string> {
