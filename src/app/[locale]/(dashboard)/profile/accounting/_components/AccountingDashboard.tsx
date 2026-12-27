@@ -18,7 +18,7 @@ import type { UnreadImport } from '~/lib/accounting/runs/unreadImport';
 import { ChartSkeleton } from '~/components/ChartSkeleton';
 import { latePart } from '~/components/latePart';
 import { LoadNotice } from '~/components/LoadedContent';
-import { useHoldUnsaved } from '~/components/NavigationBlocker';
+import { BlockableLink, useHoldUnsaved } from '~/components/NavigationBlocker';
 import { PanelErrorBoundary } from '~/components/PanelErrorBoundary';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { TabsStrip } from '~/components/TabsStrip';
@@ -47,6 +47,7 @@ import { Label } from '~/components/ui/label';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { Switch } from '~/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
+import { useOnDiscard } from '~/components/useOnDiscard';
 import { useToday } from '~/components/useToday';
 import {
     CredentialRegistry,
@@ -54,7 +55,6 @@ import {
 } from '~/lib/accounting/credentials/index';
 import { STAGES } from '~/lib/accounting/runner-types';
 import { errorText } from '~/lib/i18n/ErrorText';
-import { Link } from '~/lib/i18n/navigation';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
 import { useErrorText, useText } from '~/lib/i18n/useText';
 import { DurationFormat } from '~/lib/lifting/format';
@@ -200,6 +200,12 @@ export function AccountingDashboard() {
     );
     const [payers, setPayers] = useState<Map<string, string>>(new Map());
     useHoldUnsaved(fileContents.size > 0 && result === null);
+    useOnDiscard(() => {
+        setChosenSourceIds(null);
+        setFileContents(new Map());
+        setPayers(new Map());
+        setIsChecked(false);
+    });
     const changePayer = (id: string, payer: string | undefined) => {
         setPayers((previous) => {
             const next = new Map(previous);
@@ -640,9 +646,11 @@ function ResultsView({
                         <StatusRow
                             actions={
                                 <Button asChild size="sm" variant="outline">
-                                    <Link href={routes.accounting.connections}>
+                                    <BlockableLink
+                                        href={routes.accounting.connections}
+                                    >
                                         {t('openConnections')}
-                                    </Link>
+                                    </BlockableLink>
                                 </Button>
                             }
                             title={t('connectionNeeded')}

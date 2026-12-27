@@ -8,6 +8,7 @@ import type { ConversionResult } from '~/lib/accounting/core/types';
 import type { UnreadImport } from '~/lib/accounting/runs/unreadImport';
 
 import { AccountingDashboard } from '~/app/[locale]/(dashboard)/profile/accounting/_components/AccountingDashboard';
+import { discardShownVisit } from '~/components/pageVisit';
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { formatDisplayDate } from '~/lib/format';
 import { localIsoDate } from '~/lib/localDate';
@@ -322,6 +323,38 @@ describe('the new run start date', () => {
         expect(container.textContent).toContain(
             'The exchange rates could not be loaded.',
         );
+    });
+
+    it('forgets a chosen file once leaving without it was confirmed', async () => {
+        const { credentials } = harness;
+        harness.credentials = {
+            ...credentials,
+            data: credentials.data.map((credential) =>
+                credential.kind === 'wise'
+                    ? { ...credential, kind: 'rise', label: 'Rise' }
+                    : credential,
+            ),
+        };
+        render();
+        const picker = container.querySelector('input[type="file"]');
+        if (picker === null) throw new Error('no file input');
+        Object.defineProperty(picker, 'files', {
+            value: [
+                {
+                    name: 'march.csv',
+                    text: () => Promise.resolve('date,amount'),
+                    type: 'text/csv',
+                },
+            ],
+        });
+        await act(async () => {
+            picker.dispatchEvent(new Event('change', { bubbles: true }));
+            await Promise.resolve();
+        });
+        expect(container.textContent).toContain('march.csv');
+        act(() => discardShownVisit());
+        expect(container.textContent).not.toContain('march.csv');
+        harness.credentials = credentials;
     });
 
     it('asks for a source instead of a grey button', () => {

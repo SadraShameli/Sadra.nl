@@ -18,10 +18,16 @@ import { routes } from '~/lib/site/routes';
 import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 import { navigationLabel } from './navigationLabel';
 
-const navigation = vi.hoisted(() => ({ pathname: '/' }));
+const navigation = vi.hoisted(
+    (): { pathname: string; segment: null | string } => ({
+        pathname: '/',
+        segment: null,
+    }),
+);
 
 vi.mock('next/navigation', () => ({
     usePathname: () => navigation.pathname,
+    useSelectedLayoutSegment: () => navigation.segment,
 }));
 
 const SENSOR_HUB_HREF = '/#project-sensor-hub';
@@ -451,6 +457,18 @@ describe('Navbar', () => {
         expect(desktopTrigger('Sensor Hub').hasAttribute('aria-current')).toBe(
             false,
         );
+    });
+
+    it.each([
+        ['marks the menu of a page', 'legal', 'location'],
+        ['marks no menu when the page does not exist', 'missing', null],
+    ])('%s', async (_name, segment, expected) => {
+        navigation.segment = segment;
+        await render(routes.legal.terms);
+        expect(desktopTrigger('About').getAttribute('aria-current')).toBe(
+            expected,
+        );
+        navigation.segment = null;
     });
 
     async function openPhoneMenu(): Promise<void> {

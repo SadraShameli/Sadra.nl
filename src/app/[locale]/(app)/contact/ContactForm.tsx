@@ -15,6 +15,7 @@ import { Input } from '~/components/ui/input';
 import { Label } from '~/components/ui/label';
 import { Spinner } from '~/components/ui/spinner';
 import { Textarea } from '~/components/ui/textarea';
+import { useOnDiscard } from '~/components/useOnDiscard';
 import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
 
 import { preloadMessageForm } from './useSendMessage';
@@ -35,9 +36,10 @@ export function ContactForm({
     readonly startsAtMessage: boolean;
 }) {
     const t = useTranslations('site.contact');
-    const { control, handleSubmit, register, setFocus } = form;
+    const { control, handleSubmit, register, reset, setFocus } = form;
     const { isDirty } = useFormState({ control });
     useBlockNavigationWhile(isDirty);
+    useOnDiscard(() => reset());
     const typedFieldChecks = useTypedFieldChecks(form);
 
     useEffect(() => {

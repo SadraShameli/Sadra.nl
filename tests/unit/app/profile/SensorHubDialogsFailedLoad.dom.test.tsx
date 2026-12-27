@@ -2,8 +2,15 @@ import { act, type ComponentType } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { dialogButton } from '~tests/unit/components/formDialog';
-import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
+import {
+    cancelDialog,
+    dialogButton,
+    isDialogOpen,
+} from '~tests/unit/components/formDialog';
+import {
+    chooseRowAction,
+    confirmRowAction,
+} from '~tests/unit/components/rowActionsMenu';
 
 const AT = new Date('2026-10-01T09:00:00Z');
 
@@ -226,5 +233,25 @@ describe('a sensor hub dialog whose choices failed to load', () => {
         render(DevicesPanel, []);
         chooseRowAction('Kitchen', 'Manage sensors');
         expect(dialogButton('Save').disabled).toBe(false);
+    });
+
+    it('asks before ticked sensors are lost, not when they are as before', () => {
+        const tick = () =>
+            act(() =>
+                document.querySelector<HTMLElement>('#sensor-1')?.click(),
+            );
+        render(DevicesPanel, []);
+        chooseRowAction('Kitchen', 'Manage sensors');
+        tick();
+        cancelDialog();
+        expect(isDialogOpen()).toBe(true);
+        confirmRowAction('Discard');
+        expect(isDialogOpen()).toBe(false);
+
+        chooseRowAction('Kitchen', 'Manage sensors');
+        tick();
+        tick();
+        cancelDialog();
+        expect(isDialogOpen()).toBe(false);
     });
 });

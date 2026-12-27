@@ -20,8 +20,6 @@ import { routes } from '~/lib/site/routes';
 
 import { basePath, hasToolPage } from '~tests/unit/app/prop-calculator/toolPageFiles';
 
-const link = vi.hoisted(() => ({ pending: false }));
-
 vi.mock('next/link', () => ({
     default: ({
         children,
@@ -36,7 +34,6 @@ vi.mock('next/link', () => ({
             {children}
         </a>
     ),
-    useLinkStatus: () => link,
 }));
 
 function tool(href: string): DashboardItem {
@@ -75,7 +72,6 @@ describe('the pages of a tool in the sidebar', () => {
 
     beforeEach(() => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-        link.pending = false;
         container = document.createElement('div');
         document.body.append(container);
         root = createRoot(container);
@@ -172,16 +168,4 @@ describe('the pages of a tool in the sidebar', () => {
             changed.map(() => 'false'),
         );
     });
-
-    it.each([true, false])(
-        'shows on the link that its page is loading: %s',
-        (pending) => {
-            link.pending = pending;
-            render(routes.accounting.index);
-            expect(
-                container.querySelector<HTMLElement>(':scope a > span')?.dataset
-                    .pending,
-            ).toBe(String(pending));
-        },
-    );
 });

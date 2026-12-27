@@ -21,7 +21,7 @@ interface SavedCv extends CvInput {
 }
 
 interface SaveOptions {
-    readonly onSuccess: (cv: SavedCv) => Promise<void>;
+    readonly onSuccess: (cv: SavedCv) => Promise<void> | void;
 }
 
 const router = vi.hoisted(() => ({
@@ -39,8 +39,11 @@ vi.mock('~/trpc/react', async () => {
     const saving = {
         mutation: ({ onSuccess }: SaveOptions) => ({
             isPending: false,
-            mutate: (values: CvInput) =>
-                void onSuccess({ ...values, id: 'cv' }),
+            mutate: async (values: CvInput, shown?: SaveOptions) => {
+                const cv = { ...values, id: 'cv' };
+                await onSuccess(cv);
+                await shown?.onSuccess(cv);
+            },
         }),
     };
     return trpcDoubleReact({

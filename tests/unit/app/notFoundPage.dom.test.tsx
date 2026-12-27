@@ -2,6 +2,7 @@ import { act } from 'react';
 import { prerender } from 'react-dom/static';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
+import { MAIN_CONTENT_ID } from '~/app/[locale]/(app)/_components/mainContent';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
 
@@ -27,6 +28,7 @@ vi.mock('next/cache', () => ({ cacheLife: vi.fn() }));
 vi.mock('next/navigation', () => ({
     usePathname: () => '/nowhere',
     useRouter: () => ({ push: vi.fn() }),
+    useSelectedLayoutSegment: () => null,
 }));
 vi.mock('~/lib/i18n/requireKnownLocale', () => ({
     requireKnownLocale: () => Promise.resolve(),
@@ -38,6 +40,7 @@ vi.mock('~/lib/auth/server', () => ({
 
 const { default: AppLayout } = await import('~/app/[locale]/(app)/layout');
 const { default: NotFound } = await import('~/app/[locale]/(app)/not-found');
+const { default: UnknownAddress } = await import('~/app/[locale]/not-found');
 
 beforeEach(() => {
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
@@ -91,3 +94,13 @@ it.each([
         ).toEqual([[home, routes.home]]);
     },
 );
+
+it('names the content of an unknown address, so it fades after a press', async () => {
+    visitor.locale = Locale.English;
+    const page = await UnknownAddress();
+    const { prelude } = await act(() =>
+        prerender(withPageMessages(Locale.English, [], page)),
+    );
+    document.body.innerHTML = await new Response(prelude).text();
+    expect(document.querySelector('main')?.id).toBe(MAIN_CONTENT_ID);
+});

@@ -1,4 +1,4 @@
-import { hoursToMilliseconds } from 'date-fns';
+import { hoursToMilliseconds, minutesToMilliseconds } from 'date-fns';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -141,9 +141,25 @@ describe('the trade calendar', () => {
         });
         expect(router.refresh).not.toHaveBeenCalled();
         act(() => {
-            vi.advanceTimersByTime(hoursToMilliseconds(2));
+            vi.advanceTimersByTime(hoursToMilliseconds(1));
         });
         expect(router.refresh).toHaveBeenCalledOnce();
+    });
+
+    it('asks again each minute until the server has reached the new day', () => {
+        const passMinute = () =>
+            act(() => {
+                vi.advanceTimersByTime(minutesToMilliseconds(1));
+            });
+        render('2026-12', ROWS, '2026-12-23');
+        expect(router.refresh).toHaveBeenCalledOnce();
+        render('2026-12', [...ROWS], '2026-12-23');
+        expect(router.refresh).toHaveBeenCalledOnce();
+        passMinute();
+        expect(router.refresh).toHaveBeenCalledTimes(2);
+        render('2026-12');
+        passMinute();
+        expect(router.refresh).toHaveBeenCalledTimes(2);
     });
 
     it('counts the trading days in a row up to the day it is given', () => {

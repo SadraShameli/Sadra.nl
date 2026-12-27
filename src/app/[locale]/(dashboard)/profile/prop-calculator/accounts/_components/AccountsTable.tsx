@@ -14,6 +14,7 @@ import { Fragment, useMemo, useState } from 'react';
 import type { AccountsText } from '~/lib/prop-accounts/core';
 
 import { StatusBadge } from '~/components/dashboard';
+import { IntentLink } from '~/components/IntentLink';
 import { MissingValue } from '~/components/MissingValue';
 import { useIsPagePending } from '~/components/PendingPage';
 import { RetryFailedLoads } from '~/components/RetryFailedLoads';
@@ -679,13 +680,12 @@ function AccountNameCell({
     return (
         <div className="flex min-w-48 flex-col gap-0.5 whitespace-normal">
             <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <Link
+                <IntentLink
                     className="font-medium underline-offset-4 hover:underline"
                     href={routes.propCalculator.accounts.detail(account.id)}
-                    prefetch
                 >
                     <bdi>{account.label}</bdi>
-                </Link>
+                </IntentLink>
                 {status !== null && (
                     <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
                 )}

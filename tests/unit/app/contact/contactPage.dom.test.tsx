@@ -4,6 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ContactInput } from '~/lib/schemas/contact';
 
+import { discardShownVisit } from '~/components/pageVisit';
+
 import {
     clickButton,
     inputNamed,
@@ -253,6 +255,21 @@ describe('contact page', () => {
         expect(document.querySelector('h1')?.textContent).toBe('Contact');
         expect(messageField().value).toBe('');
         expect(inputNamed('name').value).toBe(MESSAGE.name);
+    });
+
+    it('forgets a draft once leaving without it was confirmed', async () => {
+        await openPage();
+        await typeInto('name', MESSAGE.name);
+        await writeMessage(MESSAGE.message);
+        await act(async () => {
+            discardShownVisit();
+            await settle();
+        });
+        expect(isUnloadHeld()).toBe(false);
+        await clickButton(/Travel/);
+        await clickButton(/Travel/);
+        expect(messageField().value).toBe('');
+        expect(inputNamed('name').value).toBe('');
     });
 
     it('has one h1, unique ids and a form that never puts the message in the url', async () => {

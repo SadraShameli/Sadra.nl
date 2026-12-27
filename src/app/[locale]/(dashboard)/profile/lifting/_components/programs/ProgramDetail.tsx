@@ -12,7 +12,11 @@ import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { UnbrokenFacts } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/UnbrokenFacts';
 import { WeightField } from '~/app/[locale]/(dashboard)/profile/lifting/_components/WeightField';
 import { LoadNotice } from '~/components/LoadedContent';
-import { useHoldUnsaved } from '~/components/NavigationBlocker';
+import {
+    BlockableLink,
+    useAskBeforeLosingChanges,
+    useHoldUnsaved,
+} from '~/components/NavigationBlocker';
 import { PageHeader } from '~/components/PageHeader';
 import { useIsPagePending } from '~/components/PendingPage';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
@@ -20,7 +24,8 @@ import { ToolPanel } from '~/components/ToolPanel';
 import { Button } from '~/components/ui/button';
 import { ConfirmDialog } from '~/components/ui/confirm-dialog';
 import { FieldRow } from '~/components/ui/field';
-import { Link, useRouter } from '~/lib/i18n/navigation';
+import { useOnDiscard } from '~/components/useOnDiscard';
+import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import {
     exerciseNameOf,
@@ -117,6 +122,7 @@ export function ProgramDetail({
         },
     });
     useHoldUnsaved(form.formState.isDirty);
+    useOnDiscard(() => form.reset());
     const typedMaxes = useWatch({ control: form.control, name: 'oneRepMaxes' });
 
     const active =
@@ -284,19 +290,29 @@ function CopyButton({ id }: { readonly id: string }) {
     const copy = useMutation(
         api.lifting.program.cloneToCustom.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async ({ slug }) => {
+            onSuccess: async () => {
                 toast.success(t('programs.cloned'));
                 await queryClient.invalidateQueries(
                     api.lifting.program.listMine.pathFilter(),
                 );
-                router.push(routes.lifting.programEdit(slug));
             },
         }),
     );
+    const askBeforeLosing = useAskBeforeLosingChanges();
     return (
         <Button
             disabled={copy.isPending}
-            onClick={() => copy.mutate({ id })}
+            onClick={() =>
+                askBeforeLosing(() =>
+                    copy.mutate(
+                        { id },
+                        {
+                            onSuccess: ({ slug }) =>
+                                router.push(routes.lifting.programEdit(slug)),
+                        },
+                    ),
+                )
+            }
             type="button"
             variant="outline"
         >
@@ -340,10 +356,10 @@ function EditButton({ slug }: { readonly slug: string }) {
     const { t } = useText('common');
     return (
         <Button asChild variant="outline">
-            <Link href={routes.lifting.programEdit(slug)}>
+            <BlockableLink href={routes.lifting.programEdit(slug)}>
                 <Pencil />
                 {t('actions.edit')}
-            </Link>
+            </BlockableLink>
         </Button>
     );
 }

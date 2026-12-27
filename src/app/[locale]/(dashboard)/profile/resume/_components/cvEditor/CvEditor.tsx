@@ -49,7 +49,6 @@ export function CvEditor({
                 await refreshList();
                 toast.success(t('saved', { title: cv.title }));
                 endVisit();
-                router.replace(routes.resume.cv(cv.id));
             },
         }),
     );
@@ -77,8 +76,12 @@ export function CvEditor({
             onSubmit={form.handleSubmit(
                 (values) => {
                     dismissUndo();
-                    if (cvId === null) creationMutation.mutate(values);
-                    else {
+                    if (cvId === null) {
+                        creationMutation.mutate(values, {
+                            onSuccess: (cv) =>
+                                router.replace(routes.resume.cv(cv.id)),
+                        });
+                    } else {
                         updateMutation.mutate({
                             document: values.document,
                             id: cvId,

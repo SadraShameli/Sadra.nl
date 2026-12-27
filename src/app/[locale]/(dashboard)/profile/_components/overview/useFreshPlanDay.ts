@@ -10,10 +10,10 @@ export function useFreshPlanDay(
     shownDay: string | undefined,
 ): void {
     const router = useRouter();
-    const planDay = now === null ? undefined : dateKey(now);
+    const minute = now?.getTime();
     const isStale =
-        shownDay !== undefined && planDay !== undefined && shownDay !== planDay;
+        now !== null && shownDay !== undefined && shownDay !== dateKey(now);
     useEffect(() => {
         if (isStale) router.refresh();
-    }, [isStale, planDay, router]);
+    }, [isStale, minute, router]);
 }

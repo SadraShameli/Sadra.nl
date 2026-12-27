@@ -1,10 +1,13 @@
-import { act } from 'react';
+import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { Locale } from '~/lib/i18n/Locale';
 
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 import { withMessages } from '~tests/stubs/withMessages';
+import { confirmRowAction } from '~tests/unit/components/rowActionsMenu';
 
 const PROGRAM_ID = '00000000-0000-4000-8000-000000000001';
 const ENROLLMENT = {
@@ -21,10 +24,27 @@ const harness = vi.hoisted(() => ({
     enrolled: [] as unknown[],
     enrollments: [] as unknown[],
     saved: [] as unknown[],
+    stay: vi.fn(),
 }));
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock('next/link', () => ({
+    default: ({
+        children,
+        onNavigate,
+    }: {
+        children: ReactNode;
+        onNavigate?: (event: { preventDefault: () => void }) => void;
+    }) => (
+        <button
+            onClick={() => onNavigate?.({ preventDefault: harness.stay })}
+            type="button"
+        >
+            {children}
+        </button>
+    ),
+}));
 vi.mock('~/trpc/react', async () => {
     const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const recorded = (sink: unknown[]) => ({
@@ -136,10 +156,12 @@ describe('the page of a program', () => {
         });
     }
 
-    function render() {
+    function render(program = PROGRAM) {
         act(() =>
             root.render(
-                <ProgramDetail exerciseNames={NAMES} program={PROGRAM} />,
+                <NavigationBlockerProvider>
+                    <ProgramDetail exerciseNames={NAMES} program={program} />
+                </NavigationBlockerProvider>,
             ),
         );
     }
@@ -152,6 +174,7 @@ describe('the page of a program', () => {
         harness.enrolled.length = 0;
         harness.enrollments = [];
         harness.saved.length = 0;
+        harness.stay.mockClear();
         container = document.createElement('div');
         document.body.append(container);
         root = createRoot(container);
@@ -219,7 +242,12 @@ describe('the page of a program', () => {
             root.render(
                 withMessages(
                     Locale.Dutch,
-                    <ProgramDetail exerciseNames={NAMES} program={PROGRAM} />,
+                    <NavigationBlockerProvider>
+                        <ProgramDetail
+                            exerciseNames={NAMES}
+                            program={PROGRAM}
+                        />
+                    </NavigationBlockerProvider>,
                 ),
             ),
         );
@@ -234,6 +262,19 @@ describe('the page of a program', () => {
                 },
             ]),
         );
+    });
+
+    it('asks before Edit loses a typed 1RM, and forgets it when told to', async () => {
+        render({ ...PROGRAM, isOfficial: false });
+        await press('Edit');
+        expect(harness.stay).not.toHaveBeenCalled();
+        await typeIn(maxField(), '102.5');
+        await lazyPartsLoaded();
+        await press('Edit');
+        expect(harness.stay).toHaveBeenCalledOnce();
+        expect(maxField().value).toBe('102.5');
+        confirmRowAction('Discard');
+        expect(maxField().value).toBe('');
     });
 
     it('names a lift once with all its sets', () => {

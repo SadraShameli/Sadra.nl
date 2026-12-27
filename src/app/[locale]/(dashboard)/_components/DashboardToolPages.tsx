@@ -3,7 +3,6 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef } from 'react';
 
-import { PendingLinkLabel } from '~/app/[locale]/(app)/_components/PendingLinkLabel';
 import { subnavHref } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import { useIntentPrefetch } from '~/app/[locale]/(app)/_components/useIntentPrefetch';
 import { BlockableLink } from '~/components/NavigationBlocker';
@@ -81,7 +80,7 @@ function ToolPageLink({
                     {...intent}
                     onClick={() => onChoose?.()}
                 >
-                    <PendingLinkLabel>{t(page.labelKey)}</PendingLinkLabel>
+                    <span>{t(page.labelKey)}</span>
                 </BlockableLink>
             </SidebarMenuSubButton>
         </SidebarMenuSubItem>

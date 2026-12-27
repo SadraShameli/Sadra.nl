@@ -10,6 +10,7 @@ import type { UnitWeight } from '~/lib/lifting/types';
 
 import { SetRow } from '~/app/[locale]/(dashboard)/profile/lifting/_components/log/SetRow';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
+import { discardShownVisit } from '~/components/pageVisit';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
@@ -149,6 +150,13 @@ describe('SetRow', () => {
         expect(isHeld()).toBe(true);
         await submit();
         expect(isHeld()).toBe(false);
+    });
+
+    it('forgets what was typed once leaving without it was confirmed', () => {
+        render(loggedSet());
+        type('reps', '8');
+        act(() => discardShownVisit());
+        expect(input('reps').value).toBe('5');
     });
 
     it('keeps what is typed while the set is still being saved', async () => {

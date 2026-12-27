@@ -32,6 +32,7 @@ import {
     DialogTitle,
 } from '~/components/ui/dialog';
 import { Separator } from '~/components/ui/separator';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useText } from '~/lib/i18n/useText';
 import { readAssessmentText } from '~/lib/trading/AssessmentText';
 import { weightCategories } from '~/lib/trading/defaults';
@@ -59,6 +60,7 @@ export function AssessmentDetailDialog({
 }: AssessmentDetailDialogProperties) {
     const { format, t } = useText('tradeChecklist');
     const [isOutcomeOpen, setIsOutcomeOpen] = useState(false);
+    useOnLeave(() => setIsOutcomeOpen(false));
 
     if (!row) return null;
 

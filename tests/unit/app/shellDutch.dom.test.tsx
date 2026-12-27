@@ -17,6 +17,7 @@ vi.mock('next/navigation', () => ({
     usePathname: () => routes.contact,
     useRouter: () => ({}),
     useSearchParams: () => new URLSearchParams(),
+    useSelectedLayoutSegment: () => null,
 }));
 vi.mock('~/lib/auth/client', () => ({ authClient: {} }));
 vi.mock('@sentry/nextjs', () => ({ captureException: vi.fn() }));

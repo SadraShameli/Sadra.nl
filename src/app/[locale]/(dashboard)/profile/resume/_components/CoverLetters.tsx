@@ -83,10 +83,7 @@ export function CoverLetters({ resumeName }: { resumeName: string }) {
     const languageAdditionMutation = useMutation(
         api.resume.coverLetters.addLanguage.mutationOptions({
             ...mutationError,
-            onSuccess: async (letter) => {
-                await refresh();
-                setDialog({ letter });
-            },
+            onSuccess: refresh,
         }),
     );
     const duplicateMutation = useMutation(
@@ -201,7 +198,10 @@ export function CoverLetters({ resumeName }: { resumeName: string }) {
                     }))}
                     locale={locale}
                     onAddLanguage={(id, locale) =>
-                        languageAdditionMutation.mutate({ id, locale })
+                        languageAdditionMutation.mutate(
+                            { id, locale },
+                            { onSuccess: (letter) => setDialog({ letter }) },
+                        )
                     }
                     parameter={ResumePdfParameter.CoverLetter}
                     resumeName={resumeName}

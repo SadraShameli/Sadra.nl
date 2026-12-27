@@ -8,11 +8,26 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { DevicesPanel } from '~/app/[locale]/(dashboard)/profile/_components/sensor-hub/DevicesPanel';
+import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
+import { discardShownVisit } from '~/components/pageVisit';
 
-import { isDialogOpen } from '~tests/unit/components/formDialog';
-import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
+import { dialogButton, isDialogOpen } from '~tests/unit/components/formDialog';
+import { openLeavablePage } from '~tests/unit/components/leavablePage';
+import {
+    chooseRowAction,
+    closeRowActions,
+    isRowActionDisabled,
+    openRowActions,
+} from '~tests/unit/components/rowActionsMenu';
 
+const SAVED = 'I’ve saved it';
 const TOKEN = 'shdev_only-shown-once';
+
+const harness = vi.hoisted(() => ({
+    issue: vi.fn<() => Promise<{ token: string }>>(),
+}));
+
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 vi.mock('~/trpc/react', () => {
@@ -49,8 +64,16 @@ vi.mock('~/trpc/react', () => {
             device: {
                 create: mutation({}),
                 delete: mutation({}),
-                issueToken: mutation({ token: 'shdev_only-shown-once' }),
-                listAdmin: list('devices', [device]),
+                issueToken: {
+                    mutationOptions: (options: object = {}) => ({
+                        ...options,
+                        mutationFn: harness.issue,
+                    }),
+                },
+                listAdmin: list('devices', [
+                    device,
+                    { ...device, device_id: 13, id: 3, name: 'Attic board' },
+                ]),
                 revokeToken: mutation({}),
                 update: mutation({}),
             },
@@ -65,10 +88,12 @@ const mounted: { root: null | Root } = { root: null };
 
 beforeEach(() => {
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+    harness.issue.mockResolvedValue({ token: TOKEN });
 });
 
 afterEach(() => {
     act(() => mounted.root?.unmount());
+    mounted.root = null;
     document.body.replaceChildren();
     vi.unstubAllGlobals();
 });
@@ -99,15 +124,77 @@ it('keeps no copy of an issued token once its dialog is closed', async () => {
     chooseRowAction('Garage board', 'Create token');
     await settle();
     expect(document.body.textContent).toContain(TOKEN);
-    const close = [
-        ...document.querySelectorAll<HTMLButtonElement>(
-            ':scope [role="dialog"] button',
-        ),
-    ].at(-1);
-    act(() => close?.click());
+    act(() => dialogButton(SAVED).click());
     await settle();
     expect(isDialogOpen()).toBe(false);
     expect(
         JSON.stringify(mutations.getAll().map(({ state }) => state)),
     ).not.toContain(TOKEN);
+});
+
+function isUnloadHeld(): boolean {
+    const event = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(event);
+    return event.defaultPrevented;
+}
+
+function openDevices() {
+    const client = new QueryClient({
+        defaultOptions: { queries: { staleTime: Infinity } },
+    });
+    return openLeavablePage(
+        () => <DevicesPanel />,
+        (page) => (
+            <QueryClientProvider client={client}>
+                <NavigationBlockerProvider>{page}</NavigationBlockerProvider>
+            </QueryClientProvider>
+        ),
+    );
+}
+
+it('asks before the page is left from the request until the token is saved', async () => {
+    const answer = Promise.withResolvers<{ token: string }>();
+    harness.issue.mockReturnValue(answer.promise);
+    const page = await openDevices();
+    expect(isUnloadHeld()).toBe(false);
+    chooseRowAction('Garage board', 'Create token');
+    await settle();
+    expect(isUnloadHeld()).toBe(true);
+    openRowActions('Attic board');
+    expect(isRowActionDisabled('Create token')).toBe(true);
+    closeRowActions();
+    answer.resolve({ token: TOKEN });
+    await settle();
+    expect(isUnloadHeld()).toBe(true);
+    act(() => dialogButton(SAVED).click());
+    await settle();
+    expect(isUnloadHeld()).toBe(false);
+    page.close();
+});
+
+it('shows a token that arrived after the page was left', async () => {
+    const answer = Promise.withResolvers<{ token: string }>();
+    harness.issue.mockReturnValue(answer.promise);
+    const page = await openDevices();
+    chooseRowAction('Garage board', 'Create token');
+    await settle();
+    act(() => discardShownVisit());
+    await page.leave();
+    answer.resolve({ token: TOKEN });
+    await settle();
+    await page.show();
+    expect(document.body.textContent).toContain(TOKEN);
+    act(() => dialogButton(SAVED).click());
+    page.close();
+});
+
+it('forgets a shown token once leaving without it was confirmed', async () => {
+    const page = await openDevices();
+    chooseRowAction('Garage board', 'Create token');
+    await settle();
+    act(() => discardShownVisit());
+    await page.leave();
+    await page.show();
+    expect(isDialogOpen()).toBe(false);
+    page.close();
 });

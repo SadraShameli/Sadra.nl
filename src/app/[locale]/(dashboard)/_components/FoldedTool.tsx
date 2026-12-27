@@ -4,7 +4,6 @@ import { useTranslations } from 'next-intl';
 
 import type { AppRoute } from '~/lib/i18n/AppRoute';
 
-import { PendingLinkLabel } from '~/app/[locale]/(app)/_components/PendingLinkLabel';
 import { subnavHref } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import { useIntentPrefetch } from '~/app/[locale]/(app)/_components/useIntentPrefetch';
 import { BlockableLink } from '~/components/NavigationBlocker';
@@ -99,7 +98,7 @@ function FoldedPage({
                 href={href}
                 {...intent}
             >
-                <PendingLinkLabel>{label}</PendingLinkLabel>
+                {label}
             </BlockableLink>
         </DropdownMenuItem>
     );

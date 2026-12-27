@@ -2,6 +2,7 @@ import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { Locale } from '~/lib/i18n/Locale';
 
 import { withPageMessages } from '~tests/stubs/withMessages';
@@ -240,7 +241,9 @@ describe('a lifting view whose requests failed', () => {
 
     function render(view: ReactNode) {
         act(() => {
-            root.render(view);
+            root.render(
+                <NavigationBlockerProvider>{view}</NavigationBlockerProvider>,
+            );
         });
     }
 

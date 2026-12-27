@@ -53,7 +53,6 @@ vi.mock('next/link', () => ({
             {children}
         </button>
     ),
-    useLinkStatus: () => ({ pending: false }),
 }));
 vi.mock('~/lib/auth/client', () => ({ authClient: {} }));
 vi.mock('~/lib/trading/actions', () => actions);
