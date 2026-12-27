@@ -3,6 +3,8 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import { z } from 'zod';
 
+import { errorText } from '~/lib/i18n/ErrorText';
+
 const SESSION_URL = '/api/auth/get-session';
 
 const knownSessionSchema = z
@@ -33,11 +35,10 @@ async function readKnownSession({
 }: {
     readonly signal: AbortSignal;
 }): Promise<KnownSession> {
-    const response = await fetch(SESSION_URL, { signal });
-    if (!response.ok) {
-        throw new Error(
-            `The session could not be read: ${String(response.status)}`,
-        );
+    try {
+        const response = await fetch(SESSION_URL, { signal });
+        return knownSessionSchema.parse(await response.json());
+    } catch (error) {
+        throw new Error(errorText('trpc.unreachable'), { cause: error });
     }
-    return knownSessionSchema.parse(await response.json());
 }
