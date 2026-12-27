@@ -27,12 +27,6 @@ export const dutchCommonMessages: Translated<typeof commonMessages> = {
         strongLifts: 'StrongLifts 5×5',
         upperLower: 'Boven- en onderlichaam (4 dagen)',
     },
-    carousel: {
-        next: 'Volgende dia',
-        previous: 'Vorige dia',
-        role: 'carrousel',
-        slide: 'dia',
-    },
     colorMode: {
         toggle: 'Wisselen tussen licht en donker',
     },

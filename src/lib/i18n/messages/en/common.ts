@@ -24,12 +24,6 @@ export const commonMessages = {
         strongLifts: 'StrongLifts 5×5',
         upperLower: 'Upper / Lower (4 days)',
     },
-    carousel: {
-        next: 'Next slide',
-        previous: 'Previous slide',
-        role: 'carousel',
-        slide: 'slide',
-    },
     colorMode: {
         toggle: 'Toggle light and dark mode',
     },
