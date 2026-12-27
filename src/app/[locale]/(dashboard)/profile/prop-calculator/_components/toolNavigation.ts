@@ -1,8 +1,4 @@
-import type {
-    Plan,
-    PlanOptIns,
-    TradingFirm,
-} from '~/lib/prop-calculator';
+import type { Plan, PlanOptIns, TradingFirm } from '~/lib/prop-calculator';
 
 import {
     type CalculatorAction,

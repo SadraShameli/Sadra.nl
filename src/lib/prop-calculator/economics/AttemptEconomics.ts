@@ -1,8 +1,5 @@
 import type { EngineText } from '~/lib/prop-calculator/EngineText';
-import type {
-    SimEstimates,
-    SimOutputs,
-} from '~/lib/prop-calculator/simulator';
+import type { SimEstimates, SimOutputs } from '~/lib/prop-calculator/simulator';
 
 import {
     dollars,

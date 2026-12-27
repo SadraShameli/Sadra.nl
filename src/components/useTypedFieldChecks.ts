@@ -1,8 +1,4 @@
-import type {
-    FieldPath,
-    FieldValues,
-    UseFormReturn,
-} from 'react-hook-form';
+import type { FieldPath, FieldValues, UseFormReturn } from 'react-hook-form';
 
 import { type SyntheticEvent, useRef } from 'react';
 

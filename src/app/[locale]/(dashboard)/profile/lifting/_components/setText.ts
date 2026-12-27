@@ -1,9 +1,5 @@
 import type { TextContext } from '~/lib/i18n/Translator';
-import type {
-    SetType,
-    UnitDistance,
-    UnitWeight,
-} from '~/lib/lifting/types';
+import type { SetType, UnitDistance, UnitWeight } from '~/lib/lifting/types';
 
 import { ClockDuration, DistanceUnit, WeightUnit } from '~/lib/lifting/format';
 

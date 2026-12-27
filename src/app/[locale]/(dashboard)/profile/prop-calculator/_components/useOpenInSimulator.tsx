@@ -4,11 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { startTransition, useCallback, useEffect, useRef } from 'react';
 
 import type { DataTableColumn } from '~/components/ui/data-table';
-import type {
-    Plan,
-    PlanOptIns,
-    TradingFirm,
-} from '~/lib/prop-calculator';
+import type { Plan, PlanOptIns, TradingFirm } from '~/lib/prop-calculator';
 
 import { RowActionKind, rowActionsColumn } from '~/components/RowActionsMenu';
 import { usePathname, useRouter } from '~/lib/i18n/navigation';

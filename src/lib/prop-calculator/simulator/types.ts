@@ -30,16 +30,9 @@ import type {
     TradeReplay,
 } from '~/lib/prop-calculator/replay';
 import type { Rng } from '~/lib/prop-calculator/rng';
-import type {
-    Estimate,
-    UncertainValue,
-} from '~/lib/prop-calculator/stats';
+import type { Estimate, UncertainValue } from '~/lib/prop-calculator/stats';
 
-import type {
-    LossStreak,
-    PhaseStats,
-    TradeTotals,
-} from './PhaseStats';
+import type { LossStreak, PhaseStats, TradeTotals } from './PhaseStats';
 
 export enum CorrelationMode {
     Copy = 'copy',

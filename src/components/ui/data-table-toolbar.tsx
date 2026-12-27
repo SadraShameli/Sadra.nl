@@ -1,10 +1,6 @@
 'use client';
 
-import type {
-    ColumnSort,
-    RowData,
-    SortingState,
-} from '@tanstack/react-table';
+import type { ColumnSort, RowData, SortingState } from '@tanstack/react-table';
 
 import { ArrowDown, ArrowUp, Search, SlidersHorizontal } from 'lucide-react';
 import { useTranslations } from 'next-intl';

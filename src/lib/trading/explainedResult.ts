@@ -1,8 +1,4 @@
-import type {
-    AssessmentResult,
-    ComponentScore,
-    WeightCategory,
-} from './types';
+import type { AssessmentResult, ComponentScore, WeightCategory } from './types';
 
 import { scoreAssessment } from './scoring';
 import {

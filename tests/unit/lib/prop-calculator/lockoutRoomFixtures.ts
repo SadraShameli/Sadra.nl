@@ -1,9 +1,6 @@
 import { expect } from 'vitest';
 
-import type {
-    SimInputs,
-    SimOutputs,
-} from '~/lib/prop-calculator/simulator';
+import type { SimInputs, SimOutputs } from '~/lib/prop-calculator/simulator';
 
 import {
     AlphaFuturesVariant,

@@ -12,10 +12,7 @@ import {
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { useText } from '~/lib/i18n/useText';
 
-import type {
-    DiversificationCardModel,
-    FirmShareRow,
-} from './overviewModel';
+import type { DiversificationCardModel, FirmShareRow } from './overviewModel';
 
 import { OverviewEmptyPanel, OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';

@@ -1,8 +1,4 @@
-import type {
-    DayStopRule,
-    Dollars,
-    Points,
-} from '~/lib/prop-calculator/core';
+import type { DayStopRule, Dollars, Points } from '~/lib/prop-calculator/core';
 
 import type { RuleSource } from './RuleSource';
 

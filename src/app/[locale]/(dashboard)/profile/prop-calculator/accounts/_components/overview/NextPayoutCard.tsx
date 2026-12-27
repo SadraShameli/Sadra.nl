@@ -22,10 +22,7 @@ import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 
-import type {
-    NextPayoutCardModel,
-    NextPayoutCardRow,
-} from './overviewModel';
+import type { NextPayoutCardModel, NextPayoutCardRow } from './overviewModel';
 import type { OverviewText } from './OverviewText';
 
 import { AccountFromStateDetails } from './AccountFromStateDetails';

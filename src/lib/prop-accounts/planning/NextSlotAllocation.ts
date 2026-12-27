@@ -1,8 +1,5 @@
 import type { EngineText } from '~/lib/prop-calculator/EngineText';
-import type {
-    Estimate,
-    UncertainValue,
-} from '~/lib/prop-calculator/stats';
+import type { Estimate, UncertainValue } from '~/lib/prop-calculator/stats';
 
 import {
     type ScaleGate,

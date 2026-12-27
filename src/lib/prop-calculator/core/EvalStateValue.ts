@@ -1,9 +1,6 @@
 import type { AccountState } from './AccountState';
 import type { DpTradeValue, DpValueReading } from './DpValueReading';
-import type {
-    CushionGridSplit,
-    FundedCushionGrid,
-} from './FundedCushionGrid';
+import type { CushionGridSplit, FundedCushionGrid } from './FundedCushionGrid';
 import type { Plan } from './Plan';
 
 import { ConsistencyViolationEffect } from './ConsistencyRule';

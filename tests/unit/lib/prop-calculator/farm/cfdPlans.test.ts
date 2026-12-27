@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type {
-    ReplayTrade,
-    TradeReplay,
-} from '~/lib/prop-calculator/replay';
+import type { ReplayTrade, TradeReplay } from '~/lib/prop-calculator/replay';
 
 import {
     dayNumberOf,
