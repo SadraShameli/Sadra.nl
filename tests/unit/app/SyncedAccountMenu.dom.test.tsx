@@ -1,3 +1,4 @@
+import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime';
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { expect, it, vi } from 'vitest';
@@ -13,6 +14,16 @@ vi.mock('~/app/[locale]/(app)/_components/AccountMenu', () => ({
 }));
 
 const reports = vi.hoisted(() => ({ reportError: vi.fn() }));
+
+const router = {
+    back: vi.fn(),
+    bfcacheId: 'visit',
+    forward: vi.fn(),
+    prefetch: vi.fn(),
+    push: vi.fn(),
+    refresh: vi.fn(),
+    replace: vi.fn(),
+};
 
 const FIGURES_KEY = 'propAccounts.lastFigures.v1';
 
@@ -54,12 +65,22 @@ it('keeps the menu and the stored figures when the session cannot be read', asyn
     const container = document.createElement('div');
     const root = createRoot(container);
     await act(async () => {
-        root.render(<SyncedAccountMenu session={session} />);
+        root.render(
+            <AppRouterContext value={router}>
+                <SyncedAccountMenu session={session} />
+            </AppRouterContext>,
+        );
         await Promise.allSettled([session]);
     });
     expect(container.textContent).toBe('login');
     expect(localStorage.getItem(FIGURES_KEY)).toBe('[]');
     expect(reports.reportError).toHaveBeenCalledExactlyOnceWith(failure);
+    expect(router.refresh).not.toHaveBeenCalled();
+    await act(async () => {
+        window.dispatchEvent(new Event('online'));
+        await Promise.allSettled([session]);
+    });
+    expect(router.refresh).toHaveBeenCalledOnce();
     act(() => root.unmount());
     onError.mockRestore();
     localStorage.clear();

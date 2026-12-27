@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { LinkProperties } from '~/lib/i18n/navigation';
 
+import { IntentLink } from '~/components/IntentLink';
 import {
     BlockableLink,
     NavigationBlockerMissingError,
@@ -90,6 +91,11 @@ function Editor({ isUnsaved }: { readonly isUnsaved: boolean }) {
     return (
         <BlockableLink href={routes.tradeChecklist.index}>Leave</BlockableLink>
     );
+}
+
+function HeldRow() {
+    useBlockNavigationWhile(true);
+    return <IntentLink href={routes.tradeChecklist.index}>Leave</IntentLink>;
 }
 
 function isUnloadPrevented(): boolean {
@@ -257,6 +263,12 @@ describe('NavigationBlocker', () => {
         answerDialog('Keep editing');
         expect(leaveDialog()).toBeNull();
         expect(router.push).not.toHaveBeenCalled();
+    });
+
+    it('asks before a link that loads ahead is followed too', async () => {
+        await renderInProvider(mount(), <HeldRow />);
+        expect(clickLeave()?.defaultPrevented).toBe(true);
+        expect(leaveDialog()).not.toBeNull();
     });
 
     it('navigates when the user confirms leaving unsaved changes', async () => {
