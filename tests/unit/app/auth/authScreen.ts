@@ -1,5 +1,6 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { vi } from 'vitest';
 
 interface Mounted {
     readonly container: HTMLDivElement;
@@ -57,6 +58,7 @@ export async function submitForm(): Promise<void> {
         form.dispatchEvent(
             new Event('submit', { bubbles: true, cancelable: true }),
         );
+        await vi.dynamicImportSettled();
         await settle();
     });
 }

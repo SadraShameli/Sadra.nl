@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
@@ -23,12 +22,6 @@ vi.mock('next-intl/server', async () => {
 });
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('@sentry/nextjs', () => ({ captureException: vi.fn() }));
-vi.mock('~/trpc/react', () => ({
-    TRPCReactProvider: ({ children }: { children: ReactNode }) => children,
-    useTRPC: () => ({
-        contact: { send: { mutationOptions: (options: object) => options } },
-    }),
-}));
 
 const { default: ContactPage } =
     await import('~/app/[locale]/(app)/contact/page');
@@ -46,9 +39,7 @@ function renderDutch(page: ReactNode): Promise<void> {
         withPageMessages(
             Locale.Dutch,
             ['site'],
-            <QueryClientProvider client={new QueryClient()}>
-                <NavigationBlockerProvider>{page}</NavigationBlockerProvider>
-            </QueryClientProvider>,
+            <NavigationBlockerProvider>{page}</NavigationBlockerProvider>,
         ),
     );
 }

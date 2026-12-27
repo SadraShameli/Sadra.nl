@@ -10,7 +10,7 @@ import { currentCallbackUrl } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 
 import { withCurrentCallbackUrl } from './callbackLinks';
-import { type PendingLink, savePendingEmail } from './pendingEmail';
+import { type PendingLink, savePendingEmail } from './pendingEmailStore';
 
 type EmailLinkSender = (
     link: PendingLink,

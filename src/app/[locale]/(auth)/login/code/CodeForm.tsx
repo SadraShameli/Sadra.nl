@@ -1,10 +1,11 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
+
+import type { EmailCodeInput } from '~/lib/schemas/auth';
 
 import { AuthCard } from '~/app/[locale]/(auth)/_components/AuthCard';
 import { AuthLink } from '~/app/[locale]/(auth)/_components/AuthLink';
@@ -34,7 +35,7 @@ import {
 } from '~/lib/auth/EmailLink';
 import { useRouter } from '~/lib/i18n/navigation';
 import { useLocaleFormat } from '~/lib/i18n/useText';
-import { type EmailCodeInput, emailCodeInputSchema } from '~/lib/schemas/auth';
+import { lazyResolver } from '~/lib/lazyResolver';
 import { routes } from '~/lib/site/routes';
 
 import { useSubmitEmailCode } from './useSubmitEmailCode';
@@ -43,6 +44,11 @@ const CODE_LINKS: readonly PendingLink[] = [
     EmailLink.SignIn,
     EmailLink.Verification,
 ];
+
+const emailCodeResolver = lazyResolver<EmailCodeInput>(async () => {
+    const resolvers = await import('~/lib/schemas/visitorFormResolvers');
+    return resolvers.emailCodeResolver;
+});
 
 export function CodeForm() {
     const t = useTranslations('auth');
@@ -57,7 +63,7 @@ export function CodeForm() {
     const form = useForm<EmailCodeInput>({
         defaultValues: { code: '' },
         mode: 'onSubmit',
-        resolver: zodResolver(emailCodeInputSchema),
+        resolver: emailCodeResolver,
     });
     const code = useWatch({ control: form.control, name: 'code' });
     const isMissingEmail = pendingEmail === null;

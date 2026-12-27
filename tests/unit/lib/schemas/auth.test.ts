@@ -1,6 +1,11 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { describe, expect, it } from 'vitest';
 
+import {
+    isHardToGuess,
+    PASSWORD_RULES,
+    PasswordRuleName,
+} from '~/lib/auth/passwordRules';
 import { errorTextIn } from '~/lib/i18n/errorTextIn';
 import { Locale } from '~/lib/i18n/Locale';
 import {
@@ -9,10 +14,7 @@ import {
     emailCodeInputSchema,
     emailSchema,
     forgotPasswordInputSchema,
-    isHardToGuess,
     loginInputSchema,
-    PASSWORD_RULES,
-    PasswordRuleName,
     passwordSchema,
     resetPasswordInputSchema,
     signupInputSchema,

@@ -1,10 +1,10 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { useForm, useWatch } from 'react-hook-form';
 
 import type { OAuthProvider } from '~/app/[locale]/(auth)/_components/OAuthProvider';
+import type { SignupInput } from '~/lib/schemas/auth';
 
 import { AuthCard } from '~/app/[locale]/(auth)/_components/AuthCard';
 import { AuthLink } from '~/app/[locale]/(auth)/_components/AuthLink';
@@ -12,27 +12,29 @@ import { withCurrentCallbackUrl } from '~/app/[locale]/(auth)/_components/callba
 import { OAuthButtons } from '~/app/[locale]/(auth)/_components/OAuthButtons';
 import { OrDivider } from '~/app/[locale]/(auth)/_components/OrDivider';
 import { PasswordRules } from '~/app/[locale]/(auth)/_components/PasswordRules';
-import { savePendingEmail } from '~/app/[locale]/(auth)/_components/pendingEmail';
+import { savePendingEmail } from '~/app/[locale]/(auth)/_components/pendingEmailStore';
 import { SubmitButton } from '~/app/[locale]/(auth)/_components/SubmitButton';
 import { useAuthAttempt } from '~/app/[locale]/(auth)/_components/useAuthAttempt';
 import { useConfirmRecheck } from '~/app/[locale]/(auth)/_components/useConfirmRecheck';
-import { FormPasswordField, FormTextField } from '~/components/FormFields';
+import { FormPasswordField, FormTextField } from '~/components/FormTextFields';
 import { ObjectCardNotice } from '~/components/ObjectCardNotice';
 import { MemberCard } from '~/components/objects';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
 import { authClient } from '~/lib/auth/client';
 import { EmailLink } from '~/lib/auth/EmailLink';
+import { isListedPasswordError } from '~/lib/auth/passwordRules';
 import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
 import { Link, useRouter } from '~/lib/i18n/navigation';
 import { useMailLinkPath } from '~/lib/i18n/useMailLinkPath';
-import {
-    isListedPasswordError,
-    type SignupInput,
-    signupInputSchema,
-} from '~/lib/schemas/auth';
+import { lazyResolver } from '~/lib/lazyResolver';
 import { currentCallbackUrl } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
+
+const signupResolver = lazyResolver<SignupInput>(async () => {
+    const resolvers = await import('~/lib/schemas/visitorFormResolvers');
+    return resolvers.signupResolver;
+});
 
 export function SignupForm({
     providers,
@@ -46,7 +48,7 @@ export function SignupForm({
     const attempt = useAuthAttempt();
     const form = useForm<SignupInput>({
         defaultValues: { confirm: '', email: '', name: '', password: '' },
-        resolver: zodResolver(signupInputSchema),
+        resolver: signupResolver,
     });
     const { control } = form;
     const [name, password] = useWatch({

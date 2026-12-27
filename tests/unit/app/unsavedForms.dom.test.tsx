@@ -64,7 +64,6 @@ vi.mock('~/trpc/react', async () => {
     };
     return trpcDoubleReact({
         procedures: {
-            contact: { send: idle },
             lifting: { settings: { update: idle } },
             queryClient: () => ({}),
             resume: { cvs: { create: idle, update: idle } },

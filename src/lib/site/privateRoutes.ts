@@ -1,5 +1,3 @@
-import { custom, catch as withFallback } from 'zod';
-
 import type { AppRoute } from '~/lib/i18n/AppRoute';
 
 import {
@@ -8,22 +6,17 @@ import {
     PRIVATE_PREFIXES,
     PUBLIC_PREFIXES,
     routes,
-    SAME_ORIGIN_MESSAGE,
     withQuery,
 } from '~/lib/site/routes';
 
-const CALLBACK_URL_MAX_LENGTH = 512;
-
-export const callbackUrlSchema = custom<AppRoute>(
-    isSameOriginRoute,
-    SAME_ORIGIN_MESSAGE,
-).refine(
-    (route) => route.length <= CALLBACK_URL_MAX_LENGTH,
-    'Callback URL is too long',
-);
+export const CALLBACK_URL_MAX_LENGTH = 512;
 
 export function currentCallbackUrl(): AppRoute {
     return readCallbackUrl(new URLSearchParams(window.location.search));
+}
+
+export function isCallbackUrl(value: unknown): value is AppRoute {
+    return isSameOriginRoute(value) && value.length <= CALLBACK_URL_MAX_LENGTH;
 }
 
 export function isPrivatePath(pathname: string): boolean {
@@ -40,18 +33,15 @@ export function loginRedirectFor(
     const query = search.startsWith('?') ? search.slice(1) : search;
     const candidates =
         query === '' ? [pathname] : [`${pathname}?${query}`, pathname];
-    const callbackUrl = candidates.find(
-        (candidate) => callbackUrlSchema.safeParse(candidate).success,
-    );
+    const callbackUrl = candidates.find(isCallbackUrl);
     return withQuery(routes.auth.login, { callbackUrl });
 }
 
 export function readCallbackUrl(
     searchParameters: Pick<URLSearchParams, 'get'>,
 ): AppRoute {
-    return withFallback(callbackUrlSchema, routes.home).parse(
-        searchParameters.get('callbackUrl'),
-    );
+    const callbackUrl = searchParameters.get('callbackUrl');
+    return isCallbackUrl(callbackUrl) ? callbackUrl : routes.home;
 }
 
 function longestPrefixOf(

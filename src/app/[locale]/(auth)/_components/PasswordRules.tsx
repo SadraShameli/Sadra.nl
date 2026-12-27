@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 import { PASSWORD_LENGTH } from '~/lib/auth/passwordLength';
-import { isHardToGuess, PASSWORD_RULES } from '~/lib/schemas/auth';
+import { isHardToGuess, PASSWORD_RULES } from '~/lib/auth/passwordRules';
 
 export function PasswordRules({ password }: { readonly password: string }) {
     const t = useTranslations('auth.passwordRules');

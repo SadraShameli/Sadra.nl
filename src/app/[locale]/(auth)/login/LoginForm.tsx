@@ -1,12 +1,12 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { Mail } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
 import type { OAuthProvider } from '~/app/[locale]/(auth)/_components/OAuthProvider';
+import type { LoginInput } from '~/lib/schemas/auth';
 
 import { AuthCard } from '~/app/[locale]/(auth)/_components/AuthCard';
 import { AuthLink } from '~/app/[locale]/(auth)/_components/AuthLink';
@@ -15,7 +15,7 @@ import { OAuthButtons } from '~/app/[locale]/(auth)/_components/OAuthButtons';
 import { OrDivider } from '~/app/[locale]/(auth)/_components/OrDivider';
 import { SubmitButton } from '~/app/[locale]/(auth)/_components/SubmitButton';
 import { useAuthAttempt } from '~/app/[locale]/(auth)/_components/useAuthAttempt';
-import { FormPasswordField, FormTextField } from '~/components/FormFields';
+import { FormPasswordField, FormTextField } from '~/components/FormTextFields';
 import { ObjectCardNotice } from '~/components/ObjectCardNotice';
 import { Padlock } from '~/components/objects';
 import { Button } from '~/components/ui/button';
@@ -23,12 +23,17 @@ import { useOnLeave } from '~/components/useOnLeave';
 import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
 import { authClient } from '~/lib/auth/client';
 import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
-import { type LoginInput, loginInputSchema } from '~/lib/schemas/auth';
+import { lazyResolver } from '~/lib/lazyResolver';
 import { routes } from '~/lib/site/routes';
 
 import { UnverifiedNotice } from './UnverifiedNotice';
 
 const UNVERIFIED_EMAIL_CODE = 'EMAIL_NOT_VERIFIED';
+
+const loginResolver = lazyResolver<LoginInput>(async () => {
+    const resolvers = await import('~/lib/schemas/visitorFormResolvers');
+    return resolvers.loginResolver;
+});
 
 export function LoginForm({
     lead,
@@ -48,7 +53,7 @@ export function LoginForm({
     const [unverifiedEmail, setUnverifiedEmail] = useState<null | string>(null);
     const form = useForm<LoginInput>({
         defaultValues: { email: '', password: '' },
-        resolver: zodResolver(loginInputSchema),
+        resolver: loginResolver,
     });
     const { control } = form;
     const password = useWatch({
