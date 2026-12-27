@@ -20,6 +20,7 @@ export function LanguagePicker({ className }: { readonly className?: string }) {
     const [isOpen, setIsOpen] = useState(false);
     const { loadPart, needPart, Part: Menu } = useLoadedOnIntent(loadMenu);
     const isShown = isOpen && Menu !== null;
+    const label = t('current', { language: localeName(locale) });
 
     const change = (next: boolean) => {
         if (next) needPart(() => setIsOpen(false));
@@ -39,10 +40,13 @@ export function LanguagePicker({ className }: { readonly className?: string }) {
                 aria-controls={isShown ? id : undefined}
                 aria-expanded={isShown}
                 aria-haspopup="menu"
-                aria-label={t('current', { language: localeName(locale) })}
-                className={cn('group h-11 gap-1 px-2 md:px-3', className)}
+                aria-label={label}
+                className={cn('group h-11 gap-1 px-2 aria-busy:opacity-60 md:px-3', className)}
                 data-state={isShown ? 'open' : 'closed'}
-                onClick={() => change(!isOpen)}
+                onBlur={() => {
+                    if (!isShown) setIsOpen(false);
+                }}
+                onClick={() => change(!isShown)}
                 onFocus={loadPart}
                 onKeyDown={onKeyDown}
                 onPointerEnter={loadPart}
@@ -60,6 +64,8 @@ export function LanguagePicker({ className }: { readonly className?: string }) {
             {Menu === null ? null : (
                 <Menu
                     content={{
+                        'aria-label': label,
+                        'aria-labelledby': undefined,
                         onCloseAutoFocus: (event) => {
                             event.preventDefault();
                             if (!isLeftBehind.current) button.current?.focus();

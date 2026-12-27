@@ -233,18 +233,20 @@ function NavbarView({
                                         ? 'menu.close'
                                         : 'menu.open',
                                 )}
-                                className="app-shell__menu-toggle md:hidden"
+                                className="app-shell__menu-toggle aria-busy:opacity-60 md:hidden"
                                 data-state={
                                     isPhoneMenuShown ? 'open' : 'closed'
                                 }
+                                onBlur={() => {
+                                    if (!isPhoneMenuShown)
+                                        setIsMobileMenuOpen(false);
+                                }}
                                 onClick={() => {
-                                    if (!isMobileMenuOpen)
+                                    if (!isPhoneMenuShown)
                                         phone.needPart(() =>
                                             setIsMobileMenuOpen(false),
                                         );
-                                    setIsMobileMenuOpen(
-                                        !isMobileMenuOpen,
-                                    );
+                                    setIsMobileMenuOpen(!isPhoneMenuShown);
                                 }}
                                 onFocus={phone.loadPart}
                                 onPointerDown={phone.loadPart}

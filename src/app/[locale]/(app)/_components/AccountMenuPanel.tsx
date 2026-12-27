@@ -67,6 +67,7 @@ export function AccountMenuPanel({
                 align="end"
                 alignOffset={-9}
                 aria-label={t('menu')}
+                aria-labelledby={undefined}
                 className="w-58 rounded-2xl border-line bg-ground p-1.5"
                 id={id}
                 sideOffset={18}

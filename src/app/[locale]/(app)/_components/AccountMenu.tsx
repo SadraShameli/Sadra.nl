@@ -31,19 +31,18 @@ export function AccountMenu({ signedIn }: { readonly signedIn: boolean }) {
     };
 
     const onPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
-        if (isOpen && !isShown) needPart(close);
         trigger.onPointerDown?.(event);
         if (event.defaultPrevented || event.button !== 0 || event.ctrlKey)
             return;
-        if (!isOpen) event.preventDefault();
-        setIsOpen(!isOpen);
+        if (!isShown) event.preventDefault();
+        setIsOpen(!isShown);
     };
 
     const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
         const isToggle = TOGGLE_KEYS.has(event.key);
         if (!isToggle && event.key !== OPENING_KEY) return;
         event.preventDefault();
-        setIsOpen(isToggle ? !isOpen : true);
+        setIsOpen(isToggle ? !isShown : true);
     };
 
     return (
@@ -54,10 +53,13 @@ export function AccountMenu({ signedIn }: { readonly signedIn: boolean }) {
                 aria-expanded={isShown}
                 aria-haspopup="menu"
                 aria-label={t('menu')}
-                className="app-shell__account-menu data-[state=open]:bg-surface-high data-[state=open]:text-ink"
+                className="app-shell__account-menu aria-busy:opacity-60 data-[state=open]:bg-surface-high data-[state=open]:text-ink"
                 data-state={isShown ? 'open' : 'closed'}
                 onClick={({ isTrusted }) => {
-                    if (!isTrusted) setIsOpen(!isOpen);
+                    if (!isTrusted) setIsOpen(!isShown);
+                }}
+                onBlur={() => {
+                    if (isOpen && !isShown) close();
                 }}
                 onFocus={loadPart}
                 onKeyDown={onKeyDown}
