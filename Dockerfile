@@ -1,5 +1,5 @@
-ARG BUN_IMAGE=oven/bun:1.5.0-slim
-ARG NODE_IMAGE=node:26.15.1-trixie-slim
+ARG BUN_IMAGE=oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d
+ARG NODE_IMAGE=node:26.15.1-trixie-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e
 
 FROM ${BUN_IMAGE} AS bun
 
@@ -18,7 +18,7 @@ COPY package.json bun.lock bunfig.toml ./
 RUN --mount=type=cache,target=/root/.bun/install/cache \
     bun install --frozen-lockfile --ignore-scripts
 COPY . .
-RUN --mount=type=cache,target=/app/.next/cache \
+RUN --mount=type=cache,id=sadra-nl-next,sharing=locked,target=/app/.next/cache \
     --mount=type=secret,id=SENTRY_AUTH_TOKEN,env=SENTRY_AUTH_TOKEN \
     AUTH_GITHUB_SECRET="${AUTH_GITHUB_ID:+build}" \
     AUTH_GOOGLE_SECRET="${AUTH_GOOGLE_ID:+build}" \
