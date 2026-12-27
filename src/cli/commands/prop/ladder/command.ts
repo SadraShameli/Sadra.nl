@@ -2,6 +2,8 @@ import { type ArgsDef, defineCommand, parseArgs } from 'citty';
 
 import type { KnownUnsupportedFlag } from '~/cli/unknownFlagGuard';
 
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import {
     ENGINE_TEXT,
     englishErrorText,
@@ -35,7 +37,6 @@ import {
     unpricedTriggerLine,
     UnpricedTriggerSurface,
 } from '~/cli/commands/prop/unpricedTrigger';
-import { ui } from '~/cli/ui';
 import {
     formatCurrency,
     formatOptionalPercent,
@@ -432,7 +433,7 @@ const command = defineCommand({
         name: 'ladder',
     },
     run(context) {
-        let spinner: ReturnType<typeof ui.spinner> | undefined;
+        let spinner: ReturnType<typeof startSpinner> | undefined;
         try {
             const objective = readObjective(
                 context.args,
@@ -467,7 +468,7 @@ const command = defineCommand({
             const workWarning = ladderWorkWarning(gridSize, score.sims);
             if (workWarning !== null) ui.warn(workWarning);
 
-            spinner = ui.spinner(`searching ${plan.label}`).start();
+            spinner = startSpinner(`searching ${plan.label}`);
             const started = performance.now();
             const result = runLadderSearch(options);
             const elapsed = (performance.now() - started) / 1000;

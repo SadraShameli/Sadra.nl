@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { ui } from '~/cli/base/ui';
 import followCommand from '~/cli/commands/prop/trades/follow';
-import { ui } from '~/cli/ui';
 
 import { restoreExitCode } from './exitCode';
 

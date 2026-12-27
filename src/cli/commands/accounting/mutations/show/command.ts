@@ -1,8 +1,9 @@
 import { defineCommand } from 'citty';
 
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import { EboekhoudenCredentialResolver } from '~/cli/commands/accounting/EboekhoudenCredentialResolver';
 import { formatMutationDetail } from '~/cli/commands/accounting/mutations/format';
-import { ui } from '~/cli/ui';
 import { ExternalId } from '~/lib/accounting/core/ids';
 import { adaptMutation } from '~/lib/accounting/providers/eboekhouden/provider';
 import { MutationsResource } from '~/lib/accounting/providers/eboekhouden/resources';
@@ -39,7 +40,7 @@ const command = defineCommand({
                 await EboekhoudenCredentialResolver.openClient(credentialRow);
             try {
                 const mutationsApi = new MutationsResource(client);
-                const spinner = ui.spinner('Fetching mutation').start();
+                const spinner = startSpinner('Fetching mutation');
                 const mutation = await mutationsApi.get(
                     ExternalId(context.args.id),
                 );

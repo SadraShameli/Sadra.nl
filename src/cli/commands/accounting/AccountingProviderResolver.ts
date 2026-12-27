@@ -3,8 +3,8 @@ import { inArray } from 'drizzle-orm';
 import type { ProviderSession } from '~/lib/accounting/providers/provider';
 
 import '~/lib/accounting/providers/index';
+import { ui } from '~/cli/base/ui';
 import { selectCredentialRow } from '~/cli/commands/accounting/CredentialSelection';
-import { ui } from '~/cli/ui';
 import {
     CredentialRegistry,
     CredentialRole,

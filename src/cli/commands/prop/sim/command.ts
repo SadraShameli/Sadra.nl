@@ -1,5 +1,7 @@
 import { defineCommand } from 'citty';
 
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import { ENGINE_TEXT, failureText } from '~/cli/commands/prop/engineText';
 import {
     onSignalsTaken,
@@ -42,7 +44,6 @@ import {
     readRoomShares,
     roomShareArguments,
 } from '~/cli/commands/prop/sizingPolicies';
-import { ui } from '~/cli/ui';
 import {
     formatCurrency,
     formatExactPercent,
@@ -149,7 +150,7 @@ const command = defineCommand({
         name: 'sim',
     },
     run(context) {
-        let spinner: ReturnType<typeof ui.spinner> | undefined;
+        let spinner: ReturnType<typeof startSpinner> | undefined;
         try {
             const plan = planResolver.resolveOne(context.args);
             const run = readReplayRun(
@@ -195,7 +196,7 @@ const command = defineCommand({
                 process.stdout.write(`${JSON.stringify(answer, null, 2)}\n`);
                 return;
             }
-            spinner = ui.spinner(label).start();
+            spinner = startSpinner(label);
             if (evalStart !== null) {
                 const ends = runEvaluation(simInputs, evalStart);
                 spinner.succeed(label);

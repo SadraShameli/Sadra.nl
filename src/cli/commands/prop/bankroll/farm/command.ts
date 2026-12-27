@@ -14,6 +14,7 @@ import { z } from 'zod';
 
 import type { FarmCell } from '~/lib/prop-calculator/farm';
 
+import { ui } from '~/cli/base/ui';
 import { readEngineRef } from '~/cli/commands/prop/engineRef';
 import { failureText } from '~/cli/commands/prop/engineText';
 import { edgeLine } from '~/cli/commands/prop/replayFlags';
@@ -25,7 +26,6 @@ import {
     readPositiveInteger,
     TablePrinter,
 } from '~/cli/commands/prop/shared';
-import { ui } from '~/cli/ui';
 import {
     formatCurrency,
     formatExactPercent,

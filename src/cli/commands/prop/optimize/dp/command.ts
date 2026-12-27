@@ -1,5 +1,7 @@
 import { type ArgsDef, defineCommand } from 'citty';
 
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import { ENGINE_TEXT, failureText } from '~/cli/commands/prop/engineText';
 import {
     commonSimArguments,
@@ -34,7 +36,6 @@ import {
     unpricedTriggerLine,
     UnpricedTriggerSurface,
 } from '~/cli/commands/prop/unpricedTrigger';
-import { ui } from '~/cli/ui';
 import {
     formatCurrency,
     formatExactPercent,
@@ -745,7 +746,7 @@ const command = defineCommand({
         name: 'dp',
     },
     async run(context) {
-        let spinner: ReturnType<typeof ui.spinner> | undefined;
+        let spinner: ReturnType<typeof startSpinner> | undefined;
         try {
             const sizingObjective = readObjective(
                 context.args,
@@ -807,9 +808,9 @@ const command = defineCommand({
             }
             ui.muted(`${dpPayoutSettingsLine(plan, inputs)}\n`);
 
-            spinner = ui
-                .spinner(`solving average-reward DP for ${plan.label}`)
-                .start();
+            spinner = startSpinner(
+                `solving average-reward DP for ${plan.label}`,
+            );
             const started = performance.now();
             const solution = solveAverageRewardPolicy(
                 dpObjectiveSolverConfig(

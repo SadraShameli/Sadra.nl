@@ -1,5 +1,6 @@
 import { defineCommand } from 'citty';
 
+import { ui } from '~/cli/base/ui';
 import { ENGINE_TEXT } from '~/cli/commands/prop/engineText';
 import { failureText } from '~/cli/commands/prop/engineText';
 import {
@@ -21,7 +22,6 @@ import {
     tradingEdgeNotes,
     TradingInputs,
 } from '~/cli/commands/prop/shared';
-import { ui } from '~/cli/ui';
 import {
     formatCurrency,
     formatExactPercent,

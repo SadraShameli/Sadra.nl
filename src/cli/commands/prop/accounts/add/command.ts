@@ -1,5 +1,7 @@
 import { defineCommand } from 'citty';
 
+import { attempt } from '~/cli/base/attempt';
+import { ui } from '~/cli/base/ui';
 import {
     accountsAddPortOf,
     addAccounts,
@@ -16,7 +18,6 @@ import {
     readUserEmail,
 } from '~/cli/commands/prop/userByEmail';
 import { englishErrorMessage } from '~/cli/englishErrorMessage';
-import { ui } from '~/cli/ui';
 import { localIsoDate } from '~/lib/localDate';
 import { AccountStage, formatUsdCents } from '~/lib/prop-accounts/core';
 
@@ -65,9 +66,8 @@ const command = defineCommand({
             'Add accounts of one plan to your tracked prop accounts, each with its purchase fee',
         name: 'add',
     },
-    async run(context) {
-        try {
-            const { args } = context;
+    async run({ args }) {
+        await attempt(async () => {
             const email = readUserEmail(args['user-email']);
             if (email === null) throw new Error('--user-email is required');
             const plan = planResolver.resolveOne(args);
@@ -96,15 +96,12 @@ const command = defineCommand({
             } finally {
                 await endDb();
             }
-        } catch (error) {
-            ui.fail(
-                error instanceof Error
-                    ? englishErrorMessage(error)
-                    : String(error),
-            );
-            process.exitCode = 1;
-        }
+        }, textOf);
     },
 });
 
 export default command;
+
+function textOf(error: unknown): string {
+    return error instanceof Error ? englishErrorMessage(error) : String(error);
+}

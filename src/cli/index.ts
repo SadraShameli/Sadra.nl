@@ -1,6 +1,6 @@
 import { defineCommand, runMain } from 'citty';
 
-import { ui } from '~/cli/ui';
+import { ui } from '~/cli/base/ui';
 import { findUnknownFlag, unknownFlagMessage } from '~/cli/unknownFlagGuard';
 
 export const main = defineCommand({

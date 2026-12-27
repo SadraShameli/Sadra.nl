@@ -1,6 +1,8 @@
 import { defineCommand } from 'citty';
 import { z } from 'zod';
 
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import { ENGINE_TEXT, failureText } from '~/cli/commands/prop/engineText';
 import {
     readReplayRun,
@@ -34,7 +36,6 @@ import {
     TradingInputs,
     unrestatedLines,
 } from '~/cli/commands/prop/shared';
-import { ui } from '~/cli/ui';
 import {
     formatCurrency,
     formatExactPercent,
@@ -165,7 +166,7 @@ const command = defineCommand({
         name: 'funded',
     },
     run(context) {
-        let spinner: ReturnType<typeof ui.spinner> | undefined;
+        let spinner: ReturnType<typeof startSpinner> | undefined;
         try {
             const plan = planResolver.resolveOne(context.args);
             const replayRun = readReplayRun(context.args, context.rawArgs);
@@ -213,15 +214,13 @@ const command = defineCommand({
                 plan,
             );
 
-            spinner = ui
-                .spinner(
-                    fundedSweepProgress(
-                        plan.label,
-                        build.candidates.length,
-                        inputs.trials,
-                    ),
-                )
-                .start();
+            spinner = startSpinner(
+                fundedSweepProgress(
+                    plan.label,
+                    build.candidates.length,
+                    inputs.trials,
+                ),
+            );
 
             const rows = runFundedCandidateSweep(base, build.candidates, sort);
 

@@ -3,8 +3,9 @@ import { eq } from 'drizzle-orm';
 
 import type { LedgerResponse } from '~/lib/accounting/providers/eboekhouden/schemas';
 
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import { EboekhoudenCredentialResolver } from '~/cli/commands/accounting/EboekhoudenCredentialResolver';
-import { ui } from '~/cli/ui';
 import {
     mapWithConcurrency,
     paginate,
@@ -78,7 +79,7 @@ const command = defineCommand({
                 const ledgersApi = new LedgersResource(client);
                 const mutationsApi = new MutationsResource(client);
 
-                const ledgerSpinner = ui.spinner('Fetching ledgers').start();
+                const ledgerSpinner = startSpinner('Fetching ledgers');
                 const ledgers = await paginate(
                     (offset) => ledgersApi.list({ limit: 500, offset }),
                     500,
@@ -108,7 +109,7 @@ const command = defineCommand({
                     credentialRow.userId,
                 );
 
-                const listSpinner = ui.spinner('Listing mutations').start();
+                const listSpinner = startSpinner('Listing mutations');
                 let summaries = await paginate(
                     (offset) => mutationsApi.list({ limit: 2000, offset }),
                     2000,
@@ -117,9 +118,9 @@ const command = defineCommand({
                 listSpinner.succeed(`${summaries.length} mutation(s) found`);
 
                 let completed = 0;
-                const detailSpinner = ui
-                    .spinner(`Fetching mutation detail (0/${summaries.length})`)
-                    .start();
+                const detailSpinner = startSpinner(
+                    `Fetching mutation detail (0/${summaries.length})`,
+                );
                 const details = await mapWithConcurrency(
                     summaries,
                     concurrency,

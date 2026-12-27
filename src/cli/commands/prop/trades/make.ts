@@ -1,6 +1,7 @@
 import { defineCommand } from 'citty';
 import { writeFileSync } from 'node:fs';
 
+import { ui } from '~/cli/base/ui';
 import { failureText } from '~/cli/commands/prop/engineText';
 import {
     readFraction,
@@ -8,7 +9,6 @@ import {
     readPositiveInteger,
     readPositiveNumber,
 } from '~/cli/commands/prop/shared';
-import { ui } from '~/cli/ui';
 import { dayNumberOf } from '~/lib/prop-calculator';
 import {
     fixedWinRateTrades,

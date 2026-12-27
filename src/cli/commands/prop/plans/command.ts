@@ -2,13 +2,13 @@ import { defineCommand } from 'citty';
 
 import type { FirmId, Plan } from '~/lib/prop-calculator';
 
+import { ui } from '~/cli/base/ui';
 import { ENGINE_TEXT, failureText } from '~/cli/commands/prop/engineText';
 import {
     planArguments,
     planResolver,
     planVariant,
 } from '~/cli/commands/prop/shared';
-import { ui } from '~/cli/ui';
 import {
     describePlanRules,
     formatPlanRuleLine,

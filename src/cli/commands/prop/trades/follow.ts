@@ -1,5 +1,6 @@
 import { defineCommand } from 'citty';
 
+import { ui } from '~/cli/base/ui';
 import { failureText } from '~/cli/commands/prop/engineText';
 import {
     readReplayRun,
@@ -21,7 +22,6 @@ import {
     TablePrinter,
     tradeFilePlanResolver,
 } from '~/cli/commands/prop/shared';
-import { ui } from '~/cli/ui';
 import { formatWholeOrCentsCurrency } from '~/lib/format';
 import {
     fraction,

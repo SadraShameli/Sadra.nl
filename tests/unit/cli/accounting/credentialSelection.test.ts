@@ -7,7 +7,7 @@ import type { FakeRow } from '~tests/unit/server/fakeDatabase';
 const fake = vi.hoisted(() => ({ rows: [] as FakeRow[] }));
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
-vi.mock('~/cli/ui', () => ({
+vi.mock('~/cli/base/ui', () => ({
     ui: { fail: vi.fn(), note: vi.fn() },
 }));
 vi.mock('~/server/db', async () => {

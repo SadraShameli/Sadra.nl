@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { ui } from '~/cli/base/ui';
 import bankrollCompareCommand from '~/cli/commands/prop/bankroll/compare';
 import projectCommand from '~/cli/commands/prop/bankroll/project';
 import compareCommand from '~/cli/commands/prop/compare/command';
@@ -11,7 +12,6 @@ import optimizeFundedCommand from '~/cli/commands/prop/optimize/funded/command';
 import simCommand from '~/cli/commands/prop/sim/command';
 import checkCommand from '~/cli/commands/prop/trades/check';
 import makeCommand from '~/cli/commands/prop/trades/make';
-import { ui } from '~/cli/ui';
 
 import { restoreExitCode } from './exitCode';
 

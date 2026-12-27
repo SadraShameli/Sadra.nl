@@ -3,6 +3,8 @@ import { z } from 'zod';
 
 import type { ReplayTally } from '~/lib/prop-calculator/replay';
 
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import {
     ENGINE_TEXT,
     englishErrorText,
@@ -47,7 +49,6 @@ import {
     readRoomShares,
     roomShareArguments,
 } from '~/cli/commands/prop/sizingPolicies';
-import { ui } from '~/cli/ui';
 import {
     formatCurrency,
     formatExactPercent,
@@ -209,7 +210,7 @@ const command = defineCommand({
         name: 'compare',
     },
     run(context) {
-        let spinner: ReturnType<typeof ui.spinner> | undefined;
+        let spinner: ReturnType<typeof startSpinner> | undefined;
         try {
             const { excluded, plans } = planResolver.resolveRankable(
                 context.args,
@@ -240,11 +241,9 @@ const command = defineCommand({
                 return;
             }
 
-            spinner = ui
-                .spinner(
-                    `simulating ${plans.length} plan(s) x ${inputs.trials} trials`,
-                )
-                .start();
+            spinner = startSpinner(
+                `simulating ${plans.length} plan(s) x ${inputs.trials} trials`,
+            );
             const simulated = plans.map((plan) => {
                 const simInputs = inputs.toSimInputs(plan);
                 const out = simulate(simInputs);

@@ -2,10 +2,10 @@ import { defineCommand } from 'citty';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { z } from 'zod';
 
+import { ui } from '~/cli/base/ui';
 import { readEngineRef } from '~/cli/commands/prop/engineRef';
 import { failureText } from '~/cli/commands/prop/engineText';
 import { readPositiveNumber } from '~/cli/commands/prop/shared';
-import { ui } from '~/cli/ui';
 import { serializePlanId, TradingPhase } from '~/lib/prop-calculator';
 import {
     type FarmCell,

@@ -5,9 +5,9 @@ import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
+import { ui } from '~/cli/base/ui';
 import simCommand from '~/cli/commands/prop/sim/command';
 import makeCommand from '~/cli/commands/prop/trades/make';
-import { ui } from '~/cli/ui';
 import { DrawdownKind } from '~/lib/prop-calculator';
 
 import { restoreExitCode } from './exitCode';

@@ -5,6 +5,8 @@ import { z } from 'zod';
 import type { DpAdviceRepo, PropDatabase } from '~/lib/prop-accounts/server';
 import type { DocumentedPolicySpec } from '~/lib/prop-calculator/advisor/policy';
 
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import { ACCOUNTS_TEXT } from '~/cli/commands/prop/accountsText';
 import {
     ENGINE_TEXT,
@@ -25,7 +27,6 @@ import {
     findUserByEmail,
     readUserEmail,
 } from '~/cli/commands/prop/userByEmail';
-import { ui } from '~/cli/ui';
 import { localIsoDate } from '~/lib/localDate';
 import {
     AccountStateKind,
@@ -1007,7 +1008,7 @@ async function runDpAdvice(input: DpRunInput): Promise<void> {
 }
 
 const consoleReporter: DpReporter = (() => {
-    let spinner: ReturnType<typeof ui.spinner> | undefined;
+    let spinner: ReturnType<typeof startSpinner> | undefined;
     return {
         emit(label, outcome) {
             ui.heading(label);
@@ -1028,8 +1029,7 @@ const consoleReporter: DpReporter = (() => {
             spinner = undefined;
         },
         solveStarted(label) {
-            spinner = ui.spinner(`solving average-reward DP for ${label}`);
-            spinner.start();
+            spinner = startSpinner(`solving average-reward DP for ${label}`);
         },
     };
 })();

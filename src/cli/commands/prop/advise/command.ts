@@ -3,6 +3,8 @@ import { z } from 'zod';
 
 import type { UncertainValue } from '~/lib/prop-calculator/stats';
 
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import { ACCOUNTS_TEXT } from '~/cli/commands/prop/accountsText';
 import {
     ENGINE_TEXT,
@@ -24,7 +26,6 @@ import {
     readPositiveInteger,
     readPositiveNumber,
 } from '~/cli/commands/prop/shared';
-import { ui } from '~/cli/ui';
 import {
     formatCurrency,
     formatExactPercent,
@@ -663,7 +664,7 @@ const command = defineCommand({
         name: 'advise',
     },
     async run(context) {
-        let spinner: ReturnType<typeof ui.spinner> | undefined;
+        let spinner: ReturnType<typeof startSpinner> | undefined;
         try {
             const dpRequest = readDpRequest(context.args, context.rawArgs);
             if (dpRequest !== null && dpRequest.mode !== DpRunMode.Snapshot) {
@@ -689,7 +690,7 @@ const command = defineCommand({
                 context.args,
             );
             if (!isJson) {
-                spinner = ui.spinner(`${plan.label}: advise`).start();
+                spinner = startSpinner(`${plan.label}: advise`);
             }
             const account = AccountReconstruction.rebuild(
                 snapshot,

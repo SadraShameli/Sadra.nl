@@ -1,7 +1,7 @@
 import { eq } from 'drizzle-orm';
 
+import { ui } from '~/cli/base/ui';
 import { selectCredentialRow } from '~/cli/commands/accounting/CredentialSelection';
-import { ui } from '~/cli/ui';
 import { CredentialKind } from '~/lib/accounting/credentials/registry';
 import { EBoekhoudenClient } from '~/lib/accounting/providers/eboekhouden/client';
 import { openSecret } from '~/lib/crypto/secrets';

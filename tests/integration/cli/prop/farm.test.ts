@@ -4,9 +4,9 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { ui } from '~/cli/base/ui';
 import farmCommand from '~/cli/commands/prop/bankroll/farm/command';
 import exportCommand from '~/cli/commands/prop/bankroll/farm/exportPolicy';
-import { ui } from '~/cli/ui';
 import {
     fixedWinRateTrades,
     tradeFileText,
