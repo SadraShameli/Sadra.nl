@@ -208,10 +208,6 @@ function lookAtFocus(
                 probe.remove();
                 return outlineColor;
             };
-            const opaque = (color: string) =>
-                color
-                    .replace(/^rgba\((.*), [^,]+\)$/, 'rgb($1)')
-                    .replace(/ \/ [^)]+\)$/, ')');
             const faultsOfRing = () => {
                 const [ring] = rings;
                 if (ring === undefined) {
@@ -224,7 +220,7 @@ function lookAtFocus(
                     wanted === null ||
                     element.matches('[aria-invalid="true"]') ||
                     element.closest('[data-invalid="true"]') !== null ||
-                    opaque(wanted) === opaque(outlineColor);
+                    wanted === outlineColor;
                 const grow = ring.isInside
                     ? 0
                     : Number(outlineWidth.replace('px', '')) +
@@ -236,15 +232,22 @@ function lookAtFocus(
                     parent !== null && cutBy === null;
                     parent = parent.parentElement
                 ) {
-                    const { overflowX, overflowY } = getComputedStyle(parent);
+                    const { overflowClipMargin, overflowX, overflowY } =
+                        getComputedStyle(parent);
+                    const isClipped =
+                        overflowX === 'clip' && overflowY === 'clip';
+                    const beyond = isClipped
+                        ? Number(overflowClipMargin.replace('px', '')) || 0
+                        : 0;
+                    const reach = grow - beyond - 0.5;
                     const area = parent.getBoundingClientRect();
                     const doesCut =
                         (overflowX !== 'visible' || overflowY !== 'visible') &&
                         box.height <= area.height &&
-                        (box.left - grow < area.left - 0.5 ||
-                            box.top - grow < area.top - 0.5 ||
-                            box.right + grow > area.right + 0.5 ||
-                            box.bottom + grow > area.bottom + 0.5);
+                        (box.left - reach < area.left ||
+                            box.top - reach < area.top ||
+                            box.right + reach > area.right ||
+                            box.bottom + reach > area.bottom);
                     cutBy = doesCut ? parent : null;
                 }
                 return [
