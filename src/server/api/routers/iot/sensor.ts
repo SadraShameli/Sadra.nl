@@ -22,6 +22,8 @@ import {
 } from '~/server/api/types/zod';
 import { reading, sensor, sensorsToDevices } from '~/server/db/schemas/iot';
 
+import { registryAdminProcedure } from './iotAdminProcedures';
+
 const idInputSchema = z.object({ id: serialIdSchema });
 const deviceSensorsInputSchema = z.object({
     deviceId: serialIdSchema,
@@ -71,7 +73,7 @@ async function getSensors(
 }
 
 export const sensorRouter = createTRPCRouter({
-    create: adminProcedure
+    create: registryAdminProcedure
         .input(sensorCreateSchema)
         .mutation(async ({ ctx, input }) => {
             await assertUnitExists(ctx, input.unit);
@@ -82,7 +84,7 @@ export const sensorRouter = createTRPCRouter({
             return { id: inserted?.id };
         }),
 
-    delete: adminProcedure
+    delete: registryAdminProcedure
         .input(idInputSchema)
         .mutation(async ({ ctx, input }) => {
             await ctx.db.transaction(async (transaction) => {
@@ -148,7 +150,7 @@ export const sensorRouter = createTRPCRouter({
             return { ok: true };
         }),
 
-    update: adminProcedure
+    update: registryAdminProcedure
         .input(sensorUpdateSchema)
         .mutation(async ({ ctx, input }) => {
             await assertUnitExists(ctx, input.unit);

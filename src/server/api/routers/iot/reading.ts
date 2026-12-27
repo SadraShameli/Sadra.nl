@@ -52,6 +52,8 @@ import {
     sensorsToDevices,
 } from '~/server/db/schemas/iot';
 
+import { readingsAdminProcedure } from './iotAdminProcedures';
+
 const idInputSchema = z.object({ id: serialIdSchema });
 const idsInputSchema = z.object({
     ids: z.array(serialIdSchema).min(1),
@@ -336,7 +338,7 @@ function seriesPointsPerSensor(sensorCount: number): number {
 }
 
 export const readingRouter = createTRPCRouter({
-    createAdmin: adminProcedure
+    createAdmin: readingsAdminProcedure
         .input(adminReadingInputSchema)
         .mutation(async ({ ctx, input }) => {
             const development = await ctx.db.query.device.findFirst({
@@ -490,14 +492,14 @@ export const readingRouter = createTRPCRouter({
             return { skippedSensorIds, status: 201 };
         }),
 
-    delete: adminProcedure
+    delete: readingsAdminProcedure
         .input(idInputSchema)
         .mutation(async ({ ctx, input }) => {
             await ctx.db.delete(reading).where(eq(reading.id, input.id));
             return { ok: true };
         }),
 
-    deleteBulk: adminProcedure
+    deleteBulk: readingsAdminProcedure
         .input(idsInputSchema)
         .mutation(async ({ ctx, input }) => {
             const result = await ctx.db

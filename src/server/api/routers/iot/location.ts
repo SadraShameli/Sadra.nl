@@ -39,6 +39,8 @@ import {
     serialIdSchema,
 } from '~/server/api/types/zod';
 import { location, reading, recording } from '~/server/db/schemas/iot';
+
+import { registryAdminProcedure } from './iotAdminProcedures';
 import { findPublicRecordings } from './recording';
 import { getSensor } from './sensor';
 
@@ -62,7 +64,7 @@ async function getLocation(
 }
 
 export const locationRouter = createTRPCRouter({
-    create: adminProcedure
+    create: registryAdminProcedure
         .input(locationCreateSchema)
         .mutation(async ({ ctx, input }) => {
             const [inserted] = await ctx.db
@@ -81,7 +83,7 @@ export const locationRouter = createTRPCRouter({
             return { id: inserted?.id };
         }),
 
-    delete: adminProcedure
+    delete: registryAdminProcedure
         .input(idInputSchema)
         .mutation(async ({ ctx, input }) => {
             await ctx.db.delete(location).where(eq(location.id, input.id));
@@ -240,7 +242,7 @@ export const locationRouter = createTRPCRouter({
             .orderBy(asc(location.location_id));
     }),
 
-    update: adminProcedure
+    update: registryAdminProcedure
         .input(locationUpdateSchema)
         .mutation(async ({ ctx, input }) => {
             const { id, ...rest } = input;
