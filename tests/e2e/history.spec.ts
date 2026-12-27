@@ -3,15 +3,14 @@ import { type BrowserContext, expect, type Page, test } from '@playwright/test';
 import { routes } from '~/lib/site/routes';
 import { ColorMode } from '~/lib/theme';
 
-import { signInAsRoot } from './support/rootSession';
-import { OPENINGS, openPage } from './support/sitePages';
+import { PRIVATE, rootTest } from './support/rootSession';
+import { OPENINGS, openPage, settle } from './support/sitePages';
 
 const EARLY_OPENINGS = OPENINGS.filter(
     ({ address, isPrivate = false }) =>
         address === routes.contact && !isPrivate,
 );
 const HEIGHT = 900;
-const STREAMED_LATER = 'template[id^="B:"]';
 
 type Look = Readonly<Record<string, boolean | null | string>>;
 
@@ -98,7 +97,6 @@ const PRIVATE_WALK: Walk = {
 };
 
 test.use({ viewport: { height: HEIGHT, width: 1440 } });
-test.describe.configure({ timeout: 90_000 });
 
 async function expectFreshLook(
     page: Page,
@@ -198,17 +196,13 @@ for (const theme of [ColorMode.Dark, ColorMode.Light]) {
         await walkThereAndBack(page, PUBLIC_WALK, theme);
     });
 
-    test(`private pages look new after Back and Forward in ${theme}`, async ({
-        baseURL = '',
-        page,
-    }) => {
-        test.skip(
-            process.env.E2E_ROOT_EMAIL === undefined,
-            'Requires a root account',
-        );
-        await signInAsRoot(page, baseURL);
-        await walkThereAndBack(page, PRIVATE_WALK, theme);
-    });
+    rootTest(
+        `private pages look new after Back and Forward in ${theme}`,
+        PRIVATE,
+        async ({ page }) => {
+            await walkThereAndBack(page, PRIVATE_WALK, theme);
+        },
+    );
 }
 
 for (const { address, name, part, trigger, widths } of EARLY_OPENINGS) {
@@ -223,8 +217,7 @@ for (const { address, name, part, trigger, widths } of EARLY_OPENINGS) {
             height: HEIGHT,
             width: Math.max(...widths),
         });
-        await page.goto(address, { waitUntil: 'domcontentloaded' });
-        await expect(page.locator(STREAMED_LATER)).toHaveCount(0);
+        await page.goto(address, { waitUntil: 'commit' });
         const button = trigger(page);
         const changes = await button.evaluateHandle((element) => {
             const states: (null | string)[] = [];
@@ -234,9 +227,12 @@ for (const { address, name, part, trigger, widths } of EARLY_OPENINGS) {
             return states;
         });
         await button.click();
+        await page.mouse.move(0, HEIGHT - 1);
         await expect(page.locator(part)).toHaveCount(0);
         code.resolve();
         await expect(page.locator(part)).toContainText(/\S/u);
+        await settle(page);
+        await expect(page.locator(part)).toBeVisible();
         expect(await changes.evaluate((states) => states)).toEqual(['true']);
     });
 }

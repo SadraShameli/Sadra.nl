@@ -1,6 +1,6 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 
-import { signInAsRoot } from './support/rootSession';
+import { PRIVATE, rootTest } from './support/rootSession';
 
 const PAGES = [
     '/profile',
@@ -15,28 +15,29 @@ const DESKTOP_SIZES = [
     { height: 600, width: 1024 },
 ];
 
-test('only the panel scrolls on a desktop, never the page behind it', async ({
-    baseURL,
-    page,
-}) => {
-    test.skip(
-        process.env.E2E_ROOT_EMAIL === undefined,
-        'Requires a root-account',
-    );
-    if (baseURL === undefined) throw new TypeError('Expected a base URL');
-    await signInAsRoot(page, baseURL);
-    for (const size of DESKTOP_SIZES) {
-        await page.setViewportSize(size);
-        for (const path of PAGES) {
+function pixelsBelowScreen(): number {
+    return document.documentElement.scrollHeight - innerHeight;
+}
+
+for (const path of PAGES)
+    rootTest(
+        `only the panel of ${path} scrolls on a desktop, never the page`,
+        PRIVATE,
+        async ({ page }) => {
             await page.goto(path);
-            await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-            await expect(page.locator('main [aria-busy="true"]')).toHaveCount(
-                0,
-            );
-            const extraHeight = await page.evaluate(
-                () => document.documentElement.scrollHeight - innerHeight,
-            );
-            expect(extraHeight, `${path} at ${String(size.width)}`).toBe(0);
-        }
-    }
-});
+            for (const size of DESKTOP_SIZES) {
+                await page.setViewportSize(size);
+                await expect(
+                    page.getByRole('heading', { level: 1 }),
+                ).toBeVisible();
+                await expect(
+                    page.locator('main [aria-busy="true"]'),
+                ).toHaveCount(0);
+                await expect
+                    .poll(() => page.evaluate(pixelsBelowScreen), {
+                        message: `${path} at ${String(size.width)}`,
+                    })
+                    .toBe(0);
+            }
+        },
+    );

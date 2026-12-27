@@ -2,7 +2,11 @@ import { defineConfig, devices } from '@playwright/test';
 import { createHash } from 'node:crypto';
 
 const FIRST_PORT = 20_000;
+const HOMEPAGE_TESTS = '**/homepageAudits.spec.ts';
+const LONGEST_RUN_MS = 300_000;
+const LONGEST_TEST_MS = 120_000;
 const PORT_COUNT = 10_000;
+const PRIVATE_TESTS = /@private\b/u;
 const SHARED_LOGIN_TESTS = '**/endedSession.spec.ts';
 
 const checkout = createHash('sha256')
@@ -14,17 +18,25 @@ const baseURL = `http://localhost:${String(port)}`;
 const config = defineConfig({
     forbidOnly: true,
     fullyParallel: true,
+    globalTimeout: LONGEST_RUN_MS,
     projects: [
         {
-            name: 'chromium',
-            testIgnore: SHARED_LOGIN_TESTS,
-            use: { ...devices['Desktop Chrome'] },
+            grepInvert: PRIVATE_TESTS,
+            name: 'public',
+            testIgnore: [HOMEPAGE_TESTS, SHARED_LOGIN_TESTS],
+            timeout: LONGEST_TEST_MS,
         },
         {
+            grep: PRIVATE_TESTS,
+            name: 'private',
+            testIgnore: [HOMEPAGE_TESTS, SHARED_LOGIN_TESTS],
+            timeout: LONGEST_TEST_MS,
+        },
+        { name: 'homepage', testMatch: HOMEPAGE_TESTS },
+        {
             fullyParallel: false,
-            name: 'shared login',
+            name: 'shared-login',
             testMatch: SHARED_LOGIN_TESTS,
-            use: { ...devices['Desktop Chrome'] },
             workers: 1,
         },
     ],
@@ -32,6 +44,7 @@ const config = defineConfig({
     retries: 0,
     testDir: './tests/e2e',
     use: {
+        ...devices['Desktop Chrome'],
         baseURL,
         screenshot: 'only-on-failure',
         timezoneId: 'Europe/Amsterdam',
@@ -40,10 +53,11 @@ const config = defineConfig({
     webServer: {
         command: 'bun run start',
         env: {
-            HOSTNAME: '0.0.0.0',
+            HOSTNAME: 'localhost',
             NODE_ENV: 'production',
             PORT: String(port),
             SENTRY_DSN: '',
+            SITE_PROGRAM: './.next/site-e2e',
         },
         reuseExistingServer: false,
         url: baseURL,

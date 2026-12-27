@@ -84,6 +84,7 @@ export const OPENINGS: readonly Opening[] = [
     },
     {
         address: routes.contact,
+        keepsFocus: true,
         name: 'the phone menu',
         part: OpenedPart.Window,
         trigger: (page) => page.getByRole('button', { name: 'Open menu' }),

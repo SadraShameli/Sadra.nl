@@ -11,7 +11,7 @@ import { localizedPath, splitLocale } from '~/lib/i18n/localePath';
 import { isPrivatePath } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 
-import { signInAsRoot } from './support/rootSession';
+import { PRIVATE, rootTest } from './support/rootSession';
 import { openPage, PRIVATE_ROUTES, PUBLIC_ROUTES } from './support/sitePages';
 
 const BROKEN_ADDRESSES = [
@@ -29,10 +29,10 @@ const SITEMAP_ADDRESS = /(?:<loc>|href=")([^"<]+)/gu;
 
 const PAGES_WITH_LINKS = [
     routes.home,
-    routes.contact,
     routes.legal.privacy,
     routes.auth.login,
     routes.propCalculator.index,
+    routes.contact,
 ];
 
 const TRANSLATED_ROUTES = [...PUBLIC_ROUTES, ...PRIVATE_ROUTES].filter(
@@ -111,17 +111,13 @@ for (const locale of LOCALES) {
 
     for (const route of PRIVATE_ROUTES) {
         const address = localizedPath(route, locale);
-        test(`${address} answers a person who is logged in`, async ({
-            baseURL = '',
-            page,
-        }) => {
-            test.skip(
-                process.env.E2E_ROOT_EMAIL === undefined,
-                'Requires a root account',
-            );
-            await signInAsRoot(page, baseURL);
-            await expectPage(page.request, address, locale);
-        });
+        rootTest(
+            `${address} answers a person who is logged in`,
+            PRIVATE,
+            async ({ request }) => {
+                await expectPage(request, address, locale);
+            },
+        );
     }
 
     test(`private pages lead a visitor to the login in ${locale}`, async ({
@@ -157,13 +153,11 @@ for (const locale of LOCALES) {
     test(`every link of the site leads to a page in ${locale}`, async ({
         page,
     }) => {
-        test.setTimeout(90_000);
         const links = new Set<string>();
         for (const route of PAGES_WITH_LINKS) {
             await openPage(page, localizedPath(route, locale));
             for (const link of await ownLinksOf(page)) links.add(link);
         }
-        await openPage(page, localizedPath(routes.contact, locale));
         const menus = page.locator('[data-slot="navigation-menu-trigger"]');
         await expect(menus).toHaveCount(4);
         for (const menu of await menus.all()) {
@@ -208,19 +202,15 @@ test('an address with a broken percent code answers 404', async ({
     );
 });
 
-test('an address that nobody made in the dashboard answers 404', async ({
-    baseURL = '',
-    page,
-}) => {
-    test.skip(
-        process.env.E2E_ROOT_EMAIL === undefined,
-        'Requires a root account',
-    );
-    await signInAsRoot(page, baseURL);
-    expect(await answersOf(page.request, UNKNOWN_PRIVATE_ADDRESSES)).toEqual(
-        UNKNOWN_PRIVATE_ADDRESSES.map((address) => `${address}: 404`),
-    );
-});
+rootTest(
+    'an address that nobody made in the dashboard answers 404',
+    PRIVATE,
+    async ({ request }) => {
+        expect(await answersOf(request, UNKNOWN_PRIVATE_ADDRESSES)).toEqual(
+            UNKNOWN_PRIVATE_ADDRESSES.map((address) => `${address}: 404`),
+        );
+    },
+);
 
 test('a wrong word keeps its address and its language', async ({ page }) => {
     const address = `/${Locale.Dutch}${routes.legal.terms}`;
