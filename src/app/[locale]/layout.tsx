@@ -13,6 +13,7 @@ import { MeshBackground } from '~/components/MeshBackground';
 import { PressesReady } from '~/components/PressesReady';
 import { SiteThemeProvider } from '~/components/SiteThemeProvider';
 import { Toaster } from '~/components/ui/sonner';
+import { WaitStatus } from '~/components/WaitStatus';
 import { geist, geistMono } from '~/fonts';
 import { type Locale, LOCALES } from '~/lib/i18n/Locale';
 import { sharedCatalog } from '~/lib/i18n/messageScope';
@@ -81,6 +82,7 @@ export default async function RootLayout({
                         locale={locale}
                         messages={sharedCatalog(await getMessages())}
                     >
+                        <WaitStatus />
                         <Suspense fallback={null}>
                             <LeavingPage />
                         </Suspense>

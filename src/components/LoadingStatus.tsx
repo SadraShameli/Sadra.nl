@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
-const SAID_AFTER_MS = 700;
+import { beginWait } from '~/components/waits';
 
 export function LoadingStatus({
     children,
@@ -10,19 +10,10 @@ export function LoadingStatus({
 }: {
     readonly children: string;
     readonly isWaiting?: boolean;
-}) {
-    const [isLong, setIsLong] = useState(false);
-    useEffect(() => {
-        if (!isWaiting) return undefined;
-        const said = setTimeout(() => setIsLong(true), SAID_AFTER_MS);
-        return () => {
-            clearTimeout(said);
-            setIsLong(false);
-        };
-    }, [isWaiting]);
-    return (
-        <span className="sr-only" role="status">
-            {isLong ? children : ''}
-        </span>
+}): null {
+    useEffect(
+        () => (isWaiting ? beginWait(children) : undefined),
+        [children, isWaiting],
     );
+    return null;
 }

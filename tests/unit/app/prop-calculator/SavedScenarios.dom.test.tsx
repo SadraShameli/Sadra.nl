@@ -9,6 +9,7 @@ import {
     type EncodeStateOptions,
     ObjectiveUrlMode,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/urlState';
+import { waits } from '~/components/waits';
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
 import { OBJECTIVE_URL_PARAMETER } from '~/lib/schemas/url';
 
@@ -83,7 +84,6 @@ const scenarioApi = vi.hoisted(() => ({
     },
 }));
 
-vi.mock('~/components/LoadingStatus', () => import('~tests/stubs/loadingStatus'));
 vi.mock('~/lib/auth/useSession', () => ({
     useSession: () =>
         useSyncExternalStore(harness.subscribe, () => harness.store.session),
@@ -284,7 +284,7 @@ describe('SavedScenarios session stores', () => {
         typeName('Morning plan');
 
         await setSession({ isPending: true, isRefetching: true });
-        expect(panelText()).not.toContain(LOADING_TEXT);
+        expect(waits.get()).toEqual([]);
         expect(sectionHeadings()).toEqual([LOCAL_HEADING]);
         expect(nameInput().value).toBe('Morning plan');
 
@@ -355,7 +355,7 @@ describe('SavedScenarios session stores', () => {
             isRefetching: true,
         };
         await openPanel();
-        expect(panelText()).toContain(LOADING_TEXT);
+        expect(waits.get()).toContainEqual({ said: LOADING_TEXT });
         expect(panelText()).not.toContain('...');
         expect(
             document.body.querySelector(
@@ -383,7 +383,7 @@ describe('SavedScenarios session stores', () => {
         });
         expect(harness.refetch).toHaveBeenCalledTimes(1);
         await setSession({ error: null, isPending: true, isRefetching: true });
-        expect(panelText()).toContain(LOADING_TEXT);
+        expect(waits.get()).toContainEqual({ said: LOADING_TEXT });
     });
 
     it('shows the account panel to a signed-in user', async () => {

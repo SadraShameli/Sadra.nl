@@ -3,6 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { RulesManager } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RulesManager';
+import { waits } from '~/components/waits';
 
 import {
     cancelDialog,
@@ -54,7 +55,6 @@ const backend = vi.hoisted(() => {
     };
 });
 
-vi.mock('~/components/LoadingStatus', () => import('~tests/stubs/loadingStatus'));
 vi.mock('~/trpc/react', async () => {
     const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const invalidate = { invalidate: vi.fn() };
@@ -440,10 +440,9 @@ describe('the rules manager rows', () => {
             root.render(<RulesManager />);
         });
         chooseRowAction('amazon', 'Edit');
-        const status =
-            dialogTitled('Edit rule').querySelector('[role="status"]');
-        expect(status?.textContent).toBe('Checking the last 90 days');
-        expect(status?.closest('[aria-busy="true"]')).toBeNull();
+        expect(waits.get()).toContainEqual({
+            said: 'Checking the last 90 days',
+        });
     });
 
     it('asks before deleting a bank account', () => {

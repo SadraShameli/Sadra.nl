@@ -16,6 +16,7 @@ import {
     copyGroupSizingSectionsOf,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/copy-groups/copyGroupSizingModel';
 import { CopyGroupsView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/copy-groups/CopyGroupsView';
+import { waits } from '~/components/waits';
 import { formatCurrency, formatDisplayDate, formatPercent } from '~/lib/format';
 import {
     AccountReadIssueKind,
@@ -166,7 +167,6 @@ const harness = await vi.hoisted(async () => {
     };
 });
 
-vi.mock('~/components/LoadingStatus', () => import('~tests/stubs/loadingStatus'));
 vi.mock('next/navigation', () => ({
     usePathname: () => '/profile/prop-calculator/accounts/copy-groups',
     useRouter: () => ({ replace: vi.fn() }),
@@ -1580,12 +1580,9 @@ describe('CopyGroupsView', () => {
             answerWith([MAIN], accounts);
             harness.queries.delete('snapshot.latestForAll');
             render();
-            const status =
-                groupSection('Main copy').querySelector('[role="status"]');
-            expect(status?.textContent).toBe(
-                'The size of the group is still loading.',
-            );
-            expect(status?.closest('[aria-busy="true"]')).toBeNull();
+            expect(waits.get()).toContainEqual({
+                said: 'The size of the group is still loading.',
+            });
 
             harness.queries.set('rulebook.get', {
                 data: undefined,

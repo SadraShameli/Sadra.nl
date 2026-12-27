@@ -20,6 +20,7 @@ import {
     NO_EVENT_PREVIEW,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/eventOptions';
 import { EventsSection } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/EventsSection';
+import { waits } from '~/components/waits';
 import {
     AccountEventKind,
     AccountStage,
@@ -156,7 +157,6 @@ const harness = vi.hoisted(() => {
     };
 });
 
-vi.mock('~/components/LoadingStatus', () => import('~tests/stubs/loadingStatus'));
 vi.mock(
     '~/components/PageTabs',
     () => import('~tests/stubs/openPageTabs'),
@@ -1595,11 +1595,7 @@ describe('AccountDetailView', () => {
             },
         });
         render();
-        expect(
-            [...container.querySelectorAll('[role="status"]')].map(
-                ({ textContent }) => textContent,
-            ),
-        ).toContain('Loading');
+        expect(waits.get()).toContainEqual({ said: 'Loading' });
     });
 
     it('says the rulebook could not be loaded, with the error, in the value section and the simulator link (PT-37)', () => {
