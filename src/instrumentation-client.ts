@@ -1,5 +1,5 @@
-import { startBrowserReports } from '~/lib/observability/browserReports';
+import { startBrowserReports } from '~/lib/observability/browser-reports';
 
 void startBrowserReports();
 
-export { reportRouterTransition as onRouterTransitionStart } from '~/lib/observability/browserReports';
+export { reportRouterTransition as onRouterTransitionStart } from '~/lib/observability/browser-reports';

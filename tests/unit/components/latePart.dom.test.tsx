@@ -6,8 +6,6 @@ import { latePart } from '~/components/latePart';
 
 const harness = vi.hoisted(() => ({ ask: vi.fn() }));
 
-vi.mock('~/lib/observability/browserReports', () => ({ reportError: vi.fn() }));
-
 vi.mock('~/components/NavigationBlocker', () => ({
     useAskBeforeLeavingSite: () => ({ ask: harness.ask, stay: vi.fn() }),
 }));
@@ -65,8 +63,11 @@ describe('a part that loads late', () => {
             .fn<() => Promise<typeof Chart>>()
             .mockRejectedValueOnce(new Error('gone'))
             .mockResolvedValueOnce(Chart);
+        const report = vi.fn();
+        vi.stubGlobal('reportError', report);
         await render(load);
         expect(container.textContent).toContain('Try again');
+        expect(report).toHaveBeenCalledExactlyOnceWith(new Error('gone'));
         await tryAgain();
         expect(container.textContent).toBe('Payouts');
         expect(load).toHaveBeenCalledTimes(2);

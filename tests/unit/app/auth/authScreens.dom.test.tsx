@@ -319,7 +319,7 @@ describe('screens whose address is still loading', () => {
         );
         expect(objectState('data-state')).toBe('sealed');
         expect(pageText()).toContain(
-            'Open the link in your email to continue.',
+            'Open the link in the email to continue.',
         );
         expect(pageText()).toContain(EMAIL);
         expect(countOf('time')).toBe(1);
@@ -460,7 +460,7 @@ describe('sent link screen', () => {
             }),
         );
         expect(objectState('data-state')).toBe('sealed');
-        await clickButton(/Sent again/u);
+        await clickButton(/Requested/u);
         expect(auth.magicLink).toHaveBeenCalledTimes(1);
     });
 

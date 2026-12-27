@@ -10,6 +10,18 @@ it('isolates PostCSS from source loaders during Turbopack builds', async () => {
     );
 });
 
+it('builds nothing of Sentry into a site without an address to report to', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', undefined);
+    vi.resetModules();
+    try {
+        const { default: config } = await import('../../next.config.js');
+        expect(config.env).toEqual({ NEXT_PUBLIC_SENTRY_DSN: '' });
+    } finally {
+        vi.unstubAllEnvs();
+        vi.resetModules();
+    }
+});
+
 it('never sends the query of a page address as referrer', async () => {
     const { default: config } = await import('../../next.config.js');
     const rules = await config.headers?.();

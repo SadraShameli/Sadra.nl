@@ -4,8 +4,6 @@ import { useTranslations } from 'next-intl';
 import { type ComponentType, useState } from 'react';
 import { toast } from 'sonner';
 
-import { reportError } from '~/lib/observability/browserReports';
-
 type LoadPart<Properties> = () => Promise<ComponentType<Properties>>;
 
 interface LoadedOnIntent<Properties> {

@@ -109,6 +109,7 @@ export const dutchCommonMessages: Translated<typeof commonMessages> = {
         globalLead:
             'De site liep tegen een onverwachte fout aan. Je gegevens zijn veilig. Probeer het opnieuw en kom over een paar minuten terug als het blijft gebeuren.',
         globalTitle: 'Er ging iets mis',
+        number: dutchLastErrorText.number,
         page: 'Deze pagina',
         panelTitle: '{section}: laden mislukt',
         propAccounts: 'Prop-accounts',

@@ -3,6 +3,7 @@ import { toNextJsHandler } from 'better-auth/next-js';
 import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
 import { PAGE_OWNER_HEADER } from '~/lib/auth/pageOwner';
 import { auth } from '~/lib/auth/server';
+import { nameMember } from '~/lib/observability/serverReports';
 
 const SESSION_PATH = '/get-session';
 
@@ -28,7 +29,9 @@ async function isOfSomebodyElse({ headers }: Request): Promise<boolean> {
         headers,
         query: { disableRefresh: true },
     });
-    return session !== null && session.user.id !== owner;
+    if (session === null) return false;
+    await nameMember(session.user.id);
+    return session.user.id !== owner;
 }
 
 function sessionChanged(): Response {

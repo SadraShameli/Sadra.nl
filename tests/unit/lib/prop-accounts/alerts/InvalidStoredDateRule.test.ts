@@ -179,7 +179,10 @@ describe('the guarded account rule fallback', () => {
     });
 
     it('blames the stored data for a date error', () => {
-        const error = new IsoDateError('Not a calendar date: "2026-02-30"');
+        const error = new IsoDateError(
+            'Not a calendar date: "2026-02-30"',
+            '2026-02-30',
+        );
         const alerts = alertsOf(new ThrowingRule(error), {
             accounts: [accountFor(ANY_EVAL_PLAN)],
         });

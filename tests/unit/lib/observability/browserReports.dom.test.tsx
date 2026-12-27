@@ -1,22 +1,33 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 const sdk = vi.hoisted(() => ({
+    browserTracingIntegration: vi.fn(),
     captureException: vi.fn(),
     captureRouterTransitionStart: vi.fn(),
+    getClient: vi.fn(),
     init: vi.fn(),
 }));
 
 vi.mock('@sentry/nextjs', () => sdk);
 
+const DSN = 'https://invented@errors.example.test/1';
+const uncaught = {
+    mechanism: {
+        handled: false,
+        type: 'auto.browser.global_handlers.onerror',
+    },
+};
 const page = { readyState: 'loading' };
 
-function reports() {
-    return import('~/lib/observability/browserReports');
+const reports = () => import('~/lib/observability/browser-reports');
+
+function breaks(error: unknown): void {
+    window.dispatchEvent(new ErrorEvent('error', { error }));
 }
 
 beforeEach(() => {
     vi.resetModules();
-    vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', 'https://key@o1.example.test/1');
+    vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', DSN);
     page.readyState = 'loading';
     vi.spyOn(document, 'readyState', 'get').mockImplementation(
         () => page.readyState as DocumentReadyState,
@@ -24,12 +35,13 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+    window.dispatchEvent(new Event('load'));
     vi.unstubAllEnvs();
     vi.restoreAllMocks();
     vi.clearAllMocks();
 });
 
-it('leaves the reports out of the way until the page has loaded', async () => {
+it('leaves Sentry out of the way until the page has loaded', async () => {
     const { startBrowserReports } = await reports();
     const started = startBrowserReports();
     await vi.dynamicImportSettled();
@@ -37,62 +49,78 @@ it('leaves the reports out of the way until the page has loaded', async () => {
 
     window.dispatchEvent(new Event('load'));
     await started;
-    expect(sdk.init).toHaveBeenCalledOnce();
+    expect(sdk.init).toHaveBeenCalledExactlyOnceWith(
+        expect.objectContaining({
+            dsn: DSN,
+            tunnel: { path: '/monitoring' },
+        }),
+    );
     expect(sdk.captureException).not.toHaveBeenCalled();
 });
 
-it('reports a failure from before the page has loaded, once', async () => {
+it('reports an error from before the page has loaded, once', async () => {
     const { startBrowserReports } = await reports();
     const started = startBrowserReports();
     const error = new Error('too early');
-    window.dispatchEvent(new ErrorEvent('error', { error }));
-    await started;
-    window.dispatchEvent(new ErrorEvent('error', { error }));
-
-    expect(sdk.captureException).toHaveBeenCalledExactlyOnceWith(error, {
-        mechanism: {
-            handled: false,
-            type: 'auto.browser.global_handlers.onerror',
-        },
+    breaks(error);
+    await vi.waitFor(() => {
+        expect(sdk.captureException).toHaveBeenCalled();
     });
+    window.dispatchEvent(new Event('load'));
+    await started;
+    breaks(error);
+
+    expect(sdk.captureException).toHaveBeenCalledExactlyOnceWith(
+        error,
+        uncaught,
+    );
 });
 
-it('sends what it kept once the reports can load after all', async () => {
-    vi.spyOn(console, 'warn').mockImplementation(vi.fn());
+it('sends what it kept once Sentry can load after all', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     sdk.init.mockImplementationOnce(() => {
         throw new Error('the file is gone');
     });
-    const { reportError, startBrowserReports } = await reports();
+    const { startBrowserReports } = await reports();
     void startBrowserReports();
     const [first, second] = [new Error('first'), new Error('second')];
-    reportError(first);
+    breaks(first);
     await vi.waitFor(() => {
         expect(console.warn).toHaveBeenCalled();
     });
     expect(sdk.captureException).not.toHaveBeenCalled();
 
     vi.resetModules();
-    reportError(second);
+    breaks(second);
     await vi.waitFor(() => {
-        expect(sdk.captureException.mock.calls).toEqual([[first], [second]]);
+        expect(sdk.captureException.mock.calls).toEqual([
+            [first, uncaught],
+            [second, uncaught],
+        ]);
     });
 });
 
-it('loads the reports for an error that a page caught itself', async () => {
-    const { reportError } = await reports();
-    const error = new Error('caught');
-    reportError(error);
-    await vi.waitFor(() => {
-        expect(sdk.captureException).toHaveBeenCalledExactlyOnceWith(error);
-    });
+it('hands over its client once, with the address the visitor is going to', async () => {
+    const client = {};
+    sdk.getClient.mockReturnValue(client);
+    const onReady = vi.fn();
+    const { reportRouterTransition, startBrowserReports } = await reports();
+    const started = startBrowserReports(onReady);
+    const moving = reportRouterTransition('/private', 'push');
+    expect(onReady).not.toHaveBeenCalled();
+
+    window.dispatchEvent(new Event('load'));
+    await Promise.all([started, moving]);
+    expect(onReady).toHaveBeenCalledExactlyOnceWith(client, '/private');
 });
 
 it('loads nothing without an address to report to', async () => {
     vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', '');
-    page.readyState = 'complete';
-    const { reportError, startBrowserReports } = await reports();
-    reportError(new Error('unreported'));
+    const { reportRouterTransition, startBrowserReports } = await reports();
     await startBrowserReports();
+    breaks(new Error('nobody hears this'));
+    await reportRouterTransition('/contact', 'push');
+
     expect(sdk.init).not.toHaveBeenCalled();
     expect(sdk.captureException).not.toHaveBeenCalled();
 });

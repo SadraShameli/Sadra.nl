@@ -15,17 +15,24 @@ export const englishErrorText = errorTextIn(Locale.English);
 
 export class ExplainedError extends Error {
     constructor(
-        readonly explanation: string,
+        readonly detail: string,
         options?: ErrorOptions,
     ) {
-        super(englishErrorText(explanation), options);
+        super(englishErrorText(detail), options);
         this.name = 'ExplainedError';
+    }
+}
+
+export class TimedOutError extends ExplainedError {
+    constructor(detail: string) {
+        super(detail);
+        this.name = 'TimedOutError';
     }
 }
 
 export function explanationOf(error: unknown): string {
     return error instanceof ExplainedError
-        ? error.explanation
+        ? error.detail
         : plainExplanationOf(error);
 }
 

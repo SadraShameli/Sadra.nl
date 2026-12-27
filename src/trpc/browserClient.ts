@@ -20,6 +20,7 @@ import { getPublicSiteOrigin } from '~/lib/site/url';
 
 import { refusedLoginLink } from './refusedLoginLink';
 import { unreachableLink } from './unreachableLink';
+import { unspokenErrorLink } from './unspokenErrorLink';
 
 export function createBrowserClient(unreachableText: string) {
     const options = {
@@ -55,6 +56,7 @@ export function createBrowserClient(unreachableText: string) {
     });
     return createTRPCClient({
         links: [
+            unspokenErrorLink,
             unreachableLink(unreachableText),
             refusedLoginLink,
             logger,

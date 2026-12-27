@@ -3,6 +3,7 @@ import type { inferRouterInputs } from '@trpc/server';
 
 import { cacheLife, cacheTag } from 'next/cache';
 
+import { asNobody } from '~/lib/observability/serverReports';
 import { type AppRouter, createCaller } from '~/server/api/root';
 import { db } from '~/server/db';
 
@@ -18,7 +19,7 @@ export async function readPublicDevice(
     'use cache';
     cacheLife(IOT_CACHE_PROFILE);
     cacheTag(IotCacheTag.Registry);
-    return publicCaller().device.getDevice(input);
+    return asNobody(() => publicCaller().device.getDevice(input));
 }
 
 export async function readPublicDeviceReadings(
@@ -27,7 +28,7 @@ export async function readPublicDeviceReadings(
     'use cache';
     cacheLife(IOT_CACHE_PROFILE);
     cacheTag(IotCacheTag.Registry, IotCacheTag.Readings);
-    return publicCaller().device.getDeviceReadings(input);
+    return asNobody(() => publicCaller().device.getDeviceReadings(input));
 }
 
 export async function readPublicLocation(
@@ -36,7 +37,7 @@ export async function readPublicLocation(
     'use cache';
     cacheLife(IOT_CACHE_PROFILE);
     cacheTag(IotCacheTag.Registry);
-    return publicCaller().location.getLocation(input);
+    return asNobody(() => publicCaller().location.getLocation(input));
 }
 
 export async function readPublicLocationDevices(
@@ -45,7 +46,7 @@ export async function readPublicLocationDevices(
     'use cache';
     cacheLife(IOT_CACHE_PROFILE);
     cacheTag(IotCacheTag.Registry);
-    return publicCaller().location.getLocationDevices(input);
+    return asNobody(() => publicCaller().location.getLocationDevices(input));
 }
 
 export async function readPublicLocationReadings(
@@ -54,14 +55,14 @@ export async function readPublicLocationReadings(
     'use cache';
     cacheLife(IOT_CACHE_PROFILE);
     cacheTag(IotCacheTag.Registry, IotCacheTag.Readings);
-    return publicCaller().location.getLocationReadings(input);
+    return asNobody(() => publicCaller().location.getLocationReadings(input));
 }
 
 export async function readPublicLocations() {
     'use cache';
     cacheLife(IOT_CACHE_PROFILE);
     cacheTag(IotCacheTag.Registry);
-    return publicCaller().location.getLocations();
+    return asNobody(() => publicCaller().location.getLocations());
 }
 
 export async function readPublicSensor(
@@ -70,14 +71,14 @@ export async function readPublicSensor(
     'use cache';
     cacheLife(IOT_CACHE_PROFILE);
     cacheTag(IotCacheTag.Registry);
-    return publicCaller().sensor.getSensor(input);
+    return asNobody(() => publicCaller().sensor.getSensor(input));
 }
 
 export async function readPublicSensors() {
     'use cache';
     cacheLife(IOT_CACHE_PROFILE);
     cacheTag(IotCacheTag.Registry);
-    return publicCaller().sensor.getSensors();
+    return asNobody(() => publicCaller().sensor.getSensors());
 }
 
 function publicCaller() {

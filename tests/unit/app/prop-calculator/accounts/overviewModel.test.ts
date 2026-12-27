@@ -4169,7 +4169,10 @@ describe('ledgerOrDateFailure', () => {
     it('turns a stored date error into a readable sentence', () => {
         expect(
             ledgerOrDateFailure(() => {
-                throw new IsoDateError('Not a calendar date: "2026-02-30"');
+                throw new IsoDateError(
+                    'Not a calendar date: "2026-02-30"',
+                    '2026-02-30',
+                );
             }),
         ).toEqual({
             kind: OverviewSectionStatus.Failed,
@@ -4177,7 +4180,10 @@ describe('ledgerOrDateFailure', () => {
         });
         expect(
             ledgerOrDateFailure(() => {
-                throw new IsoDateError('Not an ISO date (YYYY-MM-DD): "x".');
+                throw new IsoDateError(
+                    'Not an ISO date (YYYY-MM-DD): "x".',
+                    'x',
+                );
             }),
         ).toEqual({
             kind: OverviewSectionStatus.Failed,

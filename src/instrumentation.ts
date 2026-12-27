@@ -1,42 +1,28 @@
-import * as Sentry from '@sentry/nextjs';
+import type { Instrumentation } from 'next';
 
-import {
-    sentryBaseOptions,
-    sentryTunnel,
-    withAbsoluteFilename,
-} from '~/lib/observability/SentryOptions';
+export const onRequestError: Instrumentation.onRequestError = async (
+    ...failure
+) => {
+    if (
+        process.env.NEXT_RUNTIME !== 'nodejs' ||
+        !process.env.NEXT_PUBLIC_SENTRY_DSN
+    ) {
+        return;
+    }
+    const { reportRequestError } =
+        await import('~/lib/observability/server-sentry');
+    await reportRequestError(...failure);
+};
 
 export async function register(): Promise<void> {
-    startSentry();
-    if (process.env.NEXT_RUNTIME === 'nodejs') {
-        const { checkImageLibrary } = await import('~/server/imageLibrary');
-        void checkImageLibrary();
+    if (process.env.NEXT_RUNTIME !== 'nodejs') return;
+    if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
+        const { startServerReports } =
+            await import('~/lib/observability/server-sentry');
+        startServerReports(process.env.NEXT_PUBLIC_SENTRY_DSN);
     }
+    const { checkImageLibrary } = await import('~/server/imageLibrary');
+    void checkImageLibrary();
+    const { startMail } = await import('~/server/email/mail');
+    startMail();
 }
-
-function startSentry(): void {
-    if (!process.env.SENTRY_DSN) return;
-
-    const common = {
-        dsn: process.env.SENTRY_DSN,
-        ...sentryBaseOptions({
-            nodeEnvironment: process.env.NODE_ENV,
-        }),
-    };
-
-    if (process.env.NEXT_RUNTIME === 'nodejs') {
-        Sentry.init({
-            ...common,
-            integrations: [
-                Sentry.serveTunnelIntegration(sentryTunnel),
-                Sentry.rewriteFramesIntegration({
-                    iteratee: withAbsoluteFilename,
-                }),
-            ],
-        });
-    } else if (process.env.NEXT_RUNTIME === 'edge') {
-        Sentry.init(common);
-    }
-}
-
-export const onRequestError = Sentry.captureRequestError;

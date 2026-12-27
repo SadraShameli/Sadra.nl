@@ -5,8 +5,12 @@ import {
     FIRST_SERVER_ERROR,
     REQUEST_TIMEOUT,
 } from '~/lib/accounting/core/answerText';
-import { ExplainedError } from '~/lib/accounting/core/ExplainedError';
-import { TOO_MANY_REQUESTS } from '~/lib/accounting/core/provider-error';
+import { TimedOutError } from '~/lib/accounting/core/ExplainedError';
+import {
+    AccountingProviderError,
+    TOO_MANY_REQUESTS,
+} from '~/lib/accounting/core/provider-error';
+import { tellFailure } from '~/lib/accounting/core/tellFailure';
 import { errorText } from '~/lib/i18n/ErrorText';
 
 const KEY_REFUSALS: ReadonlySet<number> = new Set([401, 403]);
@@ -99,6 +103,13 @@ export interface WiseClientOptions {
     timeoutMs?: number;
 }
 
+class WiseApiError extends AccountingProviderError {
+    constructor(status: number, statusText: string) {
+        super(refusalText(status), status, `${status} ${statusText}`);
+        this.name = 'WiseApiError';
+    }
+}
+
 export class WiseClient {
     static readonly PRODUCTION_URL = 'https://api.wise.com';
     static readonly SANDBOX_URL = 'https://api.wise-sandbox.com';
@@ -155,7 +166,7 @@ export class WiseClient {
         const timeout = setTimeout(
             () =>
                 controller.abort(
-                    new ExplainedError(errorText('accounting.wiseTimedOut')),
+                    new TimedOutError(errorText('accounting.wiseTimedOut')),
                 ),
             this.timeoutMs,
         );
@@ -168,9 +179,7 @@ export class WiseClient {
                 signal: controller.signal,
             });
             if (!resp.ok) {
-                throw new ExplainedError(refusalText(resp.status), {
-                    cause: new Error(`${resp.status} ${resp.statusText}`),
-                });
+                throw new WiseApiError(resp.status, resp.statusText);
             }
             return (await resp.json()) as T;
         } finally {
@@ -188,7 +197,8 @@ export class WiseClient {
                 parsed.data.accountHolderName ??
                 '';
             return { accountHolderName: name, id: accountId };
-        } catch {
+        } catch (error) {
+            tellFailure(error, 'recipient');
             return null;
         }
     }

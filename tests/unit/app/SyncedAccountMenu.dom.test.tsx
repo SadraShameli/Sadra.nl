@@ -5,15 +5,10 @@ import { expect, it, vi } from 'vitest';
 
 import { SyncedAccountMenu } from '~/app/[locale]/(app)/_components/SyncedAccountMenu';
 
-vi.mock('~/lib/observability/browserReports', () => ({
-    reportError: reports.reportError,
-}));
 vi.mock('~/app/[locale]/(app)/_components/AccountMenu', () => ({
     AccountMenu: ({ signedIn }: { readonly signedIn: boolean }) =>
         signedIn ? 'profile' : 'login',
 }));
-
-const reports = vi.hoisted(() => ({ reportError: vi.fn() }));
 
 const router = {
     back: vi.fn(),
@@ -58,6 +53,8 @@ it.each([
 
 it('keeps the menu and the stored figures when the session cannot be read', async () => {
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+    const report = vi.fn();
+    vi.stubGlobal('reportError', report);
     const onError = vi.spyOn(console, 'error').mockReturnValue(undefined);
     localStorage.setItem(FIGURES_KEY, '[]');
     const failure = new Error('The database is away.');
@@ -74,7 +71,7 @@ it('keeps the menu and the stored figures when the session cannot be read', asyn
     });
     expect(container.textContent).toBe('login');
     expect(localStorage.getItem(FIGURES_KEY)).toBe('[]');
-    expect(reports.reportError).toHaveBeenCalledExactlyOnceWith(failure);
+    expect(report).toHaveBeenCalledExactlyOnceWith(failure);
     expect(router.refresh).not.toHaveBeenCalled();
     await act(async () => {
         window.dispatchEvent(new Event('online'));

@@ -6,6 +6,12 @@ import { ZodError } from 'zod';
 import { errorText, type TranslateErrorText } from '~/lib/i18n/ErrorText';
 import { validationMessage } from '~/lib/validationMessage';
 
+const FAULT_CODES: ReadonlySet<TRPCError['code']> = new Set([
+    'INTERNAL_SERVER_ERROR',
+    'PARSE_ERROR',
+    'TIMEOUT',
+]);
+
 export const INTERNAL_ERROR_MESSAGE = errorText('trpc.internal');
 
 export function callerMessageOf(
@@ -19,6 +25,10 @@ export function callerMessageOf(
         error.message === error.cause.message
         ? validationMessage(error.cause, translate, isDetailShown)
         : translate(error.message);
+}
+
+export function isFault({ code }: TRPCError): boolean {
+    return FAULT_CODES.has(code);
 }
 
 export function isStorageFailure(error: TRPCError): boolean {

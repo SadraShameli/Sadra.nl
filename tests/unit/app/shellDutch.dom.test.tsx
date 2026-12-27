@@ -20,7 +20,6 @@ vi.mock('next/navigation', () => ({
     useSelectedLayoutSegment: () => null,
 }));
 vi.mock('~/lib/auth/client', () => ({ authClient: {} }));
-vi.mock('@sentry/nextjs', () => ({ captureException: vi.fn() }));
 
 function AuthErrors() {
     const authErrorText = useAuthErrorText();

@@ -36,7 +36,7 @@ export default function GlobalError({ error, retry }: SectionErrorProperties) {
         documentLocale,
         defaultLocale,
     );
-    useReportedError(error);
+    const errorNumber = useReportedError(error);
     return (
         <html
             className={cn('antialiased', geist.variable, geistMono.variable)}
@@ -50,7 +50,11 @@ export default function GlobalError({ error, retry }: SectionErrorProperties) {
                 )}
             >
                 <Suspense fallback={null}>
-                    <GlobalErrorScreen locale={locale} retry={retry} />
+                    <GlobalErrorScreen
+                        errorNumber={errorNumber}
+                        locale={locale}
+                        retry={retry}
+                    />
                 </Suspense>
                 <PressesReady />
             </body>
@@ -62,7 +66,10 @@ function defaultLocale(): Locale {
     return DEFAULT_LOCALE;
 }
 
-function PlainErrorScreen({ locale }: GlobalErrorScreenProperties) {
+function PlainErrorScreen({
+    errorNumber,
+    locale,
+}: GlobalErrorScreenProperties) {
     const text = LAST_ERROR_TEXTS[locale];
     return (
         <main className="m-auto flex flex-col items-center gap-6 p-6">
@@ -70,6 +77,11 @@ function PlainErrorScreen({ locale }: GlobalErrorScreenProperties) {
                 className="type-display-page"
                 heading={text.heading}
             />
+            {errorNumber === null ? null : (
+                <p className="text-sm text-ink-muted">
+                    {text.number.replace('{number}', errorNumber)}
+                </p>
+            )}
             <Button onClick={() => window.location.reload()} type="button">
                 {text.tryAgain}
             </Button>

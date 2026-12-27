@@ -107,16 +107,20 @@ const config = {
     typedRoutes: true,
 };
 
-const { SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT } = process.env;
+const reportsTo = process.env.NEXT_PUBLIC_SENTRY_DSN ?? '';
 
 const withNextIntl = createNextIntlPlugin('./src/lib/i18n/request.ts');
 
-const sentryConfig = withSentryConfig(withNextIntl(config), {
-    ...(SENTRY_AUTH_TOKEN !== undefined && { authToken: SENTRY_AUTH_TOKEN }),
-    ...(SENTRY_ORG !== undefined && { org: SENTRY_ORG }),
-    ...(SENTRY_PROJECT !== undefined && { project: SENTRY_PROJECT }),
-    silent: false,
-    telemetry: false,
+const nextConfig = withNextIntl({
+    ...config,
+    env: { NEXT_PUBLIC_SENTRY_DSN: reportsTo },
 });
 
-export default sentryConfig;
+export default reportsTo === ''
+    ? nextConfig
+    : withSentryConfig(nextConfig, {
+          buildTimeInstrumentation: false,
+          release: { inject: false, setCommits: false },
+          sourcemaps: { delete: true },
+          telemetry: false,
+      });

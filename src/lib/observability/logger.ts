@@ -1,13 +1,13 @@
 import 'server-only';
-import * as Sentry from '@sentry/nextjs';
 import pino, { type Logger as PinoLogger } from 'pino';
 
 import {
+    logLine,
     MAX_CAUSE_DEPTH,
     redactedFields,
     serializeError,
-    withoutSecrets,
 } from '~/lib/observability/Redaction';
+import { reportToSentry } from '~/lib/observability/serverReports';
 
 interface CaptureContext {
     fields?: Fields;
@@ -30,23 +30,23 @@ class AppLogger {
     }
 
     debug(message: string, fields?: Fields): void {
-        this.pino.debug(redactedFields(fields), withoutSecrets(message));
+        this.pino.debug(redactedFields(fields), logLine(message));
     }
 
     error(message: string, fields?: Fields): void {
-        this.pino.error(redactedFields(fields), withoutSecrets(message));
+        this.pino.error(redactedFields(fields), logLine(message));
     }
 
     fatal(message: string, fields?: Fields): void {
-        this.pino.fatal(redactedFields(fields), withoutSecrets(message));
+        this.pino.fatal(redactedFields(fields), logLine(message));
     }
 
     info(message: string, fields?: Fields): void {
-        this.pino.info(redactedFields(fields), withoutSecrets(message));
+        this.pino.info(redactedFields(fields), logLine(message));
     }
 
     warn(message: string, fields?: Fields): void {
-        this.pino.warn(redactedFields(fields), withoutSecrets(message));
+        this.pino.warn(redactedFields(fields), logLine(message));
     }
 }
 
@@ -79,31 +79,19 @@ export const logger = new AppLogger();
 export function captureError(error: unknown, context?: CaptureContext): void {
     const tag = context?.tag ?? 'app';
     const fields = context?.fields ?? {};
-    const headline = deepestMessage(error);
 
-    logger.error(`[${tag}] ${headline}`, {
+    logger.error(`[${tag}] ${deepestMessage(error)}`, {
         ...fields,
         err: serializeError(error),
     });
 
-    if (error instanceof Error) {
-        Sentry.captureException(error, {
-            extra: fields,
-            tags: { tag },
-        });
-    } else {
-        Sentry.captureMessage(headline, {
-            extra: fields,
-            level: 'error',
-            tags: { tag },
-        });
-    }
+    reportToSentry(error, tag);
 }
 
 function deepestMessage(error: unknown): string {
-    if (!(error instanceof Error)) return withoutSecrets(String(error));
+    if (!(error instanceof Error)) return logLine(String(error));
     let cursor: unknown = error;
-    let last: string = withoutSecrets(error.message);
+    let last = logLine(error.message);
     let depth = 0;
     while (
         cursor instanceof Error &&
@@ -113,7 +101,7 @@ function deepestMessage(error: unknown): string {
     ) {
         cursor = cursor.cause;
         if (cursor instanceof Error && cursor.message) {
-            last = withoutSecrets(cursor.message);
+            last = logLine(cursor.message);
         }
         depth += 1;
     }

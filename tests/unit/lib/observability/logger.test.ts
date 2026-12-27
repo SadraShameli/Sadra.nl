@@ -1,15 +1,18 @@
 import type pino from 'pino';
 
 import { Writable } from 'node:stream';
-import { expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { captureError, logger } from '~/lib/observability/logger';
-
-import { leakedSecrets, RESET_URL, SECRETS } from './sentryCapture';
+import { nameMember } from '~/lib/observability/serverReports';
 
 const lines = vi.hoisted((): string[] => []);
+const reports = vi.hoisted(() => ({
+    nameVisitor: vi.fn(),
+    reportCaught: vi.fn(),
+}));
 
-vi.mock('@sentry/nextjs', () => ({ captureException: vi.fn() }));
+vi.mock('~/lib/observability/server-sentry', () => reports);
 vi.mock('pino', async (importOriginal) => {
     const original = await importOriginal<{ default: typeof pino }>();
     const sink = new Writable({
@@ -22,6 +25,27 @@ vi.mock('pino', async (importOriginal) => {
     return { default: Object.assign(build, { stdTimeFunctions: {} }) };
 });
 
+const SECRETS = {
+    code: '739164',
+    database: 'databasepassword3e8b',
+    password: 'Quartz-Lantern-Harbor-97',
+    pathToken: 'pathtoken4f9c2e7b',
+    session: 'sessioncookie8d1a6c3e',
+    urlToken: 'urltoken5b7e0f2d',
+} as const;
+const RESET_URL = `/api/auth/reset-password/${SECRETS.pathToken}?token=${SECRETS.urlToken}`;
+
+const broken = new Error('the disk is full');
+
+beforeEach(() => {
+    lines.length = 0;
+    vi.clearAllMocks();
+});
+
+afterEach(() => {
+    vi.unstubAllEnvs();
+});
+
 it('writes no secret to the log', () => {
     logger.child({ link: RESET_URL }).info(`opened ${RESET_URL}`, {
         body: { otp: SECRETS.code, password: SECRETS.password },
@@ -29,12 +53,43 @@ it('writes no secret to the log', () => {
         reason: new Error(`Failed to open ${RESET_URL}`),
     });
     captureError(
-        new Error('outer', { cause: new Error(`Failed on ${RESET_URL}`) }),
+        new Error('outer', {
+            cause: new Error(
+                `Failed on ${RESET_URL} at postgres://site:${SECRETS.database}@localhost/site`,
+            ),
+        }),
         { fields: { token: SECRETS.urlToken }, tag: 'proof' },
     );
     const log = lines.join('');
+    const leaked = Object.values(SECRETS).filter((secret) =>
+        log.includes(secret),
+    );
+
     expect(lines).toHaveLength(2);
     expect(log).toContain('Failed to open');
     expect(log).toContain('[proof] Failed on');
-    expect(leakedSecrets(log)).toEqual([]);
+    expect(leaked).toEqual([]);
+});
+
+it('reports a caught error with its place, and keeps its fields in the log', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', 'https://a@errors.example.test/1');
+    captureError(broken, { fields: { runId: 'run-1' }, tag: 'images' });
+    await nameMember('mina');
+
+    expect(lines.join('')).toContain('"runId":"run-1"');
+    expect(reports.reportCaught).toHaveBeenCalledExactlyOnceWith(
+        broken,
+        'images',
+    );
+    expect(reports.nameVisitor).toHaveBeenCalledExactlyOnceWith('mina');
+});
+
+it('only writes the log without an address to report to', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', '');
+    captureError(broken, { tag: 'images' });
+    await nameMember('mina');
+
+    expect(lines).toHaveLength(1);
+    expect(reports.reportCaught).not.toHaveBeenCalled();
+    expect(reports.nameVisitor).not.toHaveBeenCalled();
 });

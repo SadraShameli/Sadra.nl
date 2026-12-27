@@ -143,10 +143,7 @@ function ledgerOf(
     try {
         return PortfolioLedger.fromRows(userId, rows);
     } catch (error) {
-        console.error(
-            'Could not read the ledger rows for measured rates',
-            error,
-        );
+        reportError(error);
         return null;
     }
 }

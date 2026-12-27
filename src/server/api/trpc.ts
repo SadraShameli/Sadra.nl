@@ -1,4 +1,3 @@
-import * as Sentry from '@sentry/nextjs';
 import { initTRPC, TRPCError } from '@trpc/server';
 import superjson from 'superjson';
 import { z, ZodError } from 'zod';
@@ -6,7 +5,7 @@ import { z, ZodError } from 'zod';
 import type { Session } from '~/lib/auth/server';
 
 import { isAdminOrAbove, isRoot, resolveRole } from '~/lib/auth/roles';
-import { errorText } from '~/lib/i18n/ErrorText';
+import { errorText, isErrorText } from '~/lib/i18n/ErrorText';
 import { errorTextIn } from '~/lib/i18n/errorTextIn';
 import { DEFAULT_LOCALE } from '~/lib/i18n/Locale';
 import { localeFromHeaders } from '~/lib/i18n/requestLocale';
@@ -76,42 +75,17 @@ export const createCallerFactory = t.createCallerFactory;
 
 export const createTRPCRouter = t.router;
 
-const REPORTABLE_TRPC_CODES = new Set<TRPCError['code']>([
-    'INTERNAL_SERVER_ERROR',
-    'PARSE_ERROR',
-    'TIMEOUT',
-]);
-
-const sentryMiddleware = t.middleware(async ({ ctx, next, path, type }) => {
-    const userId = ctx.session?.user.id;
-    const sentryUser = userId !== undefined && { user: { id: userId } };
-
-    try {
-        const result = await next();
-        if (!result.ok) {
-            const error = result.error;
-            if (REPORTABLE_TRPC_CODES.has(error.code)) {
-                Sentry.captureException(error, {
-                    tags: { trpc_path: path, trpc_type: type },
-                    ...sentryUser,
-                });
-            }
-        }
-        return result;
-    } catch (error) {
-        Sentry.captureException(error, {
-            tags: { trpc_path: path, trpc_type: type },
-            ...sentryUser,
-        });
-        throw error;
+const withoutOwnWords = t.middleware(async ({ next, path }) => {
+    const result = await next();
+    if (!result.ok && isErrorText(result.error.message)) {
+        Object.assign(result.error, { detail: path });
     }
+    return result;
 });
 
-const tracedProcedure = t.procedure.use(sentryMiddleware);
+export const publicProcedure = t.procedure.use(withoutOwnWords);
 
-export const publicProcedure = tracedProcedure;
-
-export const protectedProcedure = tracedProcedure.use(({ ctx, next }) => {
+export const protectedProcedure = publicProcedure.use(({ ctx, next }) => {
     if (!ctx.session?.user.id) {
         throw new TRPCError({
             code: 'UNAUTHORIZED',
@@ -155,7 +129,7 @@ export const rootProcedure = protectedProcedure.use(({ ctx, next }) => {
     return next();
 });
 
-export const deviceProcedure = tracedProcedure.use(async ({ ctx, next }) => {
+export const deviceProcedure = publicProcedure.use(async ({ ctx, next }) => {
     return next({
         ctx: {
             ...ctx,

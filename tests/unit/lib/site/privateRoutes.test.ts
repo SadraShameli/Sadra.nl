@@ -284,6 +284,11 @@ describe('the proxy matcher', () => {
         }
     });
 
+    it('lets only the way of the error reports past, not what looks like it', () => {
+        expect(isProxied('/monitoring/x')).toBe(true);
+        expect(isProxied('/monitorings')).toBe(true);
+    });
+
     it('covers a broken percent code everywhere, dots included', () => {
         for (const pathname of [
             '/%E0%A4%A',

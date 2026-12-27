@@ -160,7 +160,7 @@ describe('AccountDetailsForm', () => {
             });
         });
         expect(toast.info).toHaveBeenCalledWith(
-            expect.stringContaining('Approval link sent'),
+            expect.stringContaining('You get an approval link'),
         );
     });
 

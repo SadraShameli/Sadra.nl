@@ -50,7 +50,7 @@ export const authMessages = {
     code: {
         checkFailed: 'Could not check that code. Please try again.',
         label: '{digits, number}-digit code',
-        lead: 'Enter the {digits, number}-digit code sent to <email></email>. It works for {lifetime}.',
+        lead: 'Enter the {digits, number}-digit code from the email to <email></email>. It works for {lifetime}.',
         otherEmail: 'Use another email',
         rejected:
             'That code is wrong or no longer valid. Check it or send a new one.',
@@ -139,20 +139,21 @@ export const authMessages = {
     },
     sendLink: {
         again: 'Send it again',
-        announcement: 'The email was sent again.',
+        announcement: 'A new email was requested.',
         failed: 'Could not send the link. Please try again.',
         sending: 'Sending…',
         sendingLink: 'Sending link…',
-        sentAgain: 'Sent again',
+        sentAgain: 'Requested',
     },
     sentLink: {
         expired: 'The link worked for {lifetime}.',
         lead: {
             'password-reset':
-                'If an account exists for this email, a reset link is on its way. Open it to continue.',
-            'sign-in': 'Open the link in your email to continue.',
+                'Your request was received. If an account exists for this email, you get a reset link. Open it to continue.',
+            'sign-in':
+                'Your request was received. Open the link in the email to continue.',
             verification:
-                'If this email still needs to be verified, a link is on its way. Open it to continue.',
+                'Your request was received. If this email still needs to be verified, you get a link. Open it to continue.',
         },
         retry: 'Didn’t get it? Check spam.',
         retryOrCode: 'Didn’t get it? Check spam or <link>enter a code</link>',

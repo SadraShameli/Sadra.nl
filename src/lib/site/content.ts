@@ -64,7 +64,7 @@ type SiteManifest = {
 };
 
 export const GITHUB_PROFILE_URL = 'https://github.com/SadraShameli';
-const SITE_OWNER_NAME = 'Sadra Shameli';
+export const SITE_OWNER_NAME = 'Sadra Shameli';
 
 export const siteContent: SiteData = {
     email: 'sadra.shameli1@gmail.com',

@@ -57,7 +57,7 @@ export const dutchAuthMessages: Translated<typeof authMessages> = {
         checkFailed:
             'De code kon niet worden gecontroleerd. Probeer het opnieuw.',
         label: 'Code van {digits, number} cijfers',
-        lead: 'Vul de code van {digits, number} cijfers in die naar <email></email> is gemaild. De code werkt {lifetime}.',
+        lead: 'Vul de code van {digits, number} cijfers in uit de e-mail aan <email></email>. De code werkt {lifetime}.',
         otherEmail: 'Ander e-mailadres gebruiken',
         rejected:
             'Die code klopt niet of is niet meer geldig. Controleer de code of verstuur een nieuwe.',
@@ -148,20 +148,21 @@ export const dutchAuthMessages: Translated<typeof authMessages> = {
     },
     sendLink: {
         again: 'Opnieuw versturen',
-        announcement: 'De e-mail is opnieuw verstuurd.',
+        announcement: 'Er is een nieuwe e-mail aangevraagd.',
         failed: 'De link kon niet worden verstuurd. Probeer het opnieuw.',
         sending: 'Versturen…',
         sendingLink: 'Link versturen…',
-        sentAgain: 'Opnieuw verstuurd',
+        sentAgain: 'Aangevraagd',
     },
     sentLink: {
         expired: 'De link werkte {lifetime}.',
         lead: {
             'password-reset':
-                'Als er een account met dit e-mailadres bestaat, is er een resetlink onderweg. Open die om door te gaan.',
-            'sign-in': 'Open de link in je e-mail om door te gaan.',
+                'Je aanvraag is ontvangen. Als er een account met dit e-mailadres bestaat, krijg je een resetlink. Open die om door te gaan.',
+            'sign-in':
+                'Je aanvraag is ontvangen. Open de link in de e-mail om door te gaan.',
             verification:
-                'Als dit e-mailadres nog bevestigd moet worden, is er een link onderweg. Open die om door te gaan.',
+                'Je aanvraag is ontvangen. Als dit e-mailadres nog bevestigd moet worden, krijg je een link. Open die om door te gaan.',
         },
         retry: 'Niets ontvangen? Kijk in je spammap.',
         retryOrCode:

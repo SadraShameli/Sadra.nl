@@ -23,7 +23,7 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
         sent: 'Bedankt, ik reageer snel.',
         sentHeading: {
             before: 'Bericht',
-            emphasis: 'verstuurd',
+            emphasis: 'ontvangen',
         },
         writeAnother: 'Nog een bericht schrijven',
     },
@@ -152,11 +152,11 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
             },
             contactMessages: {
                 name: 'Contactberichten',
-                text: 'De naam, het e-mailadres en het bericht die je via het contactformulier verstuurt, samen met je IP-adres. Ze bereiken mij per e-mail en worden niet in de database opgeslagen.',
+                text: 'De naam, het e-mailadres en het bericht die je via het contactformulier verstuurt, samen met je IP-adres. Ze bereiken mij per e-mail. De database bewaart ze tot die e-mail is verstuurd, meestal een paar seconden, en hooguit 28 dagen als dat niet lukt.',
             },
             errorReports: {
                 name: 'Foutmeldingen en logs',
-                text: 'Als er iets misgaat, gaat er een melding naar Sentry met de fout, de pagina, je browser en mogelijk je IP-adres en account-ID. Sentry krijgt ook de laadtijden van een steekproef van bezoeken. In mijn serverlogs staan fouten, inlogmomenten en accountwijzigingen met je account-ID.',
+                text: 'Als er iets misgaat, gaat er een melding naar Sentry met de fout, de pagina, het soort browser dat je gebruikt, je IP-adres en, als je bent ingelogd, je account-ID. Van één op de tien bezoeken krijgt Sentry ook te zien hoe snel de pagina’s laadden. Je bezoek wordt nooit opgenomen. In mijn serverlogs staan fouten, inlogmomenten en accountwijzigingen met je account-ID.',
             },
             lifting: {
                 name: 'Trainingslog',
@@ -193,7 +193,7 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
             title: 'Contact',
         },
         dataLocation: {
-            body: 'De site en de database draaien op een server in de EU die ik huur en zelf beheer. Versleutelde back-ups staan bij Backblaze in de EU.',
+            body: 'De site en de database draaien op een server in de EU die ik huur en zelf beheer. Versleutelde back-ups staan bij Backblaze in de EU, en foutmeldingen en laadtijden bij Sentry in de EU.',
             title: 'Locatie van de gegevens',
         },
         heading: {
@@ -206,13 +206,13 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
             title: 'Wat ik niet verzamel',
         },
         recipients: {
-            body: 'De site en de database staan bij het bedrijf waar ik de server huur. Sentry ontvangt foutmeldingen en Backblaze bewaart de versleutelde back-ups. Lettermint verstuurt mijn e-mails en Resend neemt het over als dat bij Lettermint mislukt. Google of GitHub is alleen betrokken als je daarmee inlogt.',
+            body: 'De site en de database staan bij het bedrijf waar ik de server huur. Sentry ontvangt foutmeldingen en laadtijden, en Backblaze bewaart de versleutelde back-ups. Lettermint verstuurt mijn e-mails vanuit de EU en bewaart ze 28 dagen. Google of GitHub is alleen betrokken als je daarmee inlogt.',
             spotify:
                 'Op de homepage staat een Spotify-speler. Die wordt bij Spotify geladen als je ernaartoe scrolt, dus Spotify ziet je IP-adres en browser, ook als je niet op afspelen drukt.',
             title: 'Wie gegevens ontvangt',
         },
         retention: {
-            body: 'Een sessie duurt 30 dagen en wordt verlengd zolang je de site gebruikt. Een inloglink werkt {signInLink}; links om je e-mailadres te bevestigen, je wachtwoord opnieuw in te stellen of je account te verwijderen werken {otherLinks}. Wat je in je account opslaat, blijft staan tot je het verwijdert.',
+            body: 'Een sessie duurt 30 dagen en wordt verlengd zolang je de site gebruikt. Een inloglink werkt {signInLink}; links om je e-mailadres te bevestigen, je wachtwoord opnieuw in te stellen of je account te verwijderen werken {otherLinks}. Wat je in je account opslaat, blijft staan tot je het verwijdert. De database bewaart een e-mail tot die is verstuurd. Lukt dat niet, dan wist hij de tekst van een e-mail met een link zodra de link verloopt, en elke andere e-mail na 28 dagen. Sentry bewaart foutmeldingen en laadtijden 30 dagen.',
             title: 'Hoelang het bewaard blijft',
         },
         rights: {

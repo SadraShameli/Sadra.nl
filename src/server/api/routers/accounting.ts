@@ -17,12 +17,14 @@ import {
     RunId,
     UserId,
 } from '~/lib/accounting/core/ids';
+import { isExpectedAnswer } from '~/lib/accounting/core/provider-error';
 import {
     type MatchType,
     rulePatternProblem,
 } from '~/lib/accounting/core/rules/matcher';
 import { Rule } from '~/lib/accounting/core/rules/rule';
 import { RuleSet } from '~/lib/accounting/core/rules/rule-set';
+import { tellFailure } from '~/lib/accounting/core/tellFailure';
 import '~/lib/accounting/credentials/server';
 import {
     BOOKING_DIRECTIONS,
@@ -38,6 +40,7 @@ import {
     getCredentialTest,
     getFieldOptionsLoader,
 } from '~/lib/accounting/credentials/server';
+import { closeSession } from '~/lib/accounting/providers/closeSession';
 import {
     ProviderRegistry,
     type ProviderSession,
@@ -79,7 +82,6 @@ import { openSecret, sealSecret } from '~/lib/crypto/secrets';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { errorTextIn } from '~/lib/i18n/errorTextIn';
 import { localeFromHeaders } from '~/lib/i18n/requestLocale';
-import { captureError, logger } from '~/lib/observability/logger';
 import {
     bankAccountUpsertSchema,
     credentialCreateSchema,
@@ -126,8 +128,10 @@ async function explained<T>(read: () => Promise<T>): Promise<T> {
         if (!(error instanceof ExplainedError)) throw error;
         throw new TRPCError({
             cause: error,
-            code: 'INTERNAL_SERVER_ERROR',
-            message: error.explanation,
+            code: isExpectedAnswer(error)
+                ? 'BAD_GATEWAY'
+                : 'INTERNAL_SERVER_ERROR',
+            message: error.detail,
         });
     }
 }
@@ -213,9 +217,9 @@ async function loadFieldOptions(input: {
         });
         return { options };
     } catch (error) {
-        captureError(error, {
-            fields: { fieldKey: input.fieldKey, kind: input.kind },
-            tag: 'accounting.fieldOptions.load',
+        tellFailure(error, 'fieldOptions.load', {
+            fieldKey: input.fieldKey,
+            kind: input.kind,
         });
         throw new TRPCError({
             cause: error,
@@ -318,11 +322,7 @@ async function withAccountingSession<T>(
     try {
         return await run(session);
     } finally {
-        try {
-            await session.close();
-        } catch {
-            logger.warn('Could not close accounting provider session');
-        }
+        await closeSession(session);
     }
 }
 
@@ -340,10 +340,7 @@ async function withVisualizationSession<T>(
         if (isAbortError(error)) {
             throw new TRPCError({ code: 'CLIENT_CLOSED_REQUEST' });
         }
-        logger.warn('Could not read accounting visualization data', {
-            err: error,
-            operation,
-        });
+        tellFailure(error, 'visualization', { operation });
         throw new TRPCError({
             code: 'BAD_GATEWAY',
             message: errorText(UNAVAILABLE_READ[operation]),
@@ -690,9 +687,9 @@ export const accountingRouter = createTRPCRouter({
                         ok: result.ok,
                     };
                 } catch (error) {
-                    captureError(error, {
-                        fields: { credentialId: input.id, kind: cred.kind },
-                        tag: 'accounting.credential.test',
+                    tellFailure(error, 'credential.test', {
+                        credentialId: input.id,
+                        kind: cred.kind,
                     });
                     return {
                         detail: translate(explanationOf(error)),
@@ -1184,6 +1181,11 @@ export const accountingRouter = createTRPCRouter({
                         input.patch,
                     );
                 } catch (error) {
+                    if (!(error instanceof z.ZodError)) {
+                        tellFailure(error, 'booking.update', {
+                            runId: input.runId,
+                        });
+                    }
                     throw new TRPCError({
                         cause: error,
                         code: 'BAD_REQUEST',

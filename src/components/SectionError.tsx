@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { type ComponentType, lazy, Suspense } from 'react';
 
+import { ErrorNumber } from '~/components/ErrorNumber';
 import { Button } from '~/components/ui/button';
 import { useReportedError } from '~/components/useReportedError';
 
@@ -18,6 +19,7 @@ export interface SectionErrorProperties {
 }
 
 export interface SectionErrorScreenProperties {
+    readonly errorNumber: null | string;
     readonly retry: () => void;
     readonly scope: SectionErrorScope;
     readonly section: string;
@@ -44,15 +46,24 @@ export function SectionError({
     readonly scope?: SectionErrorScope;
     readonly section: string;
 }) {
-    useReportedError(error);
+    const errorNumber = useReportedError(error);
     return (
         <Suspense fallback={null}>
-            <SectionErrorScreen retry={retry} scope={scope} section={section} />
+            <SectionErrorScreen
+                errorNumber={errorNumber}
+                retry={retry}
+                scope={scope}
+                section={section}
+            />
         </Suspense>
     );
 }
 
-function PlainSectionError({ scope, section }: SectionErrorScreenProperties) {
+function PlainSectionError({
+    errorNumber,
+    scope,
+    section,
+}: SectionErrorScreenProperties) {
     const t = useTranslations('common');
     return (
         <div
@@ -63,6 +74,7 @@ function PlainSectionError({ scope, section }: SectionErrorScreenProperties) {
             <p className="text-ink-muted">
                 {t('error.sectionLead', { scope })}
             </p>
+            <ErrorNumber number={errorNumber} />
             <Button onClick={() => window.location.reload()} type="button">
                 {t('actions.tryAgain')}
             </Button>

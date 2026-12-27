@@ -1,7 +1,7 @@
 export const profileAccountMessages = {
     addEmailFirst: 'Add an email address before setting a password.',
     approvalSent:
-        'Approval link sent to your current address. Approve it there, then verify the new one.',
+        'You get an approval link at your current address. Approve it there, then verify the new one.',
     confirmPassword: 'Confirm new password',
     currentPassword: 'Current password',
     deletion: {
@@ -39,7 +39,7 @@ export const profileAccountMessages = {
     saved: 'Profile saved.',
     setPassword: 'Email me a link to set a password',
     setPasswordFailed: 'Could not send the email.',
-    setPasswordSent: 'Check your inbox for the link to set a password.',
+    setPasswordSent: 'You get an email with a link to set a password.',
     successes: {
         email: 'Email address changed.',
         name: 'Name changed.',

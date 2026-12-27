@@ -6,10 +6,7 @@ import { SectionError, SectionErrorScope } from '~/components/SectionError';
 
 import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
-const sentry = vi.hoisted(() => ({ captureException: vi.fn(), init: vi.fn() }));
-
-vi.mock('@sentry/nextjs', () => sentry);
-
+const report = vi.fn();
 const PAGE_FAILURE = new Error('The resume query failed.');
 
 describe('SectionError', () => {
@@ -17,9 +14,9 @@ describe('SectionError', () => {
     let root: Root;
 
     beforeEach(() => {
-        vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', 'https://key@o1.example.test/1');
+        vi.stubGlobal('reportError', report);
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-        sentry.captureException.mockClear();
+        report.mockClear();
         container = document.createElement('div');
         document.body.append(container);
         root = createRoot(container);
@@ -30,18 +27,18 @@ describe('SectionError', () => {
             root.unmount();
         });
         container.remove();
-        vi.unstubAllEnvs();
         vi.unstubAllGlobals();
     });
 
     async function render(
         scope: SectionErrorScope,
         retry = vi.fn<() => void>(),
+        error: Error = PAGE_FAILURE,
     ) {
         act(() => {
             root.render(
                 <SectionError
-                    error={PAGE_FAILURE}
+                    error={error}
                     retry={retry}
                     scope={scope}
                     section="The resume"
@@ -80,12 +77,22 @@ describe('SectionError', () => {
             expect(container.querySelectorAll('[role="alert"]')).toHaveLength(
                 scope === SectionErrorScope.Panel ? 1 : 0,
             );
-            expect(sentry.captureException).toHaveBeenCalledExactlyOnceWith(
-                PAGE_FAILURE,
-            );
+            expect(report).toHaveBeenCalledExactlyOnceWith(PAGE_FAILURE);
+            expect(container.textContent).not.toContain('Error number');
 
             pressTryAgain();
             expect(retry).toHaveBeenCalledOnce();
+        },
+    );
+
+    it.each(Object.values(SectionErrorScope))(
+        'shows the number of what broke on the server in the %s scope, and leaves the report to the server',
+        async (scope) => {
+            const error = Object.assign(new Error('gone'), { digest: '4521' });
+            await render(scope, undefined, error);
+
+            expect(container.textContent).toContain('Error number: 4521');
+            expect(report).not.toHaveBeenCalled();
         },
     );
 

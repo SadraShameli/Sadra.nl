@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { CredentialRegistry } from '~/lib/accounting/credentials/registry';
+import { closeSession } from '~/lib/accounting/providers/closeSession';
 import { listMoneybirdAdministrations } from '~/lib/accounting/providers/moneybird/client';
 import { ProviderRegistry } from '~/lib/accounting/providers/provider';
 import { WiseClient } from '~/lib/accounting/wise/client';
@@ -102,9 +103,7 @@ async function defaultAccountingTest(
             ok: true,
         };
     } finally {
-        try {
-            await session.close();
-        } catch {}
+        await closeSession(session);
     }
 }
 

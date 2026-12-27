@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 
 import type { EmphasisHeading } from '~/lib/site/content';
 
+import { ErrorNumber } from '~/components/ErrorNumber';
 import { ObjectCard, ObjectCardSize } from '~/components/ObjectCard';
 import { Button } from '~/components/ui/button';
 import { Link } from '~/lib/i18n/navigation';
@@ -16,6 +17,7 @@ export enum StatusCode {
 
 interface StatusCardProperties {
     readonly code: StatusCode;
+    readonly errorNumber?: null | string;
     readonly heading: EmphasisHeading;
     readonly lead: string;
     readonly object: ReactNode;
@@ -32,6 +34,7 @@ export function StatusScreen(properties: StatusCardProperties) {
 
 function StatusCard({
     code,
+    errorNumber = null,
     heading,
     lead,
     object,
@@ -46,6 +49,7 @@ function StatusCard({
             object={object}
             size={ObjectCardSize.Slim}
         >
+            <ErrorNumber number={errorNumber} />
             <div className="object-card__actions object-card__rise">
                 {retry === undefined ? null : (
                     <Button onClick={retry} type="button">

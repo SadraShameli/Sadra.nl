@@ -176,7 +176,7 @@ describe('contact page', () => {
             answer.resolve({ ok: true });
             await settle();
         });
-        expect(document.querySelector('h1')?.textContent).toBe('Message sent');
+        expect(document.querySelector('h1')?.textContent).toBe('Message received');
     });
 
     it.each([
@@ -220,7 +220,7 @@ describe('contact page', () => {
         expect(written?.dataset.state).toBe('sealed');
         expect(letterText()).not.toBe('');
         const title = document.querySelector('h1');
-        expect(title?.textContent).toBe('Message sent');
+        expect(title?.textContent).toBe('Message received');
         expect(document.activeElement).toBe(title);
         expect(document.body.textContent).toContain('Thanks, I’ll reply soon.');
         expect(document.querySelector('form')).toBeNull();
@@ -249,7 +249,7 @@ describe('contact page', () => {
         await clickButton(/Travel/);
         expect(messageField().value).toBe(MESSAGE.message);
         await sendValidMessage();
-        expect(document.querySelector('h1')?.textContent).toBe('Message sent');
+        expect(document.querySelector('h1')?.textContent).toBe('Message received');
         await clickButton(/Travel/);
         await clickButton(/Travel/);
         expect(document.querySelector('h1')?.textContent).toBe('Contact');

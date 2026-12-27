@@ -14,7 +14,7 @@ const CLIENT_HOOKS = 'lib/i18n/useText.ts';
 const REACT_TRANSLATIONS = 'next-intl';
 const ACTION_DIRECTIVE = /^\s*['"]use server['"]/u;
 const REPORT_LIBRARY = '@sentry/nextjs';
-const REPORT_LOADER = 'lib/observability/browserSentry.ts';
+const REPORT_LOADER = 'lib/observability/browser-sentry.ts';
 const VISITOR_PAGES =
     /^(?:app\/global-error|app\/\[locale\]\/(?!\(dashboard\))(?:.*\/)?(?:error|layout|not-found|page)|instrumentation-client)\.tsx?$/u;
 const LATE_LIBRARIES =

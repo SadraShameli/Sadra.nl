@@ -14,13 +14,20 @@ import {
 } from '~/lib/auth/accountOptions';
 import { authAuditHooks } from '~/lib/auth/AuditTrail';
 import { authCookies } from '~/lib/auth/authCookies';
-import { authLogger } from '~/lib/auth/authLogger';
+import { authLogger, logApiError } from '~/lib/auth/authLogger';
+import {
+    forgetMailTo,
+    isVerifiedAddress,
+    keepAuthMail,
+    mayGetLink,
+} from '~/lib/auth/authMail';
 import { authBackgroundTasks } from '~/lib/auth/backgroundTasks';
 import { authBaseUrl } from '~/lib/auth/baseUrl';
 import { authCookiePrefix } from '~/lib/auth/cookiePrefix';
 import { authDatabaseAdapter } from '~/lib/auth/databaseAdapter';
 import { authEmailAndPasswordOptions } from '~/lib/auth/emailAndPasswordOptions';
 import { emailCodeSecurity } from '~/lib/auth/emailCodeOptions';
+import { EmailLink } from '~/lib/auth/EmailLink';
 import {
     authEmailVerificationOptions,
     authMagicLinkOptions,
@@ -33,6 +40,7 @@ import { adminPluginOptions } from '~/lib/auth/permissions';
 import {
     authIpAddressOptions,
     authRateLimitOptions,
+    mailRequestLimit,
     sessionRateLimit,
 } from '~/lib/auth/rateLimitOptions';
 import { enforceRoleHierarchy } from '~/lib/auth/RoleHierarchy';
@@ -44,16 +52,18 @@ import {
     EmailChangeConfirmationEmail,
     EmailVerificationEmail,
     MagicLinkEmail,
-    mailer,
     PasswordResetEmail,
     SignUpNotificationEmail,
 } from '~/lib/email';
+import { EmailKind } from '~/lib/email/EmailKind';
 import { captureError } from '~/lib/observability/logger';
 import { isWithinRateLimit } from '~/lib/observability/rate-limit';
+import { asNobody, nameMember } from '~/lib/observability/serverReports';
 import { routes } from '~/lib/site/routes';
 import { getPublicSiteOrigin } from '~/lib/site/url';
 import { db } from '~/server/db';
 import { user as userTable } from '~/server/db/schemas/auth';
+import { mailSettings } from '~/server/email/mail';
 
 const SESSION_TTL_SECONDS = 30 * 24 * 60 * 60;
 export const SESSION_UPDATE_INTERVAL_SECONDS = 60 * 60;
@@ -92,35 +102,49 @@ export const auth = betterAuth({
                             .set({ role: ROLE.ROOT })
                             .where(eq(userTable.id, createdUser.id));
                     }
-                    after(async () => {
-                        try {
-                            await mailer.send(
-                                new SignUpNotificationEmail(
-                                    ROOT_EMAIL,
-                                    createdUser.email,
-                                    createdUser.name,
-                                ),
-                            );
-                        } catch (error: unknown) {
-                            captureError(error, {
-                                fields: { userId: createdUser.id },
-                                tag: 'auth.signup.notify',
-                            });
-                        }
-                    });
+                    after(() =>
+                        asNobody(async () => {
+                            try {
+                                await keepAuthMail(
+                                    new SignUpNotificationEmail(
+                                        ROOT_EMAIL,
+                                        createdUser.email,
+                                        createdUser.name,
+                                    ),
+                                );
+                            } catch (error: unknown) {
+                                captureError(error, {
+                                    fields: { userId: createdUser.id },
+                                    tag: 'auth.signup.notify',
+                                });
+                            }
+                        }),
+                    );
                 },
                 before: nameNewAccount,
             },
+            delete: { after: forgetMailTo },
         },
     },
     disabledPaths: emailCode.disabledPaths,
     emailAndPassword: authEmailAndPasswordOptions(async (to, url, request) => {
-        await mailer.send(new PasswordResetEmail(mailText(request), to, url));
+        if (!(await mayGetLink(EmailLink.PasswordReset, to))) return;
+        const isVerified = await isVerifiedAddress(to);
+        await keepAuthMail(
+            new PasswordResetEmail(
+                mailText(request),
+                to,
+                url,
+                isVerified
+                    ? EmailKind.PasswordReset
+                    : EmailKind.NewcomerPasswordReset,
+            ),
+        );
     }),
     emailVerification: authEmailVerificationOptions(
         issueEmailCode,
         async (to, url, signUp, request) => {
-            await mailer.send(
+            await keepAuthMail(
                 new EmailVerificationEmail(
                     mailText(request, url),
                     to,
@@ -132,23 +156,37 @@ export const auth = betterAuth({
     ),
     hooks: { after: retireReplacedSession, before: enforceRoleHierarchy },
     logger: authLogger,
-    onAPIError: { errorURL: routes.auth.error },
+    onAPIError: { errorURL: routes.auth.error, onError: logApiError },
     plugins: [
         magicLink(
-            authMagicLinkOptions(
-                issueEmailCode,
-                async (to, url, code, request) => {
-                    await mailer.send(
-                        new MagicLinkEmail(mailText(request), to, url, code),
-                    );
-                },
-            ),
+            authMagicLinkOptions(issueEmailCode, (to, url, code, request) => {
+                after(async () => {
+                    try {
+                        const isVerified = await isVerifiedAddress(to);
+                        await keepAuthMail(
+                            new MagicLinkEmail(
+                                mailText(request),
+                                to,
+                                url,
+                                code,
+                                isVerified
+                                    ? EmailKind.MagicLink
+                                    : EmailKind.NewcomerMagicLink,
+                            ),
+                        );
+                    } catch (error: unknown) {
+                        captureError(error, { tag: 'auth.magicLink' });
+                    }
+                });
+                return Promise.resolve();
+            }),
         ),
         emailCode.plugin,
         emailCode.guard,
         linkErrorRedirect(),
         admin(adminPluginOptions),
         sessionRateLimit(isWithinRateLimit),
+        mailRequestLimit(isWithinRateLimit, () => mailSettings() !== null),
         authCookies(),
     ],
     rateLimit: authRateLimitOptions(environment.NODE_ENV === 'production'),
@@ -177,12 +215,12 @@ export const auth = betterAuth({
     trustedOrigins: [getPublicSiteOrigin()],
     user: authUserOptions({
         confirmAccountDeletion: async (to, url, request) => {
-            await mailer.send(
+            await keepAuthMail(
                 new AccountDeletionEmail(mailText(request), to, url),
             );
         },
         confirmEmailChange: async (to, newEmail, url, request) => {
-            await mailer.send(
+            await keepAuthMail(
                 new EmailChangeConfirmationEmail(
                     mailText(request),
                     to,
@@ -196,20 +234,26 @@ export const auth = betterAuth({
 
 export type Session = typeof auth.$Infer.Session;
 
-function issueEmailCode(
+async function issueEmailCode(
     link: CodeEmailLink,
     email: string,
     token: string,
-): Promise<string> {
-    return issueMailProof(auth, link, email, token);
+): Promise<null | string> {
+    return (await mayGetLink(link, email))
+        ? issueMailProof(auth, link, email, token)
+        : null;
 }
 
 export const getServerSession = cache(async () => {
     await connection();
     const requestHeaders = await headers();
-    const session = await auth.api.getSession({
-        headers: requestHeaders,
-        query: { disableRefresh: true },
-    });
-    return sessionForPage(session, requestHeaders.get(PAGE_OWNER_HEADER));
+    const session = sessionForPage(
+        await auth.api.getSession({
+            headers: requestHeaders,
+            query: { disableRefresh: true },
+        }),
+        requestHeaders.get(PAGE_OWNER_HEADER),
+    );
+    if (session !== null) await nameMember(session.user.id);
+    return session;
 });

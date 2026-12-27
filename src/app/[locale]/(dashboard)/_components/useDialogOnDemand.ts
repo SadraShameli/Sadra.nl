@@ -5,7 +5,6 @@ import { type ComponentType, useCallback, useState } from 'react';
 import { toast } from 'sonner';
 
 import { SectionErrorScope } from '~/components/SectionError';
-import { reportError } from '~/lib/observability/browserReports';
 
 export function useDialogOnDemand<Properties>(
     load: () => Promise<ComponentType<Properties>>,

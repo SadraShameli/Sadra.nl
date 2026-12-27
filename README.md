@@ -67,7 +67,9 @@ A report holds the kind of error, its cleaned words, its place in the code, the 
 
 - A caught error that nobody expected goes to `captureError` in `logger.ts`, which writes it in the log and reports it. Its `fields` stay in the log.
 - An expected answer, such as a refused key or booking, is no error. In the accounting code `tellFailure` decides that.
-- An error class whose words can hold a name, an amount or a text of a person has a field `detail`, as `ExplainedError` has. Then none of its words leave the server.
+- Cleaning does not know every name, so what a person typed never goes along. An error whose message can repeat it has a field `detail` or `input`, as `ExplainedError` and `IsoDateError` have; then none of its words leave. Every answer of a tRPC procedure in our own words gets that field in `trpc.ts`, and in the browser in `unspokenErrorLink.ts`.
+- Who it was comes from the login on the server: `nameMember` where a session is read, and `src/app/monitoring/route.ts` for the reports of browsers.
+- Work that one visit starts and others share runs in `asNobody`, or its errors would name the first visitor: a lost database connection, the sending of mail, a notice to the owner, a cache that reads the database.
 
 ### Email
 

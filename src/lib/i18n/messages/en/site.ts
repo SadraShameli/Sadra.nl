@@ -20,7 +20,7 @@ export const siteMessages = {
         sent: 'Thanks, I’ll reply soon.',
         sentHeading: {
             before: 'Message',
-            emphasis: 'sent',
+            emphasis: 'received',
         },
         writeAnother: 'Write another message',
     },
@@ -148,11 +148,11 @@ export const siteMessages = {
             },
             contactMessages: {
                 name: 'Contact messages',
-                text: 'The name, email address and message you send through the contact form, together with your IP address. They reach me by email and are not saved in the database.',
+                text: 'The name, email address and message you send through the contact form, together with your IP address. They reach me by email. The database keeps them until that email is sent, usually for a few seconds, and for at most 28 days if it cannot be sent.',
             },
             errorReports: {
                 name: 'Error reports and logs',
-                text: 'When something breaks, a report goes to Sentry with the error, the page, your browser, and possibly your IP address and account ID. Sentry also gets timings of a sample of visits. My server logs note errors, logins and account changes with your account ID.',
+                text: 'When something breaks, a report goes to Sentry with the error, the page, the kind of browser you use, your IP address and, if you are logged in, your account ID. Of one visit in ten, Sentry also gets how fast the pages loaded. Your visit is never recorded. My server logs note errors, logins and account changes with your account ID.',
             },
             lifting: {
                 name: 'Lifting log',
@@ -189,7 +189,7 @@ export const siteMessages = {
             title: 'Contact',
         },
         dataLocation: {
-            body: 'The site and its database run on a server in the EU that I rent and manage myself. Encrypted backups are stored at Backblaze in the EU.',
+            body: 'The site and its database run on a server in the EU that I rent and manage myself. Encrypted backups are stored at Backblaze in the EU, and error reports and loading times at Sentry in the EU.',
             title: 'Data location',
         },
         heading: {
@@ -202,13 +202,13 @@ export const siteMessages = {
             title: 'What I don’t collect',
         },
         recipients: {
-            body: 'The company I rent the server from hosts the site and its database. Sentry receives error reports, and Backblaze stores the encrypted backups. Lettermint sends my emails, and Resend takes over when Lettermint fails. Google or GitHub is involved only if you log in with it.',
+            body: 'The company I rent the server from hosts the site and its database. Sentry receives error reports and loading times, and Backblaze stores the encrypted backups. Lettermint sends my emails from the EU and keeps them for 28 days. Google or GitHub is involved only if you log in with it.',
             spotify:
                 'The homepage has a Spotify player. It loads from Spotify when you scroll towards it, so Spotify sees your IP address and browser even if you don’t press play.',
             title: 'Who receives data',
         },
         retention: {
-            body: 'A session lasts 30 days and is extended while you use the site. A login link works for {signInLink}; links to verify your email, reset your password or delete your account work for {otherLinks}. What you save in your account stays until you delete it.',
+            body: 'A session lasts 30 days and is extended while you use the site. A login link works for {signInLink}; links to verify your email, reset your password or delete your account work for {otherLinks}. What you save in your account stays until you delete it. The database keeps an email until it is sent. If that fails, it deletes the text of an email with a link when the link expires, and any other email after 28 days. Sentry keeps error reports and loading times for 30 days.',
             title: 'How long it lasts',
         },
         rights: {

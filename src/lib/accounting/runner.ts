@@ -34,6 +34,7 @@ import { loggedReasonOf } from '~/lib/accounting/core/loggedReasonOf';
 import { CurrencyConverter, Eur } from '~/lib/accounting/core/money';
 import { RetryPolicy } from '~/lib/accounting/core/retry-policy';
 import { CredentialRegistry } from '~/lib/accounting/credentials/index';
+import { closeSession } from '~/lib/accounting/providers/closeSession';
 import { ExistingMutationGuard } from '~/lib/accounting/providers/ExistingMutationGuard';
 import {
     ProviderRegistry,
@@ -425,9 +426,7 @@ export async function* runPush(input: PushInput): AsyncIterable<ImportEvent> {
         };
         yield { kind: 'done' };
     } finally {
-        try {
-            await session.close();
-        } catch {}
+        await closeSession(session);
     }
 }
 

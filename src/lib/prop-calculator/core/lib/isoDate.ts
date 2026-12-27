@@ -35,7 +35,10 @@ const UTC_WEEKDAYS = [
 ] as const;
 
 export class IsoDateError extends RangeError {
-    constructor(message: string) {
+    constructor(
+        message: string,
+        readonly input: number | string,
+    ) {
         super(message);
         this.name = 'IsoDateError';
     }
@@ -58,14 +61,17 @@ export function addIsoDays(isoDate: string, days: number): string {
 export function dayNumberOf(isoDate: string): number {
     const match = ISO_DATE_PATTERN.exec(isoDate);
     if (match === null) {
-        throw new IsoDateError(`Not an ISO date (YYYY-MM-DD): "${isoDate}"`);
+        throw new IsoDateError(
+            `Not an ISO date (YYYY-MM-DD): "${isoDate}"`,
+            isoDate,
+        );
     }
     const [, year = '', month = '', day = ''] = match;
     const date = new Date(0);
     date.setUTCFullYear(Number(year), Number(month) - 1, Number(day));
     const dayNumber = date.getTime() / MS_PER_DAY;
     if (isoDateOfDay(dayNumber) !== isoDate) {
-        throw new IsoDateError(`Not a calendar date: "${isoDate}"`);
+        throw new IsoDateError(`Not a calendar date: "${isoDate}"`, isoDate);
     }
     return dayNumber;
 }
@@ -74,7 +80,10 @@ export function daysInIsoMonth(isoMonth: string): number {
     const match = ISO_MONTH_PATTERN.exec(isoMonth);
     const monthNumber = Number(match?.[2]);
     if (match === null || monthNumber < 1 || monthNumber > MONTHS_PER_YEAR) {
-        throw new IsoDateError(`Not an ISO month (YYYY-MM): "${isoMonth}"`);
+        throw new IsoDateError(
+            `Not an ISO month (YYYY-MM): "${isoMonth}"`,
+            isoMonth,
+        );
     }
     const lastDay = new Date(0);
     lastDay.setUTCFullYear(Number(match[1]), monthNumber, 0);
@@ -120,7 +129,7 @@ export function utcWeekdayOfDay(day: number): UtcWeekday {
                 CALENDAR_DAYS_PER_WEEK
         ];
     if (weekday === undefined) {
-        throw new IsoDateError(`${String(day)} is not a whole day number`);
+        throw new IsoDateError(`${String(day)} is not a whole day number`, day);
     }
     return weekday;
 }

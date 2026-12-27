@@ -21,7 +21,6 @@ vi.mock('next-intl/server', async () => {
     };
 });
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
-vi.mock('@sentry/nextjs', () => ({ captureException: vi.fn() }));
 
 const { default: ContactPage } =
     await import('~/app/[locale]/(app)/contact/page');
@@ -69,7 +68,7 @@ it('translates the whole privacy policy', async () => {
     await renderDutch(await PrivacyPage());
     expect(title()).toBe('Privacybeleid');
     expect(document.querySelectorAll('.legal-list > li')).toHaveLength(10);
-    expect(pageText()).toContain('Laatst bijgewerkt: 26 dec 2026');
+    expect(pageText()).toContain('Laatst bijgewerkt: 27 dec 2026');
     expect(pageText()).toContain('Een inloglink werkt 5 minuten;');
     expect(pageText()).toContain(
         'De site en de database draaien op een server in de EU die ik huur en zelf beheer.',
@@ -95,7 +94,7 @@ it.each([
     const retry = vi.fn();
     await renderDutch(
         <SectionError
-            error={new Error('down')}
+            error={Object.assign(new Error('down'), { digest: '4521' })}
             retry={retry}
             scope={scope}
             section="Je profiel"
@@ -104,6 +103,7 @@ it.each([
     await lazyPartsLoaded();
     expect(pageText()).toContain(heading);
     expect(pageText()).toContain(`bij het laden van ${part}.`);
+    expect(pageText()).toContain('Foutnummer: 4521');
     await clickButton(/Opnieuw proberen/);
     expect(retry).toHaveBeenCalledOnce();
 });

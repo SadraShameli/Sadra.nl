@@ -36,7 +36,7 @@ export async function lookedUp<T>(lookup: () => Promise<T>): Promise<T> {
         );
     } catch (error) {
         if (error instanceof RateLimitError) {
-            throw new PausedRunError(error.explanation, { cause: error });
+            throw new PausedRunError(error.detail, { cause: error });
         }
         throw new HeldBookingError(
             errorText('accounting.posting.lookupFailed', {

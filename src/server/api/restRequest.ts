@@ -10,6 +10,7 @@ import { zodErrorResponse } from '~/lib/schemas/api';
 import {
     callerMessageOf,
     INTERNAL_ERROR_MESSAGE,
+    isFault,
 } from '~/server/api/callerError';
 
 const inEnglish = errorTextIn(Locale.English);
@@ -54,6 +55,7 @@ export async function readBodyWithin(
 export function restErrorResponse(error: unknown, tag: string): NextResponse {
     if (error instanceof ZodError) return zodErrorResponse(error);
     if (error instanceof TRPCError) {
+        if (isFault(error)) captureError(error, { tag });
         return NextResponse.json(
             { error: callerMessageOf(error, inEnglish) },
             {

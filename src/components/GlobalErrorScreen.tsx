@@ -9,11 +9,13 @@ import { SiteThemeProvider } from '~/components/SiteThemeProvider';
 import { shellMessagesIn } from '~/lib/i18n/messages/shell';
 
 export interface GlobalErrorScreenProperties {
+    readonly errorNumber: null | string;
     readonly locale: Locale;
     readonly retry: () => void;
 }
 
 export default function GlobalErrorScreen({
+    errorNumber,
     locale,
     retry,
 }: GlobalErrorScreenProperties) {
@@ -22,14 +24,15 @@ export default function GlobalErrorScreen({
             locale={locale}
             messages={shellMessagesIn(locale)}
         >
-            <GlobalErrorNotice retry={retry} />
+            <GlobalErrorNotice errorNumber={errorNumber} retry={retry} />
         </NextIntlClientProvider>
     );
 }
 
 function GlobalErrorNotice({
+    errorNumber,
     retry,
-}: Pick<GlobalErrorScreenProperties, 'retry'>) {
+}: Omit<GlobalErrorScreenProperties, 'locale'>) {
     const t = useTranslations('common.error');
     return (
         <>
@@ -37,6 +40,7 @@ function GlobalErrorNotice({
             <SiteThemeProvider>
                 <MeshBackground />
                 <ErrorScreen
+                    errorNumber={errorNumber}
                     heading={{
                         before: t('globalHeading.before'),
                         emphasis: t('globalHeading.emphasis'),

@@ -1,26 +1,37 @@
 import { defineConfig, devices } from '@playwright/test';
-import { createHash } from 'node:crypto';
 
-const FIRST_PORT = 20_000;
+import {
+    addressAt,
+    BROKEN_SITE_PORT,
+    BROKEN_SITE_SECRET,
+    BUILD_SETTINGS,
+    SITE_PORT,
+    SITE_PROGRAM,
+} from './tests/e2e/support/testSites';
+
 const HOMEPAGE_TESTS = '**/homepageAudits.spec.ts';
 const KEYBOARD_TESTS = '**/keyboard.spec.ts';
 const LONGEST_RUN_MS = 300_000;
 const LONGEST_TEST_MS = 120_000;
-const PORT_COUNT = 10_000;
+const NO_DATABASE = 'postgres://nobody@127.0.0.1:1/none';
 const PRIVATE_TESTS = /@private\b/u;
+const REPORT_TESTS = '**/reports.spec.ts';
 const SHARED_LOGIN_TESTS = '**/endedSession.spec.ts';
-const TESTS_ELSEWHERE = [HOMEPAGE_TESTS, KEYBOARD_TESTS, SHARED_LOGIN_TESTS];
+const TESTS_ELSEWHERE = [
+    HOMEPAGE_TESTS,
+    KEYBOARD_TESTS,
+    REPORT_TESTS,
+    SHARED_LOGIN_TESTS,
+];
 
-const checkout = createHash('sha256')
-    .update(new URL('.', import.meta.url).pathname)
-    .digest();
-const port = FIRST_PORT + (checkout.readUInt32BE() % PORT_COUNT);
-const baseURL = `http://localhost:${String(port)}`;
+const baseURL = addressAt(SITE_PORT);
 
 const config = defineConfig({
     forbidOnly: true,
     fullyParallel: true,
+    globalSetup: './tests/e2e/support/receiveReports.ts',
     globalTimeout: LONGEST_RUN_MS,
+    metadata: { buildSettings: BUILD_SETTINGS },
     projects: [
         {
             grepInvert: PRIVATE_TESTS,
@@ -54,6 +65,13 @@ const config = defineConfig({
             testMatch: SHARED_LOGIN_TESTS,
             workers: 1,
         },
+        {
+            fullyParallel: false,
+            name: 'reports',
+            testMatch: REPORT_TESTS,
+            use: { trace: 'off' },
+            workers: 1,
+        },
     ],
     reporter: 'list',
     retries: 0,
@@ -65,18 +83,29 @@ const config = defineConfig({
         timezoneId: 'Europe/Amsterdam',
         trace: 'retain-on-failure',
     },
-    webServer: {
-        command: 'bun run start',
-        env: {
-            HOSTNAME: 'localhost',
-            NODE_ENV: 'production',
-            PORT: String(port),
-            SENTRY_DSN: '',
-            SITE_PROGRAM: './.next/site-e2e',
-        },
-        reuseExistingServer: false,
-        url: baseURL,
-    },
+    webServer: [
+        siteOn(SITE_PORT),
+        siteOn(BROKEN_SITE_PORT, {
+            AUTH_SECRET: BROKEN_SITE_SECRET,
+            DATABASE_URL: NO_DATABASE,
+        }),
+    ],
 });
 
 export default config;
+
+function siteOn(port: number, settings: Readonly<Record<string, string>> = {}) {
+    return {
+        command: 'bun run start',
+        env: {
+            HOSTNAME: 'localhost',
+            LETTERMINT_PROJECT_TOKEN: '',
+            NODE_ENV: 'production',
+            PORT: String(port),
+            SITE_PROGRAM,
+            ...settings,
+        },
+        reuseExistingServer: false,
+        url: `${addressAt(port)}/robots.txt`,
+    };
+}

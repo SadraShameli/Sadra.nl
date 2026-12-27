@@ -6,10 +6,7 @@ import { PanelErrorBoundary } from '~/components/PanelErrorBoundary';
 
 import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
-const sentry = vi.hoisted(() => ({ captureException: vi.fn(), init: vi.fn() }));
-
-vi.mock('@sentry/nextjs', () => sentry);
-
+const report = vi.fn();
 const PANEL_FAILURE = 'The chart data was malformed.';
 
 function doNothing(): void {
@@ -25,10 +22,10 @@ describe('PanelErrorBoundary', () => {
     let root: Root;
 
     beforeEach(() => {
-        vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', 'https://key@o1.example.test/1');
+        vi.stubGlobal('reportError', report);
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         vi.spyOn(console, 'error').mockImplementation(doNothing);
-        sentry.captureException.mockClear();
+        report.mockClear();
         container = document.createElement('div');
         document.body.append(container);
         root = createRoot(container);
@@ -40,7 +37,6 @@ describe('PanelErrorBoundary', () => {
         });
         container.remove();
         vi.restoreAllMocks();
-        vi.unstubAllEnvs();
         vi.unstubAllGlobals();
     });
 
@@ -62,7 +58,7 @@ describe('PanelErrorBoundary', () => {
         expect(container.textContent).toContain('Charts could not load');
         expect(container.textContent).toContain('Total 1,234');
         expect(container.textContent).not.toContain('Totals could not load');
-        expect(sentry.captureException).toHaveBeenCalledWith(
+        expect(report).toHaveBeenCalledWith(
             expect.objectContaining({ message: PANEL_FAILURE }),
         );
     });

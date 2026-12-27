@@ -16,6 +16,7 @@ import {
     ExplainedError,
     explanationOf,
 } from '~/lib/accounting/core/ExplainedError';
+import { tellFailure } from '~/lib/accounting/core/tellFailure';
 import {
     CredentialRegistry,
     CredentialRole,
@@ -27,7 +28,6 @@ import { isRoot } from '~/lib/auth/roles';
 import { getServerSession } from '~/lib/auth/server';
 import { openSecret } from '~/lib/crypto/secrets';
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';
-import { captureError } from '~/lib/observability/logger';
 import { isWithinRateLimit } from '~/lib/observability/rate-limit';
 import { runPlanRequestSchema } from '~/lib/schemas/accounting';
 import { accountingBankAccount, accountingCredential, db } from '~/server/db';
@@ -71,10 +71,7 @@ export async function POST(request: NextRequest) {
 
     const unavailableSources: UnavailableSource[] = [];
     const reportUnavailable = (credentialId: string, error: unknown) => {
-        captureError(error, {
-            fields: { credentialId },
-            tag: 'accounting.run.loadCredential',
-        });
+        tellFailure(error, 'run.loadCredential', { credentialId });
         unavailableSources.push({
             credentialId,
             message: explanationOf(error),

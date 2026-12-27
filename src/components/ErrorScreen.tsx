@@ -7,6 +7,7 @@ import { StatusCode, StatusScreen } from '~/components/StatusScreen';
 const POWERED_MS = 1400;
 
 export interface ErrorScreenProperties {
+    readonly errorNumber: null | string;
     readonly heading: EmphasisHeading;
     readonly lead: string;
     readonly object: ComponentType<{ readonly isPowered: boolean }>;
@@ -14,6 +15,7 @@ export interface ErrorScreenProperties {
 }
 
 export function ErrorScreen({
+    errorNumber,
     heading,
     lead,
     object: PoweredObject,
@@ -24,6 +26,7 @@ export function ErrorScreen({
     return (
         <StatusScreen
             code={StatusCode.ServerError}
+            errorNumber={errorNumber}
             heading={heading}
             lead={lead}
             object={<PoweredObject isPowered={isPowered} />}

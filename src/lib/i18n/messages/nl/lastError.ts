@@ -3,5 +3,6 @@ import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchLastErrorText: Translated<typeof lastErrorText> = {
     heading: { before: 'Er ging iets', emphasis: 'mis.' },
+    number: 'Foutnummer: {number}',
     tryAgain: 'Opnieuw proberen',
 };

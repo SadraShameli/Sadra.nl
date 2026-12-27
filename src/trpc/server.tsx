@@ -5,6 +5,7 @@ import {
     type QueryExecuteOptions,
     type QueryKey,
 } from '@tanstack/react-query';
+import { TRPCError } from '@trpc/server';
 import { createTRPCOptionsProxy } from '@trpc/tanstack-react-query';
 import { headers } from 'next/headers';
 import { connection } from 'next/server';
@@ -12,6 +13,8 @@ import { cache, type ReactNode } from 'react';
 
 import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { getServerSession } from '~/lib/auth/server';
+import { captureError } from '~/lib/observability/logger';
+import { isFault } from '~/server/api/callerError';
 import { appRouter, createCaller } from '~/server/api/root';
 import { createTRPCContext } from '~/server/api/trpc';
 
@@ -81,5 +84,10 @@ export async function prefetch<
         TQueryKey
     >,
 ): Promise<void> {
-    await Promise.allSettled([load(options)]);
+    const [outcome] = await Promise.allSettled([load(options)]);
+    if (outcome.status === 'fulfilled') return;
+    const failure: unknown = outcome.reason;
+    if (failure instanceof TRPCError && isFault(failure)) {
+        captureError(failure, { tag: 'trpc.prefetch' });
+    }
 }

@@ -8,7 +8,6 @@ import { useAskBeforeLeavingSite } from '~/components/NavigationBlocker';
 import { SectionErrorScope } from '~/components/SectionError';
 import { Alert, AlertDescription, AlertTitle } from '~/components/ui/alert';
 import { Button } from '~/components/ui/button';
-import { reportError } from '~/lib/observability/browserReports';
 
 interface LoadedPart<Properties> {
     readonly default: ComponentType<Properties>;

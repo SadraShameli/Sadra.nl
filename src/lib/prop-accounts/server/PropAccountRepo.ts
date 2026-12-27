@@ -1174,11 +1174,11 @@ export class PropInvalidStoredRecordError
 
     constructor(
         readonly record: PropRecord,
-        problems: null | string,
+        readonly detail: null | string,
         recordId: null | string,
         label: null | string,
     ) {
-        super(invalidRecordError(record, problems, label));
+        super(invalidRecordError(record, detail, label));
         this.name = 'PropInvalidStoredRecordError';
         this.propRejection = {
             lifecycleRejection: null,

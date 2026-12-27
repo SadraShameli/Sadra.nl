@@ -1,9 +1,17 @@
 import { useEffect } from 'react';
 
-import { reportError } from '~/lib/observability/browserReports';
-
-export function useReportedError(error: unknown): void {
+export function useReportedError(error: unknown): null | string {
+    const number = numberOf(error);
     useEffect(() => {
-        reportError(error);
-    }, [error]);
+        if (number === null) reportError(error);
+    }, [error, number]);
+    return number;
+}
+
+function numberOf(error: unknown): null | string {
+    return error instanceof Error &&
+        'digest' in error &&
+        typeof error.digest === 'string'
+        ? error.digest
+        : null;
 }

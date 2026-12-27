@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl';
 
 import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { DashboardPage } from '~/components/dashboard';
+import { ErrorNumber } from '~/components/ErrorNumber';
 import { ErrorScreen } from '~/components/ErrorScreen';
 import { PowerSwitch } from '~/components/objects';
 import {
@@ -13,12 +14,14 @@ import { Alert, AlertDescription, AlertTitle } from '~/components/ui/alert';
 import { Button } from '~/components/ui/button';
 
 interface PanelErrorProperties {
+    readonly errorNumber: null | string;
     readonly lead: string;
     readonly retry: () => void;
     readonly title: string;
 }
 
 export default function SectionErrorScreen({
+    errorNumber,
     retry,
     scope,
     section,
@@ -26,6 +29,7 @@ export default function SectionErrorScreen({
     const t = useTranslations('common.error');
     const title = t('panelTitle', { section });
     const notice = {
+        errorNumber,
         heading: {
             before: t('sectionHeading.before', { section }),
             emphasis: t('sectionHeading.emphasis'),
@@ -37,6 +41,7 @@ export default function SectionErrorScreen({
         case SectionErrorScope.Dashboard: {
             return (
                 <DashboardError
+                    errorNumber={errorNumber}
                     lead={notice.lead}
                     retry={retry}
                     title={title}
@@ -48,18 +53,29 @@ export default function SectionErrorScreen({
         }
         case SectionErrorScope.Panel: {
             return (
-                <PanelError lead={notice.lead} retry={retry} title={title} />
+                <PanelError
+                    errorNumber={errorNumber}
+                    lead={notice.lead}
+                    retry={retry}
+                    title={title}
+                />
             );
         }
     }
 }
 
-function DashboardError({ lead, retry, title }: PanelErrorProperties) {
+function DashboardError({
+    errorNumber,
+    lead,
+    retry,
+    title,
+}: PanelErrorProperties) {
     const t = useTranslations('common.actions');
 
     return (
         <DashboardPage description={lead} title={title}>
             <PageCrumb name={title} />
+            <ErrorNumber number={errorNumber} />
             <Button onClick={retry} type="button" variant="outline">
                 {t('tryAgain')}
             </Button>
@@ -67,7 +83,12 @@ function DashboardError({ lead, retry, title }: PanelErrorProperties) {
     );
 }
 
-function PanelError({ lead, retry, title }: PanelErrorProperties) {
+function PanelError({
+    errorNumber,
+    lead,
+    retry,
+    title,
+}: PanelErrorProperties) {
     const t = useTranslations('common.actions');
 
     return (
@@ -76,6 +97,7 @@ function PanelError({ lead, retry, title }: PanelErrorProperties) {
             <AlertTitle>{title}</AlertTitle>
             <AlertDescription>
                 <p>{lead}</p>
+                <ErrorNumber number={errorNumber} />
             </AlertDescription>
             <Button
                 className="mt-3 ml-7"
