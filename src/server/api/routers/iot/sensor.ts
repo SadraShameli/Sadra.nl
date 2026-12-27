@@ -108,7 +108,7 @@ export const sensorRouter = createTRPCRouter({
 
     listAdmin: adminProcedure.query(async ({ ctx }) => {
         const readings = ctx.db
-            .select({ id: max(reading.sensor_id) })
+            .select({ at: max(reading.created_at) })
             .from(reading)
             .where(eq(reading.sensor_id, sensor.id));
         return await ctx.db

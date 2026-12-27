@@ -1,5 +1,5 @@
 {
-  "id": "5541bd95-2a80-43e5-a0e9-a9f6e17e0d34",
+  "id": "68c96b0a-cfa9-4656-ae37-85394038c47a",
   "prevId": "04aa189c-12c3-49d4-9741-a1b92b185725",
   "version": "7",
   "dialect": "postgresql",
@@ -1324,11 +1324,17 @@
         }
       },
       "indexes": {
-        "reading_sensor_id_idx": {
-          "name": "reading_sensor_id_idx",
+        "reading_sensor_id_created_at_idx": {
+          "name": "reading_sensor_id_created_at_idx",
           "columns": [
             {
               "expression": "sensor_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
               "isExpression": false,
               "asc": true,
               "nulls": "last"
@@ -1375,21 +1381,6 @@
               "asc": true,
               "nulls": "last"
             },
-            {
-              "expression": "created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "reading_created_at_idx": {
-          "name": "reading_created_at_idx",
-          "columns": [
             {
               "expression": "created_at",
               "isExpression": false,

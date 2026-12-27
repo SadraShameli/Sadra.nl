@@ -224,7 +224,7 @@ export const locationRouter = createTRPCRouter({
 
     listAdmin: adminProcedure.query(async ({ ctx }) => {
         const readings = ctx.db
-            .select({ id: max(reading.location_id) })
+            .select({ at: max(reading.created_at) })
             .from(reading)
             .where(eq(reading.location_id, location.id));
         const recordings = ctx.db
