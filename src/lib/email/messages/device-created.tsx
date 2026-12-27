@@ -10,6 +10,7 @@ import {
     notificationSettingsUrl,
 } from '~/lib/email/NotificationEmail';
 import { BaseEmail } from '~/lib/email/templates/base';
+import { Written } from '~/server/email/written';
 
 interface DeviceCreatedTemplateProperties {
     deviceId: number;
@@ -32,7 +33,7 @@ export class DeviceCreatedEmail extends NotificationEmail {
         this.to = to;
     }
 
-    protected content(): ReactElement {
+    content(): ReactElement {
         return <DeviceCreatedTemplate text={this.text} {...this.parameters} />;
     }
 }
@@ -49,6 +50,7 @@ function DeviceCreatedTemplate({
             notificationSettingsUrl={notificationSettingsUrl()}
             preview={t('device.preview', { device: deviceName })}
             text={text}
+            title={t('device.subject')}
         >
             <Heading className="m-0 mb-4 font-serif text-3xl font-normal text-ink">
                 {t('device.title')}
@@ -56,9 +58,10 @@ function DeviceCreatedTemplate({
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 {t('device.name')}
             </Text>
-            <Text className="m-0 text-sm/snug text-ink-soft">
-                <bdi>{deviceName}</bdi>
-            </Text>
+            <Written
+                className="m-0 text-sm/snug text-ink-soft"
+                text={deviceName}
+            />
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 {t('device.id')}
             </Text>
@@ -66,9 +69,10 @@ function DeviceCreatedTemplate({
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 {t('labels.location')}
             </Text>
-            <Text className="m-0 text-sm/snug text-ink-soft">
-                <bdi>{locationName}</bdi>
-            </Text>
+            <Written
+                className="m-0 text-sm/snug text-ink-soft"
+                text={locationName}
+            />
         </BaseEmail>
     );
 }

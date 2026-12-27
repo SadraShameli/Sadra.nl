@@ -10,6 +10,7 @@ import {
     notificationSettingsUrl,
 } from '~/lib/email/NotificationEmail';
 import { BaseEmail } from '~/lib/email/templates/base';
+import { Written } from '~/server/email/written';
 
 interface RecordingCreatedTemplateProperties {
     deviceName?: string;
@@ -33,7 +34,7 @@ export class RecordingCreatedEmail extends NotificationEmail {
         this.to = to;
     }
 
-    protected content(): ReactElement {
+    content(): ReactElement {
         return (
             <RecordingCreatedTemplate text={this.text} {...this.parameters} />
         );
@@ -57,6 +58,7 @@ function RecordingCreatedTemplate({
             notificationSettingsUrl={notificationSettingsUrl()}
             preview={t('recording.preview', { file: fileName })}
             text={text}
+            title={t('recording.subject')}
         >
             <Heading className="m-0 mb-4 font-serif text-3xl font-normal text-ink">
                 {t('recording.subject')}
@@ -71,15 +73,17 @@ function RecordingCreatedTemplate({
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 {t('labels.device')}
             </Text>
-            <Text className="m-0 text-sm/snug text-ink-soft">
-                <bdi>{deviceName}</bdi>
-            </Text>
+            <Written
+                className="m-0 text-sm/snug text-ink-soft"
+                text={deviceName}
+            />
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 {t('labels.location')}
             </Text>
-            <Text className="m-0 text-sm/snug text-ink-soft">
-                <bdi>{locationName}</bdi>
-            </Text>
+            <Written
+                className="m-0 text-sm/snug text-ink-soft"
+                text={locationName}
+            />
         </BaseEmail>
     );
 }

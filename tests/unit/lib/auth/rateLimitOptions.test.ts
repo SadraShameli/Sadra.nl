@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
     authIpAddressOptions,
     authRateLimitOptions,
+    mailRequestLimit,
     sessionBucketKey,
     sessionRateLimit,
 } from '~/lib/auth/rateLimitOptions';
@@ -184,4 +185,118 @@ it('does not charge cookie-free page visits to the signed-in session budget', as
     const invalid = await check('better-auth.session_token=invalid');
     expect(invalid.status).toBe(429);
     expect(consume).toHaveBeenCalledOnce();
+});
+
+describe('the limit on requests for mail', () => {
+    const KNOWN = 'known@x.test';
+    const VISITOR = '198.51.100.4';
+
+    async function setUp(canSend = true) {
+        const counts = new Map<string, number>();
+        const send = vi.fn<() => Promise<void>>().mockResolvedValue();
+        const auth = betterAuth({
+            advanced: { ipAddress: authIpAddressOptions },
+            baseURL: 'http://localhost:3000',
+            database: memoryAdapter({
+                account: [],
+                rateLimit: [],
+                session: [],
+                user: [],
+                verification: [],
+            }),
+            emailAndPassword: { enabled: true, sendResetPassword: send },
+            plugins: [
+                mailRequestLimit(
+                    ({ bucket, key, max }) => {
+                        const count = (counts.get(`${bucket} ${key}`) ?? 0) + 1;
+                        counts.set(`${bucket} ${key}`, count);
+                        return Promise.resolve(count <= max);
+                    },
+                    () => canSend,
+                ),
+            ],
+            rateLimit: {
+                ...authRateLimitOptions(true),
+                customRules: { '/request-password-reset': false },
+            },
+            secret: 'rate-limit-test-secret-0123456789',
+        });
+        await auth.api.signUpEmail({
+            body: {
+                email: KNOWN,
+                name: 'Known',
+                password: 'Quartz-Lantern-Harbor-97',
+            },
+        });
+        const passAnHour = () => {
+            for (const key of counts.keys()) {
+                if (!key.includes('-month ')) counts.delete(key);
+            }
+        };
+        const ask = async (email: string, ip = VISITOR) => {
+            const response = await auth.handler(
+                new Request(
+                    'http://localhost:3000/api/auth/request-password-reset',
+                    {
+                        body: JSON.stringify({ email }),
+                        headers: {
+                            'content-type': 'application/json',
+                            origin: 'http://localhost:3000',
+                            'x-real-ip': ip,
+                        },
+                        method: 'POST',
+                    },
+                ),
+            );
+            return { body: await response.text(), status: response.status };
+        };
+        return { ask, counts, passAnHour, send };
+    }
+
+    it('answers the same for a known and an unknown address', async () => {
+        const { ask, send } = await setUp();
+        for (let time = 0; time < 6; time += 1) {
+            const known = await ask(KNOWN, '198.51.100.1');
+            const unknown = await ask('nobody@x.test', '198.51.100.2');
+            expect(known).toEqual(unknown);
+            expect(known.status).toBe(time < 5 ? 200 : 429);
+        }
+        expect(send).toHaveBeenCalledTimes(5);
+    });
+
+    it('stops one visitor and nobody else', async () => {
+        const { ask } = await setUp();
+        for (let place = 0; place < 10; place += 1) {
+            const { status } = await ask(`person-${String(place)}@x.test`);
+            expect(status).toBe(200);
+        }
+        expect((await ask('one-more@x.test')).status).toBe(429);
+        expect((await ask(KNOWN, '198.51.100.9')).status).toBe(200);
+    });
+
+    it('lets one visitor ask ten times a month for one address', async () => {
+        const { ask, passAnHour } = await setUp();
+        for (let time = 0; time < 10; time += 1) {
+            expect((await ask(KNOWN)).status).toBe(200);
+            passAnHour();
+        }
+        expect((await ask(KNOWN)).status).toBe(429);
+        expect((await ask('person@x.test')).status).toBe(200);
+    });
+
+    it('answers everybody the same while the site cannot send', async () => {
+        const { ask, counts, send } = await setUp(false);
+        const known = await ask(KNOWN);
+        expect(known.status).toBe(503);
+        expect(await ask('nobody@x.test')).toEqual(known);
+        expect(send).not.toHaveBeenCalled();
+        expect(counts.size).toBe(0);
+    });
+
+    it('stores neither the address nor the visitor as they are', async () => {
+        const { ask, counts } = await setUp();
+        await ask(KNOWN);
+        expect(counts.size).toBe(4);
+        expect([...counts.keys()].join(' ')).not.toMatch(/known|198\.51/u);
+    });
 });

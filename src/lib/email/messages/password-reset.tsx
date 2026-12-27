@@ -8,11 +8,10 @@ import { EmailLink, emailLinkLifetimeText } from '~/lib/auth/EmailLink';
 import { EmailKind } from '~/lib/email/EmailKind';
 import { EmailMessage } from '~/lib/email/message';
 import { BaseEmail } from '~/lib/email/templates/base';
-import { EmailButton } from '~/lib/email/templates/EmailButton';
 import { SITE_NAME } from '~/lib/site/siteName';
+import { MailButton } from '~/server/email/mail-button';
 
 export class PasswordResetEmail extends EmailMessage {
-    readonly kind = EmailKind.PasswordReset;
     readonly subject: string;
     readonly to: string;
 
@@ -20,13 +19,16 @@ export class PasswordResetEmail extends EmailMessage {
         private readonly text: TextContext<'email'>,
         to: string,
         private readonly url: string,
+        readonly kind:
+            | EmailKind.NewcomerPasswordReset
+            | EmailKind.PasswordReset = EmailKind.PasswordReset,
     ) {
         super();
         this.subject = text.t('passwordReset.subject');
         this.to = to;
     }
 
-    protected content(): ReactElement {
+    content(): ReactElement {
         return <PasswordResetTemplate text={this.text} url={this.url} />;
     }
 }
@@ -43,6 +45,7 @@ function PasswordResetTemplate({
         <BaseEmail
             preview={t('passwordReset.preview', { site: SITE_NAME })}
             text={text}
+            title={t('passwordReset.subject')}
         >
             <Heading className="m-0 mb-4 font-serif text-3xl font-normal text-ink">
                 {t('passwordReset.subject')}
@@ -55,7 +58,7 @@ function PasswordResetTemplate({
                     ),
                 })}
             </Text>
-            <EmailButton href={url}>{t('passwordReset.button')}</EmailButton>
+            <MailButton href={url}>{t('passwordReset.button')}</MailButton>
             <Text className="mt-5 mb-0 text-xs text-ink-muted">
                 {t('layout.ignore')}
             </Text>

@@ -1,40 +1,43 @@
 import 'server-only';
 import { and, eq } from 'drizzle-orm';
-import { after } from 'next/server';
 
 import type { TextContext } from '~/lib/i18n/Translator';
 import type { EventType } from '~/lib/notify/types';
 
-import { type EmailMessage, mailer } from '~/lib/email';
+import { type EmailMessage, keepMail } from '~/lib/email';
 import { DEFAULT_LOCALE } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { captureError } from '~/lib/observability/logger';
-import { db, notificationPreference, user } from '~/server/db';
+import { type db, notificationPreference, user } from '~/server/db';
 
 const SUBSCRIBER_TEXT = textIn(DEFAULT_LOCALE, 'email');
 
 type EmailFactory = (text: TextContext<'email'>, to: string) => EmailMessage;
 
-export function scheduleFanOut(
+type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
+
+export async function scheduleFanOut(
+    transaction: Transaction,
     eventType: EventType,
     factory: EmailFactory,
     tag: string,
-): void {
-    after(async () => {
-        try {
-            await fanOutEvent(eventType, factory);
-        } catch (error: unknown) {
-            captureError(error, { tag });
-        }
-    });
+): Promise<void> {
+    try {
+        await transaction.transaction((savepoint) =>
+            fanOutEvent(savepoint, eventType, factory),
+        );
+    } catch (error: unknown) {
+        captureError(error, { fields: { eventType }, tag });
+    }
 }
 
 async function fanOutEvent(
+    transaction: Transaction,
     eventType: EventType,
     factory: EmailFactory,
 ): Promise<void> {
-    const subscribers = await db
-        .select({ email: user.email, userId: user.id })
+    const subscribers = await transaction
+        .select({ email: user.email })
         .from(notificationPreference)
         .innerJoin(user, eq(user.id, notificationPreference.userId))
         .where(
@@ -43,18 +46,7 @@ async function fanOutEvent(
                 eq(notificationPreference.enabled, true),
             ),
         );
-
-    await Promise.all(
-        subscribers.map(async ({ email, userId }) => {
-            if (!email) return;
-            try {
-                await mailer.send(factory(SUBSCRIBER_TEXT, email));
-            } catch (error: unknown) {
-                captureError(error, {
-                    fields: { eventType, userId },
-                    tag: 'notify.fanOut',
-                });
-            }
-        }),
-    );
+    for (const { email } of subscribers) {
+        await keepMail(transaction, factory(SUBSCRIBER_TEXT, email));
+    }
 }

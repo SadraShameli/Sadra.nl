@@ -3,15 +3,17 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { GET, POST } from '~/app/api/auth/[...all]/route';
 import { PAGE_OWNER_HEADER } from '~/lib/auth/pageOwner';
 
-const { answered, getSession } = vi.hoisted(() => ({
+const { answered, getSession, nameMember } = vi.hoisted(() => ({
     answered: vi.fn(() => Promise.resolve(new Response('answered'))),
     getSession: vi.fn(() => Promise.resolve({ user: { id: 'user-b' } })),
+    nameMember: vi.fn(),
 }));
 
 vi.mock('better-auth/next-js', () => ({
     toNextJsHandler: () => ({ GET: answered, POST: answered }),
 }));
 vi.mock('~/lib/auth/server', () => ({ auth: { api: { getSession } } }));
+vi.mock('~/lib/observability/serverReports', () => ({ nameMember }));
 
 const requestTo = (path: string, owner?: string) =>
     new Request(`https://example.test/api/auth${path}`, {
@@ -35,4 +37,9 @@ it.each([
 ])('answers %s', async (_name, ask, path, owner) => {
     expect((await ask(requestTo(path, owner))).status).toBe(200);
     expect(answered).toHaveBeenCalledOnce();
+});
+
+it('names the account that asks in reports', async () => {
+    await POST(requestTo('/sign-out', 'user-b'));
+    expect(nameMember).toHaveBeenCalledExactlyOnceWith('user-b');
 });

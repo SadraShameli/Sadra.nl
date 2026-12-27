@@ -26,6 +26,7 @@ import { LoudnessAlertEmail, ReadingCreatedEmail } from '~/lib/email';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { scheduleFanOut } from '~/lib/notify';
 import { logger } from '~/lib/observability/logger';
+import { asNobody } from '~/lib/observability/serverReports';
 import { DEVICE_MISMATCH_MESSAGE } from '~/server/api/deviceAuthentication';
 import {
     adminProcedure,
@@ -367,7 +368,7 @@ async function readFirstView(input: ReadingsQuery) {
     'use cache';
     cacheLife({ expire: 5 * 60, revalidate: 60, stale: 30 });
     cacheTag(IotCacheTag.Readings, IotCacheTag.Registry);
-    return readSeries(input, { db });
+    return asNobody(() => readSeries(input, { db }));
 }
 
 async function readSeries(
@@ -555,47 +556,48 @@ export const readingRouter = createTRPCRouter({
                 );
             }
 
-            await ctx.db.insert(reading).values(
-                resolved.map((r) => ({
-                    device_id: ctx.device.id,
-                    location_id: ctx.device.location_id,
-                    sensor_id: r.sensorId,
-                    value: r.value,
-                })),
-            );
-
             const [loc] = await ctx.db
                 .select({ name: location.name })
                 .from(location)
                 .where(eq(location.id, ctx.device.location_id))
                 .limit(1);
-
-            scheduleFanOut(
-                'reading_created',
-                (text, to) =>
-                    new ReadingCreatedEmail(text, to, {
-                        deviceName: ctx.device.name,
-                        locationName: loc?.name ?? undefined,
-                        sensorReadings: resolved.map((r) => ({
-                            name: r.name,
-                            unit: r.unit,
-                            value: r.value,
-                        })),
-                    }),
-                'reading.notify',
+            const threshold = ctx.device.loudness_threshold;
+            const loudness = resolved.find((r) =>
+                r.name.toLowerCase().includes('loudness'),
             );
 
-            const threshold = ctx.device.loudness_threshold;
-            if (threshold > 0) {
-                const loudness = resolved.find((r) =>
-                    r.name.toLowerCase().includes('loudness'),
+            await ctx.db.transaction(async (transaction) => {
+                await transaction.insert(reading).values(
+                    resolved.map((r) => ({
+                        device_id: ctx.device.id,
+                        location_id: ctx.device.location_id,
+                        sensor_id: r.sensorId,
+                        value: r.value,
+                    })),
+                );
+                await scheduleFanOut(
+                    transaction,
+                    'reading_created',
+                    (text, to) =>
+                        new ReadingCreatedEmail(text, to, {
+                            deviceName: ctx.device.name,
+                            locationName: loc?.name ?? undefined,
+                            sensorReadings: resolved.map((r) => ({
+                                name: r.name,
+                                unit: r.unit,
+                                value: r.value,
+                            })),
+                        }),
+                    'reading.notify',
                 );
                 if (
+                    threshold > 0 &&
                     loudness &&
                     loudness.value > threshold &&
                     shouldAlert(ctx.device.id)
                 ) {
-                    scheduleFanOut(
+                    await scheduleFanOut(
+                        transaction,
                         'loudness_alert',
                         (text, to) =>
                             new LoudnessAlertEmail(text, to, {
@@ -607,7 +609,7 @@ export const readingRouter = createTRPCRouter({
                         'reading.alert',
                     );
                 }
-            }
+            });
 
             return { skippedSensorIds, status: 201 };
         }),

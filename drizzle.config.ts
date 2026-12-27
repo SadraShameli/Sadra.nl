@@ -6,5 +6,5 @@ export default {
     },
     dialect: 'postgresql',
     schema: './src/server/db/schemas/*.ts',
-    tablesFilter: ['sadranl_*'],
+    tablesFilter: ['sadranl_*', 'mail_*'],
 } satisfies Config;

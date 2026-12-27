@@ -8,8 +8,9 @@ import { EmailLink, emailLinkLifetimeText } from '~/lib/auth/EmailLink';
 import { EmailKind } from '~/lib/email/EmailKind';
 import { EmailMessage } from '~/lib/email/message';
 import { BaseEmail } from '~/lib/email/templates/base';
-import { EmailButton } from '~/lib/email/templates/EmailButton';
 import { SITE_NAME } from '~/lib/site/siteName';
+import { MailButton } from '~/server/email/mail-button';
+import { DANGER_BUTTON } from '~/server/email/theme';
 
 export class AccountDeletionEmail extends EmailMessage {
     readonly kind = EmailKind.AccountDeletion;
@@ -26,7 +27,7 @@ export class AccountDeletionEmail extends EmailMessage {
         this.to = to;
     }
 
-    protected content(): ReactElement {
+    content(): ReactElement {
         return <AccountDeletionTemplate text={this.text} url={this.url} />;
     }
 }
@@ -43,6 +44,7 @@ function AccountDeletionTemplate({
         <BaseEmail
             preview={t('accountDeletion.subject', { site: SITE_NAME })}
             text={text}
+            title={t('accountDeletion.subject', { site: SITE_NAME })}
         >
             <Heading className="m-0 mb-4 font-serif text-3xl font-normal text-ink">
                 {t('accountDeletion.title')}
@@ -55,9 +57,9 @@ function AccountDeletionTemplate({
                     ),
                 })}
             </Text>
-            <EmailButton href={url} isDestructive>
+            <MailButton className={DANGER_BUTTON} href={url}>
                 {t('accountDeletion.button')}
-            </EmailButton>
+            </MailButton>
             <Text className="mt-5 mb-0 text-xs text-ink-muted">
                 {t('accountDeletion.ignore')}
             </Text>

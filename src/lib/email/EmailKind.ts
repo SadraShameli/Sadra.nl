@@ -7,6 +7,8 @@ export enum EmailKind {
     LocationCreated = 'location-created',
     LoudnessAlert = 'loudness-alert',
     MagicLink = 'magic-link',
+    NewcomerMagicLink = 'newcomer-magic-link',
+    NewcomerPasswordReset = 'newcomer-password-reset',
     PasswordReset = 'password-reset',
     ReadingCreated = 'reading-created',
     RecordingCreated = 'recording-created',

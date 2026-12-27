@@ -13,6 +13,10 @@ export const main = defineCommand({
             const commandModule = await import('./commands/accounting/group');
             return commandModule.default;
         },
+        email: async () => {
+            const commandModule = await import('./commands/email/group');
+            return commandModule.default;
+        },
         prop: async () => {
             const commandModule = await import('./commands/prop/group');
             return commandModule.default;

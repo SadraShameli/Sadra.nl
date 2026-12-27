@@ -79,29 +79,30 @@ export const deviceRouter = createTRPCRouter({
                     message: errorText('sensorHub.locationNotFound'),
                 });
             }
-            const [inserted] = await ctx.db
-                .insert(device)
-                .values({
-                    device_id: input.device_id,
-                    location_id: input.location_id,
-                    loudness_threshold: input.loudness_threshold,
-                    name: input.name,
-                    register_interval: input.register_interval,
-                })
-                .returning({ id: device.id });
-
-            scheduleFanOut(
-                'device_created',
-                (text, to) =>
-                    new DeviceCreatedEmail(text, to, {
-                        deviceId: input.device_id,
-                        deviceName: input.name,
-                        locationName: loc.name,
-                    }),
-                'device.notify',
-            );
-
-            return { id: inserted?.id };
+            return await ctx.db.transaction(async (transaction) => {
+                const [inserted] = await transaction
+                    .insert(device)
+                    .values({
+                        device_id: input.device_id,
+                        location_id: input.location_id,
+                        loudness_threshold: input.loudness_threshold,
+                        name: input.name,
+                        register_interval: input.register_interval,
+                    })
+                    .returning({ id: device.id });
+                await scheduleFanOut(
+                    transaction,
+                    'device_created',
+                    (text, to) =>
+                        new DeviceCreatedEmail(text, to, {
+                            deviceId: input.device_id,
+                            deviceName: input.name,
+                            locationName: loc.name,
+                        }),
+                    'device.notify',
+                );
+                return { id: inserted?.id };
+            });
         }),
 
     delete: registryAdminProcedure

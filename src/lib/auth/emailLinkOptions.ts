@@ -15,7 +15,7 @@ type EmailCodeIssuer = (
     link: CodeEmailLink,
     email: string,
     token: string,
-) => Promise<string>;
+) => Promise<null | string>;
 
 type SignInEmailSender = (
     to: string,
@@ -40,16 +40,17 @@ export function authEmailVerificationOptions(
         expiresIn: EMAIL_LINK_LIFETIME_SECONDS[EmailLink.Verification],
         sendOnSignUp: true,
         sendVerificationEmail: async ({ token, url, user }, request) => {
-            const signUp = isEmailChangeToken(token)
-                ? null
-                : {
-                      at: user.createdAt,
-                      code: await issueCode(
-                          EmailLink.Verification,
-                          user.email,
-                          token,
-                      ),
-                  };
+            if (isEmailChangeToken(token)) {
+                await send(user.email, url, null, request);
+                return;
+            }
+            const code = await issueCode(
+                EmailLink.Verification,
+                user.email,
+                token,
+            );
+            if (code === null) return;
+            const signUp = { at: user.createdAt, code };
             await send(user.email, url, signUp, request);
         },
     } satisfies BetterAuthOptions['emailVerification'];
@@ -63,6 +64,7 @@ export function authMagicLinkOptions(
         expiresIn: EMAIL_LINK_LIFETIME_SECONDS[EmailLink.SignIn],
         sendMagicLink: async ({ email, token, url }, context) => {
             const code = await issueCode(EmailLink.SignIn, email, token);
+            if (code === null) return;
             await send(email, url, code, context?.request);
         },
     } satisfies Parameters<typeof magicLink>[0];

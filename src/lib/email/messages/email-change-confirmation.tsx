@@ -8,8 +8,8 @@ import { EmailLink, emailLinkLifetimeText } from '~/lib/auth/EmailLink';
 import { EmailKind } from '~/lib/email/EmailKind';
 import { EmailMessage } from '~/lib/email/message';
 import { BaseEmail } from '~/lib/email/templates/base';
-import { EmailButton } from '~/lib/email/templates/EmailButton';
 import { SITE_NAME } from '~/lib/site/siteName';
+import { MailButton } from '~/server/email/mail-button';
 
 export class EmailChangeConfirmationEmail extends EmailMessage {
     readonly kind = EmailKind.EmailChange;
@@ -27,7 +27,7 @@ export class EmailChangeConfirmationEmail extends EmailMessage {
         this.to = to;
     }
 
-    protected content(): ReactElement {
+    content(): ReactElement {
         return (
             <EmailChangeConfirmationTemplate
                 newEmail={this.newEmail}
@@ -52,6 +52,7 @@ function EmailChangeConfirmationTemplate({
         <BaseEmail
             preview={t('emailChange.preview', { site: SITE_NAME })}
             text={text}
+            title={t('emailChange.subject', { site: SITE_NAME })}
         >
             <Heading className="m-0 mb-4 font-serif text-3xl font-normal text-ink">
                 {t('emailChange.title')}
@@ -65,7 +66,7 @@ function EmailChangeConfirmationTemplate({
                     newEmail,
                 })}
             </Text>
-            <EmailButton href={url}>{t('emailChange.button')}</EmailButton>
+            <MailButton href={url}>{t('emailChange.button')}</MailButton>
             <Text className="mt-5 mb-0 text-xs text-ink-muted">
                 {t('emailChange.ignore')}
             </Text>

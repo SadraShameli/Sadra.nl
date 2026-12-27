@@ -5,6 +5,8 @@ import { MagicLinkEmail } from '~/lib/email/messages/magic-link';
 import { Locale } from '~/lib/i18n/Locale';
 import { LOCALE_HEADER } from '~/lib/i18n/localeHeader';
 
+import { htmlOf } from '~tests/stubs/renderedEmail';
+
 vi.mock('server-only', () => ({}));
 
 function localeOf(headers: Record<string, string>): Locale {
@@ -65,7 +67,7 @@ describe('the language of account mail', () => {
             'https://x.test/',
             '204815',
         );
-        const html = await mail.render();
+        const html = await htmlOf(mail);
 
         expect(mail.subject).toMatch(/^Inloggen bij /u);
         expect(html).toContain('lang="nl"');

@@ -6,6 +6,9 @@ import { EmailKind } from '~/lib/email/EmailKind';
 import { EmailMessage } from '~/lib/email/message';
 import { OWNER_TEXT } from '~/lib/email/ownerText';
 import { BaseEmail } from '~/lib/email/templates/base';
+import { Written } from '~/server/email/written';
+
+const SUBJECT = 'New sign-up';
 
 interface SignUpNotificationTemplateProperties {
     email: string;
@@ -14,7 +17,7 @@ interface SignUpNotificationTemplateProperties {
 
 export class SignUpNotificationEmail extends EmailMessage {
     readonly kind = EmailKind.SignUpNotification;
-    readonly subject = 'New sign-up';
+    readonly subject = SUBJECT;
     readonly to: string;
 
     constructor(
@@ -26,7 +29,7 @@ export class SignUpNotificationEmail extends EmailMessage {
         this.to = to;
     }
 
-    protected content(): ReactElement {
+    content(): ReactElement {
         return (
             <SignUpNotificationTemplate email={this.email} name={this.name} />
         );
@@ -38,9 +41,13 @@ function SignUpNotificationTemplate({
     name,
 }: SignUpNotificationTemplateProperties) {
     return (
-        <BaseEmail preview={`New sign-up: ${email}`} text={OWNER_TEXT}>
+        <BaseEmail
+            preview={`${SUBJECT}: ${email}`}
+            text={OWNER_TEXT}
+            title={SUBJECT}
+        >
             <Heading className="m-0 mb-4 font-serif text-3xl font-normal text-ink">
-                New sign-up
+                {SUBJECT}
             </Heading>
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 Email
@@ -51,9 +58,10 @@ function SignUpNotificationTemplate({
                     <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                         Name
                     </Text>
-                    <Text className="m-0 text-sm/snug text-ink-soft">
-                        <bdi>{name}</bdi>
-                    </Text>
+                    <Written
+                        className="m-0 text-sm/snug text-ink-soft"
+                        text={name}
+                    />
                 </>
             )}
         </BaseEmail>

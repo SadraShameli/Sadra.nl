@@ -67,20 +67,23 @@ export const locationRouter = createTRPCRouter({
     create: registryAdminProcedure
         .input(locationCreateSchema)
         .mutation(async ({ ctx, input }) => {
-            const [inserted] = await ctx.db
-                .insert(location)
-                .values(input)
-                .returning({ id: location.id });
-            scheduleFanOut(
-                'location_created',
-                (text, to) =>
-                    new LocationCreatedEmail(text, to, {
-                        locationId: input.location_id,
-                        locationName: input.name,
-                    }),
-                'location.notify',
-            );
-            return { id: inserted?.id };
+            return await ctx.db.transaction(async (transaction) => {
+                const [inserted] = await transaction
+                    .insert(location)
+                    .values(input)
+                    .returning({ id: location.id });
+                await scheduleFanOut(
+                    transaction,
+                    'location_created',
+                    (text, to) =>
+                        new LocationCreatedEmail(text, to, {
+                            locationId: input.location_id,
+                            locationName: input.name,
+                        }),
+                    'location.notify',
+                );
+                return { id: inserted?.id };
+            });
         }),
 
     delete: registryAdminProcedure

@@ -11,6 +11,7 @@ import {
     notificationSettingsUrl,
 } from '~/lib/email/NotificationEmail';
 import { BaseEmail } from '~/lib/email/templates/base';
+import { Written } from '~/server/email/written';
 
 interface ReadingCreatedTemplateProperties {
     deviceName?: string;
@@ -39,7 +40,7 @@ export class ReadingCreatedEmail extends NotificationEmail {
         this.to = to;
     }
 
-    protected content(): ReactElement {
+    content(): ReactElement {
         return <ReadingCreatedTemplate text={this.text} {...this.parameters} />;
     }
 }
@@ -56,6 +57,7 @@ function ReadingCreatedTemplate({
             notificationSettingsUrl={notificationSettingsUrl()}
             preview={t('reading.preview')}
             text={text}
+            title={t('reading.subject')}
         >
             <Heading className="m-0 mb-4 font-serif text-3xl font-normal text-ink">
                 {t('reading.title')}
@@ -63,13 +65,17 @@ function ReadingCreatedTemplate({
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 {t('labels.device')}
             </Text>
-            <Text className="m-0 text-sm/snug text-ink-soft">{deviceName}</Text>
+            <Written
+                className="m-0 text-sm/snug text-ink-soft"
+                text={deviceName}
+            />
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 {t('labels.location')}
             </Text>
-            <Text className="m-0 text-sm/snug text-ink-soft">
-                {locationName}
-            </Text>
+            <Written
+                className="m-0 text-sm/snug text-ink-soft"
+                text={locationName}
+            />
             <Text className="mt-4 mb-2 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 {t('reading.readings')}
             </Text>
@@ -79,7 +85,7 @@ function ReadingCreatedTemplate({
                     key={String(index)}
                 >
                     <span className="text-ink-muted">
-                        <bdi>{r.name}</bdi>:{' '}
+                        <span dir="auto">{r.name}</span>:{' '}
                     </span>
                     {format.number(r.value, ALL_FRACTION_DIGITS)}
                     {r.unit ? ` ${r.unit}` : ''}
