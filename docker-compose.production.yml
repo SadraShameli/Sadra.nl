@@ -35,9 +35,12 @@ services:
         <<: *app
         command: ['bun', 'migrate.js']
         environment:
+            DATABASE_FOLDER: /database
             DATABASE_URL: postgresql://sadra:${POSTGRES_PASSWORD:?set a password of letters and digits only}@sadra-nl-database:5432/sadra?sslmode=disable
             SITE_DATABASE_PASSWORD: ${SITE_DATABASE_PASSWORD:?set a password of 32 or more letters and digits}
         restart: 'no'
+        volumes:
+            - database:/database:ro
         depends_on:
             database:
                 condition: service_healthy

@@ -1,2 +1,4 @@
 include:
     - docker-compose.production.yml
+
+x-command: ${DEPLOY_COMMAND:?set the command from README.md in Dokploy under Advanced}

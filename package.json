@@ -8,7 +8,7 @@
         "dev": "bun run dev:site --hostname localhost",
         "dev:phone": "echo 'Opening the site and its local data to every device on this network.' && bun run dev:site --hostname 0.0.0.0",
         "dev:site": "bun run next dev --port $(bun run --silent port)",
-        "port": "bun -p 'process.env.PORT || 3200'",
+        "port": "bun -p 'String(process.env.PORT || 3200)'",
         "build:next": "NODE_ENV=production next build",
         "build": "SITE_AOT=1 bun run build:next && bun --no-env-file scripts/compileSite.ts",
         "start": "HOSTNAME=$(bun -p 'process.env.HOSTNAME || \"localhost\"') PORT=$(bun run --silent port) ./.next/site",

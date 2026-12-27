@@ -2,6 +2,16 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+const COMPOSE = 'docker compose -p <app> -f docker-compose.production.yml';
+const DEPLOY_STEPS = [
+    'build migrate',
+    'up -d --wait --wait-timeout 300 --no-recreate database',
+    'run --rm --no-deps -T migrate',
+    'up -d --wait --wait-timeout 600 --remove-orphans',
+]
+    .map((step) => `${COMPOSE} ${step}`)
+    .join(' && ')
+    .slice('docker '.length);
 const IMAGE = /^(?:ARG \w+=| +image: )(?!localhost\/)(\S+)$/gmu;
 const OWNER_ADDRESS = 'postgresql://sadra:';
 const PINNED = /^[^:@]+:[^:@]+@sha256:[\da-f]{64}$/u;
@@ -60,6 +70,18 @@ describe('the database on the server', () => {
         expect(production).toMatch(
             /^ {4}database:\n {8}external: true\n {8}name: sadra-nl-postgres19$/mu,
         );
+    });
+
+    it('is checked against its volume before anything changes', () => {
+        expect(serviceOf('migrate')).toContain('- database:/database:ro\n');
+        expect(serviceOf('migrate')).toContain('DATABASE_FOLDER: /database\n');
+    });
+
+    it('is never touched by a deploy without the command of the README', () => {
+        expect(textOf('docker-compose.dokploy.yml')).toMatch(
+            /^x-command: \$\{DEPLOY_COMMAND:\?/mu,
+        );
+        expect(textOf('README.md')).toContain(DEPLOY_STEPS);
     });
 
     it('lets only the migration in as its owner', () => {
