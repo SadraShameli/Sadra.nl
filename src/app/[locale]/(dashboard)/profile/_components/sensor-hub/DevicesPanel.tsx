@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Copy, Cpu, Key, Radio, ShieldOff, Sliders } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
@@ -622,16 +622,15 @@ function ManageSensorsDialog({
         ),
     );
 
+    const loaded = deviceQuery.data;
     const [selected, setSelected] = useState<null | Set<number>>(null);
-    useEffect(() => {
-        if (
-            deviceQuery.data &&
-            'data' in deviceQuery.data &&
-            deviceQuery.data.data
-        ) {
-            setSelected(new Set(deviceQuery.data.data.sensors));
+    const [selectedFrom, setSelectedFrom] = useState<typeof loaded>();
+    if (loaded !== selectedFrom) {
+        setSelectedFrom(loaded);
+        if (loaded && 'data' in loaded && loaded.data) {
+            setSelected(new Set(loaded.data.sensors));
         }
-    }, [deviceQuery.data]);
+    }
 
     const save = useMutation(
         api.sensor.setDeviceSensors.mutationOptions({
