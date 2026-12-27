@@ -119,13 +119,14 @@ function emailCodeGuard(consume: typeof isWithinRateLimit) {
                         const query = linkRequestSchema.safeParse(
                             context.query,
                         );
-                        if (link === undefined || !query.success) return;
+                        if (link === undefined || !query.success)
+                            return undefined;
                         const isReplaced = await isReplacedLink(
                             context.context.internalAdapter,
                             link,
                             query.data.token,
                         );
-                        if (!isReplaced) return;
+                        if (!isReplaced) return undefined;
                         return {
                             context: { query: { ...query.data, token: '' } },
                         };

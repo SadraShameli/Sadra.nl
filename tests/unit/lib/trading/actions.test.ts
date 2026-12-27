@@ -1,16 +1,20 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { ActionRefusal } from '~/lib/auth/refusedLogin';
 import { Locale } from '~/lib/i18n/Locale';
 import { LOCALE_HEADER } from '~/lib/i18n/localeHeader';
 import { textIn } from '~/lib/i18n/textIn';
 import {
+    cloneTradingPlan,
     createDefaultTradingPlan,
+    createTradingPlan,
     deleteAllAssessments,
     deleteAssessment,
     deletePrep,
     deleteTradingPlan,
     recordAssessmentOutcome,
     reorderTradingPlans,
+    saveAssessment,
     savePrep,
     setActiveTradingPlan,
     updateTradingPlan,
@@ -19,6 +23,7 @@ import { dateKey } from '~/lib/trading/analytics';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 import { shownPlan } from '~/lib/trading/planText';
 
+import { assessment } from '~tests/unit/app/trade-checklist/assessmentFixture';
 import {
     assertInsertedForUser,
     assertUserScopedWhere,
@@ -36,6 +41,10 @@ const PLAN_ID = '00000000-0000-4000-8000-000000000001';
 const OTHER_PLAN_ID = '00000000-0000-4000-8000-000000000003';
 const ASSESSMENT_ID = '00000000-0000-4000-8000-000000000002';
 const TRADING_PLAN_TABLE = /trading_plan$/;
+const ACTIVE_AND_OTHER_PLAN = [
+    { id: PLAN_ID, is_active: true },
+    { id: OTHER_PLAN_ID, is_active: false },
+];
 const DEFAULT_PLAN_LOCK = `trading-default-plan:${USER_ID}`;
 
 interface FakeState {
@@ -58,8 +67,15 @@ vi.mock('next/headers', () => ({
 
 vi.mock('next/cache', () => ({ refresh }));
 
+const login = vi.hoisted(() => ({
+    userId: 'user-trading-actions' as null | string,
+}));
+
 vi.mock('~/lib/auth/server', () => ({
-    getServerSession: () => Promise.resolve({ user: { id: USER_ID } }),
+    getServerSession: () =>
+        Promise.resolve(
+            login.userId === null ? null : { user: { id: login.userId } },
+        ),
 }));
 
 vi.mock('~/server/db', async () => {
@@ -76,53 +92,159 @@ function inserts(): IssuedQuery[] {
     return fake.queries.filter((query) => query.text.startsWith('insert into'));
 }
 
+function writes(): IssuedQuery[] {
+    return fake.queries.filter((query) => writeTable(query) !== null);
+}
+
+async function redirectDigest(action: Promise<unknown>): Promise<string> {
+    try {
+        await action;
+    } catch (error) {
+        return error instanceof Error && 'digest' in error
+            ? String(error.digest)
+            : '';
+    }
+    return '';
+}
+
+function withPlans(plans: FakeRow[]): FakeState['respond'] {
+    return (query) => (readTable(query) === null ? [] : plans);
+}
+
 describe('deleteTradingPlan', () => {
     beforeEach(() => {
         fake.queries.length = 0;
     });
 
     it('hands the active mark to another plan of the same user only', async () => {
-        fake.respond = (query) =>
-            readTable(query) === null
-                ? []
-                : [
-                      { id: PLAN_ID, is_active: true },
-                      { id: OTHER_PLAN_ID, is_active: false },
-                  ];
+        fake.respond = withPlans(ACTIVE_AND_OTHER_PLAN);
         await expect(
             deleteTradingPlan({ planId: PLAN_ID }, USER_ID),
         ).rejects.toThrow('NEXT_REDIRECT');
-        const writes = fake.queries.filter(
-            (query) => writeTable(query) !== null,
+        expect(writes()).toHaveLength(2);
+        for (const write of writes()) assertUserScopedWhere(write, USER_ID);
+        expect(writes().at(1)?.params).toContain(OTHER_PLAN_ID);
+    });
+
+    it('locks the plans, then deletes and hands over in one transaction', async () => {
+        fake.respond = withPlans(ACTIVE_AND_OTHER_PLAN);
+        expect(
+            await redirectDigest(
+                deleteTradingPlan({ planId: PLAN_ID }, USER_ID),
+            ),
+        ).toContain('success=plan_deleted');
+        const [begin, read] = fake.queries;
+        expect(begin?.text).toBe(TransactionStep.Begin);
+        if (!read) throw new Error('no plans were read');
+        expect(read.text).toMatch(/ for update$/u);
+        assertUserScopedWhere(read, USER_ID);
+        expect(fake.queries.at(-1)?.text).toBe(TransactionStep.Commit);
+        expect(transactionSteps(fake.queries)).toEqual([
+            TransactionStep.Begin,
+            TransactionStep.Commit,
+        ]);
+    });
+
+    it.each([
+        {
+            error: 'plan_last_remaining',
+            plans: [{ id: PLAN_ID, is_active: true }],
+        },
+        {
+            error: 'plan_not_found',
+            plans: [
+                { id: OTHER_PLAN_ID, is_active: true },
+                { id: ASSESSMENT_ID, is_active: false },
+            ],
+        },
+    ])('deletes nothing and says $error', async ({ error, plans }) => {
+        fake.respond = withPlans(plans);
+        expect(
+            await redirectDigest(
+                deleteTradingPlan({ planId: PLAN_ID }, USER_ID),
+            ),
+        ).toContain(`error=${error}`);
+        expect(writes()).toEqual([]);
+        expect(transactionSteps(fake.queries)).toEqual([
+            TransactionStep.Begin,
+            TransactionStep.Rollback,
+        ]);
+    });
+});
+
+describe('setActiveTradingPlan', () => {
+    beforeEach(() => {
+        fake.queries.length = 0;
+        refresh.mockClear();
+    });
+
+    it('leaves only the chosen plan of the user active', async () => {
+        fake.respond = (query) =>
+            query.text.includes(' returning ') ? [{ id: PLAN_ID }] : [];
+        await setActiveTradingPlan({ planId: PLAN_ID }, USER_ID);
+        expect(writes()).toHaveLength(2);
+        for (const write of writes()) assertUserScopedWhere(write, USER_ID);
+        expect(writes().at(1)?.params).toContain(PLAN_ID);
+        expect(transactionSteps(fake.queries)).toEqual([
+            TransactionStep.Begin,
+            TransactionStep.Commit,
+        ]);
+        expect(refresh).toHaveBeenCalledOnce();
+    });
+
+    it('keeps the active plan when the chosen one is gone', async () => {
+        fake.respond = () => [];
+        expect(
+            await redirectDigest(
+                setActiveTradingPlan({ planId: PLAN_ID }, USER_ID),
+            ),
+        ).toContain('error=plan_not_found');
+        expect(transactionSteps(fake.queries)).toEqual([
+            TransactionStep.Begin,
+            TransactionStep.Rollback,
+        ]);
+        expect(refresh).not.toHaveBeenCalled();
+    });
+});
+
+describe('reorderTradingPlans', () => {
+    it('saves every place with one statement for the user only', async () => {
+        fake.queries.length = 0;
+        fake.respond = () => [];
+        await reorderTradingPlans(
+            { orderedIds: [OTHER_PLAN_ID, PLAN_ID] },
+            USER_ID,
         );
-        expect(writes).toHaveLength(2);
-        for (const write of writes) assertUserScopedWhere(write, USER_ID);
-        expect(writes.at(1)?.params).toContain(OTHER_PLAN_ID);
+        const [update] = fake.queries;
+        if (!update) throw new Error('no update issued');
+        expect(fake.queries).toHaveLength(1);
+        expect(writeTable(update)).toMatch(TRADING_PLAN_TABLE);
+        assertUserScopedWhere(update, USER_ID);
+        expect(update.params).toEqual([
+            PLAN_ID,
+            1,
+            OTHER_PLAN_ID,
+            0,
+            OTHER_PLAN_ID,
+            PLAN_ID,
+            USER_ID,
+        ]);
     });
 });
 
 describe('updateTradingPlan', () => {
     const input = { config: DEFAULT_PLAN, name: 'Winter', planId: PLAN_ID };
 
-    async function redirectDigest(): Promise<string> {
-        try {
-            await updateTradingPlan(input, USER_ID);
-        } catch (error) {
-            return error instanceof Error && 'digest' in error
-                ? String(error.digest)
-                : '';
-        }
-        return '';
-    }
-
     it('confirms a plan it has updated', async () => {
         fake.respond = () => [{ id: PLAN_ID }];
-        expect(await redirectDigest()).toContain('success=plan_saved');
+        expect(
+            await redirectDigest(updateTradingPlan(input, USER_ID)),
+        ).toContain('success=plan_saved');
     });
 
     it('does not claim a save when no plan was updated', async () => {
         fake.respond = () => [];
-        const digest = await redirectDigest();
+        const digest = await redirectDigest(updateTradingPlan(input, USER_ID));
         expect(digest).toContain('error=plan_not_found');
         expect(digest).not.toContain('plan_saved');
     });
@@ -336,10 +458,86 @@ describe('the result of a trade', () => {
     });
 });
 
-it('changes nothing for a page that was made for somebody else', async () => {
-    fake.queries = [];
-    await expect(deleteAllAssessments('somebody-else')).rejects.toThrow(
-        'NEXT_REDIRECT',
-    );
-    expect(fake.queries).toEqual([]);
+describe('a page whose login is over', () => {
+    const plan = { planId: PLAN_ID };
+    const checks = {
+        accountRiskReset: true,
+        economicEventsChecked: true,
+        htfBiasConfirmed: true,
+        journalReviewed: true,
+        keyLevelsMarked: true,
+        mentalCheckIn: true,
+        setupPlanWritten: true,
+    };
+    const { answers, planSnapshot, result } = assessment();
+    const ACTIONS = {
+        cloneTradingPlan: () => cloneTradingPlan(plan, USER_ID),
+        createDefaultTradingPlan: () => createDefaultTradingPlan(USER_ID),
+        createTradingPlan: () => createTradingPlan({ name: 'Winter' }, USER_ID),
+        deleteAllAssessments: () => deleteAllAssessments(USER_ID),
+        deleteAssessment: () =>
+            deleteAssessment({ id: ASSESSMENT_ID }, USER_ID),
+        deletePrep: () => deletePrep({ date: '2026-10-15' }, USER_ID),
+        deleteTradingPlan: () => deleteTradingPlan(plan, USER_ID),
+        recordAssessmentOutcome: () =>
+            recordAssessmentOutcome(
+                {
+                    actualRiskTaken: null,
+                    executionDeviations: null,
+                    followedPlan: true,
+                    id: ASSESSMENT_ID,
+                    notes: 'Typed for ten minutes',
+                    outcome: 'win',
+                    outcomeR: 2,
+                },
+                USER_ID,
+            ),
+        reorderTradingPlans: () =>
+            reorderTradingPlans({ orderedIds: [PLAN_ID] }, USER_ID),
+        saveAssessment: () =>
+            saveAssessment(
+                { answers, planId: PLAN_ID, planSnapshot, result },
+                USER_ID,
+            ),
+        savePrep: () =>
+            savePrep(
+                {
+                    checks,
+                    date: dateKey(new Date()),
+                    notes: 'Typed for ten minutes',
+                    planId: PLAN_ID,
+                },
+                USER_ID,
+            ),
+        setActiveTradingPlan: () => setActiveTradingPlan(plan, USER_ID),
+        updateTradingPlan: () =>
+            updateTradingPlan(
+                { ...plan, config: DEFAULT_PLAN, name: 'Winter' },
+                USER_ID,
+            ),
+    };
+
+    beforeEach(() => {
+        fake.queries.length = 0;
+        refresh.mockClear();
+    });
+
+    afterEach(() => {
+        login.userId = USER_ID;
+    });
+
+    describe.each([
+        ['nobody is logged in', null],
+        ['somebody else is logged in', 'somebody-else'],
+    ])('because %s', (_name, userId) => {
+        it.each(Object.entries(ACTIONS))(
+            'is told so by %s, which neither navigates nor writes',
+            async (_action, call) => {
+                login.userId = userId;
+                expect(await call()).toBe(ActionRefusal.LoginEnded);
+                expect(fake.queries).toEqual([]);
+                expect(refresh).not.toHaveBeenCalled();
+            },
+        );
+    });
 });

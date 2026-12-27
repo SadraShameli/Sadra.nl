@@ -2,6 +2,7 @@ import { act, Activity } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { pageOwner } from '~/lib/auth/pageOwner';
 import { useSessionCheck } from '~/lib/auth/useSessionCheck';
 
@@ -10,17 +11,26 @@ const { getSession } = vi.hoisted(() => ({ getSession: vi.fn() }));
 vi.mock('~/lib/auth/client', () => ({ authClient: { getSession } }));
 
 const OWN = { data: { user: { id: 'user-1' } }, error: null };
+const SOMEBODY_ELSE = { data: { user: { id: 'user-2' } }, error: null };
 const ENDED = { data: null, error: null };
 const UNREACHABLE = { data: null, error: { status: 503 } };
 const SLOW_MS = 150;
+const LAST_PERSON_KEY = 'auth.lastPerson.v1';
+const LAST_TOOL_QUERY_KEY = 'propCalc.lastToolQuery.v1';
 
 function PublicPage({ userId }: { readonly userId: null | string }) {
     useSessionCheck({ refreshAt: null, userId });
     return null;
 }
 
-function PrivatePage({ refreshAt = null }: { readonly refreshAt?: number }) {
-    useSessionCheck({ refreshAt, userId: 'user-1' }, { isPrivate: true });
+function PrivatePage({
+    refreshAt = null,
+    userId = 'user-1',
+}: {
+    readonly refreshAt?: number;
+    readonly userId?: null | string;
+}) {
+    useSessionCheck({ refreshAt, userId }, { isPrivate: true });
     return null;
 }
 
@@ -51,7 +61,10 @@ describe('the session check of a private page', () => {
 
     afterEach(() => {
         act(() => root.unmount());
+        window.dispatchEvent(new Event('beforeunload'));
         document.body.removeAttribute('style');
+        localStorage.clear();
+        sessionStorage.clear();
         vi.useRealTimers();
         vi.restoreAllMocks();
         vi.unstubAllGlobals();
@@ -190,4 +203,88 @@ describe('the session check of a private page', () => {
             expect(isCovered()).toBe(true);
         },
     );
+
+    it('does not cover the page of a person who only comes back', async () => {
+        answerAfter(OWN, 3 * SLOW_MS);
+        window.dispatchEvent(new Event('focus'));
+        await pass(2 * SLOW_MS);
+        expect(isCovered()).toBe(false);
+        await pass(2 * SLOW_MS);
+        expect(reload).not.toHaveBeenCalled();
+    });
+
+    it.each([
+        ['somebody else', 'user-2', SOMEBODY_ELSE],
+        ['nobody', '', ENDED],
+    ])(
+        'covers at once on return when another tab last saw %s',
+        async (_name, person, answer) => {
+            localStorage.setItem(LAST_PERSON_KEY, person);
+            answerAfter(answer, SLOW_MS);
+            document.dispatchEvent(new Event('visibilitychange'));
+            expect(isCovered()).toBe(true);
+            await pass(2 * SLOW_MS);
+            expect(reload).toHaveBeenCalledOnce();
+            expect(isCovered()).toBe(true);
+        },
+    );
+
+    it('shows the page again when the other tab was wrong', async () => {
+        localStorage.setItem(LAST_PERSON_KEY, 'user-2');
+        answerAfter(OWN, SLOW_MS);
+        window.dispatchEvent(new Event('focus'));
+        expect(isCovered()).toBe(true);
+        await pass(2 * SLOW_MS);
+        expect(isCovered()).toBe(false);
+        expect(localStorage.getItem(LAST_PERSON_KEY)).toBe('user-1');
+    });
+
+    it('covers a page beside the one where somebody else logs in', async () => {
+        answerAfter(SOMEBODY_ELSE, SLOW_MS);
+        localStorage.setItem(LAST_PERSON_KEY, 'user-2');
+        window.dispatchEvent(
+            new StorageEvent('storage', { key: LAST_PERSON_KEY }),
+        );
+        expect(isCovered()).toBe(true);
+        await pass(2 * SLOW_MS);
+        expect(reload).toHaveBeenCalledOnce();
+    });
+
+    it('covers contents of somebody else before asking anything', () => {
+        act(() =>
+            root.render(
+                <>
+                    <PrivatePage />
+                    <ContentOwnerMark userId="user-1" />
+                </>,
+            ),
+        );
+        expect(isCovered()).toBe(false);
+        act(() =>
+            root.render(
+                <>
+                    <PrivatePage />
+                    <ContentOwnerMark userId="user-2" />
+                </>,
+            ),
+        );
+        expect(isCovered()).toBe(true);
+        expect(reload).toHaveBeenCalledOnce();
+        expect(getSession).not.toHaveBeenCalled();
+    });
+
+    it('keeps to the person the page was first drawn for', () => {
+        act(() => root.render(<PrivatePage userId="user-2" />));
+        expect(isCovered()).toBe(true);
+        expect(reload).toHaveBeenCalledOnce();
+        expect(pageOwner()).toBe('user-1');
+    });
+
+    it('leaves nothing of the last calculator input behind', async () => {
+        sessionStorage.setItem(LAST_TOOL_QUERY_KEY, 'firm=apex');
+        answerAfter(SOMEBODY_ELSE, 10);
+        window.dispatchEvent(new Event('focus'));
+        await pass(20);
+        expect(sessionStorage.getItem(LAST_TOOL_QUERY_KEY)).toBeNull();
+    });
 });

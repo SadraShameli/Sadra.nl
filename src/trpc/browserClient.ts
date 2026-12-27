@@ -18,6 +18,7 @@ import { LOCALE_HEADER } from '~/lib/i18n/localeHeader';
 import { apiRoutes } from '~/lib/site/routes';
 import { getPublicSiteOrigin } from '~/lib/site/url';
 
+import { refusedLoginLink } from './refusedLoginLink';
 import { unreachableLink } from './unreachableLink';
 
 export function createBrowserClient(unreachableText: string) {
@@ -53,7 +54,12 @@ export function createBrowserClient(unreachableText: string) {
         },
     });
     return createTRPCClient({
-        links: [unreachableLink(unreachableText), logger, transport],
+        links: [
+            unreachableLink(unreachableText),
+            refusedLoginLink,
+            logger,
+            transport,
+        ],
         router: routerType<AppRouter>(),
     });
 }

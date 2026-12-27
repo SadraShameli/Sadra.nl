@@ -10,6 +10,7 @@ import { headers } from 'next/headers';
 import { connection } from 'next/server';
 import { cache, type ReactNode } from 'react';
 
+import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { getServerSession } from '~/lib/auth/server';
 import { appRouter, createCaller } from '~/server/api/root';
 import { createTRPCContext } from '~/server/api/trpc';
@@ -37,9 +38,11 @@ export const trpc = createTRPCOptionsProxy({
     router: appRouter,
 });
 
-export function HydrateClient(properties: { children: ReactNode }) {
+export async function HydrateClient(properties: { children: ReactNode }) {
+    const session = await getServerSession();
     return (
         <HydrationBoundary state={dehydrate(getQueryClient())}>
+            {session !== null && <ContentOwnerMark userId={session.user.id} />}
             {properties.children}
         </HydrationBoundary>
     );

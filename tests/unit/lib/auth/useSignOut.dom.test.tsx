@@ -189,6 +189,21 @@ describe('useSignOut', () => {
         localStorage.clear();
     });
 
+    it.each([
+        ['forgets the last calculator input', true, null],
+        ['keeps it when signing out fails', false, 'firm=apex'],
+    ])('%s', async (_name, success, expected) => {
+        stubLocationAssign();
+        sessionStorage.setItem('propCalc.lastToolQuery.v1', 'firm=apex');
+        auth.signOut.mockResolvedValueOnce({ data: { success } });
+        await renderWith(seededClient());
+        await clickSignOut();
+        expect(sessionStorage.getItem('propCalc.lastToolQuery.v1')).toBe(
+            expected,
+        );
+        sessionStorage.clear();
+    });
+
     it('does not pretend a rejected sign out succeeded', async () => {
         const client = seededClient();
         const assign = stubLocationAssign();

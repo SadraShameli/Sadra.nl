@@ -10,6 +10,8 @@ import {
     NavigationBlockerProvider,
     useBlockNavigationWhile,
 } from '~/components/NavigationBlocker';
+import { onDiscard } from '~/components/pageVisit';
+import { coverPage, uncoverPage } from '~/lib/auth/pageCover';
 import { routes } from '~/lib/site/routes';
 
 import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
@@ -193,6 +195,34 @@ describe('NavigationBlocker', () => {
             expect(traverse({ type: 'push' }).defaultPrevented).toBe(false);
         });
 
+        it('leave with one answer when two parts of the page are unsaved', async () => {
+            await renderInProvider(
+                mount(),
+                <>
+                    <Editor isUnsaved />
+                    <Editor isUnsaved />
+                </>,
+            );
+            traverse();
+            traverseTo.mockImplementationOnce(() => {
+                expect(traverse().defaultPrevented).toBe(false);
+                return {
+                    committed: Promise.resolve(),
+                    finished: Promise.resolve(),
+                };
+            });
+            answerDialog('Discard');
+            expect(traverseTo).toHaveBeenCalledOnce();
+        });
+
+        it('stay without a question while the page is covered', async () => {
+            await renderInProvider(mount(), <Editor isUnsaved />);
+            coverPage();
+            expect(traverse().defaultPrevented).toBe(true);
+            expect(leaveDialog()).toBeNull();
+            uncoverPage();
+        });
+
         it('change nothing in a browser without the Navigation API', async () => {
             Reflect.deleteProperty(globalThis, 'navigation');
             await renderInProvider(mount(), <Editor isUnsaved />);
@@ -231,8 +261,13 @@ describe('NavigationBlocker', () => {
 
     it('navigates when the user confirms leaving unsaved changes', async () => {
         await renderInProvider(mount(), <Editor isUnsaved />);
+        const discarded = vi.fn<() => void>();
+        const ignoreDiscards = onDiscard(discarded);
         expect(clickLeave()?.defaultPrevented).toBe(true);
+        expect(discarded).not.toHaveBeenCalled();
         answerDialog('Discard');
+        ignoreDiscards();
+        expect(discarded).toHaveBeenCalledOnce();
         expect(router.push).toHaveBeenCalledExactlyOnceWith(
             routes.tradeChecklist.index,
         );
@@ -256,7 +291,9 @@ describe('NavigationBlocker', () => {
         );
         clickLeave();
         answerDialog('Discard');
-        expect(router.push).toHaveBeenCalledExactlyOnceWith('/contact#form');
+        expect(router.push).toHaveBeenCalledExactlyOnceWith(
+            '/contact?from=footer#form',
+        );
         window.history.replaceState(null, '', '/');
     });
 
@@ -278,6 +315,22 @@ describe('NavigationBlocker', () => {
         expect(isUnloadPrevented()).toBe(true);
         await renderInProvider(root, <Editor isUnsaved={false} />);
         expect(isUnloadPrevented()).toBe(false);
+    });
+
+    it('keeps warning while one of two parts is still unsaved', async () => {
+        const root = mount();
+        const draw = (isFirstUnsaved: boolean) =>
+            renderInProvider(
+                root,
+                <>
+                    <Editor isUnsaved={isFirstUnsaved} />
+                    <Editor isUnsaved />
+                    <Editor isUnsaved={false} />
+                </>,
+            );
+        await draw(true);
+        await draw(false);
+        expect(isUnloadPrevented()).toBe(true);
     });
 
     it('stops blocking once the editor unmounts', async () => {

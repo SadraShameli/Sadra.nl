@@ -1,8 +1,25 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import {
+    useEffect,
+    useEffectEvent,
+    useLayoutEffect,
+    useRef,
+    useState,
+    useSyncExternalStore,
+} from 'react';
 
-import { setPageOwner } from './pageOwner';
+import { forgetLastToolQuery } from '~/lib/browserStorage';
+
+import { endedLogin, letGoOfEndedLogin } from './endedLogin';
+import {
+    isSomebodyElseKnown,
+    onOtherTabPerson,
+    rememberPerson,
+} from './lastPerson';
+import { coverPage, uncoverPage } from './pageCover';
+import { contentOwner, type PageOwner, setPageOwner } from './pageOwner';
+import { onRefusedLogin } from './refusedLogin';
 
 const COVER_AFTER_MS = 100;
 const GIVE_UP_AFTER_MS = 5000;
@@ -12,10 +29,26 @@ export interface ShownSession {
     readonly userId: null | string;
 }
 
+export function discardPage(): void {
+    forgetLastToolQuery();
+    window.addEventListener('beforeunload', silence, {
+        capture: true,
+        once: true,
+    });
+    window.location.reload();
+}
+
 export function useSessionCheck(
     { refreshAt, userId }: ShownSession,
-    { isPrivate = false }: { readonly isPrivate?: boolean } = {},
-): void {
+    {
+        isPrivate = false,
+        isUnsaved = false,
+    }: { readonly isPrivate?: boolean; readonly isUnsaved?: boolean } = {},
+): boolean {
+    const [firstUserId] = useState(userId);
+    const owner = isPrivate ? firstUserId : userId;
+    const isPersonal = isPrivate && owner !== null;
+    const hasUnsavedText = useEffectEvent(() => isUnsaved);
     const wasLeft = useRef(false);
     useEffect(
         () => () => {
@@ -24,10 +57,11 @@ export function useSessionCheck(
         [],
     );
     useEffect(() => {
-        setPageOwner(userId);
+        setPageOwner(owner);
         return () => setPageOwner(null);
-    }, [userId]);
-    useEffect(() => {
+    }, [owner]);
+    useLayoutEffect(() => letGoOfEndedLogin, []);
+    useLayoutEffect(() => {
         const lifetime = new AbortController();
         const { signal } = lifetime;
         let isChecking = false;
@@ -36,11 +70,37 @@ export function useSessionCheck(
         let givingUp: number | undefined;
         const uncover = () => {
             window.clearTimeout(cover);
-            if (!isLeaving) document.body.style.removeProperty('visibility');
+            if (!isLeaving && !endedLogin.get()) uncoverPage();
         };
         const release = () => {
             isChecking = false;
             uncover();
+        };
+        const leave = () => {
+            if (isLeaving) return;
+            isLeaving = true;
+            if (!isPersonal) {
+                window.location.reload();
+                return;
+            }
+            window.clearTimeout(cover);
+            coverPage();
+            discardPage();
+        };
+        const settle = (currentUserId: null | string) => {
+            const isKept =
+                isPersonal &&
+                currentUserId === null &&
+                (endedLogin.get() || hasUnsavedText());
+            if (currentUserId === owner) {
+                endedLogin.set(false);
+                release();
+            } else if (isKept) {
+                isChecking = false;
+                window.clearTimeout(cover);
+                coverPage();
+                endedLogin.set(true);
+            } else leave();
         };
         const check = async () => {
             if (isChecking || document.visibilityState !== 'visible') return;
@@ -49,37 +109,54 @@ export function useSessionCheck(
             const currentUserId = await readUserId();
             window.clearTimeout(givingUp);
             if (signal.aborted && isPrivate) return;
-            if (currentUserId === undefined || currentUserId === userId) {
+            if (currentUserId === undefined) {
                 release();
                 return;
             }
-            if (isPrivate) {
-                isLeaving = true;
-                document.body.style.visibility = 'hidden';
-                leaveWithoutAsking();
-            } else uncover();
-            window.location.reload();
+            rememberPerson(currentUserId);
+            settle(currentUserId);
         };
-        const checkNow = () => {
+        const checkOnReturn = () => {
+            if (isPersonal && isSomebodyElseKnown(owner)) coverPage();
             void check();
         };
         const checkEarlierPage = () => {
-            if (isPrivate) {
+            if (isPersonal) {
                 window.clearTimeout(cover);
-                cover = window.setTimeout(() => {
-                    document.body.style.visibility = 'hidden';
-                }, COVER_AFTER_MS);
+                cover = window.setTimeout(coverPage, COVER_AFTER_MS);
             }
-            checkNow();
+            checkOnReturn();
         };
-        const isShownAgain = isPrivate && wasLeft.current;
+        const isOfSomebodyElse = (shownUserId: null | PageOwner) =>
+            isPrivate && (shownUserId ?? owner) !== owner;
+        const isShownAgain = wasLeft.current;
         wasLeft.current = false;
-        if (isShownAgain) checkEarlierPage();
-        else if (refreshAt !== null && Date.now() >= refreshAt) checkNow();
-        document.addEventListener('visibilitychange', checkNow, { signal });
-        if (userId !== null) {
-            window.addEventListener('focus', checkNow, { signal });
+        if (isOfSomebodyElse(userId) || isOfSomebodyElse(contentOwner.get()))
+            leave();
+        else if ((isPrivate && isShownAgain) || userId !== owner)
+            checkEarlierPage();
+        else {
+            if (!isShownAgain) rememberPerson(userId);
+            if (refreshAt !== null && Date.now() >= refreshAt) void check();
+        }
+        const ignoreContent = contentOwner.subscribe((contentUserId) => {
+            if (isOfSomebodyElse(contentUserId)) leave();
+        });
+        document.addEventListener('visibilitychange', checkOnReturn, {
+            signal,
+        });
+        if (owner !== null) {
+            window.addEventListener('focus', checkOnReturn, { signal });
             window.addEventListener('popstate', checkEarlierPage, { signal });
+        }
+        if (isPersonal) {
+            onRefusedLogin(() => {
+                if (!endedLogin.get()) void check();
+            }, signal);
+            onOtherTabPerson(() => {
+                if (endedLogin.get() || isSomebodyElseKnown(owner))
+                    checkOnReturn();
+            }, signal);
         }
         window.addEventListener(
             'pageshow',
@@ -90,18 +167,20 @@ export function useSessionCheck(
         );
         return () => {
             lifetime.abort();
+            ignoreContent();
             window.clearTimeout(givingUp);
             uncover();
         };
-    }, [isPrivate, refreshAt, userId]);
+    }, [isPersonal, isPrivate, owner, refreshAt, userId]);
+    return useSyncExternalStore(subscribeToEnd, hasLoginEnded, hasNotEnded);
 }
 
-function leaveWithoutAsking(): void {
-    window.addEventListener(
-        'beforeunload',
-        (event) => event.stopImmediatePropagation(),
-        { capture: true },
-    );
+function hasLoginEnded(): boolean {
+    return endedLogin.get();
+}
+
+function hasNotEnded(): false {
+    return false;
 }
 
 async function readUserId(): Promise<null | string | undefined> {
@@ -112,4 +191,12 @@ async function readUserId(): Promise<null | string | undefined> {
     } catch {
         return undefined;
     }
+}
+
+function silence(event: Event): void {
+    event.stopImmediatePropagation();
+}
+
+function subscribeToEnd(onChange: () => void): () => void {
+    return endedLogin.subscribe(onChange);
 }

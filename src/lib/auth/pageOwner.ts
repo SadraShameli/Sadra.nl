@@ -1,6 +1,10 @@
+import { LiveValue } from '~/lib/site/scroll/LiveValue';
+
 export const PAGE_OWNER_HEADER = 'x-page-owner';
 
 export type PageOwner = string | undefined;
+
+export const contentOwner = new LiveValue<PageOwner>(undefined);
 
 let shownOwner: PageOwner;
 

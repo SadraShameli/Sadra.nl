@@ -5,7 +5,7 @@ import { useTransition } from 'react';
 import { toast } from 'sonner';
 
 import { useAskBeforeLeavingSite } from '~/components/NavigationBlocker';
-import { forgetLastFigures } from '~/lib/browserStorage';
+import { forgetLastFigures, forgetLastToolQuery } from '~/lib/browserStorage';
 import { documentLocale } from '~/lib/i18n/documentLocale';
 import { localizedPath } from '~/lib/i18n/localePath';
 import { routes } from '~/lib/site/routes';
@@ -27,6 +27,7 @@ export function useSignOut() {
             }
             currentQueryClient.current?.clear();
             forgetLastFigures();
+            forgetLastToolQuery();
             window.location.assign(
                 localizedPath(routes.home, documentLocale()),
             );

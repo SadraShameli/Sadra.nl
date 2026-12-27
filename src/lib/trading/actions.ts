@@ -1,9 +1,10 @@
 'use server';
 
-import { and, eq, sql } from 'drizzle-orm';
+import { and, eq, inArray, sql } from 'drizzle-orm';
 import { refresh } from 'next/cache';
 
 import { type PageOwner, sessionForPage } from '~/lib/auth/pageOwner';
+import { ActionRefusal } from '~/lib/auth/refusedLogin';
 import { getServerSession } from '~/lib/auth/server';
 import { redirect } from '~/lib/i18n/navigation';
 import { requestLocale } from '~/lib/i18n/requestLocale';
@@ -44,15 +45,17 @@ import {
     tradeAssessments,
     tradingPlans,
 } from '~/server/db';
+import { positionById } from '~/server/db/integerById';
 
 const DEFAULT_PLAN_LOCK_PREFIX = 'trading-default-plan:';
 
 export async function cloneTradingPlan(
     input: PlanIdActionInput,
     owner: PageOwner,
-): Promise<void> {
+): Promise<ActionRefusal> {
     const { planId } = planIdActionSchema.parse(input);
-    const userId = await requireUserId(owner);
+    const userId = await readUserId(owner);
+    if (userId === null) return ActionRefusal.LoginEnded;
 
     const [source] = await db
         .select()
@@ -63,12 +66,7 @@ export async function cloneTradingPlan(
         .limit(1);
 
     if (!source) {
-        redirect({
-            href: withQuery(routes.profile.tradingPlans, {
-                error: 'plan_not_found',
-            }),
-            locale: await requestLocale(),
-        });
+        return redirectForMissingPlan();
     }
 
     const text = textIn(await requestLocale(), 'tradeChecklist');
@@ -96,8 +94,9 @@ export async function cloneTradingPlan(
 
 export async function createDefaultTradingPlan(
     owner: PageOwner,
-): Promise<void> {
-    const userId = await requireUserId(owner);
+): Promise<ActionRefusal | undefined> {
+    const userId = await readUserId(owner);
+    if (userId === null) return ActionRefusal.LoginEnded;
     await db.transaction(async (tx) => {
         await tx.execute(
             sql`select pg_advisory_xact_lock(hashtextextended(${`${DEFAULT_PLAN_LOCK_PREFIX}${userId}`}, 0))`,
@@ -116,14 +115,16 @@ export async function createDefaultTradingPlan(
         });
     });
     refresh();
+    return undefined;
 }
 
 export async function createTradingPlan(
     input: CreateTradingPlanInput,
     owner: PageOwner,
-): Promise<void> {
+): Promise<ActionRefusal> {
     const data = tradingPlanCreationSchema.parse(input);
-    const userId = await requireUserId(owner);
+    const userId = await readUserId(owner);
+    if (userId === null) return ActionRefusal.LoginEnded;
 
     const existing = await db
         .select({ id: tradingPlans.id })
@@ -153,20 +154,25 @@ export async function createTradingPlan(
     });
 }
 
-export async function deleteAllAssessments(owner: PageOwner): Promise<void> {
-    const userId = await requireUserId(owner);
+export async function deleteAllAssessments(
+    owner: PageOwner,
+): Promise<ActionRefusal | undefined> {
+    const userId = await readUserId(owner);
+    if (userId === null) return ActionRefusal.LoginEnded;
     await db
         .delete(tradeAssessments)
         .where(eq(tradeAssessments.userId, userId));
     refresh();
+    return undefined;
 }
 
 export async function deleteAssessment(
     input: AssessmentIdActionInput,
     owner: PageOwner,
-): Promise<void> {
+): Promise<ActionRefusal | undefined> {
     const { id } = assessmentIdActionSchema.parse(input);
-    const userId = await requireUserId(owner);
+    const userId = await readUserId(owner);
+    if (userId === null) return ActionRefusal.LoginEnded;
     await db
         .delete(tradeAssessments)
         .where(
@@ -176,14 +182,16 @@ export async function deleteAssessment(
             ),
         );
     refresh();
+    return undefined;
 }
 
 export async function deletePrep(
     input: DeletePrepInput,
     owner: PageOwner,
-): Promise<void> {
+): Promise<ActionRefusal | undefined> {
     const data = prepDeletionSchema.parse(input);
-    const userId = await requireUserId(owner);
+    const userId = await readUserId(owner);
+    if (userId === null) return ActionRefusal.LoginEnded;
     await db
         .delete(dailyPreparations)
         .where(
@@ -193,49 +201,51 @@ export async function deletePrep(
             ),
         );
     refresh();
+    return undefined;
 }
 
 export async function deleteTradingPlan(
     input: PlanIdActionInput,
     owner: PageOwner,
-): Promise<void> {
+): Promise<ActionRefusal> {
     const { planId } = planIdActionSchema.parse(input);
-    const userId = await requireUserId(owner);
+    const userId = await readUserId(owner);
+    if (userId === null) return ActionRefusal.LoginEnded;
 
-    const all = await db
-        .select({ id: tradingPlans.id, isActive: tradingPlans.isActive })
-        .from(tradingPlans)
-        .where(eq(tradingPlans.userId, userId));
+    await db.transaction(async (tx) => {
+        const all = await tx
+            .select({ id: tradingPlans.id, isActive: tradingPlans.isActive })
+            .from(tradingPlans)
+            .where(eq(tradingPlans.userId, userId))
+            .orderBy(tradingPlans.sortOrder, tradingPlans.id)
+            .for('update');
 
-    if (all.length <= 1) {
-        redirect({
-            href: withQuery(routes.profile.tradingPlans, {
-                error: 'plan_last_remaining',
-            }),
-            locale: await requestLocale(),
-        });
-    }
+        if (all.length <= 1) {
+            redirect({
+                href: withQuery(routes.profile.tradingPlans, {
+                    error: 'plan_last_remaining',
+                }),
+                locale: await requestLocale(),
+            });
+        }
 
-    const target = all.find((p) => p.id === planId);
-    if (!target) {
-        redirect({
-            href: withQuery(routes.profile.tradingPlans, {
-                error: 'plan_not_found',
-            }),
-            locale: await requestLocale(),
-        });
-    }
+        const target = all.find((p) => p.id === planId);
+        if (!target) {
+            return redirectForMissingPlan();
+        }
 
-    await db
-        .delete(tradingPlans)
-        .where(
-            and(eq(tradingPlans.id, planId), eq(tradingPlans.userId, userId)),
-        );
+        await tx
+            .delete(tradingPlans)
+            .where(
+                and(
+                    eq(tradingPlans.id, planId),
+                    eq(tradingPlans.userId, userId),
+                ),
+            );
 
-    if (target.isActive) {
         const next = all.find((p) => p.id !== planId);
-        if (next) {
-            await db
+        if (target.isActive && next) {
+            await tx
                 .update(tradingPlans)
                 .set({ isActive: true })
                 .where(
@@ -245,7 +255,7 @@ export async function deleteTradingPlan(
                     ),
                 );
         }
-    }
+    });
 
     redirect({
         href: withQuery(routes.profile.tradingPlans, {
@@ -258,9 +268,10 @@ export async function deleteTradingPlan(
 export async function recordAssessmentOutcome(
     input: RecordAssessmentOutcomeInput,
     owner: PageOwner,
-): Promise<void> {
+): Promise<ActionRefusal | undefined> {
     const data = recordAssessmentOutcomeInputSchema.parse(input);
-    const userId = await requireUserId(owner);
+    const userId = await readUserId(owner);
+    if (userId === null) return ActionRefusal.LoginEnded;
     const updated = await db
         .update(tradeAssessments)
         .set({
@@ -283,36 +294,36 @@ export async function recordAssessmentOutcome(
         throw new Error('Assessment not found or access denied');
     }
     refresh();
+    return undefined;
 }
 
 export async function reorderTradingPlans(
     input: ReorderTradingPlansInput,
     owner: PageOwner,
-): Promise<void> {
+): Promise<ActionRefusal | undefined> {
     const data = reorderTradingPlansInputSchema.parse(input);
-    const userId = await requireUserId(owner);
-    await db.transaction(async (tx) => {
-        for (const [index, id] of data.orderedIds.entries()) {
-            await tx
-                .update(tradingPlans)
-                .set({ sortOrder: index })
-                .where(
-                    and(
-                        eq(tradingPlans.id, id),
-                        eq(tradingPlans.userId, userId),
-                    ),
-                );
-        }
-    });
+    const userId = await readUserId(owner);
+    if (userId === null) return ActionRefusal.LoginEnded;
+    await db
+        .update(tradingPlans)
+        .set({ sortOrder: positionById(tradingPlans.id, data.orderedIds) })
+        .where(
+            and(
+                inArray(tradingPlans.id, data.orderedIds),
+                eq(tradingPlans.userId, userId),
+            ),
+        );
     refresh();
+    return undefined;
 }
 
 export async function saveAssessment(
     input: SaveAssessmentInput,
     owner: PageOwner,
-): Promise<{ id: string }> {
+): Promise<ActionRefusal | { id: string }> {
     const data = saveAssessmentInputSchema.parse(input);
-    const userId = await requireUserId(owner);
+    const userId = await readUserId(owner);
+    if (userId === null) return ActionRefusal.LoginEnded;
     const text = textIn(await requestLocale(), 'tradeChecklist');
     const [row] = await db
         .insert(tradeAssessments)
@@ -335,11 +346,12 @@ export async function saveAssessment(
 export async function savePrep(
     input: SavePrepInput,
     owner: PageOwner,
-): Promise<void> {
+): Promise<ActionRefusal | undefined> {
     const data = savePrepInputSchema.parse(input);
     if (data.date !== dateKey(new Date()))
         throw new Error('Only the preparation of today can be saved');
-    const userId = await requireUserId(owner);
+    const userId = await readUserId(owner);
+    if (userId === null) return ActionRefusal.LoginEnded;
     const completed = PREP_CHECK_KEYS.filter((k) => data.checks[k]).length;
     const score = (completed / PREP_CHECK_KEYS.length) * 100;
     await db
@@ -363,20 +375,22 @@ export async function savePrep(
             target: [dailyPreparations.userId, dailyPreparations.date],
         });
     refresh();
+    return undefined;
 }
 
 export async function setActiveTradingPlan(
     input: PlanIdActionInput,
     owner: PageOwner,
-): Promise<void> {
+): Promise<ActionRefusal | undefined> {
     const { planId } = planIdActionSchema.parse(input);
-    const userId = await requireUserId(owner);
+    const userId = await readUserId(owner);
+    if (userId === null) return ActionRefusal.LoginEnded;
     await db.transaction(async (tx) => {
         await tx
             .update(tradingPlans)
             .set({ isActive: false })
             .where(eq(tradingPlans.userId, userId));
-        await tx
+        const activated = await tx
             .update(tradingPlans)
             .set({ isActive: true })
             .where(
@@ -384,17 +398,21 @@ export async function setActiveTradingPlan(
                     eq(tradingPlans.id, planId),
                     eq(tradingPlans.userId, userId),
                 ),
-            );
+            )
+            .returning({ id: tradingPlans.id });
+        if (activated.length === 0) await redirectForMissingPlan();
     });
     refresh();
+    return undefined;
 }
 
 export async function updateTradingPlan(
     input: UpdateTradingPlanInput,
     owner: PageOwner,
-): Promise<void> {
+): Promise<ActionRefusal> {
     const data = updateTradingPlanInputSchema.parse(input);
-    const userId = await requireUserId(owner);
+    const userId = await readUserId(owner);
+    if (userId === null) return ActionRefusal.LoginEnded;
     const text = textIn(await requestLocale(), 'tradeChecklist');
     const updated = await db
         .update(tradingPlans)
@@ -411,12 +429,7 @@ export async function updateTradingPlan(
         )
         .returning({ id: tradingPlans.id });
     if (updated.length === 0) {
-        redirect({
-            href: withQuery(routes.profile.tradingPlans, {
-                error: 'plan_not_found',
-            }),
-            locale: await requestLocale(),
-        });
+        return redirectForMissingPlan();
     }
     redirect({
         href: withQuery(routes.profile.tradingPlans, {
@@ -427,13 +440,16 @@ export async function updateTradingPlan(
     });
 }
 
-async function requireUserId(owner: PageOwner): Promise<string> {
+async function readUserId(owner: PageOwner): Promise<null | string> {
     const session = sessionForPage(await getServerSession(), owner);
-    if (!session?.user.id) {
-        redirect({
-            href: routes.auth.login,
-            locale: await requestLocale(),
-        });
-    }
-    return session.user.id;
+    return session?.user.id ?? null;
+}
+
+async function redirectForMissingPlan(): Promise<never> {
+    redirect({
+        href: withQuery(routes.profile.tradingPlans, {
+            error: 'plan_not_found',
+        }),
+        locale: await requestLocale(),
+    });
 }

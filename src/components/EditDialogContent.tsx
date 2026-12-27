@@ -10,6 +10,7 @@ import {
     useState,
 } from 'react';
 
+import { useHoldUnsaved } from '~/components/NavigationBlocker';
 import { Button } from '~/components/ui/button';
 import { ConfirmDialog } from '~/components/ui/confirm-dialog';
 import { DialogContent } from '~/components/ui/dialog';
@@ -82,6 +83,7 @@ export function EditDialogContent({
             }}
             onPointerDownOutside={holdClose}
         >
+            <HoldUnsaved isUnsaved={isDirty} />
             <EditDialogContext
                 value={{
                     askToClose: () => {
@@ -109,4 +111,9 @@ export function EditDialogContent({
             />
         </DialogContent>
     );
+}
+
+function HoldUnsaved({ isUnsaved }: { readonly isUnsaved: boolean }) {
+    useHoldUnsaved(isUnsaved);
+    return null;
 }
