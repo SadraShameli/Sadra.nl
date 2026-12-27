@@ -14,6 +14,7 @@ export function keepPresses(readyEvent: string): void {
     let kept: Element | null = null;
     let endsAt: null | number = null;
     let nextTry: ReturnType<typeof setTimeout> | undefined;
+    let unheard: Element | null = null;
 
     const isAnswering = (control: Element): boolean => {
         let hasArrived = false;
@@ -21,11 +22,18 @@ export function keepPresses(readyEvent: string): void {
             hasArrived = true;
         };
         control.addEventListener(HARMLESS, arrive, { capture: true });
-        control.dispatchEvent(new PointerEvent(HARMLESS, { bubbles: true }));
+        control.dispatchEvent(new PointerEvent(HARMLESS));
         control.removeEventListener(HARMLESS, arrive, { capture: true });
         return hasArrived;
     };
+    const isListening = (control: Element): boolean =>
+        endsAt !== null && (performance.now() > endsAt || isAnswering(control));
 
+    const noteUnheard = ({ isTrusted, target }: PointerEvent): void => {
+        if (!isTrusted || !(target instanceof Element)) return;
+        const control = target.closest(WAITS_FOR_CODE);
+        unheard = control !== null && !isListening(control) ? control : null;
+    };
     const keep = (event: MouseEvent): void => {
         const { target } = event;
         if (
@@ -40,11 +48,12 @@ export function keepPresses(readyEvent: string): void {
             return;
         const control = target.closest(WAITS_FOR_CODE);
         if (control === null) return;
-        if (
-            endsAt !== null &&
-            (performance.now() > endsAt || isAnswering(control))
-        )
+        const wasHeard = control !== unheard;
+        unheard = null;
+        if (wasHeard && isListening(control)) {
+            kept = null;
             return;
+        }
         event.preventDefault();
         event.stopImmediatePropagation();
         kept = control;
@@ -91,6 +100,10 @@ export function keepPresses(readyEvent: string): void {
             keeping.abort();
     };
 
+    window.addEventListener('pointerdown', noteUnheard, {
+        capture: true,
+        signal,
+    });
     window.addEventListener('click', keep, { capture: true, signal });
     window.addEventListener('error', giveUp, { capture: true, signal });
     document.addEventListener(readyEvent, release, { once: true });

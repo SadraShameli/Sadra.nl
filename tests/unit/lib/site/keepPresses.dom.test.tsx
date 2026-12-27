@@ -100,23 +100,23 @@ it('keeps presses when a script of somebody else fails', () => {
 });
 
 describe('on a part that gets its code later than the page', () => {
-    let hasCode = false;
+    let hasCode = (_: EventTarget | null) => false;
     const holding = new AbortController();
 
     beforeEach(() => {
-        hasCode = false;
+        hasCode = () => false;
         vi.useFakeTimers();
         document.addEventListener(
             'pointercancel',
             (event) => {
-                if (!hasCode) event.stopPropagation();
+                if (!hasCode(event.target)) event.stopPropagation();
             },
             { capture: true, signal: holding.signal },
         );
     });
 
     afterEach(() => {
-        hasCode = true;
+        hasCode = () => true;
         vi.useRealTimers();
     });
 
@@ -132,11 +132,37 @@ describe('on a part that gets its code later than the page', () => {
         vi.advanceTimersByTime(2000);
         expect(pressed).not.toHaveBeenCalled();
 
-        hasCode = true;
+        hasCode = () => true;
         vi.advanceTimersByTime(100);
         expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
 
         expect(press('#other').defaultPrevented).toBe(false);
+    });
+
+    it('does a press in whole when the code came while the button was down', () => {
+        becomeReady();
+        const menu = document.querySelector('#menu');
+        const down = new PointerEvent('pointerdown', { bubbles: true });
+        Object.defineProperty(down, 'isTrusted', { value: true });
+        menu?.dispatchEvent(down);
+        const opened = vi.fn();
+        menu?.addEventListener('pointerdown', opened);
+        hasCode = () => true;
+
+        press('#menu');
+        expect(opened).toHaveBeenCalledOnce();
+        expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
+    });
+
+    it('does nothing after what the person opened meanwhile', () => {
+        const other = document.querySelector('#other');
+        hasCode = (target) => target === other;
+        becomeReady();
+        press('#menu');
+        press('#other');
+        hasCode = () => true;
+        vi.advanceTimersByTime(100);
+        expect(pressed).toHaveBeenCalledExactlyOnceWith('other');
     });
 
     it('lets presses through when that part never gets its code', () => {
@@ -153,7 +179,7 @@ describe('on a part that gets its code later than the page', () => {
         press('#menu');
         becomeReady();
         document.querySelector('#menu')?.remove();
-        hasCode = true;
+        hasCode = () => true;
         vi.advanceTimersByTime(100);
         expect(vi.getTimerCount()).toBe(0);
         expect(pressed).not.toHaveBeenCalled();
