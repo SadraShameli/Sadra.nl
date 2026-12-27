@@ -7,6 +7,7 @@ import type { GlobalErrorScreenProperties } from '~/components/GlobalErrorScreen
 import type { SectionErrorProperties } from '~/components/SectionError';
 
 import { AnimatedPageTitle } from '~/components/AnimatedPageTitle';
+import { PressesReady } from '~/components/PressesReady';
 import { Button } from '~/components/ui/button';
 import { useReportedError } from '~/components/useReportedError';
 import { geist, geistMono } from '~/fonts';
@@ -51,6 +52,7 @@ export default function GlobalError({ error, retry }: SectionErrorProperties) {
                 <Suspense fallback={null}>
                     <GlobalErrorScreen locale={locale} retry={retry} />
                 </Suspense>
+                <PressesReady />
             </body>
         </html>
     );
