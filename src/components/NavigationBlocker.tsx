@@ -78,7 +78,7 @@ export function BlockableLink({
                     return;
                 }
                 onNavigate?.(event);
-                if (isOtherPage(targetOf(href))) pageLeave.set(true);
+                pageLeave.set(isOtherPage(targetOf(href)));
             }}
         />
     );

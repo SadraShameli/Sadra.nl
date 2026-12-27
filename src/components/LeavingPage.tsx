@@ -18,6 +18,15 @@ export function LeavingPage() {
     useEffect(() => pageLeave.set(false), [place]);
 
     useEffect(() => {
+        if (!('navigation' in window)) return;
+        const { navigation } = window;
+        const arrive = () => pageLeave.set(false);
+        navigation.addEventListener('currententrychange', arrive);
+        return () =>
+            navigation.removeEventListener('currententrychange', arrive);
+    }, []);
+
+    useEffect(() => {
         if (!isLeaving) return;
         const { dataset } = document.documentElement;
         dataset.leaving = '';
