@@ -28,12 +28,16 @@ vi.mock('next/navigation', () => ({
     usePathname: () => '/nowhere',
     useRouter: () => ({ push: vi.fn() }),
 }));
+vi.mock('~/lib/i18n/requireKnownLocale', () => ({
+    requireKnownLocale: () => Promise.resolve(),
+}));
 vi.mock('~/lib/auth/server', () => ({
     getServerSession: () => Promise.resolve(null),
     SESSION_UPDATE_INTERVAL_SECONDS: 60,
 }));
 
-const { default: NotFound } = await import('~/app/[locale]/not-found');
+const { default: AppLayout } = await import('~/app/[locale]/(app)/layout');
+const { default: NotFound } = await import('~/app/[locale]/(app)/not-found');
 
 beforeEach(() => {
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
@@ -62,7 +66,10 @@ it.each([
     async ({ account, home, locale, title }) => {
         visitor.locale = locale;
         const onError = vi.fn<(error: unknown) => void>();
-        const page = await NotFound();
+        const page = await AppLayout({
+            children: await NotFound(),
+            params: Promise.resolve({ locale }),
+        });
         const { prelude } = await act(() =>
             prerender(withPageMessages(locale, [], page), { onError }),
         );

@@ -1,26 +1,22 @@
-import { SiteChrome } from '~/app/[locale]/(app)/_components/SiteChrome';
-import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
-import { Compass } from '~/components/objects';
-import { StatusCode, StatusScreen } from '~/components/StatusScreen';
+import { Button } from '~/components/ui/button';
+import { Link } from '~/lib/i18n/navigation';
 import { serverText } from '~/lib/i18n/serverText';
+import { routes } from '~/lib/site/routes';
 
 export { notFoundMetadata as generateMetadata } from '~/lib/site/notFoundMetadata';
 
-export default async function NotFound() {
+export default async function UnknownAddress() {
     const { t } = await serverText('site.notFound');
+    const actions = await serverText('common.actions');
     return (
-        <NavigationBlockerProvider>
-            <SiteChrome>
-                <StatusScreen
-                    code={StatusCode.NotFound}
-                    heading={{
-                        before: t('heading.before'),
-                        emphasis: t('heading.emphasis'),
-                    }}
-                    lead={t('lead')}
-                    object={<Compass />}
-                />
-            </SiteChrome>
-        </NavigationBlockerProvider>
+        <main className="flex flex-1 flex-col items-center justify-center gap-6 px-4 text-center">
+            <h1 className="m-0 type-display-page text-ink">
+                {t('heading.before')} <em>{t('heading.emphasis')}</em>
+            </h1>
+            <p className="m-0 text-ink-soft">{t('lead')}</p>
+            <Button asChild>
+                <Link href={routes.home}>{actions.t('backToHome')}</Link>
+            </Button>
+        </main>
     );
 }
