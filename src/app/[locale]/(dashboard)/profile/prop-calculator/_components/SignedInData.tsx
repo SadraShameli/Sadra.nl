@@ -20,7 +20,7 @@ export function SignedInData(properties: SignedInDataProperties) {
 
 async function LoadedSignedInData({ load }: SignedInDataProperties) {
     const current = await getServerSession();
-    if (current === null) return null;
+    if (current === null) return <SessionHydrator session={null} />;
     const hydrator = (
         <SessionHydrator session={{ user: { id: current.user.id } }} />
     );

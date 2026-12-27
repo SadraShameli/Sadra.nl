@@ -46,10 +46,10 @@ describe('the session handed to the calculator in the page itself', () => {
         expect(load).toHaveBeenCalledOnce();
     });
 
-    it('reads and hands over nothing for a visitor without a session', async () => {
+    it('reads nothing for a visitor and says that there is no session', async () => {
         readSession.mockResolvedValue(null);
         const load = vi.fn(() => Promise.resolve());
-        expect(await markup(load)).toBe('');
+        expect(await markup(load)).toBe('null');
         expect(load).not.toHaveBeenCalled();
     });
 });
