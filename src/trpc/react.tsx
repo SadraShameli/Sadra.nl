@@ -2,7 +2,7 @@
 
 import type { inferRouterInputs, inferRouterOutputs } from '@trpc/server';
 
-import { type QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import {
     createTRPCClient,
     httpBatchStreamLink,
@@ -25,16 +25,14 @@ import { LOCALE_HEADER } from '~/lib/i18n/localeHeader';
 import { apiRoutes } from '~/lib/site/routes';
 import { getPublicSiteOrigin } from '~/lib/site/url';
 
+import { currentQueryClient } from './currentQueryClient';
 import { createQueryClient } from './query-client';
 import { unreachableLink } from './unreachableLink';
 
-const clientQueryClientSingleton: { current: QueryClient | undefined } = {
-    current: undefined,
-};
 const getQueryClient = () => {
     return typeof window === 'undefined'
         ? createQueryClient()
-        : (clientQueryClientSingleton.current ??= createQueryClient());
+        : (currentQueryClient.current ??= createQueryClient());
 };
 
 export const { TRPCProvider, useTRPC } = createTRPCContext<AppRouter>();

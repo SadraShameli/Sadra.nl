@@ -1,6 +1,5 @@
 'use client';
 
-import { useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';
 import { toast } from 'sonner';
@@ -8,10 +7,10 @@ import { toast } from 'sonner';
 import { useAskBeforeLeavingSite } from '~/components/NavigationBlocker';
 import { forgetLastFigures } from '~/lib/browserStorage';
 import { routes } from '~/lib/site/routes';
+import { currentQueryClient } from '~/trpc/currentQueryClient';
 
 export function useSignOut() {
     const t = useTranslations('navigation.account');
-    const queryClient = useQueryClient();
     const [isPending, startTransition] = useTransition();
     const { ask, stay } = useAskBeforeLeavingSite();
     const leave = () =>
@@ -23,7 +22,7 @@ export function useSignOut() {
                 toast.error(t('signOutFailed'));
                 return;
             }
-            queryClient.clear();
+            currentQueryClient.current?.clear();
             forgetLastFigures();
             window.location.assign(routes.home);
         });

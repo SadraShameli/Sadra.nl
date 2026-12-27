@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClient } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -9,7 +9,9 @@ import {
 } from '~/components/NavigationBlocker';
 import { useSignOut } from '~/lib/auth/useSignOut';
 import { routes } from '~/lib/site/routes';
+import { currentQueryClient } from '~/trpc/currentQueryClient';
 
+import { lazyPartsLoaded } from '../../../stubs/lazyParts';
 import { stubLocationAssign } from '../../app/stubLocationAssign';
 
 interface Mounted {
@@ -85,21 +87,21 @@ async function renderWith(
     client: QueryClient,
     isUnsaved = false,
 ): Promise<void> {
+    currentQueryClient.current = client;
     const container = document.createElement('div');
     document.body.append(container);
     const root = createRoot(container);
     mounted.push({ container, root });
     await act(async () => {
         root.render(
-            <QueryClientProvider client={client}>
-                <NavigationBlockerProvider>
-                    <SignOutButton />
-                    <Editor isUnsaved={isUnsaved} />
-                </NavigationBlockerProvider>
-            </QueryClientProvider>,
+            <NavigationBlockerProvider>
+                <SignOutButton />
+                <Editor isUnsaved={isUnsaved} />
+            </NavigationBlockerProvider>,
         );
         await settle();
     });
+    await lazyPartsLoaded();
 }
 
 function seededClient(): QueryClient {
