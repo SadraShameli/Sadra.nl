@@ -1137,14 +1137,14 @@ export const accountingRouter = createTRPCRouter({
                 return {
                     items: runs.map((r) => ({
                         accountingCredentialId: r.accountingCredentialId,
-                        bookingsCount: r.bookings.length,
+                        bookingsCount: r.amounts.length,
                         createdAt: r.createdAt,
                         id: r.id,
                         isInterrupted: isInterruptedRun(r),
                         isUnconfirmed: isUnconfirmedRun(r),
                         startDate: r.startDate,
                         status: r.status,
-                        totals: bookingTotals(r.bookings),
+                        totals: bookingTotals(r.amounts),
                         unknownsCount: r.summary?.unknownsCount ?? null,
                     })),
                     totalCount,

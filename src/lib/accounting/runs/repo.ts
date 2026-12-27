@@ -65,6 +65,16 @@ const MONEY_IN = moneyOf(sql`entry.element ->> 'direction' = 'IN'`);
 
 const MONEY_OUT = moneyOf(sql`entry.element ->> 'direction' <> 'IN'`);
 
+const BOOKED_AMOUNTS = sql<
+    BookedAmount[]
+>`(select coalesce(jsonb_agg(jsonb_build_object('amountEur', entry.element -> 'amountEur', 'direction', entry.element -> 'direction') order by entry.position), '[]'::jsonb) from jsonb_array_elements(${accountingRun.bookings}) with ordinality as entry(element, position))`.as(
+    'amounts',
+);
+
+const HAS_UNCERTAIN_BOOKING = sql<boolean>`exists (select 1 from jsonb_each(${accountingRun.outcomes}) as outcome(txn, value) where outcome.value -> 'mayBePosted' = 'true'::jsonb)`.as(
+    'has_uncertain_booking',
+);
+
 const RUN_SORT_EXPRESSIONS: Record<RunSortKey, SQLWrapper> = {
     accountingCredentialId: sql`(select ${accountingCredential.label} from ${accountingCredential} where ${accountingCredential.id} = ${accountingRun.accountingCredentialId})`,
     bookingsCount: sql`jsonb_array_length(${accountingRun.bookings})`,
@@ -91,6 +101,22 @@ export interface AccountingRun {
     updatedAt: Date;
     userId: UserId;
 }
+
+export interface AccountingRunListing extends Pick<
+    AccountingRun,
+    | 'accountingCredentialId'
+    | 'createdAt'
+    | 'id'
+    | 'startDate'
+    | 'status'
+    | 'summary'
+    | 'updatedAt'
+> {
+    readonly amounts: BookedAmount[];
+    readonly hasUncertainBooking: boolean;
+}
+
+export type BookedAmount = Pick<Booking, 'amountEur' | 'direction'>;
 
 export interface CreateRunInput {
     accountingCredentialId: string | undefined;
@@ -247,10 +273,20 @@ export class AccountingRunRepo {
     async list(
         userId: UserId,
         options: RunListOptions = {},
-    ): Promise<AccountingRun[]> {
+    ): Promise<AccountingRunListing[]> {
         const orderBy = options.sortDir === 'asc' ? asc : desc;
         const rows = await db
-            .select()
+            .select({
+                accountingCredentialId: accountingRun.accountingCredentialId,
+                amounts: BOOKED_AMOUNTS,
+                createdAt: accountingRun.createdAt,
+                hasUncertainBooking: HAS_UNCERTAIN_BOOKING,
+                id: accountingRun.id,
+                startDate: accountingRun.startDate,
+                status: accountingRun.status,
+                summary: accountingRun.summary,
+                updatedAt: accountingRun.updatedAt,
+            })
             .from(accountingRun)
             .where(runListCondition(userId, options))
             .orderBy(
@@ -258,7 +294,15 @@ export class AccountingRunRepo {
             )
             .limit(options.limit ?? 20)
             .offset(options.offset ?? 0);
-        return rows.map(toAccountingRun);
+        return rows.map((row) => ({
+            ...row,
+            accountingCredentialId:
+                row.accountingCredentialId === null
+                    ? null
+                    : CredentialId(row.accountingCredentialId),
+            id: RunId(row.id),
+            summary: readRunSummary(row.summary),
+        }));
     }
 
     async postedBefore({
