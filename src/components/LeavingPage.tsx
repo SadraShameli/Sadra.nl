@@ -20,7 +20,7 @@ export function LeavingPage() {
     useEffect(() => {
         if (!('navigation' in window)) return;
         const { navigation } = window;
-        const arrive = () => pageLeave.set(false);
+        const arrive = () => queueMicrotask(() => pageLeave.set(false));
         navigation.addEventListener('currententrychange', arrive);
         return () =>
             navigation.removeEventListener('currententrychange', arrive);
