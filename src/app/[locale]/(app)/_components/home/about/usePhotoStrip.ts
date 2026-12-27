@@ -1,16 +1,13 @@
 'use client';
 
-import {
-    animate,
-    useMotionValue,
-    useMotionValueEvent,
-    useScroll,
-    useSpring,
-} from 'framer-motion';
-import { type RefObject, useCallback, useEffect, useRef } from 'react';
+import { type RefObject, useEffect } from 'react';
 
 import { useIsReducedMotion } from '~/components/useIsReducedMotion';
 import { photoDrift } from '~/lib/site/photoDrift';
+import { coast } from '~/lib/site/scroll/coast';
+import { DragSpeed } from '~/lib/site/scroll/DragSpeed';
+import { PAGE_SCROLL } from '~/lib/site/scroll/PageScroll';
+import { Spring } from '~/lib/site/scroll/Spring';
 import { TurningScroll } from '~/lib/site/TurningScroll';
 
 import {
@@ -19,9 +16,18 @@ import {
     type PlacedPhoto,
 } from './followScroll';
 
-const GLIDE = { damping: 20, restDelta: 0.05, stiffness: 100 };
-const THROW_TIME_MS = 420;
-const THROW_POWER = 0.5;
+interface PinnedView {
+    readonly settle: number;
+    readonly shift: number;
+}
+
+const GLIDE = {
+    damping: 20,
+    mass: 1,
+    restDelta: 0.05,
+    restSpeed: 2,
+    stiffness: 100,
+};
 const THROW_STOPPERS = ['keydown', 'pointerdown', 'wheel'] as const;
 
 export function usePhotoStrip(
@@ -30,80 +36,79 @@ export function usePhotoStrip(
     row: RefObject<HTMLElement | null>,
 ): void {
     const isStill = useIsReducedMotion();
-    const { scrollY } = useScroll();
-    const placed = useRef<null | readonly PlacedPhoto[]>(null);
-    const hand = useMotionValue(0);
-    const glide = useSpring(0, GLIDE);
 
-    const slide = useCallback(
-        (shift: number) => {
-            const strip = row.current;
-            if (strip === null || placed.current === null) return;
+    useEffect(() => {
+        const [section, pinned, strip] = [
+            track.current,
+            view.current,
+            row.current,
+        ];
+        if (section === null || pinned === null || strip === null) return;
+        let placed: null | readonly PlacedPhoto[] = null;
+        let stopFollowing: (() => void) | null = null;
+
+        const slide = (shift: number) => {
+            if (placed === null) return;
             const width = document.documentElement.clientWidth;
             strip.style.transform = `translate3d(${(-shift).toFixed(2)}px, 0, 0)`;
-            for (const { center, photo } of placed.current)
+            for (const { center, photo } of placed)
                 photo.style.setProperty(
                     '--photo-drift',
                     `${photoDrift(center - shift, width).toFixed(3)}%`,
                 );
-        },
-        [row],
-    );
+        };
+        const glide = new Spring(0, GLIDE, slide);
 
-    const follow = useCallback((): null | number => {
-        const [section, pinned] = [track.current, view.current];
-        if (
-            section === null ||
-            pinned === null ||
-            placed.current === null ||
-            canFollowScroll()
-        )
-            return null;
-        const { bottom, top } = section.getBoundingClientRect();
-        const reach = window.innerHeight;
-        if (top > reach * 2 || bottom < -reach) return null;
-        const height = pinned.offsetHeight;
-        const turn = new TurningScroll(section.offsetHeight - height, height);
-        pinned.style.transform = `translate3d(0, ${turn.settle(-top).toFixed(2)}px, 0)`;
-        return turn.sideways(-top);
-    }, [track, view]);
+        const pin = (): null | PinnedView => {
+            if (placed === null || canFollowScroll()) return null;
+            const { bottom, top } = section.getBoundingClientRect();
+            const reach = window.innerHeight;
+            if (top > reach * 2 || bottom < -reach) return null;
+            const height = pinned.offsetHeight;
+            const turn = new TurningScroll(
+                section.offsetHeight - height,
+                height,
+            );
+            return { settle: turn.settle(-top), shift: turn.sideways(-top) };
+        };
+        const settle = (settled: PinnedView) => {
+            pinned.style.transform = `translate3d(0, ${settled.settle.toFixed(2)}px, 0)`;
+        };
+        const stopScrolling = PAGE_SCROLL.follow(() => {
+            const next = pin();
+            return () => {
+                if (next === null) return;
+                settle(next);
+                glide.aim(next.shift);
+            };
+        });
 
-    useMotionValueEvent(glide, 'change', slide);
-    useMotionValueEvent(scrollY, 'change', () => {
-        const shift = follow();
-        if (shift !== null) glide.set(shift);
-    });
-
-    useEffect(() => {
-        const strip = row.current;
-        if (strip === null) return;
-        let stopFollowing: (() => void) | null = null;
         const measure = () => {
             stopFollowing?.();
             stopFollowing = null;
             if (isStill || !isPinned(strip)) {
-                placed.current = null;
-                view.current?.style.removeProperty('transform');
+                placed = null;
+                pinned.style.removeProperty('transform');
                 release(strip);
                 return;
             }
-            placed.current = photos(strip).map((photo) => ({
+            placed = photos(strip).map((photo) => ({
                 center: photo.offsetLeft + photo.offsetWidth / 2,
                 photo,
             }));
-            const [section, pinned] = [track.current, view.current];
-            if (section !== null && pinned !== null && canFollowScroll()) {
+            if (canFollowScroll()) {
                 stopFollowing = followScroll({
-                    photos: placed.current,
+                    photos: placed,
                     pinned,
                     section,
                     strip,
                 });
                 return;
             }
-            const shift = follow() ?? glide.get();
-            glide.jump(shift);
-            slide(shift);
+            const next = pin();
+            if (next !== null) settle(next);
+            glide.jump(next?.shift ?? glide.get());
+            slide(glide.get());
         };
         const resize = new ResizeObserver(measure);
         resize.observe(strip);
@@ -111,10 +116,11 @@ export function usePhotoStrip(
         const listening = new AbortController();
         const { signal } = listening;
         let isHeld = false;
-        let coast: null | ReturnType<typeof animate> = null;
+        const hand = new DragSpeed();
+        let stopThrow: (() => void) | null = null;
         const stopCoasting = () => {
-            coast?.stop();
-            coast = null;
+            stopThrow?.();
+            stopThrow = null;
         };
         for (const type of THROW_STOPPERS)
             window.addEventListener(type, stopCoasting, {
@@ -126,9 +132,9 @@ export function usePhotoStrip(
         strip.addEventListener(
             'pointerdown',
             (event) => {
-                if (event.button !== 0 || placed.current === null) return;
+                if (placed === null || event.button !== 0) return;
                 isHeld = true;
-                hand.jump(event.clientX);
+                hand.start(event.clientX, event.timeStamp);
                 strip.setPointerCapture(event.pointerId);
             },
             { signal },
@@ -137,19 +143,16 @@ export function usePhotoStrip(
             'pointermove',
             (event) => {
                 if (!isHeld) return;
-                scrollPage(hand.get() - event.clientX);
-                hand.set(event.clientX);
+                scrollPage(-hand.move(event.clientX, event.timeStamp));
             },
             { signal },
         );
         strip.addEventListener(
             'pointerup',
-            () => {
+            ({ timeStamp }) => {
                 if (!isHeld) return;
                 isHeld = false;
-                const section = track.current;
-                if (section !== null)
-                    coast = throwPage(section, -hand.getVelocity());
+                stopThrow = throwPage(section, -hand.speedAt(timeStamp));
             },
             { signal },
         );
@@ -165,7 +168,7 @@ export function usePhotoStrip(
             (event) => {
                 const isSideways =
                     Math.abs(event.deltaX) > Math.abs(event.deltaY);
-                if (!isSideways || placed.current === null) return;
+                if (!isSideways || placed === null) return;
                 event.preventDefault();
                 event.stopPropagation();
                 scrollPage(event.deltaX);
@@ -174,11 +177,13 @@ export function usePhotoStrip(
         );
         return () => {
             resize.disconnect();
+            stopScrolling();
             stopFollowing?.();
+            glide.stop();
             stopCoasting();
             listening.abort();
         };
-    }, [follow, glide, hand, isStill, row, slide, track, view]);
+    }, [isStill, row, track, view]);
 }
 
 function isPinned(strip: HTMLElement): boolean {
@@ -199,23 +204,15 @@ function scrollPage(distance: number): void {
     window.scrollBy({ behavior: 'instant', top: distance });
 }
 
-function throwPage(
-    section: HTMLElement,
-    velocity: number,
-): null | ReturnType<typeof animate> {
-    if (velocity === 0) return null;
+function throwPage(section: HTMLElement, speed: number): (() => void) | null {
+    if (speed === 0) return null;
     const start = window.scrollY + section.getBoundingClientRect().top;
     const end = start + section.offsetHeight - window.innerHeight;
-    const [highest, lowest] = [
-        Math.min(start, window.scrollY),
-        Math.max(end, window.scrollY),
-    ];
-    return animate(window.scrollY, [window.scrollY], {
-        modifyTarget: (target) => Math.min(lowest, Math.max(highest, target)),
-        onUpdate: (top) => window.scrollTo({ behavior: 'instant', top }),
-        power: THROW_POWER,
-        timeConstant: THROW_TIME_MS,
-        type: 'inertia',
-        velocity,
+    return coast({
+        from: window.scrollY,
+        highest: Math.min(start, window.scrollY),
+        lowest: Math.max(end, window.scrollY),
+        move: (top) => window.scrollTo({ behavior: 'instant', top }),
+        speed,
     });
 }

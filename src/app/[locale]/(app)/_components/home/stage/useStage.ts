@@ -1,9 +1,8 @@
 'use client';
 
-import type { MotionValue } from 'framer-motion';
-
 import { type RefObject, useEffect, useState } from 'react';
 
+import type { LiveValue } from '~/lib/site/scroll/LiveValue';
 import type { StageRecipe } from '~/lib/site/stage/StageRecipe';
 
 import { useIsReducedMotion } from '~/components/useIsReducedMotion';
@@ -61,7 +60,7 @@ export function drawnInBackground(
 export function useStage(
     canvasReference: RefObject<HTMLCanvasElement | null>,
     load: StageLoader,
-    progress: MotionValue<number>,
+    progress: LiveValue<number>,
 ): StageView {
     const isReducedMotion = useIsReducedMotion();
     const [status, setStatus] = useState(StageStatus.Loading);
@@ -160,7 +159,7 @@ export function useStage(
 function connect(
     canvas: HTMLCanvasElement,
     stage: Stage,
-    progress: MotionValue<number>,
+    progress: LiveValue<number>,
     paintedMode: ColorMode,
 ): (() => void)[] {
     let isInView = false;
@@ -207,7 +206,7 @@ function connect(
     theme.observe(document.documentElement, { attributeFilter: ['class'] });
 
     stage.setProgress(progress.get());
-    const stopProgress = progress.on('change', (value) =>
+    const stopProgress = progress.subscribe((value) =>
         stage.setProgress(value),
     );
 
