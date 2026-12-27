@@ -16,8 +16,7 @@ import type {
     storedAccountMessages,
     violationSourceMessages,
 } from '~/lib/i18n/messages/en/propAccounts/core';
-
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchBankrollTransferKindMessages: Translated<
     typeof bankrollTransferKindMessages

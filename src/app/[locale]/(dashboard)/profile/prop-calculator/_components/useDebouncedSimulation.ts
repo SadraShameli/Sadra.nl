@@ -1,8 +1,9 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 
+import type { ComputationId, ComputationResultMap } from './ComputationId';
+
 import { ComputationCache, initialFor } from './computationCache';
 import { useIsComputationHeld } from './ComputationHold';
-import { type ComputationId, type ComputationResultMap } from './ComputationId';
 import { describeSimulationFailure } from './simulationFailure';
 
 export interface DebouncedComputation<T> {

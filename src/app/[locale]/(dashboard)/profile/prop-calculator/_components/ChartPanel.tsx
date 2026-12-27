@@ -2,11 +2,12 @@
 
 import { lazy, type ReactNode } from 'react';
 
+import type { SimOutputs } from '~/lib/prop-calculator';
+
 import { PendingSentence } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/PendingSentence';
 import { ChartSize } from '~/components/ChartSkeleton';
 import { NearViewport } from '~/components/NearViewport';
 import { useText } from '~/lib/i18n/useText';
-import { type SimOutputs } from '~/lib/prop-calculator';
 import { ToolSectionId } from '~/lib/site/toolSectionIds';
 
 import { PlotPlaceholder } from './charts/PlotPlaceholder';

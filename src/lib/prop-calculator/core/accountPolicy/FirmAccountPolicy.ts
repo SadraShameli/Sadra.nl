@@ -1,9 +1,11 @@
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
+import type { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
+
 import { lifetimePayoutCountLimit } from '~/lib/prop-calculator/core/PayoutGate';
-import { type Plan } from '~/lib/prop-calculator/core/Plan';
-import { type TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
+
+import type { ConductPattern } from './ConductPattern';
 
 import { type AccountCapPolicy, PER_PLAN_CAP_POLICY } from './AccountCapPolicy';
-import { type ConductPattern } from './ConductPattern';
 import { PolicyVerification } from './FirmPolicySource';
 import {
     type InactivityPolicy,

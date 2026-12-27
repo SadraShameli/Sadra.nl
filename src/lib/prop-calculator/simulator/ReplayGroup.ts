@@ -6,8 +6,9 @@ import {
     percentile,
 } from '~/lib/prop-calculator/stats';
 
+import type { ReplaySimInputs, SimOutputs } from './types';
+
 import { simulate } from './engine';
-import { type ReplaySimInputs, type SimOutputs } from './types';
 
 export interface ReplayGroupMember {
     readonly out: SimOutputs;

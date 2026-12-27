@@ -1,6 +1,8 @@
 import { type ArgsDef, defineCommand } from 'citty';
 import { z } from 'zod';
 
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
+
 import { ACCOUNTS_TEXT } from '~/cli/commands/prop/accountsText';
 import {
     ENGINE_TEXT,
@@ -177,7 +179,6 @@ import {
     liveTransferNoteSchema,
     liveTransferNoteText,
 } from '~/lib/prop-calculator/simulator';
-import { type UncertainValue } from '~/lib/prop-calculator/stats';
 
 import {
     type AdviseDpArguments,

@@ -1,3 +1,5 @@
+import type { CvInput } from '~/lib/schemas/resume';
+
 import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { readPageName } from '~/app/[locale]/(dashboard)/_components/readPageName';
 import { resumeEditorFormat } from '~/app/[locale]/(dashboard)/profile/resume/_components/resumeEditorFormat';
@@ -5,7 +7,6 @@ import { DashboardPage } from '~/components/dashboard';
 import { PendingPage } from '~/components/PendingPage';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { serverText } from '~/lib/i18n/serverText';
-import { type CvInput } from '~/lib/schemas/resume';
 import { routes } from '~/lib/site/routes';
 
 import { CvEditor } from './CvEditor';

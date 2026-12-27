@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from 'react';
 
+import type { SimInputs, SimOutputs } from '~/lib/prop-calculator';
+
 import { packInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/simulationInputs';
-import { type SimInputs, type SimOutputs } from '~/lib/prop-calculator';
 import { simInputsSizingIssue } from '~/lib/prop-calculator/simulator';
 
-import { type ComputationCache } from './computationCache';
+import type { ComputationCache } from './computationCache';
+
 import { ComputationId } from './ComputationId';
 import { runSimulation } from './runSimulation';
 import { simInputsCacheKey } from './simInputsCacheKey';

@@ -2,6 +2,8 @@ import { act, type ReactNode, StrictMode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { AccountListAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
+
 import { ComputationCache } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/computationCache';
 import { ComputationId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationId';
 import { ComputationCacheContext } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useDebouncedSimulation';
@@ -16,7 +18,6 @@ import {
     overviewRequestsKey,
     ValueChainStepOutcomeKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
-import { type AccountListAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import {
     overviewSectionHref,
     OverviewSectionId,

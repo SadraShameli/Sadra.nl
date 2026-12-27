@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { type RouteSubnavItem } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
+import type { RouteSubnavItem } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
+
 import { subnavHref } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import { withPageStateBlobsOnly } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/pageQuery';
 import {

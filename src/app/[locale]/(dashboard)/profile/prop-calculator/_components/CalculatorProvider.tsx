@@ -19,6 +19,8 @@ import {
 } from '~/lib/prop-calculator';
 import { useTRPC } from '~/trpc/react';
 
+import type { UnreadLinkField } from './unreadLinkFields';
+
 import {
     buildDefaultLabScenarios,
     defaultCalculatorState,
@@ -31,7 +33,6 @@ import {
     type LadderSlotEvent,
 } from './ladderResultSlot';
 import { type CalculatorState, ChartType } from './types';
-import { type UnreadLinkField } from './unreadLinkFields';
 import { encodeState, type EncodeStateOptions } from './urlState';
 import { type BaseSimulationRun, useBaseSimulation } from './useBaseSimulation';
 import {

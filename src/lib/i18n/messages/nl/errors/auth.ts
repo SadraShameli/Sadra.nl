@@ -1,5 +1,5 @@
-import { type authErrorMessages } from '~/lib/i18n/messages/en/errors/auth';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { authErrorMessages } from '~/lib/i18n/messages/en/errors/auth';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchAuthErrorMessages: Translated<typeof authErrorMessages> = {
     codeIncomplete: 'Vul alle {digits, number} cijfers in',

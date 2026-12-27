@@ -1,6 +1,6 @@
-import { type InstrumentSpec } from '~/lib/prop-calculator';
+import type { InstrumentSpec } from '~/lib/prop-calculator';
 
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 
 export function instrumentPointValueLabel(
     { format, t }: ToolsText,

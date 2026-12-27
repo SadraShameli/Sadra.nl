@@ -2,6 +2,13 @@
 
 import { useMemo } from 'react';
 
+import type {
+    FundedSweepRequest,
+    FundedSweepResult,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/fundedSweepWorkerMessages';
+import type { FullTextContext } from '~/lib/i18n/Translator';
+import type { SimInputs } from '~/lib/prop-calculator/simulator';
+
 import { useCalculatorInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
 import { FundedColumn } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/fundedOptimizer/FundedColumn';
 import {
@@ -22,10 +29,6 @@ import { ToolId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_comp
 import { ToolPageHeading } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPageHeading';
 import { useToolRulebook } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolRulebook';
 import { WorkerTaskPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
-import {
-    type FundedSweepRequest,
-    type FundedSweepResult,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/fundedSweepWorkerMessages';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { ToolPanel } from '~/components/ToolPanel';
 import {
@@ -38,7 +41,6 @@ import {
     DataTableColumnKind,
 } from '~/components/ui/data-table.features';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
-import { type FullTextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     DEFAULT_FUNDED_FLAT_CANDIDATES,
@@ -49,7 +51,6 @@ import {
     fundedSortDescription,
     FundedSortKey,
 } from '~/lib/prop-calculator/optimize';
-import { type SimInputs } from '~/lib/prop-calculator/simulator';
 
 const RESULT_HEADING_ID = 'funded-optimizer-result-heading';
 

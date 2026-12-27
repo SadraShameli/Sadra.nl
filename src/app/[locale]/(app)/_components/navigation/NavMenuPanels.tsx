@@ -5,10 +5,11 @@ import { type ReactNode, useState } from 'react';
 import { AccordionContent } from '~/components/ui/accordion';
 import { cn } from '~/lib/utilities';
 
+import type { NavMenu } from './siteNavigation';
+
 import { NavMenuEntry } from './NavMenuEntry';
 import { NavMenuLinkRow } from './NavMenuLinkRow';
 import { NavSelectionContext } from './navSelection';
-import { type NavMenu } from './siteNavigation';
 
 export const NAV_MENU_SCROLL_CLASS =
     'max-h-[calc(100svh-7rem)] overflow-x-hidden overflow-y-auto';

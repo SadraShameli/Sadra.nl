@@ -1,5 +1,5 @@
-import { type RowData } from '@tanstack/react-table';
-import { type ComponentProps } from 'react';
+import type { RowData } from '@tanstack/react-table';
+import type { ComponentProps } from 'react';
 
 import { DataTable } from '~/components/ui/data-table';
 

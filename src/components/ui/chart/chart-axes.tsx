@@ -10,9 +10,9 @@ import {
     YAxis,
 } from 'recharts';
 
-import { type TickText } from './tick-text';
-import { type TimeAxis } from './time-axis';
-import { type ValueScale } from './value-scale';
+import type { TickText } from './tick-text';
+import type { TimeAxis } from './time-axis';
+import type { ValueScale } from './value-scale';
 
 export const CHART_MARGIN = { bottom: 0, left: 0, right: 0, top: 8 } as const;
 

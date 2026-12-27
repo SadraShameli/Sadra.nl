@@ -1,5 +1,7 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+import type { RateSearchStatus } from '~/lib/prop-calculator/core/AverageRewardSolver';
+
 import {
     DEFAULT_RULEBOOK,
     DifferenceReason,
@@ -61,7 +63,6 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 import { solveAverageRewardPolicy } from '~/lib/prop-calculator/core/AverageRewardSolver';
-import { type RateSearchStatus } from '~/lib/prop-calculator/core/AverageRewardSolver';
 import { fundedDpModelGaps } from '~/lib/prop-calculator/core/FundedDpModelGaps';
 
 import { ENGINE_TEXT } from '../../../../../stubs/engineText';

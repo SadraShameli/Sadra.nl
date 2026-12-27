@@ -4,7 +4,7 @@ import {
     alertSeverityRank,
 } from '~/lib/prop-accounts';
 
-import { type OverviewAlert } from './overviewModel';
+import type { OverviewAlert } from './overviewModel';
 
 export interface AlertGroup {
     readonly alerts: readonly OverviewAlert[];

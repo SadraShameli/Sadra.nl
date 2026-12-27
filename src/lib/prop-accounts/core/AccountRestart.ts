@@ -1,5 +1,6 @@
+import type { PlanLifecycleFacts } from './AccountLifecycle';
+
 import { AccountEventKind } from './AccountEventKind';
-import { type PlanLifecycleFacts } from './AccountLifecycle';
 import {
     accountStageOn,
     type KindDatedEvent,

@@ -1,6 +1,9 @@
+import type { Metadata } from 'next';
+
 import { and, eq, isNotNull, ne } from 'drizzle-orm';
-import { type Metadata } from 'next';
 import { Suspense } from 'react';
+
+import type { MessageKey } from '~/lib/i18n/Translator';
 
 import {
     pageMetadata,
@@ -13,7 +16,6 @@ import { PendingPage } from '~/components/PendingPage';
 import { Alert, AlertDescription } from '~/components/ui/alert';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
-import { type MessageKey } from '~/lib/i18n/Translator';
 import { profileSearchSchema } from '~/lib/schemas/url';
 import { routes } from '~/lib/site/routes';
 import { account, db } from '~/server/db';

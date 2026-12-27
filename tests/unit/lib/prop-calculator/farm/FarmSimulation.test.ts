@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
+import type {
+    ReplayTrade,
+    TradeReplay,
+} from '~/lib/prop-calculator/replay';
+
 import {
     dollars,
     fraction,
@@ -14,10 +19,6 @@ import {
     runFarm,
     runFarmTrial,
 } from '~/lib/prop-calculator/farm';
-import {
-    type ReplayTrade,
-    type TradeReplay,
-} from '~/lib/prop-calculator/replay';
 
 import { moneyPlan, replayOf, tradeOn } from '../replay/replayFixtures';
 

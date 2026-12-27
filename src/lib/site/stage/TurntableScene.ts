@@ -1,6 +1,7 @@
 import { DirectionalLight, MathUtils, PointLight } from 'three';
 
-import { type RecordDeck } from '~/lib/site/record/RecordDeck';
+import type { RecordDeck } from '~/lib/site/record/RecordDeck';
+
 import {
     ARM_REST_YAW,
     armYawAt,
@@ -9,11 +10,12 @@ import {
 } from '~/lib/site/record/recordGroove';
 import { ColorMode } from '~/lib/theme';
 
+import type { StagePalette } from './StagePalette';
+
 import { damp, mix, MotionTrack } from './MotionTrack';
 import { MovingPart } from './MovingPart';
 import { StageFloor } from './StageFloor';
 import { StageMotion, type StageOptions } from './StageOptions';
-import { type StagePalette } from './StagePalette';
 import { isTallStage, type StageFrame, StageScene } from './StageScene';
 import { DeckPointer } from './turntable/DeckPointer';
 import { Turntable, TURNTABLE_DROP } from './turntable/Turntable';

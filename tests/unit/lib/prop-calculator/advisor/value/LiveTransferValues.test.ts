@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { Fraction0to1 } from '~/lib/prop-calculator/core';
+
 import {
     AdviceSource,
     AssumptionKind,
@@ -30,7 +32,6 @@ import {
     type Plan,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
-import { type Fraction0to1 } from '~/lib/prop-calculator/core';
 import { findFirm } from '~/lib/prop-calculator/firms';
 import {
     LiveTransferContinuationKind,

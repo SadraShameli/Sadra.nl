@@ -42,7 +42,8 @@ import { MAX_SCENARIO_NAME_LENGTH } from '~/lib/schemas/propAccounts';
 import { cn } from '~/lib/utilities';
 import { useTRPC } from '~/trpc/react';
 
-import { type ScenarioImportOutcome } from './savedScenarioSync';
+import type { ScenarioImportOutcome } from './savedScenarioSync';
+
 import {
     type AccountScenarioRecord,
     accountScenarioRecords,

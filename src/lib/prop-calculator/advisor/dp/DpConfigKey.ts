@@ -1,5 +1,11 @@
 import { createHash } from 'node:crypto';
 
+import type {
+    AverageRewardConfig,
+    EvalGridConfig,
+    FundedGridConfig,
+} from '~/lib/prop-calculator/core/AverageRewardSolver';
+
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
 import {
     type CouponDiscounts,
@@ -10,11 +16,6 @@ import {
     type PlanOptIns,
     resolvePositionSizing,
 } from '~/lib/prop-calculator/core';
-import {
-    type AverageRewardConfig,
-    type EvalGridConfig,
-    type FundedGridConfig,
-} from '~/lib/prop-calculator/core/AverageRewardSolver';
 import {
     RenewalCycleObjective,
     type RenewalCycleObjectiveInit,

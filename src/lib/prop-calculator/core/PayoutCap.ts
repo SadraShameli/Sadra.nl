@@ -1,4 +1,5 @@
-import { type Dollars, type Fraction0to1 } from './lib/units';
+import type { Dollars, Fraction0to1 } from './lib/units';
+
 import {
     assertPayoutCountSchedule,
     resolvePayoutCountEntry,

@@ -1,5 +1,5 @@
-import { type propOverviewSharedMessages } from '~/lib/i18n/messages/en/propOverview/shared';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewSharedMessages } from '~/lib/i18n/messages/en/propOverview/shared';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewSharedMessages: Translated<
     typeof propOverviewSharedMessages

@@ -1,9 +1,10 @@
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { Messages } from '~/lib/i18n/messages';
+
 import {
     ledgerOrDateFailure,
     OverviewSectionStatus,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
-import { type Messages } from '~/lib/i18n/messages';
 import {
     type ConsistencyStatus,
     ConsistencyStatusKind,

@@ -1,4 +1,4 @@
-import { type DatedCharge } from '~/lib/prop-calculator/core/DatedCharge';
+import type { DatedCharge } from '~/lib/prop-calculator/core/DatedCharge';
 
 export class DatedChargeCursor {
     private index = 0;

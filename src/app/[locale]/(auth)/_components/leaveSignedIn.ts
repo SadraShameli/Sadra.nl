@@ -1,5 +1,6 @@
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+
 import { isReducedMotionPreferred } from '~/components/useIsReducedMotion';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
 import { currentCallbackUrl } from '~/lib/site/privateRoutes';
 
 const LOCK_OPENING_MS = 450;

@@ -1,5 +1,6 @@
+import type { PlanLifecycleFacts } from './AccountLifecycle';
+
 import { type AccountEventKind, impliedEvalPassOn } from './AccountEventKind';
-import { type PlanLifecycleFacts } from './AccountLifecycle';
 import { AccountStage } from './AccountStage';
 import { compareText } from './IsoDate';
 

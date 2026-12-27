@@ -2,8 +2,9 @@
 
 import { format, parseISO } from 'date-fns';
 
-import { type CalendarWeekStart } from '~/components/ui/calendar';
-import { type DateSpan } from '~/components/ui/date-picker';
+import type { CalendarWeekStart } from '~/components/ui/calendar';
+import type { DateSpan } from '~/components/ui/date-picker';
+
 import { FilterDateRange } from '~/components/ui/filter-date-range';
 
 const ISO_DATE_FORMAT = 'yyyy-MM-dd';

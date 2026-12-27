@@ -2,11 +2,12 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { FirmReturnsCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/FirmReturnsCard';
-import {
-    type CostCardModel,
-    type FirmReturnsCardModel,
+import type {
+    CostCardModel,
+    FirmReturnsCardModel,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+
+import { FirmReturnsCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/FirmReturnsCard';
 
 import { infoText } from '../infoPopover';
 

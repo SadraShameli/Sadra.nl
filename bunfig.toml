@@ -81,6 +81,7 @@ plugins = [
     "warn",
     { fixStyle = "inline-type-imports", prefer = "type-imports" },
 ]
+"@typescript-eslint/no-import-type-side-effects" = "error"
 "@typescript-eslint/dot-notation" = "error"
 "@typescript-eslint/no-array-constructor" = "error"
 "@typescript-eslint/no-array-delete" = "error"

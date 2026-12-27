@@ -1,4 +1,5 @@
-import { type TiptapEditorHTMLElement } from '@tiptap/core';
+import type { TiptapEditorHTMLElement } from '@tiptap/core';
+
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { useForm } from 'react-hook-form';

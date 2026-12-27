@@ -5,8 +5,9 @@ import {
     ConductVerdict,
 } from '~/lib/prop-calculator/firms/BotConduct';
 
+import type { FarmPlan } from './FarmSimulation';
+
 import { farmRiskKey, FarmRiskKind } from './FarmPolicy';
-import { type FarmPlan } from './FarmSimulation';
 
 export interface FarmConduct {
     readonly notes: readonly string[];

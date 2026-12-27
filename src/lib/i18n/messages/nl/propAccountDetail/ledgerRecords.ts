@@ -1,5 +1,5 @@
-import { type accountDetailLedgerRecordsMessages } from '~/lib/i18n/messages/en/propAccountDetail/ledgerRecords';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { accountDetailLedgerRecordsMessages } from '~/lib/i18n/messages/en/propAccountDetail/ledgerRecords';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchAccountDetailLedgerRecordsMessages: Translated<
     typeof accountDetailLedgerRecordsMessages

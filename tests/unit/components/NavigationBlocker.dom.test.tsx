@@ -2,13 +2,14 @@ import { act, type ReactNode, type Ref } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { LinkProperties } from '~/lib/i18n/navigation';
+
 import {
     BlockableLink,
     NavigationBlockerMissingError,
     NavigationBlockerProvider,
     useBlockNavigationWhile,
 } from '~/components/NavigationBlocker';
-import { type LinkProperties } from '~/lib/i18n/navigation';
 import { routes } from '~/lib/site/routes';
 
 interface Mounted {

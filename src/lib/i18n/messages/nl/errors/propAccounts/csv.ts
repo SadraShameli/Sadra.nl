@@ -1,6 +1,5 @@
 import type { csvIssueErrorMessages } from '~/lib/i18n/messages/en/errors/propAccounts/csv';
-
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchCsvIssueErrorMessages: Translated<
     typeof csvIssueErrorMessages

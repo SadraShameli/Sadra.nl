@@ -1,5 +1,5 @@
-import { type emailMessages } from '~/lib/i18n/messages/en/email';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { emailMessages } from '~/lib/i18n/messages/en/email';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchEmailMessages: Translated<typeof emailMessages> = {
     accountDeletion: {

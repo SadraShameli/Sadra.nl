@@ -1,3 +1,5 @@
+import type { ReplaySimInputs } from '~/lib/prop-calculator/simulator';
+
 import {
     dollars,
     FirmId,
@@ -14,7 +16,6 @@ import {
     TradeReplay,
     type TradeReplayInit,
 } from '~/lib/prop-calculator/replay';
-import { type ReplaySimInputs } from '~/lib/prop-calculator/simulator';
 
 export const MONDAY = '2024-01-08';
 

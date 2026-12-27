@@ -1,6 +1,6 @@
-import { type SampleThresholds } from '~/lib/prop-calculator/advisor';
+import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
 
-import { type AccountsText } from './AccountsMessage';
+import type { AccountsText } from './AccountsMessage';
 
 export enum SampleKind {
     ClosedRounds = 'closed-rounds',

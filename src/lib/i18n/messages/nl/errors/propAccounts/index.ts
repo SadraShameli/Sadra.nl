@@ -1,4 +1,6 @@
-import { type propAccountsErrorMessages } from '~/lib/i18n/messages/en/errors/propAccounts';
+import type { propAccountsErrorMessages } from '~/lib/i18n/messages/en/errors/propAccounts';
+import type { Translated } from '~/lib/i18n/messages/Translated';
+
 import {
     dutchAccountStageMessages,
     dutchLedgerOnlyFieldMessages,
@@ -9,7 +11,6 @@ import {
     dutchUnresolvedPlanMessages,
     dutchUpgradeChangeMessages,
 } from '~/lib/i18n/messages/nl/propAccounts/shared';
-import { type Translated } from '~/lib/i18n/messages/Translated';
 
 import { dutchAccountPagesErrorMessages } from './accountPages';
 import { dutchCsvIssueErrorMessages } from './csv';

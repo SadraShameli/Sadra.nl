@@ -11,7 +11,9 @@ import {
     simulateFromState,
 } from '~/lib/prop-calculator/simulator';
 
-import { type AdviceSource } from './AdviceSource';
+import type { AdviceSource } from './AdviceSource';
+import type { RetainedCushionBasis } from './PayoutRequestDecision';
+
 import {
     type CumulativePayoutTriggerAssumption,
     liveTransferAssumptionOf,
@@ -24,7 +26,6 @@ import {
     type PairedPayoutRun,
     pairedPayoutRunOf,
 } from './PairedPayoutRuns';
-import { type RetainedCushionBasis } from './PayoutRequestDecision';
 import {
     type DocumentedPolicySpec,
     documentedPolicySpecSchema,

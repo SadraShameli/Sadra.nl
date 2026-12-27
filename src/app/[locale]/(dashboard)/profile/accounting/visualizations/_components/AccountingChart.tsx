@@ -5,6 +5,7 @@ import { useId, useState } from 'react';
 import { ComposedChart } from 'recharts';
 
 import type { AccountingChartPeriod } from '~/lib/accounting/visualization';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 
 import { ChartSize, ChartSkeleton } from '~/components/ChartSkeleton';
 import { SegmentedSwitch } from '~/components/dashboard';
@@ -46,7 +47,6 @@ import {
 } from '~/components/ui/data-table';
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
 import { useDoesMediaMatch } from '~/components/useDoesMediaMatch';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
 

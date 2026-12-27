@@ -1,8 +1,9 @@
 'use client';
 
+import type { TradingPlanRow } from '~/lib/trading/types';
+
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { useText } from '~/lib/i18n/useText';
-import { type TradingPlanRow } from '~/lib/trading/types';
 
 export function DefaultedPlanNotice({
     plan,

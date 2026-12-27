@@ -1,7 +1,7 @@
-import { type PayoutRequestPolicy } from '~/lib/prop-calculator/core';
+import type { PayoutRequestPolicy } from '~/lib/prop-calculator/core';
 
-import { type LifetimePayoutCapBasis } from './policy';
-import { type StartBasis } from './StartBasis';
+import type { LifetimePayoutCapBasis } from './policy';
+import type { StartBasis } from './StartBasis';
 
 export interface PayoutPolicySensitivityFigure {
     readonly monthlyNet: number;

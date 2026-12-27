@@ -1,5 +1,5 @@
-import { type propOverviewLiveProximityMessages } from '~/lib/i18n/messages/en/propOverview/liveProximity';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewLiveProximityMessages } from '~/lib/i18n/messages/en/propOverview/liveProximity';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewLiveProximityMessages: Translated<
     typeof propOverviewLiveProximityMessages

@@ -10,6 +10,8 @@ import {
     type SimInputs,
 } from '~/lib/prop-calculator';
 
+import type { ToolsText } from './ToolsText';
+
 import {
     applyPolicy,
     describeLadderSlot,
@@ -28,7 +30,6 @@ import {
     type LadderSearchRun,
     type LadderSearchState,
 } from './ladderSearchTypes';
-import { type ToolsText } from './ToolsText';
 
 export enum LadderLabViewKind {
     Cancelled = 'cancelled',

@@ -8,10 +8,10 @@ import {
     useState,
 } from 'react';
 
-import {
-    type DropdownMenu,
-    type DropdownMenuContent,
-    type DropdownMenuTrigger,
+import type {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
 
 const OPEN_DELAY_MS = 80;

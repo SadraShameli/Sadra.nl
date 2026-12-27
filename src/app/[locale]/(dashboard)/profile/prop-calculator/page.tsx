@@ -1,4 +1,4 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 
 import { readPageName } from '~/app/[locale]/(dashboard)/_components/readPageName';
 import { PageHeader } from '~/components/PageHeader';

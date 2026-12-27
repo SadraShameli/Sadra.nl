@@ -3,6 +3,9 @@
 import { CircleCheck, CircleDashed } from 'lucide-react';
 import { type ComponentProps, type ReactNode, useMemo, useState } from 'react';
 
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import { FoldedFields } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/FoldedFields';
 import {
     type RulebookOwner,
@@ -62,7 +65,6 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/pendingSamples';
 import { ToolId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
 import { ToolPageHeading } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPageHeading';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
 import { ToolSearch } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolSearch';
 import {
     type CachedWorkerJob,
@@ -149,7 +151,6 @@ import {
     type ValueNotModeledResult,
     ValueResultKind,
 } from '~/lib/prop-calculator/advisor/value';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 import { shareOfTrialsText } from '~/lib/prop-calculator/simulator';
 import { noiseVerdict } from '~/lib/prop-calculator/stats';
 import { PayoutPlannerUrlParameter } from '~/lib/schemas/payoutPlannerUrlParameter';

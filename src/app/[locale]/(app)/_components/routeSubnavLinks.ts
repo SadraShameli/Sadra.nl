@@ -1,5 +1,6 @@
-import { type AppRoute } from '~/lib/i18n/AppRoute';
-import { type MessageKey } from '~/lib/i18n/Translator';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+import type { MessageKey } from '~/lib/i18n/Translator';
+
 import { sameOriginRoute } from '~/lib/site/routes';
 
 export enum SubnavMatch {

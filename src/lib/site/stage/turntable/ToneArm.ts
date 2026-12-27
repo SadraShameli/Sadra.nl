@@ -13,7 +13,7 @@ import { ARM_LENGTH } from '~/lib/site/record/recordGroove';
 import { MovingPart } from '~/lib/site/stage/MovingPart';
 import { extrude, lathe, polygonShape } from '~/lib/site/stage/StageGeometry';
 
-import { type TurntableMaterials } from './TurntableMaterials';
+import type { TurntableMaterials } from './TurntableMaterials';
 
 const HEAD_START = ARM_LENGTH - 0.38;
 const HEAD_TILT = 0.12;

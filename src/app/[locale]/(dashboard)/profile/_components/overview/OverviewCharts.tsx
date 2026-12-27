@@ -3,6 +3,9 @@
 import { type ReactNode, useMemo } from 'react';
 import { BarChart, BarStack } from 'recharts';
 
+import type { PeriodSummary } from '~/lib/dashboard';
+import type { TextContext } from '~/lib/i18n/Translator';
+
 import { ChartSize } from '~/components/ChartSkeleton';
 import { type ChartConfig, ChartContainer } from '~/components/ui/chart';
 import {
@@ -16,8 +19,6 @@ import { SeriesLook, SeriesShape } from '~/components/ui/chart/series-look';
 import { rTicks } from '~/components/ui/chart/tick-text';
 import TimeLineChart from '~/components/ui/chart/time-line-chart';
 import { valueScaleOf } from '~/components/ui/chart/value-scale';
-import { type PeriodSummary } from '~/lib/dashboard';
-import { type TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 
 import { OverviewMeasure } from './OverviewMeasure';

@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useText } from '~/lib/i18n/useText';

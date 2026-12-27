@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 
+import type { Plan } from '~/lib/prop-calculator';
+
 import {
     type FromStateDetail,
     FromStateDetailKind,
@@ -12,7 +14,6 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/ValueOutlook';
 import { useOverviewWorker } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/useOverviewWorker';
 import { AccountStage, type PersonalRules } from '~/lib/prop-accounts';
-import { type Plan } from '~/lib/prop-calculator';
 import {
     type AccountSnapshotInput,
     type MeasuredRebuyLag,

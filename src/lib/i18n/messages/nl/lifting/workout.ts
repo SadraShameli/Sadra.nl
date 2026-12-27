@@ -1,5 +1,5 @@
-import { type liftingWorkoutMessages } from '~/lib/i18n/messages/en/lifting/workout';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { liftingWorkoutMessages } from '~/lib/i18n/messages/en/lifting/workout';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchLiftingWorkoutMessages: Translated<
     typeof liftingWorkoutMessages

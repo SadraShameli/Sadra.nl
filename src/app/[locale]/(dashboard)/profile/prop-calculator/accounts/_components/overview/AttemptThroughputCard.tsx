@@ -10,7 +10,8 @@ import {
 import { DataTableColumnsMenuPlace } from '~/components/ui/data-table-columns-menu';
 import { useText } from '~/lib/i18n/useText';
 
-import { type AttemptThroughputCardModel } from './overviewModel';
+import type { AttemptThroughputCardModel } from './overviewModel';
+
 import { OverviewEmptyPanel, OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';

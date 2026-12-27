@@ -8,8 +8,7 @@ import type {
     snapshotErrorMessages,
     violationErrorMessages,
 } from '~/lib/i18n/messages/en/errors/propAccounts/mutations';
-
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchAccountMutationErrorMessages: Translated<
     typeof accountMutationErrorMessages

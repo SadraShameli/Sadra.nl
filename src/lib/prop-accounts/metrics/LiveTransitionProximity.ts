@@ -17,7 +17,8 @@ import {
     SingleDayProfitTrigger,
 } from '~/lib/prop-calculator';
 
-import { type PlanGroup, type PortfolioLedger } from './PortfolioLedger';
+import type { PlanGroup, PortfolioLedger } from './PortfolioLedger';
+
 import { paidPayoutsOnOrBefore } from './SpendAndPayouts';
 
 export enum LiveProximityCountStatus {

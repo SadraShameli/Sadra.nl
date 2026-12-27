@@ -1,4 +1,5 @@
-import { type AverageRewardConfig } from '~/lib/prop-calculator/core/AverageRewardSolver';
+import type { AverageRewardConfig } from '~/lib/prop-calculator/core/AverageRewardSolver';
+
 import { RenewalCycleObjective } from '~/lib/prop-calculator/core/RenewalCycleObjective';
 
 import { withoutPayoutStructure } from '../../lib/prop-calculator/withoutPayoutStructure';

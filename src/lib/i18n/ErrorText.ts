@@ -6,11 +6,12 @@ import {
 } from 'use-intl/core';
 import { z } from 'zod';
 
+import type { Locale } from './Locale';
+import type { Messages } from './messages';
+import type { MessageKey, Translator } from './Translator';
+
 import { KeyedTextCodec, writeKeyedText } from './KeyedText';
-import { type Locale } from './Locale';
 import { type LocaleFormat, localeFormat } from './LocaleFormat';
-import { type Messages } from './messages';
-import { type MessageKey, type Translator } from './Translator';
 
 const ERROR_TEXT_PREFIX = 'error-text:';
 

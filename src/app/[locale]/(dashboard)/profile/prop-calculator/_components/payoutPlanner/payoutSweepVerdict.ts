@@ -1,9 +1,10 @@
-import { type RulebookOwner } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/rulebookSource';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import {
-    type PayoutSizeSweepOptimum,
-    type PayoutSizeSweepRow,
+import type { RulebookOwner } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/rulebookSource';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type {
+    PayoutSizeSweepOptimum,
+    PayoutSizeSweepRow,
 } from '~/lib/prop-calculator/advisor';
+
 import { shareOfTrialsText } from '~/lib/prop-calculator/simulator';
 
 const ERRORS_THAT_COUNT = 2;

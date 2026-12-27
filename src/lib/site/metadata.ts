@@ -1,6 +1,7 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+
 import { Locale } from '~/lib/i18n/Locale';
 import { languageAlternates, localizedPath } from '~/lib/i18n/localePath';
 

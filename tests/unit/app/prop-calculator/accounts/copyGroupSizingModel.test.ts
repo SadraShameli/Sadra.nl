@@ -2,6 +2,9 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+import type { OverviewAccountRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import type { OverviewSnapshotRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+
 import {
     CopyGroupWorkerOutcomeKind,
     simulateGroupOutcomeOf,
@@ -15,8 +18,6 @@ import {
     type CopyGroupAccount,
     copyGroupRows,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/copyGroups/copyGroupRows';
-import { type OverviewAccountRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
-import { type OverviewSnapshotRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 import {
     COPY_GROUP_SIMULATION_SEED,
     COPY_GROUP_SIMULATION_TRIALS,

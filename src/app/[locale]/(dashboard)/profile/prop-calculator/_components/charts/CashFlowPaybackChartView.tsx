@@ -2,6 +2,8 @@
 
 import { LineChart } from 'recharts';
 
+import type { PortfolioTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
+
 import { type ChartConfig, ChartContainer } from '~/components/ui/chart';
 import {
     CHART_MARGIN,
@@ -14,7 +16,6 @@ import { SeriesLook } from '~/components/ui/chart/series-look';
 import { currencyTicks } from '~/components/ui/chart/tick-text';
 import { valueScaleOf } from '~/components/ui/chart/value-scale';
 import { useText } from '~/lib/i18n/useText';
-import { type PortfolioTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
 
 import { ChartEmptyState } from './ChartEmptyState';
 import { monthAxisOf, monthOfDay } from './months';

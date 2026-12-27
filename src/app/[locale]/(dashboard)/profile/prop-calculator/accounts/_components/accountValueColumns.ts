@@ -3,8 +3,10 @@ import type {
     DocumentedRunFigures,
     PlanValuesFigures,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import { accountActionFor } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/accountActionModel';
 import {
     type EngineSlot,
@@ -14,7 +16,6 @@ import {
 import { estimateCurrency } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/uncertainText';
 import { riskAmountText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/riskAmountText';
 import { sentenceOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import {
     type AdviceUnavailableReason,
     sampleAdequacy,
@@ -41,7 +42,6 @@ import {
     economicsReasonText,
     expectedNetPerAttemptOf,
 } from '~/lib/prop-calculator/economics';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 
 export enum AccountValueInputKind {
     LedgerOnly = 'ledger-only',

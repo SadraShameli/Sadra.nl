@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { type BustEvidenceItem } from '~/lib/prop-accounts/conduct';
+import type { BustEvidenceItem } from '~/lib/prop-accounts/conduct';
+
 import {
     BustDiagnosisKind,
     bustDiagnosisOf,

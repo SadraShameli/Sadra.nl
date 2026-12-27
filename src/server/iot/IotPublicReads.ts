@@ -1,5 +1,6 @@
 import 'server-only';
-import { type inferRouterInputs } from '@trpc/server';
+import type { inferRouterInputs } from '@trpc/server';
+
 import { cacheLife, cacheTag, revalidateTag } from 'next/cache';
 
 import { type AppRouter, createCaller } from '~/server/api/root';

@@ -1,9 +1,11 @@
+import type { MessageKey } from '~/lib/i18n/Translator';
+import type { Plan } from '~/lib/prop-calculator';
+
 import { errorText } from '~/lib/i18n/ErrorText';
-import { type MessageKey } from '~/lib/i18n/Translator';
-import { type Plan } from '~/lib/prop-calculator';
+
+import type { AccountsText } from './AccountsMessage';
 
 import { AccountEventKind } from './AccountEventKind';
-import { type AccountsText } from './AccountsMessage';
 import { AccountStage } from './AccountStage';
 import { AccountStatus } from './AccountStatus';
 

@@ -1,4 +1,4 @@
-import { type SignalOutcome } from './ReplayTally';
+import type { SignalOutcome } from './ReplayTally';
 
 export interface DiaryDay {
     readonly balance: number;

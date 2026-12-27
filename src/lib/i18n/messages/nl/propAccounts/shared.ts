@@ -8,8 +8,7 @@ import type {
     unresolvedPlanMessages,
     upgradeChangeMessages,
 } from '~/lib/i18n/messages/en/propAccounts/shared';
-
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchAccountStageMessages: Translated<
     typeof accountStageMessages

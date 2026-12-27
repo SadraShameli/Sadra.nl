@@ -1,3 +1,5 @@
+import type { Plan } from './Plan';
+
 import {
     type FundedDpModelGap,
     FundedDpModelGapKind,
@@ -5,7 +7,6 @@ import {
 import { defaultPayoutRegimeCap } from './FundedStateValue';
 import { PayoutCountTieredPayoutCap } from './PayoutCap';
 import { PayoutFloorEffect } from './PayoutFloorEffect';
-import { type Plan } from './Plan';
 import { TradingPhase } from './TradingPhase';
 
 export const FUNDED_GRID_SATURATION_WARNING_SHARE = 0.01;

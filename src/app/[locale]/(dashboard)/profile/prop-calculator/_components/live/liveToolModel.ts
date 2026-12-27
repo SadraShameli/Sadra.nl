@@ -1,3 +1,5 @@
+import type { RulebookParameters } from '~/lib/prop-calculator/advisor';
+
 import {
     CENTS_PER_DOLLAR,
     type Dollars,
@@ -11,7 +13,6 @@ import {
     serializePlanId,
     TRADING_DAYS_PER_YEAR,
 } from '~/lib/prop-calculator';
-import { type RulebookParameters } from '~/lib/prop-calculator/advisor';
 import {
     isLiveModelApproximation,
     LiveApplicabilityKind,

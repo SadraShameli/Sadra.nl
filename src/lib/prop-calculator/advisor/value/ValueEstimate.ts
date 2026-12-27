@@ -1,9 +1,9 @@
-import {
-    type CumulativePayoutTriggerAssumption,
-    type LiveTransferHazardAssumption,
+import type {
+    CumulativePayoutTriggerAssumption,
+    LiveTransferHazardAssumption,
 } from '~/lib/prop-calculator/advisor/Assumption';
-import { type FromStateSharedError } from '~/lib/prop-calculator/simulator';
-import { type UncertainValue } from '~/lib/prop-calculator/stats';
+import type { FromStateSharedError } from '~/lib/prop-calculator/simulator';
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
 
 export enum CreditBasis {
     CreditFree = 'credit-free',

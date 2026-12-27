@@ -1,5 +1,5 @@
-import { type liftingExercisesMessages } from '~/lib/i18n/messages/en/lifting/exercises';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { liftingExercisesMessages } from '~/lib/i18n/messages/en/lifting/exercises';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchLiftingExercisesMessages: Translated<
     typeof liftingExercisesMessages

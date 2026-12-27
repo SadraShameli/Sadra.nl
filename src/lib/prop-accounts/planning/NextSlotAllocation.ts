@@ -1,3 +1,9 @@
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+import type {
+    Estimate,
+    UncertainValue,
+} from '~/lib/prop-calculator/stats';
+
 import {
     type ScaleGate,
     ScaleGateStatus,
@@ -60,11 +66,6 @@ import {
     bankrollNoPayoutAt,
     netPerScreenHour,
 } from '~/lib/prop-calculator/economics';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
-import {
-    type Estimate,
-    type UncertainValue,
-} from '~/lib/prop-calculator/stats';
 
 export enum NextSlotEngineDisclosure {
     OptimumMissing = 'optimum-missing',

@@ -7,7 +7,8 @@ import {
     percentile,
 } from '~/lib/prop-calculator/stats';
 
-import { type FarmSegments } from './FarmSegments';
+import type { FarmSegments } from './FarmSegments';
+
 import {
     type FarmPlan,
     type FarmRules,

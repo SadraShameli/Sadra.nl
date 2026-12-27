@@ -2,6 +2,8 @@
 
 import { useMemo } from 'react';
 
+import type { ProgressCoalescing } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/ProgressCoalescer';
+
 import { ComputationId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationId';
 import { useCachedWorkerTask } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useCachedWorkerTask';
 import {
@@ -17,7 +19,6 @@ import {
     type OverviewWorkerRequest,
     type OverviewWorkerResult,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
-import { type ProgressCoalescing } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/ProgressCoalescer';
 import { useIsClient } from '~/components/useIsClient';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { useErrorText } from '~/lib/i18n/useText';

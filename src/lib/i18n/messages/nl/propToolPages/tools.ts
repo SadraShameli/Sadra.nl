@@ -1,10 +1,10 @@
-import {
-    type hubMessages,
-    type metadataMessages,
-    type sectionMessages,
-    type toolBlurbMessages,
+import type {
+    hubMessages,
+    metadataMessages,
+    sectionMessages,
+    toolBlurbMessages,
 } from '~/lib/i18n/messages/en/propToolPages/tools';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchToolBlurbMessages: Translated<typeof toolBlurbMessages> = {
     analysis: 'Hoe goed je strategie is en wat er gebeurt als het misgaat.',

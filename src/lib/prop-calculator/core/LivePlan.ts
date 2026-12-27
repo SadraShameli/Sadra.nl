@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import type { UntrackedTierProfitContext } from './TierBasis';
+
 import {
     type ContractLimitConfig,
     ContractLimitKind,
@@ -45,7 +47,6 @@ import {
     applyPayoutFloorEffect,
     postPayoutThreshold,
 } from './PostPayoutThreshold';
-import { type UntrackedTierProfitContext } from './TierBasis';
 
 export interface LiveContractCaps {
     readonly micros: ContractCount | null;

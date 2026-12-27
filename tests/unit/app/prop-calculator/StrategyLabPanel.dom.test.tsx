@@ -10,17 +10,18 @@ import {
     vi,
 } from 'vitest';
 
-import {
-    type ComputationId,
-    type ComputationResultMap,
+import type {
+    ComputationId,
+    ComputationResultMap,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationId';
+import type { LabResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useLabSimulation';
+
 import { LabScenarioDialog } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/LabScenarioDialog';
 import StrategyLabPanel from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/StrategyLabPanel';
 import {
     LabLinkStatus,
     type LabScenario,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
-import { type LabResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useLabSimulation';
 import { Dialog } from '~/components/ui/dialog';
 import {
     CorrelationMode,

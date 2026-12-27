@@ -1,5 +1,5 @@
-import { type propEngineSimulatorMessages } from '~/lib/i18n/messages/en/propEngine/simulator';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propEngineSimulatorMessages } from '~/lib/i18n/messages/en/propEngine/simulator';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropEngineSimulatorMessages: Translated<
     typeof propEngineSimulatorMessages

@@ -2,6 +2,9 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
+import type { Dollars } from '~/lib/prop-calculator';
+import type { Quantity } from '~/lib/prop-calculator/economics';
+
 import {
     type RealizedLossRisk,
     realizedLossRisk,
@@ -13,9 +16,7 @@ import {
     addIsoDays,
     FeeKind,
 } from '~/lib/prop-accounts/core';
-import { type Dollars } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
-import { type Quantity } from '~/lib/prop-calculator/economics';
 
 import { englishPart } from '../../../../stubs/accountsText';
 import {

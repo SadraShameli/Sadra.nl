@@ -1,3 +1,5 @@
+import type { TierProfitContext } from './TierBasis';
+
 import {
     type ContractLimitConfig,
     type ContractLimits,
@@ -18,7 +20,6 @@ import {
     points,
     type Points,
 } from './lib/units';
-import { type TierProfitContext } from './TierBasis';
 import { TradingPhase } from './TradingPhase';
 
 export enum MismatchSeverity {

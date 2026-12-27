@@ -3,6 +3,9 @@
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 
+import type { RunSortKey } from '~/lib/accounting/runs/types';
+import type { RouterOutputs } from '~/trpc/react';
+
 import { MissingValue } from '~/components/MissingValue';
 import {
     DataTableCardPriority,
@@ -10,11 +13,9 @@ import {
     DataTableColumnKind,
 } from '~/components/ui/data-table';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
-import { type RunSortKey } from '~/lib/accounting/runs/types';
 import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
-import { type RouterOutputs } from '~/trpc/react';
 
 import { RunStatusBadge, shownStatusOf } from './RunStatusBadge';
 

@@ -12,6 +12,8 @@ import { availableParallelism, freemem, loadavg } from 'node:os';
 import { createInterface } from 'node:readline';
 import { z } from 'zod';
 
+import type { FarmCell } from '~/lib/prop-calculator/farm';
+
 import { readEngineRef } from '~/cli/commands/prop/engineRef';
 import { failureText } from '~/cli/commands/prop/engineText';
 import { edgeLine } from '~/cli/commands/prop/replayFlags';
@@ -36,7 +38,6 @@ import {
     InstrumentSymbol,
     TRADING_DAYS_PER_YEAR,
 } from '~/lib/prop-calculator';
-import { type FarmCell } from '~/lib/prop-calculator/farm';
 import { DEFAULT_BLOCK_DAYS } from '~/lib/prop-calculator/replay';
 
 import {

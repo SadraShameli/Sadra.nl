@@ -1,5 +1,6 @@
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+
 import { MissingValue } from '~/components/MissingValue';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
 
 export enum MetricUnit {

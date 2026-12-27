@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { FundedCandidateLabel } from '~/lib/prop-calculator/optimize';
+
 import {
     AdviceDisplayKind,
     adviceViewModel,
@@ -27,7 +29,6 @@ import {
     FundedWinnerPolicyKind,
     NO_PENDING_PAYOUT_COUNTS,
 } from '~/lib/prop-calculator/advisor';
-import { type FundedCandidateLabel } from '~/lib/prop-calculator/optimize';
 
 import { ADVICE_TEXTS } from '../../../../stubs/adviceTexts';
 import {

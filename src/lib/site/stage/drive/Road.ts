@@ -10,11 +10,12 @@ import {
     Vector3,
 } from 'three';
 
+import type { StagePalette } from '~/lib/site/stage/StagePalette';
+
 import { context2d, createCanvas } from '~/lib/site/stage/StageCanvas';
-import { type StagePalette } from '~/lib/site/stage/StagePalette';
 import { ColorMode } from '~/lib/theme';
 
-import { type GroundSpot } from './ConeCourse';
+import type { GroundSpot } from './ConeCourse';
 
 const HALF_WIDTH = 1.35;
 const STEPS = 840;

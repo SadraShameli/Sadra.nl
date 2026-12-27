@@ -1,7 +1,8 @@
 import { z } from 'zod';
 
+import type { EdgeModel } from './EdgeModel';
+
 import { DriftEdge } from './DriftEdge';
-import { type EdgeModel } from './EdgeModel';
 import { FixedWinRateEdge } from './FixedWinRateEdge';
 import { fraction, type Fraction0to1, fractionSchema } from './lib/units';
 

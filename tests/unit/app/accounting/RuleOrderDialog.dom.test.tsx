@@ -2,9 +2,9 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { RuleView } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RuleFormDialog';
 import type * as SortableModule from '~/components/ui/sortable';
 
-import { type RuleView } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RuleFormDialog';
 import { RuleOrderDialog } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RuleOrderDialog';
 import { Dialog } from '~/components/ui/dialog';
 import { LedgerId } from '~/lib/accounting/core/ids';

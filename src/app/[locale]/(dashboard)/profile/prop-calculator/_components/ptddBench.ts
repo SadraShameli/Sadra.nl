@@ -1,7 +1,7 @@
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
-import { type Plan } from '~/lib/prop-calculator';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { Plan } from '~/lib/prop-calculator';
 
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 
 export enum PtddBench {
     Demanding = 'demanding',

@@ -3,12 +3,18 @@
 import { Check } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 
+import type { Translator } from '~/lib/i18n/Translator';
+import type {
+    ProgramDay,
+    ProgramWeek,
+    ProgramSchedule as Schedule,
+} from '~/lib/lifting/types';
+
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { useIsPagePending } from '~/components/PendingPage';
 import { TabsStrip } from '~/components/TabsStrip';
 import { ToolPanel } from '~/components/ToolPanel';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
-import { type Translator } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { programWeekName } from '~/lib/lifting/programs/BuiltInProgramText';
 import { dayTitle } from '~/lib/lifting/programs/programLifts';
@@ -20,11 +26,6 @@ import {
     isEveryWeekTheSame,
     isLightWeek,
 } from '~/lib/lifting/programs/programWeeks';
-import {
-    type ProgramDay,
-    type ProgramWeek,
-    type ProgramSchedule as Schedule,
-} from '~/lib/lifting/types';
 import { cn } from '~/lib/utilities';
 
 import { LiftList, type LiftListContext } from './LiftList';

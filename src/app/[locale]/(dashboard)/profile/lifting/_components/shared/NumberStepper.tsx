@@ -4,10 +4,11 @@ import { Minus, Plus } from 'lucide-react';
 import { useLocale } from 'next-intl';
 import { type FocusEvent, useEffect, useRef } from 'react';
 
+import type { Locale } from '~/lib/i18n/Locale';
+
 import { useIsPagePending } from '~/components/PendingPage';
 import { TypedNumberInput } from '~/components/TypedNumberInput';
 import { Button } from '~/components/ui/button';
-import { type Locale } from '~/lib/i18n/Locale';
 import { typedNumberValue } from '~/lib/i18n/typedNumber';
 import { useText } from '~/lib/i18n/useText';
 

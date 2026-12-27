@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import type { SavedScenarioRecord } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/urlState';
+import type { KeyValueStorage } from '~/lib/browserStorage';
+
 import {
     accountScenarioRecords,
     clearAccountScenarios,
@@ -20,8 +23,6 @@ import {
     type StoredScenario,
     validateAccountScenario,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/savedScenarioSync';
-import { type SavedScenarioRecord } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/urlState';
-import { type KeyValueStorage } from '~/lib/browserStorage';
 import { PROP_QUOTA_LIMITS } from '~/lib/prop-accounts/server';
 import {
     MAX_SAVED_SCENARIOS,

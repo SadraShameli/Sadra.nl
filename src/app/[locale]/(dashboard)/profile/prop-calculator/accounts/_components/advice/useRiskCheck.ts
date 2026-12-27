@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from 'react';
 
+import type { SizingAdvisor } from '~/lib/prop-calculator/advisor';
+
 import { useText } from '~/lib/i18n/useText';
-import { type SizingAdvisor } from '~/lib/prop-calculator/advisor';
 
 import {
     EMPTY_RISK_CHECK_INPUTS,

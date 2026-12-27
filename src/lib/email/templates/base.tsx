@@ -12,7 +12,8 @@ import {
     Text,
 } from 'react-email';
 
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
+
 import { SITE_NAME } from '~/lib/site/siteName';
 import { getPublicSiteOrigin } from '~/lib/site/url';
 

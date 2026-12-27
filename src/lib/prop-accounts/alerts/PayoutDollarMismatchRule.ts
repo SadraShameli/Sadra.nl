@@ -5,7 +5,8 @@ import {
     isWithinPayoutTolerance,
 } from '~/lib/prop-accounts/core';
 
-import { type AccountAlert } from './AccountAlert';
+import type { AccountAlert } from './AccountAlert';
+
 import {
     grossDisclosureOf,
     type MonitoredAccount,

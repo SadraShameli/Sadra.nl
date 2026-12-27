@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { SimInputs } from '~/lib/prop-calculator/simulator';
+
 import {
     type AccountState,
     ApexVariant,
@@ -37,7 +39,6 @@ import {
     withPersonalDayLimits,
 } from '~/lib/prop-calculator/advisor/policy';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
-import { type SimInputs } from '~/lib/prop-calculator/simulator';
 
 import { withFreshFundedCycle } from '../../freshFundedCycle';
 

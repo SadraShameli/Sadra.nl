@@ -1,16 +1,17 @@
 import { LogOut, Pause, Pencil, Play } from 'lucide-react';
 
+import type { Translator } from '~/lib/i18n/Translator';
+
 import {
     deleteRowAction,
     linkRowAction,
     type RowAction,
     RowActionKind,
 } from '~/components/RowActionsMenu';
-import { type Translator } from '~/lib/i18n/Translator';
 import { USER_PROGRAM_STATUS } from '~/lib/lifting/types';
 import { routes } from '~/lib/site/routes';
 
-import { type Enrollment, type useProgramActions } from './useEnrollment';
+import type { Enrollment, useProgramActions } from './useEnrollment';
 
 type ProgramActions = ReturnType<typeof useProgramActions>;
 

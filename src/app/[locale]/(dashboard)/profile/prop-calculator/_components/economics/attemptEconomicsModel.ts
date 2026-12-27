@@ -1,5 +1,8 @@
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
+
 import { kpiDescription } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/kpiDescriptions';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
 import { withMargin } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/withMargin';
 import { simulatedShareError } from '~/lib/i18n/LocaleFormat';
 import {
@@ -12,8 +15,6 @@ import {
     type RunAttemptEconomics,
     type RunAttemptOutputs,
 } from '~/lib/prop-calculator/economics';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
-import { type UncertainValue } from '~/lib/prop-calculator/stats';
 
 export enum AttemptEconomicsRowId {
     AttemptPrice = 'attempt-price',

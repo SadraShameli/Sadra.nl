@@ -1,6 +1,7 @@
+import type { DatedCharge } from './DatedCharge';
+import type { Dollars, Percent0to100 } from './lib/units';
+
 import { TRADING_DAYS_PER_MONTH } from './constants';
-import { type DatedCharge } from './DatedCharge';
-import { type Dollars, type Percent0to100 } from './lib/units';
 
 export enum RetryKind {
     Rebuy = 'rebuy',

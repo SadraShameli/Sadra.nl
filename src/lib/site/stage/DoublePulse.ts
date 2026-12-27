@@ -1,5 +1,6 @@
+import type { DrawFrame, StagePulse } from './StagePulse';
+
 import { GpuQueue } from './GpuQueue';
-import { type DrawFrame, type StagePulse } from './StagePulse';
 
 const HALF_BEAT_MS = 1000 / 120;
 const FULL_BEAT_MS = 1000 / 60;

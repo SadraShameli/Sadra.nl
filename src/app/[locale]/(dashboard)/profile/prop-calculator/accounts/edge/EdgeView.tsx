@@ -4,6 +4,9 @@ import { useQuery } from '@tanstack/react-query';
 import { ListChecks } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { TextContext } from '~/lib/i18n/Translator';
+
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import { pageEncodeOptions } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorUrlSync';
 import { encodeState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/urlState';
@@ -26,9 +29,7 @@ import { FieldError } from '~/components/ui/field';
 import { FilterIsoDateRange } from '~/components/ui/filter-iso-date-range';
 import InfoPopover from '~/components/ui/info-popover';
 import { SkeletonText } from '~/components/ui/skeleton';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { Link } from '~/lib/i18n/navigation';
-import { type TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     MAX_ACCOUNT_DATE_YEAR,

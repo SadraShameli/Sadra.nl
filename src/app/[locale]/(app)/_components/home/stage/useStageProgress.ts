@@ -1,7 +1,8 @@
 'use client';
 
+import type { RefObject } from 'react';
+
 import { type MotionValue, useMotionValue, useScroll } from 'framer-motion';
-import { type RefObject } from 'react';
 
 import { useDoesMediaMatch } from '~/components/useDoesMediaMatch';
 import { useIsReducedMotion } from '~/components/useIsReducedMotion';

@@ -4,7 +4,9 @@ import { notFound } from 'next/navigation';
 import path from 'node:path';
 import { Readable } from 'node:stream';
 
-import { type ResumePdfContent } from '~/app/(app)/profile/resume/_pdf/ResumeDocument';
+import type { ResumePdfContent } from '~/app/(app)/profile/resume/_pdf/ResumeDocument';
+import type { Locale } from '~/lib/i18n/Locale';
+
 import { resumePdfDocument } from '~/app/(app)/profile/resume/_pdf/resumePdfDocument';
 import { isRoot } from '~/lib/auth/roles';
 import { getServerSession } from '~/lib/auth/server';
@@ -12,7 +14,6 @@ import {
     contentDisposition,
     ContentDispositionType,
 } from '~/lib/contentDisposition';
-import { type Locale } from '~/lib/i18n/Locale';
 import { ResumeFormat, ResumePdfKind } from '~/lib/resume';
 import {
     coverLetterBodySchema,

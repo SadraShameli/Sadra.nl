@@ -1,4 +1,5 @@
-import { type CvEntry } from '~/lib/schemas/resume';
+import type { CvEntry } from '~/lib/schemas/resume';
+
 import { plainRichTextDocument } from '~/lib/schemas/richText';
 
 export type CvEntryListName = `${CvSectionPath}.entries`;

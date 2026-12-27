@@ -1,5 +1,7 @@
 import { CylinderGeometry, Group, type Mesh, SphereGeometry } from 'three';
 
+import type { PlainFinish } from '~/lib/site/stage/PlainFinish';
+
 import {
     clampUnit,
     easeInOut,
@@ -7,9 +9,9 @@ import {
     mix,
 } from '~/lib/site/stage/MotionTrack';
 import { MovingPart } from '~/lib/site/stage/MovingPart';
-import { type PlainFinish } from '~/lib/site/stage/PlainFinish';
 
-import { type DriveMaterials } from './DriveMaterials';
+import type { DriveMaterials } from './DriveMaterials';
+
 import { block, copies, solid } from './solids';
 
 const DAYS = 5;

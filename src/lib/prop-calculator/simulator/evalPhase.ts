@@ -1,17 +1,19 @@
-import { type DatedCharge } from '~/lib/prop-calculator/core/DatedCharge';
+import type { DatedCharge } from '~/lib/prop-calculator/core/DatedCharge';
+
 import { recordBestDay } from '~/lib/prop-calculator/core/TradingDayLedger';
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
 
+import type {
+    AttemptOutcome,
+    EvalAttemptOptions,
+    EvalAttemptResult,
+    EvalDayRunOptions,
+    EvalWithRetriesOptions,
+    EvalWithRetriesResult,
+} from './types';
+
 import { runDay } from './day';
 import { LossStreak, newPhaseStats } from './PhaseStats';
-import {
-    type AttemptOutcome,
-    type EvalAttemptOptions,
-    type EvalAttemptResult,
-    type EvalDayRunOptions,
-    type EvalWithRetriesOptions,
-    type EvalWithRetriesResult,
-} from './types';
 
 export function runEvalAttempt(options: EvalAttemptOptions): EvalAttemptResult {
     const {

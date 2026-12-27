@@ -1,3 +1,5 @@
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
+
 import {
     type CumulativePayoutTriggerAssumption,
     liveTransferAssumptionOf,
@@ -23,7 +25,6 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 import { simulate } from '~/lib/prop-calculator/simulator';
-import { type UncertainValue } from '~/lib/prop-calculator/stats';
 
 import { tradeValueSwing, type TradeValueSwingResult } from './TradeValueSwing';
 import { requireValue } from './ValueChain';

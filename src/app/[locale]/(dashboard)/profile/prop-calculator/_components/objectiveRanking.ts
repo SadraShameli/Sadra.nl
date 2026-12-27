@@ -1,3 +1,5 @@
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import {
     CENTS_PER_DOLLAR,
     contracts,
@@ -23,14 +25,14 @@ import {
     rankRuinFirst,
     RuinFirstFallback,
 } from '~/lib/prop-calculator/economics';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+
+import type { ToolPagesText } from './ToolPagesText';
+import type { ToolsText } from './ToolsText';
 
 import {
     rulebookOwnerText,
     type RulebookSource,
 } from './bankroll/rulebookSource';
-import { type ToolPagesText } from './ToolPagesText';
-import { type ToolsText } from './ToolsText';
 
 export interface ComparisonRankFigures {
     readonly out: Pick<

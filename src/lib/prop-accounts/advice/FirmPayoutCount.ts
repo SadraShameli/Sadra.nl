@@ -1,3 +1,5 @@
+import type { PortfolioLedger } from '~/lib/prop-accounts/metrics';
+
 import {
     AccountEventKind,
     accountShapeProblem,
@@ -14,7 +16,6 @@ import {
     type StoredFirmId,
     type TrackedColumns,
 } from '~/lib/prop-accounts/core';
-import { type PortfolioLedger } from '~/lib/prop-accounts/metrics';
 
 export enum FirmCountUnknownReason {
     InvalidDate = 'invalid-date',

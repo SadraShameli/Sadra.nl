@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { type WorkerTaskRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
+import type { WorkerTaskRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
+
 import {
     copyGroupRequestCacheKey,
     type CopyGroupWorkerMember,

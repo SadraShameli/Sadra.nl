@@ -1,5 +1,9 @@
 import { z } from 'zod';
 
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+import type { AccountsText } from '~/lib/prop-accounts/core';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import type {
     PropAccountRow,
     PropAccountSnapshotRow,
@@ -9,7 +13,6 @@ import {
     payoutBlockReasonText,
     payoutWaitText,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerModel';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
 import {
     type AccountFromStateFigures,
     type DocumentedRunFigures,
@@ -51,7 +54,6 @@ import {
     sentenceOf,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
 import { errorMessage } from '~/lib/errorMessage';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
 import {
     type AccountAlert,
     AccountEventKind,
@@ -257,7 +259,6 @@ import {
     type ViolationStats,
     violationStatsOf,
 } from '~/lib/prop-accounts/conduct';
-import { type AccountsText } from '~/lib/prop-accounts/core';
 import {
     CENTS_PER_DOLLAR,
     CumulativeAmountTrigger,
@@ -306,7 +307,6 @@ import {
     fundedValueToAttemptCostLabel,
     independentBatches,
 } from '~/lib/prop-calculator/economics';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 import { payoutDebitDayOf } from '~/lib/prop-calculator/firms';
 import {
     type PortfolioTimelineResult,
@@ -327,6 +327,8 @@ import {
 } from '~/lib/schemas/propAccounts';
 import { routes } from '~/lib/site/routes';
 
+import type { OverviewText } from './OverviewText';
+
 import {
     type AccountFromStateView,
     accountFromStateViewOf,
@@ -344,7 +346,6 @@ import {
     uniformSlotEngine,
 } from './engineSlot';
 import { overviewSectionHref, OverviewSectionId } from './overviewSections';
-import { type OverviewText } from './OverviewText';
 import {
     type PayoutTimingCardModel,
     payoutTimingCardOf,

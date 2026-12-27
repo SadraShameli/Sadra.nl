@@ -1,4 +1,5 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
+
 import { cache, Suspense } from 'react';
 
 import {

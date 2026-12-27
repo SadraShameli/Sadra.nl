@@ -1,12 +1,13 @@
+import type { Fraction0to1 } from '~/lib/prop-calculator/core/lib/units';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
+import type { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
+
 import {
     type DayPolicy,
     flatDayPolicy,
     policySizingOf,
 } from '~/lib/prop-calculator/core/DayPolicy';
-import { type Fraction0to1 } from '~/lib/prop-calculator/core/lib/units';
-import { type Plan } from '~/lib/prop-calculator/core/Plan';
 import { roomDayPolicy } from '~/lib/prop-calculator/core/RoomDayPolicy';
-import { type TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
 
 export enum FarmRiskKind {
     Even = 'even',

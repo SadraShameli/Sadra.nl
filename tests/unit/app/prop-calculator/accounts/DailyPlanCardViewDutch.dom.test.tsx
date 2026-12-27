@@ -2,7 +2,8 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { type DailyPlanCardViewModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/adviceViewModel';
+import type { DailyPlanCardViewModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/adviceViewModel';
+
 import { DailyPlanCardView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/DailyPlanCardView';
 import { Locale } from '~/lib/i18n/Locale';
 import { RungPlacement, SizingConstraint } from '~/lib/prop-calculator/advisor';

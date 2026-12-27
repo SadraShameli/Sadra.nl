@@ -15,9 +15,8 @@ import {
     scenarioSaveSchema,
 } from '~/lib/schemas/propAccounts';
 
+import type { ToolsText } from './ToolsText';
 import type { SavedScenarioRecord } from './urlState';
-
-import { type ToolsText } from './ToolsText';
 
 export { errorMessage } from '~/lib/errorMessage';
 

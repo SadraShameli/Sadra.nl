@@ -1,5 +1,7 @@
 'use client';
 
+import type { z } from 'zod';
+
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { AlertCircle, Plus } from 'lucide-react';
@@ -7,7 +9,6 @@ import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { useForm, useFormState, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
-import { type z } from 'zod';
 
 import { FormDialog } from '~/components/FormDialog';
 import { Alert, AlertDescription } from '~/components/ui/alert';

@@ -11,8 +11,9 @@ import {
     useState,
 } from 'react';
 
+import type { AppHref, AppRoute } from '~/lib/i18n/AppRoute';
+
 import { ConfirmDialog } from '~/components/ui/confirm-dialog';
-import { type AppHref, type AppRoute } from '~/lib/i18n/AppRoute';
 import { splitLocale } from '~/lib/i18n/localePath';
 import { Link, type LinkProperties, useRouter } from '~/lib/i18n/navigation';
 import { parseSameOriginRoute } from '~/lib/site/routes';

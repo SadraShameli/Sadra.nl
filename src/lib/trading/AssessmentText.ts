@@ -1,13 +1,13 @@
 import { z } from 'zod';
 
+import type {
+    MessageKey,
+    TextContext,
+    Translator,
+} from '~/lib/i18n/Translator';
 import type { AssessmentResult, ComponentScore } from '~/lib/schemas/trading';
 
 import { KeyedTextCodec, writeKeyedText } from '~/lib/i18n/KeyedText';
-import {
-    type MessageKey,
-    type TextContext,
-    type Translator,
-} from '~/lib/i18n/Translator';
 
 import { liquidityLabel } from './labels';
 import { BIAS_DIRECTION_VALUES } from './types';

@@ -1,4 +1,4 @@
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 
 export function stagedLabel(
     { t }: Pick<ToolsText, 't'>,

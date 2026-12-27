@@ -3,7 +3,8 @@ import { BoxGeometry, CylinderGeometry } from 'three';
 import { MovingPart } from '~/lib/site/stage/MovingPart';
 import { lathe } from '~/lib/site/stage/StageGeometry';
 
-import { type DriveMaterials } from './DriveMaterials';
+import type { DriveMaterials } from './DriveMaterials';
+
 import { copies } from './solids';
 
 export type GroundSpot = readonly [number, number];

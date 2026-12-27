@@ -1,14 +1,15 @@
 'use client';
 
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { InfoNote } from '~/components/InfoNote';
 import { Button } from '~/components/ui/button';
 import { useText } from '~/lib/i18n/useText';
 
+import type { ValueFigures } from './outlookFigures';
+
 import { ValueSectionKind } from './adviceValueModel';
 import { NextTradeTable } from './NextTradeTable';
-import { type ValueFigures } from './outlookFigures';
 import {
     PendingRiskCandidates,
     RiskCandidatesTable,

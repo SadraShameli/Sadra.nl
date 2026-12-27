@@ -3,6 +3,8 @@ import {
     getTRPCErrorFromUnknown,
 } from '@trpc/server/unstable-core-do-not-import';
 
+import type { PropMutationRejection } from '~/lib/schemas/propAccountOutputs';
+
 import {
     AccountEventKind,
     AccountStage,
@@ -25,7 +27,6 @@ import {
     DEFAULT_RULEBOOK,
     DP_ADVICE_SOLVER_VERSION,
 } from '~/lib/prop-calculator/advisor';
-import { type PropMutationRejection } from '~/lib/schemas/propAccountOutputs';
 import { propAccountsRouter } from '~/server/api/routers/propAccounts';
 import { createCallerFactory } from '~/server/api/trpc';
 

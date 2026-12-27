@@ -1,6 +1,6 @@
 import { deriveSubSeed, mulberry32 } from '~/lib/prop-calculator/rng';
 
-import { type ReplayTrade } from './TradeFile';
+import type { ReplayTrade } from './TradeFile';
 
 export enum EdgeShape {
     EveryTrade = 'every-trade',

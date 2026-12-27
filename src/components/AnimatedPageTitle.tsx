@@ -1,6 +1,6 @@
-import { type Ref } from 'react';
+import type { Ref } from 'react';
 
-import { type EmphasisHeading } from '~/lib/site/content';
+import type { EmphasisHeading } from '~/lib/site/content';
 
 import { HeadingWords } from './HeadingWords';
 

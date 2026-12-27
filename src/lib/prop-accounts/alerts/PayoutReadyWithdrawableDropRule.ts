@@ -33,7 +33,8 @@ import {
     type RulebookParameters,
 } from '~/lib/prop-calculator/advisor';
 
-import { type AccountAlert } from './AccountAlert';
+import type { AccountAlert } from './AccountAlert';
+
 import {
     type AlertContext,
     isActive,

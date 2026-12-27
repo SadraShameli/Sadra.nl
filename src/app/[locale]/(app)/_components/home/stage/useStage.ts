@@ -1,7 +1,10 @@
 'use client';
 
-import { type MotionValue } from 'framer-motion';
+import type { MotionValue } from 'framer-motion';
+
 import { type RefObject, useEffect, useState } from 'react';
+
+import type { StageRecipe } from '~/lib/site/stage/StageRecipe';
 
 import { useIsReducedMotion } from '~/components/useIsReducedMotion';
 import { hasFinePointer } from '~/lib/site/finePointer';
@@ -13,7 +16,6 @@ import {
     type StageOptions,
     StageQuality,
 } from '~/lib/site/stage/StageOptions';
-import { type StageRecipe } from '~/lib/site/stage/StageRecipe';
 import { readStageTokens } from '~/lib/site/stage/stageTokens';
 import { ColorMode } from '~/lib/theme';
 

@@ -5,10 +5,11 @@ import {
     TRADING_DAYS_PER_MONTH,
 } from '~/lib/prop-calculator/core';
 
+import type { Quantity } from './EdgeMath';
+
 import { compoundedBankroll } from './BankrollCompounding';
 import { compoundMinimumBudget } from './BankrollCurve';
 import { empiricalPayingStatsOf } from './BankrollLevers';
-import { type Quantity } from './EdgeMath';
 import { batchLossClosedForm } from './LossRisk';
 
 const DEFAULT_CURVE_SEED = 1;

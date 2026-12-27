@@ -48,7 +48,7 @@ import {
     type SizingAdvisorCreateOptions,
 } from '~/lib/prop-calculator/advisor';
 
-import { type PersonalLimits } from './adviceViewModel';
+import type { PersonalLimits } from './adviceViewModel';
 
 export enum SizingAdvisorBuildKind {
     NotModeled = 'not-modeled',

@@ -1,4 +1,5 @@
-import { type AnyExtension } from '@tiptap/core';
+import type { AnyExtension } from '@tiptap/core';
+
 import { StarterKit } from '@tiptap/starter-kit';
 
 import { isAllowedRichTextHref } from '~/lib/schemas/richText';

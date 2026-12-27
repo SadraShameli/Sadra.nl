@@ -1,5 +1,8 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
+import type { FundedPayoutOptions } from '~/lib/prop-calculator/core/FundedPayoutCycle';
+import type { FundedDaysOptions } from '~/lib/prop-calculator/simulator/fundedPhase';
+
 import {
     computedDayPolicy,
     dollars,
@@ -8,9 +11,7 @@ import {
     FundedResetEligibility,
     PolicySizing,
 } from '~/lib/prop-calculator/core';
-import { type FundedPayoutOptions } from '~/lib/prop-calculator/core/FundedPayoutCycle';
 import { FundedStage, simulate } from '~/lib/prop-calculator/simulator';
-import { type FundedDaysOptions } from '~/lib/prop-calculator/simulator/fundedPhase';
 
 import { payoutCapToyPlan } from './toyPlans';
 

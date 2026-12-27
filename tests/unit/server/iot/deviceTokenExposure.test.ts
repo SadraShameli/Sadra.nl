@@ -1,7 +1,9 @@
-import { type inferRouterOutputs } from '@trpc/server';
+import type { inferRouterOutputs } from '@trpc/server';
+
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 
-import { type PublicDevice } from '~/lib/schemas/sensor';
+import type { PublicDevice } from '~/lib/schemas/sensor';
+
 import { deviceRouter } from '~/server/api/routers/iot/device';
 import { locationRouter } from '~/server/api/routers/iot/location';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';

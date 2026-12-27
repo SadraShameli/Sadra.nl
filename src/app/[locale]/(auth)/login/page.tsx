@@ -1,4 +1,5 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
+
 import { useTranslations } from 'next-intl';
 import { Suspense } from 'react';
 

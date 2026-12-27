@@ -26,7 +26,8 @@ import {
     sessionDaysForCalendarDays,
 } from '~/lib/prop-calculator/core';
 
-import { type AccountPendingPayoutCounts } from './AccountSnapshotInput';
+import type { AccountPendingPayoutCounts } from './AccountSnapshotInput';
+
 import {
     LiveTriggerScope,
     payoutAfterSnapshotReason,

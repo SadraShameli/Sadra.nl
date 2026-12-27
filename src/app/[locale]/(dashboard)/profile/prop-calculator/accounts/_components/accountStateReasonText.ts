@@ -1,3 +1,4 @@
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import type { PropAccountRow } from '~/server/db/schemas/prop';
 
 import {
@@ -7,7 +8,6 @@ import {
     describeUnresolvedPlan,
     ExposureUnavailableKind,
 } from '~/lib/prop-accounts';
-import { type AccountsText } from '~/lib/prop-accounts/core';
 
 export type AccountStateReasonAccount = Pick<
     PropAccountRow,

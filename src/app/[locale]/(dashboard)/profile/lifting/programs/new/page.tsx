@@ -1,4 +1,5 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
+
 import { Suspense } from 'react';
 
 import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';

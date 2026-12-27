@@ -1,10 +1,12 @@
+import type { ReactNode } from 'react';
+
 import { useTranslations } from 'next-intl';
-import { type ReactNode } from 'react';
+
+import type { EmphasisHeading } from '~/lib/site/content';
 
 import { ObjectCard, ObjectCardSize } from '~/components/ObjectCard';
 import { Button } from '~/components/ui/button';
 import { Link } from '~/lib/i18n/navigation';
-import { type EmphasisHeading } from '~/lib/site/content';
 import { routes } from '~/lib/site/routes';
 
 export enum StatusCode {

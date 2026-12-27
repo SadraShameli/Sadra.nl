@@ -1,4 +1,4 @@
-import { type Instant } from 'next';
+import type { Instant } from 'next';
 
 import { ScopedMessages } from '~/components/ScopedMessages';
 

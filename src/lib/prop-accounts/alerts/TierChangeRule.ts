@@ -12,7 +12,8 @@ import {
     ReconstructedLiveKind,
 } from '~/lib/prop-calculator/advisor';
 
-import { type AccountAlert } from './AccountAlert';
+import type { AccountAlert } from './AccountAlert';
+
 import { isActive, type MonitoredAccount } from './AlertContext';
 import { AlertKind } from './AlertKind';
 import { AccountAlertRule } from './AlertRule';

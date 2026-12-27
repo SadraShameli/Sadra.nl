@@ -1,4 +1,5 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
+
 import { Suspense } from 'react';
 
 import { AccountEditPage } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountEditPage';

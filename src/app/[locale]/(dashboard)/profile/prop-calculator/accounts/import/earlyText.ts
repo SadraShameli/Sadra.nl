@@ -1,4 +1,4 @@
-import { type ImportKind } from './importKind';
+import type { ImportKind } from './importKind';
 
 const SELECTOR = 'textarea[data-early-text]';
 

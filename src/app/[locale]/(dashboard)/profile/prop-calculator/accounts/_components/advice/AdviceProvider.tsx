@@ -10,6 +10,8 @@ import {
     useState,
 } from 'react';
 
+import type { Messages } from '~/lib/i18n/messages';
+
 import { parsePositionSizeStop } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/positionSize/positionSizeUrlState';
 import { useDebouncedValue } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useDebouncedSimulation';
 import { useTodayIsoDate } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
@@ -33,7 +35,6 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { Button } from '~/components/ui/button';
-import { type Messages } from '~/lib/i18n/messages';
 import { useText } from '~/lib/i18n/useText';
 import {
     type AccountStage,
@@ -43,6 +44,11 @@ import {
 import { AdviceSource } from '~/lib/prop-calculator/advisor';
 import { MAX_ACCEPTED_RUNGS } from '~/lib/schemas/propAccounts';
 import { useTRPC } from '~/trpc/react';
+
+import type { DailyCardEntry } from './DailyPlanCardView';
+import type { DecisionLog, DecisionSuggestion } from './DecisionLog';
+import type { LastFigures } from './lastFigures';
+import type { DpAdviceQuery } from './OptimaTable';
 
 import {
     AdviceInputKind,
@@ -55,11 +61,7 @@ import {
     OptimumRowStatus,
     type OptimumRowView,
 } from './adviceViewModel';
-import { type DailyCardEntry } from './DailyPlanCardView';
-import { type DecisionLog, type DecisionSuggestion } from './DecisionLog';
 import { DEFAULT_ENTRY_INSTRUMENT } from './InstrumentStopEntry';
-import { type LastFigures } from './lastFigures';
-import { type DpAdviceQuery } from './OptimaTable';
 import {
     optimaFiguresSchema,
     type ValueFigures,

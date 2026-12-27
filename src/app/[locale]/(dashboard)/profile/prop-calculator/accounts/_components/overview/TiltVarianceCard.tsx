@@ -9,7 +9,8 @@ import {
 import { WarningNote } from '~/components/WarningNote';
 import { useText } from '~/lib/i18n/useText';
 
-import { type TiltVarianceCardModel } from './overviewModel';
+import type { TiltVarianceCardModel } from './overviewModel';
+
 import { OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';

@@ -3,6 +3,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { LibraryBig } from 'lucide-react';
 
+import type { ExerciseNames } from '~/lib/lifting/exerciseNames';
+
 import { PENDING_ENROLLMENT } from '~/app/[locale]/(dashboard)/profile/lifting/_components/pendingRecords';
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { LoadNotice } from '~/components/LoadedContent';
@@ -10,7 +12,6 @@ import { RowActionsMenu } from '~/components/RowActionsMenu';
 import { ToolPanel } from '~/components/ToolPanel';
 import { EmptyState } from '~/components/ui/empty-state';
 import { useText } from '~/lib/i18n/useText';
-import { type ExerciseNames } from '~/lib/lifting/exerciseNames';
 import {
     programDescription,
     programName,

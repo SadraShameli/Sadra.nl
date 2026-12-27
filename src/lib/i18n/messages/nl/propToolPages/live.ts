@@ -1,5 +1,5 @@
-import { type liveMessages } from '~/lib/i18n/messages/en/propToolPages/live';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { liveMessages } from '~/lib/i18n/messages/en/propToolPages/live';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchLiveMessages: Translated<typeof liveMessages> = {
     basis: 'Uit {trials} simulaties van één jaar ({days} handelsdagen). ± is de marge van de simulatie.',

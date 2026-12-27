@@ -1,5 +1,7 @@
 'use client';
 
+import type { DateRange } from 'react-day-picker';
+
 import {
     min as earliestOf,
     endOfMonth,
@@ -12,7 +14,8 @@ import {
 } from 'date-fns';
 import { CalendarIcon } from 'lucide-react';
 import * as React from 'react';
-import { type DateRange } from 'react-day-picker';
+
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 
 import { Button } from '~/components/ui/button';
 import { Calendar, type CalendarWeekStart } from '~/components/ui/calendar';
@@ -32,7 +35,6 @@ import {
 } from '~/components/ui/sheet';
 import { useDoesMediaMatch } from '~/components/useDoesMediaMatch';
 import { useIsClient } from '~/components/useIsClient';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
 import { localIsoDate, parseLocalDate } from '~/lib/localDate';
 import { cn } from '~/lib/utilities';

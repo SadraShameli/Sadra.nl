@@ -1,4 +1,4 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 
 import { EmailLink } from '~/lib/auth/EmailLink';
 import { serverText } from '~/lib/i18n/serverText';

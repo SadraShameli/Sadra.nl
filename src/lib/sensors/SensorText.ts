@@ -1,5 +1,5 @@
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { TextContext } from '~/lib/i18n/Translator';
 
 enum SensorKind {
     AirPressure = 'airPressure',

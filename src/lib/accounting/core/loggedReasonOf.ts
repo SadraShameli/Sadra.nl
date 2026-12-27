@@ -1,6 +1,7 @@
 import 'server-only';
 
-import { type ErrorTextList } from '~/lib/i18n/ErrorText';
+import type { ErrorTextList } from '~/lib/i18n/ErrorText';
+
 import { type Fields, logger } from '~/lib/observability/logger';
 
 import { reasonOf } from './ExplainedError';

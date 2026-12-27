@@ -1,6 +1,13 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
+import type {
+    AverageRewardConfig,
+    EvalGridConfig,
+    FundedGridConfig,
+} from '~/lib/prop-calculator/core/AverageRewardSolver';
+import type { RenewalCycleObjectiveInit } from '~/lib/prop-calculator/core/RenewalCycleObjective';
+
 import { dpObjectiveSolverConfig } from '~/cli/commands/prop/optimize/dp/command';
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
 import {
@@ -24,12 +31,6 @@ import {
     percent,
     RungSizing,
 } from '~/lib/prop-calculator/core';
-import {
-    type AverageRewardConfig,
-    type EvalGridConfig,
-    type FundedGridConfig,
-} from '~/lib/prop-calculator/core/AverageRewardSolver';
-import { type RenewalCycleObjectiveInit } from '~/lib/prop-calculator/core/RenewalCycleObjective';
 import { stableJson } from '~/lib/stableJson';
 
 import { toyDpConfig, toyDpPlan } from './dpFixtures';

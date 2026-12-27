@@ -4,7 +4,8 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { type CSSProperties, type ReactNode, useRef } from 'react';
 
-import { type GalleryPhoto } from '~/lib/site/content';
+import type { GalleryPhoto } from '~/lib/site/content';
+
 import { cn } from '~/lib/utilities';
 
 import { usePhotoStrip } from './usePhotoStrip';

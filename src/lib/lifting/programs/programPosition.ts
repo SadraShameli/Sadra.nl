@@ -1,4 +1,4 @@
-import { type ProgramSchedule } from '~/lib/lifting/types';
+import type { ProgramSchedule } from '~/lib/lifting/types';
 
 export interface ProgramPosition {
     readonly day: number;

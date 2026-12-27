@@ -5,11 +5,12 @@ import {
     PolicyVerification,
 } from '~/lib/prop-calculator/core';
 
+import type { DocumentedSizing } from './DocumentedSizing';
+
 import {
     DifferenceReason,
     type DifferenceReasonDetail,
 } from './DifferenceReason';
-import { type DocumentedSizing } from './DocumentedSizing';
 
 export interface AggressiveOptimumChurnInput {
     readonly accountPolicy: FirmAccountPolicy | undefined;

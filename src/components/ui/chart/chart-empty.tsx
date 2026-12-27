@@ -1,4 +1,4 @@
-import { type ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 
 import { CHART_SIZE_CLASS, ChartSize } from '~/components/ChartSkeleton';
 import { EmptyState } from '~/components/ui/empty-state';

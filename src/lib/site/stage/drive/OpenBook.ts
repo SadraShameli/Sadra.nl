@@ -8,6 +8,8 @@ import {
     SRGBColorSpace,
 } from 'three';
 
+import type { StagePalette } from '~/lib/site/stage/StagePalette';
+
 import {
     clampUnit,
     easeInOut,
@@ -21,9 +23,9 @@ import {
     type StageTexture,
 } from '~/lib/site/stage/StageCanvas';
 import { extrude } from '~/lib/site/stage/StageGeometry';
-import { type StagePalette } from '~/lib/site/stage/StagePalette';
 
-import { type DriveMaterials } from './DriveMaterials';
+import type { DriveMaterials } from './DriveMaterials';
+
 import { IranMap } from './IranMap';
 import { block, solid } from './solids';
 

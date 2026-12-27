@@ -1,6 +1,7 @@
 import { catch as withFallback } from 'zod';
 
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+
 import {
     type PathWithQuery,
     PRIVATE_PREFIXES,

@@ -1,11 +1,14 @@
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { PayoutPlannerLinkInput } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/payoutPlannerLinkForAccount';
+import type { AccountsText } from '~/lib/prop-accounts/core';
+import type { RouterOutputs } from '~/trpc/react';
+
 import {
     FirmPayoutCountKind,
     type FirmPayoutCountOutcome,
     StateCardKind,
     stateCardOf,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/detailState';
-import { type PayoutPlannerLinkInput } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/payoutPlannerLinkForAccount';
 import { errorMessage } from '~/lib/errorMessage';
 import {
     type AccountStage,
@@ -17,7 +20,6 @@ import {
     resolvePlanKey,
     type trackedAccountOf,
 } from '~/lib/prop-accounts';
-import { type AccountsText } from '~/lib/prop-accounts/core';
 import {
     type InstrumentSymbol,
     type Plan,
@@ -35,7 +37,9 @@ import {
     type RulebookParameters,
     type SizingAdvisorCreateOptions,
 } from '~/lib/prop-calculator/advisor';
-import { type RouterOutputs } from '~/trpc/react';
+
+import type { PersonalLimits } from './adviceViewModel';
+import type { UseAccountAdviceInput } from './useAccountAdvice';
 
 import {
     type AdviceValueRequestInput,
@@ -44,7 +48,6 @@ import {
     type AdviceValueRequestResult,
     valueSpecOf,
 } from './adviceValueModel';
-import { type PersonalLimits } from './adviceViewModel';
 import {
     buildSizingAdvisor,
     personalAdvisorOptionsOf,
@@ -53,7 +56,6 @@ import {
     type SizingAdvisorBuild,
     SizingAdvisorBuildKind,
 } from './personalRuleOptions';
-import { type UseAccountAdviceInput } from './useAccountAdvice';
 
 export enum AdviceInputKind {
     Inactive = 'inactive',

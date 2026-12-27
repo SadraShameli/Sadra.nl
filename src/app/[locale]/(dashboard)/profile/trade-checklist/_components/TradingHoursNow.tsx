@@ -1,11 +1,11 @@
 'use client';
 
+import type { TextContext } from '~/lib/i18n/Translator';
 import type { TimeWindow } from '~/lib/trading/types';
 
 import { useIsPagePending } from '~/components/PendingPage';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useNow } from '~/components/useNow';
-import { type TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { planClock, windowAt } from '~/lib/trading/planWindows';
 

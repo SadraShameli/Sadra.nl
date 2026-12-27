@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
-import { type AccountState } from './AccountState';
+import type { AccountState } from './AccountState';
+
 import { DailyLossLimitBreachEffect } from './DailyLossLimit';
 import {
     type ContractCount,

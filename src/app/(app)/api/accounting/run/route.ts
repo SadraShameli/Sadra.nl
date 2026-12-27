@@ -2,6 +2,7 @@ import { and, eq } from 'drizzle-orm';
 import { type NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 
+import type { RuleSet } from '~/lib/accounting/core/rules/rule-set';
 import type { BankAccount } from '~/lib/accounting/core/types';
 import type {
     DecryptedCredential,
@@ -15,7 +16,6 @@ import {
     ExplainedError,
     explanationOf,
 } from '~/lib/accounting/core/ExplainedError';
-import { type RuleSet } from '~/lib/accounting/core/rules/rule-set';
 import {
     CredentialRegistry,
     CredentialRole,

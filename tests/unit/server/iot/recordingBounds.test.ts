@@ -1,4 +1,5 @@
-import { type inferRouterOutputs } from '@trpc/server';
+import type { inferRouterOutputs } from '@trpc/server';
+
 import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
 

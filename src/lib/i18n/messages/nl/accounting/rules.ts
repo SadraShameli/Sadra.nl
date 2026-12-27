@@ -1,5 +1,5 @@
-import { type ruleMessages } from '~/lib/i18n/messages/en/accounting/rules';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { ruleMessages } from '~/lib/i18n/messages/en/accounting/rules';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchRuleMessages: Translated<typeof ruleMessages> = {
     backtest: {

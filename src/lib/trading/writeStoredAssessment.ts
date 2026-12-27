@@ -1,9 +1,10 @@
+import type {
+    AssessmentResult,
+    StoredAssessmentResult,
+} from '~/lib/schemas/trading';
+
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
-import {
-    type AssessmentResult,
-    type StoredAssessmentResult,
-} from '~/lib/schemas/trading';
 
 import { mapAssessmentTexts, readAssessmentText } from './AssessmentText';
 

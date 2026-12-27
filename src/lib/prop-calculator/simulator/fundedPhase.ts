@@ -1,5 +1,7 @@
-import { type DatedCharge } from '~/lib/prop-calculator/core/DatedCharge';
-import { type CouponDiscounts } from '~/lib/prop-calculator/core/FeeSchedule';
+import type { DatedCharge } from '~/lib/prop-calculator/core/DatedCharge';
+import type { CouponDiscounts } from '~/lib/prop-calculator/core/FeeSchedule';
+import type { PayoutRequestPolicy } from '~/lib/prop-calculator/core/PayoutRequestPolicy';
+
 import {
     type FundedCycleTracker,
     type FundedPayoutResult,
@@ -11,8 +13,15 @@ import {
     canTakeFundedReset,
     fundedResetFee,
 } from '~/lib/prop-calculator/core/FundedReset';
-import { type PayoutRequestPolicy } from '~/lib/prop-calculator/core/PayoutRequestPolicy';
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
+
+import type {
+    FundedDayStepOptions,
+    FundedFromStateOptions,
+    FundedHorizonOptions,
+    FundedHorizonResult,
+    LiveTransferOptions,
+} from './types';
 
 import { runDay } from './day';
 import {
@@ -20,13 +29,6 @@ import {
     runLiveTransferContinuation,
 } from './livePhase';
 import { newPhaseStats } from './PhaseStats';
-import {
-    type FundedDayStepOptions,
-    type FundedFromStateOptions,
-    type FundedHorizonOptions,
-    type FundedHorizonResult,
-    type LiveTransferOptions,
-} from './types';
 
 export enum FundedDayOutcomeKind {
     Busted = 'busted',

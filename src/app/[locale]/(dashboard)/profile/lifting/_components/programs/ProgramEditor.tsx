@@ -1,12 +1,15 @@
 'use client';
 
+import type { z } from 'zod';
+
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Plus, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
-import { type z } from 'zod';
+
+import type { ProgramCategory } from '~/lib/lifting/types';
 
 import { ExerciseListEditor } from '~/app/[locale]/(dashboard)/profile/lifting/_components/ExerciseListEditor';
 import { SaveBar } from '~/components/dashboard';
@@ -47,7 +50,6 @@ import {
 } from '~/lib/lifting/programs/ProgramDraft';
 import { blockSummary } from '~/lib/lifting/programs/programLifts';
 import { isLightWeek } from '~/lib/lifting/programs/programWeeks';
-import { type ProgramCategory } from '~/lib/lifting/types';
 import { routes } from '~/lib/site/routes';
 import { useTRPC } from '~/trpc/react';
 

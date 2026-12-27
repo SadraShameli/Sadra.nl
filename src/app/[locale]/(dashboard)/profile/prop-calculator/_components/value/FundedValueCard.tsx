@@ -3,6 +3,11 @@
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
+import type { FundedValueEstimateResult } from '~/lib/prop-calculator/advisor/value';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import { isAwaitingToolsResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/BankrollRunStatus';
 import { useToolsRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/useToolsRequest';
 import { CheckedField } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CheckedField';
@@ -10,8 +15,6 @@ import {
     SAMPLE_AMOUNT,
     SAMPLE_COUNT,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/pendingSamples';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import { type ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
 import { SIM_DEBOUNCE_MS } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useCalculator';
 import { useDebouncedValue } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useDebouncedSimulation';
 import { ToolsWorkerPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
@@ -26,8 +29,6 @@ import {
     assumptionText,
     liveTransferAssumptionLines,
 } from '~/lib/prop-calculator/advisor';
-import { type FundedValueEstimateResult } from '~/lib/prop-calculator/advisor/value';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 import { stableJson } from '~/lib/stableJson';
 
 import { ValueBlock } from './ValueBlock';

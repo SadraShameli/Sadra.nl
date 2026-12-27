@@ -10,6 +10,7 @@ import type {
     MutationHistory,
     ReturnScope,
 } from '~/lib/accounting/visualization';
+import type { Translator } from '~/lib/i18n/Translator';
 
 import { ChartSize } from '~/components/ChartSkeleton';
 import { Button } from '~/components/ui/button';
@@ -24,7 +25,6 @@ import { SkeletonText } from '~/components/ui/skeleton';
 import { ToolbarSelect } from '~/components/ui/toolbar-select';
 import { LedgerMovementCategory } from '~/lib/accounting/core/LedgerMovement';
 import { Eur } from '~/lib/accounting/core/money';
-import { type Translator } from '~/lib/i18n/Translator';
 import { cn } from '~/lib/utilities';
 
 import {

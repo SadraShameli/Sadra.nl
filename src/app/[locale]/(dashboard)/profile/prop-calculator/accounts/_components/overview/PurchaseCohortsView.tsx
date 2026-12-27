@@ -10,7 +10,8 @@ import {
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { useText } from '~/lib/i18n/useText';
 
-import { type PurchaseCohortRow } from './overviewModel';
+import type { PurchaseCohortRow } from './overviewModel';
+
 import { OverviewTable } from './OverviewTable';
 
 enum PurchaseCohortsViewColumn {

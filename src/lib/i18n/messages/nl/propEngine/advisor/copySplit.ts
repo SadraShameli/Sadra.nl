@@ -1,5 +1,5 @@
-import { type propEngineAdvisorCopySplitMessages } from '~/lib/i18n/messages/en/propEngine/advisor/copySplit';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propEngineAdvisorCopySplitMessages } from '~/lib/i18n/messages/en/propEngine/advisor/copySplit';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropEngineAdvisorCopySplitMessages: Translated<
     typeof propEngineAdvisorCopySplitMessages

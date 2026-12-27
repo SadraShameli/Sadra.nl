@@ -1,13 +1,16 @@
 import { z } from 'zod';
 
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
-import { type AccountState } from './AccountState';
+import type { AccountState } from './AccountState';
+import type { FundedCycleSnapshot } from './DayPolicy';
+import type { PayoutLadder } from './PayoutTiers';
+import type { Plan } from './Plan';
+
 import {
     CALENDAR_DAYS_PER_WEEK,
     SESSION_DAYS_PER_CALENDAR_WEEK,
 } from './constants';
-import { type FundedCycleSnapshot } from './DayPolicy';
 import {
     type Dollars,
     dollars,
@@ -25,8 +28,6 @@ import {
     minimumPayoutRequest,
     PayoutRequestPolicy,
 } from './PayoutRequestPolicy';
-import { type PayoutLadder } from './PayoutTiers';
-import { type Plan } from './Plan';
 import {
     applyPayoutFloorEffect,
     postPayoutThreshold,

@@ -1,5 +1,5 @@
-import { type economicsMessages } from '~/lib/i18n/messages/en/propToolPages/economics';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { economicsMessages } from '~/lib/i18n/messages/en/propToolPages/economics';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchEconomicsMessages: Translated<typeof economicsMessages> = {
     attemptPrice: 'Gemiddelde kosten per poging',

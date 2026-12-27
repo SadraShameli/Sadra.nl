@@ -1,4 +1,4 @@
-import { type Instant, type Metadata } from 'next';
+import type { Instant, Metadata } from 'next';
 
 import { ScopedMessages } from '~/components/ScopedMessages';
 

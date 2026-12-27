@@ -1,5 +1,5 @@
-import { type accountDetailRiskCheckMessages } from '~/lib/i18n/messages/en/propAccountDetail/riskCheck';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { accountDetailRiskCheckMessages } from '~/lib/i18n/messages/en/propAccountDetail/riskCheck';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchAccountDetailRiskCheckMessages: Translated<
     typeof accountDetailRiskCheckMessages

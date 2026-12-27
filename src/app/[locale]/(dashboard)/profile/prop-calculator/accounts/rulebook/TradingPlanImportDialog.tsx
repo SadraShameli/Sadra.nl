@@ -3,6 +3,8 @@
 import { ClipboardList } from 'lucide-react';
 import { useState } from 'react';
 
+import type { RulebookParameters } from '~/lib/prop-calculator/advisor';
+
 import { QueryErrorNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import { MissingValue } from '~/components/MissingValue';
 import { BlockableLink } from '~/components/NavigationBlocker';
@@ -25,7 +27,6 @@ import {
     TableRow,
 } from '~/components/ui/table';
 import { useText } from '~/lib/i18n/useText';
-import { type RulebookParameters } from '~/lib/prop-calculator/advisor';
 import { routes } from '~/lib/site/routes';
 import { cn } from '~/lib/utilities';
 

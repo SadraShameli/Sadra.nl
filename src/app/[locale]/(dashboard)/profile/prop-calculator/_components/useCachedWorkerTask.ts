@@ -2,12 +2,13 @@
 
 import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 
+import type {
+    ComputationId,
+    ComputationResultMap,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationId';
+
 import { ComputationCache } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/computationCache';
 import { useIsComputationHeld } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationHold';
-import {
-    type ComputationId,
-    type ComputationResultMap,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationId';
 import {
     ComputationCacheContext,
     useDebouncedValue,

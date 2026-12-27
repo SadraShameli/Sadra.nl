@@ -1,6 +1,7 @@
 import { useId } from 'react';
 
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+
 import { ValueOrMissing } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ValueOrMissing';
 import { DetailList, DetailListLayout } from '~/components/DetailList';
 import { PanelSubheading } from '~/components/PanelSubheading';

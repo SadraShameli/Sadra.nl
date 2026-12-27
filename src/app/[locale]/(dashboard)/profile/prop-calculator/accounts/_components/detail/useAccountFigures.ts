@@ -2,12 +2,13 @@
 
 import { useMemo } from 'react';
 
-import { type AccountValueColumns } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountValueColumns';
-import { type LastFigures } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/lastFigures';
+import type { AccountValueColumns } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountValueColumns';
+import type { LastFigures } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/lastFigures';
+import type { AccountStage } from '~/lib/prop-accounts';
+
 import { useLastFigures } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/useLastFigures';
 import { accountFromStateViewOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/accountFromStateModel';
 import { useText } from '~/lib/i18n/useText';
-import { type AccountStage } from '~/lib/prop-accounts';
 
 import {
     type AccountFigures,

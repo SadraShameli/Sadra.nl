@@ -27,8 +27,9 @@ import {
 } from '~/lib/prop-calculator';
 import { portfolioEntrySchema } from '~/lib/schemas/url';
 
+import type { PortfolioEntry } from './types';
+
 import { CouponFields, type CouponPercentName } from './CouponFields';
-import { type PortfolioEntry } from './types';
 
 const GLOBAL_SIZING_KEY = 'global';
 const SIZING_HEADING_ID = 'portfolio-entry-sizing-heading';

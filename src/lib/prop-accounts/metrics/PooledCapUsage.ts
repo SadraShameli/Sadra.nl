@@ -12,7 +12,7 @@ import {
     UnverifiedFirmAccountPolicy,
 } from '~/lib/prop-calculator';
 
-import { type PlanGroup, type PortfolioLedger } from './PortfolioLedger';
+import type { PlanGroup, PortfolioLedger } from './PortfolioLedger';
 
 export interface FundedSlotCounts {
     readonly active: number;

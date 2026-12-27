@@ -32,6 +32,8 @@ import {
 } from '~/lib/schemas/propAccountOutputs';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
+import type { TradingPlanSource } from './rulebookFromTradingPlan';
+
 import {
     DEFAULT_FORM_VALUES,
     RULEBOOK_FIELD_NAMES,
@@ -40,7 +42,6 @@ import {
     type RulebookFormValues,
     rulebookToFormValues,
 } from './rulebookFormValues';
-import { type TradingPlanSource } from './rulebookFromTradingPlan';
 import {
     AlertsSection,
     BankrollSection,

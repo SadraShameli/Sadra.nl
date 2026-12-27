@@ -22,8 +22,11 @@ import {
 import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountsText } from '~/lib/prop-accounts/core';
+import type { DecisionAdherence } from '~/lib/prop-accounts/metrics';
+
 import { useTodayIsoDate } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import { BalanceDialog } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/BalanceDialog';
 import {
     previousValueNoteOf,
@@ -80,9 +83,7 @@ import {
     usdCentsText,
     usdCentsToText,
 } from '~/lib/prop-accounts';
-import { type AccountsText } from '~/lib/prop-accounts/core';
 import { accountsMessage, accountsPartText } from '~/lib/prop-accounts/core';
-import { type DecisionAdherence } from '~/lib/prop-accounts/metrics';
 import { snapshotFieldLabel } from '~/lib/prop-accounts/snapshots';
 import { findFirm, FirmId, type Plan } from '~/lib/prop-calculator';
 import { routes } from '~/lib/site/routes';

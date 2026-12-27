@@ -1,44 +1,44 @@
-import { type AccountState } from '~/lib/prop-calculator/core/AccountState';
-import { type DatedCharge } from '~/lib/prop-calculator/core/DatedCharge';
-import {
-    type DayPolicy,
-    type DayStopRule,
-    type FundedCycleSnapshot,
-    type RungSizing,
+import type { AccountState } from '~/lib/prop-calculator/core/AccountState';
+import type { DatedCharge } from '~/lib/prop-calculator/core/DatedCharge';
+import type {
+    DayPolicy,
+    DayStopRule,
+    FundedCycleSnapshot,
+    RungSizing,
 } from '~/lib/prop-calculator/core/DayPolicy';
-import { type CouponDiscounts } from '~/lib/prop-calculator/core/FeeSchedule';
-import {
-    type FundedCycleSeed,
-    type FundedCycleTracker,
+import type { CouponDiscounts } from '~/lib/prop-calculator/core/FeeSchedule';
+import type {
+    FundedCycleSeed,
+    FundedCycleTracker,
 } from '~/lib/prop-calculator/core/FundedPayoutCycle';
-import { type InstrumentSymbol } from '~/lib/prop-calculator/core/Instruments';
-import {
-    type Dollars,
-    type Fraction0to1,
+import type { InstrumentSymbol } from '~/lib/prop-calculator/core/Instruments';
+import type {
+    Dollars,
+    Fraction0to1,
 } from '~/lib/prop-calculator/core/lib/units';
-import { type LiveAccountState } from '~/lib/prop-calculator/core/LiveAccountState';
-import { type LivePlan } from '~/lib/prop-calculator/core/LivePlan';
-import { type PayoutRequestPolicy } from '~/lib/prop-calculator/core/PayoutRequestPolicy';
-import { type Plan } from '~/lib/prop-calculator/core/Plan';
-import { type PositionSizingConfig } from '~/lib/prop-calculator/core/PositionSizing';
-import { type ReplacementInputs } from '~/lib/prop-calculator/core/Replacement';
-import { type Roi } from '~/lib/prop-calculator/core/Roi';
-import { type TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
-import {
-    type ReplayCursor,
-    type ReplayTally,
-    type TradeReplay,
+import type { LiveAccountState } from '~/lib/prop-calculator/core/LiveAccountState';
+import type { LivePlan } from '~/lib/prop-calculator/core/LivePlan';
+import type { PayoutRequestPolicy } from '~/lib/prop-calculator/core/PayoutRequestPolicy';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
+import type { PositionSizingConfig } from '~/lib/prop-calculator/core/PositionSizing';
+import type { ReplacementInputs } from '~/lib/prop-calculator/core/Replacement';
+import type { Roi } from '~/lib/prop-calculator/core/Roi';
+import type { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
+import type {
+    ReplayCursor,
+    ReplayTally,
+    TradeReplay,
 } from '~/lib/prop-calculator/replay';
-import { type Rng } from '~/lib/prop-calculator/rng';
-import {
-    type Estimate,
-    type UncertainValue,
+import type { Rng } from '~/lib/prop-calculator/rng';
+import type {
+    Estimate,
+    UncertainValue,
 } from '~/lib/prop-calculator/stats';
 
-import {
-    type LossStreak,
-    type PhaseStats,
-    type TradeTotals,
+import type {
+    LossStreak,
+    PhaseStats,
+    TradeTotals,
 } from './PhaseStats';
 
 export enum CorrelationMode {

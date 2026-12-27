@@ -1,6 +1,7 @@
 import { type ClipboardEvent, useRef, useState } from 'react';
 
-import { type Locale } from './Locale';
+import type { Locale } from './Locale';
+
 import {
     editTypedNumber,
     shownNumberDraft,

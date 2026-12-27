@@ -3,6 +3,9 @@
 import { useMemo, useState } from 'react';
 import { z } from 'zod';
 
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { SimInputs } from '~/lib/prop-calculator';
+
 import { packInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/simulationInputs';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import {
@@ -17,9 +20,7 @@ import { HeatTip } from '~/components/ui/heat-tip';
 import InfoPopover from '~/components/ui/info-popover';
 import { Skeleton, SkeletonText } from '~/components/ui/skeleton';
 import { ToolbarSelect } from '~/components/ui/toolbar-select';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
-import { type SimInputs } from '~/lib/prop-calculator';
 import { simInputsSizingIssue } from '~/lib/prop-calculator/simulator';
 import { ToolSectionId } from '~/lib/site/toolSectionIds';
 import { cn } from '~/lib/utilities';

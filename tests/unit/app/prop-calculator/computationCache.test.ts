@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import type { ScenarioRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/RuleStressTestPanel';
+import type { Cell } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SensitivityHeatmap';
+import type { AdvisorWorkerResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/advisorWorkerMessages';
+
 import {
     ComputationCache,
     DEFAULT_COMPUTATION_CACHE_CAPACITY,
@@ -7,10 +11,7 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/computationCache';
 import { ComputationId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationId';
 import { StressScenarioKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ruleStressScenarios';
-import { type ScenarioRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/RuleStressTestPanel';
-import { type Cell } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SensitivityHeatmap';
 import { simInputsCacheKey } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/simInputsCacheKey';
-import { type AdvisorWorkerResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/advisorWorkerMessages';
 import {
     ApexVariant,
     FirmId,

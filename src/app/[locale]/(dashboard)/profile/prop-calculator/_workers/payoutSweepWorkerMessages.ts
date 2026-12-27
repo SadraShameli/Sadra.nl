@@ -1,5 +1,6 @@
-import { type PayoutPlannerOutlook } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerModel';
-import { type PayoutPlannerStoredAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerStoredAccount';
+import type { PayoutPlannerOutlook } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerModel';
+import type { PayoutPlannerStoredAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerStoredAccount';
+
 import { findFirm, type FirmId, type Plan } from '~/lib/prop-calculator';
 import {
     type DocumentedPolicySpec,

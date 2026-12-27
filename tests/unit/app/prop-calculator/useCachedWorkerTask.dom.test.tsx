@@ -2,6 +2,8 @@ import { act, Activity, StrictMode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { PayoutSweepResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/payoutSweepWorkerMessages';
+
 import { ComputationCache } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/computationCache';
 import { ComputationId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationId';
 import {
@@ -18,7 +20,6 @@ import {
     WorkerTaskPhase,
     type WorkerTaskState,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
-import { type PayoutSweepResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/payoutSweepWorkerMessages';
 import { PayoutSizeSweepResultKind } from '~/lib/prop-calculator/advisor';
 
 interface TestRequest {

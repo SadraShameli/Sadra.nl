@@ -1,13 +1,15 @@
 'use client';
 
-import { type Column, type RowData } from '@tanstack/react-table';
+import type { Column, RowData } from '@tanstack/react-table';
+import type { DateRange } from 'react-day-picker';
+
 import { endOfDay, startOfDay } from 'date-fns';
 import { useState } from 'react';
-import { type DateRange } from 'react-day-picker';
 
-import { type CalendarWeekStart } from '~/components/ui/calendar';
-import { type dataTableFeatures } from '~/components/ui/data-table.features';
-import { type DateSpan } from '~/components/ui/date-picker';
+import type { CalendarWeekStart } from '~/components/ui/calendar';
+import type { dataTableFeatures } from '~/components/ui/data-table.features';
+import type { DateSpan } from '~/components/ui/date-picker';
+
 import { FilterDateRange } from '~/components/ui/filter-date-range';
 
 export type DataTableDateRangeProperties<TData extends RowData> = {

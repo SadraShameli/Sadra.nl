@@ -1,5 +1,7 @@
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 
+import type { Rng } from '~/lib/prop-calculator/rng';
+
 import {
     ContractLimitKind,
     contracts,
@@ -33,7 +35,6 @@ import {
     buildTptLivePlan,
 } from '~/lib/prop-calculator/firms/tpt/TptLive';
 import { buildTradeifyLivePlan } from '~/lib/prop-calculator/firms/tradeify/TradeifyLive';
-import { type Rng } from '~/lib/prop-calculator/rng';
 import {
     type LiveDayRunOptions,
     type LiveSimInputs,

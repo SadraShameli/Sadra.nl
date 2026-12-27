@@ -1,10 +1,11 @@
 'use client';
 
+import type { DateRange } from 'react-day-picker';
+
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeftRight, CalendarIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
-import { type DateRange } from 'react-day-picker';
 
 import type {
     RawTransaction,

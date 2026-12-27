@@ -25,10 +25,11 @@ import {
     CvSectionKind,
 } from '~/lib/schemas/resume';
 
+import type { CvSectionPath } from './cvPaths';
+
 import { CvDetailsPanel } from './CvDetailsPanel';
 import { CvEntryList } from './CvEntryList';
 import { CvLanguageList } from './CvLanguageList';
-import { type CvSectionPath } from './cvPaths';
 import { CvSectionOrder } from './CvSectionOrder';
 import { CvSectionPanel } from './CvSectionPanel';
 import { CvSkillGroupList } from './CvSkillGroupList';

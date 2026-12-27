@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { SimInputs } from '~/lib/prop-calculator/simulator';
+
 import {
     ApexVariant,
     effectivePayoutRequest,
@@ -26,7 +28,6 @@ import {
     type RulebookParameters,
 } from '~/lib/prop-calculator/advisor';
 import { findFirm } from '~/lib/prop-calculator/firms';
-import { type SimInputs } from '~/lib/prop-calculator/simulator';
 
 function apexPlan(variant: ApexVariant): Plan {
     const plan = findFirm(FirmId.Apex)?.findPlan({

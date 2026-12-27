@@ -1,8 +1,9 @@
+import type { SessionReset } from '~/lib/prop-calculator/core/SessionReset';
+
 import {
     dayNumberOf,
     isWeekendDay,
 } from '~/lib/prop-calculator/core/lib/isoDate';
-import { type SessionReset } from '~/lib/prop-calculator/core/SessionReset';
 
 const HOURS_PER_DAY = 24;
 const MS_PER_HOUR = 3_600_000;

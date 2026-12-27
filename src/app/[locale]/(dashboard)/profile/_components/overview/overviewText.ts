@@ -1,6 +1,6 @@
 import { isSameDay, parseISO } from 'date-fns';
 
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 
 type OverviewText = TextContext<'profile.overview'>;
 

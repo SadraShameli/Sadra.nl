@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { PropAccountRow } from '~/server/db/schemas/prop';
+
 import {
     type AccountAlert,
     AlertEvaluator,
@@ -14,7 +16,6 @@ import {
 } from '~/lib/prop-accounts/alerts';
 import { accountsMessage } from '~/lib/prop-accounts/core';
 import { AccountStage } from '~/lib/prop-accounts/core';
-import { type PropAccountRow } from '~/server/db/schemas/prop';
 
 import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
 import {

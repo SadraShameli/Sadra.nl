@@ -1,5 +1,5 @@
-import { type rulebookViewMessages } from '~/lib/i18n/messages/en/propAccountPages/rulebook/page';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { rulebookViewMessages } from '~/lib/i18n/messages/en/propAccountPages/rulebook/page';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchRulebookViewMessages: Translated<
     typeof rulebookViewMessages

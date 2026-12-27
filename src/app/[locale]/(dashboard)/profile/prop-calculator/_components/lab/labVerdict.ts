@@ -1,4 +1,4 @@
-import { type LabResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useLabSimulation';
+import type { LabResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useLabSimulation';
 
 export type LabFigures = Pick<
     LabResult,

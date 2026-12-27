@@ -1,5 +1,5 @@
-import { type Metadata } from 'next';
-import { type ReactNode } from 'react';
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 
 import { IconList } from '~/app/[locale]/(app)/legal/_components/IconList';
 import { LegalDocument } from '~/app/[locale]/(app)/legal/_components/LegalDocument';

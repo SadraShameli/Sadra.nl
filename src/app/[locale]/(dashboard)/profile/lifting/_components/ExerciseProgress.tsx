@@ -5,6 +5,8 @@ import { subDays, subMonths } from 'date-fns';
 import { TrendingUp } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
+import type { MessageKey } from '~/lib/i18n/Translator';
+
 import {
     PR_DATE_COLUMN,
     prTableColumns,
@@ -24,7 +26,6 @@ import { FilterSelect } from '~/components/ui/filter-select';
 import { ToolbarSelect } from '~/components/ui/toolbar-select';
 import { useIsClient } from '~/components/useIsClient';
 import { useToday } from '~/components/useToday';
-import { type MessageKey } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { WeightUnit } from '~/lib/lifting/format';
 import { bestE1rmByLocalDay } from '~/lib/lifting/localDayTrends';

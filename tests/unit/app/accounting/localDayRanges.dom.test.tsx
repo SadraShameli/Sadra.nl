@@ -1,5 +1,6 @@
+import type { DateRange } from 'react-day-picker';
+
 import { act, type ReactNode } from 'react';
-import { type DateRange } from 'react-day-picker';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 

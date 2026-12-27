@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
+
 import { firmsModelOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/firms/firmsModel';
 import {
     ScaleGateStatus,
@@ -16,7 +18,6 @@ import {
     firmKeyId,
 } from '~/lib/prop-accounts/core';
 import { LiveTransferRateUnavailable } from '~/lib/prop-accounts/firms';
-import { type SampleThresholds } from '~/lib/prop-calculator/advisor';
 
 import {
     account,

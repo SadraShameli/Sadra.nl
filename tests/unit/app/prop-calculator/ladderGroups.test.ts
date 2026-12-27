@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import type { LadderScore } from '~/lib/prop-calculator';
+
 import { ladderGroupsOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ladderGroups';
-import { type LadderScore } from '~/lib/prop-calculator';
 
 function rankingOf(scores: readonly LadderScore[]) {
     return {

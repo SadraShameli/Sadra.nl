@@ -65,6 +65,8 @@ import { useMessages } from 'next-intl';
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 
+import type { Messages } from '~/lib/i18n/messages';
+
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import {
@@ -80,7 +82,6 @@ import {
     SelectValue,
 } from '~/components/ui/select';
 import { Separator } from '~/components/ui/separator';
-import { type Messages } from '~/lib/i18n/messages';
 import { cn } from '~/lib/utilities';
 
 const ROOT_NAME = 'Editor';

@@ -26,8 +26,16 @@ import {
     type UncertainValue,
 } from '~/lib/prop-calculator/stats';
 
-import { type AccountSubstate } from './AccountSubstate';
-import { type Advice } from './Advice';
+import type { AccountSubstate } from './AccountSubstate';
+import type { Advice } from './Advice';
+import type {
+    EngineLadderScoreConfig,
+    EngineOptimumRequest,
+    LadderSearchRequest,
+} from './EngineOptimumRequest';
+import type { ReconstructedFundedOrEvalAccount } from './ReconstructedAccount';
+import type { RulebookParameters } from './Rulebook';
+
 import { adviceProvenance } from './AdviceProvenance';
 import { AdviceSource } from './AdviceSource';
 import {
@@ -52,11 +60,6 @@ import {
 } from './DifferenceReason';
 import { NO_COMMISSION } from './DocumentedSizing';
 import {
-    type EngineLadderScoreConfig,
-    type EngineOptimumRequest,
-    type LadderSearchRequest,
-} from './EngineOptimumRequest';
-import {
     type EngineOptimumRunnerResult,
     LadderEngineOptimumResultKind,
     type LadderScoredEngineOptimumResult,
@@ -68,9 +71,7 @@ import {
 import { NO_PERSONAL_CAPS, type PersonalCaps } from './PersonalCaps';
 import { advisorPlaceableMinimum } from './PlaceableMinimum';
 import { type EnginePolicy, personalDayLimitsOf } from './policy';
-import { type ReconstructedFundedOrEvalAccount } from './ReconstructedAccount';
 import { contractLimitOf, riskCaps, type RiskCaps } from './RiskCaps';
-import { type RulebookParameters } from './Rulebook';
 import { rulebookDeviation } from './RulebookDeviation';
 import { type EvalRuleContext, ruleContextAt } from './RuleContext';
 import { DEFAULT_FUNDED_HORIZON_DAYS, SizingAdvisor } from './SizingAdvisor';

@@ -1,5 +1,5 @@
-import { type visualizationMessages } from '~/lib/i18n/messages/en/accounting/visualizations';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { visualizationMessages } from '~/lib/i18n/messages/en/accounting/visualizations';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchVisualizationMessages: Translated<
     typeof visualizationMessages

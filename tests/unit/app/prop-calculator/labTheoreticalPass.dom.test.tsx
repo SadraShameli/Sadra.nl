@@ -10,7 +10,8 @@ import {
     vi,
 } from 'vitest';
 
-import { type LabScenario } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import type { LabScenario } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+
 import {
     type LabResult,
     useLabSimulation,

@@ -1,4 +1,4 @@
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 
 import type { TimeWindow, TradingPlanConfig, TradingPlanRow } from './types';
 

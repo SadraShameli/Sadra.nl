@@ -1,8 +1,9 @@
+import type { ReplayCalendar } from './ReplayCalendar';
+import type { ReplayDiary } from './ReplayDiary';
+import type { ReplayTally } from './ReplayTally';
+import type { SessionTrade } from './SessionTrades';
+
 import { isTurned, turnedToStop } from './EdgeCut';
-import { type ReplayCalendar } from './ReplayCalendar';
-import { type ReplayDiary } from './ReplayDiary';
-import { type ReplayTally } from './ReplayTally';
-import { type SessionTrade } from './SessionTrades';
 
 export interface OpenPosition {
     readonly atRisk: number;

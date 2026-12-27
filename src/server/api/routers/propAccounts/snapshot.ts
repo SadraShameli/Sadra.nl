@@ -2,6 +2,8 @@ import { and, eq } from 'drizzle-orm';
 import 'server-only';
 import { z } from 'zod';
 
+import type { Plan } from '~/lib/prop-calculator';
+
 import {
     type AccountEventChange,
     accountStageOn,
@@ -15,7 +17,6 @@ import {
     type PropDatabase,
     PropQuotaGuard,
 } from '~/lib/prop-accounts/server';
-import { type Plan } from '~/lib/prop-calculator';
 import {
     okOutputSchema,
     PropQuota,

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
+
 import {
     scaleGateFromLedger,
     type ScaleGateInputs,
@@ -14,7 +16,6 @@ import {
     FeeKind,
     usdCents,
 } from '~/lib/prop-accounts/core';
-import { type SampleThresholds } from '~/lib/prop-calculator/advisor';
 
 import {
     account,

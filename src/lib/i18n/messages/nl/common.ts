@@ -1,5 +1,5 @@
-import { type commonMessages } from '~/lib/i18n/messages/en/common';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { commonMessages } from '~/lib/i18n/messages/en/common';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchCommonMessages: Translated<typeof commonMessages> = {
     actions: {

@@ -10,10 +10,11 @@ import {
     vi,
 } from 'vitest';
 
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+
 import { EvalLadderScope } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/AppliedEvalLadderNotice';
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import { EditInputsDialog } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/EditInputsDialog';
-import { type CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import {
     ALL_FIRMS,
     type DayPolicy,

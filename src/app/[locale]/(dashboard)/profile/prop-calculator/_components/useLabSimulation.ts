@@ -2,6 +2,8 @@
 
 import { useContext, useEffect, useRef, useState } from 'react';
 
+import type { Plan, RungSizing } from '~/lib/prop-calculator';
+
 import { planReferenceOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/bankrollModel';
 import {
     type LabRunInputs,
@@ -15,7 +17,8 @@ import {
     type ToolsWorkerResult,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
 import { errorText } from '~/lib/i18n/ErrorText';
-import { type Plan, type RungSizing } from '~/lib/prop-calculator';
+
+import type { LabScenario } from './types';
 
 import { ComputationCache, initialFor } from './computationCache';
 import { useIsComputationHeld } from './ComputationHold';
@@ -25,7 +28,6 @@ import {
     partitionBySizing,
     type SizingRefusal,
 } from './simulationFailure';
-import { type LabScenario } from './types';
 import {
     ComputationCacheContext,
     useDebouncedValue,

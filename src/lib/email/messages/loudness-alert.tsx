@@ -2,6 +2,8 @@ import type { ReactElement } from 'react';
 
 import { Heading, Text } from 'react-email';
 
+import type { TextContext } from '~/lib/i18n/Translator';
+
 import { EmailKind } from '~/lib/email/EmailKind';
 import {
     ALL_FRACTION_DIGITS,
@@ -9,7 +11,6 @@ import {
     notificationSettingsUrl,
 } from '~/lib/email/NotificationEmail';
 import { BaseEmail } from '~/lib/email/templates/base';
-import { type TextContext } from '~/lib/i18n/Translator';
 
 interface LoudnessAlertTemplateProperties {
     deviceName?: string;

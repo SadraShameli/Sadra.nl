@@ -1,5 +1,5 @@
-import { type propEngineMessages } from '~/lib/i18n/messages/en/propEngine';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propEngineMessages } from '~/lib/i18n/messages/en/propEngine';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 import { dutchPropEngineAdvisorMessages } from './advisor';
 import { dutchPropEngineCoreMessages } from './core';

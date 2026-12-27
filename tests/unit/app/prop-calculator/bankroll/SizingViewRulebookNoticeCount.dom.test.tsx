@@ -2,6 +2,7 @@ import { act, lazy, Suspense } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import type * as DebouncedSimulationModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useDebouncedSimulation';
 
 import {
@@ -9,7 +10,6 @@ import {
     rulebookSourceNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/rulebookSource';
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
-import { type CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import { buildSimInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useCalculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 

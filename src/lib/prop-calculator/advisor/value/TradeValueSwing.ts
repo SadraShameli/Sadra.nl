@@ -1,3 +1,5 @@
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
+
 import {
     type DocumentedPolicySpec,
     documentedPolicySpecSchema,
@@ -8,7 +10,6 @@ import {
     ReconstructedLiveKind,
 } from '~/lib/prop-calculator/advisor/ReconstructedAccount';
 import { TradingPhase } from '~/lib/prop-calculator/core';
-import { type UncertainValue } from '~/lib/prop-calculator/stats';
 
 import { closedSessionOf } from './MilestoneState';
 import { valueAtState } from './ValueAtState';

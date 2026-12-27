@@ -4,11 +4,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { useForm, useWatch } from 'react-hook-form';
 
+import type { OAuthProvider } from '~/app/[locale]/(auth)/_components/OAuthProvider';
+
 import { AuthCard } from '~/app/[locale]/(auth)/_components/AuthCard';
 import { AuthLink } from '~/app/[locale]/(auth)/_components/AuthLink';
 import { withCurrentCallbackUrl } from '~/app/[locale]/(auth)/_components/callbackLinks';
 import { OAuthButtons } from '~/app/[locale]/(auth)/_components/OAuthButtons';
-import { type OAuthProvider } from '~/app/[locale]/(auth)/_components/OAuthProvider';
 import { OrDivider } from '~/app/[locale]/(auth)/_components/OrDivider';
 import { PasswordRules } from '~/app/[locale]/(auth)/_components/PasswordRules';
 import { savePendingEmail } from '~/app/[locale]/(auth)/_components/pendingEmail';

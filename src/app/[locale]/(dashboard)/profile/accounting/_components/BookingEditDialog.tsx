@@ -23,11 +23,12 @@ import { FieldRow } from '~/components/ui/field';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { useText } from '~/lib/i18n/useText';
 
+import type { TaxCodeOption } from './useTaxCodes';
+
 import { DialogMode, useDialogSubmitLabels } from './dialogSubmitLabels';
 import { directedAmount, useDirectionOptions } from './DirectionBadge';
 import { LedgerCombobox } from './LedgerCombobox';
 import { SwitchField } from './SwitchField';
-import { type TaxCodeOption } from './useTaxCodes';
 
 export interface PurchaseRule {
     direction: BookingDirection;

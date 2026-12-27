@@ -9,7 +9,7 @@ import {
 import { readablePatternParts } from '~/lib/accounting/core/rules/ReadablePattern';
 import { useText } from '~/lib/i18n/useText';
 
-import { type RuleView } from './RuleFormDialog';
+import type { RuleView } from './RuleFormDialog';
 
 type RuleSearch = Pick<RuleView, 'match' | 'matchType' | 'patternProblem'>;
 

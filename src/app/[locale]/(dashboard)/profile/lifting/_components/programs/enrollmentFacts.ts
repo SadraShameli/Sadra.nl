@@ -1,8 +1,8 @@
 import { parseISO } from 'date-fns';
 
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 
-import { type Enrollment } from './useEnrollment';
+import type { Enrollment } from './useEnrollment';
 
 export function enrollmentFacts(
     { format, t }: TextContext<'lifting'>,

@@ -3,10 +3,11 @@
 import { useId } from 'react';
 import { type Path, type UseFormReturn, useFormState } from 'react-hook-form';
 
+import type { CvInput } from '~/lib/schemas/resume';
+
 import { Field, FieldError, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Textarea } from '~/components/ui/textarea';
-import { type CvInput } from '~/lib/schemas/resume';
 
 export function CvTextField({
     className,

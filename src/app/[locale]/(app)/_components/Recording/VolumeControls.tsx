@@ -5,9 +5,10 @@ import { Slider } from '~/components/ui/slider';
 import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
 
+import type { PlaybackSpeed } from './types';
+
 import { SpeedControl } from './SpeedControl';
 import { RECORDER_TOGGLE_ON_CLASS } from './toggleStyles';
-import { type PlaybackSpeed } from './types';
 
 interface VolumeControlsProperties {
     hasRecordings: boolean;

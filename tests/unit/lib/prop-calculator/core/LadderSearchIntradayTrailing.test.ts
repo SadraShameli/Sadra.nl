@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { Rng } from '~/lib/prop-calculator/rng';
+
 import {
     ApexVariant,
     createInitialState,
@@ -23,7 +25,6 @@ import {
 import { ApexTraderFunding } from '~/lib/prop-calculator/firms/apex/ApexTraderFunding';
 import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
 import { TakeProfitTrader } from '~/lib/prop-calculator/firms/tpt/TakeProfitTrader';
-import { type Rng } from '~/lib/prop-calculator/rng';
 import { simulate } from '~/lib/prop-calculator/simulator';
 
 function apexPlan(variant: ApexVariant): Plan {

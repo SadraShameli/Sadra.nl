@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
+import type {
+    DocumentedPolicySpec,
+    EnginePolicy,
+} from '~/lib/prop-calculator/advisor/policy';
+
 import {
     buildEnginePolicy,
     DEFAULT_RULEBOOK,
@@ -8,10 +13,6 @@ import {
     type ReconstructedFundedOrEvalAccount,
     ReconstructedLiveKind,
 } from '~/lib/prop-calculator/advisor';
-import {
-    type DocumentedPolicySpec,
-    type EnginePolicy,
-} from '~/lib/prop-calculator/advisor/policy';
 import {
     continuationValue,
     RiskCandidateBasis,

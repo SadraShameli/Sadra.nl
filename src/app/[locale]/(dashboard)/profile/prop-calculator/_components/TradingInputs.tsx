@@ -3,6 +3,8 @@
 import { type ReactNode, useState } from 'react';
 import { z } from 'zod';
 
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import { SegmentedSwitch } from '~/components/dashboard';
 import { LabelWithInfo } from '~/components/LabelWithInfo';
 import { PanelSubheading } from '~/components/PanelSubheading';
@@ -45,9 +47,10 @@ import {
     edgePlausibilityNoteText,
     type PlausibilityThresholds,
 } from '~/lib/prop-calculator/economics';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 import { simInputsSizingIssue } from '~/lib/prop-calculator/simulator';
 import { CALCULATOR_SCALAR_BOUNDS } from '~/lib/schemas/url';
+
+import type { NumberRule } from './numberRule';
 
 import { FoldedFields } from './bankroll/FoldedFields';
 import { CouponFields } from './CouponFields';
@@ -55,7 +58,6 @@ import DayStopRulePicker from './DayStopRulePicker';
 import { purchaseCouponDiscounts } from './feePreview';
 import { InstrumentSelect } from './InstrumentSelect';
 import { inputHint } from './kpiDescriptions';
-import { type NumberRule } from './numberRule';
 import { describePlacedFundedRisk, placedFundedRisk } from './placedFundedRisk';
 import { describeRetry } from './retryDescription';
 import { riskDollarsToPercent, riskPercentToDollars } from './riskConversion';

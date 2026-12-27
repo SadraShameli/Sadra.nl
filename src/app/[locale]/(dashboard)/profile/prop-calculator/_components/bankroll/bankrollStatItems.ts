@@ -1,9 +1,10 @@
 import { createElement, type ReactNode } from 'react';
 
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { StatStripItem } from '~/components/StatStrip';
+
 import { largeCurrency } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/largeCurrency';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
 import { MissingValue } from '~/components/MissingValue';
-import { type StatStripItem } from '~/components/StatStrip';
 
 import {
     bankrollCycleDescription,

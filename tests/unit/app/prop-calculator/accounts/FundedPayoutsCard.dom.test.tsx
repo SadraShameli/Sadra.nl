@@ -13,9 +13,10 @@ vi.mock('recharts', async (importOriginal) => {
     };
 });
 
+import type { FundedPayoutsCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+
 import { PENDING_FIGURE } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/figureValues';
 import { FundedPayoutsCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/FundedPayoutsCard';
-import { type FundedPayoutsCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 
 import { infoText } from '../infoPopover';
 import { inlineWarningNotes, warningNotes } from './warningNotes';

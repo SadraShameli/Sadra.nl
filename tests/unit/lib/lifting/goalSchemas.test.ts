@@ -1,5 +1,6 @@
+import type { z } from 'zod';
+
 import { describe, expect, it } from 'vitest';
-import { type z } from 'zod';
 
 import {
     goalFormSchema,

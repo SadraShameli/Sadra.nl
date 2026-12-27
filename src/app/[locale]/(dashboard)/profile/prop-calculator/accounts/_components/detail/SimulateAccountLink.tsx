@@ -1,5 +1,11 @@
 import { useMemo } from 'react';
 
+import type {
+    MeasuredRebuyLag,
+    RulebookParameters,
+    SizingStage,
+} from '~/lib/prop-calculator/advisor';
+
 import { SimulationFailureNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SimulationFailureNotice';
 import { overviewPlanOptInsOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
 import { calculatorLinkForAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/calculatorLinkForAccount';
@@ -11,11 +17,6 @@ import {
     type Plan,
     serializePlanId,
 } from '~/lib/prop-calculator';
-import {
-    type MeasuredRebuyLag,
-    type RulebookParameters,
-    type SizingStage,
-} from '~/lib/prop-calculator/advisor';
 
 import { DetailSection } from './DetailParts';
 

@@ -1,7 +1,12 @@
 'use client';
 
-import { type RowData } from '@tanstack/react-table';
-import { type MouseEvent, type ReactNode } from 'react';
+import type { RowData } from '@tanstack/react-table';
+import type { MouseEvent, ReactNode } from 'react';
+
+import type {
+    DataTableColumn,
+    DataTableRow,
+} from '~/components/ui/data-table.features';
 
 import {
     CardToggle,
@@ -15,10 +20,6 @@ import {
     DATA_TABLE_ROW_TONE_CLASS,
     type DataTableCardParts,
 } from '~/components/ui/data-table-layout';
-import {
-    type DataTableColumn,
-    type DataTableRow,
-} from '~/components/ui/data-table.features';
 import {
     TableCell,
     TableGroupHeader,

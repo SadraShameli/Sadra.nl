@@ -1,5 +1,5 @@
-import { type firmsPageMessages } from '~/lib/i18n/messages/en/propAccountPages/firms';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { firmsPageMessages } from '~/lib/i18n/messages/en/propAccountPages/firms';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchFirmsPageMessages: Translated<typeof firmsPageMessages> = {
     addAccount: 'Account toevoegen',

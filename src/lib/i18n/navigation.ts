@@ -1,8 +1,10 @@
-import { createNavigation } from 'next-intl/navigation';
-import { type ComponentProps, type ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 
-import { type AppHref, type AppRoute, type SearchOrHash } from './AppRoute';
-import { type Locale } from './Locale';
+import { createNavigation } from 'next-intl/navigation';
+
+import type { AppHref, AppRoute, SearchOrHash } from './AppRoute';
+import type { Locale } from './Locale';
+
 import { routing } from './routing';
 
 const navigation = createNavigation(routing);

@@ -1,3 +1,5 @@
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import {
     type Dollars,
     dollars,
@@ -5,7 +7,6 @@ import {
     resolvePositionSizing,
     type SingleDayProfitTrigger,
 } from '~/lib/prop-calculator/core';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 
 import { isConfirmedTrigger } from './ConfirmedTrigger';
 import { type DocumentedRule, maxTradesPerDay } from './DocumentedRule';

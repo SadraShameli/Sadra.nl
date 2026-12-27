@@ -1,5 +1,5 @@
-import { type copyGroupsPageMessages } from '~/lib/i18n/messages/en/propAccountPages/copyGroups';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { copyGroupsPageMessages } from '~/lib/i18n/messages/en/propAccountPages/copyGroups';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchCopyGroupsPageMessages: Translated<
     typeof copyGroupsPageMessages

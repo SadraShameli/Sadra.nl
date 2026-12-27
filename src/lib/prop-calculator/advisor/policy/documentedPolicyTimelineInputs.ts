@@ -1,3 +1,5 @@
+import type { PortfolioTimelineInputs } from '~/lib/prop-calculator/portfolioTimeline';
+
 import {
     PayoutRequestPolicy,
     type Plan,
@@ -5,7 +7,6 @@ import {
     serializePlanId,
 } from '~/lib/prop-calculator/core';
 import { findFirm } from '~/lib/prop-calculator/firms';
-import { type PortfolioTimelineInputs } from '~/lib/prop-calculator/portfolioTimeline';
 
 import {
     buildDocumentedDayPolicies,

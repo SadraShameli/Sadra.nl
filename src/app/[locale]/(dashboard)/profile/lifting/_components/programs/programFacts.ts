@@ -1,5 +1,5 @@
-import { type Translator } from '~/lib/i18n/Translator';
-import { type ProgramCategory } from '~/lib/lifting/types';
+import type { Translator } from '~/lib/i18n/Translator';
+import type { ProgramCategory } from '~/lib/lifting/types';
 
 export function programFacts(
     t: Translator<'lifting'>,

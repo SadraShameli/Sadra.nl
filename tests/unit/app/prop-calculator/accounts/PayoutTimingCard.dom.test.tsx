@@ -2,11 +2,12 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PayoutTimingCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/PayoutTimingCard';
-import {
-    type PayoutTimingCardModel,
-    type PayoutTimingRow,
+import type {
+    PayoutTimingCardModel,
+    PayoutTimingRow,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/payoutTimingModel';
+
+import { PayoutTimingCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/PayoutTimingCard';
 
 import { infoText } from '../infoPopover';
 

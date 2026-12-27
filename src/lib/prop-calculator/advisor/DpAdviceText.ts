@@ -1,9 +1,10 @@
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import {
     CENTS_PER_DOLLAR,
     type FundedDpModelGap,
     FundedDpModelGapKind,
 } from '~/lib/prop-calculator/core';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 
 import {
     DpAdviceGap,

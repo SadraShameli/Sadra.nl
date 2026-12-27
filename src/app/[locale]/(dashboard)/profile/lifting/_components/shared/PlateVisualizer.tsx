@@ -2,10 +2,11 @@
 
 import { type CSSProperties, useMemo } from 'react';
 
+import type { UnitWeight } from '~/lib/lifting/types';
+
 import { useText } from '~/lib/i18n/useText';
 import { WeightUnit } from '~/lib/lifting/format';
 import { PlateCalculator } from '~/lib/lifting/math/plate-calculator';
-import { type UnitWeight } from '~/lib/lifting/types';
 
 const HEAVIEST_DRAWN_KG = 25;
 

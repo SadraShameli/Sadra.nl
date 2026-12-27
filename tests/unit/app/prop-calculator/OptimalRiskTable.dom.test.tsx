@@ -10,15 +10,16 @@ import {
     vi,
 } from 'vitest';
 
+import type { ObjectiveChoice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+
 import { RulebookSource } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/rulebookSource';
-import { type ObjectiveChoice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
 import {
     type CalculatorAction,
     CalculatorActionType,
     defaultCalculatorState,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import OptimalRiskTable from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/OptimalRiskTable';
-import { type CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import { buildSimInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useCalculator';
 import {
     type DayPolicy,

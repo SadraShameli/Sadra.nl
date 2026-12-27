@@ -1,4 +1,5 @@
-import { type AccountState } from './AccountState';
+import type { AccountState } from './AccountState';
+
 import {
     type Dollars,
     isAtOrBelowWithinCentTolerance,

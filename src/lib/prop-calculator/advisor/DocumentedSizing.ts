@@ -1,10 +1,10 @@
-import {
-    type DayStopRule,
-    type Dollars,
-    type Points,
+import type {
+    DayStopRule,
+    Dollars,
+    Points,
 } from '~/lib/prop-calculator/core';
 
-import { type RuleSource } from './RuleSource';
+import type { RuleSource } from './RuleSource';
 
 export const NO_COMMISSION = 0;
 

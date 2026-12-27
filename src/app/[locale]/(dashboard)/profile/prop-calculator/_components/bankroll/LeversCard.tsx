@@ -2,6 +2,9 @@
 
 import { type ReactNode, useCallback, useMemo } from 'react';
 
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { TextContext } from '~/lib/i18n/Translator';
+
 import { ToolsWorkerPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
 import {
     type BankrollLeverRowSummary,
@@ -16,8 +19,6 @@ import {
     DataTableKind,
 } from '~/components/ui/data-table';
 import { FieldRow } from '~/components/ui/field';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
-import { type TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     BankrollLeverKind,
@@ -25,6 +26,8 @@ import {
     LOSS_RISK_DRAWS,
 } from '~/lib/prop-calculator/economics';
 import { stableJson } from '~/lib/stableJson';
+
+import type { BankrollFields } from './useBankrollFields';
 
 import { BankrollField } from './BankrollField';
 import { BankrollListId, BankrollNumberId } from './bankrollFields';
@@ -38,7 +41,6 @@ import {
 } from './BankrollRunStatus';
 import { BankrollSection } from './BankrollSection';
 import { rulebookOwnerOf } from './rulebookSource';
-import { type BankrollFields } from './useBankrollFields';
 import { useBankrollVariant } from './useBankrollVariant';
 import { useToolsRequest } from './useToolsRequest';
 

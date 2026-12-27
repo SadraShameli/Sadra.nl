@@ -3,7 +3,7 @@ import 'server-only';
 import { resolveRole } from '~/lib/auth/roles';
 import { readSession } from '~/lib/auth/session';
 
-import { type DashboardUser } from './DashboardUser';
+import type { DashboardUser } from './DashboardUser';
 
 export async function readDashboardUser(): Promise<DashboardUser | null> {
     const session = await readSession();

@@ -1,7 +1,8 @@
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountListAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import type { PropCopyGroupRow } from '~/server/db/schemas/prop';
 
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
-import { type AccountListAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';
 import {
     type AccountStage,
@@ -18,7 +19,6 @@ import {
     stageCountsOf,
     trackedAccountOf,
 } from '~/lib/prop-accounts';
-import { type AccountsText } from '~/lib/prop-accounts/core';
 import {
     copyGroupCreateSchema,
     MAX_ACCOUNT_LABEL_LENGTH,

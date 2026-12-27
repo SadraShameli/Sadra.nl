@@ -7,7 +7,7 @@ import {
     startOfMinute,
 } from 'date-fns';
 
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 
 export interface TimeAxis {
     readonly domain: readonly [number, number];

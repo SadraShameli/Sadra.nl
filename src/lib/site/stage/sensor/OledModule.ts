@@ -10,9 +10,10 @@ import {
 
 import { circlePath, extrude } from '~/lib/site/stage/StageGeometry';
 
+import type { SensorDisplay } from './SensorDisplay';
+import type { SensorMaterials } from './SensorMaterials';
+
 import { block } from './Block';
-import { type SensorDisplay } from './SensorDisplay';
-import { type SensorMaterials } from './SensorMaterials';
 import { GOLD, type Silkscreen, SILKSCREEN_WHITE } from './Silkscreen';
 
 const HALF_SIZE = 0.38;

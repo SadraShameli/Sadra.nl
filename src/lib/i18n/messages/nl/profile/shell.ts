@@ -1,5 +1,5 @@
-import { type profileShellMessages } from '~/lib/i18n/messages/en/profile/shell';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { profileShellMessages } from '~/lib/i18n/messages/en/profile/shell';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchProfileShellMessages: Translated<
     typeof profileShellMessages

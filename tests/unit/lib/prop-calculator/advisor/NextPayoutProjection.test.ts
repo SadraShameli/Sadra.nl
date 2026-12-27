@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
+import type {
+    FundedSimStart,
+    SimInputs,
+} from '~/lib/prop-calculator/simulator';
+
 import {
     AdviceSource,
     buildEnginePolicy,
@@ -21,10 +26,6 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 import { findFirm } from '~/lib/prop-calculator/firms';
-import {
-    type FundedSimStart,
-    type SimInputs,
-} from '~/lib/prop-calculator/simulator';
 import { binomialStandardError } from '~/lib/prop-calculator/stats';
 
 import { inEnglish } from '../../../../stubs/engineText';

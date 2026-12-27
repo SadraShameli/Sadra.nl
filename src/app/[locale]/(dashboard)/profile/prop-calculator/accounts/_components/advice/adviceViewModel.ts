@@ -1,11 +1,14 @@
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { Messages } from '~/lib/i18n/messages';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+import type { DpValueSample } from '~/lib/schemas/propAccountOutputs';
+
 import { describeUnscorableLadderRun } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ladderUnscorable';
 import { payoutBlockReasonText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerModel';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import { type ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import { sentenceOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
-import { type Messages } from '~/lib/i18n/messages';
 import {
     type Dollars,
     oneContractRisk,
@@ -76,13 +79,11 @@ import {
     StartBasis,
     storedDpIneligibilityText,
 } from '~/lib/prop-calculator/advisor';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     fundedCandidateLabelText,
     FundedCandidateRefusal,
     type FundedCandidateRefusalDetail,
 } from '~/lib/prop-calculator/optimize';
-import { type DpValueSample } from '~/lib/schemas/propAccountOutputs';
 
 import { accountActionFor } from './accountActionModel';
 

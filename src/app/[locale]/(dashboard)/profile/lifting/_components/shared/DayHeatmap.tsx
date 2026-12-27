@@ -3,13 +3,14 @@
 import { eachDayOfInterval, getDay } from 'date-fns';
 import { type ReactNode, useState } from 'react';
 
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { WeekStart } from '~/lib/lifting/types';
+
 import { HEAT_LEVEL_CLASS } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/heatLevelClass';
 import { WEEKDAY_HINTS } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/weekdayHints';
 import { HeatTip } from '~/components/ui/heat-tip';
 import { TooltipProvider } from '~/components/ui/tooltip';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
-import { type WeekStart } from '~/lib/lifting/types';
 import { localIsoDate } from '~/lib/localDate';
 import { cn } from '~/lib/utilities';
 

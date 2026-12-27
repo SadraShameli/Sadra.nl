@@ -1,15 +1,17 @@
 'use client';
 
+import type { ReactNode } from 'react';
+import type { UseFormReturn } from 'react-hook-form';
+
 import { useTranslations } from 'next-intl';
-import { type ReactNode } from 'react';
-import { type UseFormReturn } from 'react-hook-form';
+
+import type { CvInput } from '~/lib/schemas/resume';
 
 import { useResumeEditorFormat } from '~/app/[locale]/(dashboard)/profile/resume/_components/useResumeEditorFormat';
 import { FormSelectField } from '~/components/FormFields';
 import { ToolPanel } from '~/components/ToolPanel';
 import { FieldRow } from '~/components/ui/field';
 import { defaultSectionTitlesIn } from '~/lib/resume';
-import { type CvInput } from '~/lib/schemas/resume';
 
 import { CvRichTextField } from './CvRichTextField';
 import { CvTextField } from './CvTextField';

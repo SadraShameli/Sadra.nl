@@ -8,10 +8,11 @@ import { BlockableLink } from '~/components/NavigationBlocker';
 import { Button } from '~/components/ui/button';
 import { cn } from '~/lib/utilities';
 
+import type { NavEntry } from './siteNavigation';
+
 import { NAV_ENTRY_ICONS } from './navEntryIcons';
 import { NavEntryTile } from './NavEntryTile';
 import { NavSelectionContext } from './navSelection';
-import { type NavEntry } from './siteNavigation';
 
 export function NavMenuEntry({ entry }: { readonly entry: NavEntry }) {
     const t = useTranslations('navigation');

@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { Pencil, RotateCcw } from 'lucide-react';
 import { type ReactNode, useState, useTransition } from 'react';
 
+import type { TextContext } from '~/lib/i18n/Translator';
+import type { OutcomeTally } from '~/lib/trading/analytics';
 import type { StoredAssessment } from '~/lib/trading/storedAssessment';
 import type {
     Answers,
@@ -23,10 +25,8 @@ import { ToolSectionHeading } from '~/components/ToolSectionHeading';
 import { Button } from '~/components/ui/button';
 import { Card, CardContent } from '~/components/ui/card';
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
-import { type TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { saveAssessment } from '~/lib/trading/actions';
-import { type OutcomeTally } from '~/lib/trading/analytics';
 import { readAssessmentText } from '~/lib/trading/AssessmentText';
 import { weightCategories } from '~/lib/trading/defaults';
 

@@ -1,6 +1,6 @@
 import { compareText, isPayoutDebited } from '~/lib/prop-accounts/core';
 
-import { type LedgerAccount, type LedgerPayoutRow } from './PortfolioLedger';
+import type { LedgerAccount, LedgerPayoutRow } from './PortfolioLedger';
 
 export interface NumberedPayout {
     readonly ordinal: number;

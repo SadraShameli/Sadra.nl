@@ -1,3 +1,5 @@
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import {
     DayStopRuleKind,
     LadderGridSizeError,
@@ -8,7 +10,6 @@ import {
     runLadderSearch,
     scoreLadder,
 } from '~/lib/prop-calculator/core';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     buildFundedCandidates,
     FundedCandidateBuildKind,
@@ -18,6 +19,13 @@ import {
     survivorCount,
 } from '~/lib/prop-calculator/optimize';
 import { type SimInputs, simulate } from '~/lib/prop-calculator/simulator';
+
+import type {
+    EngineOptimumRequest,
+    FundedSweepFreshRequest,
+    LadderSearchRequest,
+    LadderSearchRequestSource,
+} from './EngineOptimumRequest';
 
 import { AdviceSource } from './AdviceSource';
 import {
@@ -33,12 +41,6 @@ import {
     type FundedSweepOptimumResult,
     FundedSweepOptimumResultKind,
 } from './EngineOptimum';
-import {
-    type EngineOptimumRequest,
-    type FundedSweepFreshRequest,
-    type LadderSearchRequest,
-    type LadderSearchRequestSource,
-} from './EngineOptimumRequest';
 import { applyEnginePolicy } from './EnginePolicyBuilder';
 import {
     type FundedFromStateSweepResult,

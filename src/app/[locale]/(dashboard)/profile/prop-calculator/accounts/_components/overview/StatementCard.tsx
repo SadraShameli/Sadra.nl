@@ -11,12 +11,13 @@ import { DataTableAlign, DataTableKind } from '~/components/ui/data-table';
 import { DataTableColumnsMenuPlace } from '~/components/ui/data-table-columns-menu';
 import { useText } from '~/lib/i18n/useText';
 
+import type { StatementCardModel } from './overviewModel';
+import type { OverviewText } from './OverviewText';
+
 import { MonthlyPayoutChart } from './MonthlyPayoutChart';
-import { type StatementCardModel } from './overviewModel';
 import { OverviewEmptyPanel, OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
-import { type OverviewText } from './OverviewText';
 import { PurchaseCohortsView } from './PurchaseCohortsView';
 
 enum StatementCardColumn {

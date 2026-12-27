@@ -1,4 +1,4 @@
-import { type MessageKey, type TextContext } from '~/lib/i18n/Translator';
+import type { MessageKey, TextContext } from '~/lib/i18n/Translator';
 
 const SECONDS_PER_MINUTE = 60;
 const MS_PER_SECOND = 1000;

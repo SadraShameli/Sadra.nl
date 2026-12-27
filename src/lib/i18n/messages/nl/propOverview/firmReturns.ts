@@ -1,5 +1,5 @@
-import { type propOverviewFirmReturnsMessages } from '~/lib/i18n/messages/en/propOverview/firmReturns';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewFirmReturnsMessages } from '~/lib/i18n/messages/en/propOverview/firmReturns';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewFirmReturnsMessages: Translated<
     typeof propOverviewFirmReturnsMessages

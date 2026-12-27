@@ -3,9 +3,10 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+
 import { subnavHref } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import { ToolPanel } from '~/components/ToolPanel';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
 import { Link } from '~/lib/i18n/navigation';
 
 import { readLastToolQuery } from './lastToolQuery';

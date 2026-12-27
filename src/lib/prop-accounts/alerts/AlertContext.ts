@@ -1,4 +1,8 @@
 import type {
+    RealizedLossRisk,
+    RoundBudgetStatus,
+} from '~/lib/prop-accounts/bankroll';
+import type {
     PropAccountEventRow,
     PropAccountRow,
     PropAccountSnapshotRow,
@@ -15,10 +19,6 @@ import {
     otherAccountsRequestedPayoutCountOf,
     ownRequestedPayoutCountOf,
 } from '~/lib/prop-accounts/advice';
-import {
-    type RealizedLossRisk,
-    type RoundBudgetStatus,
-} from '~/lib/prop-accounts/bankroll';
 import {
     AccountEventKind,
     type AccountReadIssue,

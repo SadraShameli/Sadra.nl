@@ -2,9 +2,10 @@
 
 import { useMemo } from 'react';
 
+import type { PortfolioTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
+
 import { ChartSize } from '~/components/ChartSkeleton';
 import { useText } from '~/lib/i18n/useText';
-import { type PortfolioTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
 
 import HistogramChartView from './HistogramChartView';
 

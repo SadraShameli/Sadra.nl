@@ -1,7 +1,8 @@
 'use client';
 
+import type { ComponentProps } from 'react';
+
 import { Play } from 'lucide-react';
-import { type ComponentProps } from 'react';
 
 import { Button } from '~/components/ui/button';
 import { useText } from '~/lib/i18n/useText';

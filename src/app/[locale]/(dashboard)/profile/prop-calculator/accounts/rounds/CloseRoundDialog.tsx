@@ -14,7 +14,7 @@ import { compareText } from '~/lib/prop-accounts';
 import { roundCloseSchema } from '~/lib/schemas/propAccounts';
 import { useTRPC } from '~/trpc/react';
 
-import { type StoredRound } from './roundRecords';
+import type { StoredRound } from './roundRecords';
 
 export function CloseRoundDialog({
     onDone,

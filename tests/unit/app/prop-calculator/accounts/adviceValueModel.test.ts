@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { NextTradeRiskCheckResult } from '~/lib/prop-calculator/advisor/actions';
+
 import {
     fundedTierOptions,
     positionSizeFor,
@@ -102,7 +104,6 @@ import {
     SizingStage,
     StartBasis,
 } from '~/lib/prop-calculator/advisor';
-import { type NextTradeRiskCheckResult } from '~/lib/prop-calculator/advisor/actions';
 import { RungPlacement } from '~/lib/prop-calculator/advisor/PlaceableMinimum';
 import {
     CreditBasis,

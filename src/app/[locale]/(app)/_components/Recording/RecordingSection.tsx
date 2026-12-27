@@ -1,7 +1,8 @@
 import { Suspense } from 'react';
 
+import type { LoopingVideo } from '~/lib/site/content';
+
 import { getServerSession } from '~/lib/auth/server';
-import { type LoopingVideo } from '~/lib/site/content';
 
 import { HeadphoneStage } from './HeadphoneStage';
 import { RecordingLogin } from './RecordingLogin';

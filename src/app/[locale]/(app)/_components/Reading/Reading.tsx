@@ -1,10 +1,11 @@
 'use client';
 
+import type { DateRange } from 'react-day-picker';
+
 import { keepPreviousData, skipToken, useQuery } from '@tanstack/react-query';
 import { AreaChart as ChartIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { lazy, Suspense, useMemo, useRef, useState } from 'react';
-import { type DateRange } from 'react-day-picker';
 
 import type { location } from '~/server/db/schemas/iot';
 

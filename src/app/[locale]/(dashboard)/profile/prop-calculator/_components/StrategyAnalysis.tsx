@@ -2,6 +2,8 @@
 
 import { type ReactNode, useMemo } from 'react';
 
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import { MissingValue } from '~/components/MissingValue';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { SampledSentence } from '~/components/SampledText';
@@ -22,9 +24,11 @@ import {
     EconomicsDisclosure,
     requiredR,
 } from '~/lib/prop-calculator/economics';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 import { standardDeviation } from '~/lib/prop-calculator/stats';
 import { cn } from '~/lib/utilities';
+
+import type { ToolPagesText } from './ToolPagesText';
+import type { ToolsText } from './ToolsText';
 
 import { readyValue } from './bankroll/bankrollStatItems';
 import { attemptEconomicsCardModel } from './economics/attemptEconomicsModel';
@@ -36,8 +40,6 @@ import {
 } from './kellySizing';
 import { panelDescription } from './kpiDescriptions';
 import { SAMPLE_SHARE } from './pendingSamples';
-import { type ToolPagesText } from './ToolPagesText';
-import { type ToolsText } from './ToolsText';
 import { ValueOrMissing } from './ValueOrMissing';
 
 enum RatioBench {

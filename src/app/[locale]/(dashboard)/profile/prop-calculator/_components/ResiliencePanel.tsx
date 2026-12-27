@@ -2,6 +2,8 @@
 
 import { useMemo } from 'react';
 
+import type { SimInputs, SimOutputs } from '~/lib/prop-calculator';
+
 import { SampledText } from '~/components/SampledText';
 import { knownCaption, StatStrip } from '~/components/StatStrip';
 import {
@@ -11,7 +13,6 @@ import {
     DataTableKind,
 } from '~/components/ui/data-table';
 import { useText } from '~/lib/i18n/useText';
-import { type SimInputs, type SimOutputs } from '~/lib/prop-calculator';
 
 import { readyValue } from './bankroll/bankrollStatItems';
 import { SAMPLE_AMOUNT, SAMPLE_SHARE } from './pendingSamples';

@@ -1,5 +1,5 @@
-import { type propOverviewMessages } from '~/lib/i18n/messages/en/propOverview';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewMessages } from '~/lib/i18n/messages/en/propOverview';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 import { dutchPropOverviewAlertsMessages } from './alerts';
 import { dutchPropOverviewAttemptsMessages } from './attempts';

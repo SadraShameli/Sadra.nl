@@ -9,7 +9,7 @@ import {
     usdCents,
 } from '~/lib/prop-accounts/core';
 
-import { type LedgerFeeRow, type PortfolioLedger } from './PortfolioLedger';
+import type { LedgerFeeRow, PortfolioLedger } from './PortfolioLedger';
 
 export enum FeePriceCheck {
     AboveList = 'above-list',

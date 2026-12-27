@@ -1,11 +1,11 @@
-import {
-    type ConductPattern,
-    type Dollars,
-    type FundedDpModelGap,
+import type {
+    ConductPattern,
+    Dollars,
+    FundedDpModelGap,
 } from '~/lib/prop-calculator/core';
 
-import { type DpIneligibility } from './DpAdviceStoredText';
-import { type LiveTriggerInfo } from './PayoutBlockReason';
+import type { DpIneligibility } from './DpAdviceStoredText';
+import type { LiveTriggerInfo } from './PayoutBlockReason';
 
 export enum DifferenceReason {
     AggressiveOptimumChurn = 'aggressive-optimum-churn',

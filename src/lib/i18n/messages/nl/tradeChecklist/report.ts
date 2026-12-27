@@ -1,5 +1,5 @@
-import { type tradeChecklistReportMessages } from '~/lib/i18n/messages/en/tradeChecklist/report';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { tradeChecklistReportMessages } from '~/lib/i18n/messages/en/tradeChecklist/report';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchTradeChecklistReportMessages: Translated<
     typeof tradeChecklistReportMessages

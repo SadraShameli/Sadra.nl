@@ -10,12 +10,13 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { Fragment, useRef } from 'react';
 
+import type { FeaturedPortfolioProject } from '~/lib/site/content';
+import type { DriveTimeline } from '~/lib/site/drive/driveTimeline';
+
 import { useTitleReveal } from '~/app/[locale]/(app)/_components/home/chapter/useTitleReveal';
 import { HomeSectionLink } from '~/app/[locale]/(app)/_components/navigation/HomeSectionLink';
 import { ProjectSiteLink } from '~/app/[locale]/(app)/_components/navigation/ProjectSiteLink';
 import { RevealWord } from '~/components/RevealWord';
-import { type FeaturedPortfolioProject } from '~/lib/site/content';
-import { type DriveTimeline } from '~/lib/site/drive/driveTimeline';
 import { featuredProjectAnchor } from '~/lib/site/featuredProject';
 
 export function ProjectStop({

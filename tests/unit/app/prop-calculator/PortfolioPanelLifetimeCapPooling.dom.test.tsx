@@ -2,8 +2,9 @@ import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { PortfolioEntry } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+
 import PortfolioPanel from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/PortfolioPanel';
-import { type PortfolioEntry } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import { formatCurrency } from '~/lib/format';
 import {
     ALL_FIRMS,

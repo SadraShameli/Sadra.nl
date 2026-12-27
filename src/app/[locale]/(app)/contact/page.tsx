@@ -1,4 +1,4 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 
 import { CapsulePage } from '~/components/CapsulePage';
 import { PageTransition } from '~/components/PageTransition';

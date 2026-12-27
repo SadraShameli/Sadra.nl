@@ -13,12 +13,12 @@ import {
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
 
-import {
-    type CardResult,
-    type EvalToFundedCycleOptions,
-    type FundedCardOptions,
-    type FundedCardResult,
-    type PayoutEvent,
+import type {
+    CardResult,
+    EvalToFundedCycleOptions,
+    FundedCardOptions,
+    FundedCardResult,
+    PayoutEvent,
 } from './types';
 
 class PayoutLog implements PayoutSink {

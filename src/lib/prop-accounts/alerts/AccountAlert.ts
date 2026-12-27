@@ -1,6 +1,6 @@
-import { type AlertKind } from './AlertKind';
-import { type AlertMessage } from './AlertMessage';
-import { type AlertSeverity } from './AlertSeverity';
+import type { AlertKind } from './AlertKind';
+import type { AlertMessage } from './AlertMessage';
+import type { AlertSeverity } from './AlertSeverity';
 
 export enum AlertDisclosure {
     GrossUsedForMissingNet = 'gross-used-for-missing-net',

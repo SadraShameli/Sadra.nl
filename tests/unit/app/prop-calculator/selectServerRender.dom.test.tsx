@@ -1,4 +1,5 @@
-import { type ReactElement } from 'react';
+import type { ReactElement } from 'react';
+
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 

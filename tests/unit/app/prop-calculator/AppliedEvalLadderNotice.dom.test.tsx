@@ -10,6 +10,8 @@ import {
     vi,
 } from 'vitest';
 
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+
 import {
     AppliedEvalLadderNotice,
     EvalLadderScope,
@@ -20,7 +22,6 @@ import {
     describeAppliedEvalLadder,
     describeNonDefaultRungSizing,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/inputsSummaryRows';
-import { type CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import {
     type DayPolicy,
     DayStopRuleKind,

@@ -1,6 +1,7 @@
-import { type Stage, type StageOptions } from './StageOptions';
+import type { Stage, StageOptions } from './StageOptions';
+import type { StageScene } from './StageScene';
+
 import { StageKind, type StageRecipe } from './StageRecipe';
-import { type StageScene } from './StageScene';
 
 export async function createStageScene(
     recipe: StageRecipe,

@@ -10,7 +10,7 @@ import { errorMessage } from '~/lib/errorMessage';
 import { useText } from '~/lib/i18n/useText';
 import { useTRPC } from '~/trpc/react';
 
-import { type DecisionRow, type DecisionSuggestion } from './DecisionLog';
+import type { DecisionRow, DecisionSuggestion } from './DecisionLog';
 
 export function AcceptRiskButton({
     accountId,

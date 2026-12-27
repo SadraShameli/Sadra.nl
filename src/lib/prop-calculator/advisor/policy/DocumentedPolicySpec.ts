@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import type { SimStart } from '~/lib/prop-calculator/simulator';
+
 import { errorText } from '~/lib/i18n/ErrorText';
 import {
     HARD_RULE_2_MIN_RETAINED_CUSHION_CENTS,
@@ -14,7 +16,6 @@ import {
     fundedCycleSeedSchema,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
-import { type SimStart } from '~/lib/prop-calculator/simulator';
 
 import { type EnginePolicy, enginePolicySchema } from './EnginePolicy';
 

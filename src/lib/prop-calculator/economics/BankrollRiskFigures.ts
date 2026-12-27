@@ -1,10 +1,11 @@
+import type { SimOutputs } from '~/lib/prop-calculator/simulator';
+
 import {
     type Dollars,
     dollars,
     fraction,
     type Fraction0to1,
 } from '~/lib/prop-calculator/core';
-import { type SimOutputs } from '~/lib/prop-calculator/simulator';
 
 import { cohortOutcome, LOSS_RISK_DRAWS } from './CohortOutcome';
 import {

@@ -1,7 +1,9 @@
-import { addDays, endOfDay, startOfDay } from 'date-fns';
-import { type DateRange } from 'react-day-picker';
+import type { DateRange } from 'react-day-picker';
 
-import { type TextContext } from '~/lib/i18n/Translator';
+import { addDays, endOfDay, startOfDay } from 'date-fns';
+
+import type { TextContext } from '~/lib/i18n/Translator';
+
 import {
     type Granularity,
     READINGS_SERIES_LONGEST_SPAN_MS,

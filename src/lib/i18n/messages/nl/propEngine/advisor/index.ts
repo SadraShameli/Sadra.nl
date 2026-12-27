@@ -1,5 +1,5 @@
-import { type propEngineAdvisorMessages } from '~/lib/i18n/messages/en/propEngine/advisor';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propEngineAdvisorMessages } from '~/lib/i18n/messages/en/propEngine/advisor';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 import { dutchPropEngineAdvisorAssumptionMessages } from './assumption';
 import { dutchPropEngineAdvisorCopySplitMessages } from './copySplit';

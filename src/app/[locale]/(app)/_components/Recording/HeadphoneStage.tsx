@@ -3,6 +3,8 @@
 import Image from 'next/image';
 import { type ReactNode, useRef } from 'react';
 
+import type { LoopingVideo } from '~/lib/site/content';
+
 import {
     drawnInBackground,
     StageStatus,
@@ -12,7 +14,6 @@ import { useStageProgress } from '~/app/[locale]/(app)/_components/home/stage/us
 import HeadphonesDarkImage from '~/assets/images/headphones-dark.webp';
 import HeadphonesLightImage from '~/assets/images/headphones-light.webp';
 import { AutoplayVideo } from '~/components/AutoplayVideo';
-import { type LoopingVideo } from '~/lib/site/content';
 import { StageKind } from '~/lib/site/stage/StageRecipe';
 import { cn } from '~/lib/utilities';
 

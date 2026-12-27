@@ -1,6 +1,6 @@
-import { type UrlObject } from 'node:url';
+import type { UrlObject } from 'node:url';
 
-import { type MessageKey } from '~/lib/i18n/Translator';
+import type { MessageKey } from '~/lib/i18n/Translator';
 
 import { routes } from './routes';
 

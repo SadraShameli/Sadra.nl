@@ -5,6 +5,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as UseToolsWorkerModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
+import type { SimOutputs } from '~/lib/prop-calculator/simulator';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import {
@@ -27,7 +28,6 @@ import {
     PurchaseOutlookKind,
     WaitingLimitKind,
 } from '~/lib/prop-calculator/portfolioTimeline';
-import { type SimOutputs } from '~/lib/prop-calculator/simulator';
 
 import {
     TEST_ASSUMPTIONS,

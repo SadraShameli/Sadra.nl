@@ -25,7 +25,8 @@ import {
     type PlanId,
 } from '~/lib/prop-calculator/core';
 
-import { type AccountAlert } from './AccountAlert';
+import type { AccountAlert } from './AccountAlert';
+
 import {
     type AlertContext,
     type AlertSnapshotRow,

@@ -1,6 +1,7 @@
-import { and, desc, eq } from 'drizzle-orm';
+import type { z } from 'zod';
+
 import 'server-only';
-import { type z } from 'zod';
+import { and, desc, eq } from 'drizzle-orm';
 
 import { captureError } from '~/lib/observability/logger';
 import {
@@ -19,8 +20,9 @@ import {
     type PropDpAdviceRow,
 } from '~/server/db/schemas/prop';
 
+import type { PropDatabase } from './PropAccountRepo';
+
 import { PROP_QUOTA_LIMITS } from './PropAccountQuotas';
-import { type PropDatabase } from './PropAccountRepo';
 
 export const MAX_DP_ADVICE_ROWS_PER_ACCOUNT = 200;
 

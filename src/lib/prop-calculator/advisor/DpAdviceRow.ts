@@ -7,7 +7,7 @@ import {
     type InstrumentSymbol,
 } from '~/lib/prop-calculator/core';
 
-import { type SizingObjective } from './SizingObjective';
+import type { SizingObjective } from './SizingObjective';
 
 export const DP_ADVICE_SOLVER_VERSION = 2;
 

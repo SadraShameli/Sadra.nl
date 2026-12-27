@@ -1,6 +1,7 @@
-import { type ReactNode, type Ref } from 'react';
+import type { ReactNode, Ref } from 'react';
 
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+
 import { cn } from '~/lib/utilities';
 
 import { BackLink } from './BackLink';

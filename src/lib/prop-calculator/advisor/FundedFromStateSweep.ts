@@ -22,7 +22,8 @@ import {
     simulateFromState,
 } from '~/lib/prop-calculator/simulator';
 
-import { type AdviceSource } from './AdviceSource';
+import type { AdviceSource } from './AdviceSource';
+
 import {
     liveTransferAssumptionOf,
     type LiveTransferHazardAssumption,

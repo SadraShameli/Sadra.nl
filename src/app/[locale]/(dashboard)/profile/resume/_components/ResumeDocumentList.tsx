@@ -10,6 +10,8 @@ import {
 import { Fragment, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
+import type { TextContext } from '~/lib/i18n/Translator';
+
 import { FormDialog } from '~/components/FormDialog';
 import { FormSelectField } from '~/components/FormFields';
 import {
@@ -35,7 +37,6 @@ import {
 } from '~/components/ui/item';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { Locale } from '~/lib/i18n/Locale';
-import { type TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { missingLocales, type ResumePdfKind } from '~/lib/resume';
 import { schemaResolver } from '~/lib/schemaResolver';

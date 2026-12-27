@@ -14,6 +14,8 @@ import { useText } from '~/lib/i18n/useText';
 import { LOSS_RISK_DRAWS } from '~/lib/prop-calculator/economics';
 import { stableJson } from '~/lib/stableJson';
 
+import type { BankrollFields } from './useBankrollFields';
+
 import { BankrollNumberId } from './bankrollFields';
 import {
     bankrollSameEvRequest,
@@ -25,7 +27,6 @@ import {
 } from './BankrollRunStatus';
 import { BankrollSection } from './BankrollSection';
 import { readyValue } from './bankrollStatItems';
-import { type BankrollFields } from './useBankrollFields';
 import { useBankrollVariant } from './useBankrollVariant';
 import { useToolsRequest } from './useToolsRequest';
 

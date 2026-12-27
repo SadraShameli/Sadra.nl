@@ -5,7 +5,7 @@ import {
     PointsMaterial,
 } from 'three';
 
-import { type OutlinePoint } from '~/lib/site/stage/GearTrain';
+import type { OutlinePoint } from '~/lib/site/stage/GearTrain';
 
 const STEP = 0.038;
 const DOT = 0.135;

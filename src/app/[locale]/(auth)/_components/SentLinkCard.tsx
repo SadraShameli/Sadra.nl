@@ -1,9 +1,10 @@
 'use client';
 
+import type { ReactNode } from 'react';
+
 import { secondsToMilliseconds } from 'date-fns';
 import { Mail } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { type ReactNode } from 'react';
 
 import { ObjectCardNotice } from '~/components/ObjectCardNotice';
 import { Letter, LetterState } from '~/components/objects';
@@ -13,10 +14,11 @@ import {
 } from '~/lib/auth/EmailLink';
 import { useLocaleFormat } from '~/lib/i18n/useText';
 
+import type { PendingEmail } from './pendingEmail';
+
 import { AuthCard } from './AuthCard';
 import { BackToLogin } from './BackToLogin';
 import { Countdown } from './Countdown';
-import { type PendingEmail } from './pendingEmail';
 import { ResendButton } from './ResendButton';
 import { SentAddress } from './SentAddress';
 import { TabTitle } from './TabTitle';

@@ -1,4 +1,4 @@
-import { type SimOutputs } from '~/lib/prop-calculator';
+import type { SimOutputs } from '~/lib/prop-calculator';
 
 export function perTrialRowsTotal(
     out: Pick<SimOutputs, 'costBreakdown'>,

@@ -13,7 +13,8 @@ import {
     UpToCooldown,
 } from '~/lib/prop-calculator';
 
-import { type AccountAlert } from './AccountAlert';
+import type { AccountAlert } from './AccountAlert';
+
 import {
     type AlertContext,
     isModeledMonitored,

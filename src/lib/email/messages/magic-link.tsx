@@ -2,13 +2,14 @@ import type { ReactElement } from 'react';
 
 import { Heading, Text } from 'react-email';
 
+import type { TextContext } from '~/lib/i18n/Translator';
+
 import { EmailLink, emailLinkLifetimeText } from '~/lib/auth/EmailLink';
 import { EmailKind } from '~/lib/email/EmailKind';
 import { EmailMessage } from '~/lib/email/message';
 import { BaseEmail } from '~/lib/email/templates/base';
 import { EmailButton } from '~/lib/email/templates/EmailButton';
 import { EmailCode } from '~/lib/email/templates/EmailCode';
-import { type TextContext } from '~/lib/i18n/Translator';
 import { SITE_NAME } from '~/lib/site/siteName';
 
 export class MagicLinkEmail extends EmailMessage {

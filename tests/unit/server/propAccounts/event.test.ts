@@ -1,5 +1,6 @@
+import type { z } from 'zod';
+
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
-import { type z } from 'zod';
 
 import { captureError } from '~/lib/observability/logger';
 import {

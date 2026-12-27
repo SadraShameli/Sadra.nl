@@ -1,3 +1,7 @@
+import type { FirmId } from '~/lib/prop-calculator/core/FirmId';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
+import type { TradeReplay } from '~/lib/prop-calculator/replay';
+
 import { TRADING_DAYS_PER_MONTH } from '~/lib/prop-calculator/core/constants';
 import {
     activationFee,
@@ -7,17 +11,15 @@ import {
     RetryKind,
     retryPath,
 } from '~/lib/prop-calculator/core/FeeSchedule';
-import { type FirmId } from '~/lib/prop-calculator/core/FirmId';
-import { type Plan } from '~/lib/prop-calculator/core/Plan';
 import {
     hasEvaluationPlace,
     hasFundedPlace,
     type HeldAccounts,
 } from '~/lib/prop-calculator/firms/PersonLimits';
-import { type TradeReplay } from '~/lib/prop-calculator/replay';
 import { deriveSubSeed, mulberry32 } from '~/lib/prop-calculator/rng';
 
-import { type FarmStage } from './FarmPolicy';
+import type { FarmStage } from './FarmPolicy';
+
 import {
     EvalEnd,
     type EvalSegment,

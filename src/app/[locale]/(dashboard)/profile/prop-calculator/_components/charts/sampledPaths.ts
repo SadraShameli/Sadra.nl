@@ -1,4 +1,5 @@
-import { type SimOutputs } from '~/lib/prop-calculator';
+import type { SimOutputs } from '~/lib/prop-calculator';
+
 import { median } from '~/lib/prop-calculator/stats';
 
 export enum EvalEndLine {

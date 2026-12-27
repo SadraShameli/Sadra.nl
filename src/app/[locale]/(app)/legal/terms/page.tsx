@@ -1,4 +1,4 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 
 import { LegalDocument } from '~/app/[locale]/(app)/legal/_components/LegalDocument';
 import { LegalSection } from '~/app/[locale]/(app)/legal/_components/LegalSection';

@@ -1,4 +1,4 @@
-import { type PlaybackReport } from './RecordDeck';
+import type { PlaybackReport } from './RecordDeck';
 
 const API_URL = 'https://open.spotify.com/embed/iframe-api/v1';
 

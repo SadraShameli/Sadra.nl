@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { Rng } from '~/lib/prop-calculator/rng';
+
 import {
     dollars,
     fraction,
@@ -9,7 +11,6 @@ import {
     points,
 } from '~/lib/prop-calculator/core';
 import { buildLucidLivePlan } from '~/lib/prop-calculator/firms';
-import { type Rng } from '~/lib/prop-calculator/rng';
 import { runLiveDay } from '~/lib/prop-calculator/simulator';
 
 describe('buildLucidLivePlan contract limits', () => {

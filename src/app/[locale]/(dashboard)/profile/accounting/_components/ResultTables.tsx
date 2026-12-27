@@ -1,8 +1,9 @@
 'use client';
 
+import type { DateRange } from 'react-day-picker';
+
 import { Users } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { type DateRange } from 'react-day-picker';
 
 import type {
     BookingDirection,

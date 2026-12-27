@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 
 const SAME_ORIGIN_PATH = /^\/(?![/\\])[^\\\p{Cc}]*$/u;
 

@@ -1,14 +1,15 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
+import type {
+    OverviewAccountRow,
+    OverviewPayoutRow,
+    OverviewSnapshotRow,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+
 import {
     type CopyGroupAccount,
     copyGroupRows,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/copyGroups/copyGroupRows';
-import {
-    type OverviewAccountRow,
-    type OverviewPayoutRow,
-    type OverviewSnapshotRow,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 import {
     type CopyGroupSizingSection,
     copyGroupSizingSectionsOf,

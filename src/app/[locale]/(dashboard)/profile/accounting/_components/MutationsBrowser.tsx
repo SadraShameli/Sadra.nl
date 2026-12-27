@@ -1,10 +1,11 @@
 'use client';
 
+import type { DateRange } from 'react-day-picker';
+
 import { useQuery } from '@tanstack/react-query';
 import { ListChecks } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useCallback, useMemo, useState } from 'react';
-import { type DateRange } from 'react-day-picker';
 import { z } from 'zod';
 
 import type { BookingDirection } from '~/lib/accounting/core/types';

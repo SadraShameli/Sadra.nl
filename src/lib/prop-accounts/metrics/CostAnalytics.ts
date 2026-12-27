@@ -1,3 +1,5 @@
+import type { FirmId } from '~/lib/prop-calculator';
+
 import {
     AccountEventKind,
     AccountStage,
@@ -13,7 +15,6 @@ import {
     usdCents,
     usdCentsFromDollars,
 } from '~/lib/prop-accounts/core';
-import { type FirmId } from '~/lib/prop-calculator';
 
 import { attemptsOf } from './Attempts';
 import {

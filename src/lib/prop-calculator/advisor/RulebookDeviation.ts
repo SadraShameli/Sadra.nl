@@ -1,4 +1,4 @@
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import {
     DEFAULT_RULEBOOK,

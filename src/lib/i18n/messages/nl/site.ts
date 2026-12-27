@@ -1,5 +1,5 @@
-import { type siteMessages } from '~/lib/i18n/messages/en/site';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { siteMessages } from '~/lib/i18n/messages/en/site';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchSiteMessages: Translated<typeof siteMessages> = {
     contact: {

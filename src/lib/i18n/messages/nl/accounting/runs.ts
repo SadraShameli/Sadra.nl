@@ -1,5 +1,5 @@
-import { type runMessages } from '~/lib/i18n/messages/en/accounting/runs';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { runMessages } from '~/lib/i18n/messages/en/accounting/runs';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchRunMessages: Translated<typeof runMessages> = {
     browser: {

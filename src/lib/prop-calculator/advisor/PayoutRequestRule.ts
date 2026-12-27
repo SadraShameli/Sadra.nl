@@ -19,7 +19,8 @@ import {
     Plan,
 } from '~/lib/prop-calculator/core';
 
-import { type AccountPendingPayoutCounts } from './AccountSnapshotInput';
+import type { AccountPendingPayoutCounts } from './AccountSnapshotInput';
+
 import { documentedPayoutRequest } from './DocumentedPayoutRequest';
 import { RulebookRule } from './DocumentedRule';
 import {

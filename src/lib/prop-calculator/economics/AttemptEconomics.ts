@@ -1,14 +1,15 @@
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+import type {
+    SimEstimates,
+    SimOutputs,
+} from '~/lib/prop-calculator/simulator';
+
 import {
     dollars,
     type Dollars,
     fraction,
     type Fraction0to1,
 } from '~/lib/prop-calculator/core';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
-import {
-    type SimEstimates,
-    type SimOutputs,
-} from '~/lib/prop-calculator/simulator';
 
 import {
     type EconomicsEstimate,

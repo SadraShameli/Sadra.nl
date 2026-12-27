@@ -1,9 +1,9 @@
 'use client';
 
-import {
-    type Control,
-    type FieldPathByValue,
-    type FieldValues,
+import type {
+    Control,
+    FieldPathByValue,
+    FieldValues,
 } from 'react-hook-form';
 
 import { FormControlField } from '~/components/FormFields';

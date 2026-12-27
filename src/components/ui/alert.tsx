@@ -3,7 +3,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
-import { type TitleTag } from '~/components/ui/title-tag';
+import type { TitleTag } from '~/components/ui/title-tag';
+
 import { cn } from '~/lib/utilities';
 
 const alertVariants = cva(

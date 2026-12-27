@@ -1,7 +1,8 @@
 import { Section, Text } from 'react-email';
 
+import type { TextContext } from '~/lib/i18n/Translator';
+
 import { emailCodeLifetimeText } from '~/lib/auth/EmailLink';
-import { type TextContext } from '~/lib/i18n/Translator';
 
 export function EmailCode({
     code,

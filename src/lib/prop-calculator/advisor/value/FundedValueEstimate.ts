@@ -1,3 +1,5 @@
+import type { Plan } from '~/lib/prop-calculator/core';
+
 import {
     type CumulativePayoutTriggerAssumption,
     liveTransferAssumptionOf,
@@ -8,7 +10,6 @@ import {
     pricedCumulativeTriggerAssumptionOf,
     toSimInputs,
 } from '~/lib/prop-calculator/advisor/policy';
-import { type Plan } from '~/lib/prop-calculator/core';
 import {
     type FromStateSimInputs,
     simulateFromState,

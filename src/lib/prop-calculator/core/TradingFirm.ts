@@ -1,8 +1,9 @@
+import type { FirmId } from './FirmId';
+
 import {
     type FirmAccountPolicy,
     UnverifiedFirmAccountPolicy,
 } from './accountPolicy';
-import { type FirmId } from './FirmId';
 import { Plan, type PlanInit } from './Plan';
 import { arePlanIdsEqual, type PlanId, serializePlanId } from './PlanId';
 

@@ -1,14 +1,14 @@
-import {
-    type createTranslator,
-    type MessageKeys,
-    type NamespaceKeys,
-    type NestedKeyOf,
-    type NestedValueOf,
+import type {
+    createTranslator,
+    MessageKeys,
+    NamespaceKeys,
+    NestedKeyOf,
+    NestedValueOf,
 } from 'use-intl/core';
 
-import { type TranslateErrorText } from './ErrorText';
-import { type LocaleFormat } from './LocaleFormat';
-import { type Messages } from './messages';
+import type { TranslateErrorText } from './ErrorText';
+import type { LocaleFormat } from './LocaleFormat';
+import type { Messages } from './messages';
 
 export interface FullTextContext<
     Namespace extends MessageNamespace,

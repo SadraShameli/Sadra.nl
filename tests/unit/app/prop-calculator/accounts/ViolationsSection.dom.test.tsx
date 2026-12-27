@@ -2,6 +2,8 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { RouterOutputs } from '~/trpc/react';
+
 import { ViolationsSection } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/ViolationsSection';
 import { formatDisplayDate } from '~/lib/format';
 import {
@@ -9,7 +11,6 @@ import {
     usdCents,
     ViolationSource,
 } from '~/lib/prop-accounts';
-import { type RouterOutputs } from '~/trpc/react';
 
 import {
     dialogTitled,

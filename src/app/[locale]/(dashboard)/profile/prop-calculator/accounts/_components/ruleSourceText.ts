@@ -1,5 +1,5 @@
-import { type RuleSource } from '~/lib/prop-calculator/advisor';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { RuleSource } from '~/lib/prop-calculator/advisor';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 export function ruleSourceListText(
     engineText: EngineText,

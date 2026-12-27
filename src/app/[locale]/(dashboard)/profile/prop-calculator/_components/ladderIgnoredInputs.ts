@@ -1,11 +1,12 @@
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import {
     LadderIgnoredInput,
     SIM_DEFAULTS,
     type SimInputs,
 } from '~/lib/prop-calculator';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 
 interface IgnoredInput {
     input: LadderIgnoredInput;

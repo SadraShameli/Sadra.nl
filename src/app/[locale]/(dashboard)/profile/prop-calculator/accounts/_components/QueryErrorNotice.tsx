@@ -1,5 +1,9 @@
+import type { ReactNode } from 'react';
+
 import { TriangleAlert } from 'lucide-react';
-import { type ReactNode } from 'react';
+
+import type { TitleTag } from '~/components/ui/title-tag';
+import type { Translator } from '~/lib/i18n/Translator';
 
 import { RetryFailedLoads } from '~/components/RetryFailedLoads';
 import {
@@ -7,8 +11,6 @@ import {
     StaleDataNotice,
 } from '~/components/StaleDataNotice';
 import { Alert, AlertDescription, AlertTitle } from '~/components/ui/alert';
-import { type TitleTag } from '~/components/ui/title-tag';
-import { type Translator } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { parseEnum } from '~/lib/utilities';
 

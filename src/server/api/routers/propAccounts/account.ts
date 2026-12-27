@@ -2,6 +2,8 @@ import { and, eq } from 'drizzle-orm';
 import 'server-only';
 import { z } from 'zod';
 
+import type { Plan } from '~/lib/prop-calculator';
+
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';
 import {
     type AccountEventChange,
@@ -28,7 +30,6 @@ import {
     readAccount,
     withPlanRulesChanged,
 } from '~/lib/prop-accounts/server';
-import { type Plan } from '~/lib/prop-calculator';
 import { planRulesFingerprint } from '~/lib/prop-calculator/describe';
 import {
     okOutputSchema,

@@ -18,6 +18,8 @@ import {
 } from '~/lib/prop-calculator/core/TradeRiskResolution';
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
 
+import type { DayRunOptions, SimInputs } from './types';
+
 import { type DayRunResult, endDay } from './dayEnd';
 import {
     assertDeclaredSizingMatchesPhase,
@@ -26,7 +28,6 @@ import {
 } from './dayPolicyValidation';
 import { runReplayDay } from './replayDay';
 import { SIM_DEFAULTS } from './SimDefaults';
-import { type DayRunOptions, type SimInputs } from './types';
 
 const MAX_INTRADAY_PATH_STEPS = 100_000;
 

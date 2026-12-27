@@ -1,7 +1,8 @@
-import { type AccountState } from '~/lib/prop-calculator/core/AccountState';
-import { type Plan } from '~/lib/prop-calculator/core/Plan';
+import type { AccountState } from '~/lib/prop-calculator/core/AccountState';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
+import type { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
+
 import { closeTradingDay } from '~/lib/prop-calculator/core/TradingDayLedger';
-import { type TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
 
 export interface DayRunResult {
     busted: boolean;

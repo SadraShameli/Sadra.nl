@@ -4,16 +4,17 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type {
+    RecordedRiskCheck,
+    RiskCheckInputs,
+    RiskCheckView,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/riskCheckModel';
+
 import {
     type PayoutStakeView,
     ValueSectionKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/adviceValueModel';
 import { PayoutStake } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/PayoutCard';
-import {
-    type RecordedRiskCheck,
-    type RiskCheckInputs,
-    type RiskCheckView,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/riskCheckModel';
 import { RuleViolationKind } from '~/lib/prop-accounts';
 import { NextTradeRiskVerdict } from '~/lib/prop-calculator/advisor';
 

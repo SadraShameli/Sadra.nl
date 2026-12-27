@@ -1,5 +1,7 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
+import type { SnapshotPlausibilityContext } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/snapshotPlausibilityIssues';
+
 import {
     emptySnapshotFormValues,
     initialSnapshotRules,
@@ -15,7 +17,6 @@ import {
     validateSnapshotDraft,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/snapshotFieldRules';
 import * as snapshotFieldRulesModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/snapshotFieldRules';
-import { type SnapshotPlausibilityContext } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/snapshotPlausibilityIssues';
 import {
     AccountStage,
     compareText,

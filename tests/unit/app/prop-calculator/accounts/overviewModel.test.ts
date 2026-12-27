@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import type * as PropAccounts from '~/lib/prop-accounts';
+import type { PortfolioTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
 
 import {
     type AccountFromStateFigures,
@@ -186,7 +187,6 @@ import {
 } from '~/lib/prop-calculator/advisor/value';
 import { firmDataProvenance } from '~/lib/prop-calculator/describe';
 import { fundedValueToAttemptCostLabel } from '~/lib/prop-calculator/economics';
-import { type PortfolioTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
 import {
     PropLimitRejection,
     PropQuota,

@@ -2,7 +2,7 @@ import { InfoNote } from '~/components/InfoNote';
 import { Spinner } from '~/components/ui/spinner';
 import { useText } from '~/lib/i18n/useText';
 
-import { type LastFigures } from './advice/lastFigures';
+import type { LastFigures } from './advice/lastFigures';
 
 const SECONDS_PER_MINUTE = 60;
 

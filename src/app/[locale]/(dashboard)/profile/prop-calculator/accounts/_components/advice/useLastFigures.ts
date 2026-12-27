@@ -1,7 +1,8 @@
 'use client';
 
+import type { z } from 'zod';
+
 import { useEffect, useRef, useState } from 'react';
-import { type z } from 'zod';
 
 import {
     type LastFigures,

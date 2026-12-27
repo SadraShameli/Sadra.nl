@@ -10,6 +10,8 @@ import {
     vi,
 } from 'vitest';
 
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+
 import { EvalLadderScope } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/AppliedEvalLadderNotice';
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import { InputsSummary } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/InputsSummary';
@@ -18,7 +20,6 @@ import {
     InputsSummaryField,
     inputsSummaryRows,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/inputsSummaryRows';
-import { type CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import { formatCurrency } from '~/lib/format';
 import {
     type DayPolicy,

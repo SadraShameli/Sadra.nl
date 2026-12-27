@@ -8,6 +8,8 @@ import { useForm, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
 
+import type { TextContext } from '~/lib/i18n/Translator';
+import type { SampledEstimate } from '~/lib/prop-accounts/metrics';
 import type { propFirmEngagementOutputSchema } from '~/lib/schemas/propRecordOutputs';
 
 import { useTodayIsoDate } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
@@ -53,7 +55,6 @@ import { SkeletonText } from '~/components/ui/skeleton';
 import { useSession } from '~/lib/auth/client';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { Link } from '~/lib/i18n/navigation';
-import { type TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     type ExternalFirmName,
@@ -80,7 +81,6 @@ import {
     type FirmRosterEntry,
     liveTransferUnavailableText,
 } from '~/lib/prop-accounts/firms';
-import { type SampledEstimate } from '~/lib/prop-accounts/metrics';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 import { firmEngagementSetSchema } from '~/lib/schemas/propAccounts';
 import { routes } from '~/lib/site/routes';

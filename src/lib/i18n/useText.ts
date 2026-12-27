@@ -3,9 +3,10 @@
 import { useLocale, useMessages, useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 
+import type { FullTextContext, MessageNamespace } from './Translator';
+
 import { errorTextTranslator, type TranslateErrorText } from './ErrorText';
 import { type LocaleFormat, localeFormat } from './LocaleFormat';
-import { type FullTextContext, type MessageNamespace } from './Translator';
 
 export function useErrorText(): TranslateErrorText {
     const locale = useLocale();

@@ -6,14 +6,15 @@ import {
     errorTextList,
 } from '~/lib/i18n/ErrorText';
 
+import type { AccountsText } from './AccountsMessage';
+import type { AccountStage } from './AccountStage';
+
 import {
     describeLifecycleRejection,
     LifecycleRejection,
     lifecycleRejectionError,
     type PlanLifecycleFacts,
 } from './AccountLifecycle';
-import { type AccountsText } from './AccountsMessage';
-import { type AccountStage } from './AccountStage';
 
 export const LEDGER_ONLY_SNAPSHOT_FIELDS = [
     'asOf',

@@ -2,6 +2,8 @@ import { act, type ComponentProps } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { RowAction } from '~/components/RowActionsMenu';
+
 import {
     type ResumeDocumentItem,
     ResumeDocumentList,
@@ -9,7 +11,6 @@ import {
     type ResumeDocumentVersion,
     ResumePdfParameter,
 } from '~/app/[locale]/(dashboard)/profile/resume/_components/ResumeDocumentList';
-import { type RowAction } from '~/components/RowActionsMenu';
 import { Locale } from '~/lib/i18n/Locale';
 
 import {

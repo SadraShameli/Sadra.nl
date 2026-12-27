@@ -1,5 +1,6 @@
+import type { DpSolveConfig } from '~/lib/prop-calculator/advisor/dp';
+
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
-import { type DpSolveConfig } from '~/lib/prop-calculator/advisor/dp';
 import {
     DailyLossLimitKind,
     dollars,

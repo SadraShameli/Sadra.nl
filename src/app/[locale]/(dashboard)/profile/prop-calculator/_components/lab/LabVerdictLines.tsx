@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import {
     SAMPLE_AMOUNT,
@@ -8,7 +8,7 @@ import { SampledText } from '~/components/SampledText';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { useText } from '~/lib/i18n/useText';
 
-import { type LabVerdict } from './labVerdict';
+import type { LabVerdict } from './labVerdict';
 
 export function LabVerdictLines({
     label,

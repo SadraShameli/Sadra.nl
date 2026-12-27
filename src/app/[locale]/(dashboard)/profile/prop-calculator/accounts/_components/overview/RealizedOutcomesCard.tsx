@@ -8,8 +8,9 @@ import { DataTableAlign, DataTableKind } from '~/components/ui/data-table';
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { useText } from '~/lib/i18n/useText';
 
+import type { OutcomesCardModel } from './overviewModel';
+
 import { CalculationNotes } from './CalculationNotes';
-import { type OutcomesCardModel } from './overviewModel';
 import { OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';

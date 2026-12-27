@@ -1,16 +1,20 @@
+import type { ViolationFormValues } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/violationForm';
+import type { SnapshotFieldIssue } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/snapshotFieldRules';
+import type { TextContext } from '~/lib/i18n/Translator';
+import type { AccountsText } from '~/lib/prop-accounts/core';
+import type { Plan, PlanOptIns } from '~/lib/prop-calculator';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import {
     buildSizingAdvisor,
     personalAdvisorOptionsOf,
     SizingAdvisorBuildKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/personalRuleOptions';
-import { type ViolationFormValues } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/violationForm';
 import { ruleSourceListText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/ruleSourceText';
-import { type SnapshotFieldIssue } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/snapshotFieldRules';
 import {
     snapshotPlausibilityIssues,
     type SnapshotPlausibilityMessages,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/snapshotPlausibilityIssues';
-import { type TextContext } from '~/lib/i18n/Translator';
 import {
     type AccountReadIssue,
     type AccountStage,
@@ -44,7 +48,6 @@ import {
     usdCentsFromDollars,
 } from '~/lib/prop-accounts';
 import { isActualRiskAboveAccepted } from '~/lib/prop-accounts/conduct';
-import { type AccountsText } from '~/lib/prop-accounts/core';
 import {
     type AdherenceDecision,
     type DecisionAdherence,
@@ -52,7 +55,6 @@ import {
     isDecisionFollowed,
 } from '~/lib/prop-accounts/metrics';
 import { snapshotFieldLabel } from '~/lib/prop-accounts/snapshots';
-import { type Plan, type PlanOptIns } from '~/lib/prop-calculator';
 import {
     AccountReconstruction,
     AccountReconstructionError,
@@ -64,7 +66,6 @@ import {
     type RulebookParameters,
     type RuleSource,
 } from '~/lib/prop-calculator/advisor';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 import { payoutDebitDayOf } from '~/lib/prop-calculator/firms';
 import { MAX_ACCEPTED_RUNGS } from '~/lib/schemas/propAccounts';
 

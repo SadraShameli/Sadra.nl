@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useState } from 'react';
 
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+
 import { BlockableLink } from '~/components/NavigationBlocker';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
 import { cn } from '~/lib/utilities';
 
 const CHARS = String.raw`!<>-\/[]{}=+*^?#@$%`;

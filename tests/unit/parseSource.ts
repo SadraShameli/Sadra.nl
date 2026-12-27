@@ -1,4 +1,5 @@
-import { type SourceFile } from 'typescript/ast';
+import type { SourceFile } from 'typescript/ast';
+
 import { API } from 'typescript/sync';
 import { afterAll } from 'vitest';
 

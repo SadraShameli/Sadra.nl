@@ -9,13 +9,14 @@ import { SkeletonText } from '~/components/ui/skeleton';
 import { WarningNote } from '~/components/WarningNote';
 import { useText } from '~/lib/i18n/useText';
 
+import type { PayoutAdviceViewModel } from './adviceViewModel';
+import type { PayoutPathItem } from './payoutPathItems';
+
 import {
     type PayoutStakeView,
     type ValueSection,
     ValueSectionKind,
 } from './adviceValueModel';
-import { type PayoutAdviceViewModel } from './adviceViewModel';
-import { type PayoutPathItem } from './payoutPathItems';
 
 const CENTS = 2;
 

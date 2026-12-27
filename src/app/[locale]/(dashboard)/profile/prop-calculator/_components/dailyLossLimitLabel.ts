@@ -1,10 +1,11 @@
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import {
     type DailyLossLimitConfig,
     DailyLossLimitShape,
     describeDailyLossLimit,
 } from '~/lib/prop-calculator';
 import { dailyLossLimitText } from '~/lib/prop-calculator/describe';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 
 export function dailyLossLimitLabel(
     engineText: EngineText,

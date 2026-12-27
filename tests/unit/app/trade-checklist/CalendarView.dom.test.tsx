@@ -2,8 +2,9 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { LightAssessment } from '~/lib/trading/analytics';
+
 import { CalendarView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/CalendarView';
-import { type LightAssessment } from '~/lib/trading/analytics';
 
 const TODAY = '2026-12-24';
 

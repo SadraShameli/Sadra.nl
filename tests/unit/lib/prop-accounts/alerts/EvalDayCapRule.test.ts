@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { Plan } from '~/lib/prop-calculator';
+
 import {
     type AlertContext,
     AlertDisclosure,
@@ -9,7 +11,6 @@ import {
     EvalDayCapRule,
 } from '~/lib/prop-accounts/alerts';
 import { AccountStage, PlanKeyResolutionKind } from '~/lib/prop-accounts/core';
-import { type Plan } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 
 import {

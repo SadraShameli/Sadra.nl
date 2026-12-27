@@ -1,8 +1,8 @@
-import {
-    type payoutGateMessages,
-    type payoutPlannerMessages,
+import type {
+    payoutGateMessages,
+    payoutPlannerMessages,
 } from '~/lib/i18n/messages/en/propToolPages/payoutPlanner';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPayoutGateMessages: Translated<typeof payoutGateMessages> = {
     blocked: {

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { FundedCandidateLabel } from '~/lib/prop-calculator/optimize';
+
 import {
     type AccountState,
     ApexVariant,
@@ -36,7 +38,6 @@ import {
     type ReconstructedFundedOrEvalAccount,
     runEngineOptimum,
 } from '~/lib/prop-calculator/advisor';
-import { type FundedCandidateLabel } from '~/lib/prop-calculator/optimize';
 
 import { ENGINE_TEXT } from '../../../../stubs/engineText';
 import {

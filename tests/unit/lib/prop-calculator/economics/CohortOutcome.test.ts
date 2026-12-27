@@ -1,6 +1,7 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
-import { type Fraction0to1 } from '~/lib/prop-calculator/core';
+import type { Fraction0to1 } from '~/lib/prop-calculator/core';
+
 import {
     cohortOutcome,
     type CohortOutcome,

@@ -1,4 +1,5 @@
-import { type TRPCError } from '@trpc/server';
+import type { TRPCError } from '@trpc/server';
+
 import { DrizzleQueryError } from 'drizzle-orm/errors';
 import { ZodError } from 'zod';
 

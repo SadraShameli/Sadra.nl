@@ -1,5 +1,6 @@
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import {
     roundCents,
     usdCents,
@@ -16,7 +17,7 @@ import {
     tradingPlanConfigSchema,
 } from '~/lib/schemas/trading';
 
-import { type RulebookText } from './rulebookFormValues';
+import type { RulebookText } from './rulebookFormValues';
 
 export enum TradingPlanImportField {
     EvalRisk = 'eval-risk',

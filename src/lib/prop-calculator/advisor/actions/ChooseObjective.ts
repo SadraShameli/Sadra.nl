@@ -1,4 +1,5 @@
-import { type BankrollParameters } from '~/lib/prop-calculator/advisor/Rulebook';
+import type { BankrollParameters } from '~/lib/prop-calculator/advisor/Rulebook';
+
 import { SizingObjective } from '~/lib/prop-calculator/advisor/SizingObjective';
 
 export function chooseObjective(

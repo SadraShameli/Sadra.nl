@@ -1,17 +1,17 @@
-import {
-    type CorrelationMode,
-    type DayPolicy,
-    type DayStopRule,
-    type FirmId,
-    type InstrumentSymbol,
-    type Plan,
-    type PlanId,
-    type RungSizing,
-    type TradingFirm,
+import type {
+    CorrelationMode,
+    DayPolicy,
+    DayStopRule,
+    FirmId,
+    InstrumentSymbol,
+    Plan,
+    PlanId,
+    RungSizing,
+    TradingFirm,
 } from '~/lib/prop-calculator';
-import { type SizingObjective } from '~/lib/prop-calculator/advisor';
+import type { SizingObjective } from '~/lib/prop-calculator/advisor';
 
-import { type LinkParameter } from './pageQuery';
+import type { LinkParameter } from './pageQuery';
 
 export { LinkParameter } from './pageQuery';
 

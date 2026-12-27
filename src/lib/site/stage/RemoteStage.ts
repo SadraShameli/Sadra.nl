@@ -1,3 +1,6 @@
+import type { StageRecipe } from './StageRecipe';
+import type { StageTokens } from './stageTokens';
+
 import { isPageHeldAtSixty, PageBeat } from './PageBeat';
 import { readStageFonts } from './stageFonts';
 import {
@@ -13,8 +16,6 @@ import {
     type StageOptions,
     type StageSize,
 } from './StageOptions';
-import { type StageRecipe } from './StageRecipe';
-import { type StageTokens } from './stageTokens';
 
 export class RemoteStage implements Stage {
     private readonly beat: null | PageBeat;

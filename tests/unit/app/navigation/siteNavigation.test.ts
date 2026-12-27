@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { NavigationKey } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
+
 import {
     ACCOUNTING_NAV_ENTRY,
     HOME_SECTION_MENU,
@@ -11,7 +13,6 @@ import {
     navMenuForPath,
     NavMenuId,
 } from '~/app/[locale]/(app)/_components/navigation/siteNavigation';
-import { type NavigationKey } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import {
     ACCOUNTING_NAV,
     ACCOUNTING_TITLE_KEY,

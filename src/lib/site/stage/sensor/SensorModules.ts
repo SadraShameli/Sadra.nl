@@ -1,9 +1,10 @@
 import { CylinderGeometry, Group, Mesh } from 'three';
 
-import { type StageContext } from '~/lib/site/stage/StageCanvas';
+import type { StageContext } from '~/lib/site/stage/StageCanvas';
+
+import type { SensorMaterials } from './SensorMaterials';
 
 import { block } from './Block';
-import { type SensorMaterials } from './SensorMaterials';
 import {
     GOLD,
     type Silkscreen,

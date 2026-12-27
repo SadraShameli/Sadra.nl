@@ -1,5 +1,6 @@
-import { type propEngineDescribeMessages } from '~/lib/i18n/messages/en/propEngine/describe';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propEngineDescribeMessages } from '~/lib/i18n/messages/en/propEngine/describe';
+import type { Translated } from '~/lib/i18n/messages/Translated';
+
 import {
     DUTCH_FLEX_PAYOUT_BASE_NOTE,
     DUTCH_KEPT_PASS_NOTE,

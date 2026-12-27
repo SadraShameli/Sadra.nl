@@ -1,4 +1,4 @@
-import { type Fraction0to1 } from '~/lib/prop-calculator/core';
+import type { Fraction0to1 } from '~/lib/prop-calculator/core';
 
 import {
     EconomicsDisclosure,

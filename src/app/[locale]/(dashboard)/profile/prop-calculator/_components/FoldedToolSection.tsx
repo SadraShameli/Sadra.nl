@@ -4,13 +4,14 @@ import { ChevronDown } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useEffect, useState } from 'react';
 
+import type { ToolSectionId } from '~/lib/site/toolSectionIds';
+
 import { Button } from '~/components/ui/button';
 import {
     Collapsible,
     CollapsibleContent,
     CollapsibleTrigger,
 } from '~/components/ui/collapsible';
-import { type ToolSectionId } from '~/lib/site/toolSectionIds';
 
 import { ToolSection } from './ToolSection';
 

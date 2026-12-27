@@ -1,12 +1,13 @@
 import { z } from 'zod';
 
+import type {
+    InExVat,
+    MutationType,
+    VatCode,
+} from '~/lib/accounting/providers/eboekhouden/enums';
+
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { ExternalId, LedgerId } from '~/lib/accounting/core/ids';
-import {
-    type InExVat,
-    type MutationType,
-    type VatCode,
-} from '~/lib/accounting/providers/eboekhouden/enums';
 
 const isoDate = z
     .string()

@@ -1,6 +1,8 @@
 import 'server-only';
 import { z } from 'zod';
 
+import type { Plan } from '~/lib/prop-calculator';
+
 import {
     AccountStage,
     accountStageOn,
@@ -16,7 +18,6 @@ import {
     PropAccountRepo,
     PropQuotaGuard,
 } from '~/lib/prop-accounts/server';
-import { type Plan } from '~/lib/prop-calculator';
 import { AdviceSource } from '~/lib/prop-calculator/advisor';
 import { PropQuota } from '~/lib/schemas/propAccountOutputs';
 import {

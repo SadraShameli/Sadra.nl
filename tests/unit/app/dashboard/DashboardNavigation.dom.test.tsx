@@ -3,10 +3,11 @@ import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { DashboardUser } from '~/app/[locale]/(dashboard)/_components/DashboardUser';
+
 import { DashboardFrame } from '~/app/[locale]/(dashboard)/_components/DashboardFrame';
 import { DashboardNavigation } from '~/app/[locale]/(dashboard)/_components/DashboardNavigation';
 import { DashboardTopbar } from '~/app/[locale]/(dashboard)/_components/DashboardTopbar';
-import { type DashboardUser } from '~/app/[locale]/(dashboard)/_components/DashboardUser';
 import { publishCrumb } from '~/app/[locale]/(dashboard)/_components/pageCrumbStore';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { ROLE } from '~/lib/auth/roles';

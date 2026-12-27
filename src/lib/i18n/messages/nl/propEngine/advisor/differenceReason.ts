@@ -1,5 +1,5 @@
-import { type propEngineAdvisorDifferenceReasonMessages } from '~/lib/i18n/messages/en/propEngine/advisor/differenceReason';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propEngineAdvisorDifferenceReasonMessages } from '~/lib/i18n/messages/en/propEngine/advisor/differenceReason';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropEngineAdvisorDifferenceReasonMessages: Translated<
     typeof propEngineAdvisorDifferenceReasonMessages

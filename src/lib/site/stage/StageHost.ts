@@ -1,3 +1,5 @@
+import type { Stage } from './StageOptions';
+
 import { createStageScene } from './createStageScene';
 import { DoublePulse } from './DoublePulse';
 import { addStageFonts } from './stageFonts';
@@ -9,7 +11,6 @@ import {
     StageOrder,
     StageReport,
 } from './stageMessages';
-import { type Stage } from './StageOptions';
 
 export interface StageHostScope {
     readonly fonts: Pick<FontFaceSet, 'add' | 'load'>;

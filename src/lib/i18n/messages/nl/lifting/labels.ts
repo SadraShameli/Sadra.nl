@@ -1,5 +1,5 @@
-import { type liftingLabelsMessages } from '~/lib/i18n/messages/en/lifting/labels';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { liftingLabelsMessages } from '~/lib/i18n/messages/en/lifting/labels';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchLiftingLabelsMessages: Translated<
     typeof liftingLabelsMessages

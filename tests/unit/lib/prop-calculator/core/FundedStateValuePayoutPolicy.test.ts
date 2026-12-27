@@ -1,5 +1,11 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
+import type {
+    EvalGridConfig,
+    FundedGridConfig,
+} from '~/lib/prop-calculator/core/AverageRewardSolver';
+import type { EvalStateValueConfig } from '~/lib/prop-calculator/core/EvalStateValue';
+
 import { ALL_FIRMS } from '~/lib/prop-calculator';
 import {
     type AccountState,
@@ -19,11 +25,6 @@ import {
     PayoutRequestPolicy,
     type Plan,
 } from '~/lib/prop-calculator/core';
-import {
-    type EvalGridConfig,
-    type FundedGridConfig,
-} from '~/lib/prop-calculator/core/AverageRewardSolver';
-import { type EvalStateValueConfig } from '~/lib/prop-calculator/core/EvalStateValue';
 import {
     computeFundedStateValue,
     type FundedStateValueConfig,

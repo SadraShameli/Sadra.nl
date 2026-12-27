@@ -3,6 +3,7 @@ import type { ReactElement } from 'react';
 import { Heading, Link, Text } from 'react-email';
 
 import type { SignUpProof } from '~/lib/auth/emailLinkOptions';
+import type { TextContext } from '~/lib/i18n/Translator';
 
 import { EmailLink, emailLinkLifetimeText } from '~/lib/auth/EmailLink';
 import { EmailKind } from '~/lib/email/EmailKind';
@@ -11,7 +12,6 @@ import { BaseEmail } from '~/lib/email/templates/base';
 import { EmailButton } from '~/lib/email/templates/EmailButton';
 import { EmailCode } from '~/lib/email/templates/EmailCode';
 import { explicitLocalePath } from '~/lib/i18n/localePath';
-import { type TextContext } from '~/lib/i18n/Translator';
 import { routes } from '~/lib/site/routes';
 import { SITE_NAME } from '~/lib/site/siteName';
 import { getPublicSiteOrigin } from '~/lib/site/url';

@@ -1,4 +1,4 @@
-import { type RateProbe } from '~/lib/prop-calculator/core/AverageRewardSolver';
+import type { RateProbe } from '~/lib/prop-calculator/core/AverageRewardSolver';
 
 export interface RecordedCurve {
     readonly maxCycleDays: number;

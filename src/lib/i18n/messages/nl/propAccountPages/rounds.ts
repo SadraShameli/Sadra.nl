@@ -1,5 +1,5 @@
-import { type roundsPageMessages } from '~/lib/i18n/messages/en/propAccountPages/rounds';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { roundsPageMessages } from '~/lib/i18n/messages/en/propAccountPages/rounds';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchRoundsPageMessages: Translated<typeof roundsPageMessages> = {
     addAccount: 'Account toevoegen',

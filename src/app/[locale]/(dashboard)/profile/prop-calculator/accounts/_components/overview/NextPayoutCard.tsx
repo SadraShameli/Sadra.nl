@@ -1,8 +1,9 @@
 import { CalendarClock } from 'lucide-react';
 import { memo } from 'react';
 
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
+
 import { SimulationFailureNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SimulationFailureNotice';
-import { type ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
 import { EnterBalancesButton } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/EnterBalancesButton';
 import { FigureText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/FigureText';
 import {
@@ -21,15 +22,17 @@ import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 
+import type {
+    NextPayoutCardModel,
+    NextPayoutCardRow,
+} from './overviewModel';
+import type { OverviewText } from './OverviewText';
+
 import { AccountFromStateDetails } from './AccountFromStateDetails';
 import {
     type AccountFromStateModel,
     AccountFromStateViewKind,
 } from './accountFromStateModel';
-import {
-    type NextPayoutCardModel,
-    type NextPayoutCardRow,
-} from './overviewModel';
 import {
     infoLinesOf,
     OverviewEmptyPanel,
@@ -37,7 +40,6 @@ import {
 } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
-import { type OverviewText } from './OverviewText';
 
 export const NextPayoutCard = memo(function NextPayoutCard({
     model,

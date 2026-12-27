@@ -2,13 +2,14 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { SimOutputs } from '~/lib/prop-calculator/simulator';
+
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import { AccountEventKind, FeeKind } from '~/lib/prop-accounts/core';
 import {
     DEFAULT_RULEBOOK,
     type RulebookParameters,
 } from '~/lib/prop-calculator/advisor';
-import { type SimOutputs } from '~/lib/prop-calculator/simulator';
 
 import {
     account,

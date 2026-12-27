@@ -1,5 +1,5 @@
-import { type OwnCodecToolId } from './toolCatalog';
-import { type SavedScenarioRecord } from './urlState';
+import type { OwnCodecToolId } from './toolCatalog';
+import type { SavedScenarioRecord } from './urlState';
 
 const TOOL_PARAMETER = 'tool';
 

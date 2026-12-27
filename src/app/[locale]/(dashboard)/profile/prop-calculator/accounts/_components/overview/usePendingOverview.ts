@@ -1,9 +1,12 @@
 import { useMemo } from 'react';
 
+import type { AccountsText } from '~/lib/prop-accounts/core';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import { useText } from '~/lib/i18n/useText';
-import { type AccountsText } from '~/lib/prop-accounts/core';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+
+import type { OverviewText } from './OverviewText';
 
 import {
     buildOverview,
@@ -14,7 +17,6 @@ import {
     portfolioLoad,
     PortfolioSource,
 } from './overviewModel';
-import { type OverviewText } from './OverviewText';
 
 const PENDING_DAY = '2000-01-01';
 

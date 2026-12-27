@@ -2,7 +2,7 @@
 
 import { createContext } from 'react';
 
-import { type NavEntryId } from './siteNavigation';
+import type { NavEntryId } from './siteNavigation';
 
 interface NavSelection {
     readonly activeId: NavEntryId;

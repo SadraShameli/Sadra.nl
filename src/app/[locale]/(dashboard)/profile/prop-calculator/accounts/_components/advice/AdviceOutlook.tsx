@@ -7,6 +7,8 @@ import { Button } from '~/components/ui/button';
 import { useText } from '~/lib/i18n/useText';
 import { TradingPhase } from '~/lib/prop-calculator';
 
+import type { ValueFigures } from './outlookFigures';
+
 import { simulationAssumptionsOf } from './adviceNotes';
 import {
     AdviceKind,
@@ -25,7 +27,6 @@ import { AdviceDisplayKind } from './adviceViewModel';
 import { AssumptionsList } from './AssumptionsList';
 import { type LastFigures, oldestRunOf } from './lastFigures';
 import { DpAdviceSection, OptimaTable } from './OptimaTable';
-import { type ValueFigures } from './outlookFigures';
 import { ReasonsList } from './ReasonsList';
 import { AdviceValuesPhase, OptimaPhase } from './useAccountAdvice';
 import {

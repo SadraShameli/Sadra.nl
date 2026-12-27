@@ -7,6 +7,8 @@ import {
     SRGBColorSpace,
 } from 'three';
 
+import type { StagePalette } from '~/lib/site/stage/StagePalette';
+
 import { MovingPart } from '~/lib/site/stage/MovingPart';
 import {
     context2d,
@@ -14,10 +16,9 @@ import {
     type StageCanvas,
     type StageContext,
 } from '~/lib/site/stage/StageCanvas';
-import { type StagePalette } from '~/lib/site/stage/StagePalette';
 import { ColorMode } from '~/lib/theme';
 
-import { type GroundSpot } from './ConeCourse';
+import type { GroundSpot } from './ConeCourse';
 
 const SIZE = 512;
 const HALF = SIZE / 2;

@@ -9,6 +9,9 @@ import {
     propagatedStandardError,
 } from '~/lib/prop-calculator/stats';
 
+import type { DrawdownStrategy } from './DrawdownStrategy';
+import type { Plan } from './Plan';
+
 import { type AccountState, resetForNewDay } from './AccountState';
 import { TRADING_DAYS_PER_MONTH } from './constants';
 import { DailyLossLimitKind, resolveDailyLossLimit } from './DailyLossLimit';
@@ -21,14 +24,12 @@ import {
     type RungSizing,
     shouldStopDay,
 } from './DayPolicy';
-import { type DrawdownStrategy } from './DrawdownStrategy';
 import {
     remainingEvalSessions,
     subscriptionElapsedDaysIssue,
 } from './EvalStartState';
 import { type CouponDiscounts, monthlySubscriptionFee } from './FeeSchedule';
 import { CENTS_PER_DOLLAR, type ContractCount } from './lib/units';
-import { type Plan } from './Plan';
 import {
     capRiskToContractLimit,
     evalContractLimit,

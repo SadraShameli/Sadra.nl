@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
+import type {
+    ReplayTrade,
+    TradeReplay,
+} from '~/lib/prop-calculator/replay';
+
 import {
     dayNumberOf,
     E8MarketsVariant,
@@ -19,10 +24,6 @@ import {
     runFarmTrial,
 } from '~/lib/prop-calculator/farm';
 import { CFD_FIRMS } from '~/lib/prop-calculator/firms';
-import {
-    type ReplayTrade,
-    type TradeReplay,
-} from '~/lib/prop-calculator/replay';
 
 import { replayOf, trade, tradeOn } from '../replay/replayFixtures';
 

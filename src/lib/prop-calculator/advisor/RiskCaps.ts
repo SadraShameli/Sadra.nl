@@ -4,7 +4,7 @@ import {
     type Dollars,
 } from '~/lib/prop-calculator/core';
 
-import { type PersonalCaps } from './PersonalCaps';
+import type { PersonalCaps } from './PersonalCaps';
 
 export interface RiskCaps extends PersonalCaps {
     readonly affordable: Dollars;

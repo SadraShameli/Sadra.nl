@@ -3,11 +3,12 @@ import { act, useRef } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { Stage } from '~/lib/site/stage/StageOptions';
+
 import {
     type StageLoader,
     useStage,
 } from '~/app/[locale]/(app)/_components/home/stage/useStage';
-import { type Stage } from '~/lib/site/stage/StageOptions';
 import { ColorMode } from '~/lib/theme';
 
 class QuietObserver {

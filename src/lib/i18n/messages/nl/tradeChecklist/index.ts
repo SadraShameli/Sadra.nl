@@ -1,5 +1,5 @@
-import { type tradeChecklistMessages } from '~/lib/i18n/messages/en/tradeChecklist';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { tradeChecklistMessages } from '~/lib/i18n/messages/en/tradeChecklist';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 import { dutchTradeChecklistAnalyticsMessages } from './analytics';
 import { dutchTradeChecklistCalendarMessages } from './calendar';

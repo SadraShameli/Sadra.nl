@@ -1,9 +1,10 @@
 'use client';
 
+import type { DateRange } from 'react-day-picker';
+
 import { Lock, ReceiptText } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { createContext, use, useMemo, useState } from 'react';
-import { type DateRange } from 'react-day-picker';
 
 import type { Booking, LedgerReference } from '~/lib/accounting/core/types';
 import type { EarlierPosting } from '~/lib/accounting/runs/postedEarlier';

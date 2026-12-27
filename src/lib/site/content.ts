@@ -1,5 +1,8 @@
 import type { StaticImageData } from 'next/image';
 
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+import type { MessageKey } from '~/lib/i18n/Translator';
+
 import CoastalSunsetImage from '~/assets/images/gallery/coastal-sunset.jpg';
 import EveningLoungeImage from '~/assets/images/gallery/evening-lounge.jpg';
 import PorscheImage from '~/assets/images/gallery/porsche.jpg';
@@ -14,8 +17,6 @@ import ShiftPilotPreviewImage from '~/assets/images/portfolio/shift-pilot.webp';
 import TradingBotPreviewImage from '~/assets/images/portfolio/trading-bot.webp';
 import ProjectAIImage from '~/assets/images/projectai.jpg';
 import SensorHubImage from '~/assets/images/units.jpg';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
-import { type MessageKey } from '~/lib/i18n/Translator';
 
 import { FeaturedProjectId } from './featuredProject';
 import { HomeSectionId } from './homeSections';

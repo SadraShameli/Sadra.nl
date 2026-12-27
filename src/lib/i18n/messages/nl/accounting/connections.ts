@@ -1,5 +1,5 @@
-import { type connectionMessages } from '~/lib/i18n/messages/en/accounting/connections';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { connectionMessages } from '~/lib/i18n/messages/en/accounting/connections';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchConnectionMessages: Translated<typeof connectionMessages> = {
     active: {

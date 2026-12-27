@@ -1,9 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import type { Granularity, ReadingsPeriod } from '~/lib/schemas/sensor';
+
 import { readingsPeriodText } from '~/app/[locale]/(app)/_components/Reading/helpers';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
-import { type Granularity, type ReadingsPeriod } from '~/lib/schemas/sensor';
 import { readingRouter } from '~/server/api/routers/iot/reading';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 

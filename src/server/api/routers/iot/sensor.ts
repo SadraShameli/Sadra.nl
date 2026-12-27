@@ -2,6 +2,8 @@ import { TRPCError } from '@trpc/server';
 import { asc, eq, exists, getTableColumns } from 'drizzle-orm';
 import { z } from 'zod';
 
+import type { Result } from '~/server/api/types/types';
+
 import { errorText } from '~/lib/i18n/ErrorText';
 import {
     sensorCreateSchema,
@@ -13,7 +15,6 @@ import {
     createTRPCRouter,
     publicProcedure,
 } from '~/server/api/trpc';
-import { type Result } from '~/server/api/types/types';
 import {
     publicSensorColumns,
     sensorProperties,

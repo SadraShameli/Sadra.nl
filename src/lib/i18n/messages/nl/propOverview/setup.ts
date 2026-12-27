@@ -1,5 +1,5 @@
-import { type propOverviewSetupMessages } from '~/lib/i18n/messages/en/propOverview/setup';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewSetupMessages } from '~/lib/i18n/messages/en/propOverview/setup';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewSetupMessages: Translated<
     typeof propOverviewSetupMessages

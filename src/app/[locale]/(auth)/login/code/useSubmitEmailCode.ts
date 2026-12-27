@@ -2,7 +2,8 @@
 
 import { useTranslations } from 'next-intl';
 
-import { type PendingEmail } from '~/app/[locale]/(auth)/_components/pendingEmail';
+import type { PendingEmail } from '~/app/[locale]/(auth)/_components/pendingEmail';
+
 import { authClient } from '~/lib/auth/client';
 import { EmailLink } from '~/lib/auth/EmailLink';
 import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';

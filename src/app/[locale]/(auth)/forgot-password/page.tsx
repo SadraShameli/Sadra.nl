@@ -1,4 +1,4 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 
 import { serverText } from '~/lib/i18n/serverText';
 import { forgotPasswordSearchSchema } from '~/lib/schemas/url';

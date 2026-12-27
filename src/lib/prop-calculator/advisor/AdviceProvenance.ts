@@ -1,7 +1,8 @@
+import type { EngineOptimumRequest } from './EngineOptimumRequest';
+import type { SizingObjective, SpeedObjective } from './SizingObjective';
+import type { StartBasis } from './StartBasis';
+
 import { AdviceSource } from './AdviceSource';
-import { type EngineOptimumRequest } from './EngineOptimumRequest';
-import { type SizingObjective, type SpeedObjective } from './SizingObjective';
-import { type StartBasis } from './StartBasis';
 
 export interface AdviceProvenance {
     readonly computedAt: string;

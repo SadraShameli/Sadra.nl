@@ -2,6 +2,11 @@
 
 import { useCallback, useId, useMemo, useState } from 'react';
 
+import type {
+    CopySplitFundedSizing,
+    CopySplitResult,
+} from '~/lib/prop-calculator/advisor/policy';
+
 import { bankrollVariantWithFundedRisk } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/bankrollModel';
 import { isAwaitingToolsResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/BankrollRunStatus';
 import { copySplitFundedSourceOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/rulebookSource';
@@ -30,11 +35,9 @@ import { WarningNote } from '~/components/WarningNote';
 import { TypedNumberShape } from '~/lib/i18n/typedNumber';
 import { useErrorText, useText } from '~/lib/i18n/useText';
 import { CENTS_PER_DOLLAR } from '~/lib/prop-calculator';
-import {
-    type CopySplitFundedSizing,
-    type CopySplitResult,
-} from '~/lib/prop-calculator/advisor/policy';
 import { stableJson } from '~/lib/stableJson';
+
+import type { ToolsText } from './ToolsText';
 
 import { CheckedField } from './CheckedField';
 import {
@@ -46,7 +49,6 @@ import {
     parseCopySplitInputs,
 } from './copySplitModel';
 import { dollarsIn, type NumberRule } from './numberRule';
-import { type ToolsText } from './ToolsText';
 import { ValueOrMissing } from './ValueOrMissing';
 
 const FUNDED_RISK_RULE: NumberRule = {

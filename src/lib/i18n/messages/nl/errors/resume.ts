@@ -1,5 +1,5 @@
-import { type resumeErrorMessages } from '~/lib/i18n/messages/en/errors/resume';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { resumeErrorMessages } from '~/lib/i18n/messages/en/errors/resume';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchResumeErrorMessages: Translated<typeof resumeErrorMessages> =
     {

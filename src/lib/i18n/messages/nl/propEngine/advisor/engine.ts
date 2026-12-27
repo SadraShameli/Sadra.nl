@@ -1,5 +1,5 @@
-import { type propEngineAdvisorEngineMessages } from '~/lib/i18n/messages/en/propEngine/advisor/engine';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propEngineAdvisorEngineMessages } from '~/lib/i18n/messages/en/propEngine/advisor/engine';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropEngineAdvisorEngineMessages: Translated<
     typeof propEngineAdvisorEngineMessages

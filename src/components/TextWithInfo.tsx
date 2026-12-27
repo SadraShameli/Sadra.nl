@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import InfoPopover, { INFO_ROOM_CLASS } from '~/components/ui/info-popover';
 

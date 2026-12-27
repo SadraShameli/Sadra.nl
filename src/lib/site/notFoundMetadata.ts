@@ -1,5 +1,5 @@
 import 'server-only';
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 
 import { serverText } from '~/lib/i18n/serverText';
 

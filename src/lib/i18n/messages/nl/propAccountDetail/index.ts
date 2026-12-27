@@ -1,5 +1,5 @@
-import { type propAccountDetailMessages } from '~/lib/i18n/messages/en/propAccountDetail';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propAccountDetailMessages } from '~/lib/i18n/messages/en/propAccountDetail';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 import { dutchAccountDetailAccountsMessages } from './accounts';
 import { dutchAccountDetailAdvicePanelMessages } from './advicePanel';

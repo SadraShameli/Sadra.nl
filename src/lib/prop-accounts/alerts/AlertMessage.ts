@@ -1,11 +1,13 @@
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import {
     type AccountsPart,
     accountsPartText,
     type AccountsText,
 } from '~/lib/prop-accounts/core';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 
-import { type AccountAlert } from './AccountAlert';
+import type { AccountAlert } from './AccountAlert';
+
 import {
     type ConsistencyFinding,
     ConsistencyFindingKind,

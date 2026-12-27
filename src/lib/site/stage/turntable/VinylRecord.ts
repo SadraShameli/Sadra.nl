@@ -16,7 +16,7 @@ import {
 } from '~/lib/site/stage/StageCanvas';
 import { lathe } from '~/lib/site/stage/StageGeometry';
 
-import { type TurntableMaterials } from './TurntableMaterials';
+import type { TurntableMaterials } from './TurntableMaterials';
 
 const LABEL_SIZE = 1024;
 const HALF = LABEL_SIZE / 2;

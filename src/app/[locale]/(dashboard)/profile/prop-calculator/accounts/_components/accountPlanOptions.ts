@@ -1,3 +1,5 @@
+import type { AccountsText } from '~/lib/prop-accounts/core';
+
 import {
     AccountStage,
     accountStageLabel,
@@ -17,7 +19,6 @@ import {
     usdCentsToText,
     validateStageForPlan,
 } from '~/lib/prop-accounts';
-import { type AccountsText } from '~/lib/prop-accounts/core';
 import {
     ALL_FIRMS,
     type FirmId,
@@ -30,7 +31,7 @@ import {
     type TradingFirm,
 } from '~/lib/prop-calculator';
 
-import { type AccountDetailText } from './AccountDetailText';
+import type { AccountDetailText } from './AccountDetailText';
 
 export { usdCentsToText } from '~/lib/prop-accounts';
 

@@ -3,6 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
+import type { ToolCatalogEntry } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
+
 import {
     readRecentTools,
     recentToolLinks,
@@ -10,7 +12,6 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/hub/recentTools';
 import { hubCardHref } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/HubToolCards';
 import { readLastToolQuery } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/lastToolQuery';
-import { type ToolCatalogEntry } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
 import { Link, usePathname } from '~/lib/i18n/navigation';
 
 interface RecentToolsState {

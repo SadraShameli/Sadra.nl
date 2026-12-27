@@ -3,9 +3,9 @@ import {
     SizingAssumption,
 } from '~/lib/prop-calculator/advisor';
 
-import {
-    type AssumptionView,
-    type ReadyAdviceViewModel,
+import type {
+    AssumptionView,
+    ReadyAdviceViewModel,
 } from './adviceViewModel';
 
 const ABOUT_THE_SIMULATION: ReadonlySet<AssumptionView['kind']> = new Set([

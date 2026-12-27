@@ -5,10 +5,12 @@ import { RotateCw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState, useTransition } from 'react';
 
-import { Button } from '~/components/ui/button';
-import { type MessageKey } from '~/lib/i18n/Translator';
+import type { MessageKey } from '~/lib/i18n/Translator';
 
-import { type PendingEmail } from './pendingEmail';
+import { Button } from '~/components/ui/button';
+
+import type { PendingEmail } from './pendingEmail';
+
 import { useSendEmailLink } from './useSendEmailLink';
 
 const RESEND_PAUSE_MS = secondsToMilliseconds(10);

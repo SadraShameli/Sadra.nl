@@ -1,5 +1,5 @@
-import { type authMessages } from '~/lib/i18n/messages/en/auth';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { authMessages } from '~/lib/i18n/messages/en/auth';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchAuthMessages: Translated<typeof authMessages> = {
     authError: {

@@ -8,6 +8,8 @@ import { useId, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
+import type { Locale } from '~/lib/i18n/Locale';
+
 import { FormDialog } from '~/components/FormDialog';
 import { FormSelectField } from '~/components/FormFields';
 import { LoadedContent } from '~/components/LoadedContent';
@@ -17,7 +19,6 @@ import { Button } from '~/components/ui/button';
 import { Dialog } from '~/components/ui/dialog';
 import { Field, FieldError, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
-import { type Locale } from '~/lib/i18n/Locale';
 import { useText } from '~/lib/i18n/useText';
 import { ResumePdfKind } from '~/lib/resume';
 import { schemaResolver } from '~/lib/schemaResolver';

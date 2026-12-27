@@ -1,6 +1,6 @@
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import { type ValueChainStepKind } from '~/lib/prop-calculator/advisor/value';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ValueChainStepKind } from '~/lib/prop-calculator/advisor/value';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 export function stepAssumptionsHeading(
     { t }: ToolPagesText,

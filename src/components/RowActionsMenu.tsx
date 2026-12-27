@@ -1,9 +1,13 @@
 'use client';
 
-import { type RowData } from '@tanstack/react-table';
+import type { RowData } from '@tanstack/react-table';
+
 import { type LucideIcon, MoreHorizontal, Pencil, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, type RefObject, useRef, useState } from 'react';
+
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+import type { Translator } from '~/lib/i18n/Translator';
 
 import { Button } from '~/components/ui/button';
 import {
@@ -27,9 +31,7 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from '~/components/ui/tooltip';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
 import { Link } from '~/lib/i18n/navigation';
-import { type Translator } from '~/lib/i18n/Translator';
 import { cn } from '~/lib/utilities';
 
 export enum RowActionKind {

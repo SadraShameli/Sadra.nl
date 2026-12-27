@@ -1,7 +1,8 @@
 'use client';
 
+import type { ReactNode } from 'react';
+
 import { useLinkStatus } from 'next/link';
-import { type ReactNode } from 'react';
 
 export function PendingLinkLabel({
     children,

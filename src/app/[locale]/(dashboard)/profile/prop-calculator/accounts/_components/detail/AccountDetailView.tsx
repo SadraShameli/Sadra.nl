@@ -5,11 +5,13 @@ import { Pencil } from 'lucide-react';
 import { type ReactNode, useCallback, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import { useIntentPrefetch } from '~/app/[locale]/(app)/_components/useIntentPrefetch';
 import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { useTodayIsoDate } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
 import { AccountActionsMenu } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountActionsMenu';
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import {
     ACCOUNT_LIST_INPUT,
     accountFirmLabel,
@@ -104,7 +106,6 @@ import {
     assumptionText,
     PENDING_PAYOUT_COUNTS_NOT_CHECKED,
 } from '~/lib/prop-calculator/advisor';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     propRejectionOf,
     PropStoredRecordRejection,
@@ -112,9 +113,11 @@ import {
 import { routes } from '~/lib/site/routes';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
+import type { OutlookViews } from './accountFigures';
+import type { BalanceRow } from './balanceForm';
+
 import { AccountAlertList } from './AccountAlertList';
 import { accountAlerts } from './accountAlerts';
-import { type OutlookViews } from './accountFigures';
 import { accountRoomOf } from './accountRoom';
 import { AccountRules } from './AccountRules';
 import {
@@ -123,7 +126,6 @@ import {
     accountTabsOf,
 } from './accountTabs';
 import { BalanceDialog } from './BalanceDialog';
-import { type BalanceRow } from './balanceForm';
 import { balancePointsOf } from './balancePoints';
 import { BalancesSection } from './BalancesSection';
 import {

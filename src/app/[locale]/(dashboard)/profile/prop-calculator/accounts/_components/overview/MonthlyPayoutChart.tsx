@@ -21,7 +21,7 @@ import { currencyTicks } from '~/components/ui/chart/tick-text';
 import { valueScaleOf } from '~/components/ui/chart/value-scale';
 import { useText } from '~/lib/i18n/useText';
 
-import { type StatementChartPoint } from './overviewModel';
+import type { StatementChartPoint } from './overviewModel';
 
 export function MonthlyPayoutChart({
     points,

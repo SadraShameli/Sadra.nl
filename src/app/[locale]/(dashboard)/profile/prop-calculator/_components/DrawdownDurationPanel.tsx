@@ -3,6 +3,8 @@
 import { ChartNoAxesColumn } from 'lucide-react';
 import { type ReactNode, useMemo } from 'react';
 
+import type { SimOutputs } from '~/lib/prop-calculator';
+
 import {
     recoveryTimeBench,
     underwaterBench,
@@ -18,7 +20,6 @@ import {
 } from '~/components/ui/data-table';
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { useText } from '~/lib/i18n/useText';
-import { type SimOutputs } from '~/lib/prop-calculator';
 import { mean } from '~/lib/prop-calculator/stats';
 
 import { readyValue } from './bankroll/bankrollStatItems';

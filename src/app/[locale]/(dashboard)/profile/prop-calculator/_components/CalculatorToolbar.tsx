@@ -1,9 +1,12 @@
 'use client';
 
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+
 import { toast } from 'sonner';
 
 import { useText } from '~/lib/i18n/useText';
+
+import type { OwnCodecToolId } from './toolCatalog';
 
 import {
     useCalculatorActions,
@@ -13,7 +16,6 @@ import SavedScenarios from './SavedScenarios';
 import { queryOfToolScenario } from './scenarioTool';
 import { buildShareLink, shareLinkForQuery } from './shareLink';
 import ShareLinkButton from './ShareLinkButton';
-import { type OwnCodecToolId } from './toolCatalog';
 import {
     decodeSavedScenario,
     encodeSavedScenario,

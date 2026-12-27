@@ -1,4 +1,4 @@
-import { type MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
 
 import { LOCALES } from '~/lib/i18n/Locale';
 import { localizedPath } from '~/lib/i18n/localePath';

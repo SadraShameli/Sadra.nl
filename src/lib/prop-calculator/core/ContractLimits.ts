@@ -1,4 +1,5 @@
-import { type ContractCount, type Dollars } from './lib/units';
+import type { ContractCount, Dollars } from './lib/units';
+
 import {
     selectTier,
     TierBasis,

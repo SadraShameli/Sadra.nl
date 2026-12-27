@@ -1,5 +1,6 @@
+import type { z } from 'zod';
+
 import { describe, expect, it, vi } from 'vitest';
-import { type z } from 'zod';
 
 import {
     DEFAULT_RULEBOOK,

@@ -1,6 +1,7 @@
 import type * as React from 'react';
 
-import { type TitleTag } from '~/components/ui/title-tag';
+import type { TitleTag } from '~/components/ui/title-tag';
+
 import { cn } from '~/lib/utilities';
 
 function Card({ className, ...properties }: React.ComponentProps<'div'>) {

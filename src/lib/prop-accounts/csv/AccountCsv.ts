@@ -1,4 +1,4 @@
-import { type z } from 'zod';
+import type { z } from 'zod';
 
 import type { PropAccountRow, PropRoundRow } from '~/server/db/schemas/prop';
 

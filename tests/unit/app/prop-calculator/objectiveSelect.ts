@@ -1,5 +1,6 @@
+import type { SizingObjective } from '~/lib/prop-calculator/advisor';
+
 import { objectiveOptions } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/objectiveRanking';
-import { type SizingObjective } from '~/lib/prop-calculator/advisor';
 
 import { ENGINE_TEXT } from '../../../stubs/engineText';
 import { pickOption } from './accounts/pickOption';

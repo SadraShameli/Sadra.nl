@@ -1,6 +1,6 @@
 import { DailyLossLimitKind, FirmId, type Plan } from '~/lib/prop-calculator';
 
-import { type ToolPagesText } from './ToolPagesText';
+import type { ToolPagesText } from './ToolPagesText';
 
 const USUAL_VEST_SHARE = 0.95;
 

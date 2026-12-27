@@ -1,6 +1,8 @@
 import { parseArgs } from 'citty';
 import { describe, expect, it } from 'vitest';
 
+import type { FundedCandidateLabel } from '~/lib/prop-calculator/optimize';
+
 import {
     adviceReportLines,
     adviseArguments,
@@ -18,7 +20,6 @@ import {
     FundedWinnerPolicyKind,
     NO_PENDING_PAYOUT_COUNTS,
 } from '~/lib/prop-calculator/advisor';
-import { type FundedCandidateLabel } from '~/lib/prop-calculator/optimize';
 
 import { flatLabel, percentLabel } from '../../../stubs/fundedCandidateLabels';
 

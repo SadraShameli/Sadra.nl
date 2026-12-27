@@ -4,16 +4,17 @@ import { ChartLine, ListChecks } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
 
+import type { PeriodSummary } from '~/lib/dashboard';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+import type { TextContext } from '~/lib/i18n/Translator';
+
 import { StartWorkoutButton } from '~/app/[locale]/(dashboard)/profile/lifting/_components/StartWorkoutButton';
 import { ChartSize, ChartSkeleton } from '~/components/ChartSkeleton';
 import { SegmentedSwitch } from '~/components/dashboard';
 import { Button } from '~/components/ui/button';
 import { ChartEmpty } from '~/components/ui/chart/chart-empty';
 import { SkeletonText } from '~/components/ui/skeleton';
-import { type PeriodSummary } from '~/lib/dashboard';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
 import { Link } from '~/lib/i18n/navigation';
-import { type TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 

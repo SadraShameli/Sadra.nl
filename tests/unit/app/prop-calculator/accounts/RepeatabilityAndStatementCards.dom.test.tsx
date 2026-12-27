@@ -13,11 +13,12 @@ vi.mock('recharts', async (importOriginal) => {
     };
 });
 
-import { MonthlyPayoutChart } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/MonthlyPayoutChart';
-import {
-    type RepeatabilityCardModel,
-    type StatementCardModel,
+import type {
+    RepeatabilityCardModel,
+    StatementCardModel,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+
+import { MonthlyPayoutChart } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/MonthlyPayoutChart';
 import { RepeatabilityCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/RepeatabilityCard';
 import { StatementCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/StatementCard';
 

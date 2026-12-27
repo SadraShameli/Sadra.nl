@@ -3,6 +3,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 
+import type { StaleCheckQuery } from '~/components/StaleDataNotice';
+import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
+
 import { useTodayIsoDate } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
 import { ACCOUNT_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import {
@@ -10,7 +13,6 @@ import {
     LEDGER_LIST_INPUT,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 import { useIsPagePending } from '~/components/PendingPage';
-import { type StaleCheckQuery } from '~/components/StaleDataNotice';
 import { IsoDateError, PortfolioLedger } from '~/lib/prop-accounts';
 import {
     REALIZED_LOSS_RISK_SEED,
@@ -23,7 +25,6 @@ import {
     type Dollars,
     type Fraction0to1,
 } from '~/lib/prop-calculator';
-import { type SampleThresholds } from '~/lib/prop-calculator/advisor';
 import { LOSS_RISK_DRAWS } from '~/lib/prop-calculator/economics';
 import { useTRPC } from '~/trpc/react';
 

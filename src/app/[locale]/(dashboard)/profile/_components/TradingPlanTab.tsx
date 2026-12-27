@@ -14,6 +14,7 @@ import {
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
+import type { MessageKey } from '~/lib/i18n/Translator';
 import type { TradingPlanRow } from '~/lib/trading/types';
 
 import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
@@ -54,7 +55,6 @@ import {
 } from '~/components/ui/table';
 import { useIsClient } from '~/components/useIsClient';
 import { Link, usePathname, useRouter } from '~/lib/i18n/navigation';
-import { type MessageKey } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     type CreateTradingPlanInput,

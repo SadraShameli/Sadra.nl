@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { ComputingIndicator } from '~/components/ComputingIndicator';
 import { NotPrintedYet } from '~/components/NotPrintedYet';

@@ -1,7 +1,8 @@
 import { addDays, addWeeks } from 'date-fns';
 
+import type { WeekStart } from '~/lib/lifting/types';
+
 import { startOfLocalWeek } from '~/lib/lifting/localWeek';
-import { type WeekStart } from '~/lib/lifting/types';
 import { localIsoDate } from '~/lib/localDate';
 
 const LAST_DAY_OF_WEEK = 6;

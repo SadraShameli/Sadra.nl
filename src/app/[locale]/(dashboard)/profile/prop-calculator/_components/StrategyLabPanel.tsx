@@ -4,6 +4,8 @@ import { Plus, RotateCcw, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import { InfoNote } from '~/components/InfoNote';
 import { MissingValue } from '~/components/MissingValue';
 import {
@@ -38,7 +40,6 @@ import {
     EconomicsDisclosure,
     economicsReasonText,
 } from '~/lib/prop-calculator/economics';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     liveTransferContinuationNotes,
     liveTransferContinuationText,
@@ -47,6 +48,8 @@ import {
 } from '~/lib/prop-calculator/simulator';
 import { MAX_LAB_SCENARIOS } from '~/lib/schemas/url';
 
+import type { ToolsText } from './ToolsText';
+
 import { nextLabScenario } from './calculatorReducer';
 import { DayStopRuleStyle, describeDayStopRule } from './describeDayStopRule';
 import { labVerdictOf } from './lab/labVerdict';
@@ -54,7 +57,6 @@ import { LabVerdictLines } from './lab/LabVerdictLines';
 import { LabScenarioDialog } from './LabScenarioDialog';
 import { labScenarioLabel } from './labScenarioLabel';
 import { SimulationFailureNotice } from './SimulationFailureNotice';
-import { type ToolsText } from './ToolsText';
 import { type LabLinkOutcome, LabLinkStatus, type LabScenario } from './types';
 import { type LabResult, useLabSimulation } from './useLabSimulation';
 

@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
+import type {
+    LabRunInputs,
+    LabScenarioInputs,
+    LabScenarioResult,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
+
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import {
     lifetimeCapPoolingGapOf,
     simulateLabScenario,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorker';
-import {
-    type LabRunInputs,
-    type LabScenarioInputs,
-    type LabScenarioResult,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
 import {
     CorrelationMode,
     DayStopRuleKind,

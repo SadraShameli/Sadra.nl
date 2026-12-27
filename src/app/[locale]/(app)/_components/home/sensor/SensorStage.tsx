@@ -4,6 +4,8 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { type ReactNode, useRef, useState } from 'react';
 
+import type { SensorDisplayLine } from '~/lib/site/stage/sensor/SensorDisplay';
+
 import { MediaFrame } from '~/app/[locale]/(app)/_components/home/MediaFrame';
 import {
     drawnInBackground,
@@ -19,7 +21,6 @@ import SensorHubDarkImage from '~/assets/images/sensor-hub-dark.webp';
 import SensorHubLightImage from '~/assets/images/sensor-hub-light.webp';
 import { AutoplayVideo } from '~/components/AutoplayVideo';
 import { homepageContent } from '~/lib/site/content';
-import { type SensorDisplayLine } from '~/lib/site/stage/sensor/SensorDisplay';
 import { StageKind } from '~/lib/site/stage/StageRecipe';
 import { cn } from '~/lib/utilities';
 

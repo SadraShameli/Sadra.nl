@@ -8,13 +8,14 @@ import {
     SRGBColorSpace,
 } from 'three';
 
+import type { StagePalette } from '~/lib/site/stage/StagePalette';
+
 import { clampUnit, easeOutExpo } from '~/lib/site/stage/MotionTrack';
 import {
     context2d,
     createCanvas,
     type StageContext,
 } from '~/lib/site/stage/StageCanvas';
-import { type StagePalette } from '~/lib/site/stage/StagePalette';
 
 const WIDTH = 2048;
 const HEIGHT = 620;

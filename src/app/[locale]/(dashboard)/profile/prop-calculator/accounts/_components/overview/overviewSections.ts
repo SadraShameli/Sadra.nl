@@ -1,4 +1,5 @@
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+
 import { routes } from '~/lib/site/routes';
 
 export enum OverviewSectionId {

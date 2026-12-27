@@ -15,6 +15,8 @@ import {
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
+import type { StagePalette } from '~/lib/site/stage/StagePalette';
+
 import { ExplodedLayer } from '~/lib/site/stage/ExplodedLayer';
 import { GearDrive } from '~/lib/site/stage/GearDrive';
 import {
@@ -34,10 +36,9 @@ import {
     polygonShape,
     ringSectorPath,
 } from '~/lib/site/stage/StageGeometry';
-import { type StagePalette } from '~/lib/site/stage/StagePalette';
 
-import { type DialFonts } from './WatchDial';
-import { type WatchMaterials } from './WatchMaterials';
+import type { DialFonts } from './WatchDial';
+import type { WatchMaterials } from './WatchMaterials';
 
 const SPOKES = 5;
 const BALANCE_CENTER: OutlinePoint = [0.47, -0.45];

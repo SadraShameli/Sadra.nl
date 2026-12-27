@@ -2,9 +2,10 @@
 
 import { useMemo } from 'react';
 
+import type { SimOutputs } from '~/lib/prop-calculator';
+
 import { currencyTicks } from '~/components/ui/chart/tick-text';
 import { useText } from '~/lib/i18n/useText';
-import { type SimOutputs } from '~/lib/prop-calculator';
 
 import HistogramChartView from './HistogramChartView';
 

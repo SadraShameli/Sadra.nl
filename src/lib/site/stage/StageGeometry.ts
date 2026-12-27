@@ -7,7 +7,7 @@ import {
     Vector2,
 } from 'three';
 
-import { type OutlinePoint } from './GearTrain';
+import type { OutlinePoint } from './GearTrain';
 
 const CURVE_SEGMENTS = 24;
 

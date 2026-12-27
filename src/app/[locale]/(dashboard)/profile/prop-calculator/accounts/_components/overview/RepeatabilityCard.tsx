@@ -11,11 +11,12 @@ import {
 } from '~/components/ui/data-table';
 import { useText } from '~/lib/i18n/useText';
 
-import { type RepeatabilityCardModel } from './overviewModel';
+import type { RepeatabilityCardModel } from './overviewModel';
+import type { OverviewText } from './OverviewText';
+
 import { OverviewEmptyPanel, OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
-import { type OverviewText } from './OverviewText';
 
 enum RepeatabilityColumn {
     Figure = 'figure',

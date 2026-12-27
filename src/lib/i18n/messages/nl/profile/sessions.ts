@@ -1,5 +1,5 @@
-import { type profileSessionsMessages } from '~/lib/i18n/messages/en/profile/sessions';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { profileSessionsMessages } from '~/lib/i18n/messages/en/profile/sessions';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchProfileSessionsMessages: Translated<
     typeof profileSessionsMessages

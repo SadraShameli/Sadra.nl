@@ -1,6 +1,8 @@
 import { ZodError } from 'zod';
 
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import {
     type Dollars,
     dollars,
@@ -66,9 +68,8 @@ import {
     type PayoutStakeComparisonOutcome,
     withPayoutRequest,
 } from '~/lib/prop-calculator/advisor/value';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 
-import { type PayoutPlannerStoredAccount } from './payoutPlannerStoredAccount';
+import type { PayoutPlannerStoredAccount } from './payoutPlannerStoredAccount';
 
 const TERMINAL_GATES: ReadonlySet<PayoutGate> = new Set([
     PayoutGate.AccountConcluded,

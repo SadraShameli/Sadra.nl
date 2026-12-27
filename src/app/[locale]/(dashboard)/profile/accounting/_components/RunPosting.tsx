@@ -14,9 +14,10 @@ import { Link } from '~/lib/i18n/navigation';
 import { useErrorText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 
+import type { NewestEntry } from './useNewestEntry';
+import type { RunPosting } from './useRunPosting';
+
 import { useFailureText } from './useFailureText';
-import { type NewestEntry } from './useNewestEntry';
-import { type RunPosting } from './useRunPosting';
 
 export enum PostingQuestion {
     Continue = 'continue',

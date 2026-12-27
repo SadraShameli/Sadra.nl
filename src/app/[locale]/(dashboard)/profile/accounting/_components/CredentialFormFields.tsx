@@ -1,7 +1,8 @@
 'use client';
 
+import type { FieldErrors } from 'react-hook-form';
+
 import { useTranslations } from 'next-intl';
-import { type FieldErrors } from 'react-hook-form';
 import { z } from 'zod';
 
 import type { CredentialDescriptor } from '~/lib/accounting/credentials/index';

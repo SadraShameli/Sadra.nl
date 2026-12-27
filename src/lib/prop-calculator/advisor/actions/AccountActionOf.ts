@@ -1,5 +1,6 @@
+import type { Advice } from '~/lib/prop-calculator/advisor/Advice';
+
 import { AccountAction } from '~/lib/prop-calculator/advisor/AccountAction';
-import { type Advice } from '~/lib/prop-calculator/advisor/Advice';
 import { AdviceStalenessKind } from '~/lib/prop-calculator/advisor/AdviceStaleness';
 import { DifferenceReason } from '~/lib/prop-calculator/advisor/DifferenceReason';
 import {

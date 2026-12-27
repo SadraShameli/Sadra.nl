@@ -1,5 +1,6 @@
+import type { Dollars } from '~/lib/prop-calculator';
+
 import { usdCents, usdCentsToDollars } from '~/lib/prop-accounts/core';
-import { type Dollars } from '~/lib/prop-calculator';
 
 export function optionalDollars(
     cents: null | number | undefined,

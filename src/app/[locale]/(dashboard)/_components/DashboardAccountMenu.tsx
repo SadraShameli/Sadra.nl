@@ -1,8 +1,9 @@
 'use client';
 
+import type { ReactNode } from 'react';
+
 import { ChevronsUpDown, LogIn, LogOut, User } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { type ReactNode } from 'react';
 
 import { BlockableLink } from '~/components/NavigationBlocker';
 import { Avatar, AvatarFallback } from '~/components/ui/avatar';
@@ -19,7 +20,8 @@ import { useSignOut } from '~/lib/auth/useSignOut';
 import { routes } from '~/lib/site/routes';
 import { cn } from '~/lib/utilities';
 
-import { type DashboardUser } from './DashboardUser';
+import type { DashboardUser } from './DashboardUser';
+
 import { VisitorButtons } from './VisitorButtons';
 
 const ACCOUNT_ROW_CLASS =

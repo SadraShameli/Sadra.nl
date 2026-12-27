@@ -1,9 +1,15 @@
 'use client';
 
-import { type RowData } from '@tanstack/react-table';
+import type { RowData } from '@tanstack/react-table';
+import type { MouseEvent } from 'react';
+
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { type MouseEvent } from 'react';
+
+import type {
+    DataTableInstance,
+    DataTableServerPagination,
+} from '~/components/ui/data-table.features';
 
 import { Button } from '~/components/ui/button';
 import {
@@ -11,10 +17,6 @@ import {
     DATA_TABLE_PAGE_SIZES,
     DATA_TABLE_SMALLEST_PAGE_SIZE,
 } from '~/components/ui/data-table-page-size';
-import {
-    type DataTableInstance,
-    type DataTableServerPagination,
-} from '~/components/ui/data-table.features';
 import {
     Pagination,
     PaginationContent,

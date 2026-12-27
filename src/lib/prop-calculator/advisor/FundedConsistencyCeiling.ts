@@ -1,11 +1,12 @@
-import {
-    type Dollars,
-    type FundedCycleSnapshot,
-    type Plan,
+import type {
+    Dollars,
+    FundedCycleSnapshot,
+    Plan,
 } from '~/lib/prop-calculator/core';
 
+import type { ReconstructedFundedOrEvalAccount } from './ReconstructedAccount';
+
 import { ConsistencyCeilingNote } from './DocumentedSizing';
-import { type ReconstructedFundedOrEvalAccount } from './ReconstructedAccount';
 
 type FundedConsistencyCycle = Pick<
     FundedCycleSnapshot,

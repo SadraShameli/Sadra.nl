@@ -1,4 +1,4 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 
 import { MAIN_CONTENT_ID } from '~/app/[locale]/(app)/_components/mainContent';
 import { SiteHeader } from '~/app/[locale]/(app)/_components/SiteHeader';

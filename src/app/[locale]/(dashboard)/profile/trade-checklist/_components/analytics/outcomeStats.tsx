@@ -1,8 +1,8 @@
 import type { StatStripItem } from '~/components/StatStrip';
+import type { TextContext, Translator } from '~/lib/i18n/Translator';
 import type { OutcomeTally } from '~/lib/trading/analytics';
 
 import { MissingValue } from '~/components/MissingValue';
-import { type TextContext, type Translator } from '~/lib/i18n/Translator';
 
 export function expectancyStat(
     { format, t }: TextContext<'tradeChecklist'>,

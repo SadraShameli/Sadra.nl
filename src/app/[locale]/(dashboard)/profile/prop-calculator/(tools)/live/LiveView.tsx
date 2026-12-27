@@ -3,6 +3,8 @@
 import { Radio } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
+
 import { EvalLadderScope } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/AppliedEvalLadderNotice';
 import { PayoutBasisText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/PayoutBasisText';
 import {
@@ -43,7 +45,6 @@ import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { Field, FieldLabel, FieldRow } from '~/components/ui/field';
 import { useText } from '~/lib/i18n/useText';
 import { type LiveOutputs, TRADING_DAYS_PER_YEAR } from '~/lib/prop-calculator';
-import { type UncertainValue } from '~/lib/prop-calculator/stats';
 import { CALCULATOR_SCALAR_BOUNDS } from '~/lib/schemas/url';
 
 const LIVE_DEBOUNCE_MS = 550;

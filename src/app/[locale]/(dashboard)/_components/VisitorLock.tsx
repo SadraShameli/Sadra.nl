@@ -4,10 +4,11 @@ import { Lock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { createContext, Suspense, use } from 'react';
 
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+
 import { isPrivatePath } from '~/lib/site/privateRoutes';
 
-import { type DashboardUser } from './DashboardUser';
+import type { DashboardUser } from './DashboardUser';
 
 const NO_USER = Promise.resolve(null);
 

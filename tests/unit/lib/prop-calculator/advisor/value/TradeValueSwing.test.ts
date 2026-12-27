@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
+import type {
+    DocumentedPolicySpec,
+    EnginePolicy,
+} from '~/lib/prop-calculator/advisor/policy';
+
 import {
     AccountReconstruction,
     buildEnginePolicy,
@@ -11,10 +16,6 @@ import {
     ReconstructedLiveKind,
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
-import {
-    type DocumentedPolicySpec,
-    type EnginePolicy,
-} from '~/lib/prop-calculator/advisor/policy';
 import { tradeValueSwing } from '~/lib/prop-calculator/advisor/value/TradeValueSwing';
 import { valueAtState } from '~/lib/prop-calculator/advisor/value/ValueAtState';
 import {

@@ -1,7 +1,7 @@
-import {
-    type Plan,
-    type PlanOptIns,
-    type TradingFirm,
+import type {
+    Plan,
+    PlanOptIns,
+    TradingFirm,
 } from '~/lib/prop-calculator';
 
 import {

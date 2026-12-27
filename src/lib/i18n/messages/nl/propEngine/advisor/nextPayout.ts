@@ -1,5 +1,5 @@
-import { type propEngineAdvisorNextPayoutMessages } from '~/lib/i18n/messages/en/propEngine/advisor/nextPayout';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propEngineAdvisorNextPayoutMessages } from '~/lib/i18n/messages/en/propEngine/advisor/nextPayout';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropEngineAdvisorNextPayoutMessages: Translated<
     typeof propEngineAdvisorNextPayoutMessages

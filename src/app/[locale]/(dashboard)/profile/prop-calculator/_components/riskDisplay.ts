@@ -1,9 +1,10 @@
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import { RiskDisplayUnit } from '~/lib/prop-calculator/advisor';
 import { EconomicsDisclosure } from '~/lib/prop-calculator/economics';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 
 export interface RiskDisplayFormatted {
     disclosure: null | string;

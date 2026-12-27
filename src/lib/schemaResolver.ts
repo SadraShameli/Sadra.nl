@@ -1,6 +1,7 @@
+import type { FieldValues, Resolver } from 'react-hook-form';
+import type { z } from 'zod';
+
 import { zodResolver } from '@hookform/resolvers/zod';
-import { type FieldValues, type Resolver } from 'react-hook-form';
-import { type z } from 'zod';
 
 export function schemaResolver<
     Schema extends z.ZodType<FieldValues, FieldValues>,

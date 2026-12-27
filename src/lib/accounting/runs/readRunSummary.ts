@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 
-import { type RunSummary } from './types';
+import type { RunSummary } from './types';
 
 const runSummarySchema = z.object({
     bookingsCount: z.number(),

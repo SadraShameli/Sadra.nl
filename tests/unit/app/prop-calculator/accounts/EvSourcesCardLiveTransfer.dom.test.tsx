@@ -2,8 +2,9 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { EvSourcesCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+
 import { EvSourcesCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/EvSourcesCard';
-import { type EvSourcesCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 
 import { infoContent, withInfoTexts } from '../infoPopover';
 

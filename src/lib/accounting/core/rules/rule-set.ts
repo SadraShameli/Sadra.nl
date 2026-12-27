@@ -1,9 +1,8 @@
+import type { Rule } from '~/lib/accounting/core/rules/rule';
 import type {
     RawTransaction,
     TransactionMatch,
 } from '~/lib/accounting/core/types';
-
-import { type Rule } from '~/lib/accounting/core/rules/rule';
 
 export class RuleSet {
     constructor(private readonly rules: readonly Rule[]) {}

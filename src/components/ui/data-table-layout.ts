@@ -1,4 +1,4 @@
-import { type RowData } from '@tanstack/react-table';
+import type { RowData } from '@tanstack/react-table';
 
 import {
     columnNameOf,

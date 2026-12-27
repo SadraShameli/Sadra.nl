@@ -1,5 +1,5 @@
-import { type propOverviewFiguresMessages } from '~/lib/i18n/messages/en/propOverview/figures';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewFiguresMessages } from '~/lib/i18n/messages/en/propOverview/figures';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewFiguresMessages: Translated<
     typeof propOverviewFiguresMessages

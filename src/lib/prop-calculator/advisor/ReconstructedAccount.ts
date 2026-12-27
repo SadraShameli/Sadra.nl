@@ -1,14 +1,14 @@
-import {
-    type AccountState,
-    type FundedCycleTracker,
-    type LiveAccountState,
-    type LivePlan,
-    type Plan,
-    type TradingPhase,
+import type {
+    AccountState,
+    FundedCycleTracker,
+    LiveAccountState,
+    LivePlan,
+    Plan,
+    TradingPhase,
 } from '~/lib/prop-calculator/core';
 
-import { type AccountPendingPayoutCounts } from './AccountSnapshotInput';
-import { type Assumption } from './Assumption';
+import type { AccountPendingPayoutCounts } from './AccountSnapshotInput';
+import type { Assumption } from './Assumption';
 
 export enum ReconstructedLiveKind {
     Live = 'live',

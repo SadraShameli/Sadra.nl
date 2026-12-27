@@ -1,6 +1,7 @@
 import { useTranslations } from 'next-intl';
 
-import { type MessageKey } from '~/lib/i18n/Translator';
+import type { MessageKey } from '~/lib/i18n/Translator';
+
 import { cn } from '~/lib/utilities';
 
 export function ListLimitNote({

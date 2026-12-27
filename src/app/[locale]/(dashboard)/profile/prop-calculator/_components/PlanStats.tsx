@@ -1,5 +1,7 @@
 'use client';
 
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import {
     DetailList,
     type DetailListItem,
@@ -17,15 +19,15 @@ import {
     evalTimeText,
     planConsistencyLabels,
 } from '~/lib/prop-calculator/describe';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 import { modeledLivePlan } from '~/lib/prop-calculator/firms';
 import { cn } from '~/lib/utilities';
+
+import type { ToolsText } from './ToolsText';
 
 import { describeConsistencyBadge } from './consistencyBadge';
 import { dailyLossLimitLabel } from './dailyLossLimitLabel';
 import { formatPtdd, planPtdd, ptddBench } from './ptddBench';
 import { stagedLabel } from './stagedLabel';
-import { type ToolsText } from './ToolsText';
 
 enum PlanStatId {
     Consistency = 'consistency',

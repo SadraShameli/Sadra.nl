@@ -1,5 +1,12 @@
 import { z } from 'zod';
 
+import type {
+    ProgramBlock,
+    ProgramCategory,
+    ProgramDay,
+    ProgramSchedule,
+} from '~/lib/lifting/types';
+
 import { errorText } from '~/lib/i18n/ErrorText';
 import {
     exerciseNameOf,
@@ -9,12 +16,6 @@ import {
     type CustomProgramInput,
     programCategorySchema,
 } from '~/lib/lifting/schemas';
-import {
-    type ProgramBlock,
-    type ProgramCategory,
-    type ProgramDay,
-    type ProgramSchedule,
-} from '~/lib/lifting/types';
 import { formBoundedNumberSchema } from '~/lib/schemas/formNumber';
 import { formNameSchema, tooLongText } from '~/lib/schemas/formText';
 

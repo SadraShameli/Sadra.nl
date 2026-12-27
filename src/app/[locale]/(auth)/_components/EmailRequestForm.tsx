@@ -13,7 +13,8 @@ import {
     forgotPasswordInputSchema,
 } from '~/lib/schemas/auth';
 
-import { type PendingLink } from './pendingEmail';
+import type { PendingLink } from './pendingEmail';
+
 import { SubmitButton } from './SubmitButton';
 import { type AuthAttempt, useAuthAttempt } from './useAuthAttempt';
 import { useSendEmailLink } from './useSendEmailLink';

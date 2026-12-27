@@ -1,8 +1,8 @@
-import { type Dollars } from '~/lib/prop-calculator/core';
+import type { Dollars } from '~/lib/prop-calculator/core';
 
-import { type PayoutBlockReason } from './PayoutBlockReason';
-import { type PayoutWait } from './PayoutReadiness';
-import { type RuleSource } from './RuleSource';
+import type { PayoutBlockReason } from './PayoutBlockReason';
+import type { PayoutWait } from './PayoutReadiness';
+import type { RuleSource } from './RuleSource';
 
 export enum PayoutRequestDecisionKind {
     NotEligible = 'not-eligible',

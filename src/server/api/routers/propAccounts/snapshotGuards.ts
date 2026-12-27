@@ -1,6 +1,9 @@
 import { and, eq, inArray } from 'drizzle-orm';
 import 'server-only';
 
+import type { Plan } from '~/lib/prop-calculator';
+import type { SnapshotPlausibilityIssue } from '~/lib/prop-calculator/advisor';
+
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';
 import {
     type AccountStage,
@@ -18,8 +21,6 @@ import {
     PROP_QUOTA_LIMITS,
     type PropDatabase,
 } from '~/lib/prop-accounts/server';
-import { type Plan } from '~/lib/prop-calculator';
-import { type SnapshotPlausibilityIssue } from '~/lib/prop-calculator/advisor';
 import {
     PropMutationRejection,
     PropQuota,

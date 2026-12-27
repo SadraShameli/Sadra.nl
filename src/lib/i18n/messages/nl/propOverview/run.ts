@@ -1,5 +1,5 @@
-import { type propOverviewRunMessages } from '~/lib/i18n/messages/en/propOverview/run';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewRunMessages } from '~/lib/i18n/messages/en/propOverview/run';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewRunMessages: Translated<
     typeof propOverviewRunMessages

@@ -1,5 +1,6 @@
+import type { Metadata } from 'next';
+
 import { and, desc, eq, gte } from 'drizzle-orm';
-import { type Metadata } from 'next';
 import { Suspense } from 'react';
 
 import {

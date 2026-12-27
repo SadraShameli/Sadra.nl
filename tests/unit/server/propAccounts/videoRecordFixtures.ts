@@ -9,7 +9,7 @@ import {
 } from '~/lib/prop-accounts';
 import { FirmId } from '~/lib/prop-calculator';
 
-import { type FakeRow } from '../fakeDatabase';
+import type { FakeRow } from '../fakeDatabase';
 
 export const VIDEO_IDS = {
     account: '11111111-1111-4111-8111-111111111111',

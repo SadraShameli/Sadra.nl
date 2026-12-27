@@ -1,4 +1,4 @@
-import { type ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 
 import { ChartPlaceholderFrame } from '~/components/ui/chart';
 import { Skeleton } from '~/components/ui/skeleton';

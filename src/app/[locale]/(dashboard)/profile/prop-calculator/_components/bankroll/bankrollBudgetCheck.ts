@@ -1,8 +1,8 @@
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import { type Dollars } from '~/lib/prop-calculator';
-import {
-    type BankrollMinimumBudget,
-    type Quantity,
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { Dollars } from '~/lib/prop-calculator';
+import type {
+    BankrollMinimumBudget,
+    Quantity,
 } from '~/lib/prop-calculator/economics';
 
 export enum BankrollBudgetCheckKind {

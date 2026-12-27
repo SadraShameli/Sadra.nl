@@ -1,5 +1,5 @@
-import { type ledgerPageMessages } from '~/lib/i18n/messages/en/propAccountPages/ledger';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { ledgerPageMessages } from '~/lib/i18n/messages/en/propAccountPages/ledger';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchLedgerPageMessages: Translated<typeof ledgerPageMessages> = {
     addAccount: 'Account toevoegen',

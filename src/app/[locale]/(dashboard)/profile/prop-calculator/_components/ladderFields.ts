@@ -5,10 +5,11 @@ import {
     MAX_LADDER_SLOTS,
 } from '~/lib/prop-calculator';
 
-import { type LadderLabForm } from './ladderResultSlot';
+import type { LadderLabForm } from './ladderResultSlot';
+import type { ToolPagesText } from './ToolPagesText';
+import type { ToolsText } from './ToolsText';
+
 import { checkNumber, type NumberRule, numberRuleText } from './numberRule';
-import { type ToolPagesText } from './ToolPagesText';
-import { type ToolsText } from './ToolsText';
 
 export enum LadderField {
     Highest = 'max',

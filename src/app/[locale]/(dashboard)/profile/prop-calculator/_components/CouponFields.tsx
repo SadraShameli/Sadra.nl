@@ -2,6 +2,9 @@
 
 import { type ReactNode, useId } from 'react';
 
+import type { TitleTag } from '~/components/ui/title-tag';
+import type { Plan } from '~/lib/prop-calculator';
+
 import { LabelWithInfo } from '~/components/LabelWithInfo';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { Button } from '~/components/ui/button';
@@ -12,12 +15,11 @@ import {
     FieldRow,
 } from '~/components/ui/field';
 import { Separator } from '~/components/ui/separator';
-import { type TitleTag } from '~/components/ui/title-tag';
 import { Toggle } from '~/components/ui/toggle';
 import { useText } from '~/lib/i18n/useText';
-import { type Plan } from '~/lib/prop-calculator';
 
-import { type CouponDiscountFields } from './couponDiscounts';
+import type { CouponDiscountFields } from './couponDiscounts';
+
 import {
     describeActivationFee,
     describeEvalFee,

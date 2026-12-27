@@ -1,3 +1,5 @@
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+
 import {
     ContractLimitKind,
     formatOneContractRisk,
@@ -8,7 +10,6 @@ import {
     type PositionSizingConfig,
     TRADING_DAYS_PER_MONTH,
 } from '~/lib/prop-calculator/core';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     resolveCopyAccounts,
     SIM_DEFAULTS,

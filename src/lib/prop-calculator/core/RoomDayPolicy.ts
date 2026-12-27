@@ -1,12 +1,13 @@
+import type { Fraction0to1 } from './lib/units';
+import type { Plan } from './Plan';
+import type { TradingPhase } from './TradingPhase';
+
 import {
     computedDayPolicy,
     type DayPolicy,
     type DayStopRule,
     policySizingOf,
 } from './DayPolicy';
-import { type Fraction0to1 } from './lib/units';
-import { type Plan } from './Plan';
-import { type TradingPhase } from './TradingPhase';
 
 export interface RoomDayPolicyOptions {
     readonly maxTrades: number;

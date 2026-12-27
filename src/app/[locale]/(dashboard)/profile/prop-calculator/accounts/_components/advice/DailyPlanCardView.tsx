@@ -20,10 +20,11 @@ import {
     RungPlacement,
 } from '~/lib/prop-calculator/advisor';
 
-import {
-    type CappedAmountView,
-    type DailyPlanCardViewModel,
+import type {
+    CappedAmountView,
+    DailyPlanCardViewModel,
 } from './adviceViewModel';
+
 import { contractsSizingOf } from './contractsSizingModel';
 import { InstrumentStopEntry } from './InstrumentStopEntry';
 import { RungTable } from './RungTable';

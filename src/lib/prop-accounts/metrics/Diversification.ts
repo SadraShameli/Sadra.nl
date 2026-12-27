@@ -8,8 +8,9 @@ import {
     type UsdCents,
 } from '~/lib/prop-accounts/core';
 
+import type { PortfolioLedger } from './PortfolioLedger';
+
 import { fundedNominalOf, fundingTotals } from './FundingTotals';
-import { type PortfolioLedger } from './PortfolioLedger';
 
 export interface Diversification {
     readonly funding: readonly FirmShare[];

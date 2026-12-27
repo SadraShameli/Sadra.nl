@@ -1,5 +1,5 @@
-import { type propOverviewPayoutSizesMessages } from '~/lib/i18n/messages/en/propOverview/payoutSizes';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewPayoutSizesMessages } from '~/lib/i18n/messages/en/propOverview/payoutSizes';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewPayoutSizesMessages: Translated<
     typeof propOverviewPayoutSizesMessages

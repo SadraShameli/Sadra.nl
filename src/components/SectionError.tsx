@@ -5,13 +5,14 @@ import { TriangleAlert } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ComponentType, useEffect, useState } from 'react';
 
+import type { EmphasisHeading } from '~/lib/site/content';
+
 import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { DashboardPage } from '~/components/dashboard';
 import { PowerSwitch } from '~/components/objects';
 import { StatusCode, StatusScreen } from '~/components/StatusScreen';
 import { Alert, AlertDescription, AlertTitle } from '~/components/ui/alert';
 import { Button } from '~/components/ui/button';
-import { type EmphasisHeading } from '~/lib/site/content';
 
 const POWERED_MS = 1400;
 

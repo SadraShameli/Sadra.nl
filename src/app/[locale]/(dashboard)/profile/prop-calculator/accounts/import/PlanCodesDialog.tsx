@@ -4,7 +4,10 @@ import { Copy } from 'lucide-react';
 import { useMemo } from 'react';
 import { toast } from 'sonner';
 
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { AccountsText } from '~/lib/prop-accounts/core';
+
 import {
     accountOptInOptions,
     accountPlanOptions,
@@ -20,10 +23,8 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '~/components/ui/dialog';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
 import { compareText, planNameOf } from '~/lib/prop-accounts';
-import { type AccountsText } from '~/lib/prop-accounts/core';
 import { ALL_FIRMS } from '~/lib/prop-calculator';
 
 enum PlanCodeColumn {

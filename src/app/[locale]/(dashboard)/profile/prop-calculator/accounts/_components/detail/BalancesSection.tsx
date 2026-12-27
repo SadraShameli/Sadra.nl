@@ -27,8 +27,9 @@ import { useText } from '~/lib/i18n/useText';
 import { usdCentsText } from '~/lib/prop-accounts';
 import { useTRPC } from '~/trpc/react';
 
-import { type BalanceRow } from './balanceForm';
-import { type BalancePoint } from './balancePoints';
+import type { BalanceRow } from './balanceForm';
+import type { BalancePoint } from './balancePoints';
+
 import {
     AddRecordButton,
     DetailSection,

@@ -1,5 +1,5 @@
-import { type TextContext } from '~/lib/i18n/Translator';
-import { type StreakStats, type TradeTotals } from '~/lib/trading/analytics';
+import type { TextContext } from '~/lib/i18n/Translator';
+import type { StreakStats, TradeTotals } from '~/lib/trading/analytics';
 
 export function resultParts(
     { t }: Pick<TextContext<'tradeChecklist'>, 't'>,

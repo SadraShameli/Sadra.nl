@@ -1,10 +1,11 @@
-import { type LucideIcon } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 
 import { QueryErrorNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 
+import type { OverviewSectionId } from './overviewSections';
+
 import { ExpectedNetStatus } from './overviewModel';
 import { OverviewEmptyPanel, OverviewPanel } from './OverviewPanel';
-import { type OverviewSectionId } from './overviewSections';
 
 export function ModelFailureNote({
     status,

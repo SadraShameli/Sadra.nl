@@ -10,6 +10,8 @@ import {
     useWatch,
 } from 'react-hook-form';
 
+import type { CvInput } from '~/lib/schemas/resume';
+
 import { numberedItemLabel } from '~/app/[locale]/(dashboard)/profile/resume/_components/resumeEditorFormat';
 import { Button } from '~/components/ui/button';
 import {
@@ -21,7 +23,6 @@ import {
     DialogTitle,
 } from '~/components/ui/dialog';
 import { FieldLegend, FieldRow, FieldSet } from '~/components/ui/field';
-import { type CvInput } from '~/lib/schemas/resume';
 import { cn } from '~/lib/utilities';
 
 import {

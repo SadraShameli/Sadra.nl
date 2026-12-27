@@ -1,4 +1,5 @@
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+
 import { PLAN_TIMEZONE } from '~/lib/trading/defaults';
 
 const PLAN_ZONE_NAME = 'ET';

@@ -1,9 +1,10 @@
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
+
 import {
     DailyLossLimitBreachEffect,
     type DailyLossLimitConfig,
     DailyLossLimitKind,
 } from '~/lib/prop-calculator/core/DailyLossLimit';
-import { type Plan } from '~/lib/prop-calculator/core/Plan';
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
 
 import { farmDayPolicy, FarmRiskKind, type FarmStage } from './FarmPolicy';

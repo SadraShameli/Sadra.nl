@@ -1,9 +1,10 @@
 import 'server-only';
 import { getLocale, getTranslations } from 'next-intl/server';
 
+import type { FullTextContext, MessageNamespace } from './Translator';
+
 import { errorTextIn } from './errorTextIn';
 import { localeFormat } from './LocaleFormat';
-import { type FullTextContext, type MessageNamespace } from './Translator';
 
 export async function serverText<Namespace extends MessageNamespace>(
     namespace: Namespace,

@@ -1,5 +1,5 @@
-import { type errorsMessages } from '~/lib/i18n/messages/en/errors';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { errorsMessages } from '~/lib/i18n/messages/en/errors';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 import { dutchAccountingErrorMessages } from './accounting';
 import { dutchAuthErrorMessages } from './auth';

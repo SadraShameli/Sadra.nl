@@ -1,8 +1,9 @@
-import { type ReactNode, type Ref } from 'react';
+import type { ReactNode, Ref } from 'react';
+
+import type { EmphasisHeading } from '~/lib/site/content';
 
 import { AnimatedPageTitle } from '~/components/AnimatedPageTitle';
 import { Card } from '~/components/ui/card';
-import { type EmphasisHeading } from '~/lib/site/content';
 
 export enum ObjectCardSize {
     Compact = 'compact',

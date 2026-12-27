@@ -2,7 +2,7 @@ import { TRPCClientError } from '@trpc/client';
 import { act, Activity, type ReactNode, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { type ContactInput } from '~/lib/schemas/contact';
+import type { ContactInput } from '~/lib/schemas/contact';
 
 import {
     clickButton,

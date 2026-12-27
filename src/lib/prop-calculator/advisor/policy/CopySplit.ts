@@ -1,3 +1,6 @@
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
+
 import { errorText } from '~/lib/i18n/ErrorText';
 import {
     objectiveApplicability,
@@ -26,14 +29,12 @@ import {
     resolvePositionSizing,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     type SimInputs,
     simInputsSizingIssue,
     type SimOutputs,
     simulate,
 } from '~/lib/prop-calculator/simulator';
-import { type UncertainValue } from '~/lib/prop-calculator/stats';
 import { stableJson } from '~/lib/stableJson';
 
 import {

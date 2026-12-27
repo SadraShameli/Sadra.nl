@@ -2,12 +2,13 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import {
-    type LoggedSet,
-    type SetValues,
+import type {
+    LoggedSet,
+    SetValues,
 } from '~/app/[locale]/(dashboard)/profile/lifting/_components/log/setForm';
+import type { UnitWeight } from '~/lib/lifting/types';
+
 import { SetRow } from '~/app/[locale]/(dashboard)/profile/lifting/_components/log/SetRow';
-import { type UnitWeight } from '~/lib/lifting/types';
 
 const DONE_AT = new Date('2026-10-18T09:00:00Z');
 

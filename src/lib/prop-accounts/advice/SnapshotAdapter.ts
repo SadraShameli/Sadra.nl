@@ -1,3 +1,4 @@
+import type { Dollars, Plan } from '~/lib/prop-calculator';
 import type {
     PropAccountEventRow,
     PropAccountRow,
@@ -29,7 +30,6 @@ import {
     weekdaysInRange,
 } from '~/lib/prop-accounts/core';
 import { SnapshotField } from '~/lib/prop-accounts/snapshots';
-import { type Dollars, type Plan } from '~/lib/prop-calculator';
 import {
     type AccountPendingPayoutCounts,
     type AccountSnapshotInput,

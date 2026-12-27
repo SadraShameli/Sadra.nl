@@ -1,5 +1,6 @@
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+
 import { Locale } from '~/lib/i18n/Locale';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import {
     TypedNumberShape,
     withoutEnglishGrouping,
@@ -11,7 +12,7 @@ import {
     floorToWholeCents,
 } from '~/lib/prop-calculator';
 
-import { type ToolPagesText } from './ToolPagesText';
+import type { ToolPagesText } from './ToolPagesText';
 
 export enum NumberListRefusal {
     Range = 'range',

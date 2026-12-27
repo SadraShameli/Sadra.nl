@@ -1,15 +1,15 @@
-import {
-    type LadderGridConfig,
-    type LadderScoreConfig,
+import type {
+    LadderGridConfig,
+    LadderScoreConfig,
 } from '~/lib/prop-calculator/core';
-import { type FundedCandidateOptions } from '~/lib/prop-calculator/optimize';
-import { type SimInputs } from '~/lib/prop-calculator/simulator';
+import type { FundedCandidateOptions } from '~/lib/prop-calculator/optimize';
+import type { SimInputs } from '~/lib/prop-calculator/simulator';
 
-import { type AdviceSource } from './AdviceSource';
-import { type FundedFromStateSweepRequest } from './FundedFromStateSweep';
-import { type NextPayoutProjectionRequest } from './NextPayoutProjection';
-import { type PayoutSizeSweepRequest } from './PayoutSizeSweep';
-import { type EnginePolicy, type PersonalDayLimits } from './policy';
+import type { AdviceSource } from './AdviceSource';
+import type { FundedFromStateSweepRequest } from './FundedFromStateSweep';
+import type { NextPayoutProjectionRequest } from './NextPayoutProjection';
+import type { PayoutSizeSweepRequest } from './PayoutSizeSweep';
+import type { EnginePolicy, PersonalDayLimits } from './policy';
 
 export type EngineLadderScoreConfig = Omit<LadderScoreConfig, 'plan'>;
 

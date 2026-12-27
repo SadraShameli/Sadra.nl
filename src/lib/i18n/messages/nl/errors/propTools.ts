@@ -1,5 +1,5 @@
-import { type propToolsErrorMessages } from '~/lib/i18n/messages/en/errors/propTools';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propToolsErrorMessages } from '~/lib/i18n/messages/en/errors/propTools';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropToolsErrorMessages: Translated<
     typeof propToolsErrorMessages

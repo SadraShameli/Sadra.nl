@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import type { Rng } from '~/lib/prop-calculator/rng';
+
 import {
     createInitialLiveAccountState,
     dollars,
@@ -10,7 +12,6 @@ import {
     points,
 } from '~/lib/prop-calculator/core';
 import { buildMffuRapidLivePlan } from '~/lib/prop-calculator/firms/mffu/MffuRapidLive';
-import { type Rng } from '~/lib/prop-calculator/rng';
 import { runLiveHorizon } from '~/lib/prop-calculator/simulator';
 
 const alwaysWins: Rng = () => 0;

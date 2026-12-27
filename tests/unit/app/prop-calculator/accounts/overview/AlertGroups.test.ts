@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
+import type { OverviewAlert } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+
 import { AlertActionTarget } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/alertAction';
 import { groupAlertsByKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/AlertGroups';
 import { firstGroupsOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/AlertsCenter';
-import { type OverviewAlert } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 import { AlertKind, alertKindLabel, AlertSeverity } from '~/lib/prop-accounts';
 import { routes } from '~/lib/site/routes';
 

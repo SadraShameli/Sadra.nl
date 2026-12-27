@@ -23,9 +23,10 @@ import {
 } from '~/lib/prop-calculator';
 import { LAB_SCENARIO_BOUNDS, labScenarioSchema } from '~/lib/schemas/url';
 
+import type { LabScenario } from './types';
+
 import DayStopRulePicker from './DayStopRulePicker';
 import { labScenarioLabel, storedLabScenarioLabel } from './labScenarioLabel';
-import { type LabScenario } from './types';
 
 const MISSING_NAME = errorText('validation.enterName');
 const scenarioNameSchema = z

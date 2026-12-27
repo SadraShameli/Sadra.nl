@@ -2,6 +2,8 @@
 
 import { AreaChart } from 'recharts';
 
+import type { SimOutputs } from '~/lib/prop-calculator';
+
 import { ChartSize } from '~/components/ChartSkeleton';
 import { type ChartConfig, ChartContainer } from '~/components/ui/chart';
 import {
@@ -15,7 +17,6 @@ import { SeriesLook } from '~/components/ui/chart/series-look';
 import { percentTicks } from '~/components/ui/chart/tick-text';
 import { numberAxisOf, valueScaleOf } from '~/components/ui/chart/value-scale';
 import { useText } from '~/lib/i18n/useText';
-import { type SimOutputs } from '~/lib/prop-calculator';
 
 import { ChartEmptyState } from './ChartEmptyState';
 

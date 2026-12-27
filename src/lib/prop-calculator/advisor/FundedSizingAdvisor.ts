@@ -1,3 +1,8 @@
+import type {
+    FundedSimStart,
+    SimInputs,
+} from '~/lib/prop-calculator/simulator';
+
 import {
     type Dollars,
     dollars,
@@ -20,18 +25,27 @@ import {
     type FundedCandidateLabel,
 } from '~/lib/prop-calculator/optimize';
 import {
-    type FundedSimStart,
-    type SimInputs,
-} from '~/lib/prop-calculator/simulator';
-import {
     noiseThreshold,
     noiseVerdict,
     NoiseVerdict,
     type UncertainValue,
 } from '~/lib/prop-calculator/stats';
 
-import { type AccountSubstate } from './AccountSubstate';
-import { type Advice } from './Advice';
+import type { AccountSubstate } from './AccountSubstate';
+import type { Advice } from './Advice';
+import type {
+    EngineOptimumRequest,
+    FundedSweepFreshRequest,
+    NextPayoutProjectionRequest,
+} from './EngineOptimumRequest';
+import type {
+    EngineOptimumRunnerResult,
+    FundedFromStateEngineOptimumResult,
+    FundedSweepEngineOptimumResult,
+    PayoutSizeSweepEngineOptimumResult,
+} from './EngineOptimumRunner';
+import type { SizingPlacement } from './PlaceableMinimum';
+
 import { adviceProvenance } from './AdviceProvenance';
 import { AdviceSource } from './AdviceSource';
 import {
@@ -63,17 +77,6 @@ import {
     EngineOptimumRowKind,
     FundedSweepOptimumResultKind,
 } from './EngineOptimum';
-import {
-    type EngineOptimumRequest,
-    type FundedSweepFreshRequest,
-    type NextPayoutProjectionRequest,
-} from './EngineOptimumRequest';
-import {
-    type EngineOptimumRunnerResult,
-    type FundedFromStateEngineOptimumResult,
-    type FundedSweepEngineOptimumResult,
-    type PayoutSizeSweepEngineOptimumResult,
-} from './EngineOptimumRunner';
 import {
     buildEnginePolicy,
     type EnginePolicyBuild,
@@ -109,7 +112,6 @@ import {
     PayoutSizeSweepResultKind,
 } from './PayoutSizeSweep';
 import { NO_PERSONAL_CAPS, type PersonalCaps } from './PersonalCaps';
-import { type SizingPlacement } from './PlaceableMinimum';
 import {
     cappedRisk,
     documentedFundedRisk,

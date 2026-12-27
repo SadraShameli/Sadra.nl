@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { Badge } from '~/components/ui/badge';
 import { Button } from '~/components/ui/button';
@@ -19,6 +19,8 @@ import {
 } from '~/lib/prop-calculator/economics';
 import { shareOfFundedText } from '~/lib/prop-calculator/simulator';
 
+import type { ToolsText } from './ToolsText';
+
 import {
     chanceColumn,
     netColumn,
@@ -26,7 +28,6 @@ import {
     roiColumn,
     SimOutputColumn,
 } from './simOutputColumns';
-import { type ToolsText } from './ToolsText';
 import { ValueOrMissing } from './ValueOrMissing';
 
 export interface ComparisonRow {

@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { useIsPagePending } from '~/components/PendingPage';
 import { TextWithInfo } from '~/components/TextWithInfo';

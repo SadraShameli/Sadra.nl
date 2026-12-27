@@ -2,9 +2,9 @@ import { subDays } from 'date-fns';
 import { and, count, desc, eq, gte, isNull, type SQL, sql } from 'drizzle-orm';
 import 'server-only';
 
+import type { TextContext } from '~/lib/i18n/Translator';
 import type { UnitWeight } from '~/lib/lifting/types';
 
-import { type TextContext } from '~/lib/i18n/Translator';
 import { workoutName } from '~/lib/lifting/workout-name';
 import { localIsoDate } from '~/lib/localDate';
 import {

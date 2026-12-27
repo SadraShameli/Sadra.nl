@@ -4,6 +4,8 @@ import path from 'node:path';
 import { stripVTControlCharacters } from 'node:util';
 import { describe, expect, it, vi } from 'vitest';
 
+import type { FundedCandidateLabel } from '~/lib/prop-calculator/optimize';
+
 import advise, {
     adviceJson,
     adviceReportLines,
@@ -69,7 +71,6 @@ import {
     ValueResultKind,
 } from '~/lib/prop-calculator/advisor/value';
 import { planRulesFingerprint } from '~/lib/prop-calculator/describe';
-import { type FundedCandidateLabel } from '~/lib/prop-calculator/optimize';
 
 import { ENGINE_TEXT } from '../../../stubs/engineText';
 import { flatLabel, percentLabel } from '../../../stubs/fundedCandidateLabels';

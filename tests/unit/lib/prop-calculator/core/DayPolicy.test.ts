@@ -2,6 +2,8 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
+import type { Rng } from '~/lib/prop-calculator/rng';
+
 import {
     type AccountState,
     AffordableRoomKind,
@@ -41,7 +43,6 @@ import {
 } from '~/lib/prop-calculator/core';
 import { computeFundedStateValue } from '~/lib/prop-calculator/core/FundedStateValue';
 import { findFirm } from '~/lib/prop-calculator/firms';
-import { type Rng } from '~/lib/prop-calculator/rng';
 import {
     LossStreak,
     newPhaseStats,

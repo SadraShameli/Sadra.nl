@@ -1,3 +1,5 @@
+import type { SimStart } from '~/lib/prop-calculator/simulator';
+
 import { describeSimulationFailure } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/simulationFailure';
 import {
     type FirmId,
@@ -26,7 +28,6 @@ import {
     valueAtState,
     type ValueOutcome,
 } from '~/lib/prop-calculator/advisor/value';
-import { type SimStart } from '~/lib/prop-calculator/simulator';
 import { stableJson } from '~/lib/stableJson';
 
 export enum AdvisorRequestOutcomeKind {

@@ -1,6 +1,7 @@
 'use client';
 
-import { type ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
+
 import { BarChart } from 'recharts';
 
 import { type ChartConfig, ChartContainer } from '~/components/ui/chart';

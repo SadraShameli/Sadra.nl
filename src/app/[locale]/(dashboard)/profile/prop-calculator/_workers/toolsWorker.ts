@@ -1,5 +1,7 @@
 /// <reference lib="webworker" />
 
+import type { BankrollTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
+
 import { toCouponDiscounts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/couponDiscounts';
 import { describeSimulationFailure } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/simulationFailure';
 import { errorText } from '~/lib/i18n/ErrorText';
@@ -51,7 +53,6 @@ import {
     walkPassProbability,
 } from '~/lib/prop-calculator/economics';
 import { simulateBankrollTimeline } from '~/lib/prop-calculator/portfolioTimeline';
-import { type BankrollTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
 
 import { resolvePlanReference } from './simulationInputs';
 import {

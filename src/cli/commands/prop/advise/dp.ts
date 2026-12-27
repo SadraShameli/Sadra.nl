@@ -1,7 +1,9 @@
-import { type ArgsDef } from 'citty';
+import type { ArgsDef } from 'citty';
+
 import { z } from 'zod';
 
 import type { DpAdviceRepo, PropDatabase } from '~/lib/prop-accounts/server';
+import type { DocumentedPolicySpec } from '~/lib/prop-calculator/advisor/policy';
 
 import { ACCOUNTS_TEXT } from '~/cli/commands/prop/accountsText';
 import {
@@ -100,7 +102,6 @@ import {
     type DpValuesSolution,
     ineligibleDpAdvice,
 } from '~/lib/prop-calculator/advisor/dp';
-import { type DocumentedPolicySpec } from '~/lib/prop-calculator/advisor/policy';
 import {
     type AverageRewardConfig,
     RateSearchStatus,

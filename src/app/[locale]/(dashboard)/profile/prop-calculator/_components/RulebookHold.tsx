@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { ComputationHold } from './ComputationHold';
 import { ToolRulebookStatus, useToolRulebook } from './useToolRulebook';

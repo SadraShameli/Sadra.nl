@@ -1,6 +1,7 @@
+import type { ReactNode } from 'react';
+
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Locale } from '~/lib/i18n/Locale';

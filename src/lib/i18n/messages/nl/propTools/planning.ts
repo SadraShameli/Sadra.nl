@@ -1,5 +1,5 @@
-import { type propToolsPlanningMessages } from '~/lib/i18n/messages/en/propTools/planning';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propToolsPlanningMessages } from '~/lib/i18n/messages/en/propTools/planning';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropToolsPlanningMessages: Translated<
     typeof propToolsPlanningMessages

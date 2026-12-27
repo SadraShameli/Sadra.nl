@@ -3,9 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { toast } from 'sonner';
 import { beforeEach, expect, it, vi } from 'vitest';
 
+import type { UserProgramStatus } from '~/lib/lifting/types';
+
 import { useProgramActions } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/useEnrollment';
 import { useStartWorkout } from '~/app/[locale]/(dashboard)/profile/lifting/_components/useStartWorkout';
-import { type UserProgramStatus } from '~/lib/lifting/types';
 
 const harness = vi.hoisted(() => ({ resumed: false, status: 'active' }));
 

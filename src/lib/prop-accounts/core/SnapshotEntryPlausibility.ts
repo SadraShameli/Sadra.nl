@@ -14,7 +14,8 @@ import {
     SnapshotPlausibilityIssueKind,
 } from '~/lib/prop-calculator/advisor';
 
-import { type AccountStage } from './AccountStage';
+import type { AccountStage } from './AccountStage';
+
 import { type UsdCents, usdCentsToDollars } from './UsdCents';
 
 enum SnapshotEntryScope {

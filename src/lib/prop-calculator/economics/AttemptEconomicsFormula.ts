@@ -1,6 +1,6 @@
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
-import { type RunAttemptEconomics } from './AttemptEconomics';
+import type { RunAttemptEconomics } from './AttemptEconomics';
 
 interface PaidFundedPayoutInputs {
     readonly anyPayoutGivenFundedProbability: number;

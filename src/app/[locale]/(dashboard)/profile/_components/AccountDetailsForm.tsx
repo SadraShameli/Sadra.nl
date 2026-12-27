@@ -6,6 +6,8 @@ import { type ComponentProps, useId, useState, useTransition } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
+import type { MessageKey } from '~/lib/i18n/Translator';
+
 import { ProfileFormFooter } from '~/app/[locale]/(dashboard)/profile/_components/ProfileFormFooter';
 import { FormPasswordField } from '~/components/FormFields';
 import { useBlockNavigationWhile } from '~/components/NavigationBlocker';
@@ -26,7 +28,6 @@ import { accountNameFor } from '~/lib/auth/accountName';
 import { authClient } from '~/lib/auth/client';
 import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
 import { useRouter } from '~/lib/i18n/navigation';
-import { type MessageKey } from '~/lib/i18n/Translator';
 import { useMailLinkPath } from '~/lib/i18n/useMailLinkPath';
 import { useText } from '~/lib/i18n/useText';
 import {

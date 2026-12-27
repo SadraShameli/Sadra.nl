@@ -11,6 +11,8 @@ import {
 } from 'drizzle-orm';
 import { z } from 'zod';
 
+import type { Result } from '~/server/api/types/types';
+
 import { LocationCreatedEmail } from '~/lib/email';
 import { scheduleFanOut } from '~/lib/notify';
 import {
@@ -24,7 +26,6 @@ import {
     protectedProcedure,
     publicProcedure,
 } from '~/server/api/trpc';
-import { type Result } from '~/server/api/types/types';
 import {
     locationProperties,
     locationReadingsProperties,

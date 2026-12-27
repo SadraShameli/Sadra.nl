@@ -1,5 +1,5 @@
-import { type propOverviewRepeatabilityMessages } from '~/lib/i18n/messages/en/propOverview/repeatability';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewRepeatabilityMessages } from '~/lib/i18n/messages/en/propOverview/repeatability';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewRepeatabilityMessages: Translated<
     typeof propOverviewRepeatabilityMessages

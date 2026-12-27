@@ -1,7 +1,8 @@
 'use client';
 
+import type { ReactNode } from 'react';
+
 import { Plus } from 'lucide-react';
-import { type ReactNode } from 'react';
 
 import { DashboardActions } from '~/components/dashboard';
 import { useIsPagePending } from '~/components/PendingPage';

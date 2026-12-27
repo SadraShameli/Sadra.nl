@@ -1,6 +1,8 @@
 'use client';
 
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
+
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
 
 import { CheckedField } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CheckedField';
 import {
@@ -9,9 +11,10 @@ import {
     numberListRefusalText,
     numberRuleText,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/numberRule';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
 import { TypedNumberShape } from '~/lib/i18n/typedNumber';
 import { useText } from '~/lib/i18n/useText';
+
+import type { BankrollFields } from './useBankrollFields';
 
 import {
     BANKROLL_LISTS,
@@ -21,7 +24,6 @@ import {
     isBankrollListId,
     listRefusalOf,
 } from './bankrollFields';
-import { type BankrollFields } from './useBankrollFields';
 
 export function BankrollField({
     children,

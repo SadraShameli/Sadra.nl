@@ -1,5 +1,5 @@
-import { type accountDetailFormMessages } from '~/lib/i18n/messages/en/propAccountDetail/form';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { accountDetailFormMessages } from '~/lib/i18n/messages/en/propAccountDetail/form';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchAccountDetailFormMessages: Translated<
     typeof accountDetailFormMessages

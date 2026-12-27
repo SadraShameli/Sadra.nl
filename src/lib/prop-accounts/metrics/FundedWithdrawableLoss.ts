@@ -1,3 +1,8 @@
+import type {
+    ReconstructedFundedOrEvalAccount,
+    RulebookParameters,
+} from '~/lib/prop-calculator/advisor';
+
 import {
     type UsdCents,
     usdCents,
@@ -5,10 +10,6 @@ import {
     usdCentsToDollars,
 } from '~/lib/prop-accounts/core';
 import { dollars } from '~/lib/prop-calculator';
-import {
-    type ReconstructedFundedOrEvalAccount,
-    type RulebookParameters,
-} from '~/lib/prop-calculator/advisor';
 
 import { fundedWithdrawableDollarsOf } from './FirmProfitConcentration';
 

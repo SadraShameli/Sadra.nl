@@ -1,3 +1,4 @@
+import type { LiveCushionPercent, Plan } from '~/lib/prop-calculator';
 import type {
     PropAccountEventRow,
     PropAccountRow,
@@ -30,7 +31,6 @@ import {
     trackedAccountOf,
     type UnresolvedPlanReason,
 } from '~/lib/prop-accounts/core';
-import { type LiveCushionPercent, type Plan } from '~/lib/prop-calculator';
 import {
     AccountReconstruction,
     AccountReconstructionError,

@@ -12,6 +12,8 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator';
 
+import type { AlertMessage } from './AlertMessage';
+
 import { type AccountAlert, AlertSubjectKind } from './AccountAlert';
 import {
     type AlertContext,
@@ -20,7 +22,6 @@ import {
     resolvedFirmAccountsOf,
 } from './AlertContext';
 import { AlertKind } from './AlertKind';
-import { type AlertMessage } from './AlertMessage';
 import { AlertRule } from './AlertRule';
 import { AlertSeverity } from './AlertSeverity';
 

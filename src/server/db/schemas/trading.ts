@@ -12,6 +12,7 @@ import {
     varchar,
 } from 'drizzle-orm/pg-core';
 
+import type { StoredAssessmentResult } from '~/lib/schemas/trading';
 import type {
     Answers,
     ExecutionDeviation,
@@ -21,8 +22,6 @@ import type {
     Recommendation,
     TradingPlanConfig,
 } from '~/lib/trading/types';
-
-import { type StoredAssessmentResult } from '~/lib/schemas/trading';
 
 import { user } from './auth';
 import { createTable } from './main';
