@@ -27,7 +27,9 @@ type Navigate<Handler extends (...input: never[]) => void> = (
     options?: Parameters<Handler>[1],
 ) => void;
 
-export const Link: (properties: LinkProperties) => ReactNode = navigation.Link;
+export const Link = navigation.Link as (
+    properties: LinkProperties,
+) => ReactNode;
 
 export const getPathname: (target: {
     readonly href: AppRoute;

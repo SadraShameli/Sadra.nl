@@ -15,6 +15,8 @@ describe('localizedPath', () => {
         ['/contact', Locale.English, '/contact'],
         ['/', Locale.Dutch, '/nl'],
         ['/contact', Locale.Dutch, '/nl/contact'],
+        ['/legal/terms', Locale.English, '/legal/terms'],
+        ['/legal/terms', Locale.Dutch, '/nl/juridisch/gebruiksvoorwaarden'],
     ])('puts %s in %s at %s', (pathname, locale, expected) => {
         expect(localizedPath(pathname, locale)).toBe(expected);
     });
@@ -39,21 +41,24 @@ describe('splitLocale', () => {
         ['/nl/contact', Locale.Dutch, '/contact'],
         ['/NL/contact', Locale.Dutch, '/contact'],
         ['/en/legal/terms', Locale.English, '/legal/terms'],
+        ['/nl/juridisch/gebruiksvoorwaarden', Locale.Dutch, '/legal/terms'],
         ['/nleague', null, '/nleague'],
         ['/contact/nl', null, '/contact/nl'],
     ])('reads %s as locale %s at %s', (requested, locale, pathname) => {
         expect(splitLocale(requested)).toEqual({ locale, pathname });
     });
 
-    it.each(['/', '/contact', '/profile/prop-calculator/accounts'])(
-        'finds %s again in its Dutch path',
-        (pathname) => {
-            expect(splitLocale(localizedPath(pathname, Locale.Dutch))).toEqual({
-                locale: Locale.Dutch,
-                pathname,
-            });
-        },
-    );
+    it.each([
+        '/',
+        '/contact',
+        '/legal/privacy',
+        '/profile/prop-calculator/accounts',
+    ])('finds %s again in its Dutch path', (pathname) => {
+        expect(splitLocale(localizedPath(pathname, Locale.Dutch))).toEqual({
+            locale: Locale.Dutch,
+            pathname,
+        });
+    });
 });
 
 describe('languageAlternates', () => {
@@ -76,6 +81,23 @@ describe('languageAlternates', () => {
 
 describe('languageSwitchUrl', () => {
     const page = { hash: '#fees', pathname: '/contact', search: '?a=1' };
+
+    it('translates the address of a legal page both ways', () => {
+        const dutch = '/nl/juridisch/privacybeleid';
+        const english = '/en/legal/privacy';
+        expect(
+            languageSwitchUrl(
+                { hash: '', pathname: dutch, search: '' },
+                Locale.English,
+            ),
+        ).toBe(english);
+        expect(
+            languageSwitchUrl(
+                { hash: '', pathname: english, search: '' },
+                Locale.Dutch,
+            ),
+        ).toBe(dutch);
+    });
 
     it('keeps the page, the query and the hash', () => {
         expect(languageSwitchUrl(page, Locale.Dutch)).toBe(

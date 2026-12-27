@@ -1,4 +1,7 @@
 import { DEFAULT_LOCALE, type Locale, LOCALES } from './Locale';
+import { LOCALIZED_PATHNAMES } from './localizedPathnames';
+
+const TRANSLATIONS = Object.entries(LOCALIZED_PATHNAMES);
 
 const DEFAULT_ALTERNATE = 'x-default';
 
@@ -8,7 +11,9 @@ export interface LocalizedPath {
 }
 
 export function explicitLocalePath(pathname: string, locale: Locale): string {
-    return pathname === '/' ? `/${locale}` : `/${locale}${pathname}`;
+    return pathname === '/'
+        ? `/${locale}`
+        : `/${locale}${translatedPath(pathname, locale)}`;
 }
 
 export function languageAlternates(
@@ -33,5 +38,16 @@ export function splitLocale(pathname: string): LocalizedPath {
     const locale = LOCALES.find((candidate) => candidate === segment) ?? null;
     if (locale === null) return { locale, pathname };
     const rest = pathname.slice(locale.length + 1);
-    return { locale, pathname: rest === '' ? '/' : rest };
+    return { locale, pathname: rest === '' ? '/' : sharedPath(rest, locale) };
+}
+
+function sharedPath(pathname: string, locale: Locale): string {
+    return (
+        TRANSLATIONS.find(([, paths]) => paths[locale] === pathname)?.[0] ??
+        pathname
+    );
+}
+
+function translatedPath(pathname: string, locale: Locale): string {
+    return LOCALIZED_PATHNAMES[pathname]?.[locale] ?? pathname;
 }
