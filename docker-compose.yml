@@ -1,31 +1,55 @@
-name: sadra-nl
+name: ${COMPOSE_PROJECT_NAME:-sadra-nl}
 
 services:
     postgres:
-        image: postgres:19.0-alpine
+        image: postgres:19.0-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
+        restart: 'no'
+        command:
+            - postgres
+            - -c
+            - log_error_verbosity=terse
+            - -c
+            - log_min_error_statement=panic
+            - -c
+            - log_parameter_max_length=0
+            - -c
+            - log_parameter_max_length_on_error=0
         environment:
             POSTGRES_DB: sadra
+            POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C --locale-provider=builtin --builtin-locale=C.UTF-8
             POSTGRES_USER: sadra
             POSTGRES_PASSWORD: sadra
         ports:
-            - 127.0.0.1:5432:5432
+            - 127.0.0.1:${DATABASE_PORT:-5532}:5432
         volumes:
             - postgres_data:/var/lib/postgresql
         healthcheck:
-            test: ['CMD-SHELL', 'pg_isready -U sadra']
-            interval: 10s
+            test:
+                [
+                    'CMD',
+                    'pg_isready',
+                    '--host=127.0.0.1',
+                    '--username=sadra',
+                    '--dbname=sadra',
+                ]
+            interval: 15m
             timeout: 5s
-            retries: 5
+            retries: 3
+            start_period: 5m
+            start_interval: 1s
         networks:
             - sadra-network
 
     pgadmin:
-        image: dpage/pgadmin4:latest
+        image: dpage/pgadmin4:9.20.0@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077
+        profiles:
+            - pgadmin
+        restart: 'no'
         environment:
             PGADMIN_DEFAULT_EMAIL: admin@example.com
             PGADMIN_DEFAULT_PASSWORD: admin_password
         ports:
-            - 127.0.0.1:5050:80
+            - 127.0.0.1:${PGADMIN_PORT:-5050}:80
         depends_on:
             - postgres
         networks:

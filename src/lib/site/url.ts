@@ -13,7 +13,7 @@ export function getPublicSiteOrigin(): PublicSiteOrigin {
     const explicit = rawServerUrl?.trim();
     const configuredUrl =
         explicit === undefined || explicit === ''
-            ? `http://localhost:${process.env.PORT ?? 3000}`
+            ? `http://localhost:${process.env.PORT ?? 3200}`
             : explicit;
     return publicSiteOriginSchema.parse(new URL(configuredUrl).origin);
 }
