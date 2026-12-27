@@ -491,6 +491,40 @@ describe('Navbar', () => {
         expect(document.activeElement).toBe(phoneTrigger('Portfolio'));
     });
 
+    it('leads the keyboard from the phone menu to its close button and quiets the page', async () => {
+        await openPhoneMenu();
+        const toggle = document.querySelector<HTMLButtonElement>(
+            'button[aria-label="Close menu"]',
+        );
+        if (toggle === null) throw new Error('no close button');
+        expect(toggle.closest('[inert]')).toBeNull();
+        expect(phoneMenu().closest('[inert]')).toBeNull();
+        expect(homeLink().closest('[inert]')).not.toBeNull();
+        for (const [label, shiftKey] of [
+            ['About', false],
+            ['Portfolio', true],
+        ] as const) {
+            act(() => {
+                phoneTrigger(label).focus();
+                phoneTrigger(label).dispatchEvent(
+                    new KeyboardEvent('keydown', {
+                        bubbles: true,
+                        cancelable: true,
+                        key: 'Tab',
+                        shiftKey,
+                    }),
+                );
+            });
+            expect(document.activeElement).toBe(toggle);
+        }
+        await act(async () => {
+            toggle.click();
+            await nextFrame();
+        });
+        expect(document.querySelector('[inert]')).toBeNull();
+        expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    });
+
     it('shows the phone Tools menu as a two-up grid of tiles', async () => {
         await openPhoneMenu();
         expect(

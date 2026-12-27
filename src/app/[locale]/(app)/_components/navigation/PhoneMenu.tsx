@@ -1,5 +1,12 @@
 import { useTranslations } from 'next-intl';
-import { type ReactNode, type RefObject, useRef } from 'react';
+import {
+    type KeyboardEvent,
+    type ReactNode,
+    type RefObject,
+    useEffect,
+    useRef,
+    useState,
+} from 'react';
 
 import {
     Accordion,
@@ -11,6 +18,7 @@ import {
     PopoverAnchor,
     PopoverContent,
 } from '~/components/ui/popover';
+import { quietSurroundings } from '~/lib/site/quietSurroundings';
 import { cn } from '~/lib/utilities';
 
 import type { NavMenuId } from './navMenus';
@@ -19,6 +27,8 @@ import { PhoneMenuPanel } from './NavMenuPanels';
 import { NAV_MENU_SCROLL_CLASS } from './navMenuStyle';
 import { clickedLink, returnToSection } from './sectionClick';
 import { NAV_MENUS } from './siteNavigation';
+
+const CONTROLS = 'a[href], button';
 
 const PHONE_MENU_ROW_CLASS = 'px-4 py-3 text-base font-medium text-ink';
 
@@ -41,6 +51,25 @@ export function PhoneMenu({
 }: PhoneMenuProperties) {
     const t = useTranslations('navigation');
     const isLeftBehind = useRef(false);
+    const [menu, setMenu] = useState<HTMLElement | null>(null);
+
+    useEffect(() => {
+        if (!isOpen || menu === null || toggle.current === null)
+            return undefined;
+        return quietSurroundings([menu, toggle.current]);
+    }, [isOpen, menu, toggle]);
+
+    const passToToggle = (event: KeyboardEvent<HTMLElement>) => {
+        if (event.key !== 'Tab') return;
+        const controls = [
+            ...event.currentTarget.querySelectorAll<HTMLElement>(CONTROLS),
+        ].filter((control) => control.checkVisibility());
+        const edge = event.shiftKey ? controls[0] : controls.at(-1);
+        if (document.activeElement !== edge) return;
+        event.preventDefault();
+        toggle.current?.focus();
+    };
+
     return (
         <Popover onOpenChange={onOpenChange} open={isOpen}>
             <PopoverAnchor virtualRef={bar} />
@@ -71,6 +100,8 @@ export function PhoneMenu({
                         event.preventDefault();
                     else isLeftBehind.current = true;
                 }}
+                onKeyDown={passToToggle}
+                ref={setMenu}
                 sideOffset={12}
             >
                 <Accordion collapsible type="single">
