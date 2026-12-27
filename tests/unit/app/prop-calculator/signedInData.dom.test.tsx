@@ -25,7 +25,9 @@ vi.mock(
 
 async function markup(load?: () => Promise<unknown>): Promise<string> {
     return renderToStaticMarkup(
-        await resolveServerTree(SignedInData(load === undefined ? {} : { load })),
+        await resolveServerTree(
+            SignedInData(load === undefined ? {} : { load }),
+        ),
     );
 }
 
