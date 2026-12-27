@@ -9,8 +9,7 @@ const nativeConstructor = Object.getOwnPropertyDescriptor(
 beforeEach(async () => {
     vi.resetModules();
     vi.stubGlobal('Date', NativeDate);
-    vi.stubGlobal('process', { ...process, argv: ['bun', 'site'] });
-    await import('../../scripts/prepareRuntime');
+    await import('../../scripts/program/prepare-runtime');
     await import('next/dist/server/node-environment-extensions/date');
 });
 
@@ -37,4 +36,8 @@ it('keeps subclasses of the replaced clock apart from plain dates', () => {
     expect(new ZonedDate(5) instanceof ZonedDate).toBe(true);
     expect(new ZonedDate(5) instanceof Date).toBe(true);
     expect(new Date(5) instanceof ZonedDate).toBe(false);
+});
+
+it('keeps Zod from writing code that the program can only interpret', () => {
+    expect(globalThis).toHaveProperty('__zod_globalConfig.jitless', true);
 });
