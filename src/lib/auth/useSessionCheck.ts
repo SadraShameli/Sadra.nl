@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 
 const COVER_AFTER_MS = 100;
+const GIVE_UP_AFTER_MS = 5000;
 
 export interface ShownSession {
     readonly refreshAt: null | number;
@@ -23,21 +24,24 @@ export function useSessionCheck(
             window.clearTimeout(cover);
             if (!isLeaving) document.body.style.removeProperty('visibility');
         };
+        const release = () => {
+            isChecking = false;
+            uncover();
+        };
         const check = async () => {
             if (isChecking || document.visibilityState !== 'visible') return;
             isChecking = true;
-            try {
-                const { authClient } = await import('./client');
-                const { data, error } = await authClient.getSession();
-                const currentUserId = data?.user.id ?? null;
-                if (!signal.aborted && !error && currentUserId !== userId) {
-                    isLeaving = true;
-                    reloadWithoutAsking();
-                }
-            } finally {
-                isChecking = false;
-                uncover();
+            const givingUp = window.setTimeout(release, GIVE_UP_AFTER_MS);
+            const currentUserId = await readUserId();
+            window.clearTimeout(givingUp);
+            if (currentUserId === undefined || currentUserId === userId) {
+                release();
+                return;
             }
+            isLeaving = true;
+            document.body.style.visibility = 'hidden';
+            if (userId !== null) leaveWithoutAsking();
+            window.location.reload();
         };
         const checkNow = () => {
             void check();
@@ -60,7 +64,7 @@ export function useSessionCheck(
         window.addEventListener(
             'pageshow',
             ({ persisted }) => {
-                if (persisted) checkNow();
+                if (persisted) checkEarlierPage();
             },
             { signal },
         );
@@ -71,12 +75,20 @@ export function useSessionCheck(
     }, [isPrivate, refreshAt, userId]);
 }
 
-function reloadWithoutAsking(): void {
-    document.body.style.visibility = 'hidden';
+function leaveWithoutAsking(): void {
     window.addEventListener(
         'beforeunload',
         (event) => event.stopImmediatePropagation(),
         { capture: true },
     );
-    window.location.reload();
+}
+
+async function readUserId(): Promise<null | string | undefined> {
+    try {
+        const { authClient } = await import('./client');
+        const { data, error } = await authClient.getSession();
+        return error ? undefined : (data?.user.id ?? null);
+    } catch {
+        return undefined;
+    }
 }

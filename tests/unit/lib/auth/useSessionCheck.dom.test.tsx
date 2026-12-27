@@ -80,6 +80,36 @@ describe('the session check of a private page', () => {
         expect(reload).not.toHaveBeenCalled();
     });
 
+    it('shows the page again when no answer ever comes, and asks anew', async () => {
+        getSession.mockImplementation(() => new Promise(() => {}));
+        window.dispatchEvent(new PopStateEvent('popstate'));
+        await pass(SLOW_MS);
+        expect(isCovered()).toBe(true);
+        await pass(5000);
+        expect(isCovered()).toBe(false);
+        window.dispatchEvent(new Event('focus'));
+        await pass(0);
+        expect(getSession).toHaveBeenCalledTimes(2);
+    });
+
+    it('shows the page again when the question itself fails', async () => {
+        getSession.mockRejectedValue(new TypeError('Failed to fetch'));
+        window.dispatchEvent(new PopStateEvent('popstate'));
+        await pass(2 * SLOW_MS);
+        expect(isCovered()).toBe(false);
+        expect(reload).not.toHaveBeenCalled();
+    });
+
+    it('still leaves when the answer comes after the page was left', async () => {
+        answerAfter(ENDED, SLOW_MS);
+        window.dispatchEvent(new PopStateEvent('popstate'));
+        await pass(0);
+        act(() => root.unmount());
+        await pass(SLOW_MS);
+        expect(reload).toHaveBeenCalledOnce();
+        root = createRoot(document.createElement('div'));
+    });
+
     it('shows the page again when the server cannot be reached', async () => {
         answerAfter(UNREACHABLE, SLOW_MS);
         window.dispatchEvent(new PopStateEvent('popstate'));
