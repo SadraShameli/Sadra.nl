@@ -1,4 +1,4 @@
-import { act, type ReactNode } from 'react';
+import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -26,18 +26,10 @@ const actions = vi.hoisted(() => ({
 }));
 
 vi.mock('~/lib/trading/actions', () => actions);
-vi.mock('framer-motion', () => ({
-    AnimatePresence: ({ children }: { children: ReactNode }) => children,
-    motion: {
-        div: ({
-            children,
-            className,
-        }: {
-            children?: ReactNode;
-            className?: string;
-        }) => <div className={className}>{children}</div>,
-    },
-}));
+vi.mock('framer-motion', async () => {
+    const { motionStub } = await import('../motionStub');
+    return motionStub;
+});
 vi.mock('next/link', () => ({
     default: ({ children }: { children: unknown }) => children,
 }));

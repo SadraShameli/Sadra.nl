@@ -1,4 +1,4 @@
-import { act, type ReactNode } from 'react';
+import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -18,17 +18,6 @@ import { assessment } from './assessmentFixture';
 vi.mock('~/lib/trading/actions', () => ({
     recordAssessmentOutcome: vi.fn(() => Promise.resolve()),
     saveAssessment: vi.fn(() => Promise.resolve({ id: 'saved' })),
-}));
-vi.mock('framer-motion', () => ({
-    motion: {
-        div: ({
-            children,
-            className,
-        }: {
-            children?: ReactNode;
-            className?: string;
-        }) => <div className={className}>{children}</div>,
-    },
 }));
 vi.mock('next/navigation', () => ({
     useRouter: () => ({ refresh: vi.fn() }),
