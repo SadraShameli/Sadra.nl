@@ -10,6 +10,7 @@ import { Locale } from '~/lib/i18n/Locale';
 import { siteContent } from '~/lib/site/content';
 import { routes } from '~/lib/site/routes';
 
+import { lazyPartsLoaded } from '../../stubs/lazyParts';
 import { withMessages } from '../../stubs/withMessages';
 import { stubLocationAssign } from './stubLocationAssign';
 
@@ -134,6 +135,7 @@ describe('AccountMenu', () => {
         const trigger = container.querySelector('button');
         if (trigger === null) throw new Error('no menu button');
         await pressEnter(trigger);
+        await lazyPartsLoaded();
     }
 
     beforeEach(() => {

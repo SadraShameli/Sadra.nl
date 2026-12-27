@@ -34,7 +34,7 @@ describe('the desktop navbar menu panels', () => {
         'keeps the %s panel within the viewport and scrolls it when it is taller',
         (_, menu) => {
             act(() => {
-                root.render(<DesktopMenuPanel extra={null} menu={menu} />);
+                root.render(<DesktopMenuPanel extra={null} id={menu.id} />);
             });
             const panel = container.firstElementChild;
             expect(panel?.classList.contains('overflow-y-auto')).toBe(true);
