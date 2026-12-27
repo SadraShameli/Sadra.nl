@@ -116,11 +116,11 @@ export function useCachedWorkerTask<
             isHeld ||
             job === null ||
             !(isSettled || isFirstStart) ||
-            startedKeyReference.current === job.key ||
             cache.get(id, job.key) !== undefined
         ) {
             return;
         }
+        if (startedKeyReference.current === job.key) return;
         startedKeyReference.current = job.key;
         setStateKey(job.key);
         run(job.request);
