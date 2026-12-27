@@ -12,8 +12,6 @@ import { type ComponentProps, useCallback, useMemo, useState } from 'react';
 import { labelDayButton, type Modifiers } from 'react-day-picker';
 import { nl } from 'react-day-picker/locale/nl';
 
-import type { TextContext } from '~/lib/i18n/Translator';
-
 import { ToolPanel } from '~/components/ToolPanel';
 import { Button } from '~/components/ui/button';
 import {
@@ -23,6 +21,7 @@ import {
 } from '~/components/ui/calendar';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { Locale } from '~/lib/i18n/Locale';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { GOAL_STATUS } from '~/lib/lifting/types';
 import { cn } from '~/lib/utilities';

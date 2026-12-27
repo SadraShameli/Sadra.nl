@@ -1,5 +1,6 @@
-import { Glob } from 'bun';
 import path from 'node:path';
+
+import { Glob } from 'bun';
 
 import { compileProgram } from './program/compile-program';
 import { SENTRY_START, sentryPlugins } from './program/sentry-start';

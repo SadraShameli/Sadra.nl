@@ -1,10 +1,9 @@
 import { z } from 'zod';
 
 import type { SetUnits } from '~/app/[locale]/(dashboard)/profile/lifting/_components/setText';
-import type { RouterOutputs } from '~/trpc/react';
-
 import { errorText } from '~/lib/i18n/ErrorText';
 import { ClockDuration, DistanceUnit, WeightUnit } from '~/lib/lifting/format';
+import type { RouterOutputs } from '~/trpc/react';
 
 export type LoggedSet = NonNullable<
     RouterOutputs['lifting']['workout']['getActive']

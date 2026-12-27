@@ -38,14 +38,14 @@ docker compose exec -T postgres dropdb --username=sadra trial
 
 ### Environment variables
 
-| Purpose                       | Variables                                                                                             |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Required application settings | `DATABASE_URL`, `AUTH_SECRET`, `NEXT_PUBLIC_SERVER_URL`                                               |
-| Optional sign-in providers    | `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`                        |
-| [Email](#email)               | `LETTERMINT_PROJECT_TOKEN`, `EMAIL_FROM`, `LETTERMINT_URL`                                            |
-| Logging                       | `LOG_LEVEL`, `NODE_ENV`                                                                               |
-| Local ports and containers    | `PORT`, `DATABASE_PORT`, `PGADMIN_PORT`, `COMPOSE_PROJECT_NAME`                                       |
-| Error reports, build only     | `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN`, `SENTRY_RELEASE`       |
+| Purpose                       | Variables                                                                                       |
+| ----------------------------- | ----------------------------------------------------------------------------------------------- |
+| Required application settings | `DATABASE_URL`, `AUTH_SECRET`, `NEXT_PUBLIC_SERVER_URL`                                         |
+| Optional sign-in providers    | `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`                  |
+| [Email](#email)               | `LETTERMINT_PROJECT_TOKEN`, `EMAIL_FROM`, `LETTERMINT_URL`                                      |
+| Logging                       | `LOG_LEVEL`, `NODE_ENV`                                                                         |
+| Local ports and containers    | `PORT`, `DATABASE_PORT`, `PGADMIN_PORT`, `COMPOSE_PROJECT_NAME`                                 |
+| Error reports, build only     | `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN`, `SENTRY_RELEASE` |
 
 ### Production runtime
 
@@ -104,30 +104,30 @@ From a checkout, `retry` and `remove` refuse the live database unless `--live` i
 
 ### Scripts and tests
 
-| Command                                      | Purpose                                                                                               |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `bun run build` / `bun run start`            | Build and serve the production application.                                                           |
-| `bun run db:generate` / `bun run db:migrate` | Generate and apply Drizzle migrations.                                                                |
-| `bun run db:push`                            | Apply the schema to the local database, without a migration.                                          |
-| `bun run db:seed`                            | Run seeds: by name or group (`iot`), from a list, or `--all`. On the live site only with `--live`.    |
-| `bun lint` / `bun fmt --check`               | Check code and formatting with Bun using [bunfig.toml](bunfig.toml).                                  |
-| `bun run fix`                                | Apply lint fixes and format the project. Stylelint checks CSS and SCSS rules.                         |
-| `bun run check`                              | Run Bun type checks, lint and formatting checks, Stylelint, Knip and route tests.                     |
-| `bun run test`                               | Run the unit and DOM tests in [tests/unit](tests/unit).                                               |
-| `bun run test:integration`                   | Run the tests in [tests/integration](tests/integration).                                              |
-| `bun run test:e2e`                           | Build the site, then run the Playwright suites in [tests/e2e](tests/e2e) on that build.               |
+| Command                                      | Purpose                                                                                            |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `bun run build` / `bun run start`            | Build and serve the production application.                                                        |
+| `bun run db:generate` / `bun run db:migrate` | Generate and apply Drizzle migrations.                                                             |
+| `bun run db:push`                            | Apply the schema to the local database, without a migration.                                       |
+| `bun run db:seed`                            | Run seeds: by name or group (`iot`), from a list, or `--all`. On the live site only with `--live`. |
+| `bun lint` / `bun fmt --check`               | Check code and formatting with Bun using [bunfig.toml](bunfig.toml).                               |
+| `bun run fix`                                | Apply lint fixes and format the project. Stylelint checks CSS and SCSS rules.                      |
+| `bun run check`                              | Run Bun type checks, lint and formatting checks, Stylelint, Knip and route tests.                  |
+| `bun run test`                               | Run the unit and DOM tests in [tests/unit](tests/unit).                                            |
+| `bun run test:integration`                   | Run the tests in [tests/integration](tests/integration).                                           |
+| `bun run test:e2e`                           | Build the site, then run the Playwright suites in [tests/e2e](tests/e2e) on that build.            |
 
 Install the browsers with `bunx playwright install chromium webkit` before the first browser test run. `bun run build:e2e` builds the site for the tests as `.next/site-e2e`; it removes `.next/site`, so run `bun run build` before the next `bun run start`. Every run stops after five minutes. Run one part with `bun run playwright test --project public`, or `private`, `homepage`, `shared-login`, `keyboard`, `keyboard-private` or `reports`. The two keyboard parts walk through every page with the Tab key. `reports` breaks a second copy of the site that has no database and reads what it reports; the build for the tests sends every report to a receiver on this machine.
 
 Some tests are skipped until you name what they need, in front of the command or in `.env`. Use local accounts and databases only:
 
-| Variables                                 | Tests                                                                                             |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `E2E_ROOT_EMAIL`, `E2E_ROOT_PASSWORD`     | The private pages in the browser, with a root account                                             |
-| `E2E_PROBE_EMAIL`, `E2E_PROBE_PASSWORD`   | What a page does when its login ends, with a second account                                       |
-| `E2E_SESSION_DATABASE_URL`                | Logging in, sessions and logging out; the database of the site under test                         |
-| `FIGURES_DATABASE_URL`                    | The figures of the imports list, in a database with the tables of the site                        |
-| `SITE_ROLE_DATABASE_URL`                  | What the role `site` may do, and how mail is kept and sent, as the owner of a local server, in databases the tests make and remove |
+| Variables                               | Tests                                                                                                                              |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `E2E_ROOT_EMAIL`, `E2E_ROOT_PASSWORD`   | The private pages in the browser, with a root account                                                                              |
+| `E2E_PROBE_EMAIL`, `E2E_PROBE_PASSWORD` | What a page does when its login ends, with a second account                                                                        |
+| `E2E_SESSION_DATABASE_URL`              | Logging in, sessions and logging out; the database of the site under test                                                          |
+| `FIGURES_DATABASE_URL`                  | The figures of the imports list, in a database with the tables of the site                                                         |
+| `SITE_ROLE_DATABASE_URL`                | What the role `site` may do, and how mail is kept and sent, as the owner of a local server, in databases the tests make and remove |
 
 ## Production deployment
 
@@ -183,21 +183,21 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
 
 1. **Rehearse it first,** steps 4 to 9 word for word, on a computer that is not the server and with invented data of the same size. That went well on 27 December 2026, with 1.9 million invented readings and every way back; do it again when these steps, a migration or the Compose file change. Then apply the migrations to a copy of the newest backup, as under [Local development](#local-development).
 
-    *Check:* every check below held, and `migrate` names `0030_reading_newest_per_sensor` and every migration after it, and ends without an error. Keep that line for step 8.
+    _Check:_ every check below held, and `migrate` names `0030_reading_newest_per_sensor` and every migration after it, and ends without an error. Keep that line for step 8.
 
-    *Way back:* nothing has changed.
+    _Way back:_ nothing has changed.
 
 2. **Prepare Dokploy.** Turn **Auto Deploy** off. Set the command of step 4 above. Add `SITE_DATABASE_PASSWORD` (`openssl rand -hex 32`). Leave `POSTGRES_PASSWORD` as it is: a new value does not change the existing database, and `migrate` could no longer log in. Leave `RESEND_API_KEY` too: the old site needs it until it is gone. Make a backup now.
 
-    *Check:* the backup is in the list, and `docker network inspect <app>` shows `dokploy-traefik`.
+    _Check:_ the backup is in the list, and `docker network inspect <app>` shows `dokploy-traefik`.
 
-    *Way back:* undo the settings; the running site does not read them.
+    _Way back:_ undo the settings; the running site does not read them.
 
 3. **Merge, and press Deploy.** This builds the image while the site runs, so the build of step 8 comes from the cache.
 
-    *Check:* the log ends with `external volume "sadra-nl-postgres19" not found`, and the site still answers. Any other ending: stop here and look first.
+    _Check:_ the log ends with `external volume "sadra-nl-postgres19" not found`, and the site still answers. Any other ending: stop here and look first.
 
-    *Way back:* nothing on the server has changed.
+    _Way back:_ nothing on the server has changed.
 
 4. **Open one shell on the server** and keep it until the end. After a lost connection, this step is the only one to repeat: it finds everything again, also after step 8.
 
@@ -218,9 +218,9 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
     docker ps --all --filter volume=sadra-nl-postgres19
     ```
 
-    *Check:* each of the four names holds exactly one value, `old` is not `sadra-nl-postgres19`, and the disk has room for a second copy. The first time the last command lists no container. After a lost connection it may show `sadra-nl-copy`: wait until that is gone, remove the volume as in the way back of step 7, and do step 7 again.
+    _Check:_ each of the four names holds exactly one value, `old` is not `sadra-nl-postgres19`, and the disk has room for a second copy. The first time the last command lists no container. After a lost connection it may show `sadra-nl-copy`: wait until that is gone, remove the volume as in the way back of step 7, and do step 7 again.
 
-    *Way back:* nothing has changed.
+    _Way back:_ nothing has changed.
 
 5. **Stop the site and count the rows.** The site gets up to 30 seconds to finish. The result only replaces `before.txt` when the count worked, so a repeat after step 6 does no harm.
 
@@ -229,9 +229,9 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
     counts "$database" > counted.txt && test -s counted.txt && mv counted.txt before.txt && cat before.txt
     ```
 
-    *Check:* `before.txt` names every table with a number.
+    _Check:_ `before.txt` names every table with a number.
 
-    *Way back:* `docker start "$web"`.
+    _Way back:_ `docker start "$web"`.
 
 6. **Stop the database.**
 
@@ -240,9 +240,9 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
     docker logs --tail 3 "$database"
     ```
 
-    *Check:* the log ends with `database system is shut down`.
+    _Check:_ the log ends with `database system is shut down`.
 
-    *Way back:* `docker start "$database"`, then `docker start "$web"`.
+    _Way back:_ `docker start "$database"`, then `docker start "$web"`.
 
 7. **Make the volume, copy into it and compare,** in one go. It refuses while the database runs and when the volume holds anything already, so it never writes over a database. The second container keeps the old volume in use, so that no cleanup deletes it, and remembers its name.
 
@@ -254,9 +254,9 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
         && echo "the copy is the same"
     ```
 
-    *Check:* it says `the copy is the same`, with no differences above it. Without that line, do not go on.
+    _Check:_ it says `the copy is the same`, with no differences above it. Without that line, do not go on.
 
-    *Way back:* `docker rm -f sadra-nl-copy sadra-nl-old-database`, `docker volume rm sadra-nl-postgres19`, then as in step 6. A copy that is not the same is removed in the same way and made again.
+    _Way back:_ `docker rm -f sadra-nl-copy sadra-nl-old-database`, `docker volume rm sadra-nl-postgres19`, then as in step 6. A copy that is not the same is removed in the same way and made again.
 
 8. **Remove the old database container and press Deploy.** Without this the deploy would start the old container again, and `migrate` would stop it. The first half refuses when step 7 did not finish.
 
@@ -264,11 +264,11 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
     docker inspect sadra-nl-old-database > /dev/null && docker rm "$database"
     ```
 
-    *Check:* the log says `Applied:` with the same migrations as in step 1 and `The role site may read and write rows.`, and the deploy ends well. When an earlier deploy got as far as `migrate`, a repeated one says `Nothing to apply` instead, and that is right.
+    _Check:_ the log says `Applied:` with the same migrations as in step 1 and `The role site may read and write rows.`, and the deploy ends well. When an earlier deploy got as far as `migrate`, a repeated one says `Nothing to apply` instead, and that is right.
 
-    *The new database does not start:* the next deploy keeps an unhealthy container as it is. Read `docker logs "$(of database)"`, repair the cause, remove it with `docker rm -f "$(of database)"`, and deploy again.
+    _The new database does not start:_ the next deploy keeps an unhealthy container as it is. Read `docker logs "$(of database)"`, repair the cause, remove it with `docker rm -f "$(of database)"`, and deploy again.
 
-    *First way back, while the new database runs and the last step has not run yet:* the new database takes the old login, so this brings the old site back on the copy, with all its data.
+    _First way back, while the new database runs and the last step has not run yet:_ the new database takes the old login, so this brings the old site back on the copy, with all its data.
 
     ```sh
     docker start "$web"
@@ -276,7 +276,7 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
 
     From then on the site writes to the new volume, and only that one is complete. Repair the cause and press Deploy again; nothing has to be copied or removed. **The second way back is closed now:** it would go back to the data of step 6 and delete everything written since, so it refuses.
 
-    *Second way back, only when the new database does not run and the repair takes too long:* put the old site back on the old volume. It refuses when the site has run since the copy was made, and can be repeated when it was interrupted.
+    _Second way back, only when the new database does not run and the repair takes too long:_ put the old site back on the old volume. It refuses when the site has run since the copy was made, and can be repeated when it was interrupted.
 
     ```sh
     started=$(docker inspect --format '{{.State.StartedAt}}' "$web")
@@ -296,7 +296,7 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
     fi
     ```
 
-    *Check:* it says `the old site is back on the old volume`, and the site answers. The copy is gone, because it is out of date from now on, and every deploy stops at the missing volume. To begin anew, go on from step 5 in the same shell, or from step 4 in a new one.
+    _Check:_ it says `the old site is back on the old volume`, and the site answers. The copy is gone, because it is out of date from now on, and every deploy stops at the missing volume. To begin anew, go on from step 5 in the same shell, or from step 4 in a new one.
 
     After the last step of the deploy the old site is gone, and both ways back with it: repair forward.
 
@@ -308,9 +308,9 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
     docker exec "$database" psql --username=sadra --dbname=sadra --command "select usename, count(*) from pg_stat_activity where client_addr is not null group by usename"
     ```
 
-    *Check:* the volume is `sadra-nl-postgres19`. `__drizzle_migrations` has one row more for each migration that step 8 named; other differences are only what the new site has written since, such as readings, sessions and request limits. **Fewer rows in `sadranl_reading` than before mean a wrong copy: stop the site at once with `docker stop "$(of web)"`,** and look before anything else is written. The site logs in as `site`. Then log in, open a photo, a CV as PDF and the accounting, and see a new reading arrive.
+    _Check:_ the volume is `sadra-nl-postgres19`. `__drizzle_migrations` has one row more for each migration that step 8 named; other differences are only what the new site has written since, such as readings, sessions and request limits. **Fewer rows in `sadranl_reading` than before mean a wrong copy: stop the site at once with `docker stop "$(of web)"`,** and look before anything else is written. The site logs in as `site`. Then log in, open a photo, a CV as PDF and the accounting, and see a new reading arrive.
 
-    *Way back:* there is none without loss. The old volume holds the data of step 6 and nothing after it, so a fault from here on is repaired with a new release.
+    _Way back:_ there is none without loss. The old volume holds the data of step 6 and nothing after it, so a fault from here on is repaired with a new release.
 
 10. **Finish.** Turn **Auto Deploy** and **Daily Docker Cleanup** on again, and make a backup by hand. **Isolated Deployments** can go off now; the network stays. Remove `RESEND_API_KEY`: this release sends through Lettermint alone.
 
@@ -334,7 +334,7 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
     unset password
     ```
 
-    *Check:* the backup is there and about as large as the last one. The seed ends with `Finished: accounting:rules`. **Keep `accounting-rules.txt`:** it lists the rules and bank accounts that are not there only this once, and what you miss is added by hand on the site. Close the tunnel afterwards, and never write that address into `.env`.
+    _Check:_ the backup is there and about as large as the last one. The seed ends with `Finished: accounting:rules`. **Keep `accounting-rules.txt`:** it lists the rules and bank accounts that are not there only this once, and what you miss is added by hand on the site. Close the tunnel afterwards, and never write that address into `.env`.
 
 11. **Delete the old data within 45 days of step 6,** when the owner says so: the privacy policy promises that no backup is kept longer, and the old volume is one. This cannot be undone. It works in any shell, because the container of step 7 still knows the name.
 
@@ -346,7 +346,7 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
     esac
     ```
 
-    *Check:* `docker volume ls` shows `sadra-nl-postgres19` and not the old name.
+    _Check:_ `docker volume ls` shows `sadra-nl-postgres19` and not the old name.
 
 What happens when a step was forgotten or done too early. "Stays online" holds while the old containers still run, so until step 5:
 

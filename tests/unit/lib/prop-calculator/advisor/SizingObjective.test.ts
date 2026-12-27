@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     SizingObjective,
     SpeedObjective,
 } from '~/lib/prop-calculator/advisor/SizingObjective';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 describe('SizingObjective (F-118..F-121, PD-42 type declaration)', () => {
     it('declares the objectives the engine optima and the ladder/sweep sources rank by', () => {

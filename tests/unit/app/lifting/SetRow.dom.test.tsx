@@ -6,11 +6,10 @@ import type {
     LoggedSet,
     SetValues,
 } from '~/app/[locale]/(dashboard)/profile/lifting/_components/log/setForm';
-import type { UnitWeight } from '~/lib/lifting/types';
-
 import { SetRow } from '~/app/[locale]/(dashboard)/profile/lifting/_components/log/SetRow';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { discardShownVisit } from '~/components/pageVisit';
+import type { UnitWeight } from '~/lib/lifting/types';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 

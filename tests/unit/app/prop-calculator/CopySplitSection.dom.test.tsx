@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import {
@@ -11,21 +12,22 @@ import {
     type Mock,
     vi,
 } from 'vitest';
-
-import type { ObjectiveChoice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
-import type {
-    BankrollPlanVariantInputs,
-    ToolsWorkerRequest,
-    ToolsWorkerResult,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import { RulebookSource } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/rulebookSource';
+import type { ObjectiveChoice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
 import {
     type CalculatorAction,
     defaultCalculatorState,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import CopySplitSection from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CopySplitSection';
 import { ToolsWorkerPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
+import type {
+    BankrollPlanVariantInputs,
+    ToolsWorkerRequest,
+    ToolsWorkerResult,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
 import {
     ToolsRequestKind,
     ToolsResponseKind,
@@ -45,8 +47,6 @@ import {
     CopySplitRowKind,
 } from '~/lib/prop-calculator/advisor/policy';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { withMessages } from '~tests/stubs/withMessages';
 import { hasComputingIndicator } from './computingIndicator';
 import { infoText, withInfoTexts } from './infoPopover';
 import { hasObjectiveSelect } from './objectiveSelect';

@@ -2,13 +2,12 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { TradingPlanRow } from '~/lib/trading/types';
-
 import { PlanEditor } from '~/app/[locale]/(dashboard)/profile/_components/PlanEditor';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { DEFAULT_PLAN, knockoutRules } from '~/lib/trading/defaults';
+import type { TradingPlanRow } from '~/lib/trading/types';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 

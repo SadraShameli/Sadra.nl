@@ -84,7 +84,7 @@ function ToggleCard({
     return (
         <FieldLabel
             className={cn(
-                'border-line has-data-[state=checked]:border-line has-data-[state=checked]:bg-transparent transition-colors dark:has-data-[state=checked]:bg-transparent select-none *:data-[slot=field]:px-4 *:data-[slot=field]:py-3',
+                'border-line transition-colors select-none has-data-[state=checked]:border-line has-data-[state=checked]:bg-transparent *:data-[slot=field]:px-4 *:data-[slot=field]:py-3 dark:has-data-[state=checked]:bg-transparent',
                 disabled
                     ? 'cursor-not-allowed'
                     : 'cursor-pointer hover:border-ink-muted/40',

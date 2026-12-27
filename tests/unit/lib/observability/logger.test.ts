@@ -1,6 +1,6 @@
-import type pino from 'pino';
-
 import { Writable } from 'node:stream';
+
+import type pino from 'pino';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { captureError, logger } from '~/lib/observability/logger';

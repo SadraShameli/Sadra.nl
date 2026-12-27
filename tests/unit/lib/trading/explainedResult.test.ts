@@ -1,13 +1,11 @@
 import { describe, expect, it } from 'vitest';
-
-import type { TradeAssessmentRow } from '~/lib/trading/types';
+import { assessment } from '~tests/unit/app/trade-checklist/assessmentFixture';
 
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { readAssessmentText } from '~/lib/trading/AssessmentText';
 import { explainedResult } from '~/lib/trading/explainedResult';
-
-import { assessment } from '~tests/unit/app/trade-checklist/assessmentFixture';
+import type { TradeAssessmentRow } from '~/lib/trading/types';
 
 const english = textIn(Locale.English, 'tradeChecklist');
 

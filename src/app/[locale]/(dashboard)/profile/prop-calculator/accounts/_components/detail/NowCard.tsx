@@ -1,9 +1,6 @@
 import { CircleAlert } from 'lucide-react';
 
 import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
-import type { LastFigures } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/lastFigures';
-import type { OverviewAlert } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
-
 import {
     type AccountValueColumns,
     AtRiskKind,
@@ -12,6 +9,8 @@ import {
     type NextActionView,
     NextPayoutKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountValueColumns';
+import type { LastFigures } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/lastFigures';
+import type { OverviewAlert } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import { PendingText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/PendingText';
 import { sentenceOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
 import { StatStrip, type StatStripItem } from '~/components/StatStrip';

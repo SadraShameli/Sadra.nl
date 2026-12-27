@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { stubLocationAssign } from '~tests/unit/app/stubLocationAssign';
 
 import { OAuthButtons } from '~/app/[locale]/(auth)/_components/OAuthButtons';
 import { OAuthProvider } from '~/app/[locale]/(auth)/_components/OAuthProvider';
@@ -7,7 +8,6 @@ import { LoginForm } from '~/app/[locale]/(auth)/login/LoginForm';
 import { SignupForm } from '~/app/[locale]/(auth)/signup/SignupForm';
 import { routes, withQuery } from '~/lib/site/routes';
 
-import { stubLocationAssign } from '~tests/unit/app/stubLocationAssign';
 import {
     clickButton,
     render,

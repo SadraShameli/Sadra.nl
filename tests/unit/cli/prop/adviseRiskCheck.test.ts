@@ -1,5 +1,6 @@
 import { parseArgs, runCommand } from 'citty';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import advise, {
     adviceJson,
@@ -24,7 +25,6 @@ import {
     type SizingAdvisorCreateOptions,
 } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { capturedExitCode, resetExitCode } from './exitCode';
 
 const FRESH_EVAL_APEX_EOD = [

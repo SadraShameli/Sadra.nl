@@ -1,4 +1,4 @@
-import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { mailSettings, senderOf, startMail } from '~/server/email/mail';
 
@@ -7,15 +7,14 @@ const state = vi.hoisted(() => ({
     captureError: vi.fn<(error: unknown, context: unknown) => void>(),
     environment: {},
     info: vi.fn<(line: string) => void>(),
-    keepSending:
-        vi.fn<
-            (
-                sending: {
-                    tell: (news: { isSerious: boolean; line: string }) => void;
-                },
-                onProblem: (error: unknown) => void,
-            ) => Promise<void>
-        >(),
+    keepSending: vi.fn<
+        (
+            sending: {
+                tell: (news: { isSerious: boolean; line: string }) => void;
+            },
+            onProblem: (error: unknown) => void,
+        ) => Promise<void>
+    >(),
 }));
 
 vi.mock('~/environment', () => ({ environment: state.environment }));

@@ -1,8 +1,3 @@
-import type { OverviewEngine } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
-import type { TextContext } from '~/lib/i18n/Translator';
-import type { AccountsText } from '~/lib/prop-accounts/core';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import {
     type DocumentedRunFigures,
     OverviewOutcomeKind,
@@ -16,10 +11,11 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
 import { PENDING_FIGURE } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/figureValues';
 import { groupFailureOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/engineSlot';
+import type { OverviewEngine } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import { estimateCurrency } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/uncertainText';
 import { ruleSourceListText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/ruleSourceText';
 import { sentenceOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
-import { planNameOf } from '~/lib/prop-accounts';
+import type { TextContext } from '~/lib/i18n/Translator';
 import {
     isNextSlotHourKeyAvailable,
     type NextSlotAllocation,
@@ -38,10 +34,12 @@ import {
     type NextSlotRankedRow,
     NextSlotScaleMark,
     NextSlotSortKey,
+    planNameOf,
     type PortfolioLedger,
     replacementStats,
 } from '~/lib/prop-accounts';
 import { bankrollOf, scaleGateFromLedger } from '~/lib/prop-accounts/bankroll';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import { accountsPartText } from '~/lib/prop-accounts/core';
 import { nextSlotDisclosureText } from '~/lib/prop-accounts/planning';
 import {
@@ -60,6 +58,7 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { chooseObjective } from '~/lib/prop-calculator/advisor/actions';
 import { LOSS_RISK_DRAWS } from '~/lib/prop-calculator/economics';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 export interface NextSlotListedRow {
     readonly cycleNet: NextSlotListedFigure;

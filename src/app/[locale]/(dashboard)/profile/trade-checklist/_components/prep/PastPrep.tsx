@@ -2,9 +2,8 @@
 
 import { Check, Minus } from 'lucide-react';
 
-import type { DailyPreparationRow } from '~/lib/schemas/tradingRows';
-
 import { useText } from '~/lib/i18n/useText';
+import type { DailyPreparationRow } from '~/lib/schemas/tradingRows';
 import { PREP_CHECK_KEYS } from '~/lib/trading/types';
 
 export function PastPrep({ row }: { readonly row: DailyPreparationRow }) {

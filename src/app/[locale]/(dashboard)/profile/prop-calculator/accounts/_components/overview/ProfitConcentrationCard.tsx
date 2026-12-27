@@ -9,7 +9,6 @@ import { SkeletonText } from '~/components/ui/skeleton';
 import { useText } from '~/lib/i18n/useText';
 
 import type { ProfitConcentrationCardModel } from './overviewModel';
-
 import { infoLinesOf, OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';

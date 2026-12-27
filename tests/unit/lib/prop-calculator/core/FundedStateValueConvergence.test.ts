@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 import { ALL_FIRMS } from '~/lib/prop-calculator';
 import {
@@ -20,8 +21,6 @@ import {
     warmFirmsRegistryCache,
 } from '~/lib/prop-calculator/core/FundedStateValue';
 import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
-
-import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 const FTMO_GROWTH_COARSE_FIXED_POINT = 9708.771989763492;
 const HORIZON_DAYS = 252;

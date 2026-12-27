@@ -1,6 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
+import { posixPath } from '~tests/unit/posixPath';
 
 import * as core from '~/lib/prop-calculator/core';
 import {
@@ -34,9 +37,6 @@ import {
     runDay,
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
-
-import { posixPath } from '~tests/unit/posixPath';
-import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../../../../..');
 const SCANNED_ROOTS = ['src', 'tests'];

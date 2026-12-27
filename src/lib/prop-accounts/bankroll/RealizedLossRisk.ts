@@ -1,5 +1,3 @@
-import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
-
 import {
     type AccountsMessage,
     accountsMessage,
@@ -21,6 +19,7 @@ import {
     sampledRate,
 } from '~/lib/prop-accounts/metrics';
 import { type Dollars, dollars, fraction } from '~/lib/prop-calculator';
+import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
 import {
     bankrollAttemptsAt,
     bankrollCohortRisk,

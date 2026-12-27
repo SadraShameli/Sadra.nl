@@ -3,7 +3,6 @@
 import { useTranslations } from 'next-intl';
 
 import type { PendingEmail } from '~/app/[locale]/(auth)/_components/pendingEmail';
-
 import { askAuth } from '~/lib/auth/askAuth';
 import { EmailLink } from '~/lib/auth/EmailLink';
 import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';

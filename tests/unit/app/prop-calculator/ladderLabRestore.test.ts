@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import {
     displayedLadderSlot,
@@ -44,8 +45,6 @@ import {
     type SimInputs,
 } from '~/lib/prop-calculator';
 import { findFirm } from '~/lib/prop-calculator/firms';
-
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 function apexPlan(): Plan {
     const plan = findFirm(FirmId.Apex)?.findPlan({

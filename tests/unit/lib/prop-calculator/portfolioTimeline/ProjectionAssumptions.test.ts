@@ -1,4 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import {
+    TEST_ASSUMPTIONS,
+    TEST_ASSUMPTIONS_TEXT,
+} from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 import {
     computedDayPolicy,
@@ -15,12 +20,6 @@ import {
     simulateBankrollTimeline,
     simulatePortfolioTimeline,
 } from '~/lib/prop-calculator/portfolioTimeline';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import {
-    TEST_ASSUMPTIONS,
-    TEST_ASSUMPTIONS_TEXT,
-} from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 function bankrollRun(overrides: Partial<BankrollTimelineInputs> = {}) {
     return simulateBankrollTimeline({

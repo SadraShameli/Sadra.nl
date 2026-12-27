@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
-
-import type { NextTradeRiskCheckResult } from '~/lib/prop-calculator/advisor/actions';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
+import {
+    dailyPlanCardOf,
+    payoutAdviceOf,
+} from '~tests/unit/lib/prop-calculator/fixtures/advisorCardFixtures';
 
 import {
     fundedTierOptions,
@@ -104,6 +110,7 @@ import {
     SizingStage,
     StartBasis,
 } from '~/lib/prop-calculator/advisor';
+import type { NextTradeRiskCheckResult } from '~/lib/prop-calculator/advisor/actions';
 import { RungPlacement } from '~/lib/prop-calculator/advisor/PlaceableMinimum';
 import {
     CreditBasis,
@@ -112,8 +119,8 @@ import {
     type RiskCandidateValuesResult,
     type TradeValueSwingResult,
     valueGap,
-    valueResult,
     type ValueResult,
+    valueResult,
     ValueResultKind,
     ValueUnavailableReason,
 } from '~/lib/prop-calculator/advisor/value';
@@ -133,15 +140,6 @@ import {
     liveTransferSentLiveText,
 } from '~/lib/prop-calculator/simulator';
 import { routes } from '~/lib/site/routes';
-
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
-import {
-    dailyPlanCardOf,
-    payoutAdviceOf,
-} from '~tests/unit/lib/prop-calculator/fixtures/advisorCardFixtures';
 
 const PAYOUT_STAKE_REQUEST_NOW_TRANSFER_TEXT =
     'Asking now also counts the chance that this payout moves you to live.';

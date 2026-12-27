@@ -1,6 +1,5 @@
 import 'server-only';
 import type { BetterAuthOptions } from 'better-auth';
-
 import { isAPIError } from 'better-auth/api';
 import { ZodError } from 'zod';
 

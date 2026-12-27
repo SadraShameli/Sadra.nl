@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { englishPart } from '~tests/stubs/accountsText';
 
 import { violationStatsOf } from '~/lib/prop-accounts/conduct';
 import {
@@ -6,8 +7,6 @@ import {
     usdCents,
     ViolationSource,
 } from '~/lib/prop-accounts/core';
-
-import { englishPart } from '~tests/stubs/accountsText';
 
 const ALPHA = 'account-alpha';
 const BRAVO = 'account-bravo';

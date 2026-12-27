@@ -2,6 +2,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 import {
     HubRecentTools,
@@ -14,8 +15,6 @@ import {
     ToolId,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
 import { routes } from '~/lib/site/routes';
-
-import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 const navigation = vi.hoisted(() => ({ pathname: '/' }));
 

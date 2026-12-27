@@ -1,14 +1,14 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     inputHint,
     kpiDescription,
     panelDescription,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/kpiDescriptions';
-
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 const COMPONENTS_ROOT = path.join(
     process.cwd(),

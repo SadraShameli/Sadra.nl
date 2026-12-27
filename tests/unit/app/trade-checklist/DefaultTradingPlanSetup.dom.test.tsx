@@ -6,9 +6,7 @@ import { DefaultTradingPlanSetup } from '~/app/[locale]/(dashboard)/profile/trad
 import { ActionRefusal, onRefusedLogin } from '~/lib/auth/refusedLogin';
 
 const actions = vi.hoisted(() => ({
-    createDefaultTradingPlan: vi.fn(
-        (): Promise<unknown> => Promise.resolve(),
-    ),
+    createDefaultTradingPlan: vi.fn((): Promise<unknown> => Promise.resolve()),
 }));
 
 vi.mock('~/lib/trading/actions', () => actions);

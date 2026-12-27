@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-
-import type { NavigationKey } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 import {
     ACCOUNTING_NAV_ENTRY,
@@ -13,6 +12,7 @@ import {
     navMenuForPath,
     NavMenuId,
 } from '~/app/[locale]/(app)/_components/navigation/siteNavigation';
+import type { NavigationKey } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import {
     ACCOUNTING_NAV,
     ACCOUNTING_TITLE_KEY,
@@ -27,8 +27,6 @@ import { TRADE_CHECKLIST_NAV } from '~/app/[locale]/(dashboard)/profile/trade-ch
 import { siteTools, ToolTicker } from '~/lib/site/content';
 import { HomeSectionId } from '~/lib/site/homeSections';
 import { routes, sameOriginRoute } from '~/lib/site/routes';
-
-import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 interface PathItem {
     readonly href: string;

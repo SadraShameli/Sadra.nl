@@ -7,10 +7,9 @@ import {
     it,
     vi,
 } from 'vitest';
+import { type FakeAnswer, FakeLettermint } from '~tests/stubs/fake-lettermint';
 
 import { askLettermint, Fault } from '~/server/email/lettermint';
-
-import { type FakeAnswer, FakeLettermint } from '~tests/stubs/fake-lettermint';
 
 const SECRET = 'reader@example.org';
 const BODY = JSON.stringify({

@@ -7,7 +7,6 @@ import {
 
 import type { AccountStage } from './AccountStage';
 import type { AccountStatus } from './AccountStatus';
-
 import {
     type AccountRow,
     AccountTracking,

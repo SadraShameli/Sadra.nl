@@ -1,4 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
+import {
+    createFakeDatabase,
+    writeTable,
+} from '~tests/unit/server/fakeDatabase';
 
 import { errorMessage } from '~/lib/errorMessage';
 import { errorTextIn } from '~/lib/i18n/errorTextIn';
@@ -6,8 +10,6 @@ import { Locale } from '~/lib/i18n/Locale';
 import { ruleCreateSchema } from '~/lib/schemas/accounting';
 import { accountingRouter } from '~/server/api/routers/accounting';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
-import { createFakeDatabase, writeTable } from '~tests/unit/server/fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {

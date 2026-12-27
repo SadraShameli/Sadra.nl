@@ -1,6 +1,10 @@
 import { act, type ComponentProps } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    basePath,
+    hasToolPage,
+} from '~tests/unit/app/prop-calculator/toolPageFiles';
 
 import {
     forgetCalculatorQuery,
@@ -17,8 +21,6 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
 import { ROLE } from '~/lib/auth/roles';
 import { routes } from '~/lib/site/routes';
-
-import { basePath, hasToolPage } from '~tests/unit/app/prop-calculator/toolPageFiles';
 
 vi.mock('next/link', () => ({
     default: ({

@@ -1,7 +1,9 @@
-import { parseArgs } from 'citty';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
+import { parseArgs } from 'citty';
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     adviceReportLines,
@@ -39,8 +41,6 @@ import {
     NO_PENDING_PAYOUT_COUNTS,
     type ReconstructedFundedOrEvalAccount,
 } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../../../..');
 

@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     PayoutPlannerMissingInput,
@@ -41,10 +44,6 @@ import {
     retainedCushionForStage,
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
-
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 const TODAY = '2026-12-24';
 const SNAPSHOT_ON = '2026-12-10';

@@ -1,5 +1,4 @@
 import type { LedgerId } from '~/lib/accounting/core/ids';
-
 import { Eur } from '~/lib/accounting/core/money';
 import {
     MutationKind,

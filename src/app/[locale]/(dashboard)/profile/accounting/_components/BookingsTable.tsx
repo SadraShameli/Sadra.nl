@@ -1,13 +1,9 @@
 'use client';
 
-import type { DateRange } from 'react-day-picker';
-
 import { Lock, ReceiptText } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { createContext, use, useMemo, useState } from 'react';
-
-import type { Booking, LedgerReference } from '~/lib/accounting/core/types';
-import type { EarlierPosting } from '~/lib/accounting/runs/postedEarlier';
+import type { DateRange } from 'react-day-picker';
 
 import {
     LedgerLoadNotice,
@@ -36,6 +32,8 @@ import {
 } from '~/components/ui/tooltip';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
 import { useOnLeave } from '~/components/useOnLeave';
+import type { Booking, LedgerReference } from '~/lib/accounting/core/types';
+import type { EarlierPosting } from '~/lib/accounting/runs/postedEarlier';
 import { useErrorText, useText } from '~/lib/i18n/useText';
 import { isIsoDateInRange } from '~/lib/localDate';
 
@@ -461,8 +459,7 @@ function LockedName({
     readonly reason: string | undefined;
 }) {
     const translateError = useErrorText();
-    if (reason === undefined)
-        return <bdi className="font-medium">{name}</bdi>;
+    if (reason === undefined) return <bdi className="font-medium">{name}</bdi>;
     const text = translateError(reason);
     const words = name.split(' ');
     return (

@@ -1,12 +1,4 @@
 import type { FirmId, PlanOptIns } from '~/lib/prop-calculator';
-import type {
-    PayoutStakeComparisonOutcome,
-    RiskCandidateValuesOutcome,
-    TradeValueSwingOutcome,
-    ValueOutcome,
-} from '~/lib/prop-calculator/advisor/value';
-import type { SimStart } from '~/lib/prop-calculator/simulator';
-
 import {
     AdviceSource,
     type DocumentedPolicySpec,
@@ -14,6 +6,13 @@ import {
     type EngineOptimumRunnerResult,
     enginePolicyKey,
 } from '~/lib/prop-calculator/advisor';
+import type {
+    PayoutStakeComparisonOutcome,
+    RiskCandidateValuesOutcome,
+    TradeValueSwingOutcome,
+    ValueOutcome,
+} from '~/lib/prop-calculator/advisor/value';
+import type { SimStart } from '~/lib/prop-calculator/simulator';
 import { stableJson } from '~/lib/stableJson';
 
 export enum AdvisorRequestOutcomeKind {

@@ -5,9 +5,6 @@ import { Download, Plus, Receipt, Scale, Wallet } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
-import type { TextContext } from '~/lib/i18n/Translator';
-import type { AccountsText } from '~/lib/prop-accounts/core';
-
 import { useTodayIsoDate } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
 import { ACCOUNT_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import {
@@ -55,6 +52,7 @@ import InfoPopover from '~/components/ui/info-popover';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useSession } from '~/lib/auth/useSession';
 import { Link } from '~/lib/i18n/navigation';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { localIsoDate } from '~/lib/localDate';
 import {
@@ -67,8 +65,8 @@ import {
     firmReconciliation,
     type FirmReconciliationEntry,
     paidPayoutCash,
-    payoutLag,
     type PayoutLag,
+    payoutLag,
     PayoutStatus,
     PortfolioLedger,
     reportedPayoutBasisLabel,
@@ -81,6 +79,7 @@ import {
     usdCents,
     usdCentsText,
 } from '~/lib/prop-accounts';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import {
     buildLedgerEntries,
     BYTE_ORDER_MARK,
@@ -1281,10 +1280,7 @@ function LedgerTotals({
 function NoteText({ note }: { readonly note: null | string }) {
     if (note === null || note === '') return <MissingValue />;
     return (
-        <span
-            className="whitespace-pre-line text-muted-foreground"
-            dir="auto"
-        >
+        <span className="whitespace-pre-line text-muted-foreground" dir="auto">
             {note}
         </span>
     );

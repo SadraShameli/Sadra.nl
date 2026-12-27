@@ -1,5 +1,6 @@
 import { globSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { expect, it } from 'vitest';
 
 const APP_ROOT = path.resolve(import.meta.dirname, '../../../../src/app');

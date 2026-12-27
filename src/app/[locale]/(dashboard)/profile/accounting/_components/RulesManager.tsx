@@ -8,8 +8,6 @@ import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 
-import type { LedgerReference } from '~/lib/accounting/core/types';
-
 import {
     LedgerLoadNotice,
     TaxCodeLoadNotice,
@@ -35,6 +33,7 @@ import { Dialog } from '~/components/ui/dialog';
 import { EmptyState, NoMatchesState } from '~/components/ui/empty-state';
 import { useOnLeave } from '~/components/useOnLeave';
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
+import type { LedgerReference } from '~/lib/accounting/core/types';
 import { CredentialRole } from '~/lib/accounting/credentials/index';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';

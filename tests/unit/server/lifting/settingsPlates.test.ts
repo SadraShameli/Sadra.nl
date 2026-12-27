@@ -1,9 +1,8 @@
 import { expect, it, vi } from 'vitest';
+import { createFakeDatabase } from '~tests/unit/server/fakeDatabase';
 
 import { liftingSettingsRouter } from '~/server/api/routers/lifting/settings';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
-import { createFakeDatabase } from '~tests/unit/server/fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {

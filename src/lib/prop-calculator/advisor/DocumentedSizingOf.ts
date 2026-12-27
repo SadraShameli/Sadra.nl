@@ -6,11 +6,8 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 
-import type { DocumentedSizing } from './DocumentedSizing';
-import type { ReconstructedFundedOrEvalAccount } from './ReconstructedAccount';
-import type { RulebookParameters } from './Rulebook';
-
 import { createDocumentedRule } from './createDocumentedRule';
+import type { DocumentedSizing } from './DocumentedSizing';
 import { fundedConsistencyCeiling } from './FundedConsistencyCeiling';
 import {
     type LiveTriggerCoverage,
@@ -20,6 +17,8 @@ import {
 } from './PayoutAdvice';
 import { NO_PERSONAL_CAPS, type PersonalCaps } from './PersonalCaps';
 import { advisorPlaceableMinimum } from './PlaceableMinimum';
+import type { ReconstructedFundedOrEvalAccount } from './ReconstructedAccount';
+import type { RulebookParameters } from './Rulebook';
 import { type RuleContext, ruleContextAt } from './RuleContext';
 import { SizingStage } from './SizingStage';
 

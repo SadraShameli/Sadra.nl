@@ -19,9 +19,8 @@ import {
 import { Skeleton } from '~/components/ui/skeleton';
 
 import type { ScenarioStores } from './ScenarioStores';
-import type { SavedScenarioRecord } from './urlState';
-
 import { scenarioQueryOf, type ScenarioTool } from './scenarioTool';
+import type { SavedScenarioRecord } from './urlState';
 
 interface SavedScenariosProperties {
     onLoad: (record: SavedScenarioRecord) => void;

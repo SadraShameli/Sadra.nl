@@ -1,15 +1,18 @@
 import { act, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withMessages } from '~tests/stubs/withMessages';
+import { typeInto } from '~tests/unit/components/formDialog';
+import {
+    appendTo,
+    pasteOver,
+    typeOver,
+} from '~tests/unit/components/numberTyping';
 
 import { CheckedField } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CheckedField';
 import { RuleNumberField } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/RuleNumberField';
 import { Locale } from '~/lib/i18n/Locale';
 import { TypedNumberShape } from '~/lib/i18n/typedNumber';
-
-import { withMessages } from '~tests/stubs/withMessages';
-import { typeInto } from '~tests/unit/components/formDialog';
-import { appendTo, pasteOver, typeOver } from '~tests/unit/components/numberTyping';
 
 const { Dutch, English } = Locale;
 

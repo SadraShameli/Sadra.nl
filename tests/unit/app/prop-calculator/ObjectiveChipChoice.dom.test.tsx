@@ -1,6 +1,8 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import {
     CalculatorProvider,
@@ -19,8 +21,6 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { RankingSurface } from '~/lib/prop-calculator/advisor/actions';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 import {
     chosenObjective,
     objectiveSelect,

@@ -1,5 +1,4 @@
 import type { ReactElement } from 'react';
-
 import { Heading, Hr, Text } from 'react-email';
 import { z } from 'zod';
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     copySplitRequest,
@@ -24,8 +25,6 @@ import {
     CopySplitFundedSource,
     DEFAULT_COPY_SPLIT_FUNDED,
 } from '~/lib/prop-calculator/advisor/policy';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const USER_FUNDED: CopySplitFundedSizing = {
     parameters: {

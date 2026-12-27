@@ -1,4 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { assessment } from '~tests/unit/app/trade-checklist/assessmentFixture';
+import {
+    assertInsertedForUser,
+    assertUserScopedWhere,
+    type FakeRow,
+    insertedColumnValues,
+    type IssuedQuery,
+    readTable,
+    TransactionStep,
+    transactionSteps,
+    writeTable,
+} from '~tests/unit/server/fakeDatabase';
 
 import { ActionRefusal } from '~/lib/auth/refusedLogin';
 import { Locale } from '~/lib/i18n/Locale';
@@ -22,19 +34,6 @@ import {
 import { dateKey } from '~/lib/trading/analytics';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 import { shownPlan } from '~/lib/trading/planText';
-
-import { assessment } from '~tests/unit/app/trade-checklist/assessmentFixture';
-import {
-    assertInsertedForUser,
-    assertUserScopedWhere,
-    type FakeRow,
-    insertedColumnValues,
-    type IssuedQuery,
-    readTable,
-    TransactionStep,
-    transactionSteps,
-    writeTable,
-} from '~tests/unit/server/fakeDatabase';
 
 const USER_ID = 'user-trading-actions';
 const PLAN_ID = '00000000-0000-4000-8000-000000000001';
@@ -80,7 +79,8 @@ vi.mock('~/lib/auth/server', () => ({
 }));
 
 vi.mock('~/server/db', async () => {
-    const { createFakeDatabase } = await import('~tests/unit/server/fakeDatabase');
+    const { createFakeDatabase } =
+        await import('~tests/unit/server/fakeDatabase');
     const tradingSchema = await import('~/server/db/schemas/trading');
     const { database, queries } = createFakeDatabase((query) =>
         fake.respond(query),

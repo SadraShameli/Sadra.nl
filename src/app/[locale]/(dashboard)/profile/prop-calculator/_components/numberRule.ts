@@ -1,14 +1,13 @@
-import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
-
 import { Locale } from '~/lib/i18n/Locale';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import {
     TypedNumberShape,
     withoutEnglishGrouping,
     writeTypedNumber,
 } from '~/lib/i18n/typedNumber';
 import {
-    dollars,
     type Dollars,
+    dollars,
     floorToWholeCents,
 } from '~/lib/prop-calculator';
 

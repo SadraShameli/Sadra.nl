@@ -2,9 +2,8 @@ import { initTRPC, TRPCError } from '@trpc/server';
 import superjson from 'superjson';
 import { z, ZodError } from 'zod';
 
-import type { Session } from '~/lib/auth/server';
-
 import { isAdminOrAbove, isRoot, resolveRole } from '~/lib/auth/roles';
+import type { Session } from '~/lib/auth/server';
 import { errorText, isErrorText } from '~/lib/i18n/ErrorText';
 import { errorTextIn } from '~/lib/i18n/errorTextIn';
 import { DEFAULT_LOCALE } from '~/lib/i18n/Locale';

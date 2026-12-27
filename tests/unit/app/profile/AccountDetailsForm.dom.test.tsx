@@ -2,15 +2,14 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withPageMessages } from '~tests/stubs/withMessages';
+import { typeInto } from '~tests/unit/components/formDialog';
+import { openLeavablePage } from '~tests/unit/components/leavablePage';
 
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
-
-import { withPageMessages } from '~tests/stubs/withMessages';
-import { typeInto } from '~tests/unit/components/formDialog';
-import { openLeavablePage } from '~tests/unit/components/leavablePage';
 
 const CURRENT = { email: 'member@example.test', name: 'Mia Member' };
 const PASSWORDS = {

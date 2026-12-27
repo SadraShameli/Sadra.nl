@@ -2,10 +2,9 @@ import { useTranslations } from 'next-intl';
 
 import { BlockableLink } from '~/components/NavigationBlocker';
 
-import type { NavEntry } from './siteNavigation';
-
 import { NAV_ENTRY_ICONS } from './navEntryIcons';
 import { ProjectSiteLink } from './ProjectSiteLink';
+import type { NavEntry } from './siteNavigation';
 
 export function NavMenuLinkRow({ entry }: { readonly entry: NavEntry }) {
     const t = useTranslations('navigation');

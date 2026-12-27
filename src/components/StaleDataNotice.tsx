@@ -1,9 +1,8 @@
 import { useTranslations } from 'next-intl';
 
-import type { MessageKey } from '~/lib/i18n/Translator';
-
 import { RetryFailedLoads } from '~/components/RetryFailedLoads';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
+import type { MessageKey } from '~/lib/i18n/Translator';
 
 export interface StaleCheckQuery {
     readonly data: unknown;

@@ -1,8 +1,10 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { TradeAssessmentRow, TradingPlanRow } from '~/lib/trading/types';
+import {
+    chooseRowAction,
+    confirmButton,
+} from '~tests/unit/components/rowActionsMenu';
 
 import { assessmentLabel } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/AssessmentBadges';
 import { ChecklistShell } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/ChecklistShell';
@@ -10,11 +12,8 @@ import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
+import type { TradeAssessmentRow, TradingPlanRow } from '~/lib/trading/types';
 
-import {
-    chooseRowAction,
-    confirmButton,
-} from '~tests/unit/components/rowActionsMenu';
 import { assessment, ASSESSMENT_ID } from './assessmentFixture';
 
 const actions = vi.hoisted(() => ({

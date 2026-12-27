@@ -3,8 +3,6 @@
 import { Check, X } from 'lucide-react';
 import { Fragment, type ReactNode, useState } from 'react';
 
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
-
 import {
     MENTAL_FLAGS,
     recommendationLabel,
@@ -38,6 +36,7 @@ import { readAssessmentText } from '~/lib/trading/AssessmentText';
 import { weightCategories } from '~/lib/trading/defaults';
 import { explainedResult } from '~/lib/trading/explainedResult';
 import { planDateTime } from '~/lib/trading/planTime';
+import type { StoredAssessment } from '~/lib/trading/storedAssessment';
 import { hasUnreadableDetails } from '~/lib/trading/storedAssessment';
 import { cn } from '~/lib/utilities';
 

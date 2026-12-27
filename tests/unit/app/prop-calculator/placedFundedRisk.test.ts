@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import {
@@ -12,15 +15,12 @@ import {
     partitionBySizing,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/simulationFailure';
 import {
-    placedFundedRisk as enginePlacedFundedRisk,
     INSTRUMENTS,
     InstrumentSymbol,
+    placedFundedRisk as enginePlacedFundedRisk,
     SIM_INPUTS_REFUSAL_PREFIX,
 } from '~/lib/prop-calculator';
 import { simInputsSizingIssue } from '~/lib/prop-calculator/simulator';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 const PLAN = defaultCalculatorState().plan;
 const COMPONENTS_ROOT = path.join(

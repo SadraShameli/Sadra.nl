@@ -1,9 +1,14 @@
-import type { ArgsDef } from 'citty';
-
-import { parseArgs } from 'citty';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
+import type { ArgsDef } from 'citty';
+import { parseArgs } from 'citty';
 import { describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import {
+    mffProLifetimeCapFixture,
+    WINNING_TRADER,
+} from '~tests/unit/lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
 
 import compare, {
     bankrollFiguresOf,
@@ -76,11 +81,6 @@ import {
 } from '~/lib/prop-calculator/economics';
 import { findFirm } from '~/lib/prop-calculator/firms';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import {
-    mffProLifetimeCapFixture,
-    WINNING_TRADER,
-} from '~tests/unit/lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
 import { capturedExitCode, resetExitCode } from './exitCode';
 import { acceptedFlags, flagsNamedButNotAccepted } from './helpFlags';
 

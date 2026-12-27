@@ -1,11 +1,4 @@
 import { describe, expect, it, vi } from 'vitest';
-
-import type { RoutineBlock } from '~/lib/lifting/types';
-
-import { errorText } from '~/lib/i18n/ErrorText';
-import { liftingWorkoutRouter } from '~/server/api/routers/lifting/workout';
-import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
 import {
     createFakeDatabase,
     type FakeRow,
@@ -16,6 +9,11 @@ import {
     transactionSteps,
     writeTable,
 } from '~tests/unit/server/fakeDatabase';
+
+import { errorText } from '~/lib/i18n/ErrorText';
+import type { RoutineBlock } from '~/lib/lifting/types';
+import { liftingWorkoutRouter } from '~/server/api/routers/lifting/workout';
+import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {

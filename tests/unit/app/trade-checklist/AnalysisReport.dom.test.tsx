@@ -1,18 +1,17 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { Recommendation, TradeAssessmentRow } from '~/lib/trading/types';
+import {
+    statStripLabels,
+    statStripValue,
+} from '~tests/unit/app/prop-calculator/statStripValue';
 
 import { AnalysisReport } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/AnalysisReport';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { outcomeTally } from '~/lib/trading/analytics';
 import { scoreAssessment } from '~/lib/trading/scoring';
+import type { Recommendation, TradeAssessmentRow } from '~/lib/trading/types';
 
-import {
-    statStripLabels,
-    statStripValue,
-} from '~tests/unit/app/prop-calculator/statStripValue';
 import { assessment } from './assessmentFixture';
 
 vi.mock('~/lib/trading/actions', () => ({

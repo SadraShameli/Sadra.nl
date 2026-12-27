@@ -5,8 +5,6 @@ import { admin } from 'better-auth/plugins/admin';
 import { vi } from 'vitest';
 import { z } from 'zod';
 
-import type { isWithinRateLimit } from '~/lib/observability/rate-limit';
-
 import { authEmailAndPasswordOptions } from '~/lib/auth/emailAndPasswordOptions';
 import { emailCodeSecurity } from '~/lib/auth/emailCodeOptions';
 import {
@@ -23,6 +21,7 @@ import { retireReplacedSession } from '~/lib/auth/sessionReplacement';
 import { authUserOptions } from '~/lib/auth/userOptions';
 import { Locale } from '~/lib/i18n/Locale';
 import { LOCALE_HEADER } from '~/lib/i18n/localeHeader';
+import type { isWithinRateLimit } from '~/lib/observability/rate-limit';
 import { routes } from '~/lib/site/routes';
 
 export const BASE_URL = 'https://sadra.nl';

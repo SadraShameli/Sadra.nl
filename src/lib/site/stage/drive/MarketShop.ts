@@ -18,7 +18,6 @@ import {
 import { metal } from '~/lib/site/stage/StageMaterials';
 
 import type { DriveMaterials } from './DriveMaterials';
-
 import { block, copies, solid } from './solids';
 
 const SIGN_WIDTH = 1024;

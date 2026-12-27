@@ -6,8 +6,8 @@ import {
     type Control,
     Controller,
     type ControllerRenderProps,
-    type FieldPathByValue,
     type FieldError as FormFieldError,
+    type FieldPathByValue,
 } from 'react-hook-form';
 
 import {

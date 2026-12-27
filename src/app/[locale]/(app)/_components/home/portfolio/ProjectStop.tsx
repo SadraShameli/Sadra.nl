@@ -4,15 +4,14 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { type CSSProperties, Fragment, useRef, useState } from 'react';
 
-import type { DriveTimeline } from '~/lib/site/drive/driveTimeline';
-import type { FeaturedPortfolioProject } from '~/lib/site/homepageContent';
-
 import { useTitleReveal } from '~/app/[locale]/(app)/_components/home/chapter/useTitleReveal';
 import { useLiveValue } from '~/app/[locale]/(app)/_components/home/useLiveValue';
 import { HomeSectionLink } from '~/app/[locale]/(app)/_components/navigation/HomeSectionLink';
 import { ProjectSiteLink } from '~/app/[locale]/(app)/_components/navigation/ProjectSiteLink';
 import { RevealWord } from '~/components/RevealWord';
+import type { DriveTimeline } from '~/lib/site/drive/driveTimeline';
 import { featuredProjectAnchor } from '~/lib/site/featuredProject';
+import type { FeaturedPortfolioProject } from '~/lib/site/homepageContent';
 import { LiveValue } from '~/lib/site/scroll/LiveValue';
 
 export function ProjectStop({

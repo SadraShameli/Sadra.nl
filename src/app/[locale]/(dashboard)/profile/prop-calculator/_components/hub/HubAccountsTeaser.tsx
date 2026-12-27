@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 import { lazy, Suspense } from 'react';
 
 import type { SetupChecklistCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio';
-
 import { latePart } from '~/components/latePart';
 import { ScopedMessages } from '~/components/ScopedMessages';
 import { StatusRow, StatusTone } from '~/components/StatusRow';

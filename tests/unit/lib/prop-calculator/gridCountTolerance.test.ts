@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import { GRID_COUNT_TOLERANCE } from '~/lib/prop-calculator/core';

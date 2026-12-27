@@ -1,18 +1,17 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { hasComputingIndicator } from '~tests/unit/app/prop-calculator/computingIndicator';
+import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
 
 import type { BankrollFields } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/useBankrollFields';
-import type * as UseToolsWorkerModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
-
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
+import type * as UseToolsWorkerModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
 import {
     ToolsRequestKind,
     type ToolsWorkerRequest,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
 
-import { hasComputingIndicator } from '~tests/unit/app/prop-calculator/computingIndicator';
-import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
 import { CardWithFields } from './CardWithFields';
 
 const harness = vi.hoisted(() => ({ requests: [] as unknown[] }));

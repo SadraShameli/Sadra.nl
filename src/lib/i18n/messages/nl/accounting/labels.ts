@@ -1,11 +1,10 @@
-import type { labelMessages } from '~/lib/i18n/messages/en/accounting/labels';
-import type { Translated } from '~/lib/i18n/messages/Translated';
-
 import { MutationKind } from '~/lib/accounting/core/MutationKind';
 import {
     LedgerCategory,
     VatCode,
 } from '~/lib/accounting/providers/eboekhouden/enums';
+import type { labelMessages } from '~/lib/i18n/messages/en/accounting/labels';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchLabelMessages: Translated<typeof labelMessages> = {
     accountingBackend: 'boekhoudpakket',

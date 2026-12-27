@@ -1,6 +1,15 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-
-import type { OverviewEngine } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
+import { NEXT_SLOT_TEXT } from '~tests/stubs/accountPagesText';
+import { ACCOUNTS_TEXT, englishPart } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    firmEngagement,
+    ledger,
+    transfer,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import {
     type DocumentedRunFigures,
@@ -13,6 +22,7 @@ import {
     type PayoutSizeOptimumFigures,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
 import { uniformSlotEngine } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/engineSlot';
+import type { OverviewEngine } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import {
     nextSlotModelOf,
     nextSlotRequestsOf,
@@ -51,18 +61,6 @@ import {
     SizingObjective,
 } from '~/lib/prop-calculator/advisor';
 import { LiveTransferContinuationKind } from '~/lib/prop-calculator/simulator';
-
-import { NEXT_SLOT_TEXT } from '~tests/stubs/accountPagesText';
-import { ACCOUNTS_TEXT, englishPart } from '~tests/stubs/accountsText';
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    firmEngagement,
-    ledger,
-    transfer,
-} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 type Answer = (request: OverviewRequest) => OverviewOutcome | undefined;
 

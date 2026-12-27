@@ -10,13 +10,7 @@ import {
     type SortingState,
     useTable,
 } from '@tanstack/react-table';
-import {
-    useEffect,
-    useEffectEvent,
-    useMemo,
-    useRef,
-    useState,
-} from 'react';
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 
 import { useIsPagePending } from '~/components/pagePending';
 import { Button } from '~/components/ui/button';

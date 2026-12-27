@@ -1,10 +1,7 @@
-import type { MailRules } from './mail-rules';
-
-import {
-    EMAIL_LINK_LIFETIME_SECONDS,
-    EmailLink,
-} from '~/lib/auth/EmailLink';
+import { EMAIL_LINK_LIFETIME_SECONDS, EmailLink } from '~/lib/auth/EmailLink';
 import { EmailKind } from '~/lib/email/EmailKind';
+
+import type { MailRules } from './mail-rules';
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;

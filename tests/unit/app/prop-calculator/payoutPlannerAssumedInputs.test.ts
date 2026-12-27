@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     type PayoutPlannerAccountInput,
@@ -34,9 +36,6 @@ import {
     payoutInputsRead,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 const AS_OF = '2026-12-24';
 const CUSHION = 2000;

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     CalculatorActionType,
@@ -19,8 +20,6 @@ import {
     withFundedResetTaken,
 } from '~/lib/prop-calculator';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
-
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 function alpha() {
     const firm = ALL_FIRMS.find(

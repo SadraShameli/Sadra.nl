@@ -1,7 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 
 import type { TitleTag } from '~/components/ui/title-tag';
-
 import { cn } from '~/lib/utilities';
 
 export function ToolSectionHeading({

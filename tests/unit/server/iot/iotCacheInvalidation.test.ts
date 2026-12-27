@@ -1,9 +1,8 @@
 import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { ContextType } from '~/server/api/trpc';
-
 import { POST as postReadingRoute } from '~/app/(app)/api/reading/route';
+import type { ContextType } from '~/server/api/trpc';
 import { IotCacheTag } from '~/server/iot/iotCache';
 import { readPublicLocations } from '~/server/iot/IotPublicReads';
 

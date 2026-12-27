@@ -1,6 +1,10 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    chooseRowAction,
+    confirmButton,
+} from '~tests/unit/components/rowActionsMenu';
 
 import { TradingPlanTab } from '~/app/[locale]/(dashboard)/profile/_components/TradingPlanTab';
 import { AnalysisReport } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/AnalysisReport';
@@ -14,10 +18,6 @@ import { textIn } from '~/lib/i18n/textIn';
 import { outcomeTally } from '~/lib/trading/analytics';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 
-import {
-    chooseRowAction,
-    confirmButton,
-} from '~tests/unit/components/rowActionsMenu';
 import { assessment } from './assessmentFixture';
 
 const toasts = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn() }));

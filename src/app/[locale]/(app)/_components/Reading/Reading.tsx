@@ -1,13 +1,10 @@
 'use client';
 
-import type { DateRange } from 'react-day-picker';
-
 import { keepPreviousData, skipToken, useQuery } from '@tanstack/react-query';
 import { AreaChart as ChartIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { lazy, Suspense, useMemo, useRef, useState } from 'react';
-
-import type { location } from '~/server/db/schemas/iot';
+import type { DateRange } from 'react-day-picker';
 
 import { ListLimitNote } from '~/components/ListLimitNote';
 import { LoadNotice } from '~/components/LoadedContent';
@@ -33,6 +30,7 @@ import {
 } from '~/lib/schemas/sensor';
 import { useSensorText } from '~/lib/sensors/useSensorText';
 import { cn } from '~/lib/utilities';
+import type { location } from '~/server/db/schemas/iot';
 import { useTRPC } from '~/trpc/react';
 
 import {

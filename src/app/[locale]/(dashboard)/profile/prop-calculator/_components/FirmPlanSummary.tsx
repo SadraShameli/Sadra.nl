@@ -1,10 +1,9 @@
 'use client';
 
-import type { Plan, TradingFirm } from '~/lib/prop-calculator';
-
 import { RulesUrlParameter } from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/rules/RulesUrlParameter';
 import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
+import type { Plan, TradingFirm } from '~/lib/prop-calculator';
 import { routes } from '~/lib/site/routes';
 
 import { describeFirstPayoutGate } from './firstPayoutGate';

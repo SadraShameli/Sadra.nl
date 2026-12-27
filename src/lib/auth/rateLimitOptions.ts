@@ -1,10 +1,8 @@
 import type { BetterAuthOptions, BetterAuthPlugin } from 'better-auth';
-
 import { APIError, createAuthMiddleware, getIP } from 'better-auth/api';
 
-import type { isWithinRateLimit } from '~/lib/observability/rate-limit';
-
 import { hashOf } from '~/lib/crypto/hashOf';
+import type { isWithinRateLimit } from '~/lib/observability/rate-limit';
 import { retryOnPoolConnectionTimeout } from '~/server/db/retryOnPoolConnectionTimeout';
 
 const SESSION_PATH = '/get-session';

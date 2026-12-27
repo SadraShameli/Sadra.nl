@@ -1,6 +1,5 @@
-import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
-
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import {
     roundCents,
     usdCents,

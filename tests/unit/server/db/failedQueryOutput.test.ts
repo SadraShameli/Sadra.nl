@@ -1,12 +1,11 @@
-import type pg from 'pg';
-import type pino from 'pino';
+import { Writable } from 'node:stream';
+import { format } from 'node:util';
 
 import { flush, getCurrentScope } from '@sentry/nextjs';
 import { makeSignature } from 'better-auth/crypto';
-import { Writable } from 'node:stream';
-import { format } from 'node:util';
+import type pg from 'pg';
+import type pino from 'pino';
 import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest';
-
 import { ReportReceiver } from '~tests/stubs/ReportReceiver';
 
 const state = vi.hoisted(() => ({

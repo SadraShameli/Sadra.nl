@@ -2,20 +2,19 @@ import { z } from 'zod';
 
 import type { AccountState } from '~/lib/prop-calculator/core/AccountState';
 import type { InstrumentSymbol } from '~/lib/prop-calculator/core/Instruments';
-import type { LivePlan } from '~/lib/prop-calculator/core/LivePlan';
-import type { Plan } from '~/lib/prop-calculator/core/Plan';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import {
-    dollars,
     type Dollars,
+    dollars,
     fraction,
     type Fraction0to1,
 } from '~/lib/prop-calculator/core/lib/units';
+import type { LivePlan } from '~/lib/prop-calculator/core/LivePlan';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
 import {
     type PositionSizingConfig,
     resolvePositionSizing,
 } from '~/lib/prop-calculator/core/PositionSizing';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     isLiveModelApproximation,
     LiveApplicabilityKind,

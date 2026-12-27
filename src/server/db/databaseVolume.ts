@@ -1,7 +1,7 @@
-import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
+import { stat } from 'node:fs/promises';
 
 import { sql } from 'drizzle-orm';
-import { stat } from 'node:fs/promises';
+import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 
 const FOLDER_IN_DATABASE = '/var/lib/postgresql';
 const NANOSECONDS = 1_000_000_000n;

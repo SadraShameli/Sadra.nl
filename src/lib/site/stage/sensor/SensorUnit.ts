@@ -26,8 +26,6 @@ import { circlePath, extrude } from '~/lib/site/stage/StageGeometry';
 import { metal } from '~/lib/site/stage/StageMaterials';
 import { ColorMode } from '~/lib/theme';
 
-import type { SensorDisplay } from './SensorDisplay';
-
 import { block } from './Block';
 import { createDevBoard } from './DevBoard';
 import { createOledModule, OLED_VIEW } from './OledModule';
@@ -36,6 +34,7 @@ import {
     PANEL_HOLE_RADIUS,
     panelNutGeometry,
 } from './PanelButton';
+import type { SensorDisplay } from './SensorDisplay';
 import { SensorMaterials } from './SensorMaterials';
 import { createClimateSensor, createMicrophone } from './SensorModules';
 import { Silkscreen } from './Silkscreen';

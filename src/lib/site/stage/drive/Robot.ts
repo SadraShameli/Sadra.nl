@@ -13,7 +13,6 @@ import { MovingPart } from '~/lib/site/stage/MovingPart';
 import { extrude, lathe } from '~/lib/site/stage/StageGeometry';
 
 import type { DriveMaterials } from './DriveMaterials';
-
 import { block, solid } from './solids';
 
 const SPOKES = 12;

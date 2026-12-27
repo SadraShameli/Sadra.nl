@@ -1,4 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { freshFundedCycle } from '~tests/unit/lib/prop-calculator/dayRunOptions';
 
 import {
     contractLimitAt,
@@ -38,8 +39,6 @@ import {
     runDay,
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
-
-import { freshFundedCycle } from '~tests/unit/lib/prop-calculator/dayRunOptions';
 
 const CROSSING: TierProfitContext = {
     peakDayCloseProfit: 3100,

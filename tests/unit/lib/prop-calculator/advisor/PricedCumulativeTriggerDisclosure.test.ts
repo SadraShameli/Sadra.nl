@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     CumulativeAmountTrigger,
@@ -33,8 +34,6 @@ import {
     valueAtState,
     ValueResultKind,
 } from '~/lib/prop-calculator/advisor/value';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const VERIFIED_LIMIT = 100_000;
 

@@ -1,11 +1,11 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import TradingInputs from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/TradingInputs';
 import { InstrumentSymbol } from '~/lib/prop-calculator';
 
-import { typeInto } from '~tests/unit/components/formDialog';
 import { infoText } from './infoPopover';
 import { tradingInputsProperties } from './tradingInputsFixture';
 

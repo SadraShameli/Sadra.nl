@@ -1,14 +1,8 @@
-import type { AppRoute } from '~/lib/i18n/AppRoute';
-import type { AccountsText } from '~/lib/prop-accounts/core';
-import type {
-    RulebookParameters,
-    SampleThresholds,
-} from '~/lib/prop-calculator/advisor';
-
 import {
     AccountTab,
     accountTabRoute,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/accountTabs';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import {
     type AccountAlert,
     type AlertCopyGroupRow,
@@ -41,11 +35,15 @@ import {
     realizedLossRisk,
     TO_FIRST_PAYOUT_FALLBACK_DAYS,
 } from '~/lib/prop-accounts/bankroll';
+import type { AccountsText } from '~/lib/prop-accounts/core';
+import type {
+    RulebookParameters,
+    SampleThresholds,
+} from '~/lib/prop-calculator/advisor';
 import { routes } from '~/lib/site/routes';
 
-import type { OverviewText } from './OverviewText';
-
 import { overviewSectionHref, OverviewSectionId } from './overviewSections';
+import type { OverviewText } from './OverviewText';
 import {
     alertInputsOf,
     availableCentsOf,

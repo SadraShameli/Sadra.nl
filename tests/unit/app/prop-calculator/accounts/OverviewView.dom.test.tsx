@@ -1,8 +1,11 @@
 import { act, type ReactNode, StrictMode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { AccountListAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
+import {
+    infoText,
+    withInfoTexts,
+} from '~tests/unit/app/prop-calculator/infoPopover';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 import { ComputationCache } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/computationCache';
 import { ComputationId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationId';
@@ -18,6 +21,7 @@ import {
     overviewRequestsKey,
     ValueChainStepOutcomeKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
+import type { AccountListAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import {
     overviewSectionHref,
     OverviewSectionId,
@@ -62,8 +66,6 @@ import {
 } from '~/lib/schemas/propAccountOutputs';
 import { routes } from '~/lib/site/routes';
 
-import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
-import { infoText, withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 import { calculationNotesText } from './calculationNotes';
 import { openOverviewTab, overviewNavigation } from './overviewTabs';
 
@@ -107,10 +109,7 @@ const harness = vi.hoisted(() => {
     };
 });
 
-vi.mock(
-    '~/components/PendingPage',
-    () => import('~tests/stubs/pendingPage'),
-);
+vi.mock('~/components/PendingPage', () => import('~tests/stubs/pendingPage'));
 
 vi.mock('next/cache', async (importOriginal) => {
     const stubs = await import('~tests/unit/app/nextRequestStubs');

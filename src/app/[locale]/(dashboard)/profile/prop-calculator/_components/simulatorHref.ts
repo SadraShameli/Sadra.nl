@@ -1,8 +1,7 @@
 import { type PathWithQuery, routes } from '~/lib/site/routes';
 
-import type { CalculatorState } from './types';
-
 import { pageEncodeOptions } from './calculatorUrlSync';
+import type { CalculatorState } from './types';
 import { encodeState, type EncodeStateOptions } from './urlState';
 
 export function simulatorHref(

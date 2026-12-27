@@ -6,11 +6,10 @@ import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
-import type { CvLanguageOption } from '~/lib/resume';
-
 import { useEndVisit } from '~/components/FreshVisit';
 import { useBlockNavigationWhile } from '~/components/NavigationBlocker';
 import { useRouter } from '~/lib/i18n/navigation';
+import type { CvLanguageOption } from '~/lib/resume';
 import { schemaResolver } from '~/lib/schemaResolver';
 import { type CvInput, cvInputSchema } from '~/lib/schemas/resume';
 import { routes } from '~/lib/site/routes';

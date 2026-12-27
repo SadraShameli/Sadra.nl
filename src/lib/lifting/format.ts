@@ -1,5 +1,4 @@
 import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
-
 import {
     type MeasurementUnit,
     UNIT_LENGTH_VALUES,

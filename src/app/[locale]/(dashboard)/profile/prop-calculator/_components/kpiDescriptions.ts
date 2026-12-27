@@ -1,5 +1,4 @@
 import type { MessageKey } from '~/lib/i18n/Translator';
-
 import { TRADING_DAYS_PER_MONTH } from '~/lib/prop-calculator';
 
 import type { ToolPagesText } from './ToolPagesText';

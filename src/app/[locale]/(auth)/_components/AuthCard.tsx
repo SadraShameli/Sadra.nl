@@ -1,9 +1,8 @@
 import { useTranslations } from 'next-intl';
 import { type ReactNode, ViewTransition } from 'react';
 
-import type { Messages } from '~/lib/i18n/messages';
-
 import { ObjectCard, ObjectCardSize } from '~/components/ObjectCard';
+import type { Messages } from '~/lib/i18n/messages';
 
 enum AuthTransition {
     Card = 'auth-card',

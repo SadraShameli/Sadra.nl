@@ -1,5 +1,4 @@
 import { describe, expect, it, vi } from 'vitest';
-
 import { trpcDoubleQuery, trpcDoubleReact } from '~tests/stubs/trpcDouble';
 
 const MISSING_PROVIDER =

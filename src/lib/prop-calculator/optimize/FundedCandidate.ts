@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import {
     type DayStopRule,
     formatWholeCentDollars,
@@ -15,6 +13,7 @@ import {
     type PositionSizingConfig,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     type SimInputs,
     simInputsSizingIssue,

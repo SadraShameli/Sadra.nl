@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
+import { currentSubnavLabels, subnavPages } from '~tests/unit/app/subnavPages';
 
 import { LIFTING_NAV } from '~/app/[locale]/(dashboard)/profile/lifting/_components/liftingNav';
 import { compareText } from '~/lib/prop-accounts';
 import { routes } from '~/lib/site/routes';
-
-import { navigationLabel } from '~tests/unit/app/navigationLabel';
-import { currentSubnavLabels, subnavPages } from '~tests/unit/app/subnavPages';
 
 const { lifting } = routes;
 

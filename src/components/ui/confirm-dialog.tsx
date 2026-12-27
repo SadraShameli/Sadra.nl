@@ -1,8 +1,7 @@
 'use client';
 
-import type { MouseEvent, ReactNode } from 'react';
-
 import { useTranslations } from 'next-intl';
+import type { MouseEvent, ReactNode } from 'react';
 
 import {
     AlertDialog,

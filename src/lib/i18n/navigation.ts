@@ -1,10 +1,8 @@
 import type { Route } from 'next';
-
 import { redirect as nextRedirect } from 'next/navigation';
 
 import type { AppRoute } from './AppRoute';
 import type { Locale } from './Locale';
-
 import { localizedPath } from './localePath';
 
 export { Link, type LinkProperties } from './Link';

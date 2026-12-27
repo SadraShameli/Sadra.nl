@@ -1,9 +1,9 @@
 import { act, type ReactNode, type Ref, Suspense } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withPageMessages } from '~tests/stubs/withMessages';
 
 import type { DashboardUser } from '~/app/[locale]/(dashboard)/_components/DashboardUser';
-
 import { SessionWatch } from '~/app/[locale]/(dashboard)/_components/SessionWatch';
 import {
     NavigationBlockerProvider,
@@ -13,8 +13,6 @@ import { ActionRefusal, answerOf } from '~/lib/auth/refusedLogin';
 import { ROLE } from '~/lib/auth/roles';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
-
-import { withPageMessages } from '~tests/stubs/withMessages';
 
 const { getSession } = vi.hoisted(() => ({ getSession: vi.fn() }));
 

@@ -1,14 +1,10 @@
 import { z } from 'zod';
 
-import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import type { AppRoute } from '~/lib/i18n/AppRoute';
-import type { AccountsText } from '~/lib/prop-accounts/core';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import {
     payoutBlockReasonText,
     payoutWaitText,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutTexts';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
 import {
     type AccountFromStateFigures,
     type DocumentedRunFigures,
@@ -46,6 +42,7 @@ import {
     periodTerminated,
     sentenceOf,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import {
     AccountEventKind,
     type AccountExposure,
@@ -69,8 +66,8 @@ import {
     type CostAnalytics,
     costAnalytics,
     createAlertContext,
-    type CushionBoardRow as CushionBoardEntry,
     cushionBoardOf,
+    type CushionBoardRow as CushionBoardEntry,
     dayLossBasisNotes,
     dayLossBreakdown,
     dayLossShareOfContext,
@@ -150,8 +147,8 @@ import {
     PayoutStatus,
     payoutTiming,
     type PlanAttemptEconomics,
-    planCapUsage,
     type PlanCapUsage,
+    planCapUsage,
     type PlanGroup,
     PlanOptIn,
     planOptInField,
@@ -208,6 +205,7 @@ import {
     type ViolationStats,
     violationStatsOf,
 } from '~/lib/prop-accounts/conduct';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import {
     CENTS_PER_DOLLAR,
     CumulativeAmountTrigger,
@@ -252,6 +250,7 @@ import {
     fundedValueToAttemptCostLabel,
     independentBatches,
 } from '~/lib/prop-calculator/economics';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import { payoutDebitDayOf } from '~/lib/prop-calculator/firms';
 import {
     type PortfolioTimelineResult,
@@ -266,8 +265,6 @@ import {
     type UncertainValue,
 } from '~/lib/prop-calculator/stats';
 import { MAX_EVENT_LIST_YEARS } from '~/lib/schemas/propAccounts';
-
-import type { OverviewText } from './OverviewText';
 
 import {
     type AccountFromStateView,
@@ -287,6 +284,7 @@ import {
     staleSnapshotNotesOf,
 } from './hubPortfolio';
 import { NO_OVERVIEW_ENGINE } from './overviewEngine';
+import type { OverviewText } from './OverviewText';
 import {
     type PayoutTimingCardModel,
     payoutTimingCardOf,
@@ -2835,10 +2833,7 @@ function costCard(
     };
 }
 
-function costCardDisclosures(
-    text: OverviewText,
-    engine: EngineView,
-): string[] {
+function costCardDisclosures(text: OverviewText, engine: EngineView): string[] {
     const ready = readyDocumentedFigures(engine);
     return [
         text.t('attempts.endedNote'),
@@ -5017,13 +5012,7 @@ function ledgerCards(
             snapshots,
         ),
         notices: ledgerNotices(text, ledger, today, unreadableTagAccounts),
-        outcomes: outcomesCard(
-            text,
-            ledger,
-            names,
-            sampleThresholds,
-            engine,
-        ),
+        outcomes: outcomesCard(text, ledger, names, sampleThresholds, engine),
         payoutSizes: payoutSizesCard(
             text,
             accountsText,
@@ -7462,14 +7451,8 @@ function repeatabilityStatsRow(
               shareAtOrAboveTarget:
                   shareAtOrAboveTarget === null
                       ? null
-                      : formatShareOfMonths(
-                            text,
-                            shareAtOrAboveTarget,
-                        ),
-              sharePositive: formatShareOfMonths(
-                  text,
-                  stats.sharePositive,
-              ),
+                      : formatShareOfMonths(text, shareAtOrAboveTarget),
+              sharePositive: formatShareOfMonths(text, stats.sharePositive),
               standardDeviation:
                   stats.count < MIN_MONTHS_FOR_DEVIATION
                       ? text.format.notApplicable

@@ -1,5 +1,6 @@
 import { parseArgs } from 'citty';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { englishOf, inEnglish } from '~tests/stubs/engineText';
 
 import { TradingInputs } from '~/cli/commands/prop/shared';
 import { simArguments, simHeaderLines } from '~/cli/commands/prop/sim/command';
@@ -38,7 +39,6 @@ import {
     TradeTotals,
 } from '~/lib/prop-calculator/simulator/PhaseStats';
 
-import { englishOf, inEnglish } from '~tests/stubs/engineText';
 import { scriptedRng } from './scriptedRng';
 
 const MNQ_CONTRACT_RISK = 20;

@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { choosePlan } from '~tests/stubs/planChoice';
 
 import { AccountDetailView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/AccountDetailView';
 import {
@@ -18,8 +19,6 @@ import {
     type TradingFirm,
 } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
-
-import { choosePlan } from '~tests/stubs/planChoice';
 
 interface FakeQuery {
     data: unknown;
@@ -97,15 +96,9 @@ const harness = vi.hoisted(() => {
     };
 });
 
-vi.mock(
-    '~/components/PageTabs',
-    () => import('~tests/stubs/openPageTabs'),
-);
+vi.mock('~/components/PageTabs', () => import('~tests/stubs/openPageTabs'));
 
-vi.mock(
-    '~/components/PendingPage',
-    () => import('~tests/stubs/pendingPage'),
-);
+vi.mock('~/components/PendingPage', () => import('~tests/stubs/pendingPage'));
 
 vi.mock('next/navigation', () => ({
     usePathname: () => '/profile/prop-calculator/accounts',

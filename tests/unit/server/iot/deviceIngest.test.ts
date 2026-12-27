@@ -1,15 +1,5 @@
 import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { GET as getDevicesRoute } from '~/app/(app)/api/device/route';
-import { POST as postReadingRoute } from '~/app/(app)/api/reading/route';
-import { POST as postRecordingRoute } from '~/app/(app)/api/recording/[id]/route';
-import { MAX_RECORDING_BYTES } from '~/lib/schemas/api';
-import { deviceRouter } from '~/server/api/routers/iot/device';
-import { readingRouter } from '~/server/api/routers/iot/reading';
-import { recordingsRouter } from '~/server/api/routers/iot/recording';
-import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
 import {
     createFakeDatabase,
     FakeDatabaseError,
@@ -19,6 +9,15 @@ import {
     readTable,
     writeTable,
 } from '~tests/unit/server/fakeDatabase';
+
+import { GET as getDevicesRoute } from '~/app/(app)/api/device/route';
+import { POST as postReadingRoute } from '~/app/(app)/api/reading/route';
+import { POST as postRecordingRoute } from '~/app/(app)/api/recording/[id]/route';
+import { MAX_RECORDING_BYTES } from '~/lib/schemas/api';
+import { deviceRouter } from '~/server/api/routers/iot/device';
+import { readingRouter } from '~/server/api/routers/iot/reading';
+import { recordingsRouter } from '~/server/api/routers/iot/recording';
+import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
 const warn = vi.hoisted(() => vi.fn());
 

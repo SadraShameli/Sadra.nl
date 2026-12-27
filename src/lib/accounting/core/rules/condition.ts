@@ -1,12 +1,11 @@
+import { IsoDate } from '~/lib/accounting/core/date';
+import { toCents } from '~/lib/accounting/core/money';
 import type {
     BookingDirection,
     CurrencyCode,
     ISODate,
     RawTransaction,
 } from '~/lib/accounting/core/types';
-
-import { IsoDate } from '~/lib/accounting/core/date';
-import { toCents } from '~/lib/accounting/core/money';
 
 export interface RuleCondition {
     isSatisfiedBy(tx: RawTransaction): boolean;

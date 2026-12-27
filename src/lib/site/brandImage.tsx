@@ -1,8 +1,9 @@
 import 'server-only';
-import { cacheLife } from 'next/cache';
-import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+
+import { cacheLife } from 'next/cache';
+import { ImageResponse } from 'next/og';
 
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';

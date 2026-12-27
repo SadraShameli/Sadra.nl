@@ -1,8 +1,9 @@
-import type { ArgsDef } from 'citty';
-
-import { parseArgs, renderUsage, runCommand } from 'citty';
 import { stripVTControlCharacters } from 'node:util';
+
+import type { ArgsDef } from 'citty';
+import { parseArgs, renderUsage, runCommand } from 'citty';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { findFlagFault } from '~/cli/base/flag-fault';
 import propGroup from '~/cli/commands/prop/group';
@@ -26,8 +27,8 @@ import {
     planArguments,
     planResolver,
     singlePathGranularityArgument,
-    tradingArguments,
     type TradingArguments,
+    tradingArguments,
 } from '~/cli/commands/prop/shared';
 import {
     unpricedTriggerLine,
@@ -60,7 +61,6 @@ import { SizingObjective } from '~/lib/prop-calculator/advisor';
 import { ApexTraderFunding } from '~/lib/prop-calculator/firms/apex/ApexTraderFunding';
 import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { capturedExitCode, resetExitCode } from './exitCode';
 import { flagsNamedButNotAccepted } from './helpFlags';
 

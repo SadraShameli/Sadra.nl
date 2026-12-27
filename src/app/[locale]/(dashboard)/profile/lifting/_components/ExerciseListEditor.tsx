@@ -17,8 +17,8 @@ import { useText } from '~/lib/i18n/useText';
 import {
     type ExerciseDraft,
     ExerciseField,
-    exerciseProblems,
     type ExerciseProblems,
+    exerciseProblems,
 } from '~/lib/lifting/programs/ProgramDraft';
 
 import { AddExerciseSheet } from './log/AddExerciseSheet';

@@ -1,10 +1,23 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
 
-import type { OverviewAlerts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
+import { describe, expect, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { OVERVIEW_TEXT } from '~tests/stubs/overviewText';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    payout,
+    type PlanEntry,
+    purchased,
+    transfer,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import { accountAlerts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/accountAlerts';
+import type { OverviewAlerts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import {
     type OverviewAccountRow,
     OverviewSectionStatus,
@@ -34,20 +47,6 @@ import {
     DEFAULT_RULEBOOK,
     type RulebookParameters,
 } from '~/lib/prop-calculator/advisor';
-
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { OVERVIEW_TEXT } from '~tests/stubs/overviewText';
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    payout,
-    type PlanEntry,
-    purchased,
-    transfer,
-} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 const TODAY = '2026-09-26';
 

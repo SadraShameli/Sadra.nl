@@ -49,8 +49,6 @@ import {
     type SimInputs,
 } from '~/lib/prop-calculator';
 
-import type { ToolsText } from './ToolsText';
-
 import { useCalculatorActions, useLabSlots } from './CalculatorProvider';
 import { PlotPlaceholder } from './charts/PlotPlaceholder';
 import { CheckedField } from './CheckedField';
@@ -94,6 +92,7 @@ import { describeUnscorableLadderRun } from './ladderUnscorable';
 import { ladderRungPlacements } from './objectiveRanking';
 import { RUNG_SIZING_OPTIONS } from './rungSizingLabels';
 import { shownMargin } from './shownMargin';
+import type { ToolsText } from './ToolsText';
 import { useLadderSearch } from './useLadderSearch';
 import { ValueOrMissing } from './ValueOrMissing';
 

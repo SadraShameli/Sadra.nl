@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 import type { RouteSubnavItem } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
-
 import { subnavHref } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import { withPageStateBlobsOnly } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/pageQuery';
 import {
@@ -16,7 +16,6 @@ import {
     toolNavPage,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolNavItems';
 
-import { navigationLabel } from '~tests/unit/app/navigationLabel';
 import { hasToolPage } from './toolPageFiles';
 
 const QUERY = 'firm=apex&lab=LAB&pf=PF';

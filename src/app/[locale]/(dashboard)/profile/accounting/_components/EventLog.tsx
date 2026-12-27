@@ -9,9 +9,8 @@ import {
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef } from 'react';
 
-import type { LogLevel } from '~/lib/accounting/runner-types';
-
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
+import type { LogLevel } from '~/lib/accounting/runner-types';
 import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
 

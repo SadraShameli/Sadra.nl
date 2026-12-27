@@ -8,14 +8,13 @@ import {
     type RungSizing,
 } from '~/lib/prop-calculator';
 
-import type { ToolsText } from './ToolsText';
-
 import {
     LadderRunPhase,
     type LadderSearchInputs,
     type LadderSearchState,
 } from './ladderSearchTypes';
 import { simInputsCacheKey, SimInputsKeyField } from './simInputsCacheKey';
+import type { ToolsText } from './ToolsText';
 
 export enum LadderSlotEvent {
     Cancelled = 'cancelled',

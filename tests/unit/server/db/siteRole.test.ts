@@ -1,4 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import {
+    createFakeDatabase,
+    TransactionStep,
+    transactionSteps,
+} from '~tests/unit/server/fakeDatabase';
 
 import {
     grantSiteRole,
@@ -6,12 +11,6 @@ import {
     SITE_ROLE,
     siteRolePassword,
 } from '~/server/db/siteRole';
-
-import {
-    createFakeDatabase,
-    TransactionStep,
-    transactionSteps,
-} from '~tests/unit/server/fakeDatabase';
 
 const PASSWORD = 'a1'.repeat(16);
 const ROLE_QUERY = 'select 1 from pg_roles';

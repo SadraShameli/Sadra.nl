@@ -1,7 +1,6 @@
 import { z } from 'zod';
 
 import type { PlanOptIns } from '~/lib/prop-calculator';
-
 import {
     type RulebookParameters,
     rulebookSchema,

@@ -2,13 +2,11 @@ import { hoursToMilliseconds, minutesToMilliseconds } from 'date-fns';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { LightAssessment } from '~/lib/trading/analytics';
+import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
 
 import { CalendarView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/CalendarView';
 import { coverPage, uncoverPage } from '~/lib/auth/pageCover';
-
-import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
+import type { LightAssessment } from '~/lib/trading/analytics';
 
 const TODAY = '2026-12-24';
 

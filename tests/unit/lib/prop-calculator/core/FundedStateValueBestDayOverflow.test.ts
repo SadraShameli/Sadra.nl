@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 import { ALL_FIRMS } from '~/lib/prop-calculator';
 import { dollars, FirmId, type Plan } from '~/lib/prop-calculator/core';
@@ -6,8 +7,6 @@ import {
     computeFundedStateValue,
     warmFirmsRegistryCache,
 } from '~/lib/prop-calculator/core/FundedStateValue';
-
-import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 const COARSE_GRID_TAIL_OFF = {
     actionStepMultiple: 0.5,

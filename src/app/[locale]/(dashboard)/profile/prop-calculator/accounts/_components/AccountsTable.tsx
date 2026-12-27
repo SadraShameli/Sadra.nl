@@ -11,8 +11,6 @@ import {
 } from 'lucide-react';
 import { Fragment, useMemo, useState } from 'react';
 
-import type { AccountsText } from '~/lib/prop-accounts/core';
-
 import { StatusBadge } from '~/components/dashboard';
 import { IntentLink } from '~/components/IntentLink';
 import { MissingValue } from '~/components/MissingValue';
@@ -57,13 +55,12 @@ import {
     isEndedAccountRow,
     usdCentsText,
 } from '~/lib/prop-accounts';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import { routes } from '~/lib/site/routes';
 import { parseEnum } from '~/lib/utilities';
 import { useTRPC } from '~/trpc/react';
 
 import type { AccountDetailText } from './AccountDetailText';
-import type { AccountValueColumns } from './accountValueColumns';
-
 import {
     ACCOUNT_LIST_INPUT,
     accountFirmLabel,
@@ -84,6 +81,7 @@ import {
     NextActionFigure,
     NextPayoutFigure,
 } from './AccountValueCells';
+import type { AccountValueColumns } from './accountValueColumns';
 import {
     firmKeyOfOption,
     type LedgerOnlyFirmOption,

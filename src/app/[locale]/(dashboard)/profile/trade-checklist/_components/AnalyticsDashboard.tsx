@@ -4,8 +4,6 @@ import { ListChecks, NotebookPen } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
-import type { WeightCategory } from '~/lib/trading/types';
-
 import { DashboardActions } from '~/components/dashboard';
 import { PendingPage, useIsPagePending } from '~/components/PendingPage';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
@@ -17,6 +15,7 @@ import { FilterSelect } from '~/components/ui/filter-select';
 import { Link } from '~/lib/i18n/navigation';
 import { routes } from '~/lib/site/routes';
 import { hasOutcome, type LightAssessment } from '~/lib/trading/analytics';
+import type { WeightCategory } from '~/lib/trading/types';
 import { cn } from '~/lib/utilities';
 
 import {

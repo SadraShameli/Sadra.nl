@@ -1,8 +1,12 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { NextPayoutCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { OVERVIEW_TEXT } from '~tests/stubs/overviewText';
+import {
+    infoText,
+    withInfoTexts,
+} from '~tests/unit/app/prop-calculator/infoPopover';
 
 import { overviewOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewJobs';
 import {
@@ -24,6 +28,7 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/accountFromStateModel';
 import { uniformSlotEngine } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/engineSlot';
 import { NextPayoutCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/NextPayoutCard';
+import type { NextPayoutCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 import { usdCents } from '~/lib/prop-accounts';
 import {
     dollars,
@@ -49,16 +54,10 @@ import {
 } from '~/lib/prop-calculator/advisor/value';
 import { routes } from '~/lib/site/routes';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { OVERVIEW_TEXT } from '~tests/stubs/overviewText';
-import { infoText, withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 import { detailListEntries } from './detailListEntries';
 import { NextPayoutSectionWithWorker } from './NextPayoutSectionWithWorker';
 
-vi.mock(
-    '~/components/PendingPage',
-    () => import('~tests/stubs/pendingPage'),
-);
+vi.mock('~/components/PendingPage', () => import('~tests/stubs/pendingPage'));
 
 vi.mock('next/navigation', () => ({
     usePathname: () => '/profile/prop-calculator/accounts/x',

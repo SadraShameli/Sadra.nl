@@ -4,8 +4,6 @@ import { ArrowUpRight, Menu, PanelLeft } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, Suspense } from 'react';
 
-import type { AppRoute } from '~/lib/i18n/AppRoute';
-
 import { LanguagePicker } from '~/app/[locale]/(app)/_components/LanguagePicker';
 import { ColorModeToggle } from '~/components/ColorModeToggle';
 import { BlockableLink } from '~/components/NavigationBlocker';
@@ -20,6 +18,7 @@ import {
 } from '~/components/ui/breadcrumb';
 import { Button } from '~/components/ui/button';
 import { useSidebar } from '~/components/ui/sidebar';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import { usePathname } from '~/lib/i18n/navigation';
 import { parseSameOriginRoute, routes } from '~/lib/site/routes';
 import { cn } from '~/lib/utilities';

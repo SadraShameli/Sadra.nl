@@ -1,14 +1,12 @@
 import { describe, expect, it } from 'vitest';
-
-import type { OverviewAlert } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 import { AlertActionTarget } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/alertAction';
 import { groupAlertsByKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/AlertGroups';
 import { firstGroupsOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/AlertsCenter';
+import type { OverviewAlert } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import { AlertKind, alertKindLabel, AlertSeverity } from '~/lib/prop-accounts';
 import { routes } from '~/lib/site/routes';
-
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 function accountAlert(
     kind: AlertKind,

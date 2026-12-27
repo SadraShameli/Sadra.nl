@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-
 import { Suspense } from 'react';
 
 import { accountingMetadata } from '~/app/[locale]/(dashboard)/profile/accounting/_components/accountingMetadata';

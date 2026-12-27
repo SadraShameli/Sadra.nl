@@ -1,20 +1,18 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-
-import type { CvInput } from '~/lib/schemas/resume';
-
-import { CvEditor } from '~/app/[locale]/(dashboard)/profile/resume/_components/cvEditor/CvEditor';
-import { FreshVisit } from '~/components/FreshVisit';
-import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
-import { Locale } from '~/lib/i18n/Locale';
-import { defaultCvSections } from '~/lib/resume';
-import { plainRichTextDocument } from '~/lib/schemas/richText';
-
 import { submitForm } from '~tests/unit/app/auth/authScreen';
 import { typeInto } from '~tests/unit/components/formDialog';
 import {
     type LeavablePage,
     openLeavablePage,
 } from '~tests/unit/components/leavablePage';
+
+import { CvEditor } from '~/app/[locale]/(dashboard)/profile/resume/_components/cvEditor/CvEditor';
+import { FreshVisit } from '~/components/FreshVisit';
+import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
+import { Locale } from '~/lib/i18n/Locale';
+import { defaultCvSections } from '~/lib/resume';
+import type { CvInput } from '~/lib/schemas/resume';
+import { plainRichTextDocument } from '~/lib/schemas/richText';
 
 interface SavedCv extends CvInput {
     readonly id: string;

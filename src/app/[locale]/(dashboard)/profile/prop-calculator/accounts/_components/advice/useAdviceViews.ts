@@ -6,7 +6,6 @@ import { useText } from '~/lib/i18n/useText';
 import { TradingPhase } from '~/lib/prop-calculator';
 
 import type { ReadyAdviceInput } from './adviceInput';
-
 import {
     type AdviceValueView,
     adviceValueViewOf,

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { labelText } from '~tests/stubs/fundedCandidateLabels';
 
 import {
     AdviceSource,
@@ -48,9 +50,6 @@ import {
     type SimInputs,
     simulate,
 } from '~/lib/prop-calculator/simulator';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { labelText } from '~tests/stubs/fundedCandidateLabels';
 
 const LADDER_SOURCES: readonly LadderSearchRequestSource[] = [
     AdviceSource.LadderSearchFresh,

@@ -9,7 +9,6 @@ import {
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 import type { NyseBell } from '~/lib/site/NyseBell';
-
 import { ExplodedLayer } from '~/lib/site/stage/ExplodedLayer';
 import { mix } from '~/lib/site/stage/MotionTrack';
 import { MovingPart } from '~/lib/site/stage/MovingPart';

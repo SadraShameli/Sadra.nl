@@ -3,16 +3,15 @@
 import { Download } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 
-import type {
-    AccountCsvColumn,
-    SnapshotCsvColumn,
-} from '~/lib/prop-accounts/csv';
-
 import { ToolPanel } from '~/components/ToolPanel';
 import { Button } from '~/components/ui/button';
 import { DataTable, DataTableKind } from '~/components/ui/data-table';
 import { OptionalMark } from '~/components/ui/field';
 import { useText } from '~/lib/i18n/useText';
+import type {
+    AccountCsvColumn,
+    SnapshotCsvColumn,
+} from '~/lib/prop-accounts/csv';
 import { MAX_IMPORT_ROWS } from '~/lib/schemas/propAccounts';
 
 import type { ImportKind } from './importKind';

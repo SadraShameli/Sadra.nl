@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import {
     AdviceUnavailableReason,
@@ -43,9 +45,6 @@ import {
     PendingPayoutCountsStatus,
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { EM_DASH } from '~tests/unit/proseDashes';
 
 function accountRow(): ModeledAccountRow<SnapshotAccountRow> {
     return {

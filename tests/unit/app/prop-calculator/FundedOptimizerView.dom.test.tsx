@@ -1,16 +1,14 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
-import type { FundedSweepResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/fundedSweepWorkerMessages';
-import type * as PropCalculatorModule from '~/lib/prop-calculator';
+import { flatLabel } from '~tests/stubs/fundedCandidateLabels';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import { WorkerTaskPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
+import type { FundedSweepResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/fundedSweepWorkerMessages';
+import type * as PropCalculatorModule from '~/lib/prop-calculator';
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
-
-import { flatLabel } from '~tests/stubs/fundedCandidateLabels';
 
 const sessionMock = vi.fn(() => ({
     data: null as null | { user: { id: string } },

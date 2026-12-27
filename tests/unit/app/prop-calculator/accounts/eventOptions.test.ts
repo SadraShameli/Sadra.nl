@@ -1,4 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 import {
     type EventDraft,
@@ -21,8 +22,6 @@ import {
 } from '~/lib/prop-accounts';
 import { ALL_FIRMS, type Plan } from '~/lib/prop-calculator';
 import { eventRecordSchema } from '~/lib/schemas/propAccounts';
-
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 const ACCOUNT_ID = '5b0c3f7e-8a51-4c4e-9f0a-3d0f1c2b4a61';
 

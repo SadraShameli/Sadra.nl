@@ -129,9 +129,7 @@ test.describe('a site that has lost its database', () => {
         );
         expect(answer.status()).toBe(500);
 
-        const { release } = await errorWith(
-            ({ tags }) => tags?.tag === 'auth',
-        );
+        const { release } = await errorWith(({ tags }) => tags?.tag === 'auth');
         expect(release).toBe(RELEASE);
     });
 
@@ -149,7 +147,8 @@ test.describe('a site that has lost its database', () => {
         await page.goto(withQuery(routes.profile.index, PLANTED));
         const text = page.getByText('Error number:').first();
         await expect(text).toBeVisible();
-        const [number = ''] = /\S+$/u.exec((await text.textContent()) ?? '') ?? [];
+        const [number = ''] =
+            /\S+$/u.exec((await text.textContent()) ?? '') ?? [];
 
         const { release, tags } = await errorWith(
             (error) => error.tags?.request === number,

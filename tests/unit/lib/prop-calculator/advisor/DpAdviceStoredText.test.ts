@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { DUTCH_ENGINE_TEXT, ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     DpGateFailureCode,
@@ -17,8 +18,6 @@ import { dpAdviceGapsSchema } from '~/lib/prop-calculator/advisor/DpAdviceRow';
 import { readDpGateResult } from '~/lib/prop-calculator/advisor/DpAdviceStoredText';
 import { dpAdviceGapText } from '~/lib/prop-calculator/advisor/DpAdviceText';
 import { FundedDpModelGapKind } from '~/lib/prop-calculator/core';
-
-import { DUTCH_ENGINE_TEXT, ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const GATE_RESULTS: Readonly<Record<DpGateResultKind, DpGateResult>> = {
     [DpGateResultKind.BelowFlat]: {

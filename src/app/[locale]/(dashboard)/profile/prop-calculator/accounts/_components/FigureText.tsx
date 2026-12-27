@@ -1,15 +1,13 @@
 import type { RowData } from '@tanstack/react-table';
+import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
-import { useTranslations } from 'next-intl';
-
+import { MissingValue } from '~/components/MissingValue';
 import type {
     DataTableAlign,
     DataTableCardPriority,
     DataTableColumn,
 } from '~/components/ui/data-table';
-
-import { MissingValue } from '~/components/MissingValue';
 import { SkeletonText } from '~/components/ui/skeleton';
 
 import { hasFigure, isMissingFigure, isPendingFigure } from './figureValues';

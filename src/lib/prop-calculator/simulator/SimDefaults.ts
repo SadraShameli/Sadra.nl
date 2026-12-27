@@ -1,5 +1,4 @@
 import type { SimInputs } from './types';
-
 import { assertPositiveSafeInteger } from './validation';
 
 export const SIM_DEFAULTS = {

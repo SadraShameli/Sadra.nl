@@ -4,7 +4,6 @@ import 'server-only';
 
 import type { TextContext } from '~/lib/i18n/Translator';
 import type { UnitWeight } from '~/lib/lifting/types';
-
 import { workoutName } from '~/lib/lifting/workout-name';
 import { localIsoDate } from '~/lib/localDate';
 import {
@@ -43,6 +42,7 @@ import {
 } from '~/server/db';
 import { propAccount, propPayout } from '~/server/db/schemas/prop';
 
+import { listAttention } from './AttentionList';
 import type {
     OverviewAssessment,
     OverviewPayout,
@@ -51,8 +51,6 @@ import type {
     OverviewWorkout,
     ProfileOverview,
 } from './overview';
-
-import { listAttention } from './AttentionList';
 import { SHOWN_TRADES, SHOWN_WORKOUTS } from './overview';
 
 const WINDOW_DAYS = 92;

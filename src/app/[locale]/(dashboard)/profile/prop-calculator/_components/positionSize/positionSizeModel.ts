@@ -1,12 +1,10 @@
-import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
-import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import {
     formatRiskDisplay,
     type RiskDisplayFormatted,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/riskDisplay';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import {
     ALL_FIRMS,
     ALL_INSTRUMENTS,
@@ -15,8 +13,8 @@ import {
     type ContractCount,
     contractLimitAt,
     contractsAtStop,
-    dollars,
     type Dollars,
+    dollars,
     formatOneContractRisk,
     fundedStartContractLimit,
     INSTRUMENTS,
@@ -25,8 +23,8 @@ import {
     minStopPoints,
     MismatchSeverity,
     type Plan,
-    points,
     type Points,
+    points,
     type PositionSizingConfig,
     siblingInstrumentRisk,
     type SiblingInstrumentRiskResult,
@@ -38,6 +36,7 @@ import {
 } from '~/lib/prop-calculator';
 import { RiskDisplayUnit } from '~/lib/prop-calculator/advisor';
 import { feeEquivalentTradeRisk } from '~/lib/prop-calculator/economics';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 export enum PositionSizeOutcome {
     BelowOneContractEval = 'below-one-contract-eval',

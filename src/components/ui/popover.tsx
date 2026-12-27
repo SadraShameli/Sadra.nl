@@ -1,8 +1,7 @@
 'use client';
 
-import type * as React from 'react';
-
 import * as PopoverPrimitive from '@radix-ui/react-popover';
+import type * as React from 'react';
 
 import { useDoesMediaMatch } from '~/components/useDoesMediaMatch';
 import { cn } from '~/lib/utilities';

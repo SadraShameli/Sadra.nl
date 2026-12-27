@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { labelText } from '~tests/stubs/fundedCandidateLabels';
 
 import {
     AdviceSource,
@@ -43,8 +44,6 @@ import {
     simulate,
     simulateFromState,
 } from '~/lib/prop-calculator/simulator';
-
-import { labelText } from '~tests/stubs/fundedCandidateLabels';
 
 const DAY_GREEN = { kind: DayStopRuleKind.DayGreen } as const;
 const RR = 2;

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { dayRunOptionsFor } from '~tests/unit/lib/prop-calculator/dayRunOptions';
 
 import {
     DayStopRuleKind,
@@ -32,8 +33,6 @@ import {
     newPhaseStats,
     TradeTotals,
 } from '~/lib/prop-calculator/simulator/PhaseStats';
-
-import { dayRunOptionsFor } from '~tests/unit/lib/prop-calculator/dayRunOptions';
 
 const FIRM_IDLE_GRACE_DAYS = 30;
 const LFA_FLOOR = 1000;

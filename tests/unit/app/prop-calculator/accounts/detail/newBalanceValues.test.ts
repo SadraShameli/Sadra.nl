@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
 
 import {
     type NewBalanceContext,
@@ -15,8 +16,6 @@ import {
     usdCents,
 } from '~/lib/prop-accounts';
 import { FirmId } from '~/lib/prop-calculator';
-
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
 
 const PREVIOUS = {
     accountId: 'account-1',

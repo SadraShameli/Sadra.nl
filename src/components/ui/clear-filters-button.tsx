@@ -19,7 +19,7 @@ export function ClearFiltersButton({ active, className, onReset }: Properties) {
         <Button
             className={cn(
                 FILTER_CONTROL_CLASS,
-                'gap-x-1.5 px-2.5 font-normal md:max-w-max md:flex-[1_0_2.25rem] md:flex-wrap md:content-start md:justify-start md:overflow-hidden md:gap-y-0 md:*:h-full',
+                'gap-x-1.5 px-2.5 font-normal md:max-w-max md:flex-[1_0_2.25rem] md:flex-wrap md:content-start md:justify-start md:gap-y-0 md:overflow-hidden md:*:h-full',
                 className,
                 !active && 'max-md:hidden md:invisible',
             )}

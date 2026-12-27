@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 import PropCalculatorToolsLayout from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/layout';
 import { useCalculatorActions } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
@@ -10,8 +11,6 @@ import { encodeState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/
 import { Locale } from '~/lib/i18n/Locale';
 import { DayStopRuleKind, InstrumentSymbol } from '~/lib/prop-calculator';
 import { routes } from '~/lib/site/routes';
-
-import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 vi.mock('next/navigation', () => ({
     usePathname: () => routes.propCalculator.simulator,

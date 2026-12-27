@@ -1,4 +1,16 @@
 import { describe, expect, it, vi } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { documentedLiveStartEntry } from '~tests/unit/lib/prop-accounts/liveStartFixtures';
+import {
+    assertInsertedForUser,
+    assertUserScopedWhere,
+    type FakeRow,
+    insertedColumnValues,
+    type IssuedQuery,
+    readTable,
+    TransactionStep,
+    transactionSteps,
+} from '~tests/unit/server/fakeDatabase';
 
 import {
     liveExclusivityPreviewOf,
@@ -32,18 +44,6 @@ import {
     MAX_CONFIRMED_EXCLUSIVITY_ACCOUNTS,
 } from '~/lib/schemas/propAccounts';
 
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { documentedLiveStartEntry } from '~tests/unit/lib/prop-accounts/liveStartFixtures';
-import {
-    assertInsertedForUser,
-    assertUserScopedWhere,
-    type FakeRow,
-    insertedColumnValues,
-    type IssuedQuery,
-    readTable,
-    TransactionStep,
-    transactionSteps,
-} from '~tests/unit/server/fakeDatabase';
 import {
     accountRow,
     callerFor,

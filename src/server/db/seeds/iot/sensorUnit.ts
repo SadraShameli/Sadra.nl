@@ -1,5 +1,4 @@
 import type { Seed } from '~/cli/base/seed-group';
-
 import { db } from '~/server/db';
 import { sensor, sensorUnit } from '~/server/db/schemas/iot';
 

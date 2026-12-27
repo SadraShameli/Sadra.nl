@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { beforeAll, describe, expect, it } from 'vitest';
+import { ENGINE_TEXT, englishOf } from '~tests/stubs/engineText';
 
 import { overviewOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewJobs';
 import {
@@ -99,8 +101,6 @@ import {
     simulate,
 } from '~/lib/prop-calculator/simulator';
 import { standardDeviation } from '~/lib/prop-calculator/stats';
-
-import { ENGINE_TEXT, englishOf } from '~tests/stubs/engineText';
 
 function requirePlan(value: null | Plan | undefined, message: string): Plan {
     if (value === null || value === undefined) throw new Error(message);

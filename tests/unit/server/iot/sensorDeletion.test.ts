@@ -1,8 +1,4 @@
 import { describe, expect, it, vi } from 'vitest';
-
-import { sensorRouter } from '~/server/api/routers/iot/sensor';
-import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
 import {
     createFakeDatabase,
     FakeDatabaseError,
@@ -11,6 +7,9 @@ import {
     transactionSteps,
     writeTable,
 } from '~tests/unit/server/fakeDatabase';
+
+import { sensorRouter } from '~/server/api/routers/iot/sensor';
+import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', () => ({ db: {} }));

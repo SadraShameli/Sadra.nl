@@ -1,8 +1,6 @@
 import { differenceInCalendarDays, parseISO } from 'date-fns';
 
 import type { TextContext } from '~/lib/i18n/Translator';
-import type { RouterOutputs } from '~/trpc/react';
-
 import { MeasurementUnitConversion, WeightUnit } from '~/lib/lifting/format';
 import { StreakAnalyzer } from '~/lib/lifting/math/streak';
 import {
@@ -12,6 +10,7 @@ import {
     type UnitWeight,
     WEIGHT_GOAL_KINDS,
 } from '~/lib/lifting/types';
+import type { RouterOutputs } from '~/trpc/react';
 
 export type GoalProgress = RouterOutputs['lifting']['goal']['progress'];
 export type GoalRow = RouterOutputs['lifting']['goal']['list'][number];

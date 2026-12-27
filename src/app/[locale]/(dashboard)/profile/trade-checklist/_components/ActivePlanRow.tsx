@@ -3,8 +3,6 @@
 import { ChevronDown, ListChecks, Pencil } from 'lucide-react';
 import { useTransition } from 'react';
 
-import type { TradingPlanRow } from '~/lib/trading/types';
-
 import {
     BlockableLink,
     useAskBeforeLosingChanges,
@@ -28,6 +26,7 @@ import { useText } from '~/lib/i18n/useText';
 import { routes, withQuery } from '~/lib/site/routes';
 import { setActiveTradingPlan } from '~/lib/trading/actions';
 import { isStarterPlan } from '~/lib/trading/planText';
+import type { TradingPlanRow } from '~/lib/trading/types';
 
 export function ActivePlanRow({
     activePlan,

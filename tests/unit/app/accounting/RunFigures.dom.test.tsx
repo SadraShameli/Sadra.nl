@@ -2,12 +2,11 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { Booking, BookingDirection } from '~/lib/accounting/core/types';
-
 import { RunFigures } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RunFigures';
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { LedgerId } from '~/lib/accounting/core/ids';
+import type { Booking, BookingDirection } from '~/lib/accounting/core/types';
 import { Locale } from '~/lib/i18n/Locale';
 import { localeFormat } from '~/lib/i18n/LocaleFormat';
 

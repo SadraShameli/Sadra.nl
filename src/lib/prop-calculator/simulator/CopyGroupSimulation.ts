@@ -1,9 +1,15 @@
+import { errorText } from '~/lib/i18n/ErrorText';
 import type { AccountState } from '~/lib/prop-calculator/core/AccountState';
 import type {
     DayPolicy,
     RungSizing,
 } from '~/lib/prop-calculator/core/DayPolicy';
 import type { CouponDiscounts } from '~/lib/prop-calculator/core/FeeSchedule';
+import {
+    type FundedCycleTracker,
+    type FundedPayoutResult,
+    restoreFundedCycleTracker,
+} from '~/lib/prop-calculator/core/FundedPayoutCycle';
 import type {
     Dollars,
     Fraction0to1,
@@ -11,13 +17,6 @@ import type {
 import type { PayoutRequestPolicy } from '~/lib/prop-calculator/core/PayoutRequestPolicy';
 import type { Plan } from '~/lib/prop-calculator/core/Plan';
 import type { PositionSizingConfig } from '~/lib/prop-calculator/core/PositionSizing';
-
-import { errorText } from '~/lib/i18n/ErrorText';
-import {
-    type FundedCycleTracker,
-    type FundedPayoutResult,
-    restoreFundedCycleTracker,
-} from '~/lib/prop-calculator/core/FundedPayoutCycle';
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
 import { deriveSubSeed, mulberry32, type Rng } from '~/lib/prop-calculator/rng';
 import {
@@ -26,8 +25,6 @@ import {
     meanStandardError,
     type UncertainValue,
 } from '~/lib/prop-calculator/stats';
-
-import type { FundedSimStart, SimStart } from './types';
 
 import { CopyGroupSimulationRejectionKind } from './CopyGroupSimulationRejectionKind';
 import {
@@ -43,6 +40,7 @@ import {
     TradeTotals,
 } from './PhaseStats';
 import { simStartIssue } from './simStartValidation';
+import type { FundedSimStart, SimStart } from './types';
 import { assertPositiveSafeInteger } from './validation';
 
 export enum CopyGroupSimulationResultKind {

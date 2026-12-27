@@ -7,7 +7,6 @@ import {
 
 import type { AccountAlert } from './AccountAlert';
 import type { MonitoredAccount } from './AlertContext';
-
 import { AlertKind } from './AlertKind';
 import { AccountAlertRule } from './AlertRule';
 import { AlertSeverity } from './AlertSeverity';

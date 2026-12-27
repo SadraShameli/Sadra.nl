@@ -3,11 +3,6 @@
 import type { RowData } from '@tanstack/react-table';
 import type { MouseEvent, ReactNode } from 'react';
 
-import type {
-    DataTableColumn,
-    DataTableRow,
-} from '~/components/ui/data-table.features';
-
 import {
     CardToggle,
     cellClassOf,
@@ -20,6 +15,10 @@ import {
     DATA_TABLE_ROW_TONE_CLASS,
     type DataTableCardParts,
 } from '~/components/ui/data-table-layout';
+import type {
+    DataTableColumn,
+    DataTableRow,
+} from '~/components/ui/data-table.features';
 import {
     TableCell,
     TableGroupHeader,

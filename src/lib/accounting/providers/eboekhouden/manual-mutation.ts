@@ -1,7 +1,5 @@
 import { z } from 'zod';
 
-import type { CreateMutationRequestPayload } from '~/lib/accounting/providers/eboekhouden/schemas';
-
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import {
     InExVat,
@@ -9,6 +7,7 @@ import {
     requiresExcludingVat,
     VatCode,
 } from '~/lib/accounting/providers/eboekhouden/enums';
+import type { CreateMutationRequestPayload } from '~/lib/accounting/providers/eboekhouden/schemas';
 
 const DESCRIPTION_MAX_LENGTH = 255;
 const INVOICE_NUMBER_MAX_LENGTH = 50;

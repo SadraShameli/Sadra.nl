@@ -1,7 +1,6 @@
 import { formatUrl } from 'next/dist/shared/lib/router/utils/format-url';
 
 import type { AppHref } from '~/lib/i18n/AppRoute';
-
 import { splitLocale } from '~/lib/i18n/localePath';
 import { LiveValue } from '~/lib/site/scroll/LiveValue';
 

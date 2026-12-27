@@ -1,10 +1,17 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { OverviewEngine } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
+import { NEXT_SLOT_TEXT } from '~tests/stubs/accountPagesText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import {
+    infoContent,
+    withInfoTexts,
+} from '~tests/unit/app/prop-calculator/infoPopover';
+import { ariaLabelledSelect } from '~tests/unit/app/prop-calculator/labelledControl';
+import { clickColumnHeader } from '~tests/unit/app/prop-calculator/tableSorting';
 
 import {
     type DocumentedRunFigures,
@@ -15,6 +22,7 @@ import {
     OverviewRequestKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
 import { uniformSlotEngine } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/engineSlot';
+import type { OverviewEngine } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import { NextSlotView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/next-slot/NextSlotView';
 import {
     ALL_FIRMS,
@@ -29,11 +37,6 @@ import {
     SizingObjective,
 } from '~/lib/prop-calculator/advisor';
 
-import { NEXT_SLOT_TEXT } from '~tests/stubs/accountPagesText';
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { infoContent, withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
-import { ariaLabelledSelect } from '~tests/unit/app/prop-calculator/labelledControl';
-import { clickColumnHeader } from '~tests/unit/app/prop-calculator/tableSorting';
 import { pickOption } from './pickOption';
 import { inlineWarningNotes, warningNotes } from './warningNotes';
 

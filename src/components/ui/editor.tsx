@@ -15,11 +15,11 @@ import { Slot } from '@radix-ui/react-slot';
 import {
     type AnyExtension,
     type ChainedCommands,
+    type Editor as TiptapEditor,
     Extension,
     type JSONContent,
     posToDOMRect,
     type Range,
-    type Editor as TiptapEditor,
 } from '@tiptap/core';
 import { TaskItem, TaskList } from '@tiptap/extension-list';
 import { CharacterCount, Placeholder } from '@tiptap/extensions';
@@ -65,8 +65,6 @@ import { useMessages } from 'next-intl';
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 
-import type { Messages } from '~/lib/i18n/messages';
-
 import { Button } from '~/components/ui/button';
 import { Input } from '~/components/ui/input';
 import {
@@ -82,6 +80,7 @@ import {
     SelectValue,
 } from '~/components/ui/select';
 import { Separator } from '~/components/ui/separator';
+import type { Messages } from '~/lib/i18n/messages';
 import { cn } from '~/lib/utilities';
 
 const ROOT_NAME = 'Editor';
@@ -518,7 +517,7 @@ function Editor<TFormat extends EditorFormat>({
                 data-slot="editor"
                 {...props}
                 className={cn(
-                    'flex flex-col overflow-hidden rounded-md border border-line-hover bg-background shadow-xs transition-[color,box-shadow] has-[[contenteditable=true]:focus-visible]:outline-2 has-[[contenteditable=true]:focus-visible]:outline-offset-1 has-[[contenteditable=true]:focus-visible]:outline-ring has-[[contenteditable=true]:focus-visible]:outline-solid has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/20 data-disabled:cursor-not-allowed data-disabled:opacity-50 dark:border-line-hover dark:bg-ground dark:has-aria-invalid:ring-destructive/40',
+                    'flex flex-col overflow-hidden rounded-md border border-line-hover bg-background shadow-xs transition-[color,box-shadow] has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/20 has-[[contenteditable=true]:focus-visible]:outline-2 has-[[contenteditable=true]:focus-visible]:outline-offset-1 has-[[contenteditable=true]:focus-visible]:outline-ring has-[[contenteditable=true]:focus-visible]:outline-solid data-disabled:cursor-not-allowed data-disabled:opacity-50 dark:border-line-hover dark:bg-ground dark:has-aria-invalid:ring-destructive/40',
                     className,
                 )}
             />

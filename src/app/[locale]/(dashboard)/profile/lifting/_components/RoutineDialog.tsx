@@ -8,8 +8,6 @@ import { useForm, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
 
-import type { ExerciseNames } from '~/lib/lifting/exerciseNames';
-
 import { FormDialog } from '~/components/FormDialog';
 import { FormTextField } from '~/components/FormFields';
 import { Button } from '~/components/ui/button';
@@ -17,6 +15,7 @@ import { Dialog } from '~/components/ui/dialog';
 import { useOnLeave } from '~/components/useOnLeave';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { useText } from '~/lib/i18n/useText';
+import type { ExerciseNames } from '~/lib/lifting/exerciseNames';
 import {
     type ExerciseDraft,
     exerciseProblems,

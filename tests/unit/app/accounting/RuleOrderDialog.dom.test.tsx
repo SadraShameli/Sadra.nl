@@ -1,15 +1,13 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { dialogButton } from '~tests/unit/components/formDialog';
 
 import type { RuleView } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RuleFormDialog';
-import type * as SortableModule from '~/components/ui/sortable';
-
 import { RuleOrderDialog } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RuleOrderDialog';
 import { Dialog } from '~/components/ui/dialog';
+import type * as SortableModule from '~/components/ui/sortable';
 import { LedgerId } from '~/lib/accounting/core/ids';
-
-import { dialogButton } from '~tests/unit/components/formDialog';
 
 const harness = vi.hoisted(() => ({
     move: undefined as ((rules: unknown[]) => void) | undefined,

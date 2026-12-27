@@ -2,13 +2,6 @@
 
 import { useState, useTransition } from 'react';
 
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
-import type {
-    Answers,
-    AssessmentResult,
-    TradingPlanRow,
-} from '~/lib/trading/types';
-
 import { DefaultedPlanNotice } from '~/components/DefaultedPlanNotice';
 import { PendingPage } from '~/components/PendingPage';
 import { reportActionFailure } from '~/components/reportActionFailure';
@@ -18,6 +11,12 @@ import { useText } from '~/lib/i18n/useText';
 import { deleteAllAssessments, deleteAssessment } from '~/lib/trading/actions';
 import { type GradeTallies, outcomeTally } from '~/lib/trading/analytics';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
+import type { StoredAssessment } from '~/lib/trading/storedAssessment';
+import type {
+    Answers,
+    AssessmentResult,
+    TradingPlanRow,
+} from '~/lib/trading/types';
 
 import { ActivePlanRow } from './ActivePlanRow';
 import { AnalysisReport, type ReportPlan } from './AnalysisReport';

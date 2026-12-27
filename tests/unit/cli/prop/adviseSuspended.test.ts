@@ -1,5 +1,6 @@
 import { parseArgs } from 'citty';
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     adviceReportLines,
@@ -21,8 +22,6 @@ import {
     NO_PENDING_PAYOUT_COUNTS,
 } from '~/lib/prop-calculator/advisor';
 import { dollars } from '~/lib/prop-calculator/core';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const FRESH_FUNDED_APEX_EOD = [
     '--firm',

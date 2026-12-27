@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import {
     type AccountAlert,
@@ -13,8 +15,6 @@ import {
 } from '~/lib/prop-accounts/alerts';
 import { AccountStage, IsoDateError } from '~/lib/prop-accounts/core';
 
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
-import { EM_DASH } from '~tests/unit/proseDashes';
 import {
     accountFor,
     alertsOf,

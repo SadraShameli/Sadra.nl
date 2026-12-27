@@ -1,11 +1,11 @@
 import { readdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+
 import { beforeAll, describe, expect, it } from 'vitest';
+import { posixPath } from '~tests/unit/posixPath';
 
 import { compareText } from '~/lib/prop-accounts/core';
-
-import { posixPath } from '~tests/unit/posixPath';
 
 const SOURCE_ROOT = path.join(import.meta.dirname, '../../../../../src');
 

@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import { AnalysisReport } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/AnalysisReport';
 import { WizardStepper } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/WizardStepper';
@@ -8,7 +9,6 @@ import { Locale } from '~/lib/i18n/Locale';
 import { outcomeTally } from '~/lib/trading/analytics';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 
-import { withMessages } from '~tests/stubs/withMessages';
 import { assessment } from './assessmentFixture';
 
 vi.mock('next/navigation', () => ({

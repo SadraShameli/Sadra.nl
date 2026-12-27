@@ -1,11 +1,10 @@
 import { createElement, type ReactElement } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { createFakeDatabase } from '~tests/unit/server/fakeDatabase';
 
 import { EmailKind } from '~/lib/email/EmailKind';
 import { EmailMessage } from '~/lib/email/message';
 import { scheduleFanOut } from '~/lib/notify';
-
-import { createFakeDatabase } from '~tests/unit/server/fakeDatabase';
 
 const state = vi.hoisted(() => ({
     captureError: vi.fn(),

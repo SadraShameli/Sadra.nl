@@ -1,9 +1,8 @@
 import { TRPCClientError, type TRPCLink } from '@trpc/client';
 import { observable } from '@trpc/server/observable';
 
-import type { AppRouter } from '~/server/api/root';
-
 import { isAbortError } from '~/lib/abort';
+import type { AppRouter } from '~/server/api/root';
 
 export function unreachableLink(message: string): TRPCLink<AppRouter> {
     return () =>

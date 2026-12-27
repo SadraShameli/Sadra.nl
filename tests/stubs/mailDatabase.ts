@@ -1,6 +1,7 @@
-import { drizzle } from 'drizzle-orm/node-postgres';
 import { randomBytes } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
+
+import { drizzle } from 'drizzle-orm/node-postgres';
 import pg from 'pg';
 
 import { isLocalDatabase } from '~/server/db/DatabaseConnection';

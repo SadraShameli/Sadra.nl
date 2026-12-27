@@ -1,6 +1,5 @@
 import 'server-only';
 import type { inferRouterInputs } from '@trpc/server';
-
 import { cacheLife, cacheTag } from 'next/cache';
 
 import { readForAll } from '~/server/api/readForAll';

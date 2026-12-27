@@ -6,8 +6,6 @@ import { Check, Flag, Pause, Play, RotateCcw, Target } from 'lucide-react';
 import { useMemo } from 'react';
 import { toast } from 'sonner';
 
-import type { Translator } from '~/lib/i18n/Translator';
-
 import { labelColumn } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/labelColumn';
 import { NARROW_DATE_AFTER_NUMBER_CLASS } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/tableSpacing';
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
@@ -37,6 +35,7 @@ import { Progress } from '~/components/ui/progress';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useToday } from '~/components/useToday';
 import { Link } from '~/lib/i18n/navigation';
+import type { Translator } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { calendarWeekStart } from '~/lib/lifting/localWeek';
 import { GOAL_STATUS, type GoalStatus } from '~/lib/lifting/types';

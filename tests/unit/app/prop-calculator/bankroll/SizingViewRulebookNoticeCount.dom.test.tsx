@@ -1,19 +1,17 @@
 import { act, lazy, Suspense } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
-import type * as DebouncedSimulationModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useDebouncedSimulation';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     RulebookSource,
     rulebookSourceNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/rulebookSource';
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import { buildSimInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useCalculator';
+import type * as DebouncedSimulationModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useDebouncedSimulation';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
-
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 interface Harness {
     data: typeof DEFAULT_RULEBOOK | undefined;

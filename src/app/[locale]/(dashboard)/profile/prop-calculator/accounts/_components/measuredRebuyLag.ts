@@ -1,6 +1,3 @@
-import type { MeasuredRebuyLag } from '~/lib/prop-calculator/advisor';
-import type { RouterOutputs } from '~/trpc/react';
-
 import {
     ledgerOrDateFailure,
     OverviewSectionStatus,
@@ -10,6 +7,8 @@ import {
     PortfolioLedger,
     replacementStats,
 } from '~/lib/prop-accounts';
+import type { MeasuredRebuyLag } from '~/lib/prop-calculator/advisor';
+import type { RouterOutputs } from '~/trpc/react';
 
 export enum RebuyLagLineKind {
     Failed = 'failed',

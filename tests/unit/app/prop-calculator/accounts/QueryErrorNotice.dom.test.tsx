@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
@@ -10,6 +11,8 @@ vi.mock('next/navigation', () => ({
     useSearchParams: () => new URLSearchParams(),
 }));
 
+import { propCalculatorAppDir } from '~tests/unit/app/prop-calculator/appPageFiles';
+
 import {
     EngagementsErrorNotice,
     ErrorNoticeTitle,
@@ -18,8 +21,6 @@ import {
     RulebookErrorNotice,
     UnlistedFirmsErrorNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
-
-import { propCalculatorAppDir } from '~tests/unit/app/prop-calculator/appPageFiles';
 
 const NOTICE_FILE = 'QueryErrorNotice.tsx';
 const UNTITLED_DESTRUCTIVE_ALERT = /<TriangleAlert \/>\s*<AlertDescription/u;

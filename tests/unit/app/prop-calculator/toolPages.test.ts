@@ -1,6 +1,8 @@
 import { existsSync, statSync } from 'node:fs';
 import path from 'node:path';
+
 import { beforeAll, describe, expect, it } from 'vitest';
+import { aliasPathOf } from '~tests/unit/importSpecifiers';
 
 import { hubCardHref } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/HubToolCards';
 import {
@@ -11,7 +13,6 @@ import { propToolsMessages } from '~/lib/i18n/messages/en/propTools';
 import { indexableRoutes, routes } from '~/lib/site/routes';
 import { ToolSectionId } from '~/lib/site/toolSectionIds';
 
-import { aliasPathOf } from '~tests/unit/importSpecifiers';
 import {
     collapsedSourceText,
     preloadSourceTexts,

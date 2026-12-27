@@ -1,15 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import {
-    type ComponentType,
-    lazy,
-    Suspense,
-    useRef,
-    useState,
-} from 'react';
-
-import type { LiveValue } from '~/lib/site/scroll/LiveValue';
+import { type ComponentType, lazy, Suspense, useRef, useState } from 'react';
 
 import { RevealState } from '~/app/[locale]/(app)/_components/home/chapter/useReveal';
 import { useTitleReveal } from '~/app/[locale]/(app)/_components/home/chapter/useTitleReveal';
@@ -25,6 +17,7 @@ import { RevealWord } from '~/components/RevealWord';
 import { Toggle } from '~/components/ui/toggle';
 import { HeroMode, siteContent } from '~/lib/site/content';
 import { MarketStatus } from '~/lib/site/NyseBell';
+import type { LiveValue } from '~/lib/site/scroll/LiveValue';
 import { StageKind, type WatchContent } from '~/lib/site/stage/StageRecipe';
 import { cn } from '~/lib/utilities';
 
@@ -166,7 +159,7 @@ function HeroWord({
         <Toggle
             aria-label={word}
             className={cn(
-                'hero-word h-auto min-w-0 justify-start md:h-auto md:min-w-0 gap-0 rounded-none bg-transparent p-0 text-left font-[inherit] text-[length:inherit] leading-[inherit] tracking-[inherit] hover:bg-transparent hover:text-ink focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-camel',
+                'hero-word h-auto min-w-0 justify-start gap-0 rounded-none bg-transparent p-0 text-left font-[inherit] text-[length:inherit] leading-[inherit] tracking-[inherit] hover:bg-transparent hover:text-ink focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-camel md:h-auto md:min-w-0',
                 isActive ? 'text-ink' : 'text-ink-soft',
                 className,
             )}

@@ -1,6 +1,5 @@
-import type { ReplaySimInputs } from './types';
-
 import { SIM_INPUTS_REFUSAL_PREFIX } from './dayPolicyValidation';
+import type { ReplaySimInputs } from './types';
 
 export function assertReplaySupported(inputs: ReplaySimInputs): void {
     if (inputs.replay === undefined) return;

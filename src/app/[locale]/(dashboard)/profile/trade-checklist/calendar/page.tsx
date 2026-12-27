@@ -1,8 +1,6 @@
 import { desc, eq } from 'drizzle-orm';
 import { Suspense } from 'react';
 
-import type { CalendarAssessment } from '~/lib/trading/analytics';
-
 import {
     pageMetadata,
     readPageName,
@@ -18,6 +16,7 @@ import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { loginRedirectForPage } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
+import type { CalendarAssessment } from '~/lib/trading/analytics';
 import { dateKey } from '~/lib/trading/analytics';
 import { db, tradeAssessments } from '~/server/db';
 

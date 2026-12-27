@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     type AccountState,
@@ -40,8 +41,6 @@ import {
     type ReconstructedFundedOrEvalAccount,
     SizingConstraint,
 } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const MFF_PRO_ID: PlanId = {
     accountSize: 50_000,

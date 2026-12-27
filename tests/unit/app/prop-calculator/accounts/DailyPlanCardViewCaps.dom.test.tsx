@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ADVICE_TEXTS } from '~tests/stubs/adviceTexts';
 
 import {
     AdviceDisplayKind,
@@ -29,7 +30,6 @@ import {
     SizingConstraint,
 } from '~/lib/prop-calculator/advisor';
 
-import { ADVICE_TEXTS } from '~tests/stubs/adviceTexts';
 import { NO_PERSONAL_LIMITS } from './personalLimitsFixture';
 
 function baseAdvice() {

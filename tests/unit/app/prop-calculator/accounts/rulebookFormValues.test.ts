@@ -1,15 +1,25 @@
-import type { FieldPathValue } from 'react-hook-form';
-
 import fs from 'node:fs';
 import path from 'node:path';
+
+import type { FieldPathValue } from 'react-hook-form';
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { RULEBOOK_TEXT } from '~tests/stubs/accountPagesText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { englishErrorText } from '~tests/stubs/engineText';
+import {
+    account,
+    EVAL_PLAN,
+    ledger,
+    payout,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import {
     FieldKind,
     formPathOf,
     hazardFieldLabel,
-    hazardFieldName,
     type HazardFieldName,
+    hazardFieldName,
     hazardFieldSpec,
     measuredHazardsOf,
     readRulebookDraft,
@@ -42,17 +52,6 @@ import {
     type RulebookParameters,
     rulebookSchema,
 } from '~/lib/prop-calculator/advisor';
-
-import { RULEBOOK_TEXT } from '~tests/stubs/accountPagesText';
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
-import { englishErrorText } from '~tests/stubs/engineText';
-import {
-    account,
-    EVAL_PLAN,
-    ledger,
-    payout,
-} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
-import { EM_DASH } from '~tests/unit/proseDashes';
 
 const OPTIONAL_FIELDS: readonly TextFieldName[] = [
     'alerts.dayLossBankrollFraction',

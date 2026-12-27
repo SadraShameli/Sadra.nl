@@ -3,11 +3,10 @@ import { and, desc, eq, ne, sql } from 'drizzle-orm';
 import { UAParser } from 'ua-parser-js';
 import { z } from 'zod';
 
-import type { TextContext } from '~/lib/i18n/Translator';
-
 import { activeSessionFilter } from '~/lib/auth/activeSessionFilter';
 import { localeFromHeaders } from '~/lib/i18n/requestLocale';
 import { textIn } from '~/lib/i18n/textIn';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { createTRPCRouter, protectedProcedure } from '~/server/api/trpc';
 import { session } from '~/server/db/schemas/auth';
 

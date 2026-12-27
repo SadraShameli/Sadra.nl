@@ -9,8 +9,6 @@ import { toast } from 'sonner';
 import { z } from 'zod';
 
 import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
-import type { AdviceSource } from '~/lib/prop-calculator/advisor';
-
 import { SaveFailureNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/SaveFailureNotice';
 import { FormDialog } from '~/components/FormDialog';
 import { MissingValue } from '~/components/MissingValue';
@@ -39,6 +37,7 @@ import {
     decisionAdherenceOf,
     isDecisionFollowed,
 } from '~/lib/prop-accounts/metrics';
+import type { AdviceSource } from '~/lib/prop-calculator/advisor';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 enum DecisionColumn {

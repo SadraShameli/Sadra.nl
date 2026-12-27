@@ -1,20 +1,18 @@
 import type * as ReactModule from 'react';
-
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type {
-    RecordedRiskCheck,
-    RiskCheckInputs,
-    RiskCheckView,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/riskCheckModel';
 
 import {
     type PayoutStakeView,
     ValueSectionKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/adviceValueModel';
 import { PayoutStake } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/PayoutCard';
+import type {
+    RecordedRiskCheck,
+    RiskCheckInputs,
+    RiskCheckView,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/riskCheckModel';
 import { RuleViolationKind } from '~/lib/prop-accounts';
 import { NextTradeRiskVerdict } from '~/lib/prop-calculator/advisor';
 
@@ -52,9 +50,7 @@ vi.mock('~/trpc/react', async () => {
         return {
             isPending: false,
             isSuccess: variables !== null,
-            mutate: (input: {
-                decisionId: null | string;
-            }) => {
+            mutate: (input: { decisionId: null | string }) => {
                 harness.mutate(input);
                 setVariables(input);
                 options.onSuccess?.();

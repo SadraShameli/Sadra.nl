@@ -9,9 +9,8 @@ import {
 } from '~/lib/prop-calculator/advisor/ReconstructedAccount';
 import { TradingPhase } from '~/lib/prop-calculator/core';
 
-import type { TradeValueSwingResult } from './TradeValueSwingResult';
-
 import { closedSessionOf } from './MilestoneState';
+import type { TradeValueSwingResult } from './TradeValueSwingResult';
 import { valueAtState } from './ValueAtState';
 import { requireValue, valueAfterPass } from './ValueChain';
 import {

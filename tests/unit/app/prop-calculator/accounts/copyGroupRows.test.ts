@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { englishErrorText, englishOf } from '~tests/stubs/engineText';
 
 import {
     type CopyGroupAccount,
@@ -22,10 +25,6 @@ import { isActive } from '~/lib/prop-accounts/alerts/AlertContext';
 import { ALL_FIRMS, serializePlanId } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 import { MAX_ACCOUNT_LABEL_LENGTH } from '~/lib/schemas/propAccounts';
-
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
-import { englishErrorText, englishOf } from '~tests/stubs/engineText';
 
 const FIRST_FIRM = modeledFirm(0);
 const SECOND_FIRM = modeledFirm(1);

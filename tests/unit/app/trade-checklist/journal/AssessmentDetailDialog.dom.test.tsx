@@ -1,13 +1,11 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { TradeAssessmentRow } from '~/lib/trading/types';
+import { assessment } from '~tests/unit/app/trade-checklist/assessmentFixture';
 
 import { AssessmentDetailDialog } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/journal/AssessmentDetailDialog';
 import { scoreAssessment } from '~/lib/trading/scoring';
-
-import { assessment } from '~tests/unit/app/trade-checklist/assessmentFixture';
+import type { TradeAssessmentRow } from '~/lib/trading/types';
 
 function knockedOut(): TradeAssessmentRow {
     const base = assessment();

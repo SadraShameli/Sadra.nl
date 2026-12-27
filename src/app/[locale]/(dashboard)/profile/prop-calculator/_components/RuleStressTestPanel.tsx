@@ -3,8 +3,6 @@
 import { ShieldAlert } from 'lucide-react';
 import { lazy, useMemo } from 'react';
 
-import type { SimInputs, SimOutputs } from '~/lib/prop-calculator';
-
 import { packInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/simulationInputs';
 import { latePart } from '~/components/latePart';
 import { MissingValue } from '~/components/MissingValue';
@@ -18,6 +16,7 @@ import {
     DataTableKind,
 } from '~/components/ui/data-table';
 import { useText } from '~/lib/i18n/useText';
+import type { SimInputs, SimOutputs } from '~/lib/prop-calculator';
 import { simInputsSizingIssue } from '~/lib/prop-calculator/simulator';
 
 import { PlotPlaceholder } from './charts/PlotPlaceholder';

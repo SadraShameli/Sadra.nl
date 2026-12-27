@@ -2,6 +2,11 @@ import { skipToken } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
+import {
+    dialogTitled,
+    findDialogTitled,
+} from '~tests/unit/components/formDialog';
 
 import { WeeklyReviewView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/review/WeeklyReviewView';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
@@ -23,9 +28,6 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
-
-import { dialogTitled, findDialogTitled } from '~tests/unit/components/formDialog';
-import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 
 const FOLLOWED_ID = 'a1111111-1111-4111-8111-111111111111';
 const MISSED_ID = 'a2222222-2222-4222-8222-222222222222';
@@ -91,10 +93,7 @@ const harness = vi.hoisted(() => {
     };
 });
 
-vi.mock(
-    '~/components/PendingPage',
-    () => import('~tests/stubs/pendingPage'),
-);
+vi.mock('~/components/PendingPage', () => import('~tests/stubs/pendingPage'));
 
 vi.mock('sonner', () => ({
     toast: { error: vi.fn(), success: vi.fn() },

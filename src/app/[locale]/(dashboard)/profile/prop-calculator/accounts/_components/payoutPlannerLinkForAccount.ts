@@ -1,12 +1,11 @@
 import type { PayoutPlannerStoredAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerStoredAccount';
-import type { AppRoute } from '~/lib/i18n/AppRoute';
-
 import {
     defaultPayoutPlannerUrlState,
     encodePayoutPlannerUrlState,
     type PayoutPlannerUrlState,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerUrlState';
 import { accountPersonalPolicyOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/personalRuleOptions';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import {
     type AccountReadIssue,
     hasUnreadablePersonalRules,

@@ -1,6 +1,4 @@
 import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import { PayoutGate } from '~/lib/prop-calculator';
 import {
     liveTriggerCountText,
@@ -11,6 +9,7 @@ import {
     type PayoutWait,
     PayoutWaitBasis,
 } from '~/lib/prop-calculator/advisor';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 const TERMINAL_GATES: ReadonlySet<PayoutGate> = new Set([
     PayoutGate.AccountConcluded,

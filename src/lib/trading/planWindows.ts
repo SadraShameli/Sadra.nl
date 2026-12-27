@@ -1,9 +1,8 @@
-import type { TimeWindow } from './types';
-
 import { wallClockIn } from '~/lib/wallClock';
 
 import { dateKey, dayOfWeek } from './analytics';
 import { PLAN_TIMEZONE } from './defaults';
+import type { TimeWindow } from './types';
 
 const MS_PER_DAY = 86_400_000;
 const DAYS_AHEAD = 7;

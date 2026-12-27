@@ -2,6 +2,7 @@ import { getCurrentScope } from '@sentry/nextjs';
 import { TRPCError } from '@trpc/server';
 import { afterAll, afterEach, beforeAll, expect, it, vi } from 'vitest';
 import { z } from 'zod';
+import { ReportReceiver } from '~tests/stubs/ReportReceiver';
 
 import { RequestPurpose } from '~/lib/accounting/core/answerText';
 import { HeldBookingError } from '~/lib/accounting/core/BookingLookup';
@@ -15,8 +16,6 @@ import { AccountRowShapeError } from '~/lib/prop-accounts/core/AccountTracking';
 import { PropInvalidStoredRecordError } from '~/lib/prop-accounts/server/PropAccountRepo';
 import { IsoDateError } from '~/lib/prop-calculator/core/lib/isoDate';
 import { PropRecord } from '~/lib/schemas/propAccountOutputs';
-
-import { ReportReceiver } from '~tests/stubs/ReportReceiver';
 
 vi.mock('~/server/db', () => ({ db: {} }));
 

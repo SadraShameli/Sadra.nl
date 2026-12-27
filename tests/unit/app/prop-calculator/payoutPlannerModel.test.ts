@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT, englishOf } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     payoutFirmMinimumMessage,
@@ -58,9 +60,6 @@ import {
     TopStepVariant,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
-
-import { ENGINE_TEXT, englishOf } from '~tests/stubs/engineText';
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 const UNPLANNED_KINDS: ReadonlySet<PayoutPlannerResultKind> = new Set([
     PayoutPlannerResultKind.Implausible,

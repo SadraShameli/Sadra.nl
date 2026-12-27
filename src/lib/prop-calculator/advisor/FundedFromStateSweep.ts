@@ -1,5 +1,4 @@
 import type { Plan } from '~/lib/prop-calculator/core';
-
 import {
     buildFundedCandidates,
     FundedCandidateBuildKind,
@@ -18,7 +17,6 @@ import {
 } from '~/lib/prop-calculator/simulator';
 
 import type { AdviceSource } from './AdviceSource';
-
 import {
     liveTransferAssumptionOf,
     type LiveTransferHazardAssumption,

@@ -1,14 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { EmailMessage } from '~/lib/email/message';
+import { textOf } from '~tests/stubs/renderedEmail';
 
 import { hashOf } from '~/lib/crypto/hashOf';
 import { EmailKind } from '~/lib/email/EmailKind';
+import type { EmailMessage } from '~/lib/email/message';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { contactRouter } from '~/server/api/routers/contact';
 import { createCallerFactory } from '~/server/api/trpc';
-
-import { textOf } from '~tests/stubs/renderedEmail';
 
 interface RateLimitRequest {
     readonly bucket: string;
@@ -19,8 +17,7 @@ const mocks = vi.hoisted(() => ({
     captureError: vi.fn(),
     fullMailKinds: vi.fn<() => Promise<readonly string[]>>(),
     isWithinRateLimit: vi.fn<(request: RateLimitRequest) => Promise<boolean>>(),
-    keepMail:
-        vi.fn<(db: unknown, message: EmailMessage) => Promise<boolean>>(),
+    keepMail: vi.fn<(db: unknown, message: EmailMessage) => Promise<boolean>>(),
 }));
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));

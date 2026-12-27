@@ -26,9 +26,8 @@ import { useText } from '~/lib/i18n/useText';
 import { AlertKind, AlertSeverity } from '~/lib/prop-accounts';
 
 import type { AlertAction } from './alertAction';
-import type { OverviewAlert } from './portfolioAlerts';
-
 import { type AlertGroup, groupAlertsByKind } from './AlertGroups';
+import type { OverviewAlert } from './portfolioAlerts';
 
 const FIRST_ALERTS = 4;
 

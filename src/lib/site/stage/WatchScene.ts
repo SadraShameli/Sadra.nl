@@ -4,12 +4,11 @@ import { NyseBell } from '~/lib/site/NyseBell';
 import { ColorMode } from '~/lib/theme';
 
 import type { ExplodedLayer } from './ExplodedLayer';
-import type { WatchContent } from './StageRecipe';
-
 import { easeOutExpo, MotionTrack } from './MotionTrack';
 import { MovingPart } from './MovingPart';
 import { StageMotion, type StageOptions, StageQuality } from './StageOptions';
 import { createStagePalette, type StagePalette } from './StagePalette';
+import type { WatchContent } from './StageRecipe';
 import { isTallStage, type StageFrame, StageScene } from './StageScene';
 import { WatchCase } from './watch/WatchCase';
 import { WatchDial } from './watch/WatchDial';

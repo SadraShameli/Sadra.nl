@@ -1,16 +1,18 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { DUTCH_ENGINE_TEXT, ENGINE_TEXT } from '~tests/stubs/engineText';
+import { flatLabel, labelText } from '~tests/stubs/fundedCandidateLabels';
+import { withMessages } from '~tests/stubs/withMessages';
 
+import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
+import { FundedColumn } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/fundedOptimizer/FundedColumn';
 import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import { WorkerTaskPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
 import type {
     FundedSweepProgress,
     FundedSweepResult,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/fundedSweepWorkerMessages';
-
-import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
-import { FundedColumn } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/fundedOptimizer/FundedColumn';
-import { WorkerTaskPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
 import { Locale } from '~/lib/i18n/Locale';
 import { findFirm, FirmId, serializePlanId } from '~/lib/prop-calculator';
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
@@ -28,9 +30,6 @@ import {
 } from '~/lib/prop-calculator/optimize';
 import { simulate } from '~/lib/prop-calculator/simulator';
 
-import { DUTCH_ENGINE_TEXT, ENGINE_TEXT } from '~tests/stubs/engineText';
-import { flatLabel, labelText } from '~tests/stubs/fundedCandidateLabels';
-import { withMessages } from '~tests/stubs/withMessages';
 import { infoText } from './infoPopover';
 import { clickColumnHeader } from './tableSorting';
 

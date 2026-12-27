@@ -15,9 +15,6 @@ import {
 import { toast } from 'sonner';
 import { z } from 'zod';
 
-import type { FullTextContext } from '~/lib/i18n/Translator';
-import type { AccountsText } from '~/lib/prop-accounts/core';
-
 import { ACCOUNT_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import { accountFirmOptions } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountPlanOptions';
 import {
@@ -45,6 +42,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
 import { Textarea } from '~/components/ui/textarea';
 import { WarningNote } from '~/components/WarningNote';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
+import type { FullTextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     AccountStage,
@@ -56,6 +54,7 @@ import {
     RoundStatus,
     usdCentsText,
 } from '~/lib/prop-accounts';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import {
     ACCOUNT_CSV_COLUMNS,
     AccountCsvColumn,

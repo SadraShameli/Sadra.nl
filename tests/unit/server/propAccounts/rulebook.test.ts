@@ -1,6 +1,9 @@
-import type { z } from 'zod';
-
 import { describe, expect, it, vi } from 'vitest';
+import type { z } from 'zod';
+import {
+    assertUserScopedWhere,
+    insertedColumnValues,
+} from '~tests/unit/server/fakeDatabase';
 
 import {
     DEFAULT_RULEBOOK,
@@ -13,7 +16,6 @@ import {
     PropStoredRecordRejection,
 } from '~/lib/schemas/propAccountOutputs';
 
-import { assertUserScopedWhere, insertedColumnValues } from '~tests/unit/server/fakeDatabase';
 import {
     callerFor,
     defined,

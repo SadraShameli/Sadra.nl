@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import { describeFirstPayoutGate } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/firstPayoutGate';
 import {
@@ -10,9 +12,6 @@ import {
     type PlanId,
 } from '~/lib/prop-calculator';
 import { findFirm } from '~/lib/prop-calculator/firms';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 function planFor(planId: PlanId): Plan {
     const plan = findFirm(planId.firm)?.findPlan(planId);

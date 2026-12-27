@@ -2,9 +2,8 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { ToolbarSelectProperties } from '~/components/ui/toolbar-select';
-
 import ReadingSection from '~/app/[locale]/(app)/_components/Reading/Reading';
+import type { ToolbarSelectProperties } from '~/components/ui/toolbar-select';
 
 const harness = vi.hoisted(() => ({
     inputs: [] as unknown[],

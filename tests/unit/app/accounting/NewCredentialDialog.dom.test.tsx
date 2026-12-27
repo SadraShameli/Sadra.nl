@@ -6,13 +6,6 @@ import {
 import { act, Activity } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { NewCredentialDialog } from '~/app/[locale]/(dashboard)/profile/accounting/_components/NewCredentialDialog';
-import {
-    CredentialKind,
-    CredentialRegistry,
-} from '~/lib/accounting/credentials/index';
-
 import {
     cancelDialog,
     dialogField,
@@ -22,6 +15,12 @@ import {
     typeInto,
 } from '~tests/unit/components/formDialog';
 import { confirmRowAction } from '~tests/unit/components/rowActionsMenu';
+
+import { NewCredentialDialog } from '~/app/[locale]/(dashboard)/profile/accounting/_components/NewCredentialDialog';
+import {
+    CredentialKind,
+    CredentialRegistry,
+} from '~/lib/accounting/credentials/index';
 
 const backend = vi.hoisted(() => ({
     create: vi.fn<(input: unknown) => Promise<unknown>>(),

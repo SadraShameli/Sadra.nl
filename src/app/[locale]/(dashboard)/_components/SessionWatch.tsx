@@ -10,7 +10,6 @@ import {
 } from '~/lib/auth/useSessionCheck';
 
 import type { DashboardUser } from './DashboardUser';
-
 import { SessionEndedDialog } from './SessionEndedDialog';
 
 const NO_SESSION: ShownSession = { refreshAt: null, userId: null };

@@ -1,10 +1,9 @@
-import type { CalculatorState } from './types';
-
 import {
     isCalculatorInputsPath,
     pageOwnedParametersOnPath,
     pageStateBlobsOnPath,
 } from './toolCatalog';
+import type { CalculatorState } from './types';
 import { encodeState, type EncodeStateOptions } from './urlState';
 
 export function nextUrl(

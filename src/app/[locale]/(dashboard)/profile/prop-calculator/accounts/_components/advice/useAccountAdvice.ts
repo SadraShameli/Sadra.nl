@@ -2,10 +2,6 @@
 
 import { useMemo } from 'react';
 
-import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
-import type { TranslateErrorText } from '~/lib/i18n/ErrorText';
-import type { FirmId, PlanOptIns } from '~/lib/prop-calculator';
-
 import { ComputationId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationId';
 import {
     type CachedWorkerTask,
@@ -22,7 +18,10 @@ import {
     type AdvisorWorkerRequest,
     type AdvisorWorkerResult,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/advisorWorkerMessages';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { TranslateErrorText } from '~/lib/i18n/ErrorText';
 import { useText } from '~/lib/i18n/useText';
+import type { FirmId, PlanOptIns } from '~/lib/prop-calculator';
 import {
     type Advice,
     AdviceStalenessKind,

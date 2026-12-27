@@ -1,4 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import {
+    toyDpConfig,
+    toyPlan,
+} from '~tests/unit/lib/prop-calculator/evalStateValueToy';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import {
     type AccountState,
@@ -22,9 +27,6 @@ import {
 } from '~/lib/prop-calculator/core';
 import { TopStep } from '~/lib/prop-calculator/firms/topstep/TopStep';
 import { simulate } from '~/lib/prop-calculator/simulator';
-
-import { EM_DASH } from '~tests/unit/proseDashes';
-import { toyDpConfig, toyPlan } from '~tests/unit/lib/prop-calculator/evalStateValueToy';
 
 const HORIZON_DAYS = 2;
 const MAX_ACTION_DOLLARS = 100;

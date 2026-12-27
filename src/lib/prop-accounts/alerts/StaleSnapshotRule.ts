@@ -9,7 +9,6 @@ import {
 } from '~/lib/prop-accounts/metrics';
 
 import type { AccountAlert } from './AccountAlert';
-
 import {
     type AlertContext,
     isActive,

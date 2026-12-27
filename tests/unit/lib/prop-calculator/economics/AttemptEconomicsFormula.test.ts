@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     attemptEconomicsOfRun,
@@ -9,8 +11,6 @@ import {
     type RunAttemptEconomics,
     type RunAttemptOutputs,
 } from '~/lib/prop-calculator/economics';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../../../../..');
 

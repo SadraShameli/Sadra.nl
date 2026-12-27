@@ -1,5 +1,4 @@
 import type { Locale } from './Locale';
-
 import { explicitLocalePath, splitLocale } from './localePath';
 
 export function languageSwitchUrl(

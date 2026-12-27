@@ -1,8 +1,5 @@
 import { useMemo, useState } from 'react';
 
-import type { CopyGroupRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/copyGroups/copyGroupRows';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import { parsePositionSizeStop } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/positionSize/positionSizeUrlState';
 import {
     DEFAULT_ENTRY_INSTRUMENT,
@@ -12,6 +9,7 @@ import {
     RungTable,
     type RungTableRow,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/RungTable';
+import type { CopyGroupRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/copyGroups/copyGroupRows';
 import { DisclosureTrigger } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/DisclosureTrigger';
 import { EnterBalancesButton } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/EnterBalancesButton';
 import { InfoNote } from '~/components/InfoNote';
@@ -33,10 +31,10 @@ import {
     LiveTriggerCoverage,
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
-
-import type { CopyGroupsText } from './copyGroupSimulationModel';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import { CopyGroupSimulationCard } from './CopyGroupSimulationCard';
+import type { CopyGroupsText } from './copyGroupSimulationModel';
 import {
     bindingMemberIdsOf,
     copyGroupPayoutCountBlockText,

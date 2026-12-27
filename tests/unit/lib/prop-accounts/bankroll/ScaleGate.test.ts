@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
-
-import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    fee,
+    ledger,
+    payout,
+    purchased,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import {
     scaleGateFromLedger,
@@ -16,16 +23,7 @@ import {
     FeeKind,
     usdCents,
 } from '~/lib/prop-accounts/core';
-
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    fee,
-    ledger,
-    payout,
-    purchased,
-} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
+import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
 
 const NO_THRESHOLDS: SampleThresholds = {
     minClosedRounds: null,

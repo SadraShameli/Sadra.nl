@@ -1,5 +1,3 @@
-import type { CacheFs } from 'next/dist/shared/lib/utils';
-
 import {
     mkdtemp,
     readdir,
@@ -10,6 +8,8 @@ import {
 } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
+import type { CacheFs } from 'next/dist/shared/lib/utils';
 import { afterAll, expect, it, vi } from 'vitest';
 
 import ImageCache from '~/server/ImageCache';

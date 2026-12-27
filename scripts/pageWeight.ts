@@ -1,7 +1,8 @@
-import { gzipSync } from 'bun';
 import { existsSync, globSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+
+import { gzipSync } from 'bun';
 import { z } from 'zod';
 
 const ALLOWED_GROWTH = 1.05;

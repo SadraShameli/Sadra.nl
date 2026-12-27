@@ -1,7 +1,6 @@
-import type { CurrencyCode } from '~/lib/accounting/core/types';
-
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { LedgerId } from '~/lib/accounting/core/ids';
+import type { CurrencyCode } from '~/lib/accounting/core/types';
 
 enum CredentialLabel {
     Rise = 'Main - Rise',

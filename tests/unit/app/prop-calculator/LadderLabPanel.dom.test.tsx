@@ -9,8 +9,7 @@ import {
     type Mock,
     vi,
 } from 'vitest';
-
-import type * as DataTableModule from '~/components/ui/data-table';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import LadderLabPanel from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/LadderLabPanel';
 import {
@@ -29,6 +28,7 @@ import {
     type LadderSearchInputs,
     type LadderSearchState,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ladderSearchTypes';
+import type * as DataTableModule from '~/components/ui/data-table';
 import {
     ApexVariant,
     type DayPolicy,
@@ -43,7 +43,6 @@ import {
 } from '~/lib/prop-calculator';
 import { findFirm } from '~/lib/prop-calculator/firms';
 
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 import { infoText } from './infoPopover';
 import { labelledSelect, selectedText } from './labelledControl';
 

@@ -2,8 +2,8 @@ import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import {
     ceilToWholeCents,
-    dollars,
     type Dollars,
+    dollars,
     type Fraction0to1,
     ONE_CENT,
 } from './lib/units';

@@ -7,8 +7,6 @@ import {
 import { isoDaysBetween } from '~/lib/prop-calculator';
 
 import type { AccountAlert, AlertDisclosure } from './AccountAlert';
-import type { AlertMessage } from './AlertMessage';
-
 import {
     type AlertContext,
     isActive,
@@ -16,6 +14,7 @@ import {
     type MonitoredAccount,
 } from './AlertContext';
 import { AlertKind } from './AlertKind';
+import type { AlertMessage } from './AlertMessage';
 import { AccountAlertRule } from './AlertRule';
 import { AlertSeverity } from './AlertSeverity';
 import { TradingSessionCalendar } from './TradingSessionCalendar';

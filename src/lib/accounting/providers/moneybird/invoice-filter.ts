@@ -1,6 +1,5 @@
-import type { DateBounds } from '~/lib/accounting/providers/date-filter';
-
 import { type ISODate, IsoDate } from '~/lib/accounting/core/date';
+import type { DateBounds } from '~/lib/accounting/providers/date-filter';
 
 const EARLIEST_PERIOD_DATE = IsoDate.parse('2000-01-01');
 const LATEST_PERIOD_DATE = IsoDate.parse('2100-01-01');

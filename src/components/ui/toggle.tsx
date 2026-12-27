@@ -7,7 +7,7 @@ import * as React from 'react';
 import { cn } from '~/lib/utilities';
 
 const toggleVariants = cva(
-    'inline-flex items-center justify-center rounded-full text-sm font-medium ring-offset-background transition-[color,box-shadow] whitespace-nowrap aria-invalid:border-destructive aria-invalid:ring-destructive/20 hover:bg-muted hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 gap-2',
+    'inline-flex items-center justify-center gap-2 rounded-full text-sm font-medium whitespace-nowrap ring-offset-background transition-[color,box-shadow] hover:bg-muted hover:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
     {
         defaultVariants: {
             size: 'default',
@@ -15,9 +15,9 @@ const toggleVariants = cva(
         },
         variants: {
             size: {
-                default: 'h-10 px-3 min-w-10 md:h-9 md:min-w-9',
-                lg: 'h-10 px-5 min-w-10',
-                sm: 'h-10 px-2.5 min-w-10 md:h-8 md:min-w-8',
+                default: 'h-10 min-w-10 px-3 md:h-9 md:min-w-9',
+                lg: 'h-10 min-w-10 px-5',
+                sm: 'h-10 min-w-10 px-2.5 md:h-8 md:min-w-8',
             },
             variant: {
                 bare: 'bg-transparent',

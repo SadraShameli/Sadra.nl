@@ -1,11 +1,10 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withPageMessages } from '~tests/stubs/withMessages';
 
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { Locale } from '~/lib/i18n/Locale';
-
-import { withPageMessages } from '~tests/stubs/withMessages';
 
 const harness = vi.hoisted(() => {
     const state = { refetch: vi.fn() };

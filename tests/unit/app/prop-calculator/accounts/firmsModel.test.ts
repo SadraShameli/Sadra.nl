@@ -1,8 +1,16 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
 
-import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
+import { describe, expect, it } from 'vitest';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    fee,
+    ledger,
+    payout,
+    purchased,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import { firmsModelOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/firms/firmsModel';
 import {
@@ -18,16 +26,7 @@ import {
     firmKeyId,
 } from '~/lib/prop-accounts/core';
 import { LiveTransferRateUnavailable } from '~/lib/prop-accounts/firms';
-
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    fee,
-    ledger,
-    payout,
-    purchased,
-} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
+import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
 
 const NO_THRESHOLDS: SampleThresholds = {
     minClosedRounds: null,

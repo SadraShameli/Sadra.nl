@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 import {
     AlphaFuturesVariant,
@@ -29,7 +30,6 @@ import {
     simulatePortfolio,
 } from '~/lib/prop-calculator/simulator';
 
-import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 import { payoutCapToyPlan } from './toyPlans';
 
 function planFor(id: PlanId): Plan {

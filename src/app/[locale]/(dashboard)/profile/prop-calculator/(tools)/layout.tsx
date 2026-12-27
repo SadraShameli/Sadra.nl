@@ -1,5 +1,4 @@
 import type { Instant } from 'next';
-
 import { Suspense } from 'react';
 
 import { CalculatorProvider } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';

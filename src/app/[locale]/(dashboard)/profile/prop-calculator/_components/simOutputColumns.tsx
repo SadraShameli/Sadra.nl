@@ -1,14 +1,12 @@
-import type { SimOutputs } from '~/lib/prop-calculator';
-
 import {
     DataTableCardPriority,
     type DataTableColumn,
     DataTableColumnKind,
 } from '~/components/ui/data-table';
+import type { SimOutputs } from '~/lib/prop-calculator';
 import { shareOfTrialsText } from '~/lib/prop-calculator/simulator';
 
 import type { ToolsText } from './ToolsText';
-
 import { ValueOrMissing } from './ValueOrMissing';
 
 export enum SimOutputColumn {

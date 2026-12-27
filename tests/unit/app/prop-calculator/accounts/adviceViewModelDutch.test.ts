@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { DUTCH_ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { adviceTextsIn } from '~tests/stubs/adviceTexts';
 
 import {
     AdviceDisplayKind,
@@ -30,8 +32,6 @@ import {
     PayoutWaitBasis,
 } from '~/lib/prop-calculator/advisor';
 
-import { DUTCH_ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { adviceTextsIn } from '~tests/stubs/adviceTexts';
 import { NO_PERSONAL_LIMITS } from './personalLimitsFixture';
 
 const DUTCH = adviceTextsIn(Locale.Dutch);

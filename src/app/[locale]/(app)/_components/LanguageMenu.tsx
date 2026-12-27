@@ -1,6 +1,5 @@
-import type { ComponentProps } from 'react';
-
 import { useLocale } from 'next-intl';
+import type { ComponentProps } from 'react';
 
 import {
     DropdownMenu,

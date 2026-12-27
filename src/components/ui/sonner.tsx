@@ -11,7 +11,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { useEffect } from 'react';
-import { Toaster as Sonner, toast, useSonner } from 'sonner';
+import { toast, Toaster as Sonner, useSonner } from 'sonner';
 
 import { useDoesMediaMatch } from '~/components/useDoesMediaMatch';
 

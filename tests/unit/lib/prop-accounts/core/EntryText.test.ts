@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { englishErrorText } from '~tests/stubs/engineText';
 
 import {
     COUNT_ENTRY_MESSAGE,
@@ -10,8 +11,6 @@ import {
     usdCents,
     usdCentsToText,
 } from '~/lib/prop-accounts';
-
-import { englishErrorText } from '~tests/stubs/engineText';
 
 describe('parseMoneyText', () => {
     it.each([

@@ -1,8 +1,7 @@
 import 'server-only';
 
-import type { ProviderSession } from '~/lib/accounting/providers/provider';
-
 import { tellFailure } from '~/lib/accounting/core/tellFailure';
+import type { ProviderSession } from '~/lib/accounting/providers/provider';
 
 export async function closeSession(session: ProviderSession): Promise<void> {
     try {

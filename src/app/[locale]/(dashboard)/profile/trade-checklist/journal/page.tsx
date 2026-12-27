@@ -1,8 +1,6 @@
 import { desc, eq } from 'drizzle-orm';
 import { Suspense } from 'react';
 
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
-
 import {
     pageMetadata,
     readPageName,
@@ -20,6 +18,7 @@ import { loginRedirectForPage } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { shownAssessment, shownPlanName } from '~/lib/trading/planText';
 import { readStoredAssessment } from '~/lib/trading/readStoredRecords';
+import type { StoredAssessment } from '~/lib/trading/storedAssessment';
 import { db, tradeAssessments, tradingPlans } from '~/server/db';
 
 type TradeJournalProperties = Pick<
@@ -50,14 +49,9 @@ export default async function TradeJournalPage({
     );
 }
 
-async function TradeJournalContent({
-    searchParams,
-}: TradeJournalProperties) {
+async function TradeJournalContent({ searchParams }: TradeJournalProperties) {
     const { id: userId } = await requireSessionUser(
-        loginRedirectForPage(
-            routes.tradeChecklist.journal,
-            await searchParams,
-        ),
+        loginRedirectForPage(routes.tradeChecklist.journal, await searchParams),
     );
 
     const text = await serverText('tradeChecklist');

@@ -1,21 +1,19 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
-
-import type { EmailMessage } from '~/lib/email/message';
+import {
+    createFakeDatabase,
+    insertedColumnValues,
+} from '~tests/unit/server/fakeDatabase';
 
 import { EmailKind } from '~/lib/email/EmailKind';
 import { keepMail } from '~/lib/email/keepMail';
+import type { EmailMessage } from '~/lib/email/message';
 import { ContactFormEmail } from '~/lib/email/messages/contact-form';
 import { DeviceCreatedEmail } from '~/lib/email/messages/device-created';
 import { LoudnessAlertEmail } from '~/lib/email/messages/loudness-alert';
 import { PasswordResetEmail } from '~/lib/email/messages/password-reset';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
-
-import {
-    createFakeDatabase,
-    insertedColumnValues,
-} from '~tests/unit/server/fakeDatabase';
 
 const state = vi.hoisted(() => ({
     info: vi.fn(),

@@ -1,5 +1,3 @@
-import type { SimStart } from '~/lib/prop-calculator/simulator';
-
 import { describeSimulationFailure } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/simulationFailure';
 import {
     type Plan,
@@ -18,6 +16,7 @@ import {
     tradeValueSwing,
     valueAtState,
 } from '~/lib/prop-calculator/advisor/value';
+import type { SimStart } from '~/lib/prop-calculator/simulator';
 
 import {
     type AdvisorRequestOutcome,

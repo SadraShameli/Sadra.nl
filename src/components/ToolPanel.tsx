@@ -1,8 +1,5 @@
-import type { ComponentProps, ReactNode, Ref } from 'react';
-
 import { useTranslations } from 'next-intl';
-
-import type { TitleTag } from '~/components/ui/title-tag';
+import type { ComponentProps, ReactNode, Ref } from 'react';
 
 import { ComputingIndicator } from '~/components/ComputingIndicator';
 import { NotPrintedYet } from '~/components/NotPrintedYet';
@@ -10,6 +7,7 @@ import { ToolSectionHeading } from '~/components/ToolSectionHeading';
 import { Card, CardContent, CardHeader } from '~/components/ui/card';
 import InfoPopover from '~/components/ui/info-popover';
 import { INFO_ROOM_CLASS } from '~/components/ui/info-room';
+import type { TitleTag } from '~/components/ui/title-tag';
 import { cn } from '~/lib/utilities';
 
 type ToolPanelProperties = Omit<ComponentProps<typeof Card>, 'title'> & {

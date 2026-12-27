@@ -1,5 +1,6 @@
 import { type ArgsDef, parseArgs } from 'citty';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import optimizeFunded from '~/cli/commands/prop/optimize/funded/command';
 import {
@@ -14,7 +15,6 @@ import {
     type LiveTransferNote,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { resetExitCode } from './exitCode';
 
 const FLEX_NOTE = ENGINE_TEXT.t(

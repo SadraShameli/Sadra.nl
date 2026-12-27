@@ -1,6 +1,5 @@
-import type { Metadata } from 'next';
-
 import { count, desc, eq } from 'drizzle-orm';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import {
@@ -50,7 +49,9 @@ export default async function TradeChecklistPage() {
 }
 
 async function TradeChecklistContent() {
-    const user = await requireSessionUser(loginRedirectFor(routes.tradeChecklist.index));
+    const user = await requireSessionUser(
+        loginRedirectFor(routes.tradeChecklist.index),
+    );
     const userId = user.id;
 
     const text = await serverText('tradeChecklist');

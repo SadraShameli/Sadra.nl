@@ -1,5 +1,6 @@
 import { type ArgsDef, parseArgs } from 'citty';
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     dpArguments,
@@ -29,8 +30,6 @@ import {
     warmFirmsRegistryCache,
 } from '~/lib/prop-calculator/core/FundedStateValue';
 import { AlphaFutures } from '~/lib/prop-calculator/firms/alphafutures/AlphaFutures';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const ARGS = { ...planArguments, ...tradingArguments } satisfies ArgsDef;
 

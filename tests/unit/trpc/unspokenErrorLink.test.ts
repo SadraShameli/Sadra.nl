@@ -2,9 +2,8 @@ import { createTRPCClient, httpLink, routerType } from '@trpc/client';
 import SuperJSON from 'superjson';
 import { expect, it } from 'vitest';
 
-import type { AppRouter } from '~/server/api/root';
-
 import { holdsData } from '~/lib/observability/scrub';
+import type { AppRouter } from '~/server/api/root';
 import { unspokenErrorLink } from '~/trpc/unspokenErrorLink';
 
 it('keeps what the server told a person out of the reports, and shows it all the same', async () => {

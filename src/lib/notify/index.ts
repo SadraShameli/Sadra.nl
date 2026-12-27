@@ -1,12 +1,11 @@
 import 'server-only';
 import { and, eq } from 'drizzle-orm';
 
-import type { TextContext } from '~/lib/i18n/Translator';
-import type { EventType } from '~/lib/notify/types';
-
 import { type EmailMessage, keepMail } from '~/lib/email';
 import { DEFAULT_LOCALE } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
+import type { TextContext } from '~/lib/i18n/Translator';
+import type { EventType } from '~/lib/notify/types';
 import { captureError } from '~/lib/observability/logger';
 import { type db, notificationPreference, user } from '~/server/db';
 

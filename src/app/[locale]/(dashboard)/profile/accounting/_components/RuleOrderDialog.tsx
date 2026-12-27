@@ -25,7 +25,6 @@ import {
 import { useTRPC } from '~/trpc/react';
 
 import type { RuleView } from './RuleFormDialog';
-
 import { RuleSearchText, useRuleSearchText } from './RuleSearchText';
 import { toastError } from './toastError';
 

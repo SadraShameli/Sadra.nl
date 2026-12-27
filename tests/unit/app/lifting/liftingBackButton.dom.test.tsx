@@ -2,14 +2,13 @@ import { useQuery } from '@tanstack/react-query';
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { AnsweringTrpc } from '~tests/unit/app/accounting/AnsweringTrpc';
 
 import { PENDING_WORKOUT } from '~/app/[locale]/(dashboard)/profile/lifting/_components/pendingRecords';
 import { WorkoutDetailView } from '~/app/[locale]/(dashboard)/profile/lifting/_components/WorkoutDetail';
 import { TooltipProvider } from '~/components/ui/tooltip';
 import { createQueryClient } from '~/trpc/query-client';
 import { useTRPC } from '~/trpc/react';
-
-import { AnsweringTrpc } from '~tests/unit/app/accounting/AnsweringTrpc';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 

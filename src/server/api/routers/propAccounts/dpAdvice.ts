@@ -1,11 +1,6 @@
 import 'server-only';
 import { z } from 'zod';
 
-import type {
-    PropAccountSnapshotRow,
-    PropPayoutRow,
-} from '~/server/db/schemas/prop';
-
 import {
     compareText,
     payoutDebitedOn,
@@ -24,6 +19,10 @@ import { payoutDebitDayOf } from '~/lib/prop-calculator/firms';
 import { accountIdSchema } from '~/lib/schemas/propAccounts';
 import { propDpAdviceOutputSchema } from '~/lib/schemas/propRecordOutputs';
 import { createTRPCRouter } from '~/server/api/trpc';
+import type {
+    PropAccountSnapshotRow,
+    PropPayoutRow,
+} from '~/server/db/schemas/prop';
 
 import { propProcedure } from './mutationGuard';
 

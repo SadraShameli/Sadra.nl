@@ -14,9 +14,6 @@ import { type ReactNode, useMemo, useState } from 'react';
 import { useForm, useFormState, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
 
-import type { CredentialDescriptor } from '~/lib/accounting/credentials/index';
-import type { CredentialKind } from '~/lib/accounting/credentials/registry';
-
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { FormDialog } from '~/components/FormDialog';
 import { LoadNotice } from '~/components/LoadedContent';
@@ -47,11 +44,13 @@ import {
     useDisplayDateTime,
 } from '~/components/useDisplayDateTime';
 import { useOnLeave } from '~/components/useOnLeave';
+import type { CredentialDescriptor } from '~/lib/accounting/credentials/index';
 import {
     CredentialRegistry,
     CredentialRole,
     MetaFieldType,
 } from '~/lib/accounting/credentials/index';
+import type { CredentialKind } from '~/lib/accounting/credentials/registry';
 import { errorMessage } from '~/lib/errorMessage';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
 import {

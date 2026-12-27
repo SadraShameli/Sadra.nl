@@ -1,6 +1,6 @@
 import {
-    cumulativePayoutTriggerAssumption,
     type CumulativePayoutTriggerAssumption,
+    cumulativePayoutTriggerAssumption,
     type CumulativePayoutTriggerInputs,
 } from '~/lib/prop-calculator/advisor/Assumption';
 import {

@@ -1,10 +1,9 @@
+import { compareText } from '~/lib/prop-accounts/core';
 import type {
     PayoutTiming,
     PlanPayoutTiming,
     SampledEstimate,
 } from '~/lib/prop-accounts/metrics';
-
-import { compareText } from '~/lib/prop-accounts/core';
 
 import type { OverviewText } from './OverviewText';
 

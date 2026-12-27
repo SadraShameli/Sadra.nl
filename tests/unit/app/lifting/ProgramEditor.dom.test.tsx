@@ -1,15 +1,13 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { LoadedProgramDraft } from '~/lib/lifting/programs/ProgramDraft';
+import { typeInto } from '~tests/unit/components/formDialog';
+import { openLeavablePage } from '~tests/unit/components/leavablePage';
 
 import { ProgramEditor } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/ProgramEditor';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { TooltipProvider } from '~/components/ui/tooltip';
-
-import { typeInto } from '~tests/unit/components/formDialog';
-import { openLeavablePage } from '~tests/unit/components/leavablePage';
+import type { LoadedProgramDraft } from '~/lib/lifting/programs/ProgramDraft';
 
 const harness = vi.hoisted(() => ({ created: [] as unknown[] }));
 

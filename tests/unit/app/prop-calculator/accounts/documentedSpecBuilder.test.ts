@@ -1,8 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { describe, expect, expectTypeOf, it } from 'vitest';
 
-import type { AccountPersonalPolicy } from '~/lib/prop-accounts';
+import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import {
     buildDocumentedSpec,
@@ -10,6 +9,7 @@ import {
     overviewRequestsFor,
     withPersonalPolicy,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
+import type { AccountPersonalPolicy } from '~/lib/prop-accounts';
 import {
     type Dollars,
     dollars,

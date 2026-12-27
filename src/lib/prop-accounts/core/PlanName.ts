@@ -1,7 +1,6 @@
-import type { Plan } from '~/lib/prop-calculator';
-
 import { Locale } from '~/lib/i18n/Locale';
 import { localeFormat } from '~/lib/i18n/LocaleFormat';
+import type { Plan } from '~/lib/prop-calculator';
 
 export enum PlanLossLimit {
     With = 'with',

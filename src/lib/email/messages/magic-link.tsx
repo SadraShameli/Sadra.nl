@@ -1,8 +1,5 @@
 import type { ReactElement } from 'react';
-
 import { Heading, Text } from 'react-email';
-
-import type { TextContext } from '~/lib/i18n/Translator';
 
 import {
     emailCodeLifetimeText,
@@ -12,6 +9,7 @@ import {
 import { EmailKind } from '~/lib/email/EmailKind';
 import { EmailMessage } from '~/lib/email/message';
 import { BaseEmail } from '~/lib/email/templates/base';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { SITE_NAME } from '~/lib/site/siteName';
 import { MailButton } from '~/server/email/mail-button';
 import { MailCode } from '~/server/email/mail-code';

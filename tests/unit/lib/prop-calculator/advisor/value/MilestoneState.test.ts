@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { inEnglish } from '~tests/stubs/engineText';
 
 import {
     buildEnginePolicy,
@@ -43,8 +44,6 @@ import {
     LiveNotModeledReason,
     livePlanApplicability,
 } from '~/lib/prop-calculator/firms';
-
-import { inEnglish } from '~tests/stubs/engineText';
 
 function e8SignaturePlan(): Plan {
     const plan = findFirm(FirmId.E8Futures)?.findPlan({

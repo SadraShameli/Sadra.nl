@@ -2,6 +2,8 @@ import { QueryClient } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { stubLocationAssign } from '~tests/unit/app/stubLocationAssign';
 
 import {
     NavigationBlockerProvider,
@@ -10,9 +12,6 @@ import {
 import { useSignOut } from '~/lib/auth/useSignOut';
 import { routes } from '~/lib/site/routes';
 import { currentQueryClient } from '~/trpc/currentQueryClient';
-
-import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
-import { stubLocationAssign } from '~tests/unit/app/stubLocationAssign';
 
 interface Mounted {
     readonly container: HTMLDivElement;

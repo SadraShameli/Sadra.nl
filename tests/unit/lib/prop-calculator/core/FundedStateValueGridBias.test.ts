@@ -1,4 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import {
+    lockAtOneFiftyToyPlan,
+    paysTheFirstWinningCloseToyPlan,
+    TOY_DRAWDOWN,
+} from '~tests/unit/lib/prop-calculator/fundedStateValueToy';
 
 import {
     dollars,
@@ -9,12 +14,6 @@ import {
 import { computeFundedStateValue } from '~/lib/prop-calculator/core/FundedStateValue';
 import { TopStep } from '~/lib/prop-calculator/firms/topstep/TopStep';
 import { simulate } from '~/lib/prop-calculator/simulator';
-
-import {
-    lockAtOneFiftyToyPlan,
-    paysTheFirstWinningCloseToyPlan,
-    TOY_DRAWDOWN,
-} from '~tests/unit/lib/prop-calculator/fundedStateValueToy';
 
 const COARSE_GRID = {
     actionStepMultiple: 0.5,

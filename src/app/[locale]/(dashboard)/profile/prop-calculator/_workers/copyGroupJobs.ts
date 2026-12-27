@@ -2,8 +2,8 @@ import { describeSimulationFailure } from '~/app/[locale]/(dashboard)/profile/pr
 import { errorText } from '~/lib/i18n/ErrorText';
 import {
     DEFAULT_RUNG_SIZING,
-    dollars,
     type Dollars,
+    dollars,
     fraction,
     type Fraction0to1,
     type Plan,

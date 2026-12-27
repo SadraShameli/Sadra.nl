@@ -1,6 +1,25 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
+import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
+import {
+    clickColumnHeader,
+    columnTexts,
+} from '~tests/unit/app/prop-calculator/tableSorting';
+import {
+    dialogTitled,
+    findDialogTitled,
+    typeInto,
+} from '~tests/unit/components/formDialog';
+import {
+    chooseRowAction,
+    confirmRowAction,
+    openRowActions,
+    rowActionItem,
+    rowActionLabels,
+} from '~tests/unit/components/rowActionsMenu';
+import { transfer } from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import { usePublishedCrumb } from '~/app/[locale]/(dashboard)/_components/pageCrumbStore';
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
@@ -66,22 +85,6 @@ import {
 } from '~/lib/schemas/propAccountOutputs';
 import { routes } from '~/lib/site/routes';
 
-import {
-    dialogTitled,
-    findDialogTitled,
-    typeInto,
-} from '~tests/unit/components/formDialog';
-import {
-    chooseRowAction,
-    confirmRowAction,
-    openRowActions,
-    rowActionItem,
-    rowActionLabels,
-} from '~tests/unit/components/rowActionsMenu';
-import { transfer } from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
-import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
-import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
-import { clickColumnHeader, columnTexts } from '~tests/unit/app/prop-calculator/tableSorting';
 import { pickOption } from './pickOption';
 
 interface FakeQuery {
@@ -157,15 +160,9 @@ const harness = vi.hoisted(() => {
     };
 });
 
-vi.mock(
-    '~/components/PageTabs',
-    () => import('~tests/stubs/openPageTabs'),
-);
+vi.mock('~/components/PageTabs', () => import('~tests/stubs/openPageTabs'));
 
-vi.mock(
-    '~/components/PendingPage',
-    () => import('~tests/stubs/pendingPage'),
-);
+vi.mock('~/components/PendingPage', () => import('~tests/stubs/pendingPage'));
 
 vi.mock('next/navigation', () => ({
     usePathname: () => '/profile/prop-calculator/accounts',

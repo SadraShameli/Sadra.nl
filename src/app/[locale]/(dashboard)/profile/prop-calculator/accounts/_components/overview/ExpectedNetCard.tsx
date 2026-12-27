@@ -2,7 +2,6 @@ import { Sigma } from 'lucide-react';
 import { memo, useState } from 'react';
 
 import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
-
 import {
     type FigureColumn,
     figureColumns,
@@ -14,14 +13,13 @@ import { DataTableColumnsMenuPlace } from '~/components/ui/data-table-columns-me
 import { WarningNote } from '~/components/WarningNote';
 import { useText } from '~/lib/i18n/useText';
 
-import type { OverviewText } from './OverviewText';
-
 import { CalculationNotes } from './CalculationNotes';
 import { ModelFailureNote, ModelStatusPanel } from './ModelStatusPanel';
 import { type ExpectedNetCardModel, ExpectedNetStatus } from './overviewModel';
 import { OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
+import type { OverviewText } from './OverviewText';
 
 enum ExpectedNetCardColumn {
     ActiveFundedSlots = 'active-funded-slots',

@@ -1,7 +1,7 @@
 import {
     CENTS_PER_DOLLAR,
-    dollars,
     type Dollars,
+    dollars,
 } from '~/lib/prop-calculator/core';
 
 import { RetainedCushionBasis } from './PayoutRequestDecision';

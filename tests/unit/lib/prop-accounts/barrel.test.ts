@@ -1,12 +1,11 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 import * as root from '~/lib/prop-accounts';
 import * as advice from '~/lib/prop-accounts/advice';
 import * as alerts from '~/lib/prop-accounts/alerts';
 import * as core from '~/lib/prop-accounts/core';
 import * as metrics from '~/lib/prop-accounts/metrics';
-
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 describe('the prop-accounts root barrel', () => {
     it.each([

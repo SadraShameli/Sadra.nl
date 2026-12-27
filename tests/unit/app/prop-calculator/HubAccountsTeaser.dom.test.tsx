@@ -1,10 +1,15 @@
 import { act, useSyncExternalStore } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { AccountListAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
+import {
+    account as ledgerAccount,
+    EVAL_PLAN,
+    purchased,
+    transfer,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import { HubBody } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/hub/HubBody';
+import type { AccountListAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import { hubPortfolioOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio';
 import { portfolioAlerts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import {
@@ -43,12 +48,6 @@ import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 
-import {
-    EVAL_PLAN,
-    account as ledgerAccount,
-    purchased,
-    transfer,
-} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 import { missingValueText } from './missingValue';
 import { statStripValue } from './statStripValue';
 

@@ -8,12 +8,11 @@ import { Controller, useForm, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
 
-import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
-
 import {
     useFollowToday,
     useTodayIsoDate,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import { FormDialog } from '~/components/FormDialog';
 import { LoadNotice } from '~/components/LoadedContent';
 import { MissingValue } from '~/components/MissingValue';

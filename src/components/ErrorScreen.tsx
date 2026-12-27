@@ -1,8 +1,7 @@
 import { type ComponentType, useEffect, useState } from 'react';
 
-import type { EmphasisHeading } from '~/lib/site/content';
-
 import { StatusCode, StatusScreen } from '~/components/StatusScreen';
+import type { EmphasisHeading } from '~/lib/site/content';
 
 const POWERED_MS = 1400;
 

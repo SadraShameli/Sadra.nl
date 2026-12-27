@@ -1,6 +1,9 @@
 import { act, Activity } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 
 import { WorkerTaskEventKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
 import {
@@ -38,10 +41,6 @@ import {
     type CopyGroupSimulationOutputs,
     CopyGroupSimulationRejectionKind,
 } from '~/lib/prop-calculator/simulator';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
-import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 
 class FakeWorker {
     static instances: FakeWorker[] = [];

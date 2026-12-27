@@ -3,6 +3,8 @@ import { ThemeProvider } from 'next-themes';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import { AccountMenu } from '~/app/[locale]/(app)/_components/AccountMenu';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
@@ -10,8 +12,6 @@ import { Locale } from '~/lib/i18n/Locale';
 import { siteContent } from '~/lib/site/content';
 import { routes } from '~/lib/site/routes';
 
-import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
-import { withMessages } from '~tests/stubs/withMessages';
 import { stubLocationAssign } from './stubLocationAssign';
 
 const auth = vi.hoisted(() => ({

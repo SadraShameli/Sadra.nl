@@ -6,12 +6,11 @@ import {
     type WorkerTaskRequest,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
 
+import { simulateGroupOutcomeOf } from './copyGroupJobs';
 import type {
     CopyGroupWorkerOutcome,
     CopyGroupWorkerRequest,
 } from './copyGroupWorkerMessages';
-
-import { simulateGroupOutcomeOf } from './copyGroupJobs';
 
 self.addEventListener(
     'message',

@@ -16,8 +16,7 @@ const MODIFIER_KEYS: ReadonlySet<string> = new Set(['Control', 'Meta']);
 export function usePaletteHint(): string {
     return useSyncExternalStore(
         subscribeToNothing,
-        () =>
-            APPLE_AGENT.test(navigator.userAgent) ? APPLE_HINT : OTHER_HINT,
+        () => (APPLE_AGENT.test(navigator.userAgent) ? APPLE_HINT : OTHER_HINT),
         () => APPLE_HINT,
     );
 }

@@ -1,7 +1,6 @@
 import { eq } from 'drizzle-orm';
 
 import type { Seed } from '~/cli/base/seed-group';
-
 import { db } from '~/server/db';
 import { reading } from '~/server/db/schemas/iot';
 

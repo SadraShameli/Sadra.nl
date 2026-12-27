@@ -1,6 +1,5 @@
-import type { ReconstructedFundedOrEvalAccount } from '~/lib/prop-calculator/advisor/ReconstructedAccount';
-
 import { NO_PENDING_PAYOUT_COUNTS } from '~/lib/prop-calculator/advisor';
+import type { ReconstructedFundedOrEvalAccount } from '~/lib/prop-calculator/advisor/ReconstructedAccount';
 import { type Plan, TradingPhase } from '~/lib/prop-calculator/core';
 
 export function evalStartAccount(plan: Plan): ReconstructedFundedOrEvalAccount {

@@ -1,6 +1,9 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     ComputationCache,
@@ -80,9 +83,6 @@ import {
 } from '~/lib/prop-calculator/simulator';
 import { PayoutPlannerUrlParameter } from '~/lib/schemas/payoutPlannerUrlParameter';
 
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 import { hasComputingIndicator } from './computingIndicator';
 import { infoText, withInfoTexts } from './infoPopover';
 import { statStripValue } from './statStripValue';

@@ -1,8 +1,7 @@
-import type { CurrencyCode, RawTransaction } from '~/lib/accounting/core/types';
-
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { ExplainedError } from '~/lib/accounting/core/ExplainedError';
+import type { CurrencyCode, RawTransaction } from '~/lib/accounting/core/types';
 import { CsvTable } from '~/lib/accounting/providers/csv-table';
 import { errorText } from '~/lib/i18n/ErrorText';
 

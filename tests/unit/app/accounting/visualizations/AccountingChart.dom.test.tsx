@@ -2,8 +2,6 @@ import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { expect, it, vi } from 'vitest';
 
-import type { AccountingChartPeriod } from '~/lib/accounting/visualization';
-
 import {
     AccountingChart,
     type AccountingMetric,
@@ -12,6 +10,7 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/accounting/visualizations/_components/AccountingChart';
 import { MetricUnit } from '~/app/[locale]/(dashboard)/profile/accounting/visualizations/_components/MetricValue';
 import { SeriesLook } from '~/components/ui/chart/series-look';
+import type { AccountingChartPeriod } from '~/lib/accounting/visualization';
 
 interface ReturnPoint extends AccountingChartPeriod {
     readonly net: number;

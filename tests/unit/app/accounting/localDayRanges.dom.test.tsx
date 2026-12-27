@@ -1,14 +1,12 @@
-import type { DateRange } from 'react-day-picker';
-
 import { act, type ReactNode } from 'react';
+import type { DateRange } from 'react-day-picker';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { FilterDateRangeProperties } from '~/components/ui/filter-date-range';
 
 import { RuleFormDialog } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RuleFormDialog';
 import { TransactionsBrowser } from '~/app/[locale]/(dashboard)/profile/accounting/_components/TransactionsBrowser';
 import { Dialog } from '~/components/ui/dialog';
+import type { FilterDateRangeProperties } from '~/components/ui/filter-date-range';
 import { LedgerId } from '~/lib/accounting/core/ids';
 
 const harness = vi.hoisted(() => ({

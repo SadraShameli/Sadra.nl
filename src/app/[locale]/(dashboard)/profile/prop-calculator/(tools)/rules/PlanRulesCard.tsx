@@ -2,8 +2,6 @@
 
 import { useId, useRef, useState } from 'react';
 
-import type { FirmId } from '~/lib/prop-calculator';
-
 import { DisclosureTrigger } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/DisclosureTrigger';
 import { SegmentedSwitch } from '~/components/dashboard';
 import { DetailList, DetailListLayout } from '~/components/DetailList';
@@ -36,6 +34,7 @@ import {
 } from '~/components/ui/table';
 import { useScrollStrip } from '~/components/useScrollStrip';
 import { useText } from '~/lib/i18n/useText';
+import type { FirmId } from '~/lib/prop-calculator';
 import { cn } from '~/lib/utilities';
 
 import type {

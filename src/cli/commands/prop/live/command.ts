@@ -1,5 +1,4 @@
 import type { ArgsDef } from 'citty';
-
 import { defineCommand } from 'citty';
 import { z } from 'zod';
 

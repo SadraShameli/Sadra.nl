@@ -1,11 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
+import { htmlOf } from '~tests/stubs/renderedEmail';
 
 import { mailText } from '~/lib/auth/mailText';
 import { MagicLinkEmail } from '~/lib/email/messages/magic-link';
 import { Locale } from '~/lib/i18n/Locale';
 import { LOCALE_HEADER } from '~/lib/i18n/localeHeader';
-
-import { htmlOf } from '~tests/stubs/renderedEmail';
 
 vi.mock('server-only', () => ({}));
 

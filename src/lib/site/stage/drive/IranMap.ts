@@ -11,9 +11,8 @@ import {
     Vector3,
 } from 'three';
 
-import type { StagePalette } from '~/lib/site/stage/StagePalette';
-
 import { MovingPart } from '~/lib/site/stage/MovingPart';
+import type { StagePalette } from '~/lib/site/stage/StagePalette';
 import { ColorMode } from '~/lib/theme';
 
 import { DottedLand } from './DottedLand';

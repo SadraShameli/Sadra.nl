@@ -1,7 +1,7 @@
 import type { ArgsDef } from 'citty';
-
 import { parseArgs, renderUsage } from 'citty';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import liveCommand, {
     describeAnnualWithdrawalRate,
@@ -41,7 +41,6 @@ import {
     LiveApplicabilityNote,
 } from '~/lib/prop-calculator/firms';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { capturedExitCode, resetExitCode } from './exitCode';
 import { flagsNamedButNotAccepted } from './helpFlags';
 

@@ -1,9 +1,6 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { DashboardPage } from '~/components/dashboard';
-
 import {
     cancelDialog,
     dialogField,
@@ -17,6 +14,8 @@ import {
     confirmRowAction,
     openRowActions,
 } from '~tests/unit/components/rowActionsMenu';
+
+import { DashboardPage } from '~/components/dashboard';
 
 const UNIT_ID = 3;
 

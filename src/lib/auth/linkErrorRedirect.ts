@@ -1,5 +1,4 @@
 import type { BetterAuthPlugin } from 'better-auth';
-
 import { createAuthMiddleware, isAPIError } from 'better-auth/api';
 import { z } from 'zod';
 

@@ -1,5 +1,4 @@
 import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
-
 import { PLAN_TIMEZONE } from '~/lib/trading/defaults';
 import { wallClockIn } from '~/lib/wallClock';
 

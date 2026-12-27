@@ -7,9 +7,8 @@ import {
     useState,
 } from 'react';
 
-import type { PlaybackSpeed, RecordingSummary } from './types';
-
 import { GetRandom, GetRecordingURL } from './helpers';
+import type { PlaybackSpeed, RecordingSummary } from './types';
 
 const PRESSED_BY_SPACE = 'a, button';
 const MOVED_BY_ARROWS = '[role="slider"]';

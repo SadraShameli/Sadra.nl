@@ -1,13 +1,17 @@
-import type * as Recharts from 'recharts';
-
 import { act, cloneElement, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import type * as Recharts from 'recharts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type * as UseToolsWorkerModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
-import type { SimOutputs } from '~/lib/prop-calculator/simulator';
+import { hasComputingIndicator } from '~tests/unit/app/prop-calculator/computingIndicator';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
+import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
+import {
+    TEST_ASSUMPTIONS,
+    TEST_ASSUMPTIONS_TEXT,
+} from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
+import type * as UseToolsWorkerModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
 import {
     ToolsRequestKind,
     ToolsResponseKind,
@@ -28,14 +32,7 @@ import {
     PurchaseOutlookKind,
     WaitingLimitKind,
 } from '~/lib/prop-calculator/portfolioTimeline';
-
-import {
-    TEST_ASSUMPTIONS,
-    TEST_ASSUMPTIONS_TEXT,
-} from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
-import { hasComputingIndicator } from '~tests/unit/app/prop-calculator/computingIndicator';
-import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
-import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
+import type { SimOutputs } from '~/lib/prop-calculator/simulator';
 
 const currentState = vi.hoisted(() => ({
     evalDayPolicy: null as DayPolicy | null,

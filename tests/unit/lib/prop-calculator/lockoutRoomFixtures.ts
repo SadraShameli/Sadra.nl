@@ -1,7 +1,5 @@
 import { expect } from 'vitest';
 
-import type { SimInputs, SimOutputs } from '~/lib/prop-calculator/simulator';
-
 import {
     AlphaFuturesVariant,
     ApexVariant,
@@ -26,6 +24,7 @@ import {
     wholeContractRisk,
 } from '~/lib/prop-calculator/core';
 import { findFirm } from '~/lib/prop-calculator/firms';
+import type { SimInputs, SimOutputs } from '~/lib/prop-calculator/simulator';
 
 import { withSeptemberRules } from './fixtures/septemberRules';
 

@@ -1,13 +1,12 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
-import { Locale } from '~/lib/i18n/Locale';
-
 import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 import { withMessages } from '~tests/stubs/withMessages';
 import { confirmRowAction } from '~tests/unit/components/rowActionsMenu';
+
+import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
+import { Locale } from '~/lib/i18n/Locale';
 
 const PROGRAM_ID = '00000000-0000-4000-8000-000000000001';
 const ENROLLMENT = {

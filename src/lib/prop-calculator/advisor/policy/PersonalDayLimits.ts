@@ -1,8 +1,3 @@
-import type {
-    DayProgress,
-    FundedRuleContext,
-} from '~/lib/prop-calculator/advisor/RuleContext';
-
 import { resolveNextTrade } from '~/lib/prop-calculator/advisor/DocumentedRule';
 import {
     NextTradeKind,
@@ -17,6 +12,10 @@ import {
     placeableMinimumFor,
     type SizingPlacement,
 } from '~/lib/prop-calculator/advisor/PlaceableMinimum';
+import type {
+    DayProgress,
+    FundedRuleContext,
+} from '~/lib/prop-calculator/advisor/RuleContext';
 import { SizingStage } from '~/lib/prop-calculator/advisor/SizingStage';
 import {
     type AccountState,

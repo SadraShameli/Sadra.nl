@@ -3,7 +3,6 @@
 import { createContext, type ReactNode, use } from 'react';
 
 import type { LastFigures } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/lastFigures';
-
 import { useIsPagePending } from '~/components/PendingPage';
 import { Spinner } from '~/components/ui/spinner';
 import { useText } from '~/lib/i18n/useText';

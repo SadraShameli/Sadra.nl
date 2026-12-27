@@ -1,8 +1,7 @@
 import { act, type ComponentProps } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { Answers, TradingPlanRow } from '~/lib/trading/types';
+import { dialogButton, dialogTitled } from '~tests/unit/components/formDialog';
 
 import { OutcomeDialog } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/OutcomeDialog';
 import {
@@ -15,8 +14,8 @@ import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { errorTextIn } from '~/lib/i18n/errorTextIn';
 import { Locale } from '~/lib/i18n/Locale';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
+import type { Answers, TradingPlanRow } from '~/lib/trading/types';
 
-import { dialogButton, dialogTitled } from '~tests/unit/components/formDialog';
 import { ANSWERS } from './assessmentFixture';
 
 const actions = vi.hoisted(() => ({

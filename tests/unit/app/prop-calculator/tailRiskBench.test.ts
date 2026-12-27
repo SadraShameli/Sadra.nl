@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-    gainChanceBench,
     GainChanceBench,
-    lossChanceBench,
+    gainChanceBench,
     LossChanceBench,
+    lossChanceBench,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/tailRiskBench';
 
 describe('lossChanceBench grades P(loss) on the thresholds the removed colours used', () => {

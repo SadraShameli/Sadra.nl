@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     type OverviewOutcome,
@@ -37,9 +39,6 @@ import {
     RetireComparisonVerdict,
 } from '~/lib/prop-calculator/advisor/value';
 import { LiveTransferContinuationKind } from '~/lib/prop-calculator/simulator';
-
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 function topStep(): Plan {
     const plan = findFirm(FirmId.TopStep)?.findPlan({

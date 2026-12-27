@@ -9,9 +9,6 @@ import {
     propagatedStandardError,
 } from '~/lib/prop-calculator/stats';
 
-import type { DrawdownStrategy } from './DrawdownStrategy';
-import type { Plan } from './Plan';
-
 import { type AccountState, resetForNewDay } from './AccountState';
 import { TRADING_DAYS_PER_MONTH } from './constants';
 import { DailyLossLimitKind, resolveDailyLossLimit } from './DailyLossLimit';
@@ -24,6 +21,7 @@ import {
     type RungSizing,
     shouldStopDay,
 } from './DayPolicy';
+import type { DrawdownStrategy } from './DrawdownStrategy';
 import {
     remainingEvalSessions,
     subscriptionElapsedDaysIssue,
@@ -31,6 +29,7 @@ import {
 import { type CouponDiscounts, monthlySubscriptionFee } from './FeeSchedule';
 import { LADDER_EVAL_PASS_FLOOR, MAX_LADDER_SLOTS } from './LadderLimits';
 import { CENTS_PER_DOLLAR, type ContractCount } from './lib/units';
+import type { Plan } from './Plan';
 import {
     capRiskToContractLimit,
     evalContractLimit,
@@ -161,8 +160,7 @@ export interface LadderSearchOptions {
     seed: number;
     topN?: number | undefined;
     transformLadder?:
-        | ((ladder: readonly number[]) => readonly number[])
-        | undefined;
+        ((ladder: readonly number[]) => readonly number[]) | undefined;
 }
 
 export interface LadderSearchProgress {

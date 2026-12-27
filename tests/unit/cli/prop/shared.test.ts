@@ -1,10 +1,11 @@
-import type { ArgsDef } from 'citty';
-
-import { parseArgs, runCommand } from 'citty';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
+import type { ArgsDef } from 'citty';
+import { parseArgs, runCommand } from 'citty';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { startSpinner } from '~/cli/base/spinner';
 import ladderCommand from '~/cli/commands/prop/ladder/command';
@@ -110,7 +111,6 @@ import {
     liveTransferNoteText,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { resetExitCode } from './exitCode';
 
 vi.mock('~/cli/base/spinner', { spy: true });

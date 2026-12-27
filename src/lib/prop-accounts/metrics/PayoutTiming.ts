@@ -1,11 +1,10 @@
-import type { FirmId } from '~/lib/prop-calculator';
-
 import {
     compareText,
     isEndedStatus,
     isoDaysBetween,
     paidPayoutCash,
 } from '~/lib/prop-accounts/core';
+import type { FirmId } from '~/lib/prop-calculator';
 
 import {
     copyKeyOf,

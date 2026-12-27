@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-
 import { Suspense } from 'react';
 
 import { pageMetadata } from '~/app/[locale]/(dashboard)/_components/readPageName';
@@ -35,7 +34,9 @@ export default function ProfileOverviewPage() {
 }
 
 async function OverviewContent() {
-    const user = await requireSessionUser(loginRedirectFor(routes.profile.index));
+    const user = await requireSessionUser(
+        loginRedirectFor(routes.profile.index),
+    );
     const [accounts, checklist, lifting] = await Promise.all([
         serverText('propAccounts'),
         serverText('tradeChecklist'),

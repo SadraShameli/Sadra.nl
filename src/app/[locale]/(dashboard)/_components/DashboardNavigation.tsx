@@ -37,17 +37,15 @@ import {
     MORE_BELOW_CLASS,
     useHasMoreBelow,
 } from '~/components/useHasMoreBelow';
-import { type Role, ROLE } from '~/lib/auth/roles';
+import { ROLE, type Role } from '~/lib/auth/roles';
 import { usePathname } from '~/lib/i18n/navigation';
 import { cn } from '~/lib/utilities';
-
-import type { DashboardCommandPalette } from './DashboardCommandPalette';
-import type { DashboardUser } from './DashboardUser';
 
 import {
     DashboardAccountMenu,
     DashboardAccountMenuSkeleton,
 } from './DashboardAccountMenu';
+import type { DashboardCommandPalette } from './DashboardCommandPalette';
 import {
     loadCommandPalette,
     loadMenuDialog,
@@ -58,6 +56,7 @@ import {
     DashboardToolPages,
     NAVIGATION_TEXT_CLASS,
 } from './DashboardToolPages';
+import type { DashboardUser } from './DashboardUser';
 import { FoldedTool } from './FoldedTool';
 import {
     type DashboardGroup,

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-
-import type { SimInputs } from '~/lib/prop-calculator/simulator';
+import { withFreshFundedCycle } from '~tests/unit/lib/prop-calculator/freshFundedCycle';
 
 import {
     type AccountState,
@@ -39,8 +38,7 @@ import {
     withPersonalDayLimits,
 } from '~/lib/prop-calculator/advisor/policy';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
-
-import { withFreshFundedCycle } from '~tests/unit/lib/prop-calculator/freshFundedCycle';
+import type { SimInputs } from '~/lib/prop-calculator/simulator';
 
 type Outcome = 'loss' | 'win';
 

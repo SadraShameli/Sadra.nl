@@ -3,7 +3,6 @@
 import { useLayoutEffect, useRef } from 'react';
 
 import type { LoopingVideo } from '~/lib/site/content';
-
 import { isSavingData } from '~/lib/site/dataSaving';
 
 enum RefusedPlaybackError {

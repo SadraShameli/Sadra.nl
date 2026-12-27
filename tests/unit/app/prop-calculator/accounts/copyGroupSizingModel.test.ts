@@ -1,9 +1,11 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
 
-import type { OverviewAccountRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
-import type { OverviewSnapshotRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
+import { describe, expect, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { COPY_GROUPS_TEXT } from '~tests/stubs/accountPagesText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { simulateGroupOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/copyGroupJobs';
 import { CopyGroupWorkerOutcomeKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/copyGroupWorkerMessages';
@@ -16,6 +18,10 @@ import {
     type CopyGroupAccount,
     copyGroupRows,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/copyGroups/copyGroupRows';
+import type {
+    OverviewAccountRow,
+    OverviewSnapshotRow,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import {
     COPY_GROUP_SIMULATION_SEED,
     COPY_GROUP_SIMULATION_TRIALS,
@@ -61,10 +67,6 @@ import {
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
 
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { COPY_GROUPS_TEXT } from '~tests/stubs/accountPagesText';
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { soloRungSumOf } from './copyGroupSizedRungs';
 
 const USER_ID = 'user-a';

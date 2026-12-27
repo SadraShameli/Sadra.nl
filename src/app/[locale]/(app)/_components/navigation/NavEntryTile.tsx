@@ -8,9 +8,8 @@ import {
     ItemTitle,
 } from '~/components/ui/item';
 
-import type { NavEntry } from './siteNavigation';
-
 import { ProjectSiteLink } from './ProjectSiteLink';
+import type { NavEntry } from './siteNavigation';
 
 export function NavEntryTile({ entry }: { readonly entry: NavEntry }) {
     const t = useTranslations('navigation');

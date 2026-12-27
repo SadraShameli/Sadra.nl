@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 
 import type { TextContext } from '~/lib/i18n/Translator';
-
 import { getPublicSiteOrigin } from '~/lib/site/url';
 import { MailLayout } from '~/server/email/mail-layout';
 

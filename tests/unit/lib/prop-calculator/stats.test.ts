@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -11,8 +12,8 @@ import {
     median,
     medianEstimate,
     NOISE_STANDARD_ERRORS,
-    noiseVerdict,
     NoiseVerdict,
+    noiseVerdict,
     pairedDifferenceStandardError,
     percentile,
     propagatedStandardError,

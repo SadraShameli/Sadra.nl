@@ -1,5 +1,7 @@
 import { parseArgs } from 'citty';
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     PayoutPlannerResultKind,
@@ -30,9 +32,6 @@ import {
     serializePlanId,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 const RETAINED_CUSHION = 2000;
 

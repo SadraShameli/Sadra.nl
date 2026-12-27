@@ -1,6 +1,5 @@
-import type pg from 'pg';
-
 import { drizzle } from 'drizzle-orm/node-postgres';
+import type pg from 'pg';
 
 import { emailGroup } from '~/cli/base/email-group';
 import { databaseUrl } from '~/cli/databaseUrl';

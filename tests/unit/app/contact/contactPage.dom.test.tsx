@@ -1,11 +1,6 @@
 import { TRPCClientError } from '@trpc/client';
 import { act, Activity, type ReactNode, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { ContactInput } from '~/lib/schemas/contact';
-
-import { discardShownVisit } from '~/components/pageVisit';
-
 import {
     clickButton,
     inputNamed,
@@ -15,6 +10,9 @@ import {
     typeInto,
     unmountAll,
 } from '~tests/unit/app/auth/authScreen';
+
+import { discardShownVisit } from '~/components/pageVisit';
+import type { ContactInput } from '~/lib/schemas/contact';
 
 const sendMessage = vi.hoisted(() =>
     vi.fn<(input: ContactInput) => Promise<{ ok: boolean }>>(),
@@ -176,7 +174,9 @@ describe('contact page', () => {
             answer.resolve({ ok: true });
             await settle();
         });
-        expect(document.querySelector('h1')?.textContent).toBe('Message received');
+        expect(document.querySelector('h1')?.textContent).toBe(
+            'Message received',
+        );
     });
 
     it.each([
@@ -249,7 +249,9 @@ describe('contact page', () => {
         await clickButton(/Travel/);
         expect(messageField().value).toBe(MESSAGE.message);
         await sendValidMessage();
-        expect(document.querySelector('h1')?.textContent).toBe('Message received');
+        expect(document.querySelector('h1')?.textContent).toBe(
+            'Message received',
+        );
         await clickButton(/Travel/);
         await clickButton(/Travel/);
         expect(document.querySelector('h1')?.textContent).toBe('Contact');

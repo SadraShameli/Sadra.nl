@@ -1,11 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    createFakeDatabase,
+    FakeDatabaseError,
+} from '~tests/unit/server/fakeDatabase';
 
 import { locationRouter } from '~/server/api/routers/iot/location';
 import { readingRouter } from '~/server/api/routers/iot/reading';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 import { IotCacheTag } from '~/server/iot/iotCache';
-
-import { createFakeDatabase, FakeDatabaseError } from '~tests/unit/server/fakeDatabase';
 
 const { revalidateTag } = vi.hoisted(() => ({ revalidateTag: vi.fn() }));
 

@@ -1,8 +1,7 @@
 import { act, type ReactNode, type Ref } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { LinkProperties } from '~/lib/i18n/navigation';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 import { IntentLink } from '~/components/IntentLink';
 import {
@@ -13,9 +12,8 @@ import {
 } from '~/components/NavigationBlocker';
 import { onDiscard } from '~/components/pageVisit';
 import { coverPage, uncoverPage } from '~/lib/auth/pageCover';
+import type { LinkProperties } from '~/lib/i18n/navigation';
 import { routes } from '~/lib/site/routes';
-
-import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 interface Mounted {
     readonly container: HTMLDivElement;

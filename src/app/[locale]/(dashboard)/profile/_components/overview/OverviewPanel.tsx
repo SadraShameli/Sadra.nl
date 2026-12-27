@@ -1,10 +1,8 @@
+import { ChevronRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 
-import { ChevronRight } from 'lucide-react';
-
-import type { AppRoute } from '~/lib/i18n/AppRoute';
-
 import { ToolPanel } from '~/components/ToolPanel';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import { Link } from '~/lib/i18n/navigation';
 
 export function OverviewPanel({

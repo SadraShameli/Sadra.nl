@@ -1,7 +1,3 @@
-import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
-import type { SizingObjective } from '~/lib/prop-calculator/advisor';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import {
     type BankrollPlanVariantInputs,
     type CopySplitToolsRequest,
@@ -9,6 +5,8 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
 import { sentenceOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
 import { errorText } from '~/lib/i18n/ErrorText';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { SizingObjective } from '~/lib/prop-calculator/advisor';
 import {
     copySplitBasisLines,
     type CopySplitFundedSizing,
@@ -16,6 +14,7 @@ import {
     type CopySplitRow,
     CopySplitRowKind,
 } from '~/lib/prop-calculator/advisor/policy';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import type { ToolsText } from './ToolsText';
 

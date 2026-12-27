@@ -13,9 +13,8 @@ import {
 } from '~/components/ui/sidebar';
 import { cn } from '~/lib/utilities';
 
-import type { DashboardItem, DashboardPageLink } from './navigationItems';
-
 import { useCalculatorQuery } from './calculatorQuery';
+import type { DashboardItem, DashboardPageLink } from './navigationItems';
 
 export const NAVIGATION_TEXT_CLASS =
     'text-ink-muted hover:text-ink data-[active=true]:font-medium data-[active=true]:text-ink dark:text-ink/65 dark:hover:text-ink dark:data-[active=true]:text-ink';

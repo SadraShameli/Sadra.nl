@@ -1,3 +1,6 @@
+import { assessmentText, codeList, MENTAL_FLAG_KEYS } from './AssessmentText';
+import { GRADE_THRESHOLDS } from './defaults';
+import { planClock } from './planWindows';
 import type {
     Answers,
     AssessmentResult,
@@ -7,10 +10,6 @@ import type {
     TradingPlanConfig,
     WeightCategory,
 } from './types';
-
-import { assessmentText, codeList, MENTAL_FLAG_KEYS } from './AssessmentText';
-import { GRADE_THRESHOLDS } from './defaults';
-import { planClock } from './planWindows';
 
 const EXCEPTIONAL_EXPECTED_R = 3;
 

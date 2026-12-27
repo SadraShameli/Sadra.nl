@@ -80,7 +80,11 @@ export function ChartContainer({
     return (
         <ChartContext.Provider value={context}>
             <div
-                className={cn(CHART_FRAME_CLASS, CHART_SIZE_CLASS[size], className)}
+                className={cn(
+                    CHART_FRAME_CLASS,
+                    CHART_SIZE_CLASS[size],
+                    className,
+                )}
                 data-slot="chart"
                 {...properties}
             >
@@ -123,4 +127,3 @@ export function ChartContainer({
         </ChartContext.Provider>
     );
 }
-

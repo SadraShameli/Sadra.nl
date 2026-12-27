@@ -1,6 +1,6 @@
 import {
-    dollars,
     type Dollars,
+    dollars,
     type InstrumentSymbol,
     type LiveAccountState,
     type LivePlan,
@@ -12,36 +12,35 @@ import { firmDataProvenance } from '~/lib/prop-calculator/describe';
 
 import type { AccountSubstate } from './AccountSubstate';
 import type { Advice } from './Advice';
-import type { Assumption } from './Assumption';
-import type { EngineOptimumRequest } from './EngineOptimumRequest';
-import type { EngineOptimumRunnerResult } from './EngineOptimumRunner';
-import type { LivePayoutRuleContext } from './PayoutRequestRule';
-import type { ReconstructedLiveAccount } from './ReconstructedAccount';
-import type { RulebookParameters } from './Rulebook';
-import type { LiveRuleContext } from './RuleContext';
-
 import { adviceProvenance } from './AdviceProvenance';
 import { AdviceSource } from './AdviceSource';
 import {
-    adviceStaleness,
     type AdviceStaleness,
+    adviceStaleness,
     AdviceStalenessKind,
     type PlanRulesFingerprintCheck,
 } from './AdviceStaleness';
+import type { Assumption } from './Assumption';
 import { createDocumentedRule } from './createDocumentedRule';
 import {
     DifferenceReason,
     type DifferenceReasonDetail,
 } from './DifferenceReason';
 import { NO_COMMISSION } from './DocumentedSizing';
+import type { EngineOptimumRequest } from './EngineOptimumRequest';
+import type { EngineOptimumRunnerResult } from './EngineOptimumRunner';
 import { payoutAdvice } from './PayoutAdvice';
+import type { LivePayoutRuleContext } from './PayoutRequestRule';
 import { NO_PERSONAL_CAPS, type PersonalCaps } from './PersonalCaps';
 import {
     advisorPlaceableMinimum,
     type SizingPlacement,
 } from './PlaceableMinimum';
-import { riskCaps, type RiskCaps } from './RiskCaps';
+import type { ReconstructedLiveAccount } from './ReconstructedAccount';
+import { type RiskCaps, riskCaps } from './RiskCaps';
+import type { RulebookParameters } from './Rulebook';
 import { rulebookDeviation } from './RulebookDeviation';
+import type { LiveRuleContext } from './RuleContext';
 import { SizingAdvisor } from './SizingAdvisor';
 import { SizingObjective } from './SizingObjective';
 import { SizingStage } from './SizingStage';
@@ -54,11 +53,15 @@ export interface LiveSizingAdvisorInput {
     readonly personalDll?: Dollars | null;
     readonly personalPayoutOverride?: Dollars | null;
     readonly personalRetainedCushion?: Dollars | null;
-    readonly planRulesFingerprint?: null | PlanRulesFingerprintCheck | undefined;
-    readonly positionSizing?: null | {
-        readonly instrument: InstrumentSymbol;
-        readonly stopPoints: number;
-    } | undefined;
+    readonly planRulesFingerprint?:
+        null | PlanRulesFingerprintCheck | undefined;
+    readonly positionSizing?:
+        | null
+        | {
+              readonly instrument: InstrumentSymbol;
+              readonly stopPoints: number;
+          }
+        | undefined;
     readonly rulebook: RulebookParameters;
     readonly snapshotAsOf: string;
     readonly substate: AccountSubstate.Suspended | null;

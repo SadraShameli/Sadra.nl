@@ -1,7 +1,6 @@
 import type { commonMessages } from '~/lib/i18n/messages/en/common';
-import type { Translated } from '~/lib/i18n/messages/Translated';
-
 import { dutchLastErrorText } from '~/lib/i18n/messages/nl/lastError';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchCommonMessages: Translated<typeof commonMessages> = {
     actions: {

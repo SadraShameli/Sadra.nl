@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT, englishOf } from '~tests/stubs/engineText';
 
 import { computeToolsResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorker';
 import {
@@ -34,8 +35,6 @@ import {
     EconomicsReason,
     projectionMonthEnds,
 } from '~/lib/prop-calculator/economics';
-
-import { ENGINE_TEXT, englishOf } from '~tests/stubs/engineText';
 
 const MFFU_RAPID_EOD_50K_SERIAL = serializePlanId({
     accountSize: 50_000,

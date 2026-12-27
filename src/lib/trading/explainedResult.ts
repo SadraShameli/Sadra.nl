@@ -1,10 +1,9 @@
-import type { AssessmentResult, ComponentScore, WeightCategory } from './types';
-
 import { scoreAssessment } from './scoring';
 import {
     hasUnreadableDetails,
     type StoredAssessment,
 } from './storedAssessment';
+import type { AssessmentResult, ComponentScore, WeightCategory } from './types';
 
 export function explainedResult(
     row: StoredAssessment,

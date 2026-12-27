@@ -1,8 +1,16 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
+import {
+    clickColumnHeader,
+    columnTexts,
+} from '~tests/unit/app/prop-calculator/tableSorting';
+import { dialogTitled } from '~tests/unit/components/formDialog';
+import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
 
 import { firmsModelOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/firms/firmsModel';
 import { FirmsView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/firms/FirmsView';
@@ -20,11 +28,6 @@ import {
     type TradingFirm,
 } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
-
-import { dialogTitled } from '~tests/unit/components/formDialog';
-import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
-import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
-import { clickColumnHeader, columnTexts } from '~tests/unit/app/prop-calculator/tableSorting';
 
 interface FakeQuery {
     data: unknown;

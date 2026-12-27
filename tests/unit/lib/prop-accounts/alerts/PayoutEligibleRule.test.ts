@@ -1,4 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import {
+    evalReconstructed,
+    fundedReconstructed,
+    liveReconstructed,
+    mffProPlan,
+    reconstructedEntry,
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     AlertDisclosure,
@@ -20,13 +27,6 @@ import {
 import { dollars, minimumPayoutRequest } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 
-import {
-    evalReconstructed,
-    fundedReconstructed,
-    liveReconstructed,
-    mffProPlan,
-    reconstructedEntry,
-} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 import {
     accountFor,
     alertsOf,

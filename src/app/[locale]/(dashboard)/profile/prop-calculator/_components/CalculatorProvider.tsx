@@ -11,20 +11,17 @@ import {
     useState,
 } from 'react';
 
-import type {
-    BankrollParameters,
-    SizingObjective,
-} from '~/lib/prop-calculator/advisor';
-
 import {
     ALL_FIRMS,
     type PlanOptIns,
     type SimInputs,
     type SimOutputs,
 } from '~/lib/prop-calculator';
+import type {
+    BankrollParameters,
+    SizingObjective,
+} from '~/lib/prop-calculator/advisor';
 import { useTRPC } from '~/trpc/react';
-
-import type { UnreadLinkField } from './unreadLinkFields';
 
 import {
     buildDefaultLabScenarios,
@@ -38,6 +35,7 @@ import {
     type LadderSlotEvent,
 } from './ladderResultSlot';
 import { type CalculatorState, ChartType } from './types';
+import type { UnreadLinkField } from './unreadLinkFields';
 import { encodeState, type EncodeStateOptions } from './urlState';
 import { type BaseSimulationRun, useBaseSimulation } from './useBaseSimulation';
 import {

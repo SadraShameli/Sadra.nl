@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { formatCurrency } from '~/lib/format';
 import {
@@ -23,8 +24,6 @@ import {
     PlanRuleSegmentKind,
 } from '~/lib/prop-calculator/describe';
 import { findFirm } from '~/lib/prop-calculator/firms';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const CLOSED_SLOT = 'Account closed; you buy a new one';
 

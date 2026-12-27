@@ -1,8 +1,9 @@
 import type { ArgsDef } from 'citty';
-
 import { parseArgs } from 'citty';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { labelText } from '~tests/stubs/fundedCandidateLabels';
 
 import optimizeFunded, {
     type FundedCandidateArguments,
@@ -61,8 +62,6 @@ import {
 } from '~/lib/prop-calculator/optimize';
 import { simInputsSizingIssue } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { labelText } from '~tests/stubs/fundedCandidateLabels';
 import { capturedExitCode, resetExitCode } from './exitCode';
 import { acceptedFlags, flagsNamedButNotAccepted } from './helpFlags';
 

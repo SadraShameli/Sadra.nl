@@ -1,6 +1,5 @@
-import type { RunStatus } from '~/lib/accounting/runs/types';
-
 import { PausedRunError } from '~/lib/accounting/core/BookingLookup';
+import type { RunStatus } from '~/lib/accounting/runs/types';
 import { errorText } from '~/lib/i18n/ErrorText';
 
 const SECOND_MS = 1000;

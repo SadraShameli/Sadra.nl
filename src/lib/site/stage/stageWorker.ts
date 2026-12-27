@@ -1,6 +1,5 @@
-import type { StageCommand } from './stageMessages';
-
 import { StageHost, type StageHostScope } from './StageHost';
+import type { StageCommand } from './stageMessages';
 
 declare const self: StageHostScope & {
     addEventListener: (

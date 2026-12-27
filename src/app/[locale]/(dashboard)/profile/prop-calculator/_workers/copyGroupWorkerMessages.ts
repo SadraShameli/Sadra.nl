@@ -1,10 +1,4 @@
 import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
-import type {
-    CopyGroupSimulationOutputs,
-    CopyGroupSimulationRejection,
-    SimStart,
-} from '~/lib/prop-calculator/simulator';
-
 import {
     findFirm,
     type FirmId,
@@ -16,6 +10,11 @@ import {
     type DocumentedPolicySpec,
     verifiedCumulativeTriggerOf,
 } from '~/lib/prop-calculator/advisor';
+import type {
+    CopyGroupSimulationOutputs,
+    CopyGroupSimulationRejection,
+    SimStart,
+} from '~/lib/prop-calculator/simulator';
 import { stableJson } from '~/lib/stableJson';
 
 export enum CopyGroupWorkerOutcomeKind {

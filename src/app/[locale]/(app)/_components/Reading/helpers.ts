@@ -1,6 +1,5 @@
-import type { DateRange } from 'react-day-picker';
-
 import { addDays, endOfDay, startOfDay } from 'date-fns';
+import type { DateRange } from 'react-day-picker';
 
 import {
     type Granularity,

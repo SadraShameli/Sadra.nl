@@ -1,6 +1,6 @@
-import type { z } from 'zod';
-
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { z } from 'zod';
+import { englishErrorText } from '~tests/stubs/engineText';
 
 import {
     AccountEventKind,
@@ -44,8 +44,6 @@ import {
     snapshotCreateSchema,
     violationListSchema,
 } from '~/lib/schemas/propAccounts';
-
-import { englishErrorText } from '~tests/stubs/engineText';
 
 function copyGroupMessages(input: unknown): readonly string[] {
     return issueMessages(copyGroupCreateSchema, input);

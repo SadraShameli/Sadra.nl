@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { TEST_ASSUMPTIONS } from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 import {
     type BankrollPlanVariantInputs,
@@ -45,8 +46,6 @@ import {
     PurchaseOutlookKind,
     WaitingLimitKind,
 } from '~/lib/prop-calculator/portfolioTimeline';
-
-import { TEST_ASSUMPTIONS } from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 const COPY_SPLIT_BASIS: CopySplitBasis = {
     evalStop: null,

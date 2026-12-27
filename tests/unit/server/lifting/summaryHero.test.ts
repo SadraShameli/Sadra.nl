@@ -1,8 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { liftingAnalyticsRouter } from '~/server/api/routers/lifting/analytics';
-import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
 import {
     assertUserScopedWhere,
     createFakeDatabase,
@@ -10,6 +6,9 @@ import {
     type IssuedQuery,
     readTable,
 } from '~tests/unit/server/fakeDatabase';
+
+import { liftingAnalyticsRouter } from '~/server/api/routers/lifting/analytics';
+import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {

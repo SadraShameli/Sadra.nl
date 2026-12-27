@@ -1,10 +1,4 @@
 import type { AccountState } from './AccountState';
-import type { ContractCount, Dollars } from './lib/units';
-import type { LiveAccountState } from './LiveAccountState';
-import type { LivePlan } from './LivePlan';
-import type { Plan } from './Plan';
-import type { TradingPhase } from './TradingPhase';
-
 import {
     type AffordableRoom,
     AffordableRoomKind,
@@ -14,11 +8,15 @@ import {
     RungSizing,
     type SizedTrade,
 } from './DayPolicy';
+import type { ContractCount, Dollars } from './lib/units';
+import type { LiveAccountState } from './LiveAccountState';
+import type { LivePlan } from './LivePlan';
 import {
     resolveLiveAffordableRoom,
     resolveLiveFloorTradeRisk,
     resolveLiveTradeRisk,
 } from './LiveSizing';
+import type { Plan } from './Plan';
 import {
     capRiskToContractLimit,
     contractLimitAt,
@@ -26,6 +24,7 @@ import {
     type PositionSizingConfig,
 } from './PositionSizing';
 import { applyTrade } from './TradingDayLedger';
+import type { TradingPhase } from './TradingPhase';
 
 export interface LiveTradeRiskOptions {
     readonly commission: Dollars;

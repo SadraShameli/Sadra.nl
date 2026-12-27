@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { PayoutGate } from '~/lib/prop-calculator';
 import {
@@ -10,8 +11,6 @@ import {
     payoutPendingBlockReason,
     wouldTriggerLiveBlockReason,
 } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 describe('PayoutBlockReason: every PayoutGate member maps to a Gate reason', () => {
     it.each(Object.values(PayoutGate))('wraps %s', (gate) => {

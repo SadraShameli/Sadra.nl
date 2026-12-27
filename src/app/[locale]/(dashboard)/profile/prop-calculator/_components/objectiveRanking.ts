@@ -1,5 +1,3 @@
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import {
     CENTS_PER_DOLLAR,
     contracts,
@@ -25,14 +23,14 @@ import {
     rankRuinFirst,
     RuinFirstFallback,
 } from '~/lib/prop-calculator/economics';
-
-import type { ToolPagesText } from './ToolPagesText';
-import type { ToolsText } from './ToolsText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import {
     rulebookOwnerText,
     type RulebookSource,
 } from './bankroll/rulebookSource';
+import type { ToolPagesText } from './ToolPagesText';
+import type { ToolsText } from './ToolsText';
 
 export interface ComparisonRankFigures {
     readonly out: Pick<
@@ -150,18 +148,10 @@ export function rankComparison<Row extends ComparisonRankFigures>(
 ): RankedComparison<Row> {
     switch (request.objective) {
         case SizingObjective.CycleCash: {
-            return rankedBy(
-                rows,
-                SizingObjective.CycleCash,
-                byCycleNet,
-            );
+            return rankedBy(rows, SizingObjective.CycleCash, byCycleNet);
         }
         case SizingObjective.MonthlyNet: {
-            return rankedBy(
-                rows,
-                SizingObjective.MonthlyNet,
-                byMonthlyNet,
-            );
+            return rankedBy(rows, SizingObjective.MonthlyNet, byMonthlyNet);
         }
         case SizingObjective.RuinFirst: {
             const ranking = rankRuinFirst(rows, {

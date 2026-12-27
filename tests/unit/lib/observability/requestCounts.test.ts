@@ -1,11 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { FakeRow, IssuedQuery } from '~tests/unit/server/fakeDatabase';
 
 import {
     clearOldCounts,
     secondsUntilReset,
 } from '~/lib/observability/requestCounts';
-
-import type { FakeRow, IssuedQuery } from '~tests/unit/server/fakeDatabase';
 
 const state = vi.hoisted(() => ({
     queries: [] as IssuedQuery[],
@@ -15,7 +14,8 @@ const state = vi.hoisted(() => ({
 vi.mock('~/server/db', async () => {
     const { rateLimitBucket } =
         await import('~/server/db/schemas/observability');
-    const { createFakeDatabase } = await import('~tests/unit/server/fakeDatabase');
+    const { createFakeDatabase } =
+        await import('~tests/unit/server/fakeDatabase');
     const { database } = createFakeDatabase((query) => {
         state.queries.push(query);
         return state.rows;

@@ -1,6 +1,5 @@
-import type { PrKind } from '~/lib/lifting/types';
-
 import { oneRepMaxCalculator } from '~/lib/lifting/math/one-rep-max';
+import type { PrKind } from '~/lib/lifting/types';
 
 export interface PrSet {
     completedAt: Date;

@@ -54,8 +54,8 @@ import {
     formatSimulatedShareWithError,
 } from '~/lib/format';
 import {
-    dollars,
     type Dollars,
+    dollars,
     type Fraction0to1,
     type Plan,
     type ReplaySimInputs,

@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
+
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 import {
     FUNDED_PAYOUT_COUNT_TAIL_BUCKET as ROOT_TAIL_BUCKET,
@@ -36,8 +38,6 @@ import {
     noiseVerdict,
     type UncertainValue,
 } from '~/lib/prop-calculator/stats';
-
-import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 interface PinnedCase {
     digest: string;

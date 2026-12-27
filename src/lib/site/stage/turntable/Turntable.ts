@@ -9,8 +9,6 @@ import {
     Vector3,
 } from 'three';
 
-import type { StagePalette } from '~/lib/site/stage/StagePalette';
-
 import {
     ARM_LENGTH,
     ARM_PIVOT,
@@ -19,6 +17,7 @@ import {
 } from '~/lib/site/record/recordGroove';
 import { MovingPart } from '~/lib/site/stage/MovingPart';
 import { extrude, lathe } from '~/lib/site/stage/StageGeometry';
+import type { StagePalette } from '~/lib/site/stage/StagePalette';
 
 import { ToneArm } from './ToneArm';
 import { TurntableMaterials } from './TurntableMaterials';

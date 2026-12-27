@@ -1,10 +1,12 @@
 import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    createFakeDatabase,
+    type FakeRow,
+} from '~tests/unit/server/fakeDatabase';
 
 import { GET as getRecordingRoute } from '~/app/(app)/api/recording/[id]/route';
 import { recordingsRouter } from '~/server/api/routers/iot/recording';
-
-import { createFakeDatabase, type FakeRow } from '~tests/unit/server/fakeDatabase';
 
 const current = vi.hoisted((): { database: object } => ({ database: {} }));
 

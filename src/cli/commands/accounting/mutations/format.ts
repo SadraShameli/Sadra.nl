@@ -1,15 +1,14 @@
 import { z } from 'zod';
 
+import {
+    MUTATION_TYPE_LABEL,
+    MutationType,
+} from '~/lib/accounting/providers/eboekhouden/enums';
 import type { CreateMutationRequestPayload } from '~/lib/accounting/providers/eboekhouden/schemas';
 import type {
     ProviderLedger,
     ProviderMutation,
 } from '~/lib/accounting/providers/provider';
-
-import {
-    MUTATION_TYPE_LABEL,
-    MutationType,
-} from '~/lib/accounting/providers/eboekhouden/enums';
 
 export function formatLedger(ledger: ProviderLedger): string {
     return `${ledger.externalId}  ${ledger.code}  ${ledger.description}  (${ledger.category})`;

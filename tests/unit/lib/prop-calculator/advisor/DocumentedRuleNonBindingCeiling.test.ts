@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { withFreshFundedCycle } from '~tests/unit/lib/prop-calculator/freshFundedCycle';
 
 import {
     ApexVariant,
@@ -25,8 +26,6 @@ import {
     RebuyLagBasis,
 } from '~/lib/prop-calculator/advisor/policy';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
-
-import { withFreshFundedCycle } from '~tests/unit/lib/prop-calculator/freshFundedCycle';
 
 const rule = new FundedFixedRiskRule(DEFAULT_RULEBOOK);
 

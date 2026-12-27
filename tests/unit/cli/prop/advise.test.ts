@@ -1,10 +1,11 @@
-import { parseArgs } from 'citty';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { stripVTControlCharacters } from 'node:util';
-import { describe, expect, it, vi } from 'vitest';
 
-import type { FundedCandidateLabel } from '~/lib/prop-calculator/optimize';
+import { parseArgs } from 'citty';
+import { describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { flatLabel, percentLabel } from '~tests/stubs/fundedCandidateLabels';
 
 import advise, {
     adviceJson,
@@ -71,9 +72,8 @@ import {
     ValueResultKind,
 } from '~/lib/prop-calculator/advisor/value';
 import { planRulesFingerprint } from '~/lib/prop-calculator/describe';
+import type { FundedCandidateLabel } from '~/lib/prop-calculator/optimize';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { flatLabel, percentLabel } from '~tests/stubs/fundedCandidateLabels';
 import { resetExitCode } from './exitCode';
 
 function instantFundedPlan(): Plan {

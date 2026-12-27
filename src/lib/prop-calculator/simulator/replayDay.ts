@@ -1,5 +1,3 @@
-import type { Plan } from '~/lib/prop-calculator/core/Plan';
-
 import {
     type AccountState,
     resetForNewDay,
@@ -10,6 +8,7 @@ import {
     shouldStopDay,
 } from '~/lib/prop-calculator/core/DayPolicy';
 import { isAtOrBelowWithinCentTolerance } from '~/lib/prop-calculator/core/lib/units';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
 import {
     isBelowOneContract,
     oneContractRisk,
@@ -26,10 +25,9 @@ import {
     SignalOutcome,
 } from '~/lib/prop-calculator/replay';
 
+import { type DayRunResult, endDay } from './dayEnd';
 import type { PhaseStats } from './PhaseStats';
 import type { DayRunOptions } from './types';
-
-import { type DayRunResult, endDay } from './dayEnd';
 
 enum DayState {
     Busted = 'busted',

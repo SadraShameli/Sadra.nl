@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import {
     payoutStakeViewOf,
@@ -25,10 +28,6 @@ import {
     ValueResultKind,
 } from '~/lib/prop-calculator/advisor/value';
 import { LiveTransferContinuationKind } from '~/lib/prop-calculator/simulator';
-
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 function topStep50k(): Plan {
     const found = findFirm(FirmId.TopStep)?.findPlan({

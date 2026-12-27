@@ -1,22 +1,11 @@
-import { dollars, type Dollars } from '~/lib/prop-calculator/core';
-
-import type { Advice } from './Advice';
-import type { DocumentedRule } from './DocumentedRule';
-import type { DocumentedSizing } from './DocumentedSizing';
-import type { EngineOptimumRequest } from './EngineOptimumRequest';
-import type { EngineOptimumRunnerResult } from './EngineOptimumRunner';
-import type { PayoutRuleContext } from './PayoutRequestRule';
-import type { SizingPlacement } from './PlaceableMinimum';
-import type { RiskCaps } from './RiskCaps';
-import type { RulebookParameters } from './Rulebook';
-import type { DayProgress, RuleContext } from './RuleContext';
-import type { SizingStage } from './SizingStage';
+import { type Dollars, dollars } from '~/lib/prop-calculator/core';
 
 import { AccountSubstate } from './AccountSubstate';
 import {
     nextTradeRiskCheck,
     type NextTradeRiskCheckResult,
 } from './actions/NextTradeRiskCheck';
+import type { Advice } from './Advice';
 import { engineRunOf } from './AdviceProvenance';
 import {
     type AdviceStaleness,
@@ -31,8 +20,18 @@ import {
     DifferenceReason,
     type DifferenceReasonDetail,
 } from './DifferenceReason';
+import type { DocumentedRule } from './DocumentedRule';
+import type { DocumentedSizing } from './DocumentedSizing';
+import type { EngineOptimumRequest } from './EngineOptimumRequest';
+import type { EngineOptimumRunnerResult } from './EngineOptimumRunner';
 import { payoutAdvice } from './PayoutAdvice';
 import { PayoutRequestDecisionKind } from './PayoutRequestDecision';
+import type { PayoutRuleContext } from './PayoutRequestRule';
+import type { SizingPlacement } from './PlaceableMinimum';
+import type { RiskCaps } from './RiskCaps';
+import type { RulebookParameters } from './Rulebook';
+import type { DayProgress, RuleContext } from './RuleContext';
+import type { SizingStage } from './SizingStage';
 
 export const DEFAULT_FUNDED_HORIZON_DAYS = 252;
 

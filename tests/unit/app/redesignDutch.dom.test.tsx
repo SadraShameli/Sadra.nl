@@ -1,14 +1,13 @@
 import type { ReactNode } from 'react';
-
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { withPageMessages } from '~tests/stubs/withMessages';
 
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { Compass } from '~/components/objects';
 import { SectionError, SectionErrorScope } from '~/components/SectionError';
 import { Locale } from '~/lib/i18n/Locale';
 
-import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
-import { withPageMessages } from '~tests/stubs/withMessages';
 import { clickButton, render, submitForm, unmountAll } from './auth/authScreen';
 
 vi.mock('next-intl/server', async () => {

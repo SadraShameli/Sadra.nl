@@ -1,7 +1,5 @@
 import { useId, useState } from 'react';
 
-import type { TextContext } from '~/lib/i18n/Translator';
-
 import { useIsPagePending } from '~/components/PendingPage';
 import {
     FILTER_FIELD_WIDTH,
@@ -28,6 +26,7 @@ import {
     accountingRangeWithin,
     defaultAccountingGrouping,
 } from '~/lib/accounting/visualization';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
 

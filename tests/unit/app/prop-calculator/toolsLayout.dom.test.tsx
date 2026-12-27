@@ -1,14 +1,13 @@
 import { act, type Context, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 import PropCalculatorToolsLayout from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/layout';
 import { readRecentTools } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/hub/recentTools';
 import { ToolId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
-
-import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 const harness = vi.hoisted(() => ({
     pathname: '/',

@@ -1,8 +1,7 @@
 import { z } from 'zod';
 
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import { RetainedCushionBasis } from '~/lib/prop-calculator/advisor/PayoutRequestDecision';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 const PERCENT_DIGITS = 2;
 

@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 import Navbar from '~/app/[locale]/(app)/_components/Navbar';
 import { NavMenuEntry } from '~/app/[locale]/(app)/_components/navigation/NavMenuEntry';
@@ -15,7 +16,6 @@ import { displayUrl } from '~/lib/displayUrl';
 import { HOME_SECTIONS, HomeSectionId } from '~/lib/site/homeSections';
 import { routes } from '~/lib/site/routes';
 
-import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 import { navigationLabel } from './navigationLabel';
 
 const navigation = vi.hoisted(

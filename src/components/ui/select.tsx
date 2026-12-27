@@ -68,7 +68,7 @@ function SelectContent({
             <SelectPrimitive.Content
                 align={align ?? listAlign}
                 className={cn(
-                    'relative z-50 max-h-(--radix-select-content-available-height) max-w-[min(var(--radix-select-content-available-width),max(var(--radix-select-trigger-width),18rem))] min-w-32 md:max-w-[min(var(--radix-select-content-available-width),max(var(--radix-select-trigger-width),28rem))] origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto overscroll-contain rounded-md border bg-popover text-popover-foreground shadow-md data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
+                    'relative z-50 max-h-(--radix-select-content-available-height) max-w-[min(var(--radix-select-content-available-width),max(var(--radix-select-trigger-width),18rem))] min-w-32 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto overscroll-contain rounded-md border bg-popover text-popover-foreground shadow-md data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 md:max-w-[min(var(--radix-select-content-available-width),max(var(--radix-select-trigger-width),28rem))]',
                     position === 'popper' &&
                         'data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1',
                     className,
@@ -119,7 +119,7 @@ function SelectItem({
     return (
         <SelectPrimitive.Item
             className={cn(
-                "relative flex w-full cursor-default items-center gap-2 rounded-sm py-2.5 pr-8 pl-2 text-base outline-hidden select-none focus:bg-accent focus:text-accent-foreground md:py-1.5 md:text-sm data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+                "relative flex w-full cursor-default items-center gap-2 rounded-sm py-2.5 pr-8 pl-2 text-base outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 md:py-1.5 md:text-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
                 className,
             )}
             data-slot="select-item"
@@ -224,7 +224,7 @@ function SelectTrigger({
         <SelectPrimitive.Trigger
             className={cn(
                 FIELD_SURFACE_CLASS,
-                'flex h-auto min-h-10 w-full items-center justify-between gap-2 px-3 py-1.5 text-left disabled:pointer-events-none md:min-h-9 md:data-[size=sm]:min-h-8 data-[size=sm]:py-1 [&_svg]:shrink-0 [&>span]:min-w-0 [&>span]:wrap-break-word',
+                'flex h-auto min-h-10 w-full items-center justify-between gap-2 px-3 py-1.5 text-left disabled:pointer-events-none data-[size=sm]:py-1 md:min-h-9 md:data-[size=sm]:min-h-8 [&_svg]:shrink-0 [&>span]:min-w-0 [&>span]:wrap-break-word',
                 className,
             )}
             data-size={size}

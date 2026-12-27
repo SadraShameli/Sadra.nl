@@ -6,7 +6,6 @@ import {
 } from 'three';
 
 import type { RecordDeck } from '~/lib/site/record/RecordDeck';
-
 import {
     LABEL_RADIUS,
     RECORD_RADIUS,

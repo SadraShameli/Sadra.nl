@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-
 import { Suspense } from 'react';
 
 import { loadProgram } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/loadProgram';

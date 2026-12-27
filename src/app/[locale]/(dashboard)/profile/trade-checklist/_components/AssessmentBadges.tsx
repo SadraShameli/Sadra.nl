@@ -1,8 +1,7 @@
-import type { TextContext, Translator } from '~/lib/i18n/Translator';
-import type { Outcome } from '~/lib/trading/types';
-
 import { Badge } from '~/components/ui/badge';
+import type { TextContext, Translator } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
+import type { Outcome } from '~/lib/trading/types';
 import {
     EXECUTION_DEVIATION_VALUES,
     RECOMMENDATION_VALUES,

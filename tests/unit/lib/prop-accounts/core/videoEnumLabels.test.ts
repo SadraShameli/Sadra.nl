@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import * as root from '~/lib/prop-accounts';
 import * as core from '~/lib/prop-accounts/core';
@@ -21,9 +23,6 @@ import {
     ViolationSource,
     violationSourceLabel,
 } from '~/lib/prop-accounts/core';
-
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
-import { EM_DASH } from '~tests/unit/proseDashes';
 
 const STORED_ENUM_LENGTH = 32;
 const KEBAB_CASE = /^[a-z]+(?:-[a-z]+)*$/;

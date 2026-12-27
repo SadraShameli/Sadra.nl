@@ -3,13 +3,13 @@ import { z } from 'zod';
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import {
     ALL_FIRMS,
-    dollars,
     type Dollars,
+    dollars,
     floorToWholeCents,
     InstrumentSymbol,
     type Plan,
-    points,
     type Points,
+    points,
     serializePlanId,
     type TradingFirm,
     TradingPhase,

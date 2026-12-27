@@ -41,7 +41,10 @@ export function LanguagePicker({ className }: { readonly className?: string }) {
                 aria-expanded={isShown}
                 aria-haspopup="menu"
                 aria-label={label}
-                className={cn('group h-11 gap-1 px-2 aria-busy:opacity-60 md:px-3', className)}
+                className={cn(
+                    'group h-11 gap-1 px-2 aria-busy:opacity-60 md:px-3',
+                    className,
+                )}
                 data-state={isShown ? 'open' : 'closed'}
                 onBlur={() => {
                     if (!isShown) setIsOpen(false);

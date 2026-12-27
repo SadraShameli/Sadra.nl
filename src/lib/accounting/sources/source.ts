@@ -1,6 +1,5 @@
-import type { RawTransaction } from '~/lib/accounting/core/types';
-
 import { RetryPolicy } from '~/lib/accounting/core/retry-policy';
+import type { RawTransaction } from '~/lib/accounting/core/types';
 
 export enum SourceAuthority {
     Bank = 1,

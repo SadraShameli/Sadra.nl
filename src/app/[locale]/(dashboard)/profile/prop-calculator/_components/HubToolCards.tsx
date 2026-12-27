@@ -2,11 +2,10 @@
 
 import { useTranslations } from 'next-intl';
 
-import type { AppRoute } from '~/lib/i18n/AppRoute';
-
 import { subnavHref } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import { IntentLink } from '~/components/IntentLink';
 import { ToolPanel } from '~/components/ToolPanel';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 
 import { readLastToolQuery } from './lastToolQuery';
 import {

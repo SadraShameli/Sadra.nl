@@ -2,8 +2,6 @@
 
 import { ComposedChart } from 'recharts';
 
-import type { ProjectionMonthEnd } from '~/lib/prop-calculator/economics';
-
 import { monthAxisOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/charts/months';
 import { type ChartConfig, ChartContainer } from '~/components/ui/chart';
 import {
@@ -17,6 +15,7 @@ import { SeriesLook, SeriesShape } from '~/components/ui/chart/series-look';
 import { currencyTicks } from '~/components/ui/chart/tick-text';
 import { valueScaleOf } from '~/components/ui/chart/value-scale';
 import { useText } from '~/lib/i18n/useText';
+import type { ProjectionMonthEnd } from '~/lib/prop-calculator/economics';
 
 interface MonthPoint {
     readonly band: readonly [number, number];

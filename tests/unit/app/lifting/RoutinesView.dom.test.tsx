@@ -2,7 +2,6 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { toast } from 'sonner';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
 import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
 
 const LEG_DAY_ID = '00000000-0000-4000-8000-000000000301';

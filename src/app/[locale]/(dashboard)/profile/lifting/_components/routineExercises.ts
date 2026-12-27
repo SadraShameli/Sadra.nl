@@ -1,5 +1,3 @@
-import type { CreateRoutineInput } from '~/lib/lifting/schemas';
-
 import {
     exerciseNameOf,
     type ExerciseNames,
@@ -8,6 +6,7 @@ import {
     type ExerciseDraft,
     repsOf,
 } from '~/lib/lifting/programs/ProgramDraft';
+import type { CreateRoutineInput } from '~/lib/lifting/schemas';
 
 export type RoutineBlocks = CreateRoutineInput['blocks'];
 

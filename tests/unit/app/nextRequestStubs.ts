@@ -1,6 +1,5 @@
 import type * as NextCache from 'next/cache';
 import type * as NextServer from 'next/server';
-
 import { vi } from 'vitest';
 
 export async function nextCacheWithoutCacheComponents(

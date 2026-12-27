@@ -1,8 +1,8 @@
-import type { AuthContext } from 'better-auth';
-
-import { generateRandomString } from 'better-auth/crypto';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { createHash } from 'node:crypto';
+
+import type { AuthContext } from 'better-auth';
+import { generateRandomString } from 'better-auth/crypto';
 import { z } from 'zod';
 
 import { signedLinkEmail } from '~/lib/auth/emailChangeToken';
@@ -78,10 +78,7 @@ export function withMailProof(
     });
 }
 
-async function inTurn(
-    name: string,
-    work: () => Promise<void>,
-): Promise<void> {
+async function inTurn(name: string, work: () => Promise<void>): Promise<void> {
     const before = turns.get(name) ?? Promise.resolve();
     const turn = before.then(work, work);
     turns.set(name, turn);

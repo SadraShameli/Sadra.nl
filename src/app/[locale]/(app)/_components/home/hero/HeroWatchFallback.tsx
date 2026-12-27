@@ -2,11 +2,10 @@
 
 import { type Ref, useEffect, useRef, useState } from 'react';
 
-import type { LiveValue } from '~/lib/site/scroll/LiveValue';
-
 import { useNyseBell } from '~/app/[locale]/(app)/_components/home/useNyseBell';
 import { WatchFace } from '~/app/[locale]/(app)/_components/home/WatchFace';
 import { useIsReducedMotion } from '~/components/useIsReducedMotion';
+import type { LiveValue } from '~/lib/site/scroll/LiveValue';
 import { Spring } from '~/lib/site/scroll/Spring';
 import { GearDrive } from '~/lib/site/stage/GearDrive';
 import {

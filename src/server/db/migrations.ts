@@ -1,10 +1,10 @@
-import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
 
 import { sql } from 'drizzle-orm';
 import { DrizzleQueryError } from 'drizzle-orm/errors';
+import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
-import { readFile } from 'node:fs/promises';
-import path from 'node:path';
 import pg from 'pg';
 import { z } from 'zod';
 
@@ -100,10 +100,7 @@ function failureLines(error: unknown): string[] {
     ];
 }
 
-function secretsOf(
-    rawUrl: string | undefined,
-    sitePassword: string,
-): string[] {
+function secretsOf(rawUrl: string | undefined, sitePassword: string): string[] {
     const url = rawUrl ? URL.parse(rawUrl) : null;
     const parts = url ? [url.password, url.hostname] : [];
     return [rawUrl ?? '', ...parts, sitePassword].filter((part) => part !== '');

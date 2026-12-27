@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
-
-import { captureError } from '~/lib/observability/logger';
-import { AccountEventKind, readAccountEventDetail } from '~/lib/prop-accounts';
-
 import {
     assertUserScopedWhere,
     type FakeRow,
     insertedColumnValues,
     type IssuedQuery,
 } from '~tests/unit/server/fakeDatabase';
+
+import { captureError } from '~/lib/observability/logger';
+import { AccountEventKind, readAccountEventDetail } from '~/lib/prop-accounts';
+
 import {
     accountRow,
     accountUpdateInput,

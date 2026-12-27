@@ -1,7 +1,7 @@
 import { globSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { expect, it } from 'vitest';
 
+import { expect, it } from 'vitest';
 import { posixPath } from '~tests/unit/posixPath';
 
 const SOURCE = path.join(process.cwd(), 'src');

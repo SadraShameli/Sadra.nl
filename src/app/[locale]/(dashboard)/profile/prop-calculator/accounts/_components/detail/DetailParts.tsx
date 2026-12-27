@@ -1,11 +1,8 @@
 'use client';
 
 import type { RowData } from '@tanstack/react-table';
-import type { ComponentProps, ReactNode } from 'react';
-
 import { Plus, Trash2 } from 'lucide-react';
-
-import type { Messages } from '~/lib/i18n/messages';
+import type { ComponentProps, ReactNode } from 'react';
 
 import { QueryErrorNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import {
@@ -19,6 +16,7 @@ import {
     DataTableCardPriority,
     type DataTableColumn,
 } from '~/components/ui/data-table';
+import type { Messages } from '~/lib/i18n/messages';
 import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
 

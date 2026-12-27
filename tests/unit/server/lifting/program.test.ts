@@ -1,10 +1,4 @@
 import { describe, expect, it, vi } from 'vitest';
-
-import { OFFICIAL_PROGRAMS } from '~/lib/lifting/programs/official';
-import { programScheduleSchema } from '~/lib/lifting/schemas';
-import { liftingProgramRouter } from '~/server/api/routers/lifting/program';
-import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
 import {
     assertUserScopedWhere,
     createFakeDatabase,
@@ -15,6 +9,11 @@ import {
     transactionSteps,
     writeTable,
 } from '~tests/unit/server/fakeDatabase';
+
+import { OFFICIAL_PROGRAMS } from '~/lib/lifting/programs/official';
+import { programScheduleSchema } from '~/lib/lifting/schemas';
+import { liftingProgramRouter } from '~/server/api/routers/lifting/program';
+import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {

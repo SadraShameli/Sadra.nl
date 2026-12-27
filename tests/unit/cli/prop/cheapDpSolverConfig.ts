@@ -1,8 +1,7 @@
-import type { AverageRewardConfig } from '~/lib/prop-calculator/core/AverageRewardSolver';
-
-import { RenewalCycleObjective } from '~/lib/prop-calculator/core/RenewalCycleObjective';
-
 import { withoutPayoutStructure } from '~tests/unit/lib/prop-calculator/withoutPayoutStructure';
+
+import type { AverageRewardConfig } from '~/lib/prop-calculator/core/AverageRewardSolver';
+import { RenewalCycleObjective } from '~/lib/prop-calculator/core/RenewalCycleObjective';
 
 export function cheapDpSolverConfig(
     config: AverageRewardConfig,

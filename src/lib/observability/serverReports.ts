@@ -1,8 +1,7 @@
 import 'server-only';
 
-import type * as serverSentry from '~/lib/observability/server-sentry';
-
 import { hideFiguresAt } from '~/lib/observability/figures';
+import type * as serverSentry from '~/lib/observability/server-sentry';
 
 type Reports = typeof serverSentry;
 

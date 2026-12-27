@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 import {
     AccountEventKind,
@@ -14,7 +15,6 @@ import {
 } from '~/lib/prop-accounts/metrics';
 import { wilsonInterval } from '~/lib/prop-calculator/stats';
 
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 import {
     account,
     EVAL_PLAN,

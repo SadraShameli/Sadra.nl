@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 
@@ -41,7 +40,9 @@ export async function generateMetadata({
     params,
 }: EditProgramPageProperties): Promise<Metadata> {
     const { slug } = await params;
-    await requireSessionUser(loginRedirectFor(routes.lifting.programEdit(slug)));
+    await requireSessionUser(
+        loginRedirectFor(routes.lifting.programEdit(slug)),
+    );
     const { t } = await serverText('lifting');
     const { name } = await loadProgram(slug);
     return {

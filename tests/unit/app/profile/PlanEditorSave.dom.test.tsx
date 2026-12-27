@@ -1,14 +1,12 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { TradingPlanRow } from '~/lib/trading/types';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { ActionRefusal } from '~/lib/auth/refusedLogin';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
-
-import { typeInto } from '~tests/unit/components/formDialog';
+import type { TradingPlanRow } from '~/lib/trading/types';
 
 const UNSAVED = 'Unsaved changes';
 const FAILURE = 'The plan could not be saved. Your changes are still here.';

@@ -1,13 +1,11 @@
 import type { ReactElement } from 'react';
-
 import { Heading, Text } from 'react-email';
-
-import type { TextContext } from '~/lib/i18n/Translator';
 
 import { EmailLink, emailLinkLifetimeText } from '~/lib/auth/EmailLink';
 import { EmailKind } from '~/lib/email/EmailKind';
 import { EmailMessage } from '~/lib/email/message';
 import { BaseEmail } from '~/lib/email/templates/base';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { SITE_NAME } from '~/lib/site/siteName';
 import { MailButton } from '~/server/email/mail-button';
 import { DANGER_BUTTON } from '~/server/email/theme';

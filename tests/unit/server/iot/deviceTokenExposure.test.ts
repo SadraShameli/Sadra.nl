@@ -1,18 +1,15 @@
 import type { inferRouterOutputs } from '@trpc/server';
-
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
-
-import type { PublicDevice } from '~/lib/schemas/sensor';
-
-import { deviceRouter } from '~/server/api/routers/iot/device';
-import { locationRouter } from '~/server/api/routers/iot/location';
-import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
 import {
     createFakeDatabase,
     type FakeRow,
     type IssuedQuery,
 } from '~tests/unit/server/fakeDatabase';
+
+import type { PublicDevice } from '~/lib/schemas/sensor';
+import { deviceRouter } from '~/server/api/routers/iot/device';
+import { locationRouter } from '~/server/api/routers/iot/location';
+import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', () => ({ db: {} }));

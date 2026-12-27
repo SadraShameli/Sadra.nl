@@ -1,8 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
+import type { FakeRow } from '~tests/unit/server/fakeDatabase';
 
 import { EboekhoudenCredentialResolver } from '~/cli/commands/accounting/EboekhoudenCredentialResolver';
-
-import type { FakeRow } from '~tests/unit/server/fakeDatabase';
 
 const fake = vi.hoisted(() => ({ rows: [] as FakeRow[] }));
 
@@ -12,7 +11,8 @@ vi.mock('~/cli/base/ui', () => ({
 }));
 vi.mock('~/server/db', async () => {
     const { databaseSchema } = await import('~/server/db/databaseSchema');
-    const { createFakeDatabase } = await import('~tests/unit/server/fakeDatabase');
+    const { createFakeDatabase } =
+        await import('~tests/unit/server/fakeDatabase');
     const { database } = createFakeDatabase(() => fake.rows);
     return { ...databaseSchema, db: database };
 });

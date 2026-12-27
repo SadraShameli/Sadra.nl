@@ -1,12 +1,12 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import { tradingInputBounds } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/tradingInputBounds';
 import { CALCULATOR_SCALAR_BOUNDS } from '~/lib/schemas/url';
-
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
-import { EM_DASH } from '~tests/unit/proseDashes';
 
 const COMPONENTS_ROOT = path.join(
     process.cwd(),

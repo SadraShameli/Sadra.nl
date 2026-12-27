@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { englishMessages } from '~/lib/i18n/messages/en';
 import {
@@ -8,8 +10,6 @@ import {
     RetainedCushionBasis,
     StartBasis,
 } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const RETAINED_CUSHION_BASIS_TEXT =
     englishMessages.propEngine.advisor.sizing.retainedCushionBasis;

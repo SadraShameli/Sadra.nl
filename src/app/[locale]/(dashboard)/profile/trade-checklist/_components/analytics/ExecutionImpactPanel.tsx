@@ -3,8 +3,6 @@
 import { ListChecks } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
-import type { TextContext } from '~/lib/i18n/Translator';
-
 import { executionDeviationLabel } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/AssessmentBadges';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { useIsPagePending } from '~/components/PendingPage';
@@ -20,6 +18,7 @@ import {
 } from '~/components/ui/data-table';
 import { EmptyState } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     deviationFrequency,

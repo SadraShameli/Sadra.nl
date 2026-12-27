@@ -1,7 +1,29 @@
 import { describe, expect, it, vi } from 'vitest';
-
-import type * as PropAccounts from '~/lib/prop-accounts';
-import type { PortfolioTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ACCOUNTS_TEXT, DUTCH_ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { DUTCH_ENGINE_TEXT, ENGINE_TEXT } from '~tests/stubs/engineText';
+import { DUTCH_OVERVIEW_TEXT, OVERVIEW_TEXT } from '~tests/stubs/overviewText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    fee,
+    firmStatement,
+    FUNDED_RESET_PLAN,
+    OTHER_FIRM_EVAL_PLAN,
+    OTHER_USER_ID,
+    payout,
+    type PlanEntry,
+    purchased,
+    round,
+    SAME_FIRM_SECOND_EVAL_PLAN,
+    transfer,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
+import {
+    TEST_ASSUMPTIONS,
+    TEST_ASSUMPTIONS_TEXT,
+} from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 import {
     type AccountFromStateFigures,
@@ -95,6 +117,7 @@ import {
 } from '~/lib/format';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
+import type * as PropAccounts from '~/lib/prop-accounts';
 import {
     AccountEventKind,
     AccountReadIssueKind,
@@ -173,8 +196,8 @@ import {
 } from '~/lib/prop-calculator';
 import {
     assumptionText,
-    cumulativePayoutTriggerAssumption,
     type CumulativePayoutTriggerAssumption,
+    cumulativePayoutTriggerAssumption,
     DEFAULT_RULEBOOK,
     LifetimePayoutCapBasis,
     liveTransferAssumptionOf,
@@ -195,6 +218,7 @@ import {
 } from '~/lib/prop-calculator/advisor/value';
 import { firmDataProvenance } from '~/lib/prop-calculator/describe';
 import { fundedValueToAttemptCostLabel } from '~/lib/prop-calculator/economics';
+import type { PortfolioTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
 import {
     PropLimitRejection,
     PropQuota,
@@ -204,38 +228,6 @@ import {
     PropStoredRecordRejection,
 } from '~/lib/schemas/propAccountOutputs';
 import { routes } from '~/lib/site/routes';
-
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import {
-    ACCOUNTS_TEXT,
-    DUTCH_ACCOUNTS_TEXT,
-} from '~tests/stubs/accountsText';
-import { DUTCH_ENGINE_TEXT, ENGINE_TEXT } from '~tests/stubs/engineText';
-import {
-    DUTCH_OVERVIEW_TEXT,
-    OVERVIEW_TEXT,
-} from '~tests/stubs/overviewText';
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    fee,
-    firmStatement,
-    FUNDED_RESET_PLAN,
-    OTHER_FIRM_EVAL_PLAN,
-    OTHER_USER_ID,
-    payout,
-    type PlanEntry,
-    purchased,
-    round,
-    SAME_FIRM_SECOND_EVAL_PLAN,
-    transfer,
-} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
-import {
-    TEST_ASSUMPTIONS,
-    TEST_ASSUMPTIONS_TEXT,
-} from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 const readinessOverride = vi.hoisted(() => ({
     rows: null as null | readonly unknown[],

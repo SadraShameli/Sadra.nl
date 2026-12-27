@@ -1,6 +1,3 @@
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-import type { Estimate, UncertainValue } from '~/lib/prop-calculator/stats';
-
 import {
     type ScaleGate,
     ScaleGateStatus,
@@ -38,13 +35,13 @@ import {
     effectivePayoutRequest,
     fraction,
     LiveTriggerKind,
+    PayoutRequestPolicy,
     type Plan,
     PolicyVerification,
     rankablePlans,
     serializePlanId,
     type TradingFirm,
 } from '~/lib/prop-calculator';
-import { PayoutRequestPolicy } from '~/lib/prop-calculator';
 import {
     type BankrollParameters,
     type EnginePolicy,
@@ -63,6 +60,8 @@ import {
     bankrollNoPayoutAt,
     netPerScreenHour,
 } from '~/lib/prop-calculator/economics';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+import type { Estimate, UncertainValue } from '~/lib/prop-calculator/stats';
 
 export enum NextSlotEngineDisclosure {
     OptimumMissing = 'optimum-missing',

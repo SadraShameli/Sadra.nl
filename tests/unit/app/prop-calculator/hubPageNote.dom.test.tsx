@@ -1,10 +1,9 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 import PropertyCalculatorPage from '~/app/[locale]/(dashboard)/profile/prop-calculator/page';
-
-import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 vi.mock(
     '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/hub/HubAccountsTeaser',

@@ -3,7 +3,6 @@
 import { type ReactNode, Suspense } from 'react';
 
 import type { AppRoute } from '~/lib/i18n/AppRoute';
-
 import { usePathname } from '~/lib/i18n/navigation';
 
 interface RoutePartProperties {

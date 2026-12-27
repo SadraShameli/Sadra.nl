@@ -1,5 +1,3 @@
-import type { DayRunOptions } from '~/lib/prop-calculator/simulator';
-
 import {
     type AccountState,
     type FundedCycleSnapshot,
@@ -7,6 +5,7 @@ import {
     type Plan,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
+import type { DayRunOptions } from '~/lib/prop-calculator/simulator';
 
 export function dayRunOptionsFor(
     phase: TradingPhase,

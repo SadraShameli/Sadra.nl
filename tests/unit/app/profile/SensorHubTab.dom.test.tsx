@@ -1,15 +1,14 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { DashboardPage } from '~/components/dashboard';
-import { SensorHubTabId } from '~/lib/site/sensorHubTab';
-
 import {
     dialogField,
     discardDialog,
     typeInto,
 } from '~tests/unit/components/formDialog';
+
+import { DashboardPage } from '~/components/dashboard';
+import { SensorHubTabId } from '~/lib/site/sensorHubTab';
 
 const harness = vi.hoisted(() => ({
     query: (data: unknown) => () => ({ data, isLoading: false }),

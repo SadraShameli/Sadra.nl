@@ -1,11 +1,9 @@
-import type { MailRules } from '~/server/email/mail-rules';
-import type { MailNews, MailSending } from '~/server/email/mail-sender';
-
 import { createElement } from 'react';
+import { type FakeAnswer, FakeLettermint } from '~tests/stubs/fake-lettermint';
 
 import { MailQueue, type NewMail } from '~/server/email/mail-queue';
-
-import { type FakeAnswer, FakeLettermint } from '~tests/stubs/fake-lettermint';
+import type { MailRules } from '~/server/email/mail-rules';
+import type { MailNews, MailSending } from '~/server/email/mail-sender';
 
 export const RECEIVER = 'reader@example.org';
 export const WORDS = 'Which plant suits a balcony?';

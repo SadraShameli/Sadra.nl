@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Rng } from '~/lib/prop-calculator/rng';
-
 import {
     ApexVariant,
     type DayPolicy,
@@ -16,6 +14,7 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 import { findFirm } from '~/lib/prop-calculator/firms';
+import type { Rng } from '~/lib/prop-calculator/rng';
 import {
     LossStreak,
     newPhaseStats,

@@ -3,16 +3,14 @@
 import { useTranslations } from 'next-intl';
 import { useForm, type UseFormReturn, useWatch } from 'react-hook-form';
 
-import type { ForgotPasswordInput } from '~/lib/schemas/auth';
-
 import { FormTextField } from '~/components/FormTextFields';
 import { ObjectCardNotice } from '~/components/ObjectCardNotice';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
 import { lazyResolver } from '~/lib/lazyResolver';
+import type { ForgotPasswordInput } from '~/lib/schemas/auth';
 
 import type { PendingLink } from './pendingEmail';
-
 import { SubmitButton } from './SubmitButton';
 import { type AuthAttempt, useAuthAttempt } from './useAuthAttempt';
 import { useSendEmailLink } from './useSendEmailLink';

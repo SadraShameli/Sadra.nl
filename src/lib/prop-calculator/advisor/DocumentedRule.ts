@@ -9,12 +9,10 @@ import {
     isAtOrBelowWithinCentTolerance,
     minStopPoints,
     ONE_CENT,
-    points,
     type Points,
+    points,
     shouldStopDay,
 } from '~/lib/prop-calculator/core';
-
-import type { EvalSizingMode, RulebookParameters } from './Rulebook';
 
 import {
     DayStopReason,
@@ -29,6 +27,7 @@ import {
     type SizingTerms,
 } from './DocumentedSizing';
 import { floorToPlaceableUnit } from './PlaceableMinimum';
+import type { EvalSizingMode, RulebookParameters } from './Rulebook';
 import {
     dailyLossRoom,
     type DayProgress,

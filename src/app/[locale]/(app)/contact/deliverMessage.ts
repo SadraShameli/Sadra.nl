@@ -1,6 +1,5 @@
-import type { ContactInput } from '~/lib/schemas/contact';
-
 import { errorText } from '~/lib/i18n/ErrorText';
+import type { ContactInput } from '~/lib/schemas/contact';
 import { createBrowserClient } from '~/trpc/browserClient';
 
 import { sendFailure } from './sendFailure';

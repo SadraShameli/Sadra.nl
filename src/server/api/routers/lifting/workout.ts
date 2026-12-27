@@ -16,8 +16,6 @@ import {
     sql,
 } from 'drizzle-orm';
 
-import type { RoutineBlock } from '~/lib/lifting/types';
-
 import { errorText } from '~/lib/i18n/ErrorText';
 import { rangeEnd } from '~/lib/lifting/date-range';
 import {
@@ -30,6 +28,7 @@ import {
     storedRoutineBlocksSchema,
     updateWorkoutInputSchema,
 } from '~/lib/lifting/schemas';
+import type { RoutineBlock } from '~/lib/lifting/types';
 import { createTRPCRouter, protectedProcedure } from '~/server/api/trpc';
 import {
     type db,

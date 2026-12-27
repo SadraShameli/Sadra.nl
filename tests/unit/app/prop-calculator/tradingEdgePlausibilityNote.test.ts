@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import {
     compoundStartDollarsOf,
@@ -13,9 +16,6 @@ import {
     compoundedMultiple,
     kellyGrowthPerTrade,
 } from '~/lib/prop-calculator/economics';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { EM_DASH } from '~tests/unit/proseDashes';
 
 const COMPONENTS_ROOT = path.join(
     process.cwd(),

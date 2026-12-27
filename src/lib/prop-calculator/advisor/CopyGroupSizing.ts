@@ -15,11 +15,6 @@ import {
     resolvePositionSizing,
 } from '~/lib/prop-calculator/core';
 
-import type { PayoutBlockReason } from './PayoutBlockReason';
-import type { PersonalCaps } from './PersonalCaps';
-import type { RulebookParameters } from './Rulebook';
-import type { RuleContext } from './RuleContext';
-
 import { createDocumentedRule } from './createDocumentedRule';
 import { dailyPlanCard } from './DailyPlanCard';
 import { documentedRung } from './DocumentedRule';
@@ -38,12 +33,14 @@ import {
     stageOfPhase,
 } from './DocumentedSizingOf';
 import { LiveTriggerCoverage, liveTriggerLimitsFor } from './PayoutAdvice';
+import type { PayoutBlockReason } from './PayoutBlockReason';
 import { liveTriggerBlockReasonFor } from './PayoutReadiness';
 import { PayoutRequestDecisionKind } from './PayoutRequestDecision';
 import {
     fundedPayoutRuleContextOf,
     PayoutRequestRule,
 } from './PayoutRequestRule';
+import type { PersonalCaps } from './PersonalCaps';
 import { advisorPlaceableMinimum } from './PlaceableMinimum';
 import {
     pendingPayoutCountsOf,
@@ -51,6 +48,8 @@ import {
     type ReconstructedFundedOrEvalAccount,
     ReconstructedLiveKind,
 } from './ReconstructedAccount';
+import type { RulebookParameters } from './Rulebook';
+import type { RuleContext } from './RuleContext';
 import { assertSizingInvariant } from './SizingInvariant';
 import { SizingStage } from './SizingStage';
 

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT, englishErrorText } from '~tests/stubs/engineText';
+import { reconstructedEntry } from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     type DetailSnapshotRow,
@@ -70,9 +72,6 @@ import {
     ReconstructionErrorReason,
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT, englishErrorText } from '~tests/stubs/engineText';
-import { reconstructedEntry } from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 const APEX_EOD_ID: PlanId = {
     accountSize: 50_000,

@@ -1,8 +1,5 @@
 import { z } from 'zod';
 
-import type { SimOutputs } from '~/lib/prop-calculator/simulator';
-import type { UncertainValue } from '~/lib/prop-calculator/stats';
-
 import {
     CorrelationMode,
     type CouponDiscounts,
@@ -72,6 +69,8 @@ import {
     type WaitingLimit,
     WaitingLimitKind,
 } from '~/lib/prop-calculator/portfolioTimeline';
+import type { SimOutputs } from '~/lib/prop-calculator/simulator';
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
 import { dayPolicySchema, dayStopRuleSchema } from '~/lib/schemas/url';
 
 export enum ToolsRequestKind {

@@ -1,5 +1,4 @@
 import type * as Sentry from '@sentry/nextjs';
-
 import { expect, it } from 'vitest';
 import { z } from 'zod';
 

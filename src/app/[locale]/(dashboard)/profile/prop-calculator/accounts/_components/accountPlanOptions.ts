@@ -1,5 +1,3 @@
-import type { AccountsText } from '~/lib/prop-accounts/core';
-
 import {
     AccountStage,
     accountStageLabel,
@@ -19,6 +17,7 @@ import {
     usdCentsToText,
     validateStageForPlan,
 } from '~/lib/prop-accounts';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import {
     ALL_FIRMS,
     type FirmId,

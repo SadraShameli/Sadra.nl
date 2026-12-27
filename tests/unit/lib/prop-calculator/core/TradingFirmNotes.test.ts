@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { SPACED_DOUBLE_HYPHEN } from '~tests/unit/proseDashes';
 
 import {
     E8FuturesVariant,
@@ -18,8 +19,6 @@ import {
     LIVE_PLAN_BUILDERS,
 } from '~/lib/prop-calculator/firms';
 import { E8Futures } from '~/lib/prop-calculator/firms/e8futures/E8Futures';
-
-import { SPACED_DOUBLE_HYPHEN } from '~tests/unit/proseDashes';
 
 describe('Firm notes (live-verified 2026-09-10, MFFU only)', () => {
     it('MFFU documents its supported platforms and the Rapid EOD inactivity rule', () => {

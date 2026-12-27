@@ -97,7 +97,7 @@ export function RecordingPlayer() {
                     aria-label={t('download')}
                     className={cn(
                         'app-recording__download',
-                        'size-11 shrink-0 lg:size-9 border border-line-strong text-ink hover:border-line-hover hover:bg-surface-high',
+                        'size-11 shrink-0 border border-line-strong text-ink hover:border-line-hover hover:bg-surface-high lg:size-9',
                     )}
                     disabled={!hasRecordings}
                     onClick={() => {

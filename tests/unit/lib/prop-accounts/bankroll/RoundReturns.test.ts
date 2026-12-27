@@ -1,15 +1,4 @@
 import { describe, expect, it } from 'vitest';
-
-import { roundReturns } from '~/lib/prop-accounts/bankroll';
-import {
-    AccountEventKind,
-    FeeKind,
-    PayoutStatus,
-    RoundStatus,
-    SampleLevel,
-    usdCents,
-} from '~/lib/prop-accounts/core';
-
 import {
     account,
     EVAL_PLAN,
@@ -20,6 +9,16 @@ import {
     payout,
     round,
 } from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
+
+import { roundReturns } from '~/lib/prop-accounts/bankroll';
+import {
+    AccountEventKind,
+    FeeKind,
+    PayoutStatus,
+    RoundStatus,
+    SampleLevel,
+    usdCents,
+} from '~/lib/prop-accounts/core';
 
 const THRESHOLDS = {
     minClosedRounds: null,

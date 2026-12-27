@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withPageMessages } from '~tests/stubs/withMessages';
 
 import { OAuthProvider } from '~/app/[locale]/(auth)/_components/OAuthProvider';
 import { savePendingEmail } from '~/app/[locale]/(auth)/_components/pendingEmail';
@@ -15,7 +15,6 @@ import { EmailLink } from '~/lib/auth/EmailLink';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
 
-import { withPageMessages } from '~tests/stubs/withMessages';
 import { render, submitForm, typeInto, unmountAll } from './authScreen';
 
 const auth = vi.hoisted(() => ({

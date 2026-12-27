@@ -8,10 +8,9 @@ import {
 } from '@sentry/nextjs';
 import { DrizzleQueryError } from 'drizzle-orm/errors';
 import { afterAll, beforeAll, expect, it } from 'vitest';
+import { ReportReceiver } from '~tests/stubs/ReportReceiver';
 
 import { reportOptions } from '~/lib/observability/scrub';
-
-import { ReportReceiver } from '~tests/stubs/ReportReceiver';
 
 const PLANTED = /noor|savings/iu;
 const REFUSAL = 'Failed query: select "savings"\nparams: noor';

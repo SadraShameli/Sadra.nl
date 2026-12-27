@@ -1,17 +1,16 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { DailyPreparationRow } from '~/lib/schemas/tradingRows';
-import type { TradingPlanRow } from '~/lib/trading/types';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { ChecklistShell } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/ChecklistShell';
 import { PrepView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/PrepView';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
+import type { DailyPreparationRow } from '~/lib/schemas/tradingRows';
 import { DEFAULT_PLAN, DEFAULT_WINDOWS } from '~/lib/trading/defaults';
+import type { TradingPlanRow } from '~/lib/trading/types';
 
-import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
-import { typeInto } from '~tests/unit/components/formDialog';
 import { assessment } from './assessmentFixture';
 
 const actions = vi.hoisted(() => ({

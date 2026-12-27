@@ -1,9 +1,6 @@
-import type { Metadata } from 'next';
-
 import { and, eq, isNotNull, ne } from 'drizzle-orm';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
-
-import type { MessageKey } from '~/lib/i18n/Translator';
 
 import {
     pageMetadata,
@@ -17,6 +14,7 @@ import { PendingPage } from '~/components/PendingPage';
 import { Alert, AlertDescription } from '~/components/ui/alert';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
+import type { MessageKey } from '~/lib/i18n/Translator';
 import { profileSearchSchema } from '~/lib/schemas/url';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
@@ -73,7 +71,9 @@ export default async function AccountPage({
 async function AccountContent({
     searchParams,
 }: Pick<PageProps<'/[locale]/profile/account'>, 'searchParams'>) {
-    const user = await requireSessionUser(loginRedirectFor(routes.profile.account));
+    const user = await requireSessionUser(
+        loginRedirectFor(routes.profile.account),
+    );
     const { t } = await serverText('profile.account');
     const { error, success } = profileSearchSchema.parse(await searchParams);
     const [hasPassword] = await Promise.all([

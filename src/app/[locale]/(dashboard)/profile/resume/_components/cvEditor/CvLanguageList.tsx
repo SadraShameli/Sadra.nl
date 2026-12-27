@@ -1,12 +1,9 @@
 'use client';
 
 import type { LanguageCode } from 'iso-639-1';
-
 import { useTranslations } from 'next-intl';
 import { useId, useMemo } from 'react';
 import { Controller, useFieldArray, type UseFormReturn } from 'react-hook-form';
-
-import type { CvLanguageOption } from '~/lib/resume';
 
 import { SearchCombobox } from '~/app/[locale]/(dashboard)/profile/accounting/_components/SearchCombobox';
 import { useResumeEditorFormat } from '~/app/[locale]/(dashboard)/profile/resume/_components/useResumeEditorFormat';
@@ -18,6 +15,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '~/components/ui/select';
+import type { CvLanguageOption } from '~/lib/resume';
 import {
     CV_LANGUAGE_LEVELS,
     type CvInput,
@@ -25,7 +23,6 @@ import {
 } from '~/lib/schemas/resume';
 
 import type { CvSectionPath } from './cvPaths';
-
 import { CvSortableList, CvSortableVariant } from './CvSortableList';
 
 const NEW_LANGUAGE_CODE: LanguageCode = 'en';

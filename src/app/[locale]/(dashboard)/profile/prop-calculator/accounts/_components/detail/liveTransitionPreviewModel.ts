@@ -1,10 +1,9 @@
 import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import {
     type LiveTransitionPreview,
     LiveTransitionPreviewKind,
 } from '~/lib/prop-calculator/advisor';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     LiveApplicabilityNote,
     LiveStateApproximation,

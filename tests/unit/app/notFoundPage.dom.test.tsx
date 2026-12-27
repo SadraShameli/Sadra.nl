@@ -1,12 +1,11 @@
 import { act } from 'react';
 import { prerender } from 'react-dom/static';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { withPageMessages } from '~tests/stubs/withMessages';
 
 import { MAIN_CONTENT_ID } from '~/app/[locale]/(app)/_components/mainContent';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
-
-import { withPageMessages } from '~tests/stubs/withMessages';
 
 const visitor = vi.hoisted(() => ({ locale: 'en' }));
 

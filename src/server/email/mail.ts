@@ -6,7 +6,7 @@ import { SITE_OWNER_NAME } from '~/lib/site/content';
 import { getPublicSiteOrigin } from '~/lib/site/url';
 import { db } from '~/server/db';
 
-import { lettermintSettings, type LettermintSettings } from './lettermint';
+import { type LettermintSettings, lettermintSettings } from './lettermint';
 import { keepSending, type MailNews } from './mail-sender';
 import { MAIL_RULES } from './rules';
 

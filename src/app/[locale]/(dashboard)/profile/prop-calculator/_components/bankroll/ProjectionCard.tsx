@@ -2,10 +2,8 @@
 
 import { lazy, Suspense, useCallback } from 'react';
 
-import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import type { ProjectionMonthEnd } from '~/lib/prop-calculator/economics';
-
 import { PlotPlaceholder } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/charts/PlotPlaceholder';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
 import { ToolsWorkerPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
 import { ToolsResponseKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
 import { latePart } from '~/components/latePart';
@@ -19,14 +17,13 @@ import {
 } from '~/components/ui/data-table';
 import { FieldRow } from '~/components/ui/field';
 import { useText } from '~/lib/i18n/useText';
+import type { ProjectionMonthEnd } from '~/lib/prop-calculator/economics';
 import {
     bankrollPolicyText,
     nothingBoughtText,
     projectionAssumptionsText,
 } from '~/lib/prop-calculator/portfolioTimeline';
 import { stableJson } from '~/lib/stableJson';
-
-import type { BankrollFields } from './useBankrollFields';
 
 import { BankrollField } from './BankrollField';
 import { BankrollNumberId, SHARED_FIELDS } from './bankrollFields';
@@ -50,6 +47,7 @@ import {
 } from './bankrollStatItems';
 import { FoldedFields } from './FoldedFields';
 import { PurchaseOutlookNote } from './PurchaseOutlookNote';
+import type { BankrollFields } from './useBankrollFields';
 import { useBankrollVariant } from './useBankrollVariant';
 import { useToolsRequest } from './useToolsRequest';
 

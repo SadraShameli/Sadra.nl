@@ -30,7 +30,6 @@ import { useTRPC } from '~/trpc/react';
 
 import type { BalanceRow } from './balanceForm';
 import type { BalancePoint } from './balancePoints';
-
 import {
     AddRecordButton,
     DetailSection,

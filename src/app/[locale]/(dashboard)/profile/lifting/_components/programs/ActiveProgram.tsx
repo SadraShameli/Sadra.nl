@@ -2,8 +2,6 @@
 
 import { Check } from 'lucide-react';
 
-import type { UnitWeight } from '~/lib/lifting/types';
-
 import { UnbrokenFacts } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/UnbrokenFacts';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { useIsPagePending } from '~/components/PendingPage';
@@ -18,6 +16,7 @@ import { programName } from '~/lib/lifting/programs/BuiltInProgramText';
 import { dayTitle } from '~/lib/lifting/programs/programLifts';
 import { programProgress } from '~/lib/lifting/programs/programPosition';
 import { readSchedule } from '~/lib/lifting/programs/programWeeks';
+import type { UnitWeight } from '~/lib/lifting/types';
 import { routes } from '~/lib/site/routes';
 
 import { enrollmentFacts } from './enrollmentFacts';

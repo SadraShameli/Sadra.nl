@@ -3,6 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { useForm, useFormState } from 'react-hook-form';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import { FormNumberField, FormTextField } from '~/components/FormFields';
 import { FieldRow } from '~/components/ui/field';
@@ -11,7 +12,6 @@ import { schemaResolver } from '~/lib/schemaResolver';
 import { formPositiveNumberSchema } from '~/lib/schemas/formNumber';
 import { formNameSchema } from '~/lib/schemas/formText';
 
-import { withMessages } from '~tests/stubs/withMessages';
 import { typeInto } from './formDialog';
 
 const schema = z.object({

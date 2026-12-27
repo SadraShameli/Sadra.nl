@@ -3,8 +3,6 @@
 import { useId } from 'react';
 import { Controller, useFormState, useWatch } from 'react-hook-form';
 
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import { QueryErrorNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import { useAreStoredValuesPending } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/StoredFormValues';
 import { RetryFailedLoads } from '~/components/RetryFailedLoads';
@@ -32,6 +30,7 @@ import {
     type RulebookParameters,
 } from '~/lib/prop-calculator/advisor';
 import { edgePlausibilityNoteText } from '~/lib/prop-calculator/economics';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import { cn } from '~/lib/utilities';
 
 import { DeviationCard } from './DeviationCard';

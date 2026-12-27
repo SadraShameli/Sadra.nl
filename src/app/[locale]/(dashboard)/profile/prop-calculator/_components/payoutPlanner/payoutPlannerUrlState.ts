@@ -4,8 +4,8 @@ import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-
 import {
     ALL_FIRMS,
     CENTS_PER_DOLLAR,
-    dollars,
     type Dollars,
+    dollars,
     floorToWholeCents,
     type Plan,
     serializePlanId,

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     type AccountState,
@@ -22,8 +23,6 @@ import {
     type ReconstructedFundedOrEvalAccount,
 } from '~/lib/prop-calculator/advisor';
 import { InstrumentSymbol } from '~/lib/prop-calculator/core';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const TOPSTEP_STANDARD_ID: PlanId = {
     accountSize: 50_000,

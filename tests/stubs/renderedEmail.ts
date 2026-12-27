@@ -1,5 +1,4 @@
 import type { EmailMessage } from '~/lib/email/message';
-
 import { renderMail } from '~/server/email/render-mail';
 
 export async function htmlOf(email: EmailMessage): Promise<string> {

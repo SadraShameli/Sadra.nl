@@ -1,7 +1,6 @@
-import type * as Recharts from 'recharts';
-
 import { act, cloneElement, type ReactElement, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import type * as Recharts from 'recharts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('recharts', async (importOriginal) => {
@@ -12,6 +11,11 @@ vi.mock('recharts', async (importOriginal) => {
             cloneElement(children, { height: 200, width: 400 } as never),
     };
 });
+
+import {
+    mffProLifetimeCapFixture,
+    WINNING_TRADER,
+} from '~tests/unit/lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import ResultsPanel from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ResultsPanel';
@@ -29,10 +33,6 @@ import {
 } from '~/lib/prop-calculator';
 import { mean } from '~/lib/prop-calculator/stats';
 
-import {
-    mffProLifetimeCapFixture,
-    WINNING_TRADER,
-} from '~tests/unit/lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
 import { hasComputingIndicator } from './computingIndicator';
 import { missingValueText } from './missingValue';
 import {

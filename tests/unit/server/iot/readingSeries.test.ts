@@ -1,14 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
-
-import type { Granularity, ReadingsPeriod } from '~/lib/schemas/sensor';
+import {
+    createFakeDatabase,
+    type FakeRow,
+} from '~tests/unit/server/fakeDatabase';
 
 import { readingsPeriodText } from '~/app/[locale]/(app)/_components/Reading/readingsPeriod';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
+import type { Granularity, ReadingsPeriod } from '~/lib/schemas/sensor';
 import { readingRouter } from '~/server/api/routers/iot/reading';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
-import { createFakeDatabase, type FakeRow } from '~tests/unit/server/fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 const stored = vi.hoisted((): { database: object } => ({ database: {} }));

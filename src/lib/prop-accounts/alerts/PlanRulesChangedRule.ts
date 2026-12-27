@@ -4,7 +4,6 @@ import {
 } from '~/lib/prop-accounts/core';
 
 import type { AccountAlert } from './AccountAlert';
-
 import { isModeledMonitored, type MonitoredAccount } from './AlertContext';
 import { AlertKind } from './AlertKind';
 import { AccountAlertRule } from './AlertRule';

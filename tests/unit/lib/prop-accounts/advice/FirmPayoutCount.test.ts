@@ -1,4 +1,13 @@
 import { describe, expect, it } from 'vitest';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    ledger,
+    OTHER_FIRM_EVAL_PLAN,
+    payout,
+    SAME_FIRM_SECOND_EVAL_PLAN,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import {
     firmPayoutCountOf,
@@ -11,16 +20,6 @@ import {
     ownRequestedPayoutCountOf,
 } from '~/lib/prop-accounts/advice/FirmPayoutCount';
 import { AccountEventKind, PayoutStatus } from '~/lib/prop-accounts/core';
-
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    ledger,
-    OTHER_FIRM_EVAL_PLAN,
-    payout,
-    SAME_FIRM_SECOND_EVAL_PLAN,
-} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 const ASOF = '2026-09-27';
 

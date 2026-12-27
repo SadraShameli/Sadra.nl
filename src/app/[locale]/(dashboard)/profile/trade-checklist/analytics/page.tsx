@@ -1,8 +1,6 @@
 import { desc, eq } from 'drizzle-orm';
 import { Suspense } from 'react';
 
-import type { LightAssessment } from '~/lib/trading/analytics';
-
 import {
     pageMetadata,
     readPageName,
@@ -18,6 +16,7 @@ import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
+import type { LightAssessment } from '~/lib/trading/analytics';
 import { shownPlanName, shownWindows } from '~/lib/trading/planText';
 import { readAssessmentDetails } from '~/lib/trading/readStoredRecords';
 import { hasUnreadableDetails } from '~/lib/trading/storedAssessment';
@@ -46,7 +45,9 @@ export default async function TradeAnalyticsPage() {
 }
 
 async function TradeAnalyticsContent() {
-    const user = await requireSessionUser(loginRedirectFor(routes.tradeChecklist.analytics));
+    const user = await requireSessionUser(
+        loginRedirectFor(routes.tradeChecklist.analytics),
+    );
     const userId = user.id;
 
     const text = await serverText('tradeChecklist');

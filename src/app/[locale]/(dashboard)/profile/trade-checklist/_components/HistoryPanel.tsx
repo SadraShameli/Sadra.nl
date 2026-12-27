@@ -2,8 +2,6 @@
 
 import { NotebookText, Trash2 } from 'lucide-react';
 
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
-
 import { BlockableLink } from '~/components/NavigationBlocker';
 import { useIsPagePending } from '~/components/PendingPage';
 import { RelativeTime } from '~/components/RelativeTime';
@@ -20,6 +18,7 @@ import { SkeletonText } from '~/components/ui/skeleton';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 import { planDateTime } from '~/lib/trading/planTime';
+import type { StoredAssessment } from '~/lib/trading/storedAssessment';
 
 import { assessmentLabel, GradeTile, OutcomeBadge } from './AssessmentBadges';
 import { RECENT_ASSESSMENT_LIMIT } from './recentAssessments';

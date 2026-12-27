@@ -2,15 +2,9 @@
 
 import { Fragment, type ReactNode } from 'react';
 
-import type { TextContext } from '~/lib/i18n/Translator';
-import type {
-    OneRepMaxMap,
-    ProgramBlock,
-    UnitWeight,
-} from '~/lib/lifting/types';
-
 import { SampledText } from '~/components/SampledText';
 import InfoPopover from '~/components/ui/info-popover';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     exerciseNameOf,
@@ -22,6 +16,11 @@ import {
     type PlannedLift,
     type PlannedSets,
 } from '~/lib/lifting/programs/programLifts';
+import type {
+    OneRepMaxMap,
+    ProgramBlock,
+    UnitWeight,
+} from '~/lib/lifting/types';
 
 const DETAIL_SEPARATOR = ', ';
 

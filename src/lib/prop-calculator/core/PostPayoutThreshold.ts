@@ -1,5 +1,4 @@
 import type { DrawdownState, DrawdownStrategy } from './DrawdownStrategy';
-
 import { PayoutFloorEffect } from './PayoutFloorEffect';
 
 export function applyPayoutFloorEffect(

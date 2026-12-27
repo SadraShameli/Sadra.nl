@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { englishErrorText } from '~tests/stubs/engineText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import {
     AccountEventKind,
@@ -18,10 +21,6 @@ import {
     LifecycleRejection,
     SnapshotField,
 } from '~/lib/prop-accounts';
-
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
-import { englishErrorText } from '~tests/stubs/engineText';
-import { EM_DASH } from '~tests/unit/proseDashes';
 
 describe('LEDGER_ONLY_SNAPSHOT_FIELDS', () => {
     it('holds the balance, the dashboard floor and the payout totals, in form order', () => {

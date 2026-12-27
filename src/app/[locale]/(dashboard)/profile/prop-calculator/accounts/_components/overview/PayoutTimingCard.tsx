@@ -12,15 +12,14 @@ import {
 } from '~/components/ui/data-table';
 import { useText } from '~/lib/i18n/useText';
 
+import { OverviewEmptyPanel, OverviewPanel } from './OverviewPanel';
+import { OverviewSectionId } from './overviewSections';
+import { OverviewTable } from './OverviewTable';
 import type { OverviewText } from './OverviewText';
 import type {
     PayoutTimingCardModel,
     PayoutTimingFigure,
 } from './payoutTimingModel';
-
-import { OverviewEmptyPanel, OverviewPanel } from './OverviewPanel';
-import { OverviewSectionId } from './overviewSections';
-import { OverviewTable } from './OverviewTable';
 
 enum PayoutTimingColumn {
     BetweenPayouts = 'between-payouts',

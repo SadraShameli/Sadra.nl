@@ -1,18 +1,16 @@
-import type { AccountsText } from '~/lib/prop-accounts/core';
-
 import { describePlanOptIn, PlanOptIn } from '~/lib/prop-accounts';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import {
     DEFAULT_RUNG_SIZING,
     type RungSizing,
     SIM_DEFAULTS,
 } from '~/lib/prop-calculator';
 
-import type { ToolPagesText } from './ToolPagesText';
-import type { ToolsText } from './ToolsText';
-
 import { DayStopRuleStyle, describeDayStopRule } from './describeDayStopRule';
 import { readablePlanName } from './readablePlanName';
 import { riskPercentToDollars } from './riskConversion';
+import type { ToolPagesText } from './ToolPagesText';
+import type { ToolsText } from './ToolsText';
 import { type CalculatorState, SizingMode } from './types';
 
 export enum InputsSummaryField {

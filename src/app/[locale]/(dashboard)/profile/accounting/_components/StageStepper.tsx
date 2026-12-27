@@ -2,8 +2,6 @@
 
 import { Fragment } from 'react';
 
-import type { Stage, StageStatus } from '~/lib/accounting/runner-types';
-
 import {
     Stepper,
     StepperDescription,
@@ -12,6 +10,7 @@ import {
     StepperSeparator,
     StepperTitle,
 } from '~/components/ui/stepper';
+import type { Stage, StageStatus } from '~/lib/accounting/runner-types';
 import { useLocaleFormat } from '~/lib/i18n/useText';
 import { DurationFormat } from '~/lib/lifting/format';
 import { cn } from '~/lib/utilities';

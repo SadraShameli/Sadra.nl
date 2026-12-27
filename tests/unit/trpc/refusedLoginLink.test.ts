@@ -2,9 +2,8 @@ import { createTRPCClient, httpLink, routerType } from '@trpc/client';
 import SuperJSON from 'superjson';
 import { afterEach, expect, it, vi } from 'vitest';
 
-import type { AppRouter } from '~/server/api/root';
-
 import { onRefusedLogin } from '~/lib/auth/refusedLogin';
+import type { AppRouter } from '~/server/api/root';
 import { refusedLoginLink } from '~/trpc/refusedLoginLink';
 
 const lifetime = new AbortController();

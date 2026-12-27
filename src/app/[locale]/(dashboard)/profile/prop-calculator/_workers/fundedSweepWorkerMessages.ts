@@ -1,6 +1,11 @@
 import type { z } from 'zod';
 
+import { simInputsCacheKey } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/simInputsCacheKey';
 import type { FirmId, PlanOptIns } from '~/lib/prop-calculator';
+import {
+    type EnginePolicy,
+    enginePolicyKey,
+} from '~/lib/prop-calculator/advisor';
 import type {
     BuiltFundedCandidates,
     FundedCandidateBuildKind,
@@ -9,12 +14,6 @@ import type {
 } from '~/lib/prop-calculator/optimize';
 import type { SimInputs } from '~/lib/prop-calculator/simulator';
 import type { dayPolicySchema } from '~/lib/schemas/url';
-
-import { simInputsCacheKey } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/simInputsCacheKey';
-import {
-    type EnginePolicy,
-    enginePolicyKey,
-} from '~/lib/prop-calculator/advisor';
 
 export const MAX_FUNDED_SWEEP_TRIALS = 5000;
 

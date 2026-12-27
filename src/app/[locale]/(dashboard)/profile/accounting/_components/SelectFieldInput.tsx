@@ -5,8 +5,6 @@ import { Download, RefreshCw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 
-import type { CredentialMetaField } from '~/lib/accounting/credentials/index';
-
 import { Button } from '~/components/ui/button';
 import { Field, FieldError, FieldLabel } from '~/components/ui/field';
 import {
@@ -17,6 +15,7 @@ import {
     SelectValue,
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
+import type { CredentialMetaField } from '~/lib/accounting/credentials/index';
 import { useTRPC } from '~/trpc/react';
 
 interface FieldOption {

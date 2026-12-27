@@ -1,11 +1,12 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import { CalculatorToolbar } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorToolbar';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import {
     encodeState,
     type SavedScenarioRecord,
@@ -17,9 +18,6 @@ import {
     PolicySizing,
 } from '~/lib/prop-calculator';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
-
-import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
-import { withMessages } from '~tests/stubs/withMessages';
 
 const harness = vi.hoisted(() => ({
     applyState: vi.fn<(state: CalculatorState) => void>(),

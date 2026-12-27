@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import type { PropAccountRow } from '~/server/db/schemas/prop';
-
 import {
     AlertKind,
     AlertSeverity,
@@ -14,6 +12,7 @@ import {
     UnresolvedPlanReason,
 } from '~/lib/prop-accounts/core';
 import { NO_PLAN_OPT_INS } from '~/lib/prop-calculator';
+import type { PropAccountRow } from '~/server/db/schemas/prop';
 
 import {
     accountFor,

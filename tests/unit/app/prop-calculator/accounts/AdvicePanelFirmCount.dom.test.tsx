@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as UseAccountAdviceModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/useAccountAdvice';
 import type * as DetailStateModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/detailState';
-
 import {
     AccountEventKind,
     AccountStage,

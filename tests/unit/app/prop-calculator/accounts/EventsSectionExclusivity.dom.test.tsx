@@ -33,7 +33,10 @@ interface FakeQuery {
     isPending: boolean;
 }
 
-import { dialogTitled, findDialogTitled } from '~tests/unit/components/formDialog';
+import {
+    dialogTitled,
+    findDialogTitled,
+} from '~tests/unit/components/formDialog';
 
 const TODAY = '2026-09-26';
 const MOVED_ID = '0b6f3c1e-1d2a-4c3b-9e8f-7a6b5c4d3e2f';

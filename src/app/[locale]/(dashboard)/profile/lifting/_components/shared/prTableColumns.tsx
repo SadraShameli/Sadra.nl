@@ -1,7 +1,3 @@
-import type { TextContext } from '~/lib/i18n/Translator';
-import type { PrKind, UnitWeight } from '~/lib/lifting/types';
-import type { RouterOutputs } from '~/trpc/react';
-
 import { labelColumn } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/labelColumn';
 import { prKindLabel } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/prKindLabel';
 import { DisplayDate } from '~/components/DisplayDate';
@@ -10,8 +6,11 @@ import {
     DataTableColumnKind,
 } from '~/components/ui/data-table';
 import { Link } from '~/lib/i18n/navigation';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { WeightUnit } from '~/lib/lifting/format';
+import type { PrKind, UnitWeight } from '~/lib/lifting/types';
 import { routes } from '~/lib/site/routes';
+import type { RouterOutputs } from '~/trpc/react';
 
 type PrTableRow = RouterOutputs['lifting']['analytics']['prTimeline'][number];
 type RecentPrRow =

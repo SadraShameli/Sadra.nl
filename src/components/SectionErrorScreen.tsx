@@ -83,12 +83,7 @@ function DashboardError({
     );
 }
 
-function PanelError({
-    errorNumber,
-    lead,
-    retry,
-    title,
-}: PanelErrorProperties) {
+function PanelError({ errorNumber, lead, retry, title }: PanelErrorProperties) {
     const t = useTranslations('common.actions');
 
     return (

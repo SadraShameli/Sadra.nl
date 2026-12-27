@@ -8,15 +8,15 @@ import { ToolPanel } from '~/components/ToolPanel';
 import { FieldRow } from '~/components/ui/field';
 import { useText } from '~/lib/i18n/useText';
 import {
-    dollars,
     type Dollars,
+    dollars,
     floorToWholeCents,
     fraction,
 } from '~/lib/prop-calculator';
 import {
     fundedValueFrom,
-    funnelWhatIf,
     type FunnelWhatIf,
+    funnelWhatIf,
 } from '~/lib/prop-calculator/economics';
 
 import { CheckedField } from './CheckedField';

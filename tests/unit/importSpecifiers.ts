@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import * as ts from 'typescript/ast';
 
 import { parseSource } from './parseSource';

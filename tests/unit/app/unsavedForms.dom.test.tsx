@@ -1,6 +1,8 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { ContactCard } from '~/app/[locale]/(app)/contact/ContactCard';
 import { AccountDetailsForm } from '~/app/[locale]/(dashboard)/profile/_components/AccountDetailsForm';
@@ -17,9 +19,6 @@ import { defaultCvSections } from '~/lib/resume';
 import { plainRichTextDocument } from '~/lib/schemas/richText';
 import { routes } from '~/lib/site/routes';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
-
-import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
-import { typeInto } from '~tests/unit/components/formDialog';
 
 const actions = vi.hoisted(() => ({
     savePrep: vi.fn(() => Promise.resolve()),

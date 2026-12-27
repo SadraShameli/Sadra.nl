@@ -1,8 +1,7 @@
 import { isTRPCClientError } from '@trpc/client';
 
-import type { AppRouter } from '~/server/api/root';
-
 import { errorText } from '~/lib/i18n/ErrorText';
+import type { AppRouter } from '~/server/api/root';
 
 export function sendFailure(error: unknown): string {
     return isTRPCClientError<AppRouter>(error) &&

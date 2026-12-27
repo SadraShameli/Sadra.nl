@@ -2,8 +2,6 @@
 
 import { Controller, type UseFormReturn } from 'react-hook-form';
 
-import type { CvInput } from '~/lib/schemas/resume';
-
 import { FieldError } from '~/components/ui/field';
 import {
     TagsInput,
@@ -12,6 +10,7 @@ import {
     TagsInputLabel,
     TagsInputList,
 } from '~/components/ui/tags-input';
+import type { CvInput } from '~/lib/schemas/resume';
 
 import type { CvTagsPath } from './cvPaths';
 

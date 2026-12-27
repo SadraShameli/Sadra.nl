@@ -2,14 +2,13 @@
 
 import { useEffect, useRef } from 'react';
 
-import type { ToolsWorkerRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
-
 import { useIsComputationHeld } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationHold';
 import {
     type ToolsWorker,
     ToolsWorkerPhase,
     useToolsWorker,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
+import type { ToolsWorkerRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
 
 export function useToolsRequest(
     requestKey: null | string,

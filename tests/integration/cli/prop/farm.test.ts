@@ -1,8 +1,10 @@
-import { runCommand } from 'citty';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
+import { runCommand } from 'citty';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { resetExitCode } from '~tests/unit/cli/prop/exitCode';
 
 import { ui } from '~/cli/base/ui';
 import farmCommand from '~/cli/commands/prop/bankroll/farm/command';
@@ -11,8 +13,6 @@ import {
     fixedWinRateTrades,
     tradeFileText,
 } from '~/lib/prop-calculator/replay';
-
-import { resetExitCode } from '~tests/unit/cli/prop/exitCode';
 
 const FIRST_DAY = 17_000;
 

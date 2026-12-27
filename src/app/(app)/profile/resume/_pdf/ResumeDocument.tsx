@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react';
-
 import {
     Defs,
     Document,
@@ -13,6 +11,7 @@ import {
     Text,
     View,
 } from '@react-pdf/renderer';
+import type { ReactNode } from 'react';
 
 import { displayUrl } from '~/lib/displayUrl';
 import { type ResumeFormat, ResumePdfKind } from '~/lib/resume';

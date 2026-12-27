@@ -1,10 +1,5 @@
 import { z } from 'zod';
 
-import type {
-    PartialAssessmentDetails,
-    StoredAssessment,
-} from '~/lib/trading/storedAssessment';
-
 import {
     answersSchema,
     componentScoreSchema,
@@ -19,6 +14,10 @@ import {
     tradeAssessmentRowSchema,
 } from '~/lib/schemas/tradingRows';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
+import type {
+    PartialAssessmentDetails,
+    StoredAssessment,
+} from '~/lib/trading/storedAssessment';
 import {
     type ExecutionDeviation,
     PREP_CHECK_KEYS,

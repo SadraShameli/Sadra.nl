@@ -1,11 +1,9 @@
 import type { ReactNode } from 'react';
-
 import { renderToStaticMarkup } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 import { SignedInData } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SignedInData';
-
-import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 const TOKEN = 'secret-session-token';
 
@@ -25,7 +23,9 @@ vi.mock(
 
 async function markup(load?: () => Promise<unknown>): Promise<string> {
     return renderToStaticMarkup(
-        await resolveServerTree(SignedInData(load === undefined ? {} : { load })),
+        await resolveServerTree(
+            SignedInData(load === undefined ? {} : { load }),
+        ),
     );
 }
 

@@ -1,3 +1,5 @@
+import { TEST_ASSUMPTIONS } from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
+
 import {
     ToolsRequestKind,
     ToolsResponseKind,
@@ -13,8 +15,6 @@ import {
     PurchaseOutlookKind,
     WaitingLimitKind,
 } from '~/lib/prop-calculator/portfolioTimeline';
-
-import { TEST_ASSUMPTIONS } from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 export class FakeWorker {
     static instances: FakeWorker[] = [];

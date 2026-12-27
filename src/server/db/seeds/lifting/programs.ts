@@ -1,7 +1,6 @@
 import { sql } from 'drizzle-orm';
 
 import type { Seed } from '~/cli/base/seed-group';
-
 import { OFFICIAL_PROGRAMS } from '~/lib/lifting/programs/official';
 import { db } from '~/server/db';
 import { liftingProgram } from '~/server/db/schemas/lifting';

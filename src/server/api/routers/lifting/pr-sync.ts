@@ -1,10 +1,9 @@
 import { and, asc, eq, inArray, sql } from 'drizzle-orm';
 import 'server-only';
 
+import { PrDetectionPipeline, type PrSet } from '~/lib/lifting/pr-detection';
 import type { PrKind } from '~/lib/lifting/types';
 import type { db as DatabaseType } from '~/server/db';
-
-import { PrDetectionPipeline, type PrSet } from '~/lib/lifting/pr-detection';
 import {
     liftingPersonalRecord,
     liftingSet,

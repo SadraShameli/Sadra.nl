@@ -12,9 +12,6 @@ import {
     Wallet,
 } from 'lucide-react';
 
-import type { AppRoute } from '~/lib/i18n/AppRoute';
-import type { MessageKey } from '~/lib/i18n/Translator';
-
 import {
     type RouteSubnavItem,
     SubnavMatch,
@@ -25,7 +22,9 @@ import { LIFTING_NAV } from '~/app/[locale]/(dashboard)/profile/lifting/_compone
 import { toolNavItems } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolNavItems';
 import { ACCOUNTS_NAV_ITEMS } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountsNavItems';
 import { TRADE_CHECKLIST_NAV } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/tradeChecklistNav';
-import { isAdminOrAbove, isRoot, type Role, ROLE } from '~/lib/auth/roles';
+import { isAdminOrAbove, isRoot, ROLE, type Role } from '~/lib/auth/roles';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+import type { MessageKey } from '~/lib/i18n/Translator';
 import { routes } from '~/lib/site/routes';
 
 export enum DashboardGroupId {

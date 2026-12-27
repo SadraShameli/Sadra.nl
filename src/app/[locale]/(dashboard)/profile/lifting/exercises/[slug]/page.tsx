@@ -1,7 +1,6 @@
-import type { Metadata } from 'next';
-
 import { subDays } from 'date-fns';
 import { ExternalLink } from 'lucide-react';
+import type { Metadata } from 'next';
 import { cache, type ReactNode, Suspense } from 'react';
 
 import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';

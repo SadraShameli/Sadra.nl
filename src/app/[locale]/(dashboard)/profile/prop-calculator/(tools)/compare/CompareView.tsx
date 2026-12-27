@@ -2,8 +2,6 @@
 
 import { useTranslations } from 'next-intl';
 
-import type { ComparisonRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useComparisonView';
-
 import {
     useAvailableBankroll,
     useCalculatorActions,
@@ -27,6 +25,7 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ScreenHourFilters';
 import { ToolId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
 import { ToolPageHeading } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPageHeading';
+import type { ComparisonRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useComparisonView';
 import { ToolPanel } from '~/components/ToolPanel';
 import { useText } from '~/lib/i18n/useText';
 import { SizingObjective } from '~/lib/prop-calculator/advisor';

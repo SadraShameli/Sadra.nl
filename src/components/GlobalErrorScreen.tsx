@@ -1,11 +1,10 @@
 import { NextIntlClientProvider, useTranslations } from 'next-intl';
 
-import type { Locale } from '~/lib/i18n/Locale';
-
 import { ErrorScreen } from '~/components/ErrorScreen';
 import { MeshBackground } from '~/components/MeshBackground';
 import { Candle } from '~/components/objects';
 import { SiteThemeProvider } from '~/components/SiteThemeProvider';
+import type { Locale } from '~/lib/i18n/Locale';
 import { shellMessagesIn } from '~/lib/i18n/messages/shell';
 
 export interface GlobalErrorScreenProperties {

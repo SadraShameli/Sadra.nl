@@ -56,11 +56,7 @@ const HEATMAP_PAST_DAYS = 364;
 
 type Volume = RouterOutputs['lifting']['analytics']['volumePerMuscle'];
 
-export function AnalyticsDashboard({
-    now: loadedAt,
-}: {
-    readonly now: Date;
-}) {
+export function AnalyticsDashboard({ now: loadedAt }: { readonly now: Date }) {
     const { t } = useText('lifting');
     const api = useTRPC();
     const isClient = useIsClient();

@@ -1,7 +1,5 @@
 'use client';
 
-import type { DailyPreparationRow } from '~/lib/schemas/tradingRows';
-
 import { useIsPagePending } from '~/components/PendingPage';
 import { Button } from '~/components/ui/button';
 import {
@@ -12,6 +10,7 @@ import {
 import { HeatTip } from '~/components/ui/heat-tip';
 import { Skeleton } from '~/components/ui/skeleton';
 import { useText } from '~/lib/i18n/useText';
+import type { DailyPreparationRow } from '~/lib/schemas/tradingRows';
 import { dayOfWeek } from '~/lib/trading/analytics';
 import { PREP_CHECK_KEYS } from '~/lib/trading/types';
 import { cn } from '~/lib/utilities';
@@ -94,7 +93,7 @@ export function PrepHistoryStrip({
                                 aria-pressed={isSelected}
                                 className={cn(
                                     DAY_CLASS,
-                                    'max-md:min-h-0 px-0 text-xs tabular-nums ring-inset',
+                                    'px-0 text-xs tabular-nums ring-inset max-md:min-h-0',
                                     score === undefined
                                         ? cn(
                                               isWeekend(day)

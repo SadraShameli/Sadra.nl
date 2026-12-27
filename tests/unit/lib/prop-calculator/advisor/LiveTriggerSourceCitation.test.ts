@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 import { ZodError } from 'zod';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { formatDisplayDate } from '~/lib/format';
 import {
@@ -38,8 +40,6 @@ import {
     type ReconstructedFundedOrEvalAccount,
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const MFF_PRO_ID: PlanId = {
     accountSize: 50_000,

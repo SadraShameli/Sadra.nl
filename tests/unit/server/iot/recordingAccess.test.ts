@@ -1,5 +1,12 @@
 import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    createFakeDatabase,
+    type FakeRow,
+    type IssuedQuery,
+    readTable,
+    writeTable,
+} from '~tests/unit/server/fakeDatabase';
 
 import { GET as getDeviceRecordingsRoute } from '~/app/(app)/api/device/[id]/recording/route';
 import { GET as getLocationRecordingsRoute } from '~/app/(app)/api/location/[id]/recording/route';
@@ -12,14 +19,6 @@ import { deviceRouter } from '~/server/api/routers/iot/device';
 import { locationRouter } from '~/server/api/routers/iot/location';
 import { recordingsRouter } from '~/server/api/routers/iot/recording';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
-import {
-    createFakeDatabase,
-    type FakeRow,
-    type IssuedQuery,
-    readTable,
-    writeTable,
-} from '~tests/unit/server/fakeDatabase';
 
 type Session = null | { user: { email: string; id: string; role: string } };
 

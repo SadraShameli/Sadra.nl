@@ -1,9 +1,4 @@
 import { describe, expect, it, vi } from 'vitest';
-
-import { formatConjunctionList } from '~/lib/format';
-import { AccountStage } from '~/lib/prop-accounts';
-import { PropMutationRejection } from '~/lib/schemas/propAccountOutputs';
-
 import {
     assertUserScopedWhere,
     insertedColumnValues,
@@ -11,6 +6,11 @@ import {
     TransactionStep,
     transactionSteps,
 } from '~tests/unit/server/fakeDatabase';
+
+import { formatConjunctionList } from '~/lib/format';
+import { AccountStage } from '~/lib/prop-accounts';
+import { PropMutationRejection } from '~/lib/schemas/propAccountOutputs';
+
 import {
     accountCreateInput,
     accountRow,

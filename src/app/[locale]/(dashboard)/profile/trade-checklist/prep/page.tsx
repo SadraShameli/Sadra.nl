@@ -1,6 +1,5 @@
-import type { Metadata } from 'next';
-
 import { and, desc, eq, gte } from 'drizzle-orm';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import {
@@ -53,7 +52,9 @@ export default async function PreMarketPrepPage() {
 }
 
 async function PreMarketPrepContent() {
-    const user = await requireSessionUser(loginRedirectFor(routes.tradeChecklist.prep));
+    const user = await requireSessionUser(
+        loginRedirectFor(routes.tradeChecklist.prep),
+    );
     const userId = user.id;
 
     const today = dateKey(new Date());

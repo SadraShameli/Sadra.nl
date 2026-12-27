@@ -3,10 +3,6 @@
 import { Crosshair } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
-import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import { CheckedField } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CheckedField';
 import FirmPlanPicker from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/FirmPlanPicker';
 import { instrumentPointValueLabel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/instrumentLabels';
@@ -40,7 +36,9 @@ import {
 import { formatRiskDisplay } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/riskDisplay';
 import { ToolId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
 import { ToolPageHeading } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPageHeading';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
 import { ToolSearch } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolSearch';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
 import { useToolRulebook } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolRulebook';
 import { ValueOrMissing } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ValueOrMissing';
 import { InputsBesideResults } from '~/components/InputsBesideResults';
@@ -72,6 +70,7 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator';
 import { RiskDisplayUnit } from '~/lib/prop-calculator/advisor';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import { CALCULATOR_SCALAR_BOUNDS } from '~/lib/schemas/url';
 
 const START_TIER = 'start';

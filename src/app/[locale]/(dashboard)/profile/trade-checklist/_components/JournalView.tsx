@@ -5,9 +5,6 @@ import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { z } from 'zod';
 
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
-import type { Outcome } from '~/lib/trading/types';
-
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { MissingValue } from '~/components/MissingValue';
 import { PendingPage, useIsPagePending } from '~/components/PendingPage';
@@ -37,6 +34,8 @@ import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 import { filterAssessments } from '~/lib/trading/analytics';
 import { planDateTime } from '~/lib/trading/planTime';
+import type { StoredAssessment } from '~/lib/trading/storedAssessment';
+import type { Outcome } from '~/lib/trading/types';
 
 import {
     assessmentLabel,

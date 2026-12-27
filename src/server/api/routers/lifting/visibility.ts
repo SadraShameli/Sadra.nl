@@ -2,9 +2,8 @@ import 'server-only';
 import { TRPCError } from '@trpc/server';
 import { and, eq, isNull, or, type SQL } from 'drizzle-orm';
 
-import type { db as DatabaseType } from '~/server/db';
-
 import { errorText } from '~/lib/i18n/ErrorText';
+import type { db as DatabaseType } from '~/server/db';
 import { liftingExercise, liftingProgram } from '~/server/db';
 
 export async function assertExerciseVisible(

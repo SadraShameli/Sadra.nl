@@ -1,10 +1,9 @@
+import { IsoDate } from '~/lib/accounting/core/date';
 import type { ExternalId, LedgerId } from '~/lib/accounting/core/ids';
 import type { LedgerMovement } from '~/lib/accounting/core/LedgerMovement';
 import type { MutationKind } from '~/lib/accounting/core/MutationKind';
 import type { TaxCodeCatalog } from '~/lib/accounting/core/tax-code';
 import type { Booking } from '~/lib/accounting/core/types';
-
-import { IsoDate } from '~/lib/accounting/core/date';
 import {
     type DateBounds,
     DateFilter,
@@ -95,7 +94,9 @@ export interface ProviderSession {
         range: Required<MutationDateRange>,
         signal?: AbortSignal,
     ): Promise<LedgerMovement[]>;
-    listLedgers(options?: { category?: string | undefined }): Promise<ProviderLedger[]>;
+    listLedgers(options?: {
+        category?: string | undefined;
+    }): Promise<ProviderLedger[]>;
     listMutations(options: ListMutationsOptions): Promise<ProviderMutation[]>;
     postBooking(
         booking: Booking,

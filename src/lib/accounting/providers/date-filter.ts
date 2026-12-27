@@ -1,6 +1,5 @@
-import type { MutationDateRange } from '~/lib/accounting/providers/provider';
-
 import { type ISODate, IsoDate } from '~/lib/accounting/core/date';
+import type { MutationDateRange } from '~/lib/accounting/providers/provider';
 
 const DATE_PARAMETER = 'date';
 const RANGE_SEPARATOR = ',';

@@ -6,10 +6,9 @@ import {
 } from '~/lib/prop-calculator';
 
 import type { LadderLabForm } from './ladderResultSlot';
+import { checkNumber, type NumberRule, numberRuleText } from './numberRule';
 import type { ToolPagesText } from './ToolPagesText';
 import type { ToolsText } from './ToolsText';
-
-import { checkNumber, type NumberRule, numberRuleText } from './numberRule';
 
 export enum LadderField {
     Highest = 'max',

@@ -1,6 +1,7 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
+
 import { betterAuth } from 'better-auth';
 import { memoryAdapter } from 'better-auth/adapters/memory';
-import { AsyncLocalStorage } from 'node:async_hooks';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { authCookies } from '~/lib/auth/authCookies';

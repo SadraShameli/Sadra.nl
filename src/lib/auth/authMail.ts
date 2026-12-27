@@ -1,10 +1,9 @@
 import 'server-only';
 import { eq } from 'drizzle-orm';
 
-import type { EmailKind } from '~/lib/email/EmailKind';
-
 import { chosenMailKind } from '~/lib/auth/mailChoice';
 import { type EmailMessage, keepMail, signUpNoticeId } from '~/lib/email';
+import type { EmailKind } from '~/lib/email/EmailKind';
 import { captureError } from '~/lib/observability/logger';
 import { db } from '~/server/db';
 import { retryOnPoolConnectionTimeout } from '~/server/db/retryOnPoolConnectionTimeout';

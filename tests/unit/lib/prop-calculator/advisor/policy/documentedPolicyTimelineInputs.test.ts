@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { dayRunOptionsFor } from '~tests/unit/lib/prop-calculator/dayRunOptions';
 
 import {
     type AccountState,
@@ -52,9 +55,6 @@ import {
     runDay,
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { dayRunOptionsFor } from '~tests/unit/lib/prop-calculator/dayRunOptions';
 
 function registryPlan(id: PlanId): Plan {
     const firm = ALL_FIRMS.find((candidate) => candidate.id === id.firm);

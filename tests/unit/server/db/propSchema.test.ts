@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
 import { is, SQL } from 'drizzle-orm';
 import {
     type ForeignKey,
@@ -7,15 +10,8 @@ import {
     PgDialect,
     PgTable,
 } from 'drizzle-orm/pg-core';
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 import { describe, expect, expectTypeOf, it } from 'vitest';
-
-import type {
-    PropAccountEventRow,
-    PropAccountRow,
-    PropRulebookRow,
-} from '~/server/db/schemas/prop';
+import { createFakeDatabase } from '~tests/unit/server/fakeDatabase';
 
 import {
     FirmEngagementReason,
@@ -29,9 +25,12 @@ import {
 import { ALL_FIRMS, serializePlanId } from '~/lib/prop-calculator';
 import { MAX_ACCEPTED_RUNGS } from '~/lib/schemas/propAccounts';
 import { user } from '~/server/db/schemas/auth';
+import type {
+    PropAccountEventRow,
+    PropAccountRow,
+    PropRulebookRow,
+} from '~/server/db/schemas/prop';
 import * as propSchema from '~/server/db/schemas/prop';
-
-import { createFakeDatabase } from '~tests/unit/server/fakeDatabase';
 
 type TableConfig = ReturnType<typeof getTableConfig>;
 

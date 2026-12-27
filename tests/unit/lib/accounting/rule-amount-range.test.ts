@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import type { RawTransaction } from '~/lib/accounting/core/types';
-
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { AmountRangeCondition } from '~/lib/accounting/core/rules/condition';
+import type { RawTransaction } from '~/lib/accounting/core/types';
 import { ruleCreateSchema } from '~/lib/schemas/accounting';
 
 function transactionOf(sourceAmount: number): RawTransaction {

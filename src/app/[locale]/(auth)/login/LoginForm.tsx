@@ -5,13 +5,11 @@ import { useTranslations } from 'next-intl';
 import { type ReactNode, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
-import type { OAuthProvider } from '~/app/[locale]/(auth)/_components/OAuthProvider';
-import type { LoginInput } from '~/lib/schemas/auth';
-
 import { AuthCard } from '~/app/[locale]/(auth)/_components/AuthCard';
 import { AuthLink } from '~/app/[locale]/(auth)/_components/AuthLink';
 import { leaveSignedIn } from '~/app/[locale]/(auth)/_components/leaveSignedIn';
 import { OAuthButtons } from '~/app/[locale]/(auth)/_components/OAuthButtons';
+import type { OAuthProvider } from '~/app/[locale]/(auth)/_components/OAuthProvider';
 import { OrDivider } from '~/app/[locale]/(auth)/_components/OrDivider';
 import { SubmitButton } from '~/app/[locale]/(auth)/_components/SubmitButton';
 import { useAuthAttempt } from '~/app/[locale]/(auth)/_components/useAuthAttempt';
@@ -24,6 +22,7 @@ import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
 import { askAuth } from '~/lib/auth/askAuth';
 import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
 import { lazyResolver } from '~/lib/lazyResolver';
+import type { LoginInput } from '~/lib/schemas/auth';
 import { routes } from '~/lib/site/routes';
 
 import { UnverifiedNotice } from './UnverifiedNotice';

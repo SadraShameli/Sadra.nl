@@ -1,6 +1,5 @@
-import type { DateRange } from 'react-day-picker';
-
 import { formatISO, isValid, parseISO } from 'date-fns';
+import type { DateRange } from 'react-day-picker';
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/u;
 

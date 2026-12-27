@@ -1,12 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { RawTransaction } from '~/lib/accounting/core/types';
-import type { RateProvider } from '~/lib/accounting/rates/provider';
-
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { CurrencyConverter, Eur } from '~/lib/accounting/core/money';
+import type { RawTransaction } from '~/lib/accounting/core/types';
 import { EcbRateProvider } from '~/lib/accounting/rates/ecb';
+import type { RateProvider } from '~/lib/accounting/rates/provider';
 
 const EUR = currencyCodeSchema.parse('EUR');
 const GBP = currencyCodeSchema.parse('GBP');

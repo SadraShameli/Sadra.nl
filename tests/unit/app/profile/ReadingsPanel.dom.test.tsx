@@ -2,10 +2,9 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { type Control, useController } from 'react-hook-form';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { DashboardPage } from '~/components/dashboard';
-
-import { typeInto } from '~tests/unit/components/formDialog';
 
 interface NativeSelectProperties {
     readonly control: Control<Record<string, number>>;

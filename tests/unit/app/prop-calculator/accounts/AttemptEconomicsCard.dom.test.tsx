@@ -1,12 +1,11 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { AttemptEconomicsCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 
 import { AttemptEconomicsCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/AttemptEconomicsCard';
+import type { AttemptEconomicsCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 
-import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 import { calculationNotesText } from './calculationNotes';
 
 type Row = AttemptEconomicsCardModel['rows'][number];

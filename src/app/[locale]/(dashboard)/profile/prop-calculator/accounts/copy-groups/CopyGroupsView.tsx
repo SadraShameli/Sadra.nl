@@ -12,8 +12,6 @@ import {
 } from 'react';
 import { toast } from 'sonner';
 
-import type { AccountsText } from '~/lib/prop-accounts/core';
-
 import { useTodayIsoDate } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
 import { ACCOUNT_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import { AccountsPageHeader } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountsPageHeader';
@@ -51,13 +49,13 @@ import { errorMessage } from '~/lib/errorMessage';
 import { Link } from '~/lib/i18n/navigation';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
 import { useText } from '~/lib/i18n/useText';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import { routes } from '~/lib/site/routes';
 import { cn } from '~/lib/utilities';
 import { useTRPC } from '~/trpc/react';
 
-import type { CopyGroupsText } from './copyGroupSimulationModel';
-
 import { AssignAccountDialog } from './AssignAccountDialog';
+import type { CopyGroupsText } from './copyGroupSimulationModel';
 import {
     type CopyGroupSizingSection,
     copyGroupSizingSectionsOf,

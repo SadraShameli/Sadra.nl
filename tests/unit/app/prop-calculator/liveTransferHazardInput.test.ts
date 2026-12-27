@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
 
 import {
     CalculatorActionType,
@@ -13,8 +14,6 @@ import { buildSimInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculat
 import { fraction } from '~/lib/prop-calculator';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 import { CALCULATOR_SCALAR_BOUNDS } from '~/lib/schemas/url';
-
-import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
 
 const HAZARD_PARAMETER = 'lth';
 

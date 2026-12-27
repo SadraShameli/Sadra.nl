@@ -1,7 +1,6 @@
 import 'server-only';
 import type { EmailKind } from '~/lib/email/EmailKind';
 import type { EmailMessage } from '~/lib/email/message';
-
 import { logger } from '~/lib/observability/logger';
 import { mailSettings } from '~/server/email/mail';
 import { MailQueue } from '~/server/email/mail-queue';

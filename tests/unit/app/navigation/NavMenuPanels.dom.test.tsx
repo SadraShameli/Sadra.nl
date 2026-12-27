@@ -1,11 +1,10 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 import { DesktopMenuPanel } from '~/app/[locale]/(app)/_components/navigation/NavMenuPanels';
 import { NAV_MENUS } from '~/app/[locale]/(app)/_components/navigation/siteNavigation';
-
-import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 describe('the desktop navbar menu panels', () => {
     let container: HTMLDivElement;

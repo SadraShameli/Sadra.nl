@@ -1,7 +1,6 @@
 'use client';
 
 import type Lenis from 'lenis';
-
 import { createContext, type RefObject, useContext } from 'react';
 
 export const PageGlide = createContext<RefObject<Lenis | null> | null>(null);

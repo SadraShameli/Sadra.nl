@@ -1,13 +1,15 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { missingValueText } from '~tests/unit/app/prop-calculator/missingValue';
+import {
+    clickColumnHeader,
+    columnTexts,
+} from '~tests/unit/app/prop-calculator/tableSorting';
 
 import type { BankrollLeverRowSummary } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
-
 import { BankrollLeverKind } from '~/lib/prop-calculator/economics';
 
-import { missingValueText } from '~tests/unit/app/prop-calculator/missingValue';
-import { clickColumnHeader, columnTexts } from '~tests/unit/app/prop-calculator/tableSorting';
 import { CardWithFields } from './CardWithFields';
 
 const harness = vi.hoisted(() => ({

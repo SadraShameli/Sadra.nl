@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     RulebookSource,
@@ -8,8 +9,6 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/rulebookSource';
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
-
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 interface Harness {
     data: typeof DEFAULT_RULEBOOK | undefined;

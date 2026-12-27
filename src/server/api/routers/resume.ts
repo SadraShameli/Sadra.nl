@@ -1,9 +1,8 @@
 import { TRPCError } from '@trpc/server';
 import { and, asc, eq, inArray } from 'drizzle-orm';
 
-import type { Locale } from '~/lib/i18n/Locale';
-
 import { errorText } from '~/lib/i18n/ErrorText';
+import type { Locale } from '~/lib/i18n/Locale';
 import { localeFromHeaders } from '~/lib/i18n/requestLocale';
 import { textIn } from '~/lib/i18n/textIn';
 import { groupTranslations, ResumePdfKind } from '~/lib/resume';

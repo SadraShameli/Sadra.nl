@@ -1,6 +1,12 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { chooseStage } from '~tests/stubs/planChoice';
+import { typeInto } from '~tests/unit/components/formDialog';
+import {
+    type LeavablePage,
+    openLeavablePage,
+} from '~tests/unit/components/leavablePage';
 
 import {
     AccountCreator,
@@ -31,13 +37,6 @@ import {
     livePlanApplicability,
 } from '~/lib/prop-calculator/firms';
 import { MAX_ACCOUNT_LABEL_LENGTH } from '~/lib/schemas/propAccounts';
-
-import { chooseStage } from '~tests/stubs/planChoice';
-import { typeInto } from '~tests/unit/components/formDialog';
-import {
-    type LeavablePage,
-    openLeavablePage,
-} from '~tests/unit/components/leavablePage';
 
 const harness = vi.hoisted(() => ({
     create: vi.fn(() => Promise.resolve({ id: 'created-account' })),

@@ -11,8 +11,6 @@ import {
 } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 
-import type { EmailCodeInput } from '~/lib/schemas/auth';
-
 import { AuthCard } from '~/app/[locale]/(auth)/_components/AuthCard';
 import { AuthLink } from '~/app/[locale]/(auth)/_components/AuthLink';
 import { withCurrentCallbackUrl } from '~/app/[locale]/(auth)/_components/callbackLinks';
@@ -42,6 +40,7 @@ import {
 import { useRouter } from '~/lib/i18n/navigation';
 import { useLocaleFormat } from '~/lib/i18n/useText';
 import { lazyResolver } from '~/lib/lazyResolver';
+import type { EmailCodeInput } from '~/lib/schemas/auth';
 import { routes } from '~/lib/site/routes';
 
 import { useSubmitEmailCode } from './useSubmitEmailCode';

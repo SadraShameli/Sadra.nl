@@ -5,10 +5,9 @@ import { Slider } from '~/components/ui/slider';
 import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
 
-import type { PlaybackSpeed } from './types';
-
 import { SpeedControl } from './SpeedControl';
 import { RECORDER_TOGGLE_ON_CLASS } from './toggleStyles';
+import type { PlaybackSpeed } from './types';
 
 interface VolumeControlsProperties {
     hasRecordings: boolean;
@@ -50,7 +49,7 @@ export function VolumeControls({
                     aria-label={t('autoPlay')}
                     aria-pressed={isAutoPlay}
                     className={cn(
-                        'app-recording__autoplay size-11 p-0 lg:size-9 text-ink-muted hover:bg-surface-high hover:text-ink',
+                        'app-recording__autoplay size-11 p-0 text-ink-muted hover:bg-surface-high hover:text-ink lg:size-9',
                         isAutoPlay && RECORDER_TOGGLE_ON_CLASS,
                     )}
                     data-state={isAutoPlay ? 'on' : 'off'}

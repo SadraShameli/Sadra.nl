@@ -3,8 +3,8 @@ import {
     CENTS_PER_DOLLAR,
     DayStopRuleKind,
     defaultLadderGridMax,
-    dollars,
     type Dollars,
+    dollars,
     type FirmAccountPolicy,
     GRID_COUNT_TOLERANCE,
     type InstrumentSymbol,
@@ -21,30 +21,18 @@ import {
 import { firmDataProvenance } from '~/lib/prop-calculator/describe';
 import {
     noiseThreshold,
-    noiseVerdict,
     NoiseVerdict,
+    noiseVerdict,
     type UncertainValue,
 } from '~/lib/prop-calculator/stats';
 
 import type { AccountSubstate } from './AccountSubstate';
 import type { Advice } from './Advice';
-import type {
-    EngineLadderScoreConfig,
-    EngineOptimumRequest,
-    LadderSearchRequest,
-} from './EngineOptimumRequest';
-import type {
-    EngineOptimumRunnerResult,
-    LadderScoredEngineOptimumResult,
-} from './EngineOptimumRunner';
-import type { ReconstructedFundedOrEvalAccount } from './ReconstructedAccount';
-import type { RulebookParameters } from './Rulebook';
-
 import { adviceProvenance } from './AdviceProvenance';
 import { AdviceSource } from './AdviceSource';
 import {
-    adviceStaleness,
     type AdviceStaleness,
+    adviceStaleness,
     type PlanRulesFingerprintCheck,
 } from './AdviceStaleness';
 import {
@@ -63,6 +51,15 @@ import {
     type DifferenceReasonDetail,
 } from './DifferenceReason';
 import { NO_COMMISSION } from './DocumentedSizing';
+import type {
+    EngineLadderScoreConfig,
+    EngineOptimumRequest,
+    LadderSearchRequest,
+} from './EngineOptimumRequest';
+import type {
+    EngineOptimumRunnerResult,
+    LadderScoredEngineOptimumResult,
+} from './EngineOptimumRunner';
 import {
     buildEnginePolicy,
     type MeasuredRebuyLag,
@@ -71,7 +68,9 @@ import { LadderEngineOptimumResultKind } from './LadderEngineOptimumResultKind';
 import { NO_PERSONAL_CAPS, type PersonalCaps } from './PersonalCaps';
 import { advisorPlaceableMinimum } from './PlaceableMinimum';
 import { type EnginePolicy, personalDayLimitsOf } from './policy';
-import { contractLimitOf, riskCaps, type RiskCaps } from './RiskCaps';
+import type { ReconstructedFundedOrEvalAccount } from './ReconstructedAccount';
+import { contractLimitOf, type RiskCaps, riskCaps } from './RiskCaps';
+import type { RulebookParameters } from './Rulebook';
 import { rulebookDeviation } from './RulebookDeviation';
 import { type EvalRuleContext, ruleContextAt } from './RuleContext';
 import { DEFAULT_FUNDED_HORIZON_DAYS, SizingAdvisor } from './SizingAdvisor';
@@ -95,7 +94,8 @@ export interface EvalSizingAdvisorInput {
     readonly personalCaps?: PersonalCaps;
     readonly personalDll?: Dollars | null;
     readonly personalRetainedCushion?: Dollars | null;
-    readonly planRulesFingerprint?: null | PlanRulesFingerprintCheck | undefined;
+    readonly planRulesFingerprint?:
+        null | PlanRulesFingerprintCheck | undefined;
     readonly positionSizing?: null | {
         readonly instrument: InstrumentSymbol;
         readonly stopPoints: number;

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { fundedReconstructed } from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     dollars,
@@ -21,8 +22,6 @@ import {
     DEFAULT_RULEBOOK,
     type ReconstructedFundedOrEvalAccount,
 } from '~/lib/prop-calculator/advisor';
-
-import { fundedReconstructed } from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 const MFF_PRO_ID: PlanId = {
     accountSize: 50_000,

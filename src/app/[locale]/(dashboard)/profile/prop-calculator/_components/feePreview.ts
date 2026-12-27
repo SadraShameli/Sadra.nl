@@ -1,5 +1,4 @@
 import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
-
 import {
     activationFee,
     type CouponDiscounts,
@@ -9,12 +8,11 @@ import {
     type Plan,
 } from '~/lib/prop-calculator';
 
-import type { ToolsText } from './ToolsText';
-
 import {
     type CouponDiscountFields,
     toCouponDiscounts,
 } from './couponDiscounts';
+import type { ToolsText } from './ToolsText';
 
 export function describeActivationFee(
     { format, t }: ToolsText,

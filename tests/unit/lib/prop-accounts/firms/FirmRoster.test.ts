@@ -1,6 +1,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    fee,
+    firmEngagement,
+    ledger,
+    OTHER_FIRM_EVAL_PLAN,
+    purchased,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import {
     AccountEventKind,
@@ -12,17 +23,6 @@ import {
     FirmKeyKind,
 } from '~/lib/prop-accounts/core';
 import { firmEngagementFor, firmRosterOf } from '~/lib/prop-accounts/firms';
-
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    fee,
-    firmEngagement,
-    ledger,
-    OTHER_FIRM_EVAL_PLAN,
-    purchased,
-} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 const CONSUMER_FILES = [
     path.join(process.cwd(), 'src/lib/prop-accounts/firms/FirmRoster.ts'),

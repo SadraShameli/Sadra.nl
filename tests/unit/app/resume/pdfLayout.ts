@@ -1,11 +1,10 @@
 import { pdf } from '@react-pdf/renderer';
 import { getDocumentProxy } from 'unpdf';
 
-import type { Locale } from '~/lib/i18n/Locale';
-import type { CvDocument } from '~/lib/schemas/resume';
-
 import { resumePdfDocument } from '~/app/(app)/profile/resume/_pdf/resumePdfDocument';
+import type { Locale } from '~/lib/i18n/Locale';
 import { ResumeFormat, ResumePdfKind } from '~/lib/resume';
+import type { CvDocument } from '~/lib/schemas/resume';
 
 const PAGE_HORIZONTAL_PADDING = 36;
 const EDGE_TOLERANCE = 0.01;

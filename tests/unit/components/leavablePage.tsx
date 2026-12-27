@@ -1,6 +1,5 @@
 import { act, Activity, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-
 import { settle } from '~tests/unit/app/auth/authScreen';
 
 export interface LeavablePage {
@@ -18,9 +17,7 @@ export async function openLeavablePage(
     const root = createRoot(container);
     const draw = (mode: 'hidden' | 'visible') =>
         act(async () => {
-            root.render(
-                frameOf(<Activity mode={mode}>{drawPage()}</Activity>),
-            );
+            root.render(frameOf(<Activity mode={mode}>{drawPage()}</Activity>));
             await settle();
         });
     await draw('visible');

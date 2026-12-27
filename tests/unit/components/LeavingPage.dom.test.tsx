@@ -1,6 +1,7 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 import { LeavingPage } from '~/components/LeavingPage';
 import {
@@ -11,8 +12,6 @@ import {
 import { pageLeave } from '~/components/pageLeave';
 import { Link, type LinkProperties, useRouter } from '~/lib/i18n/navigation';
 import { routes } from '~/lib/site/routes';
-
-import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 const nextRouter = vi.hoisted(() => ({ push: vi.fn(), replace: vi.fn() }));
 
@@ -72,8 +71,7 @@ describe('the sign that a page is being left', () => {
     let container: HTMLDivElement;
     let root: Root;
 
-    const isFaded = () =>
-        document.documentElement.hasAttribute('data-leaving');
+    const isFaded = () => document.documentElement.hasAttribute('data-leaving');
 
     function show(node: ReactNode): void {
         act(() => {

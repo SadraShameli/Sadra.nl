@@ -43,7 +43,7 @@ function InputGroupInput({
     return (
         <Input
             className={cn(
-                'h-full flex-1 rounded-none md:h-full border-0 bg-transparent pl-2 shadow-none focus-visible:ring-0 dark:bg-transparent',
+                'h-full flex-1 rounded-none border-0 bg-transparent pl-2 shadow-none focus-visible:ring-0 md:h-full dark:bg-transparent',
                 className,
             )}
             data-slot="input-group-control"

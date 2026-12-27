@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import {
@@ -22,7 +23,6 @@ import {
     requiredR,
 } from '~/lib/prop-calculator/economics';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { statStripValue } from './statStripValue';
 
 vi.mock('~/components/ui/info-popover', async (importOriginal) => ({

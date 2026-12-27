@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { englishOf } from '~tests/stubs/engineText';
+import { dayRunOptionsFor } from '~tests/unit/lib/prop-calculator/dayRunOptions';
 
 import {
     ApexVariant,
@@ -37,8 +39,6 @@ import {
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
 
-import { englishOf } from '~tests/stubs/engineText';
-import { dayRunOptionsFor } from '~tests/unit/lib/prop-calculator/dayRunOptions';
 import {
     fundedResetToyPlan,
     payoutCapToyPlan,

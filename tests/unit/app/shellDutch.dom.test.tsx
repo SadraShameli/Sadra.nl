@@ -1,6 +1,8 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import Navbar from '~/app/[locale]/(app)/_components/Navbar';
 import { LoginForm } from '~/app/[locale]/(auth)/login/LoginForm';
@@ -9,9 +11,6 @@ import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
 import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
-
-import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
-import { withMessages } from '~tests/stubs/withMessages';
 
 vi.mock('next/navigation', () => ({
     usePathname: () => routes.contact,

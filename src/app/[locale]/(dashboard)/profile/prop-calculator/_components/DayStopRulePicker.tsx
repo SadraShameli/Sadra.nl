@@ -14,7 +14,6 @@ import { useText } from '~/lib/i18n/useText';
 import { type DayStopRule, DayStopRuleKind } from '~/lib/prop-calculator';
 
 import type { NumberRule } from './numberRule';
-
 import { RuleNumberField } from './RuleNumberField';
 
 interface DayStopRulePickerProperties {

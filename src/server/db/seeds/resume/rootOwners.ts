@@ -1,8 +1,7 @@
 import { and, eq, or } from 'drizzle-orm';
 
-import type { Locale } from '~/lib/i18n/Locale';
-
 import { ROLE } from '~/lib/auth/roles';
+import type { Locale } from '~/lib/i18n/Locale';
 import { db, type resumeCoverLetter, type resumeCv, user } from '~/server/db';
 
 interface SeedVersion {

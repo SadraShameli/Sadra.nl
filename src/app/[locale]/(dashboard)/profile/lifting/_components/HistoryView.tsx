@@ -1,10 +1,9 @@
 'use client';
 
-import type { DateRange } from 'react-day-picker';
-
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { endOfDay, startOfDay } from 'date-fns';
 import { useMemo, useState } from 'react';
+import type { DateRange } from 'react-day-picker';
 import { toast } from 'sonner';
 
 import { labelColumn } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/labelColumn';

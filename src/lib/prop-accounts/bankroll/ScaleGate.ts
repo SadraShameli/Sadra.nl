@@ -1,5 +1,3 @@
-import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
-
 import {
     sampleAdequacy,
     SampleKind,
@@ -14,6 +12,7 @@ import {
     type PortfolioLedger,
     realizedNetPerSlot,
 } from '~/lib/prop-accounts/metrics';
+import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
 import { NOISE_STANDARD_ERRORS } from '~/lib/prop-calculator/stats';
 
 export enum ScaleGateStatus {

@@ -17,9 +17,8 @@ import {
 } from '~/lib/prop-calculator';
 import { cn } from '~/lib/utilities';
 
-import type { ToolsText } from './ToolsText';
-
 import { readablePlanName } from './readablePlanName';
+import type { ToolsText } from './ToolsText';
 
 interface FirmPlanPickerProperties {
     firm: TradingFirm;

@@ -9,7 +9,7 @@ import {
 } from '~/lib/prop-calculator';
 
 import { FeeKind } from './FeeKind';
-import { usdCents, type UsdCents, usdCentsFromDollars } from './UsdCents';
+import { type UsdCents, usdCents, usdCentsFromDollars } from './UsdCents';
 
 export type FeePrefillPlan = Pick<Plan, 'fees' | 'fundedReset'>;
 

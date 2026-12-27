@@ -1,8 +1,7 @@
 'use client';
 
-import type { inferRouterInputs, inferRouterOutputs } from '@trpc/server';
-
 import { QueryClientProvider } from '@tanstack/react-query';
+import type { inferRouterInputs, inferRouterOutputs } from '@trpc/server';
 import { createTRPCContext } from '@trpc/tanstack-react-query';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';

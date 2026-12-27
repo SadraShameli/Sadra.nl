@@ -1,6 +1,13 @@
 import { act, useSyncExternalStore } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    chooseRowAction,
+    confirmRowAction,
+    openRowActions,
+    rowActionItem,
+    rowActionLabels,
+} from '~tests/unit/components/rowActionsMenu';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import SavedScenarios from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SavedScenarios';
@@ -12,14 +19,6 @@ import {
 import { waits } from '~/components/waits';
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
 import { OBJECTIVE_URL_PARAMETER } from '~/lib/schemas/url';
-
-import {
-    chooseRowAction,
-    confirmRowAction,
-    openRowActions,
-    rowActionItem,
-    rowActionLabels,
-} from '~tests/unit/components/rowActionsMenu';
 
 interface FakeSession {
     data: null | { user: { id: string } };

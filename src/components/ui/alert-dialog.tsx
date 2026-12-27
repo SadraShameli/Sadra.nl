@@ -1,8 +1,7 @@
 'use client';
 
-import type * as React from 'react';
-
 import * as AlertDialogPrimitive from '@radix-ui/react-alert-dialog';
+import type * as React from 'react';
 
 import { Button } from '~/components/ui/button';
 import { useReturnFocus } from '~/components/ui/use-return-focus';

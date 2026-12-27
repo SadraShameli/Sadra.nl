@@ -5,9 +5,8 @@ import {
     usdCents,
 } from '~/lib/prop-accounts/core';
 
-import type { AlertContext, AlertRoundRow } from './AlertContext';
-
 import { type AccountAlert, AlertSubjectKind } from './AccountAlert';
+import type { AlertContext, AlertRoundRow } from './AlertContext';
 import { AlertKind } from './AlertKind';
 import { AlertRule } from './AlertRule';
 import { AlertSeverity } from './AlertSeverity';

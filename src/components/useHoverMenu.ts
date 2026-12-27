@@ -13,7 +13,6 @@ import type {
     DropdownMenuContent,
     DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
-
 import { isFocusElsewhere } from '~/components/ui/use-return-focus';
 
 const OPEN_DELAY_MS = 80;

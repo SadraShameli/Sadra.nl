@@ -2,7 +2,6 @@ import 'server-only';
 import type { Metadata } from 'next';
 
 import type { AppRoute } from '~/lib/i18n/AppRoute';
-
 import { serverText } from '~/lib/i18n/serverText';
 
 import { dashboardLocation } from './navigationItems';

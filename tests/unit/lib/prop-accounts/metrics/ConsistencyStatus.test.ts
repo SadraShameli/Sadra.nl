@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 import {
     ConsistencyStatusKind,
@@ -19,8 +20,6 @@ import {
     type Plan,
     type PlanId,
 } from '~/lib/prop-calculator';
-
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 const MFF_PRO_ID: PlanId = {
     accountSize: 50_000,

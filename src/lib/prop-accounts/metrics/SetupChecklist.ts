@@ -1,6 +1,3 @@
-import type { FirmId } from '~/lib/prop-calculator';
-import type { RulebookParameters } from '~/lib/prop-calculator/advisor';
-
 import {
     type AccountStage,
     AccountStatus,
@@ -13,6 +10,8 @@ import {
     isAccountDate,
     modeledFirmName,
 } from '~/lib/prop-accounts/core';
+import type { FirmId } from '~/lib/prop-calculator';
+import type { RulebookParameters } from '~/lib/prop-calculator/advisor';
 import { firmDataProvenance } from '~/lib/prop-calculator/describe';
 
 import {

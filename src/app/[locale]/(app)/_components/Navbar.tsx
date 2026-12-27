@@ -156,14 +156,9 @@ function NavbarView({
                                     aria-label={t('menu.home')}
                                     href={routes.home}
                                     {...homePrefetch}
-                                    onClick={() =>
-                                        pin(HomeNavTarget.Top)
-                                    }
+                                    onClick={() => pin(HomeNavTarget.Top)}
                                 >
-                                    <House
-                                        aria-hidden
-                                        strokeWidth={1.6}
-                                    />
+                                    <House aria-hidden strokeWidth={1.6} />
                                 </BlockableLink>
                             </Button>
                             <NavigationMenuList
@@ -188,29 +183,19 @@ function NavbarView({
                                         </NavigationMenuTrigger>
                                         <NavigationMenuContent
                                             onClick={(event) => {
-                                                const link =
-                                                    clickedLink(event);
-                                                if (link === null)
-                                                    return;
+                                                const link = clickedLink(event);
+                                                if (link === null) return;
                                                 returnToSection(link);
-                                                setOpenMenu(
-                                                    CLOSED_MENU,
-                                                );
+                                                setOpenMenu(CLOSED_MENU);
                                             }}
                                         >
                                             {Panel === null ? (
                                                 <div
-                                                    className={
-                                                        NAV_PANEL_CLASS
-                                                    }
+                                                    className={NAV_PANEL_CLASS}
                                                 />
                                             ) : (
                                                 <Panel
-                                                    extra={
-                                                        menuExtras[
-                                                            item.id
-                                                        ]
-                                                    }
+                                                    extra={menuExtras[item.id]}
                                                     id={item.id}
                                                 />
                                             )}
@@ -226,11 +211,11 @@ function NavbarView({
                         >
                             {accountMenu}
                             <Button
-                                aria-busy={isMobileMenuOpen && !isPhoneMenuShown}
+                                aria-busy={
+                                    isMobileMenuOpen && !isPhoneMenuShown
+                                }
                                 aria-controls={
-                                    isPhoneMenuShown
-                                        ? phoneMenuId
-                                        : undefined
+                                    isPhoneMenuShown ? phoneMenuId : undefined
                                 }
                                 aria-expanded={isPhoneMenuShown}
                                 aria-haspopup="dialog"
@@ -264,10 +249,7 @@ function NavbarView({
                                 {isPhoneMenuShown ? (
                                     <X aria-hidden strokeWidth={1.6} />
                                 ) : (
-                                    <Menu
-                                        aria-hidden
-                                        strokeWidth={1.6}
-                                    />
+                                    <Menu aria-hidden strokeWidth={1.6} />
                                 )}
                             </Button>
                             {PhoneMenu === null ? null : (

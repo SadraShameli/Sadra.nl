@@ -1,5 +1,3 @@
-import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
-
 import {
     compareText,
     isoDaysBetween,
@@ -15,6 +13,7 @@ import {
     type SampledEstimate,
     sampledMean,
 } from '~/lib/prop-accounts/metrics';
+import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
 
 const HALFWAY_SHARE = 0.5;
 const MOST_SHARE = 0.9;

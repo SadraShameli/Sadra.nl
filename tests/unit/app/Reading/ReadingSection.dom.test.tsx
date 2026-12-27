@@ -1,11 +1,10 @@
 import { skipToken } from '@tanstack/react-query';
 import { renderToString } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import ReadingSection from '~/app/[locale]/(app)/_components/Reading/Reading';
 import { Locale } from '~/lib/i18n/Locale';
-
-import { withMessages } from '~tests/stubs/withMessages';
 
 const LOCATION = {
     id: 7,

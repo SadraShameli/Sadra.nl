@@ -1,5 +1,3 @@
-import type { FirmId } from '~/lib/prop-calculator';
-
 import {
     AccountEventKind,
     dayNumberOf,
@@ -9,6 +7,7 @@ import {
     isEndedStatus,
     weekdaysInRange,
 } from '~/lib/prop-accounts/core';
+import type { FirmId } from '~/lib/prop-calculator';
 
 import {
     isHorizonMaturedCohort,

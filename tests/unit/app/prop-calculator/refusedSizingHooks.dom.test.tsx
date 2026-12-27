@@ -1,14 +1,14 @@
 import { act, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { Cell } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SensitivityHeatmap';
-import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import { englishOf } from '~tests/stubs/engineText';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import { ComputationCache } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/computationCache';
 import { ComputationId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationId';
+import type { Cell } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SensitivityHeatmap';
 import { baseSimulationFailure } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/simulationFailure';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import {
     type BaseSimulationGate,
     type BaseSimulationRun,
@@ -25,8 +25,6 @@ import {
     simulate,
 } from '~/lib/prop-calculator';
 import { simInputsSizingIssue } from '~/lib/prop-calculator/simulator';
-
-import { englishOf } from '~tests/stubs/engineText';
 
 vi.mock(import('~/lib/prop-calculator'), async (importOriginal) => {
     const actual = await importOriginal();

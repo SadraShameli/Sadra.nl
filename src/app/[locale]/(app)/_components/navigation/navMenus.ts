@@ -1,5 +1,4 @@
 import type { NavigationKey } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
-
 import { HomeSectionId } from '~/lib/site/homeSections';
 import { routes } from '~/lib/site/routes';
 

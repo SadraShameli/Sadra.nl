@@ -1,7 +1,9 @@
 import type { ReactElement } from 'react';
-
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import { PositionSizeView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/position-size/PositionSizeView';
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
@@ -13,10 +15,6 @@ import { formatRiskDisplay } from '~/app/[locale]/(dashboard)/profile/prop-calcu
 import { ScreenHourInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ScreenHourFilters';
 import { ALL_FIRMS, DayStopRuleKind } from '~/lib/prop-calculator';
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 vi.mock(
     '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider',

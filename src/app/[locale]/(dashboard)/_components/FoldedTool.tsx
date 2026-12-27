@@ -2,8 +2,6 @@
 
 import { useTranslations } from 'next-intl';
 
-import type { AppRoute } from '~/lib/i18n/AppRoute';
-
 import { subnavHref } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import { useIntentPrefetch } from '~/app/[locale]/(app)/_components/useIntentPrefetch';
 import { BlockableLink } from '~/components/NavigationBlocker';
@@ -16,11 +14,11 @@ import {
 } from '~/components/ui/dropdown-menu';
 import { SidebarMenuButton, SidebarMenuItem } from '~/components/ui/sidebar';
 import { useHoverMenu } from '~/components/useHoverMenu';
-
-import type { DashboardItem } from './navigationItems';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 
 import { useCalculatorQuery } from './calculatorQuery';
 import { NAVIGATION_TEXT_CLASS } from './DashboardToolPages';
+import type { DashboardItem } from './navigationItems';
 
 export function FoldedTool({
     activePage,

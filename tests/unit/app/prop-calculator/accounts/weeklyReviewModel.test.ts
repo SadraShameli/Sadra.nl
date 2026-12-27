@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { REVIEW_TEXT } from '~tests/stubs/accountPagesText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT, englishErrorText } from '~tests/stubs/engineText';
 
 import {
     buildWeeklyReview,
@@ -51,10 +54,6 @@ import {
     PENDING_PAYOUT_COUNTS_NOT_CHECKED,
 } from '~/lib/prop-calculator/advisor';
 import { weeklyReviewSnapshotEntrySchema } from '~/lib/schemas/propAccounts';
-
-import { REVIEW_TEXT } from '~tests/stubs/accountPagesText';
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
-import { ENGINE_TEXT, englishErrorText } from '~tests/stubs/engineText';
 
 const ACCOUNT_SIZE = 50_000;
 const MONDAY = '2026-09-21';

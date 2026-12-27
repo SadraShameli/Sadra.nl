@@ -3,8 +3,6 @@ import { and, asc, eq, inArray, ne } from 'drizzle-orm';
 import 'server-only';
 import { z } from 'zod';
 
-import type { MessageKey } from '~/lib/i18n/Translator';
-
 import { isAbortError } from '~/lib/abort';
 import { bookingTotals } from '~/lib/accounting/core/bookingTotals';
 import {
@@ -25,6 +23,7 @@ import {
 import { Rule } from '~/lib/accounting/core/rules/rule';
 import { RuleSet } from '~/lib/accounting/core/rules/rule-set';
 import { tellFailure } from '~/lib/accounting/core/tellFailure';
+import type { MessageKey } from '~/lib/i18n/Translator';
 import '~/lib/accounting/credentials/server';
 import {
     BOOKING_DIRECTIONS,

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { assessment } from '~tests/unit/app/trade-checklist/assessmentFixture';
 
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
@@ -10,8 +11,6 @@ import { shownAssessment } from '~/lib/trading/planText';
 import { readStoredAssessment } from '~/lib/trading/readStoredRecords';
 import { hasUnreadableDetails } from '~/lib/trading/storedAssessment';
 import { storedAssessmentResult } from '~/lib/trading/writeStoredAssessment';
-
-import { assessment } from '~tests/unit/app/trade-checklist/assessmentFixture';
 
 const RR_NOTE = assessmentText('rrNote', { expected: 3 });
 const RED_FLAG = assessmentText('distracted');

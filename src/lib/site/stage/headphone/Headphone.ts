@@ -5,7 +5,6 @@ import {
 } from 'three/addons/utils/BufferGeometryUtils.js';
 
 import type { OutlinePoint } from '~/lib/site/stage/GearTrain';
-
 import { MovingPart } from '~/lib/site/stage/MovingPart';
 import {
     circlePath,

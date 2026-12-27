@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { flatLabel, labelText } from '~tests/stubs/fundedCandidateLabels';
 
 import { formatCurrency, formatPercent } from '~/lib/format';
 import {
@@ -27,9 +29,6 @@ import {
     sortFundedResults,
     survivorCount,
 } from '~/lib/prop-calculator/optimize';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { flatLabel, labelText } from '~tests/stubs/fundedCandidateLabels';
 
 const stopRule = { kind: DayStopRuleKind.DayGreen } as const;
 

@@ -2,11 +2,11 @@ import { act, type ReactElement } from 'react';
 import { hydrateRoot, type Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withEnglishMessages } from '~tests/stubs/withMessages';
 
 import { HistoryPanel } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/HistoryPanel';
 import { JournalView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/JournalView';
 
-import { withEnglishMessages } from '~tests/stubs/withMessages';
 import { assessment } from './assessmentFixture';
 
 vi.mock('~/lib/trading/actions', () => ({}));

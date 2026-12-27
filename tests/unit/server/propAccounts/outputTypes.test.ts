@@ -1,7 +1,6 @@
-import type { z } from 'zod';
-
 import { getTableColumns, type Table } from 'drizzle-orm';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
+import type { z } from 'zod';
 
 import {
     AccountEventKind,

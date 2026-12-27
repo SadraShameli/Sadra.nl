@@ -1,12 +1,11 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { JournalView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/JournalView';
+import type { StoredAssessment } from '~/lib/trading/storedAssessment';
 
-import { typeInto } from '~tests/unit/components/formDialog';
 import { assessment } from './assessmentFixture';
 
 const address = vi.hoisted(() => ({

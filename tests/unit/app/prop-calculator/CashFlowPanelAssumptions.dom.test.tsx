@@ -1,16 +1,16 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    TEST_ASSUMPTIONS,
+    TEST_ASSUMPTIONS_TEXT,
+} from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import CashFlowPanel from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CashFlowPanel';
 import { buildSimInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useCalculator';
 import { simulatePortfolioTimeline } from '~/lib/prop-calculator/portfolioTimeline';
 
-import {
-    TEST_ASSUMPTIONS,
-    TEST_ASSUMPTIONS_TEXT,
-} from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 import { infoText } from './infoPopover';
 
 vi.mock(

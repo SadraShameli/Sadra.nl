@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
+import { currentSubnavLabels, subnavPages } from '~tests/unit/app/subnavPages';
 
 import {
     ACCOUNTING_NAV,
@@ -7,9 +9,6 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/accounting/_components/AccountingSection';
 import { compareText } from '~/lib/prop-accounts';
 import { routes } from '~/lib/site/routes';
-
-import { navigationLabel } from '~tests/unit/app/navigationLabel';
-import { currentSubnavLabels, subnavPages } from '~tests/unit/app/subnavPages';
 
 const { accounting } = routes;
 

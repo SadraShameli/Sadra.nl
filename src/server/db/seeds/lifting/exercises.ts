@@ -7,7 +7,6 @@ import type {
     Mechanic,
     MuscleGroup,
 } from '~/lib/lifting/types';
-
 import { db } from '~/server/db';
 import {
     liftingExercise,

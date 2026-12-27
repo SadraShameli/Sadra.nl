@@ -1,7 +1,9 @@
-import { parseArgs } from 'citty';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+
+import { parseArgs } from 'citty';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import optimizeFunded from '~/cli/commands/prop/optimize/funded/command';
 import { findFirm, FirmId, simulate } from '~/lib/prop-calculator';
@@ -9,8 +11,6 @@ import {
     fundedRowCells,
     fundedRowHeaders,
 } from '~/lib/prop-calculator/optimize';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const SOURCE_ROOT = path.join(process.cwd(), 'src');
 

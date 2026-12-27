@@ -9,6 +9,8 @@ import {
     type Mock,
     vi,
 } from 'vitest';
+import { chooseStage } from '~tests/stubs/planChoice';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import {
     AccountCreator,
@@ -28,9 +30,6 @@ import {
     serializePlanId,
     type TradingFirm,
 } from '~/lib/prop-calculator';
-
-import { chooseStage } from '~tests/stubs/planChoice';
-import { typeInto } from '~tests/unit/components/formDialog';
 
 interface FakeQuery {
     data: unknown;

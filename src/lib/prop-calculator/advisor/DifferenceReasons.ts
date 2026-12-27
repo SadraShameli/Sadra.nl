@@ -1,12 +1,8 @@
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import {
     type ConductPattern,
     PolicyVerification,
 } from '~/lib/prop-calculator/core';
-
-import type { PersonalPayoutOverrideWarning } from './PayoutSizeSweep';
-import type { RulebookParameters } from './Rulebook';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import {
     DifferenceReason,
@@ -14,6 +10,8 @@ import {
 } from './DifferenceReason';
 import { dpIneligibilityText, fundedDpModelGapClause } from './DpAdviceText';
 import { liveTriggerCountText } from './PayoutBlockReason';
+import type { PersonalPayoutOverrideWarning } from './PayoutSizeSweep';
+import type { RulebookParameters } from './Rulebook';
 import { documentedRuleLabel, rulebookDeviation } from './RulebookDeviation';
 import { StartBasis } from './StartBasis';
 

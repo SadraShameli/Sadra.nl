@@ -1,10 +1,9 @@
-import type { FirmId } from '~/lib/prop-calculator';
-
 import {
     dayNumberOf,
     isEndedStatus,
     weekdaysInRange,
 } from '~/lib/prop-accounts/core';
+import type { FirmId } from '~/lib/prop-calculator';
 import {
     type MeasuredRebuyLag,
     RebuyLagBasis,

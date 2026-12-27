@@ -1,5 +1,3 @@
-import type { RenewalCycleObjective } from './RenewalCycleObjective';
-
 import {
     computeEvalStateValue,
     type EvalStateValueConfig,
@@ -12,6 +10,7 @@ import {
     FundedWorkerSession,
 } from './FundedStateValue';
 import { dollars, type Fraction0to1 } from './lib/units';
+import type { RenewalCycleObjective } from './RenewalCycleObjective';
 
 export enum RateSearchStatus {
     Converged = 'converged',

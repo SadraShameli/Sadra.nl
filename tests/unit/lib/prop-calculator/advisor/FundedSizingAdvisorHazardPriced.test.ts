@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     type AccountState,
@@ -38,8 +39,6 @@ import {
     LiveTransferContinuationKind,
     liveTransferContinuationNotes,
 } from '~/lib/prop-calculator/simulator';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const HAZARD = 0.3;
 

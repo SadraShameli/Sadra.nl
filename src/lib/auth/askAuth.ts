@@ -1,6 +1,5 @@
-import type * as client from './client';
-
 import { AuthErrorCode } from './AuthErrorCode';
+import type * as client from './client';
 
 type AuthClient = (typeof client)['authClient'];
 

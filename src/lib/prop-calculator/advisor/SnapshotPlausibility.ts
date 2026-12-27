@@ -17,7 +17,6 @@ import {
 } from '~/lib/prop-calculator/firms';
 
 import type { AccountSnapshotInput } from './AccountSnapshotInput';
-
 import {
     DashboardBalanceConvention,
     nominalBalanceOf,

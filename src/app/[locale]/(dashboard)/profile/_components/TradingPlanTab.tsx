@@ -14,9 +14,6 @@ import {
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
-import type { MessageKey } from '~/lib/i18n/Translator';
-import type { TradingPlanRow } from '~/lib/trading/types';
-
 import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { ActionPlaceholder } from '~/app/[locale]/(dashboard)/profile/_components/ActionPlaceholder';
 import { DefaultTradingPlanSetup } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/DefaultTradingPlanSetup';
@@ -58,6 +55,7 @@ import { useOnLeave } from '~/components/useOnLeave';
 import { pageOwner } from '~/lib/auth/pageOwner';
 import { type ActionRefusal, answerOf } from '~/lib/auth/refusedLogin';
 import { Link, usePathname, useRouter } from '~/lib/i18n/navigation';
+import type { MessageKey } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     type CreateTradingPlanInput,
@@ -72,6 +70,7 @@ import {
     setActiveTradingPlan,
 } from '~/lib/trading/actions';
 import { isStarterPlan } from '~/lib/trading/planText';
+import type { TradingPlanRow } from '~/lib/trading/types';
 
 import { PlanEditor } from './PlanEditor';
 

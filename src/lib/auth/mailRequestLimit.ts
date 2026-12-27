@@ -1,5 +1,4 @@
 import type { BetterAuthPlugin, GenericEndpointContext } from 'better-auth';
-
 import {
     APIError,
     createAuthMiddleware,
@@ -8,8 +7,6 @@ import {
 } from 'better-auth/api';
 import { verifyJWT } from 'better-auth/crypto';
 import { z } from 'zod';
-
-import type { RequestLimit } from '~/lib/observability/requestCounts';
 
 import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
 import { EmailLink } from '~/lib/auth/EmailLink';
@@ -24,6 +21,7 @@ import {
     type OwnMailKind,
 } from '~/lib/auth/mailDoor';
 import { EmailKind } from '~/lib/email/EmailKind';
+import type { RequestLimit } from '~/lib/observability/requestCounts';
 import { retryOnPoolConnectionTimeout } from '~/server/db/retryOnPoolConnectionTimeout';
 
 const APPROVAL_PATH = '/verify-email';

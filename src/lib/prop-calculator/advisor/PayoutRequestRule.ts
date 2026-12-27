@@ -4,8 +4,8 @@ import {
     type AccountState,
     accountStateSchema,
     CENTS_PER_DOLLAR,
-    dollars,
     type Dollars,
+    dollars,
     DrawdownKind,
     FundedCycleTracker,
     isAtOrBelowWithinCentTolerance,
@@ -20,8 +20,6 @@ import {
 } from '~/lib/prop-calculator/core';
 
 import type { AccountPendingPayoutCounts } from './AccountSnapshotInput';
-import type { RulebookParameters } from './Rulebook';
-
 import { documentedPayoutRequest } from './DocumentedPayoutRequest';
 import { RulebookRule } from './DocumentedRule';
 import {
@@ -52,6 +50,7 @@ import {
     PayoutRequestNotice,
     RetainedCushionBasis,
 } from './PayoutRequestDecision';
+import type { RulebookParameters } from './Rulebook';
 import { RuleSource } from './RuleSource';
 import { SizingStage } from './SizingStage';
 

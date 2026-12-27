@@ -1,6 +1,6 @@
-import type { SourceFile } from 'typescript/ast';
-
 import { closeSync } from 'node:fs';
+
+import type { SourceFile } from 'typescript/ast';
 import { API } from 'typescript/sync';
 import { afterAll, vi } from 'vitest';
 

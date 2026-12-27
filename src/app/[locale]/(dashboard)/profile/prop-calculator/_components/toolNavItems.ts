@@ -1,5 +1,4 @@
 import type { RouteSubnavItem } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
-
 import {
     subnavGroup,
     type SubnavPage,

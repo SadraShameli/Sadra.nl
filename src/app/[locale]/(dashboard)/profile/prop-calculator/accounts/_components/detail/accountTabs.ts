@@ -1,5 +1,4 @@
 import type { AppRoute } from '~/lib/i18n/AppRoute';
-
 import { routes } from '~/lib/site/routes';
 
 export enum AccountTab {

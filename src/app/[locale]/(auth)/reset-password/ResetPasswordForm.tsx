@@ -3,8 +3,6 @@
 import { useTranslations } from 'next-intl';
 import { useForm, useWatch } from 'react-hook-form';
 
-import type { ResetPasswordInput } from '~/lib/schemas/auth';
-
 import { AuthCard } from '~/app/[locale]/(auth)/_components/AuthCard';
 import { BackToLogin } from '~/app/[locale]/(auth)/_components/BackToLogin';
 import { withCurrentCallbackUrl } from '~/app/[locale]/(auth)/_components/callbackLinks';
@@ -23,6 +21,7 @@ import { isListedPasswordError } from '~/lib/auth/passwordRules';
 import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
 import { useRouter } from '~/lib/i18n/navigation';
 import { lazyResolver } from '~/lib/lazyResolver';
+import type { ResetPasswordInput } from '~/lib/schemas/auth';
 import { routes } from '~/lib/site/routes';
 
 const INVALID_TOKEN_CODE = 'INVALID_TOKEN';

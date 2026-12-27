@@ -1,8 +1,7 @@
 import { z } from 'zod';
 
-import type { TextContext } from '~/lib/i18n/Translator';
-
 import { errorText } from '~/lib/i18n/ErrorText';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { TypedNumberShape, TypedNumberUnit } from '~/lib/i18n/typedNumber';
 import {
     EntryTextKind,

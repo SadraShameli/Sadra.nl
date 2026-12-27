@@ -4,7 +4,6 @@ import { Building2 } from 'lucide-react';
 import { memo, useMemo, useState } from 'react';
 
 import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
-
 import { FigureText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/FigureText';
 import { useIsPagePending } from '~/components/PendingPage';
 import { Button } from '~/components/ui/button';
@@ -19,8 +18,6 @@ import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 
 import type { CostCardModel, FirmReturnsCardModel } from './overviewModel';
-import type { OverviewText } from './OverviewText';
-
 import {
     infoLinesOf,
     OverviewEmptyPanel,
@@ -28,6 +25,7 @@ import {
 } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
+import type { OverviewText } from './OverviewText';
 
 enum FirmReturnsColumn {
     AccountsWithPayout = 'accounts-with-payout',

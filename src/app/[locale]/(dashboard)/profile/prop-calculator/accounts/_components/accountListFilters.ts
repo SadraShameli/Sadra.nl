@@ -1,10 +1,6 @@
 import type { z } from 'zod';
 
 import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
-import type { AccountsText } from '~/lib/prop-accounts/core';
-import type { propAccountSnapshotOutputSchema } from '~/lib/schemas/propRecordOutputs';
-import type { PropAccountRow } from '~/server/db/schemas/prop';
-
 import {
     type AccountAlert,
     type AccountReadIssue,
@@ -37,10 +33,12 @@ import {
     type UsdCents,
 } from '~/lib/prop-accounts';
 import { alertMessageKey } from '~/lib/prop-accounts/alerts';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import { accountsMessage, accountsPartText } from '~/lib/prop-accounts/core';
+import type { propAccountSnapshotOutputSchema } from '~/lib/schemas/propRecordOutputs';
+import type { PropAccountRow } from '~/server/db/schemas/prop';
 
 import type { AccountDetailText } from './AccountDetailText';
-
 import {
     accountStateUnavailableText,
     missingCushionReason,

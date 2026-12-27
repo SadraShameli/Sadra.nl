@@ -1,11 +1,9 @@
-import type { BetterAuthOptions, BetterAuthPlugin } from 'better-auth';
+import { createHash, createHmac } from 'node:crypto';
 
+import type { BetterAuthOptions, BetterAuthPlugin } from 'better-auth';
 import { APIError, createAuthMiddleware, isAPIError } from 'better-auth/api';
 import { emailOTP } from 'better-auth/plugins';
-import { createHash, createHmac } from 'node:crypto';
 import { z } from 'zod';
-
-import type { isWithinRateLimit } from '~/lib/observability/rate-limit';
 
 import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
 import {
@@ -20,6 +18,7 @@ import {
     retireCodes,
     retireSignInLinks,
 } from '~/lib/auth/mailProofs';
+import type { isWithinRateLimit } from '~/lib/observability/rate-limit';
 import { retryOnPoolConnectionTimeout } from '~/server/db/retryOnPoolConnectionTimeout';
 
 export enum EmailCodePath {

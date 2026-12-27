@@ -1,5 +1,4 @@
 import type { ArgDef, ArgsDef, CommandDef, Resolvable } from 'citty';
-
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
 import { findFlagFault } from '~/cli/base/flag-fault';

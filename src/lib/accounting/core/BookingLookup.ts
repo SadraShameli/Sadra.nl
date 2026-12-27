@@ -1,11 +1,10 @@
-import type { Booking } from '~/lib/accounting/core/types';
-
 import { ExplainedError, reasonOf } from '~/lib/accounting/core/ExplainedError';
 import {
     isRefusedByProvider,
     RateLimitError,
 } from '~/lib/accounting/core/provider-error';
 import { RetryPolicy } from '~/lib/accounting/core/retry-policy';
+import type { Booking } from '~/lib/accounting/core/types';
 import { errorText } from '~/lib/i18n/ErrorText';
 
 export class HeldBookingError extends ExplainedError {

@@ -5,8 +5,6 @@ import { useTransition } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 
-import type { TradeAssessmentRow } from '~/lib/trading/types';
-
 import { SegmentedSwitch } from '~/components/dashboard';
 import { FormDialog } from '~/components/FormDialog';
 import { FormControlField, FormNumberField } from '~/components/FormFields';
@@ -32,6 +30,7 @@ import {
     takenRiskSchema,
 } from '~/lib/schemas/trading';
 import { recordAssessmentOutcome } from '~/lib/trading/actions';
+import type { TradeAssessmentRow } from '~/lib/trading/types';
 import {
     EXECUTION_DEVIATION_VALUES,
     OUTCOME_VALUES,

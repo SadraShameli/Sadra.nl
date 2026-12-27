@@ -1,12 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type * as BrowserStorage from '~/lib/browserStorage';
-
 import { readLastToolQuery } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/lastToolQuery';
 import {
     isScenarioImportDone,
     markScenarioImportDone,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/savedScenarioSync';
+import type * as BrowserStorage from '~/lib/browserStorage';
 
 class MemoryStorage {
     readonly values = new Map<string, string>();

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { htmlOf } from '~tests/stubs/renderedEmail';
 
 import { DeviceCreatedEmail } from '~/lib/email/messages/device-created';
 import { LocationCreatedEmail } from '~/lib/email/messages/location-created';
@@ -7,8 +8,6 @@ import { ReadingCreatedEmail } from '~/lib/email/messages/reading-created';
 import { RecordingCreatedEmail } from '~/lib/email/messages/recording-created';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
-
-import { htmlOf } from '~tests/stubs/renderedEmail';
 
 const TEXT = textIn(Locale.English, 'email');
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ZodError } from 'zod';
+import { withFreshFundedCycle } from '~tests/unit/lib/prop-calculator/freshFundedCycle';
 
 import {
     type AccountState,
@@ -30,8 +31,6 @@ import {
     toSimInputs,
 } from '~/lib/prop-calculator/advisor/policy';
 import { findFirm } from '~/lib/prop-calculator/firms';
-
-import { withFreshFundedCycle } from '~tests/unit/lib/prop-calculator/freshFundedCycle';
 
 function planOf(variant: ApexVariant): Plan {
     const id = { accountSize: 50_000, firm: FirmId.Apex, variant } as const;

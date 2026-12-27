@@ -1,6 +1,5 @@
-import type { ReactNode } from 'react';
-
 import { NextIntlClientProvider } from 'next-intl';
+import type { ReactNode } from 'react';
 
 import { Locale } from '~/lib/i18n/Locale';
 import { messagesIn } from '~/lib/i18n/messages';

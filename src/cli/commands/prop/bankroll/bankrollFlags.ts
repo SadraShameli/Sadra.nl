@@ -1,10 +1,5 @@
 import type { ArgsDef } from 'citty';
 
-import type {
-    BankrollPolicy,
-    BankrollTimelineInputs,
-} from '~/lib/prop-calculator/portfolioTimeline';
-
 import {
     readFraction,
     readLossThreshold,
@@ -14,12 +9,16 @@ import {
     type TradingInputs,
 } from '~/cli/commands/prop/shared';
 import {
-    dollars,
     type Dollars,
+    dollars,
     fraction,
     type Fraction0to1,
     type Plan,
 } from '~/lib/prop-calculator';
+import type {
+    BankrollPolicy,
+    BankrollTimelineInputs,
+} from '~/lib/prop-calculator/portfolioTimeline';
 import { ReplayTally } from '~/lib/prop-calculator/replay';
 
 export interface BankrollBatchArguments {

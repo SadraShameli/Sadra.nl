@@ -9,6 +9,15 @@ import {
     type Mock,
     vi,
 } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { choosePlan, chooseStage } from '~tests/stubs/planChoice';
+import { typeInto } from '~tests/unit/components/formDialog';
+import {
+    closeRowActions,
+    openRowActions,
+    rowActionItem,
+} from '~tests/unit/components/rowActionsMenu';
 
 import {
     AccountCreator,
@@ -39,15 +48,6 @@ import {
     type TradingFirm,
 } from '~/lib/prop-calculator';
 
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
-import { choosePlan, chooseStage } from '~tests/stubs/planChoice';
-import { typeInto } from '~tests/unit/components/formDialog';
-import {
-    closeRowActions,
-    openRowActions,
-    rowActionItem,
-} from '~tests/unit/components/rowActionsMenu';
 import { AccountsTable } from './AccountsTableWithData';
 import { detailListEntries } from './detailListEntries';
 
@@ -117,15 +117,9 @@ const harness = vi.hoisted(() => {
     };
 });
 
-vi.mock(
-    '~/components/PageTabs',
-    () => import('~tests/stubs/openPageTabs'),
-);
+vi.mock('~/components/PageTabs', () => import('~tests/stubs/openPageTabs'));
 
-vi.mock(
-    '~/components/PendingPage',
-    () => import('~tests/stubs/pendingPage'),
-);
+vi.mock('~/components/PendingPage', () => import('~tests/stubs/pendingPage'));
 
 vi.mock('next/navigation', () => ({
     usePathname: () => '/profile/prop-calculator/accounts',

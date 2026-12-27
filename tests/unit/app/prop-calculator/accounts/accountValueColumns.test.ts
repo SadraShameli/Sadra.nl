@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { payoutAdviceOf } from '~tests/unit/lib/prop-calculator/fixtures/advisorCardFixtures';
 
 import {
     type AccountFromStateFigures,
@@ -61,10 +64,6 @@ import {
     ValueResultKind,
 } from '~/lib/prop-calculator/advisor/value';
 import { findFirm } from '~/lib/prop-calculator/firms';
-
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { payoutAdviceOf } from '~tests/unit/lib/prop-calculator/fixtures/advisorCardFixtures';
 
 const TODAY = '2026-09-28';
 

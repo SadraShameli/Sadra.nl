@@ -2,8 +2,6 @@ import { TRPCError } from '@trpc/server';
 import { and, asc, eq, lt, max, sql } from 'drizzle-orm';
 import { z } from 'zod';
 
-import type { GetDeviceProperties, Result } from '~/server/api/types/types';
-
 import { DeviceCreatedEmail } from '~/lib/email';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { scheduleFanOut } from '~/lib/notify';
@@ -19,6 +17,7 @@ import {
     protectedProcedure,
     publicProcedure,
 } from '~/server/api/trpc';
+import type { GetDeviceProperties, Result } from '~/server/api/types/types';
 import {
     deviceProperties,
     deviceReadingsProperties,

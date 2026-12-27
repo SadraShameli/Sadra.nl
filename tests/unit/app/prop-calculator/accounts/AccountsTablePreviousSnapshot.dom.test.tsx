@@ -6,7 +6,6 @@ import type {
     OverviewRequest,
     OverviewResult,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
-
 import { OverviewRequestKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
 import {
     AccountEventKind,

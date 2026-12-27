@@ -1,8 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type * as BrowserStorageModule from '~/lib/browserStorage';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 import { HubToolCards } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/HubToolCards';
 import { writeLastToolQuery } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/lastToolQuery';
@@ -11,8 +10,8 @@ import {
     type ToolCatalogEntry,
     toolsByGroup,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
+import type * as BrowserStorageModule from '~/lib/browserStorage';
 
-import { navigationLabel } from '~tests/unit/app/navigationLabel';
 import { basePath } from './toolPageFiles';
 
 interface StorageHarness {

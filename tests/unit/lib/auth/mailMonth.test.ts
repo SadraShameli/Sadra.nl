@@ -1,12 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { RequestCounter } from '~tests/stubs/RequestCounter';
 
 import { EmailLink } from '~/lib/auth/EmailLink';
-import { type Admission, admitLink, admitOwn, type MailAsker } from '~/lib/auth/mailDoor';
+import {
+    type Admission,
+    admitLink,
+    admitOwn,
+    type MailAsker,
+} from '~/lib/auth/mailDoor';
 import { EmailKind } from '~/lib/email/EmailKind';
 import { kindsWithoutRoom } from '~/server/email/mail-budget';
 import { MAIL_RULES } from '~/server/email/rules';
-
-import { RequestCounter } from '~tests/stubs/RequestCounter';
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -213,9 +217,9 @@ describe('a month of requests for mail', () => {
         for (let time = 0; time < 20; time += 1) {
             await site.ask(asker({ browser: 'shared', ip: '192.0.2.1' }));
         }
-        await expect(
-            site.ask(asker({ browser: OWN_BROWSER })),
-        ).resolves.toBe(EmailKind.MagicLink);
+        await expect(site.ask(asker({ browser: OWN_BROWSER }))).resolves.toBe(
+            EmailKind.MagicLink,
+        );
     });
 
     it('takes a known browser past its count the ordinary way', async () => {
@@ -251,8 +255,8 @@ describe('a month of requests for mail', () => {
         await expect(site.askAsMember('member')).resolves.toBe(
             EmailKind.EmailChange,
         );
-        await expect(
-            site.ask(asker({ browser: OWN_BROWSER })),
-        ).resolves.toBe(EmailKind.MagicLink);
+        await expect(site.ask(asker({ browser: OWN_BROWSER }))).resolves.toBe(
+            EmailKind.MagicLink,
+        );
     });
 });

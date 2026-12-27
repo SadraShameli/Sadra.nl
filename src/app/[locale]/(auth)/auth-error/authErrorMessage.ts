@@ -1,6 +1,5 @@
-import type { MessageKey, TextContext } from '~/lib/i18n/Translator';
-
 import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
+import type { MessageKey, TextContext } from '~/lib/i18n/Translator';
 
 type AuthErrorKey = MessageKey<'auth.authError'>;
 

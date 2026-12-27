@@ -1,5 +1,3 @@
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import {
     type AccountConclusionSource,
     CALENDAR_DAYS_PER_WEEK,
@@ -28,6 +26,7 @@ import {
     SESSION_DAYS_PER_CALENDAR_WEEK,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import { dailyLossLimitText } from './DailyLossLimitText';
 

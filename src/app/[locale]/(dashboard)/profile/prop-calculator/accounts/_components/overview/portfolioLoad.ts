@@ -1,9 +1,3 @@
-import type { LiveCushionPercent } from '~/lib/prop-calculator';
-import type {
-    PropAccountRow,
-    PropAccountSnapshotRow,
-} from '~/server/db/schemas/prop';
-
 import { periodTerminated } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
 import { errorMessage } from '~/lib/errorMessage';
 import {
@@ -30,12 +24,17 @@ import {
     usdCents,
     type ViolationSource,
 } from '~/lib/prop-accounts';
+import type { LiveCushionPercent } from '~/lib/prop-calculator';
 import {
     type BankrollParameters,
     DEFAULT_RULEBOOK,
     type RulebookParameters,
     type SampleThresholds,
 } from '~/lib/prop-calculator/advisor';
+import type {
+    PropAccountRow,
+    PropAccountSnapshotRow,
+} from '~/server/db/schemas/prop';
 
 export enum OverviewSectionStatus {
     Failed = 'failed',

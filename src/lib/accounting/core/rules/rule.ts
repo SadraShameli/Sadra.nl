@@ -1,9 +1,3 @@
-import type {
-    BookingDirection,
-    LedgerReference,
-    RawTransaction,
-} from '~/lib/accounting/core/types';
-
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { IsoDate } from '~/lib/accounting/core/date';
 import {
@@ -19,6 +13,11 @@ import {
     type RuleMatcher,
 } from '~/lib/accounting/core/rules/matcher';
 import { TaxCode } from '~/lib/accounting/core/tax-code';
+import type {
+    BookingDirection,
+    LedgerReference,
+    RawTransaction,
+} from '~/lib/accounting/core/types';
 
 export interface RuleRow {
     currency?: null | string | undefined;

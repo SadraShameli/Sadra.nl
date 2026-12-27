@@ -1,8 +1,7 @@
 import type { PlanOptIns, SimInputs } from '~/lib/prop-calculator';
 
-import type { PortfolioEntry } from './types';
-
 import { simInputsCacheKey, SimInputsKeyField } from './simInputsCacheKey';
+import type { PortfolioEntry } from './types';
 
 const PER_ENTRY_FIELDS: readonly SimInputsKeyField[] = [
     SimInputsKeyField.ActivationDiscount,

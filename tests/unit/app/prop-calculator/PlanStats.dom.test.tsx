@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import PlanStats from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/PlanStats';
 import {
@@ -18,8 +19,6 @@ import {
     type PlanId,
     TradingPhase,
 } from '~/lib/prop-calculator';
-
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 const COLOUR_CODING_CLASS =
     /(?:text|bg|border)-(?:success|warning|destructive|danger)/;

@@ -13,9 +13,6 @@ import {
 import { DriveTimeline, TitlePresence } from '~/lib/site/drive/driveTimeline';
 import { ColorMode } from '~/lib/theme';
 
-import type { StagePalette } from './StagePalette';
-import type { DriveContent } from './StageRecipe';
-
 import { CandleSkyline } from './drive/CandleSkyline';
 import { ConeCourse, type GroundSpot } from './drive/ConeCourse';
 import { DriveMaterials } from './drive/DriveMaterials';
@@ -30,6 +27,8 @@ import { clampUnit, damp, mix } from './MotionTrack';
 import { SensorDisplay } from './sensor/SensorDisplay';
 import { SensorUnit, SensorUnitBuild } from './sensor/SensorUnit';
 import { StageMotion, type StageOptions, StageQuality } from './StageOptions';
+import type { StagePalette } from './StagePalette';
+import type { DriveContent } from './StageRecipe';
 import { isTallStage, type StageFrame, StageScene } from './StageScene';
 
 const FIELD_OF_VIEW = 26;

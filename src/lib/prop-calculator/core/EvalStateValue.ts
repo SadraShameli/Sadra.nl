@@ -1,8 +1,4 @@
 import type { AccountState } from './AccountState';
-import type { DpTradeValue, DpValueReading } from './DpValueReading';
-import type { CushionGridSplit, FundedCushionGrid } from './FundedCushionGrid';
-import type { Plan } from './Plan';
-
 import { ConsistencyViolationEffect } from './ConsistencyRule';
 import { DEFAULT_TRADES_PER_DAY } from './constants';
 import {
@@ -22,6 +18,7 @@ import {
     type RungSizing,
     shouldStopDay,
 } from './DayPolicy';
+import type { DpTradeValue, DpValueReading } from './DpValueReading';
 import { DrawdownKind } from './DrawdownStrategy';
 import {
     centsOf,
@@ -29,13 +26,15 @@ import {
     EvalTradeOutcomeKind,
     type EvalTradeResult,
 } from './EvalDayTopology';
+import type { CushionGridSplit, FundedCushionGrid } from './FundedCushionGrid';
 import {
     CENTS_PER_DOLLAR,
     type ContractCount,
-    dollars,
     type Dollars,
+    dollars,
     type Fraction0to1,
 } from './lib/units';
+import type { Plan } from './Plan';
 import {
     capRiskToContractLimit,
     contractLimitAt,
@@ -58,7 +57,8 @@ export interface EvalStateValueConfig {
     readonly rrRatio: number;
     readonly rungSizing?: RungSizing;
     readonly stopRule?: DayStopRule;
-    readonly terminalValueAtFail?: ((failedAttemptDays: number) => number) | undefined;
+    readonly terminalValueAtFail?:
+        ((failedAttemptDays: number) => number) | undefined;
     readonly terminalValueAtPass?: number;
     readonly tradesPerDay?: number;
     readonly winrate: Fraction0to1;

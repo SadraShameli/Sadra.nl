@@ -50,7 +50,8 @@ describe('the mark of a known browser', () => {
         const { url } = (await started.json()) as { url: string };
         const state = new URL(url).searchParams.get('state') ?? '';
         vi.spyOn(globalThis, 'fetch').mockImplementation((input) => {
-            const address = input instanceof Request ? input.url : String(input);
+            const address =
+                input instanceof Request ? input.url : String(input);
             if (address.endsWith('/access_token')) {
                 return Promise.resolve(
                     Response.json({ access_token: 'a', token_type: 'bearer' }),
@@ -92,7 +93,9 @@ describe('the mark of a known browser', () => {
         const { url } = await signUp(EMAIL);
         const cookies = cookiesOf(await get(url));
 
-        expect(knownBrowserOf(cookies, 'other@example.test', SECRET)).toBeNull();
+        expect(
+            knownBrowserOf(cookies, 'other@example.test', SECRET),
+        ).toBeNull();
         expect(knownBrowserOf(cookies, EMAIL, 'another-secret')).toBeNull();
         expect(knownBrowserOf(`${cookies}x`, EMAIL, SECRET)).toBeNull();
         expect(knownBrowserOf(null, EMAIL, SECRET)).toBeNull();

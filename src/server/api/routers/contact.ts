@@ -78,7 +78,8 @@ async function isWithinContactLimits(
     email: string,
 ): Promise<boolean> {
     for (const limit of VISITOR_LIMITS) {
-        if (!(await isWithinRateLimit({ ...limit, key: visitor }))) return false;
+        if (!(await isWithinRateLimit({ ...limit, key: visitor })))
+            return false;
     }
     return isWithinRateLimit({
         bucket: 'contact:email',

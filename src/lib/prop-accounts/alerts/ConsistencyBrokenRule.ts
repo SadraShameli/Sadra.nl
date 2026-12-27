@@ -1,14 +1,12 @@
-import type { ReconstructedFundedOrEvalAccount } from '~/lib/prop-calculator/advisor';
-
 import {
     type ConsistencyRule,
     type Plan,
     TradingPhase,
 } from '~/lib/prop-calculator';
+import type { ReconstructedFundedOrEvalAccount } from '~/lib/prop-calculator/advisor';
 
 import type { AccountAlert } from './AccountAlert';
 import type { MonitoredAccount } from './AlertContext';
-
 import { AlertKind } from './AlertKind';
 import { AccountAlertRule } from './AlertRule';
 import { AlertSeverity } from './AlertSeverity';

@@ -1,5 +1,3 @@
-import type { Plan } from '~/lib/prop-calculator';
-
 import {
     type AccountStage,
     type SnapshotEntryAccount,
@@ -8,6 +6,7 @@ import {
     SnapshotField,
     splitSnapshotEntryIssues,
 } from '~/lib/prop-accounts';
+import type { Plan } from '~/lib/prop-calculator';
 import {
     SnapshotInputField,
     type SnapshotPlausibilityIssue,

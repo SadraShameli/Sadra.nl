@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react';
-
 import {
     type ColumnDef,
     columnFacetingFeature,
@@ -33,6 +31,7 @@ import {
     type Table,
     tableFeatures,
 } from '@tanstack/react-table';
+import type { ReactNode } from 'react';
 
 export const DataTableFilterFunction = {
     ArrIncludes: 'arrIncludes',

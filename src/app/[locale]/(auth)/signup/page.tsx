@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-
 import { Suspense } from 'react';
 
 import { configuredOAuthProviders } from '~/app/[locale]/(auth)/_components/configuredOAuthProviders';

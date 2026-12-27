@@ -1,4 +1,5 @@
 import { MessageChannel } from 'node:worker_threads';
+
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {

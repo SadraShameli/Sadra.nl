@@ -1,10 +1,9 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 import { SectionError, SectionErrorScope } from '~/components/SectionError';
-
-import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 const report = vi.fn();
 const PAGE_FAILURE = new Error('The resume query failed.');

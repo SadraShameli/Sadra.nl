@@ -1,9 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
 
-import type { ExternalUrl } from '~/lib/site/content';
-
 import { BlockableLink } from '~/components/NavigationBlocker';
 import { displayUrl } from '~/lib/displayUrl';
+import type { ExternalUrl } from '~/lib/site/content';
 import { cn } from '~/lib/utilities';
 
 export function ProjectSiteLink({

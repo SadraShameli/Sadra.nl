@@ -1,6 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { moduleGraphFrom } from '~tests/unit/importSpecifiers';
 
 import { englishMessages } from '~/lib/i18n/messages/en';
 import { dollars, FundedDpModelGapKind } from '~/lib/prop-calculator';
@@ -18,9 +21,6 @@ import {
     fundedDpModelGapClause,
     isFundedDpModelGap,
 } from '~/lib/prop-calculator/advisor/DpAdviceText';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { moduleGraphFrom } from '~tests/unit/importSpecifiers';
 
 const DP_GATE_FAILURE_TEXT =
     englishMessages.propEngine.advisor.dpAdvice.gateFailure;

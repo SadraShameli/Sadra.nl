@@ -1,12 +1,11 @@
 import 'server-only';
 
 import type { RawTransaction } from '~/lib/accounting/core/types';
+import { PlaneCsvParser } from '~/lib/accounting/providers/plane/csv-parser';
 import type {
     FileSource,
     FileSourceContext,
 } from '~/lib/accounting/sources/source';
-
-import { PlaneCsvParser } from '~/lib/accounting/providers/plane/csv-parser';
 import {
     SourceAuthority,
     SourceRegistry,

@@ -1,6 +1,5 @@
-import type { Booking } from '~/lib/accounting/core/types';
-
 import { Eur } from '~/lib/accounting/core/money';
+import type { Booking } from '~/lib/accounting/core/types';
 
 export interface BookingTotals {
     readonly inEur: number;

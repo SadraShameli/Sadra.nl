@@ -1,10 +1,11 @@
 import type { TiptapEditorHTMLElement } from '@tiptap/core';
-
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { pickOption } from '~tests/unit/app/prop-calculator/accounts/pickOption';
+import { labelledSelect } from '~tests/unit/app/prop-calculator/labelledControl';
 
 import { CvEditorFields } from '~/app/[locale]/(dashboard)/profile/resume/_components/cvEditor/CvEditorFields';
 import { EMPTY_CV_ENTRY } from '~/app/[locale]/(dashboard)/profile/resume/_components/cvEditor/cvPaths';
@@ -21,9 +22,6 @@ import {
     RichTextMarkType,
     RichTextNodeType,
 } from '~/lib/schemas/richText';
-
-import { pickOption } from '~tests/unit/app/prop-calculator/accounts/pickOption';
-import { labelledSelect } from '~tests/unit/app/prop-calculator/labelledControl';
 
 vi.mock('sonner', () => ({ toast: vi.fn() }));
 

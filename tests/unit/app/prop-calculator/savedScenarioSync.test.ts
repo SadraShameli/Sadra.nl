@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-
-import type { SavedScenarioRecord } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/urlState';
-import type { KeyValueStorage } from '~/lib/browserStorage';
+import { englishOf } from '~tests/stubs/engineText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import {
     accountScenarioRecords,
@@ -24,6 +23,8 @@ import {
     type StoredScenario,
     validateAccountScenario,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/savedScenarioSync';
+import type { SavedScenarioRecord } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/urlState';
+import type { KeyValueStorage } from '~/lib/browserStorage';
 import { PROP_QUOTA_LIMITS } from '~/lib/prop-accounts/server';
 import {
     MAX_SAVED_SCENARIOS,
@@ -35,9 +36,6 @@ import {
     MAX_SCENARIO_NAME_LENGTH,
     MAX_SCENARIO_QUERY_LENGTH,
 } from '~/lib/schemas/propAccounts';
-
-import { englishOf } from '~tests/stubs/engineText';
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', () => ({ db: {} }));

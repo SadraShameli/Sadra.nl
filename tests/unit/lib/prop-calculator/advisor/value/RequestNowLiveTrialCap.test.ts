@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     buildEnginePolicy,
@@ -27,8 +28,6 @@ import {
     liveTransferNoteText,
     liveTransferValueAfterPayout,
 } from '~/lib/prop-calculator/simulator';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const HAZARD = 0.3;
 

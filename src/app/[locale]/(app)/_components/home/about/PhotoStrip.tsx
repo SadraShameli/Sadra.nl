@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { type CSSProperties, type ReactNode, useRef } from 'react';
 
 import type { GalleryPhoto } from '~/lib/site/homepageContent';
-
 import { cn } from '~/lib/utilities';
 
 import { usePhotoStrip } from './usePhotoStrip';

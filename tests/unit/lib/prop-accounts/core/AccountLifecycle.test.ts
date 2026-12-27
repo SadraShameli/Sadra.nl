@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import {
     AccountEventKind,
@@ -14,9 +16,6 @@ import {
     validateStageForPlan,
 } from '~/lib/prop-accounts';
 import { ALL_FIRMS, type Plan } from '~/lib/prop-calculator';
-
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
-import { EM_DASH } from '~tests/unit/proseDashes';
 
 const PLANS: readonly Plan[] = ALL_FIRMS.flatMap((firm) => firm.plans);
 

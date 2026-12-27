@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 import { ALL_FIRMS } from '~/lib/prop-calculator';
 import {
@@ -43,8 +44,6 @@ import { FundedNext } from '~/lib/prop-calculator/firms/fundednext/FundedNext';
 import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
 import { TopStep } from '~/lib/prop-calculator/firms/topstep/TopStep';
 import { simulate } from '~/lib/prop-calculator/simulator';
-
-import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 function bigLockedToyPlan(): Plan {
     return rapidEodPlan().withOverrides({

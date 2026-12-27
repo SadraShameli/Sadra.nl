@@ -3,14 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 
-import type { ContactInput } from '~/lib/schemas/contact';
-
 import { ObjectCard, ObjectCardSize } from '~/components/ObjectCard';
 import { Letter, LetterState } from '~/components/objects';
 import { Button } from '~/components/ui/button';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useText } from '~/lib/i18n/useText';
 import { lazyResolver } from '~/lib/lazyResolver';
+import type { ContactInput } from '~/lib/schemas/contact';
 
 import { ContactForm } from './ContactForm';
 import { useSendMessage } from './useSendMessage';

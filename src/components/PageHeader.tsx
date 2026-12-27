@@ -1,7 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 
 import type { AppRoute } from '~/lib/i18n/AppRoute';
-
 import { cn } from '~/lib/utilities';
 
 import { BackLink } from './BackLink';
@@ -45,7 +44,7 @@ export function PageHeader({
                 'mb-6 grid min-w-0 grid-cols-1 md:grid-cols-[minmax(0,1fr)_fit-content(60%)] md:gap-x-6',
                 'md:[grid-template-areas:"back_back"_"title_actions"_"lead_lead"_"meta_meta"_"tabs_tabs"]',
                 areActionsBesideTitle &&
-                    'max-md:[&>:not(h1,[data-slot=page-actions])]:col-span-2 max-md:grid-cols-[minmax(min-content,1fr)_fit-content(60%)] max-md:gap-x-4',
+                    'max-md:grid-cols-[minmax(min-content,1fr)_fit-content(60%)] max-md:gap-x-4 max-md:[&>:not(h1,[data-slot=page-actions])]:col-span-2',
                 className,
             )}
         >
@@ -76,7 +75,7 @@ export function PageHeader({
                     className={cn(
                         'flex flex-wrap items-center gap-2 empty:hidden md:justify-end md:self-start md:[grid-area:actions]',
                         areActionsBesideTitle
-                            ? 'max-md:-my-1 min-w-0 justify-end max-md:col-start-2 max-md:row-start-1 *:min-w-0 *:shrink'
+                            ? 'min-w-0 justify-end *:min-w-0 *:shrink max-md:col-start-2 max-md:row-start-1 max-md:-my-1'
                             : 'mt-3 md:mt-0',
                     )}
                     data-slot="page-actions"

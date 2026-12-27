@@ -1,6 +1,6 @@
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
-
-import type { Rng } from '~/lib/prop-calculator/rng';
+import { inEnglish } from '~tests/stubs/engineText';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 import {
     ContractLimitKind,
@@ -35,6 +35,7 @@ import {
     buildTptLivePlan,
 } from '~/lib/prop-calculator/firms/tpt/TptLive';
 import { buildTradeifyLivePlan } from '~/lib/prop-calculator/firms/tradeify/TradeifyLive';
+import type { Rng } from '~/lib/prop-calculator/rng';
 import {
     type LiveDayRunOptions,
     type LiveSimInputs,
@@ -44,9 +45,6 @@ import {
     SIM_INPUTS_REFUSAL_PREFIX,
     simulateLiveAccount,
 } from '~/lib/prop-calculator/simulator';
-
-import { inEnglish } from '~tests/stubs/engineText';
-import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 const alwaysLoses: Rng = () => 0.999;
 const alwaysWins: Rng = () => 0;

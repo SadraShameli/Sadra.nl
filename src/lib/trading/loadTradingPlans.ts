@@ -2,7 +2,6 @@ import { desc, eq } from 'drizzle-orm';
 import 'server-only';
 
 import type { TradingPlanRow } from '~/lib/schemas/tradingRows';
-
 import { readStoredPlan } from '~/lib/trading/readStoredRecords';
 import { db, tradingPlans } from '~/server/db';
 

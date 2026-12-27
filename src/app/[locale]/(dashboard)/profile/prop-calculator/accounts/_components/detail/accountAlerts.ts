@@ -1,8 +1,5 @@
 import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import type { OverviewText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/OverviewText';
-import type { AccountsText } from '~/lib/prop-accounts/core';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import {
     accountStatesFromLoad,
     alertExtrasOf,
@@ -12,8 +9,8 @@ import {
     type OverviewAlerts,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import {
-    portfolioLoad,
     type PortfolioLoad,
+    portfolioLoad,
     type PortfolioQueries,
     PortfolioSource,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
@@ -23,6 +20,8 @@ import {
     AlertSubjectKind,
     NO_ACCOUNT_STATES,
 } from '~/lib/prop-accounts';
+import type { AccountsText } from '~/lib/prop-accounts/core';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 interface AccountAlertInputs {
     readonly accountId: string;

@@ -2,20 +2,18 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { DashboardUser } from '~/app/[locale]/(dashboard)/_components/DashboardUser';
+import { withPageMessages } from '~tests/stubs/withMessages';
 
 import { DashboardFrame } from '~/app/[locale]/(dashboard)/_components/DashboardFrame';
 import { DashboardNavigation } from '~/app/[locale]/(dashboard)/_components/DashboardNavigation';
 import { DashboardTopbar } from '~/app/[locale]/(dashboard)/_components/DashboardTopbar';
+import type { DashboardUser } from '~/app/[locale]/(dashboard)/_components/DashboardUser';
 import { publishCrumb } from '~/app/[locale]/(dashboard)/_components/pageCrumbStore';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { coverPage, uncoverPage } from '~/lib/auth/pageCover';
 import { ROLE } from '~/lib/auth/roles';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
-
-import { withPageMessages } from '~tests/stubs/withMessages';
 
 const ROOT_USER: DashboardUser = {
     email: 'ada@example.test',

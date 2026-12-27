@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     FirmId,
@@ -7,8 +8,6 @@ import {
     TopStepVariant,
 } from '~/lib/prop-calculator/core';
 import { TopStep } from '~/lib/prop-calculator/firms/topstep/TopStep';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const topstep = new TopStep();
 

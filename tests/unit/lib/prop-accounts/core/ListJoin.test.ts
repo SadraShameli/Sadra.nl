@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 import { joinWithAnd } from '~/lib/prop-accounts/core';
-
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 const ROOT = path.resolve(import.meta.dirname, '../../../../..');
 

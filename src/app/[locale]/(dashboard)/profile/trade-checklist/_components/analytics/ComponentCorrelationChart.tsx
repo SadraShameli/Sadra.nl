@@ -3,8 +3,6 @@
 import { ChartColumn } from 'lucide-react';
 import { useMemo } from 'react';
 
-import type { WeightCategory } from '~/lib/trading/types';
-
 import { ChartSkeleton } from '~/components/ChartSkeleton';
 import { useIsPagePending } from '~/components/PendingPage';
 import { ChartEmpty } from '~/components/ui/chart/chart-empty';
@@ -15,6 +13,7 @@ import {
     type LightAssessment,
 } from '~/lib/trading/analytics';
 import { weightCategories } from '~/lib/trading/defaults';
+import type { WeightCategory } from '~/lib/trading/types';
 
 import { OutcomeChart } from './OutcomeChart';
 import { OutcomeMeasure } from './OutcomeMeasure';

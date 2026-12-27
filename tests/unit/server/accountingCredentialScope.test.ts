@@ -6,7 +6,6 @@ import { accountingRouter } from '~/server/api/routers/accounting';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
 import type { IssuedQuery } from './fakeDatabase';
-
 import { assertUserScopedWhere } from './fakeDatabase';
 
 const ROOT_ID = 'root-1';

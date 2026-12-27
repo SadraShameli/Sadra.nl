@@ -16,14 +16,12 @@ import {
     useState,
 } from 'react';
 
-import type { AppHref, AppRoute } from '~/lib/i18n/AppRoute';
-
 import { isPageCovered } from '~/lib/auth/pageCover';
+import type { AppHref, AppRoute } from '~/lib/i18n/AppRoute';
 import { Link, type LinkProperties, useRouter } from '~/lib/i18n/navigation';
 import { parseSameOriginRoute } from '~/lib/site/routes';
 
 import type { LeaveDialogProperties } from './LeaveDialog';
-
 import { targetOf } from './pageLeave';
 import { discardShownVisit } from './pageVisit';
 

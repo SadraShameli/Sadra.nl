@@ -9,8 +9,8 @@ import {
     type Mock,
     vi,
 } from 'vitest';
-
-import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import {
     AppliedEvalLadderNotice,
@@ -22,6 +22,7 @@ import {
     describeAppliedEvalLadder,
     describeNonDefaultRungSizing,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/inputsSummaryRows';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import {
     type DayPolicy,
     DayStopRuleKind,
@@ -29,9 +30,6 @@ import {
     PolicySizing,
     RungSizing,
 } from '~/lib/prop-calculator';
-
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
-import { EM_DASH } from '~tests/unit/proseDashes';
 
 interface NoticeHarness {
     setEvalDayPolicy: Mock<(policy: DayPolicy | null) => void>;

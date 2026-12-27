@@ -1,8 +1,7 @@
 import { defineCommand } from 'citty';
 
 import { ui } from '~/cli/base/ui';
-import { ENGINE_TEXT } from '~/cli/commands/prop/engineText';
-import { failureText } from '~/cli/commands/prop/engineText';
+import { ENGINE_TEXT, failureText } from '~/cli/commands/prop/engineText';
 import {
     readReplayRun,
     readTradeStreams,

@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { render, unmountAll } from '~tests/unit/app/auth/authScreen';
 
 import {
     DashboardAccountMenu,
@@ -6,8 +7,6 @@ import {
 } from '~/app/[locale]/(dashboard)/_components/DashboardAccountMenu';
 import { SidebarProvider } from '~/components/ui/sidebar';
 import { ROLE } from '~/lib/auth/roles';
-
-import { render, unmountAll } from '~tests/unit/app/auth/authScreen';
 
 vi.mock('~/lib/auth/useSignOut', () => ({
     useSignOut: () => ({

@@ -1,11 +1,16 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type * as ContractsSizingModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/contractsSizingModel';
-import type * as UseAccountAdviceModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/useAccountAdvice';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
+import {
+    dialogTitled,
+    findDialogTitled,
+} from '~tests/unit/components/formDialog';
+import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
 
 import { AdvisorRequestOutcomeKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/advisorWorkerMessages';
+import type * as ContractsSizingModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/contractsSizingModel';
+import type * as UseAccountAdviceModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/useAccountAdvice';
 import {
     AccountEventKind,
     AccountReadIssueKind,
@@ -30,9 +35,6 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import * as advisorValue from '~/lib/prop-calculator/advisor/value';
 
-import { dialogTitled, findDialogTitled } from '~tests/unit/components/formDialog';
-import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
-import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 import { acceptButton, acceptRisk, findPanel, panelOf } from './advicePanels';
 
 const USER_ID = 'user-a';
@@ -113,10 +115,7 @@ const harness = vi.hoisted(() => {
     };
 });
 
-vi.mock(
-    '~/components/PendingPage',
-    () => import('~tests/stubs/pendingPage'),
-);
+vi.mock('~/components/PendingPage', () => import('~tests/stubs/pendingPage'));
 
 vi.mock('sonner', () => ({
     toast: { error: vi.fn(), success: vi.fn() },

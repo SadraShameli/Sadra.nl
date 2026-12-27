@@ -48,9 +48,7 @@ export function LeavingPage() {
         };
     }, [isLeaving]);
 
-    return (
-        <LoadingStatus isWaiting={isLeaving}>{t('loading')}</LoadingStatus>
-    );
+    return <LoadingStatus isWaiting={isLeaving}>{t('loading')}</LoadingStatus>;
 }
 
 function isOnTheWay(): boolean {

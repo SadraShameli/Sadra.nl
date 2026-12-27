@@ -90,10 +90,8 @@ import {
 import { routes } from '~/lib/site/routes';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
-import type { AccountDetailText } from './AccountDetailText';
-import type { SnapshotPlausibilityContext } from './snapshotPlausibilityIssues';
-
 import { AccountActionsMenu } from './AccountActionsMenu';
+import type { AccountDetailText } from './AccountDetailText';
 import {
     ACCOUNT_LIST_INPUT,
     accountFirmLabel,
@@ -141,8 +139,8 @@ import {
     parseSnapshotForm,
     parseTagsText,
     type SnapshotDraft,
-    snapshotDraftWarnings,
     type SnapshotDraftWarnings,
+    snapshotDraftWarnings,
     type SnapshotFieldIssue,
     type SnapshotFormResult,
     SnapshotFormResultKind,
@@ -150,6 +148,7 @@ import {
     validateSnapshotDraft,
 } from './snapshotFieldRules';
 import { SnapshotFields } from './SnapshotFields';
+import type { SnapshotPlausibilityContext } from './snapshotPlausibilityIssues';
 import {
     StoredFormValues,
     StoredSelectValue,

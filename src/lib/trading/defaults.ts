@@ -6,7 +6,6 @@ import type {
     TradingPlanConfig,
     WeightCategory,
 } from './types';
-
 import {
     DOL_CONFLUENCE_KEYS,
     DOL_TYPE_VALUES,

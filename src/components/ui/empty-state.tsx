@@ -1,7 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
-import type * as React from 'react';
-
 import { useTranslations } from 'next-intl';
+import type * as React from 'react';
 
 import { Card, CardContent } from '~/components/ui/card';
 import {

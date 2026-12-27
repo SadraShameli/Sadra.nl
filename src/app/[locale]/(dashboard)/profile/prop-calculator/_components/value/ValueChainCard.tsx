@@ -1,7 +1,5 @@
 'use client';
 
-import type { UncertainValue } from '~/lib/prop-calculator/stats';
-
 import { isAwaitingToolsResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/BankrollRunStatus';
 import { useToolsRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/useToolsRequest';
 import {
@@ -22,6 +20,7 @@ import {
     VALUE_CHAIN_STEP_ORDER,
     ValueChainStepKind,
 } from '~/lib/prop-calculator/advisor/value';
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
 import { stableJson } from '~/lib/stableJson';
 
 import { ValueBlock } from './ValueBlock';

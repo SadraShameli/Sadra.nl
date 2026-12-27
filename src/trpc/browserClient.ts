@@ -9,14 +9,13 @@ import {
 } from '@trpc/client';
 import SuperJSON from 'superjson';
 
-import type { AppRouter } from '~/server/api/root';
-
 import { isAbortError } from '~/lib/abort';
 import { namePageOwner } from '~/lib/auth/pageOwner';
 import { documentLocale } from '~/lib/i18n/documentLocale';
 import { LOCALE_HEADER } from '~/lib/i18n/localeHeader';
 import { apiRoutes } from '~/lib/site/routes';
 import { getPublicSiteOrigin } from '~/lib/site/url';
+import type { AppRouter } from '~/server/api/root';
 
 import { refusedLoginLink } from './refusedLoginLink';
 import { unreachableLink } from './unreachableLink';

@@ -1,18 +1,17 @@
-import type { Booking } from '~/lib/accounting/core/types';
-import type { CreateMutationRequestPayload } from '~/lib/accounting/providers/eboekhouden/schemas';
-
 import {
     bookingDescription,
     shortBookingDescription,
     shortPaymentReference,
 } from '~/lib/accounting/core/BookingReference';
 import { isRefundBooking } from '~/lib/accounting/core/isRefundBooking';
+import type { Booking } from '~/lib/accounting/core/types';
 import {
     InExVat,
     MutationType,
     parseVatCode,
     requiresExcludingVat,
 } from '~/lib/accounting/providers/eboekhouden/enums';
+import type { CreateMutationRequestPayload } from '~/lib/accounting/providers/eboekhouden/schemas';
 
 export function bookingToMutationPayload(
     booking: Booking,

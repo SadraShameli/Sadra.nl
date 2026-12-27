@@ -1,8 +1,6 @@
 import { defineCommand } from 'citty';
 import { eq } from 'drizzle-orm';
 
-import type { LedgerResponse } from '~/lib/accounting/providers/eboekhouden/schemas';
-
 import { startSpinner } from '~/cli/base/spinner';
 import { ui } from '~/cli/base/ui';
 import { EboekhoudenCredentialResolver } from '~/cli/commands/accounting/EboekhoudenCredentialResolver';
@@ -15,6 +13,7 @@ import {
     LedgersResource,
     MutationsResource,
 } from '~/lib/accounting/providers/eboekhouden/resources';
+import type { LedgerResponse } from '~/lib/accounting/providers/eboekhouden/schemas';
 import { loadRuleSet } from '~/lib/accounting/rules/load';
 import { accountingBankAccount, db, endDb } from '~/server/db';
 

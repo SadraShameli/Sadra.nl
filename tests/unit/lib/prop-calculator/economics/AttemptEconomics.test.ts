@@ -1,9 +1,11 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { payoutCapToyPlan } from '~tests/unit/lib/prop-calculator/simulator/toyPlans';
 
 import {
     ApexVariant,
-    dollars,
     type Dollars,
+    dollars,
     FirmId,
     fraction,
     type Fraction0to1,
@@ -26,9 +28,6 @@ import {
 } from '~/lib/prop-calculator/economics';
 import { findFirm } from '~/lib/prop-calculator/firms';
 import { type SimOutputs, simulate } from '~/lib/prop-calculator/simulator';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { payoutCapToyPlan } from '~tests/unit/lib/prop-calculator/simulator/toyPlans';
 
 const videoFiftyK = {
     attemptCost: dollars(100),

@@ -1,5 +1,4 @@
 import type { AccountState } from './AccountState';
-
 import { BUCKET_EPSILON } from './constants';
 import { type PeakTierBasis, TierBasis } from './TierBasis';
 

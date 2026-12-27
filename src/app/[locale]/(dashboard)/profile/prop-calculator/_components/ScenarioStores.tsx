@@ -40,7 +40,6 @@ import { cn } from '~/lib/utilities';
 import { useTRPC } from '~/trpc/react';
 
 import type { ScenarioImportOutcome } from './savedScenarioSync';
-
 import {
     type AccountScenarioRecord,
     accountScenarioRecords,
@@ -578,7 +577,11 @@ function ScenarioStoreLoading() {
     );
 }
 
-export function ScenarioStores({ onLoad, query, tool }: ScenarioStoreProperties) {
+export function ScenarioStores({
+    onLoad,
+    query,
+    tool,
+}: ScenarioStoreProperties) {
     const t = useTranslations('propTools.savedScenarios');
     const session = useSession();
     const userId = session.data?.user.id ?? null;

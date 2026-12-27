@@ -1,7 +1,3 @@
-import type { LiveAccountState } from '~/lib/prop-calculator/core/LiveAccountState';
-import type { LivePlan } from '~/lib/prop-calculator/core/LivePlan';
-import type { PositionSizingConfig } from '~/lib/prop-calculator/core/PositionSizing';
-
 import { didCalendarWeekCloseForInactivity } from '~/lib/prop-calculator/core';
 import {
     type AccountState,
@@ -9,12 +5,15 @@ import {
 } from '~/lib/prop-calculator/core/AccountState';
 import { TRADING_DAYS_PER_YEAR } from '~/lib/prop-calculator/core/constants';
 import {
-    dollars,
     type Dollars,
+    dollars,
     fraction,
     type Fraction0to1,
 } from '~/lib/prop-calculator/core/lib/units';
+import type { LiveAccountState } from '~/lib/prop-calculator/core/LiveAccountState';
+import type { LivePlan } from '~/lib/prop-calculator/core/LivePlan';
 import { effectivePayoutRequest } from '~/lib/prop-calculator/core/PayoutRequestPolicy';
+import type { PositionSizingConfig } from '~/lib/prop-calculator/core/PositionSizing';
 import { resolveLiveRiskAt } from '~/lib/prop-calculator/core/TradeRiskResolution';
 import { mulberry32, type Rng } from '~/lib/prop-calculator/rng';
 import {
@@ -25,6 +24,8 @@ import {
     type UncertainValue,
 } from '~/lib/prop-calculator/stats';
 
+import { requirePositionSizing } from './dayPolicyValidation';
+import { SIM_DEFAULTS } from './SimDefaults';
 import type {
     LiveDayRunOptions,
     LiveEstimates,
@@ -33,9 +34,6 @@ import type {
     LiveTransferContinuation,
     LiveTransferOneOffCash,
 } from './types';
-
-import { requirePositionSizing } from './dayPolicyValidation';
-import { SIM_DEFAULTS } from './SimDefaults';
 import { assertPositiveSafeInteger } from './validation';
 
 export interface LiveTransferCash {

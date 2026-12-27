@@ -7,13 +7,6 @@ import { useTransition } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
 
-import type {
-    ConfluenceKey,
-    TimeWindow,
-    TradingPlanConfig,
-    TradingPlanRow,
-} from '~/lib/trading/types';
-
 import { ProfileFormFooter } from '~/app/[locale]/(dashboard)/profile/_components/ProfileFormFooter';
 import { DefaultedPlanNotice } from '~/components/DefaultedPlanNotice';
 import { FormNumberField, FormTextField } from '~/components/FormFields';
@@ -50,6 +43,12 @@ import {
     weightCategories,
 } from '~/lib/trading/defaults';
 import { liquidityHint, liquidityLabel } from '~/lib/trading/labels';
+import type {
+    ConfluenceKey,
+    TimeWindow,
+    TradingPlanConfig,
+    TradingPlanRow,
+} from '~/lib/trading/types';
 import { cn } from '~/lib/utilities';
 
 export function PlanEditor({ plan }: { plan: TradingPlanRow }) {

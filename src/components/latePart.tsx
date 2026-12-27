@@ -52,9 +52,8 @@ function missingPartOf<Properties extends object>(
     load: LoadPart<Properties>,
 ): ComponentType<Properties> {
     return function MissingPart(properties: Properties) {
-        const [attempt, setAttempt] = useState<null | Promise<
-            ComponentType<Properties> | null
-        >>(null);
+        const [attempt, setAttempt] =
+            useState<null | Promise<ComponentType<Properties> | null>>(null);
         const { ask } = useAskBeforeLeavingSite();
         const Part = attempt === null ? null : use(attempt);
         if (Part !== null) return <Part {...properties} />;

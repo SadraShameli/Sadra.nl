@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-
-import type { FundedCandidateLabel } from '~/lib/prop-calculator/optimize';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { flatLabel, percentLabel } from '~tests/stubs/fundedCandidateLabels';
 
 import {
     type AccountState,
@@ -38,12 +38,7 @@ import {
     type ReconstructedFundedOrEvalAccount,
     runEngineOptimum,
 } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import {
-    flatLabel,
-    percentLabel,
-} from '~tests/stubs/fundedCandidateLabels';
+import type { FundedCandidateLabel } from '~/lib/prop-calculator/optimize';
 
 const VERIFIED_QUOTE = 'a synthetic verified conduct quote';
 

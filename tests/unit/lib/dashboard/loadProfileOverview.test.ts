@@ -1,16 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    assertUserScopedWhere,
+    type FakeRow,
+    type IssuedQuery,
+} from '~tests/unit/server/fakeDatabase';
 
 import { loadProfileOverview } from '~/lib/dashboard/loadProfileOverview';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 import { PREP_CHECK_KEYS } from '~/lib/trading/types';
-
-import {
-    assertUserScopedWhere,
-    type FakeRow,
-    type IssuedQuery,
-} from '~tests/unit/server/fakeDatabase';
 
 const ENGLISH = {
     accounts: textIn(Locale.English, 'propAccounts'),
@@ -27,7 +26,8 @@ const fake = vi.hoisted(() => ({
 }));
 
 vi.mock('~/server/db', async () => {
-    const { createFakeDatabase } = await import('~tests/unit/server/fakeDatabase');
+    const { createFakeDatabase } =
+        await import('~tests/unit/server/fakeDatabase');
     const lifting = await import('~/server/db/schemas/lifting');
     const prop = await import('~/server/db/schemas/prop');
     const trading = await import('~/server/db/schemas/trading');

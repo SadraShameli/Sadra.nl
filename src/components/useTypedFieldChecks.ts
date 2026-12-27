@@ -1,11 +1,10 @@
+import { type RefObject, type SyntheticEvent, useEffect, useRef } from 'react';
 import type {
     FieldPath,
     FieldPathValue,
     FieldValues,
     UseFormReturn,
 } from 'react-hook-form';
-
-import { type RefObject, type SyntheticEvent, useEffect, useRef } from 'react';
 
 interface TypedFieldChecks {
     readonly onBlur: (event: SyntheticEvent<HTMLFormElement>) => void;

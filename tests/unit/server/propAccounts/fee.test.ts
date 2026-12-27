@@ -1,12 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-
-import { FeeKind } from '~/lib/prop-accounts';
-
 import {
     assertUserScopedWhere,
     insertedColumnValues,
     readTable,
 } from '~tests/unit/server/fakeDatabase';
+
+import { FeeKind } from '~/lib/prop-accounts';
+
 import {
     callerFor,
     defined,

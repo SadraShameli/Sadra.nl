@@ -1,8 +1,12 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { describe, expect, expectTypeOf, it } from 'vitest';
 
-import type { Rng } from '~/lib/prop-calculator/rng';
+import { describe, expect, expectTypeOf, it } from 'vitest';
+import {
+    dayRunOptionsFor,
+    freshFundedCycle,
+} from '~tests/unit/lib/prop-calculator/dayRunOptions';
+import { withoutPayoutStructure } from '~tests/unit/lib/prop-calculator/withoutPayoutStructure';
 
 import {
     type AccountState,
@@ -43,6 +47,7 @@ import {
 } from '~/lib/prop-calculator/core';
 import { computeFundedStateValue } from '~/lib/prop-calculator/core/FundedStateValue';
 import { findFirm } from '~/lib/prop-calculator/firms';
+import type { Rng } from '~/lib/prop-calculator/rng';
 import {
     LossStreak,
     newPhaseStats,
@@ -51,10 +56,6 @@ import {
     type SimInputs,
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
-
-import { freshFundedCycle } from '~tests/unit/lib/prop-calculator/dayRunOptions';
-import { dayRunOptionsFor } from '~tests/unit/lib/prop-calculator/dayRunOptions';
-import { withoutPayoutStructure } from '~tests/unit/lib/prop-calculator/withoutPayoutStructure';
 
 function freshStats(startingBalance: number) {
     const totals = new TradeTotals();

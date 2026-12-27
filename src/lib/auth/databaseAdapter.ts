@@ -1,5 +1,4 @@
 import type { BetterAuthOptions } from 'better-auth';
-
 import { type DB, drizzleAdapter } from 'better-auth/adapters/drizzle';
 
 import { withSessionReadRetry } from '~/lib/auth/sessionRead';

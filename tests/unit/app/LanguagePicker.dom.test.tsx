@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import { LanguagePicker } from '~/app/[locale]/(app)/_components/LanguagePicker';
 import {
@@ -9,7 +10,6 @@ import {
 } from '~/components/NavigationBlocker';
 import { Locale } from '~/lib/i18n/Locale';
 
-import { withMessages } from '~tests/stubs/withMessages';
 import { stubLocationAssign } from './stubLocationAssign';
 
 vi.mock('next/navigation', async (original) => ({

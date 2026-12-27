@@ -1,7 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
-import type { DeviceRow } from '~/lib/schemas/sensorRows';
-
 import {
     finestGranularityForRange,
     type Granularity,
@@ -12,6 +10,7 @@ import {
     READINGS_SERIES_MAX_SPAN_MS,
     readingsQueryProperties,
 } from '~/lib/schemas/sensor';
+import type { DeviceRow } from '~/lib/schemas/sensorRows';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const TO = new Date('2026-09-25T00:00:00Z');

@@ -20,9 +20,8 @@ import {
     type PropDpAdviceRow,
 } from '~/server/db/schemas/prop';
 
-import type { PropDatabase } from './PropAccountRepo';
-
 import { PROP_QUOTA_LIMITS } from './PropAccountQuotas';
+import type { PropDatabase } from './PropAccountRepo';
 
 export const MAX_DP_ADVICE_ROWS_PER_ACCOUNT = 200;
 

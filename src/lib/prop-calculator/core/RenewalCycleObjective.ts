@@ -1,5 +1,3 @@
-import type { Plan } from './Plan';
-
 import { TRADING_DAYS_PER_MONTH } from './constants';
 import {
     type CouponDiscounts,
@@ -7,6 +5,7 @@ import {
     RetryKind,
     retryPath,
 } from './FeeSchedule';
+import type { Plan } from './Plan';
 
 export interface RenewalCycleObjectiveInit {
     copyAccounts?: number;

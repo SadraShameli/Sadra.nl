@@ -37,9 +37,6 @@ import {
 import { routes } from '~/lib/site/routes';
 import { useTRPC } from '~/trpc/react';
 
-import type { OverviewText } from './OverviewText';
-import type { OverviewAlerts, OverviewSectionGap } from './portfolioAlerts';
-
 import { AlertsCenter } from './AlertsCenter';
 import { AttemptEconomicsCard } from './AttemptEconomicsCard';
 import { AttemptThroughputCard } from './AttemptThroughputCard';
@@ -90,9 +87,11 @@ import {
     overviewTabSections,
     pendingTabSections,
 } from './overviewSections';
+import type { OverviewText } from './OverviewText';
 import { PayoutSizesCard } from './PayoutSizesCard';
 import { PayoutTimingCard } from './PayoutTimingCard';
 import { PooledCapCard } from './PooledCapCard';
+import type { OverviewAlerts, OverviewSectionGap } from './portfolioAlerts';
 import {
     OverviewSectionStatus,
     type PortfolioLoad,

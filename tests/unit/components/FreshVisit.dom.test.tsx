@@ -1,9 +1,5 @@
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { FreshVisit, useEndVisit } from '~/components/FreshVisit';
-import { discardShownVisit } from '~/components/pageVisit';
-
 import {
     clickButton,
     inputNamed,
@@ -14,6 +10,9 @@ import {
     type LeavablePage,
     openLeavablePage,
 } from '~tests/unit/components/leavablePage';
+
+import { FreshVisit, useEndVisit } from '~/components/FreshVisit';
+import { discardShownVisit } from '~/components/pageVisit';
 
 const visit = vi.hoisted(() => ({ id: 'first' }));
 

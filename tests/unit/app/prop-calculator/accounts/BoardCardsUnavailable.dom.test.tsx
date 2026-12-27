@@ -2,12 +2,11 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { ExposureCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/ExposureCard';
 import type {
     ExposureCardModel,
     ReadinessBoardCardModel,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
-
-import { ExposureCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/ExposureCard';
 import { ReadinessBoardCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/ReadinessBoardCard';
 
 type UnavailableRow = ExposureCardModel['unavailable'][number];

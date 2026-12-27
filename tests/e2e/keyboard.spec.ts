@@ -143,7 +143,5 @@ test('the phone menu takes the keyboard in and gives it back', async ({
     await expect(menu.locator(':focus')).toHaveCount(1);
     await page.keyboard.press('Escape');
     await expect(menu).toHaveCount(0);
-    await expect(
-        page.getByRole('button', { name: 'Open menu' }),
-    ).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
 });

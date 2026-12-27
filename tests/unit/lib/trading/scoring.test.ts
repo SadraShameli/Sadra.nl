@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Answers } from '~/lib/trading/types';
-
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { readAssessmentText } from '~/lib/trading/AssessmentText';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 import { findCurrentWindow, scoreAssessment } from '~/lib/trading/scoring';
+import type { Answers } from '~/lib/trading/types';
 
 const cleanMental: Answers['mental'] = {
     boredomHunt: false,

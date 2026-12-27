@@ -1,5 +1,3 @@
-import type { Plan } from '~/lib/prop-calculator/core/Plan';
-
 import {
     activationFee,
     type CouponDiscounts,
@@ -12,8 +10,13 @@ import {
     subscriptionFee,
 } from '~/lib/prop-calculator/core/FeeSchedule';
 import { restoreFundedCycleTracker } from '~/lib/prop-calculator/core/FundedPayoutCycle';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
 
+import { runEvalWithRetries } from './evalPhase';
+import { runFundedFromState, runFundedHorizon } from './fundedPhase';
+import { NO_LIVE_TRANSFER_CASH } from './livePhase';
+import { LossStreak, newPhaseStats, TradeTotals } from './PhaseStats';
 import type {
     EvalAttemptResult,
     FinishTrialArguments,
@@ -22,11 +25,6 @@ import type {
     TrialOutcome,
     TrialResult,
 } from './types';
-
-import { runEvalWithRetries } from './evalPhase';
-import { runFundedFromState, runFundedHorizon } from './fundedPhase';
-import { NO_LIVE_TRANSFER_CASH } from './livePhase';
-import { LossStreak, newPhaseStats, TradeTotals } from './PhaseStats';
 
 export function hasPassedEval(outcome: TrialOutcome): boolean {
     return outcome === 'pass-clean' || outcome === 'bust-funded';

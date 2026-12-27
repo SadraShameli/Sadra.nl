@@ -1,8 +1,7 @@
-import type { ReconstructedFundedOrEvalAccount } from '~/lib/prop-calculator/advisor/ReconstructedAccount';
-import type { SimStart } from '~/lib/prop-calculator/simulator';
-
 import { fundedCycleSeedFromTracker } from '~/lib/prop-calculator/advisor/FundedCycleSeedFromTracker';
+import type { ReconstructedFundedOrEvalAccount } from '~/lib/prop-calculator/advisor/ReconstructedAccount';
 import { type Plan, TradingPhase } from '~/lib/prop-calculator/core';
+import type { SimStart } from '~/lib/prop-calculator/simulator';
 
 export function startStateOf(
     plan: Plan,

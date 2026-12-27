@@ -18,7 +18,6 @@ import {
 } from '~/lib/prop-calculator';
 
 import type { PlanGroup, PortfolioLedger } from './PortfolioLedger';
-
 import { paidPayoutsOnOrBefore } from './SpendAndPayouts';
 
 export enum LiveProximityCountStatus {

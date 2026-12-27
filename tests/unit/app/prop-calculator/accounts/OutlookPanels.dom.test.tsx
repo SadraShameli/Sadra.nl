@@ -1,6 +1,11 @@
 import { act, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
+import {
+    clickColumnHeader,
+    columnTexts,
+} from '~tests/unit/app/prop-calculator/tableSorting';
 
 import {
     type EvSwingRowView,
@@ -17,9 +22,6 @@ import {
     RetireViewKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/fromStateDetail';
 import { KeepOrStartAgain } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/ValueOutlook';
-
-import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
-import { clickColumnHeader, columnTexts } from '~tests/unit/app/prop-calculator/tableSorting';
 
 const TREE: OneStepTreeView = {
     continuation: { standardError: 12, value: 980 },

@@ -3,11 +3,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
-import type { LifecycleAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useAccountLifecycle';
-import type { Messages } from '~/lib/i18n/messages';
-
 import { AccountActionsMenu } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountActionsMenu';
 import { QueryErrorNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
+import type { LifecycleAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useAccountLifecycle';
+import type { Messages } from '~/lib/i18n/messages';
 import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import {

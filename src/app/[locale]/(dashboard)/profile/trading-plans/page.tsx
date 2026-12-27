@@ -1,8 +1,5 @@
 import type { Metadata } from 'next';
-
 import { cache, Suspense } from 'react';
-
-import type { AppRoute } from '~/lib/i18n/AppRoute';
 
 import {
     pageMetadata,
@@ -16,6 +13,7 @@ import { FreshVisit } from '~/components/FreshVisit';
 import { ScopedMessages } from '~/components/ScopedMessages';
 import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { requireSessionUser } from '~/lib/auth/guards';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import { serverText } from '~/lib/i18n/serverText';
 import { loginRedirectForPage } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';

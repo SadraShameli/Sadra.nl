@@ -1,8 +1,8 @@
-import type { SizingObjective } from '~/lib/prop-calculator/advisor';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { objectiveOptions } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/objectiveRanking';
+import type { SizingObjective } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { pickOption } from './accounts/pickOption';
 import { labelledSelect, selectedText } from './labelledControl';
 

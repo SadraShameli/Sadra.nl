@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ZodError } from 'zod';
+import { inEnglish } from '~tests/stubs/engineText';
 
 import {
     contracts,
@@ -25,8 +26,6 @@ import {
     SizingProvenance,
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
-
-import { inEnglish } from '~tests/stubs/engineText';
 
 const FAR_TARGET = dollars(1_000_000);
 

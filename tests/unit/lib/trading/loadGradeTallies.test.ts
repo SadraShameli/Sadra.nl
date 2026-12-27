@@ -1,16 +1,16 @@
 import { expect, it, vi } from 'vitest';
-
-import { loadGradeTallies } from '~/lib/trading/loadGradeTallies';
-
 import {
     assertUserScopedWhere,
     type IssuedQuery,
 } from '~tests/unit/server/fakeDatabase';
 
+import { loadGradeTallies } from '~/lib/trading/loadGradeTallies';
+
 const fake = vi.hoisted(() => ({ queries: [] as IssuedQuery[] }));
 
 vi.mock('~/server/db', async () => {
-    const { createFakeDatabase } = await import('~tests/unit/server/fakeDatabase');
+    const { createFakeDatabase } =
+        await import('~tests/unit/server/fakeDatabase');
     const { tradeAssessments } = await import('~/server/db/schemas/trading');
     const { database, queries } = createFakeDatabase(() => [
         {

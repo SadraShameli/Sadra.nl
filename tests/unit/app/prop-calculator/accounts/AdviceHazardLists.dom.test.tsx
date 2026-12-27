@@ -1,6 +1,7 @@
 import { act, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 
 import {
     type AdviceValueView,
@@ -11,8 +12,6 @@ import {
 import { PayoutStake } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/PayoutCard';
 import { RiskCandidatesTable } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/RiskCandidatesTable';
 import { RiskCandidates } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/ValueSections';
-
-import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 
 const CANDIDATES_LIST = 'ul[aria-label="How this is calculated"]';
 const HAZARD_NOTE = 'Live transfer: priced at a 30% hazard, a synthetic note.';

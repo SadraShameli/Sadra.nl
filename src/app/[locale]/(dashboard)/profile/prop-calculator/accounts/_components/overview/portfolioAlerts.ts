@@ -1,6 +1,3 @@
-import type { AccountsText } from '~/lib/prop-accounts/core';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import {
     type OverviewRequest,
     withPreviousAccount,
@@ -52,18 +49,19 @@ import {
     type RealizedLossRisk,
     roundBudgetStatus,
 } from '~/lib/prop-accounts/bankroll';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import { serializePlanId, TradingPhase } from '~/lib/prop-calculator';
 import { ReconstructedLiveKind } from '~/lib/prop-calculator/advisor';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import { routes } from '~/lib/site/routes';
-
-import type { SlotEngine } from './engineSlot';
-import type { OverviewText } from './OverviewText';
 
 import {
     evalValueLossDollarsOf,
     previousAccountOf,
 } from './accountFromStateModel';
 import { type AlertAction, alertActionOf } from './alertAction';
+import type { SlotEngine } from './engineSlot';
+import type { OverviewText } from './OverviewText';
 import {
     accountStateAccountRowOf,
     accountStatesForRows,

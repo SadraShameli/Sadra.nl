@@ -1,9 +1,7 @@
+import { type DayStopRule, DayStopRuleKind } from '~/lib/prop-calculator/core';
 import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
-import { type DayStopRule, DayStopRuleKind } from '~/lib/prop-calculator/core';
-
 import type { CopySplitBasis } from './CopySplit';
-
 import { CopySplitFundedSource } from './CopySplitKind';
 
 export function copySplitBasisLines(

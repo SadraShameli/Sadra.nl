@@ -1,11 +1,8 @@
-import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
-import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import {
     formatRiskDisplay,
     type RiskDisplayFormatted,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/riskDisplay';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
 import {
     AdvisorRequestOutcomeKind,
     type AdvisorValueRequest,
@@ -17,6 +14,7 @@ import {
     ACCOUNT_VALUE_RUN,
     buildDocumentedSpec,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import { errorMessage } from '~/lib/errorMessage';
 import {
     ALL_FIRMS,
@@ -77,6 +75,7 @@ import {
     bustCost,
     feeEquivalentTradeRisk,
 } from '~/lib/prop-calculator/economics';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     liveTransferHazardLines,
     liveTransferNoteText,

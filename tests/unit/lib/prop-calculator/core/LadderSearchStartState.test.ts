@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { englishOf, inEnglish } from '~tests/stubs/engineText';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 import {
     type AccountState,
@@ -36,9 +38,6 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 import { findFirm } from '~/lib/prop-calculator/firms';
-
-import { englishOf, inEnglish } from '~tests/stubs/engineText';
-import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 function planFor(id: PlanId): Plan {
     const plan = findFirm(id.firm)?.findPlan(id);

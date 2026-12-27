@@ -1,6 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { englishErrorText } from '~tests/stubs/engineText';
+import { posixPath } from '~tests/unit/posixPath';
 
 import * as propAccounts from '~/lib/prop-accounts';
 import {
@@ -26,9 +29,6 @@ import {
     type LightAssessment,
 } from '~/lib/trading/analytics';
 import { OUTCOME_VALUES } from '~/lib/trading/types';
-
-import { englishErrorText } from '~tests/stubs/engineText';
-import { posixPath } from '~tests/unit/posixPath';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../../../../..');
 const EDGE_MODULE = /['"]~\/lib\/prop-accounts\/edge(?:\/[\w.]+)?['"]/;

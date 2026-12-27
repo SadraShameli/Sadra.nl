@@ -1,5 +1,4 @@
 import type { LedgerMovement } from '~/lib/accounting/core/LedgerMovement';
-
 import { LedgerMovementCategory } from '~/lib/accounting/core/LedgerMovement';
 import { Eur } from '~/lib/accounting/core/money';
 import { returnOnCost } from '~/lib/finance/returnOnCost';

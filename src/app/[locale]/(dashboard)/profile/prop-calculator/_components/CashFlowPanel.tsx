@@ -23,8 +23,6 @@ import { projectionAssumptionsText } from '~/lib/prop-calculator/portfolioTimeli
 import { median } from '~/lib/prop-calculator/stats';
 import { cn } from '~/lib/utilities';
 
-import type { ToolPagesText } from './ToolPagesText';
-
 import { cashFlowRoiOnSpend } from './cashFlowRoi';
 import { PlotPlaceholder } from './charts/PlotPlaceholder';
 import { CheckedField } from './CheckedField';
@@ -36,6 +34,7 @@ import {
     numberRuleText,
 } from './numberRule';
 import { SimulationFailureNotice } from './SimulationFailureNotice';
+import type { ToolPagesText } from './ToolPagesText';
 import {
     CASH_FLOW_MAX_TRADES_PER_DAY,
     useCashFlowSimulation,

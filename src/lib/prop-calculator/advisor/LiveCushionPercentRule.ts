@@ -7,8 +7,6 @@ import {
     resolveLiveTradeRisk,
 } from '~/lib/prop-calculator/core';
 
-import type { RulebookParameters } from './Rulebook';
-
 import { FlatRiskRule, SHARED_ASSUMPTIONS } from './DocumentedRule';
 import {
     type PlannedRisk,
@@ -16,6 +14,7 @@ import {
     SizingProvenance,
     type SizingTerms,
 } from './DocumentedSizing';
+import type { RulebookParameters } from './Rulebook';
 import {
     type LiveRuleContext,
     liveRuleContextSchema,

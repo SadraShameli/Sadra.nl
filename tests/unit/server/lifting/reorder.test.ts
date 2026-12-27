@@ -1,9 +1,4 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { liftingRoutineRouter } from '~/server/api/routers/lifting/routine';
-import { liftingWorkoutRouter } from '~/server/api/routers/lifting/workout';
-import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
 import {
     assertUserScopedWhere,
     createFakeDatabase,
@@ -14,6 +9,10 @@ import {
     transactionSteps,
     writeTable,
 } from '~tests/unit/server/fakeDatabase';
+
+import { liftingRoutineRouter } from '~/server/api/routers/lifting/routine';
+import { liftingWorkoutRouter } from '~/server/api/routers/lifting/workout';
+import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {
@@ -90,12 +89,7 @@ describe('the order of the exercises in a workout', () => {
         if (!aside || !saved) throw new Error('the order was not saved');
         expect(others).toEqual([]);
         expect(aside.text).toMatch(WHOLE_NUMBERS);
-        expect(aside.params.slice(0, 4)).toEqual([
-            FIRST_ID,
-            -2,
-            SECOND_ID,
-            -1,
-        ]);
+        expect(aside.params.slice(0, 4)).toEqual([FIRST_ID, -2, SECOND_ID, -1]);
         expect(saved.text).toContain(
             'set "order" = -"sadranl_lifting_workout_exercise"."order"',
         );

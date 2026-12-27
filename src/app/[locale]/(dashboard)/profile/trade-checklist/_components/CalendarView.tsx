@@ -20,10 +20,10 @@ import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 import {
+    type CalendarAssessment,
     calendarWeeks,
     dateKey,
     hasOutcome,
-    type CalendarAssessment,
     tradeTotals,
 } from '~/lib/trading/analytics';
 import { cn } from '~/lib/utilities';

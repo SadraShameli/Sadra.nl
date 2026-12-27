@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { expect, it, vi } from 'vitest';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import { AccountingVisualizations } from '~/app/[locale]/(dashboard)/profile/accounting/visualizations/_components/AccountingVisualizations';
 import { LedgerId } from '~/lib/accounting/core/ids';
@@ -15,8 +16,6 @@ import {
     type MutationHistory,
 } from '~/lib/accounting/visualization';
 import { Locale } from '~/lib/i18n/Locale';
-
-import { withMessages } from '~tests/stubs/withMessages';
 
 const BANK = LedgerId('1');
 

@@ -1,11 +1,3 @@
-import type { LiveCushionPercent, Plan } from '~/lib/prop-calculator';
-import type {
-    PropAccountEventRow,
-    PropAccountRow,
-    PropAccountSnapshotRow,
-    PropPayoutRow,
-} from '~/server/db/schemas/prop';
-
 import {
     type FirmCountMember,
     type FirmCountUnknownReason,
@@ -31,6 +23,7 @@ import {
     trackedAccountOf,
     type UnresolvedPlanReason,
 } from '~/lib/prop-accounts/core';
+import type { LiveCushionPercent, Plan } from '~/lib/prop-calculator';
 import {
     AccountReconstruction,
     AccountReconstructionError,
@@ -40,6 +33,12 @@ import {
     SnapshotIssueSeverity,
     type SnapshotPlausibilityIssue,
 } from '~/lib/prop-calculator/advisor';
+import type {
+    PropAccountEventRow,
+    PropAccountRow,
+    PropAccountSnapshotRow,
+    PropPayoutRow,
+} from '~/server/db/schemas/prop';
 
 export enum AccountStateKind {
     Reconstructed = 'reconstructed',

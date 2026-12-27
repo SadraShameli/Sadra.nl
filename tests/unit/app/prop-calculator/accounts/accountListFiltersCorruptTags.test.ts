@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 import {
     type AccountListAccount,
@@ -22,9 +24,6 @@ import {
     type PlanId,
     serializePlanId,
 } from '~/lib/prop-calculator';
-
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 function apexPlanId(): PlanId {
     const plan = ALL_FIRMS.find((firm) => firm.id === FirmId.Apex)?.plans[0];

@@ -3,8 +3,6 @@
 import { LayoutGrid, Plus, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import { packInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/simulationInputs';
 import { MissingValue } from '~/components/MissingValue';
 import {
@@ -40,10 +38,8 @@ import {
     type TradingFirm,
     withPlanOptIns,
 } from '~/lib/prop-calculator';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import { shareOfTrialsText } from '~/lib/prop-calculator/simulator';
-
-import type { ToolsText } from './ToolsText';
-import type { PortfolioEntry } from './types';
 
 import { ComputationId } from './ComputationId';
 import { toCouponDiscounts } from './couponDiscounts';
@@ -57,6 +53,8 @@ import { outputAt, runSimulation } from './runSimulation';
 import { measuredPassDays } from './simOutputColumns';
 import { partitionBySizing, type SizingRefusal } from './simulationFailure';
 import { SimulationFailureNotice } from './SimulationFailureNotice';
+import type { ToolsText } from './ToolsText';
+import type { PortfolioEntry } from './types';
 import { useDebouncedComputation } from './useDebouncedSimulation';
 import { ValueOrMissing } from './ValueOrMissing';
 

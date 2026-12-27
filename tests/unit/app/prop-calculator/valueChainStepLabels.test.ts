@@ -1,14 +1,14 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { posixPath } from '~tests/unit/posixPath';
 
 import { stepAssumptionsHeading } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/value/valueChainStepLabels';
 import { englishMessages } from '~/lib/i18n/messages/en';
 import { ValueChainStepKind } from '~/lib/prop-calculator/advisor/value';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
-import { posixPath } from '~tests/unit/posixPath';
 
 const VALUE_CHAIN_STEP_LABEL = englishMessages.propEngine.advisor.value.step;
 

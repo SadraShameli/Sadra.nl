@@ -1,12 +1,11 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import { FirmPlanSummary } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/FirmPlanSummary';
 import { readablePlanName } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/readablePlanName';
 import { ALL_FIRMS } from '~/lib/prop-calculator';
 import { firmNotesOf } from '~/lib/prop-calculator/firms';
-
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 describe('FirmPlanSummary (27, 151)', () => {
     it.each(ALL_FIRMS)(

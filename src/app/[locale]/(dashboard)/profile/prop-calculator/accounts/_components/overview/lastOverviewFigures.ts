@@ -15,12 +15,11 @@ import {
     isPendingFigure,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/figureValues';
 
-import type { NextPayoutCardModel, OverviewModel } from './overviewModel';
-
 import {
     type AccountFromStateModel,
     AccountFromStateViewKind,
 } from './accountFromStateModel';
+import type { NextPayoutCardModel, OverviewModel } from './overviewModel';
 import { OverviewSectionStatus } from './portfolioLoad';
 
 export interface LastOverview {

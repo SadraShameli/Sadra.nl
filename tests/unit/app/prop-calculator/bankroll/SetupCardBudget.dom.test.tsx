@@ -1,13 +1,12 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { SimOutputs } from '~/lib/prop-calculator/simulator';
-
-import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
-
 import { hasComputingIndicator } from '~tests/unit/app/prop-calculator/computingIndicator';
 import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
+
+import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
+import type { SimOutputs } from '~/lib/prop-calculator/simulator';
+
 import { CardWithFields } from './CardWithFields';
 
 interface Harness {

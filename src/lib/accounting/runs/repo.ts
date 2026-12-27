@@ -18,24 +18,12 @@ import {
 } from 'drizzle-orm';
 import 'server-only';
 
-import type { Booking } from '~/lib/accounting/core/types';
-import type { PostedImport } from '~/lib/accounting/runs/postedEarlier';
-import type {
-    RunFailure,
-    RunListStatus,
-    RunOutcome,
-    RunSortKey,
-    RunStatus,
-    RunSummary,
-    SortDirection,
-} from '~/lib/accounting/runs/types';
-import type { ImportRecord } from '~/lib/accounting/runs/unreadImport';
-
 import {
     ExplainedError,
     UnforeseenError,
 } from '~/lib/accounting/core/ExplainedError';
 import { CredentialId, RunId, UserId } from '~/lib/accounting/core/ids';
+import type { Booking } from '~/lib/accounting/core/types';
 import {
     bookingLock,
     LOCKED_RUN_STATUSES,
@@ -48,13 +36,24 @@ import {
     type RunOutcomes,
     uncertainElsewhere,
 } from '~/lib/accounting/runs/outcomes';
+import type { PostedImport } from '~/lib/accounting/runs/postedEarlier';
 import {
     interruptedBefore,
     isInterruptedRun,
     oldestUnsettled,
 } from '~/lib/accounting/runs/PostingLease';
 import { readRunSummary } from '~/lib/accounting/runs/readRunSummary';
+import type {
+    RunFailure,
+    RunListStatus,
+    RunOutcome,
+    RunSortKey,
+    RunStatus,
+    RunSummary,
+    SortDirection,
+} from '~/lib/accounting/runs/types';
 import { INTERRUPTED_STATUS } from '~/lib/accounting/runs/types';
+import type { ImportRecord } from '~/lib/accounting/runs/unreadImport';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { accountingCredential, accountingRun, db } from '~/server/db';
 
@@ -74,9 +73,10 @@ const BOOKED_AMOUNTS = sql<
     'amounts',
 );
 
-const HAS_UNCERTAIN_BOOKING = sql<boolean>`exists (select 1 from jsonb_each(${accountingRun.outcomes}) as outcome(txn, value) where outcome.value -> 'mayBePosted' = 'true'::jsonb)`.as(
-    'has_uncertain_booking',
-);
+const HAS_UNCERTAIN_BOOKING =
+    sql<boolean>`exists (select 1 from jsonb_each(${accountingRun.outcomes}) as outcome(txn, value) where outcome.value -> 'mayBePosted' = 'true'::jsonb)`.as(
+        'has_uncertain_booking',
+    );
 
 const RUN_SORT_EXPRESSIONS: Record<RunSortKey, SQLWrapper> = {
     accountingCredentialId: sql`(select ${accountingCredential.label} from ${accountingCredential} where ${accountingCredential.id} = ${accountingRun.accountingCredentialId})`,
@@ -384,12 +384,14 @@ export class AccountingRunRepo {
         userId: UserId,
         txnId: string,
         patch: {
-            [Name in
-                | 'counterpartLedger'
-                | 'counterpartName'
-                | 'direction'
-                | 'isRefund'
-                | 'taxCode']?: Booking[Name] | undefined;
+            [
+                Name in
+                    | 'counterpartLedger'
+                    | 'counterpartName'
+                    | 'direction'
+                    | 'isRefund'
+                    | 'taxCode'
+            ]?: Booking[Name] | undefined;
         },
     ): Promise<void> {
         const isEdited = await db.transaction(async (transaction) => {

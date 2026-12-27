@@ -4,7 +4,6 @@ import type {
     PayoutSizeSweepOptimum,
     PayoutSizeSweepRow,
 } from '~/lib/prop-calculator/advisor';
-
 import { shareOfTrialsText } from '~/lib/prop-calculator/simulator';
 
 const ERRORS_THAT_COUNT = 2;

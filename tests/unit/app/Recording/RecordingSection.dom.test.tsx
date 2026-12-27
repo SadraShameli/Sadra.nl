@@ -2,7 +2,6 @@ import { act, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it, vi } from 'vitest';
-
 import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 vi.mock('~/trpc/react', async () => {

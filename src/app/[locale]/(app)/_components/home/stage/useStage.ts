@@ -7,12 +7,10 @@ import {
     useSyncExternalStore,
 } from 'react';
 
-import type { LiveValue } from '~/lib/site/scroll/LiveValue';
-import type { StageRecipe } from '~/lib/site/stage/StageRecipe';
-
 import { useIsReducedMotion } from '~/components/useIsReducedMotion';
 import { isSavingData } from '~/lib/site/dataSaving';
 import { hasFinePointer } from '~/lib/site/finePointer';
+import type { LiveValue } from '~/lib/site/scroll/LiveValue';
 import { openStage } from '~/lib/site/stage/openStage';
 import { PreparationLine } from '~/lib/site/stage/PreparationLine';
 import {
@@ -21,6 +19,7 @@ import {
     type StageOptions,
     StageQuality,
 } from '~/lib/site/stage/StageOptions';
+import type { StageRecipe } from '~/lib/site/stage/StageRecipe';
 import { readStageTokens } from '~/lib/site/stage/stageTokens';
 import { ColorMode } from '~/lib/theme';
 
@@ -69,7 +68,11 @@ export function useStage(
     progress: LiveValue<number>,
 ): StageView {
     const isReducedMotion = useIsReducedMotion();
-    const isSaving = useSyncExternalStore(neverChanges, isSavingData, isUnknown);
+    const isSaving = useSyncExternalStore(
+        neverChanges,
+        isSavingData,
+        isUnknown,
+    );
     const [status, setStatus] = useState(StageStatus.Loading);
     const [canvasKey, setCanvasKey] = useState(0);
 

@@ -1,5 +1,6 @@
-import { defineCommand } from 'citty';
 import { readFileSync, writeFileSync } from 'node:fs';
+
+import { defineCommand } from 'citty';
 import { z } from 'zod';
 
 import { ui } from '~/cli/base/ui';

@@ -1,8 +1,7 @@
-import type { MailRules } from '~/server/email/mail-rules';
-
 import { describe, expect, it } from 'vitest';
 
 import { EmailKind } from '~/lib/email/EmailKind';
+import type { MailRules } from '~/server/email/mail-rules';
 import { MAIL_RULES } from '~/server/email/rules';
 
 const { kinds, mostADay }: MailRules<EmailKind> = MAIL_RULES;
@@ -63,9 +62,11 @@ describe('the limits for mail', () => {
     });
 
     it('stop every kind without a part of its own before it takes all', () => {
-        const kept = sumOf(Object.values(EmailKind).map((kind) =>
-            Math.floor((kinds[kind].share ?? 0) * 200),
-        ));
+        const kept = sumOf(
+            Object.values(EmailKind).map((kind) =>
+                Math.floor((kinds[kind].share ?? 0) * 200),
+            ),
+        );
         const others = Object.values(EmailKind).filter(
             (kind) => kinds[kind].share === undefined,
         );
@@ -97,9 +98,12 @@ describe('the limits for mail', () => {
         expect(sumOf(all)).toBeLessThan(mostADay);
     });
 
-    it.each(WITH_A_LINK)('forget a mail of the kind %s with its link', (kind) => {
-        expect(kinds[kind].usefulForMs).toBeLessThanOrEqual(60 * 60 * 1000);
-    });
+    it.each(WITH_A_LINK)(
+        'forget a mail of the kind %s with its link',
+        (kind) => {
+            expect(kinds[kind].usefulForMs).toBeLessThanOrEqual(60 * 60 * 1000);
+        },
+    );
 
     it('keep a message until it is sent', () => {
         expect(kinds[EmailKind.ContactForm]).not.toHaveProperty('usefulForMs');

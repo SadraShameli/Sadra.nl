@@ -1,15 +1,13 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 
+import { PayoutTimingCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/PayoutTimingCard';
 import type {
     PayoutTimingCardModel,
     PayoutTimingRow,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/payoutTimingModel';
-
-import { PayoutTimingCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/PayoutTimingCard';
-
-import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 
 const EXPLANATION =
     'Days from funded to the first payout, against days between later payouts.';

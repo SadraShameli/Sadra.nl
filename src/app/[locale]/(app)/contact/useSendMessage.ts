@@ -1,8 +1,7 @@
 import { useRef, useState, useTransition } from 'react';
 
-import type { ContactInput } from '~/lib/schemas/contact';
-
 import { errorText } from '~/lib/i18n/ErrorText';
+import type { ContactInput } from '~/lib/schemas/contact';
 
 interface MessageSender {
     readonly failure: null | string;

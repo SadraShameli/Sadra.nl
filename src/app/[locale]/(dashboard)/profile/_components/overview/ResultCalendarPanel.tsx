@@ -106,7 +106,7 @@ function DayCell({ cell }: { readonly cell: ResultCell }) {
             }
             className={cn(
                 className,
-                'transition-colors hover:border-ink focus-camel motion-reduce:transition-none',
+                'focus-camel transition-colors hover:border-ink motion-reduce:transition-none',
                 resultR !== null && resultR > 0
                     ? 'border-transparent font-medium text-ink'
                     : 'text-ink',

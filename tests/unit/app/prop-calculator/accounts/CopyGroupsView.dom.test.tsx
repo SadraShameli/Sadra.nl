@@ -1,16 +1,21 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type {
-    OverviewAccountRow,
-    OverviewSnapshotRow,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { COPY_GROUPS_TEXT } from '~tests/stubs/accountPagesText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
+import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
 
 import {
     type CopyGroupAccount,
     copyGroupRows,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/copyGroups/copyGroupRows';
+import type {
+    OverviewAccountRow,
+    OverviewSnapshotRow,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import {
     bindingMemberIdsOf,
     copyGroupSizingSectionsOf,
@@ -49,12 +54,6 @@ import {
 } from '~/lib/schemas/propAccountOutputs';
 import { MAX_ACCOUNT_LABEL_LENGTH } from '~/lib/schemas/propAccounts';
 
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { COPY_GROUPS_TEXT } from '~tests/stubs/accountPagesText';
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
-import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 import { pickOption } from './pickOption';
 
 const ACCOUNT_SELECT_LABEL = 'Account';

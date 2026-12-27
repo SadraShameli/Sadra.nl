@@ -1,9 +1,8 @@
 import { z } from 'zod';
 
 import type { LedgerMovement } from '~/lib/accounting/core/LedgerMovement';
-import type { MutationDateRange } from '~/lib/accounting/providers/provider';
-
 import { ledgerMovementSchema } from '~/lib/accounting/core/LedgerMovement';
+import type { MutationDateRange } from '~/lib/accounting/providers/provider';
 
 import {
     type AccountingChartPeriod,

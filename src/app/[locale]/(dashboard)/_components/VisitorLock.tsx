@@ -5,7 +5,6 @@ import { useTranslations } from 'next-intl';
 import { createContext, Suspense, use } from 'react';
 
 import type { AppRoute } from '~/lib/i18n/AppRoute';
-
 import { isPrivatePath } from '~/lib/site/privateRoutes';
 
 import type { DashboardUser } from './DashboardUser';

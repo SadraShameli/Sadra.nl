@@ -1,7 +1,6 @@
-import type * as React from 'react';
-
 import * as TagsInputPrimitive from '@diceui/tags-input';
 import { X } from 'lucide-react';
+import type * as React from 'react';
 
 import { cn } from '~/lib/utilities';
 
@@ -85,7 +84,7 @@ function TagsInputList({ className, ...props }: React.ComponentProps<'div'>) {
     return (
         <div
             className={cn(
-                'flex min-h-10 w-full flex-wrap items-center gap-1 rounded-md border border-line-hover bg-background p-1 text-base transition-[color,box-shadow] has-[[data-slot=tags-input-input]:focus-visible]:outline-2 has-[[data-slot=tags-input-input]:focus-visible]:outline-offset-1 has-[[data-slot=tags-input-input]:focus-visible]:outline-ring has-[[data-slot=tags-input-input]:focus-visible]:outline-solid disabled:cursor-not-allowed disabled:opacity-50 has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/20 md:min-h-9 md:text-sm dark:border-line-hover dark:bg-ground dark:has-aria-invalid:ring-destructive/40',
+                'flex min-h-10 w-full flex-wrap items-center gap-1 rounded-md border border-line-hover bg-background p-1 text-base transition-[color,box-shadow] disabled:cursor-not-allowed disabled:opacity-50 has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/20 has-[[data-slot=tags-input-input]:focus-visible]:outline-2 has-[[data-slot=tags-input-input]:focus-visible]:outline-offset-1 has-[[data-slot=tags-input-input]:focus-visible]:outline-ring has-[[data-slot=tags-input-input]:focus-visible]:outline-solid md:min-h-9 md:text-sm dark:border-line-hover dark:bg-ground dark:has-aria-invalid:ring-destructive/40',
                 className,
             )}
             data-slot="tags-input-list"

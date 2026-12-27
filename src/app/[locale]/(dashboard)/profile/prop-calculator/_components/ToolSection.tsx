@@ -8,13 +8,12 @@ import {
     useState,
 } from 'react';
 
-import type { ToolSectionId } from '~/lib/site/toolSectionIds';
-
 import { HEADER_SCROLL_MARGIN } from '~/app/[locale]/(app)/_components/headerHeight';
 import { ToolPanel } from '~/components/ToolPanel';
 import { ToolSectionHeading } from '~/components/ToolSectionHeading';
 import InfoPopover from '~/components/ui/info-popover';
 import { INFO_ROOM_CLASS } from '~/components/ui/info-room';
+import type { ToolSectionId } from '~/lib/site/toolSectionIds';
 import { cn } from '~/lib/utilities';
 
 type SectionComputingReporter = (isComputing: boolean) => void;

@@ -1,6 +1,5 @@
-import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
-
 import { uncertainCurrencyText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/value/valueCardsModel';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import { EstimateText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/EstimateText';
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { MissingValue } from '~/components/MissingValue';
@@ -16,7 +15,6 @@ import type {
     RiskCandidateRowView,
     RiskCandidatesView,
 } from './adviceValueModel';
-
 import { LiveTransferNotesList } from './LiveTransferNotesList';
 
 enum RiskCandidateColumn {

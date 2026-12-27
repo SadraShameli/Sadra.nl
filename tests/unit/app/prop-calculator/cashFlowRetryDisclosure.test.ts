@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     kpiDescription,
@@ -6,8 +7,6 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/kpiDescriptions';
 import { FirmId, RetryKind } from '~/lib/prop-calculator/core';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
-
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 const rebuyOnlyPlans = ALL_FIRMS.flatMap((firm) =>
     firm.plans

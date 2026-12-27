@@ -1,5 +1,6 @@
-import { drizzle } from 'drizzle-orm/node-postgres';
 import { randomBytes } from 'node:crypto';
+
+import { drizzle } from 'drizzle-orm/node-postgres';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
@@ -66,7 +67,9 @@ describe.skipIf(OWNER_URL === '')(
         });
 
         it('logs in as itself', async () => {
-            const { rows } = await site.query('select current_user::text as name');
+            const { rows } = await site.query(
+                'select current_user::text as name',
+            );
             expect(rows).toEqual([{ name: SITE_ROLE }]);
         });
 

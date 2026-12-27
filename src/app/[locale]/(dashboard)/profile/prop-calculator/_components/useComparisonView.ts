@@ -1,7 +1,5 @@
 import { useMemo, useState } from 'react';
 
-import type { SizingObjective } from '~/lib/prop-calculator/advisor';
-
 import { packInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/simulationInputs';
 import { useText } from '~/lib/i18n/useText';
 import {
@@ -11,9 +9,9 @@ import {
     type SimOutputs,
     withPlanOptIns,
 } from '~/lib/prop-calculator';
+import type { SizingObjective } from '~/lib/prop-calculator/advisor';
 
 import type { ScreenTime } from './comparisonColumns';
-
 import {
     BatchLossCache,
     type PricedComparisonRow,

@@ -1,8 +1,7 @@
-import type { ComponentProps } from 'react';
-
 import { AtSign, Globe, LogOut, Moon, Sun, UserRound } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
+import type { ComponentProps } from 'react';
 
 import { BlockableLink } from '~/components/NavigationBlocker';
 import {

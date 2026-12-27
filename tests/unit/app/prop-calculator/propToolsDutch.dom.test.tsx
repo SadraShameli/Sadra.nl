@@ -1,6 +1,8 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import { describeUnscorableLadderRun } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ladderUnscorable';
@@ -17,9 +19,6 @@ import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { simulate } from '~/lib/prop-calculator';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
-
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
-import { withMessages } from '~tests/stubs/withMessages';
 
 const DUTCH_TOOLS_TEXT = textIn(Locale.Dutch, 'propTools');
 

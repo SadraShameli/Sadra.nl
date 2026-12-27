@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { reconstructedEntry } from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     firmPayoutCountOf,
@@ -43,8 +44,6 @@ import {
     type ReconstructedFundedOrEvalAccount,
     ReconstructedLiveKind,
 } from '~/lib/prop-calculator/advisor';
-
-import { reconstructedEntry } from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 const MFF_PRO_ID: PlanId = {
     accountSize: 50_000,

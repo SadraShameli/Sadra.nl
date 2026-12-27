@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     findFirm,
@@ -22,8 +23,6 @@ import {
     liveTransferHazardLines,
     LiveTransferNoteKind,
 } from '~/lib/prop-calculator/simulator';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 function planOf(firm: FirmId, variant: FundedNextVariant | MffuVariant): Plan {
     const plan = findFirm(firm)?.plans.find(

@@ -1,5 +1,4 @@
 import type { Seed } from '~/cli/base/seed-group';
-
 import { db, resumeCoverLetter } from '~/server/db';
 import { loadResumeSeedDocuments } from '~/server/db/seeds/resume/ResumeSeedDocuments';
 import { seedForRootOwners } from '~/server/db/seeds/resume/rootOwners';

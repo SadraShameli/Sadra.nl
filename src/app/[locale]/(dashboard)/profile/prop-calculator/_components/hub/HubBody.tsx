@@ -2,9 +2,8 @@
 
 import { lazy, Suspense, useState } from 'react';
 
-import type { SetupChecklistCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio';
-
 import { HubToolCards } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/HubToolCards';
+import type { SetupChecklistCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio';
 import { latePart } from '~/components/latePart';
 import { ScopedMessages } from '~/components/ScopedMessages';
 

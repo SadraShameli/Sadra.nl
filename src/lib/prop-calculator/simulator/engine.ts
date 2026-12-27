@@ -1,6 +1,4 @@
 import type { AccountState } from '~/lib/prop-calculator/core/AccountState';
-import type { ReplayCursor } from '~/lib/prop-calculator/replay';
-
 import { TRADING_DAYS_PER_MONTH } from '~/lib/prop-calculator/core/constants';
 import { DEFAULT_RUNG_SIZING } from '~/lib/prop-calculator/core/DayPolicy';
 import {
@@ -14,8 +12,8 @@ import {
     retryPath,
 } from '~/lib/prop-calculator/core/FeeSchedule';
 import {
-    dollars,
     type Dollars,
+    dollars,
     fraction,
 } from '~/lib/prop-calculator/core/lib/units';
 import { LifetimeCapScope, type Plan } from '~/lib/prop-calculator/core/Plan';
@@ -26,6 +24,7 @@ import {
 } from '~/lib/prop-calculator/core/Replacement';
 import { totalRoiOnCost } from '~/lib/prop-calculator/core/Roi';
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
+import type { ReplayCursor } from '~/lib/prop-calculator/replay';
 import { deriveSubSeed, mulberry32, type Rng } from '~/lib/prop-calculator/rng';
 import {
     binomialStandardError,

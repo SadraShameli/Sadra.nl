@@ -1,12 +1,12 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withMessages } from '~tests/stubs/withMessages';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { LeversCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/LeversCard';
 import { Locale } from '~/lib/i18n/Locale';
 
-import { withMessages } from '~tests/stubs/withMessages';
-import { typeInto } from '~tests/unit/components/formDialog';
 import { CardWithFields } from './CardWithFields';
 
 const harness = vi.hoisted(() => ({

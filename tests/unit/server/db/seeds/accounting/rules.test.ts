@@ -1,8 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
-
-import { accountingRulesSeed } from '~/server/db/seeds/accounting/rules';
-
 import {
     assertInsertedForUser,
     assertUserScopedWhere,
@@ -15,6 +12,8 @@ import {
     transactionSteps,
     writeTable,
 } from '~tests/unit/server/fakeDatabase';
+
+import { accountingRulesSeed } from '~/server/db/seeds/accounting/rules';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/cli/base/ui', () => ({ ui: printed }));

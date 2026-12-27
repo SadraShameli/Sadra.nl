@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { dollars, fraction } from '~/lib/prop-calculator/core';
 import {
@@ -14,8 +15,6 @@ import {
     MAX_WALK_RATIO_DENOMINATOR,
     MAX_WALK_WORK,
 } from '~/lib/prop-calculator/economics';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const MAX_ONE_DECIMAL_TENTHS = 100;
 const SMALLEST_LAB_RISK = dollars(50);

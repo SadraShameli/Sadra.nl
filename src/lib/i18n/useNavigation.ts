@@ -1,7 +1,6 @@
 'use client';
 
 import type { Route } from 'next';
-
 import { useLocale } from 'next-intl';
 import {
     usePathname as useNextPathname,
@@ -12,7 +11,6 @@ import { useMemo } from 'react';
 import { fadeFor } from '~/components/pageLeave';
 
 import type { AppRoute, SearchOrHash } from './AppRoute';
-
 import { localizedPath, splitLocale } from './localePath';
 
 type AppRouter = Omit<NextRouter, 'prefetch' | 'push' | 'replace'> & {
@@ -36,7 +34,8 @@ export function useRouter(): AppRouter {
     const router = useNextRouter();
     const locale = useLocale();
     return useMemo(() => {
-        const localized = (href: string) => localizedPath(href, locale) as Route;
+        const localized = (href: string) =>
+            localizedPath(href, locale) as Route;
         return {
             ...router,
             prefetch: (href, options) =>

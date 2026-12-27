@@ -1,16 +1,5 @@
 import { z } from 'zod';
 
-import type {
-    EvalMilestoneGap,
-    MilestoneKind,
-    RetireComparisonResult,
-    ValueAssumption,
-    ValueChainStepKind,
-    ValueResult,
-} from '~/lib/prop-calculator/advisor/value';
-import type { PortfolioTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
-import type { Estimate, UncertainValue } from '~/lib/prop-calculator/stats';
-
 import {
     type AccountPersonalPolicy,
     NO_PERSONAL_POLICY,
@@ -50,6 +39,16 @@ import {
     SizingStage,
     type StartBasis,
 } from '~/lib/prop-calculator/advisor';
+import type {
+    EvalMilestoneGap,
+    MilestoneKind,
+    RetireComparisonResult,
+    ValueAssumption,
+    ValueChainStepKind,
+    ValueResult,
+} from '~/lib/prop-calculator/advisor/value';
+import type { PortfolioTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
+import type { Estimate, UncertainValue } from '~/lib/prop-calculator/stats';
 import { stableJson } from '~/lib/stableJson';
 
 export enum OverviewOutcomeKind {

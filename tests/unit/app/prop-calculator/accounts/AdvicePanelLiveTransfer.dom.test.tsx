@@ -1,10 +1,11 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type * as UseAccountAdviceModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/useAccountAdvice';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 
 import { AdvisorRequestOutcomeKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/advisorWorkerMessages';
+import type * as UseAccountAdviceModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/useAccountAdvice';
 import {
     AccountStage,
     AccountStatus,
@@ -26,8 +27,6 @@ import {
     liveTransferSentLiveText,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 import { panelOf } from './advicePanels';
 
 const PAYOUT_STAKE_REQUEST_NOW_TRANSFER_TEXT =
@@ -111,10 +110,7 @@ const harness = vi.hoisted(() => {
     };
 });
 
-vi.mock(
-    '~/components/PendingPage',
-    () => import('~tests/stubs/pendingPage'),
-);
+vi.mock('~/components/PendingPage', () => import('~tests/stubs/pendingPage'));
 
 vi.mock('sonner', () => ({
     toast: { error: vi.fn(), success: vi.fn() },

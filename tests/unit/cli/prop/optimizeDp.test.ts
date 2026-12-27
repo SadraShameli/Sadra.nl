@@ -1,7 +1,8 @@
 import type { ArgsDef } from 'citty';
-
 import { parseArgs } from 'citty';
 import { describe, expect, it, vi } from 'vitest';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
+import { SPACED_DOUBLE_HYPHEN } from '~tests/unit/proseDashes';
 
 import optimizeDp, {
     bundleRenewalNote,
@@ -102,8 +103,6 @@ import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFuture
 import { TopStep } from '~/lib/prop-calculator/firms/topstep/TopStep';
 import { TakeProfitTrader } from '~/lib/prop-calculator/firms/tpt/TakeProfitTrader';
 
-import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
-import { SPACED_DOUBLE_HYPHEN } from '~tests/unit/proseDashes';
 import { cheapDpSolverConfig } from './cheapDpSolverConfig';
 import { capturedExitCode, resetExitCode } from './exitCode';
 import { flagsNamedButNotAccepted } from './helpFlags';

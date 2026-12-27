@@ -1,10 +1,9 @@
 import type { BetterAuthOptions } from 'better-auth';
 import type { magicLink } from 'better-auth/plugins';
 
-import type { CodeEmailLink } from '~/lib/auth/mailProofs';
-
 import { isEmailChangeToken } from '~/lib/auth/emailChangeToken';
 import { EMAIL_LINK_LIFETIME_SECONDS, EmailLink } from '~/lib/auth/EmailLink';
+import type { CodeEmailLink } from '~/lib/auth/mailProofs';
 
 export interface SignUpProof {
     readonly at: Date;

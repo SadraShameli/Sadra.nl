@@ -4,9 +4,8 @@ import type {
     Plan,
 } from '~/lib/prop-calculator/core';
 
-import type { ReconstructedFundedOrEvalAccount } from './ReconstructedAccount';
-
 import { ConsistencyCeilingNote } from './DocumentedSizing';
+import type { ReconstructedFundedOrEvalAccount } from './ReconstructedAccount';
 
 type FundedConsistencyCycle = Pick<
     FundedCycleSnapshot,

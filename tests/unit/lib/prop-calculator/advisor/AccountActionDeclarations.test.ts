@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { dollars } from '~/lib/prop-calculator';
 import {
@@ -14,8 +15,6 @@ import {
     NO_PERSONAL_CAPS,
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 describe('Addendum to PT-19 (PD-42 type declarations, PT-74b)', () => {
     it('declares every AccountAction member exactly once', () => {

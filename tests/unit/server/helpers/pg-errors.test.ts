@@ -1,12 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import {
+    createFakeDatabase,
+    FakeDatabaseError,
+} from '~tests/unit/server/fakeDatabase';
 
 import { user } from '~/server/db/schemas/auth';
 import {
     isUniqueViolation,
     retryOnUniqueViolation,
 } from '~/server/helpers/pg-errors';
-
-import { createFakeDatabase, FakeDatabaseError } from '~tests/unit/server/fakeDatabase';
 
 const UNIQUE_VIOLATION = '23505';
 const FOREIGN_KEY_VIOLATION = '23503';

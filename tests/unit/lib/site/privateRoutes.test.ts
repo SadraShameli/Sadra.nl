@@ -1,6 +1,7 @@
-import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server.js';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
+import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server.js';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Locale, LOCALES } from '~/lib/i18n/Locale';

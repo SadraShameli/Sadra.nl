@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { dailyPlanCardOf } from '~tests/unit/lib/prop-calculator/fixtures/advisorCardFixtures';
 
 import { DayStopRuleKind, dollars, PayoutGate } from '~/lib/prop-calculator';
 import {
@@ -7,8 +8,8 @@ import {
     AdviceSource,
     AdviceStalenessKind,
     AdviceStalenessReason,
-    dailyPlanCard as buildDailyPlanCard,
     type DailyPlanCard,
+    dailyPlanCard as buildDailyPlanCard,
     DayStopReason,
     DEFAULT_RULEBOOK,
     DifferenceReason,
@@ -26,8 +27,6 @@ import {
 import { accountActionOf } from '~/lib/prop-calculator/advisor/actions';
 import { RungPlacement } from '~/lib/prop-calculator/advisor/PlaceableMinimum';
 import { RetireComparisonVerdict } from '~/lib/prop-calculator/advisor/value';
-
-import { dailyPlanCardOf } from '~tests/unit/lib/prop-calculator/fixtures/advisorCardFixtures';
 
 function adviceFixture(overrides: Partial<Advice> = {}): Advice {
     return {

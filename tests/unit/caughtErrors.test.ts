@@ -1,10 +1,10 @@
-import type pg from 'pg';
+import { globSync, readFileSync } from 'node:fs';
+import path from 'node:path';
 
 import { TRPCError } from '@trpc/server';
 import { APIError } from 'better-auth/api';
 import { NextRequest } from 'next/server';
-import { globSync, readFileSync } from 'node:fs';
-import path from 'node:path';
+import type pg from 'pg';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
@@ -388,9 +388,9 @@ describe('the code', () => {
                     .map((rest) => rest.slice(0, rest.indexOf('\n}\n'))),
             );
         expect(reads.length).toBeGreaterThan(10);
-        expect(
-            reads.filter((read) => !read.includes('readForAll(')),
-        ).toEqual([]);
+        expect(reads.filter((read) => !read.includes('readForAll('))).toEqual(
+            [],
+        );
     });
 
     it('never drops an error on the server without a word', () => {

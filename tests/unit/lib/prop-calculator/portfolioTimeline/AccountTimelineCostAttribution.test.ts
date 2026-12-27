@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Rng } from '~/lib/prop-calculator/rng';
-
 import {
     ApexVariant,
     DayStopRuleKind,
@@ -12,6 +10,7 @@ import {
 } from '~/lib/prop-calculator/core';
 import { ApexTraderFunding } from '~/lib/prop-calculator/firms/apex/ApexTraderFunding';
 import { runAccountTimeline } from '~/lib/prop-calculator/portfolioTimeline';
+import type { Rng } from '~/lib/prop-calculator/rng';
 
 const alwaysWinRng: Rng = () => 0;
 

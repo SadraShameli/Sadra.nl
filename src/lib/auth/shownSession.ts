@@ -1,9 +1,8 @@
 import 'server-only';
 
 import type { Session } from '~/lib/auth/server';
-import type { ShownSession } from '~/lib/auth/useSessionCheck';
-
 import { SESSION_UPDATE_INTERVAL_SECONDS } from '~/lib/auth/server';
+import type { ShownSession } from '~/lib/auth/useSessionCheck';
 
 export function shownSessionOf(current: null | Session): ShownSession {
     return current === null

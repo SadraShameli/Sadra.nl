@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import { simulateGroupOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/copyGroupJobs';
 import {
@@ -27,8 +28,6 @@ import {
     LifetimePayoutCapBasis,
     RebuyLagBasis,
 } from '~/lib/prop-calculator/advisor';
-
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 const PLAN_SERIAL = serializePlanId({
     accountSize: 50_000,

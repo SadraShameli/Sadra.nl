@@ -3,13 +3,11 @@
 import { useTranslations } from 'next-intl';
 import { useForm, useWatch } from 'react-hook-form';
 
-import type { OAuthProvider } from '~/app/[locale]/(auth)/_components/OAuthProvider';
-import type { SignupInput } from '~/lib/schemas/auth';
-
 import { AuthCard } from '~/app/[locale]/(auth)/_components/AuthCard';
 import { AuthLink } from '~/app/[locale]/(auth)/_components/AuthLink';
 import { withCurrentCallbackUrl } from '~/app/[locale]/(auth)/_components/callbackLinks';
 import { OAuthButtons } from '~/app/[locale]/(auth)/_components/OAuthButtons';
+import type { OAuthProvider } from '~/app/[locale]/(auth)/_components/OAuthProvider';
 import { OrDivider } from '~/app/[locale]/(auth)/_components/OrDivider';
 import { PasswordRules } from '~/app/[locale]/(auth)/_components/PasswordRules';
 import { savePendingEmail } from '~/app/[locale]/(auth)/_components/pendingEmailStore';
@@ -28,6 +26,7 @@ import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
 import { Link, useRouter } from '~/lib/i18n/navigation';
 import { useMailLinkPath } from '~/lib/i18n/useMailLinkPath';
 import { lazyResolver } from '~/lib/lazyResolver';
+import type { SignupInput } from '~/lib/schemas/auth';
 import { currentCallbackUrl } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 

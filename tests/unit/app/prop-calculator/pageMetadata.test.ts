@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 import {
     buildHubMetadata,
@@ -11,8 +12,6 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
 import { ALL_FIRMS } from '~/lib/prop-calculator';
 import { routes } from '~/lib/site/routes';
-
-import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 describe('buildToolMetadata', () => {
     it('gives the simulator a title, a description and a query-free canonical', async () => {

@@ -1,8 +1,6 @@
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';
 
 import type { AccountsText } from './AccountsMessage';
-import type { StoredFirmId } from './PlanKey';
-
 import {
     type ExternalFirmName,
     type FirmColumns,
@@ -13,6 +11,7 @@ import {
     firmKeyOf,
     modeledFirmName,
 } from './FirmKey';
+import type { StoredFirmId } from './PlanKey';
 
 export enum UpgradeChangeKind {
     Firm = 'firm',

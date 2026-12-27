@@ -1,5 +1,4 @@
 import type { AppRoute } from '~/lib/i18n/AppRoute';
-
 import {
     type AccountAlert,
     AlertKind,

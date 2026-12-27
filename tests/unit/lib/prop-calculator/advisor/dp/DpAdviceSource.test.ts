@@ -1,6 +1,5 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-
-import type { RateSearchStatus } from '~/lib/prop-calculator/core/AverageRewardSolver';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     DEFAULT_RULEBOOK,
@@ -62,10 +61,10 @@ import {
     serializePlanId,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
+import type { RateSearchStatus } from '~/lib/prop-calculator/core/AverageRewardSolver';
 import { solveAverageRewardPolicy } from '~/lib/prop-calculator/core/AverageRewardSolver';
 import { fundedDpModelGaps } from '~/lib/prop-calculator/core/FundedDpModelGaps';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { TOY_FINGERPRINT, toyDpConfig, toyDpPlan } from './dpFixtures';
 
 const RUNG_DOLLARS = 25;

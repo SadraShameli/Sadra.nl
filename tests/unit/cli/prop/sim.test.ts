@@ -1,5 +1,9 @@
 import { parseArgs } from 'citty';
 import { afterEach, describe, expect, expectTypeOf, it, vi } from 'vitest';
+import {
+    mffProLifetimeCapFixture,
+    WINNING_TRADER,
+} from '~tests/unit/lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
 
 import { liveArguments } from '~/cli/commands/prop/live/command';
 import optimizeFunded from '~/cli/commands/prop/optimize/funded/command';
@@ -77,10 +81,6 @@ import {
 import { findFirm } from '~/lib/prop-calculator/firms';
 import { runLiveDay } from '~/lib/prop-calculator/simulator';
 
-import {
-    mffProLifetimeCapFixture,
-    WINNING_TRADER,
-} from '~tests/unit/lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
 import { resetExitCode } from './exitCode';
 import { acceptedFlags, flagsNamedButNotAccepted } from './helpFlags';
 

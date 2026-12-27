@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Booking } from '~/lib/accounting/core/types';
-
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { ExternalId, LedgerId } from '~/lib/accounting/core/ids';
+import type { Booking } from '~/lib/accounting/core/types';
 import {
     postedEarlier,
     type PostedImport,

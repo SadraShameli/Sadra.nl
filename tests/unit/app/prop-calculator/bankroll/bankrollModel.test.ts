@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { TEST_ASSUMPTIONS } from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 import {
     bankrollBudgetPricing,
@@ -52,9 +54,6 @@ import {
     type SimOutputs,
     simulate,
 } from '~/lib/prop-calculator/simulator';
-
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
-import { TEST_ASSUMPTIONS } from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 function requirePlan(value: null | Plan | undefined): Plan {
     if (value === null || value === undefined)

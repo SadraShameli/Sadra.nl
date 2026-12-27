@@ -1,17 +1,15 @@
-import type { ReactNode } from 'react';
-
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider } from 'next-themes';
+import type { ReactNode } from 'react';
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 import { SiteHeader } from '~/app/[locale]/(app)/_components/SiteHeader';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { keepPresses, PRESSES_READY } from '~/lib/site/keepPresses';
 import { routes } from '~/lib/site/routes';
-
-import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 const auth = vi.hoisted(() => ({
     getServerSession: vi.fn<() => Promise<unknown>>(),

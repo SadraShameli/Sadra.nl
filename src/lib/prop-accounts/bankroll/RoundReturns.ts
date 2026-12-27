@@ -1,5 +1,3 @@
-import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
-
 import {
     compareText,
     type FirmKey,
@@ -24,6 +22,7 @@ import {
     summarizeCash,
 } from '~/lib/prop-accounts/metrics';
 import { dollars } from '~/lib/prop-calculator';
+import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
 import {
     bankrollCohortRisk,
     batchLossClosedForm,
@@ -36,7 +35,7 @@ import {
     type RealizedSampleNote,
     realizedSampleNoteOf,
 } from './RealizedLossRisk';
-import { roundBudgetStatus, type RoundBudgetStatus } from './RoundBudget';
+import { type RoundBudgetStatus, roundBudgetStatus } from './RoundBudget';
 import { roundCycleDaysOf } from './RoundCycle';
 
 const BOOTSTRAP_INTERVAL_LOWER_PERCENTILE = 10;

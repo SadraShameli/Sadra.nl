@@ -1,4 +1,18 @@
 import { describe, expect, it, vi } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { documentedLiveStartEntry } from '~tests/unit/lib/prop-accounts/liveStartFixtures';
+import {
+    assertUserScopedWhere,
+    createFakeDatabase,
+    FakeDatabaseError,
+    type FakeRow,
+    insertedColumnValues,
+    type IssuedQuery,
+    readTable,
+    TransactionStep,
+    transactionSteps,
+} from '~tests/unit/server/fakeDatabase';
 
 import { buildAccountListRows } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import { portfolioAlerts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
@@ -32,20 +46,6 @@ import { MAX_IMPORT_ROWS } from '~/lib/schemas/propAccounts';
 import { deviceRouter } from '~/server/api/routers/iot/device';
 import { createCallerFactory } from '~/server/api/trpc';
 
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
-import { documentedLiveStartEntry } from '~tests/unit/lib/prop-accounts/liveStartFixtures';
-import {
-    assertUserScopedWhere,
-    createFakeDatabase,
-    FakeDatabaseError,
-    type FakeRow,
-    insertedColumnValues,
-    type IssuedQuery,
-    readTable,
-    TransactionStep,
-    transactionSteps,
-} from '~tests/unit/server/fakeDatabase';
 import {
     accountCreateInput,
     accountRow,

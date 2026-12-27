@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import type { RawTransaction } from '~/lib/accounting/core/types';
-
 import { CrossSourceDeduplicator } from '~/lib/accounting/core/CrossSourceDeduplicator';
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { isoDateSchema } from '~/lib/accounting/core/date';
+import type { RawTransaction } from '~/lib/accounting/core/types';
 
 const AUTHORITY: Record<string, number> = { 'rise-csv': 2, 'wise-api': 1 };
 const dedupe = (txns: RawTransaction[]) =>

@@ -1,5 +1,6 @@
-import { defineCommand } from 'citty';
 import { writeFileSync } from 'node:fs';
+
+import { defineCommand } from 'citty';
 
 import { ui } from '~/cli/base/ui';
 import { failureText } from '~/cli/commands/prop/engineText';

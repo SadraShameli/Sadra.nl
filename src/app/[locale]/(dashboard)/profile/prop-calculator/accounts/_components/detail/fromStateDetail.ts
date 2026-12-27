@@ -1,9 +1,4 @@
 import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
-import type { PersonalRules } from '~/lib/prop-accounts';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-import type { UncertainValue } from '~/lib/prop-calculator/stats';
-
 import { stepAssumptionsHeading } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/value/valueChainStepLabels';
 import {
     overviewPlanOptInsOf,
@@ -14,6 +9,7 @@ import {
     type ValueChainFigures,
     ValueChainStepOutcomeKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import {
     accountFromStateRequestOf,
     personalAccountRequestOf,
@@ -24,6 +20,7 @@ import {
     engineSlotOf,
     type SlotEngine,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/engineSlot';
+import type { PersonalRules } from '~/lib/prop-accounts';
 import {
     type Dollars,
     type Plan,
@@ -43,6 +40,8 @@ import {
     ValueChainStepKind,
     type ValueResult,
 } from '~/lib/prop-calculator/advisor/value';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
 
 export enum ChainPositionViewKind {
     Pending = 'pending',

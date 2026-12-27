@@ -1,10 +1,9 @@
-import type { Plan } from '~/lib/prop-calculator/core/Plan';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import {
     canonicaliseLadder,
     type DayPolicy,
 } from '~/lib/prop-calculator/core/DayPolicy';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import type { PhaseAssumptions, ProjectionAssumptions } from './types';
 

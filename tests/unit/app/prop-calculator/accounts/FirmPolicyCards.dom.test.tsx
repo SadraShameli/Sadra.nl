@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 
 import {
     hasLiveProximity,
@@ -12,8 +13,6 @@ import {
     PooledCapScope,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 import { PooledCapCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/PooledCapCard';
-
-import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 
 const POOLED: PooledCapCardModel = {
     countingNote: 'Active and suspended funded accounts count toward a cap.',

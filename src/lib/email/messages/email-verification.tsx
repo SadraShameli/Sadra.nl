@@ -1,19 +1,17 @@
 import type { ReactElement } from 'react';
-
 import { Heading, Link, Text } from 'react-email';
-
-import type { SignUpProof } from '~/lib/auth/emailLinkOptions';
-import type { TextContext } from '~/lib/i18n/Translator';
 
 import {
     emailCodeLifetimeText,
     EmailLink,
     emailLinkLifetimeText,
 } from '~/lib/auth/EmailLink';
+import type { SignUpProof } from '~/lib/auth/emailLinkOptions';
 import { EmailKind } from '~/lib/email/EmailKind';
 import { EmailMessage } from '~/lib/email/message';
 import { BaseEmail } from '~/lib/email/templates/base';
 import { explicitLocalePath } from '~/lib/i18n/localePath';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { routes } from '~/lib/site/routes';
 import { SITE_NAME } from '~/lib/site/siteName';
 import { getPublicSiteOrigin } from '~/lib/site/url';

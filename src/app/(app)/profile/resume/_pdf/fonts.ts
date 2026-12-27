@@ -1,6 +1,7 @@
 import 'server-only';
-import { Font } from '@react-pdf/renderer';
 import path from 'node:path';
+
+import { Font } from '@react-pdf/renderer';
 
 const GEIST_FACES = [
     { file: 'Geist-Regular.ttf', fontStyle: 'normal', fontWeight: 400 },

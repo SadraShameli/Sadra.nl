@@ -1,5 +1,3 @@
-import type { Plan, TradingFirm } from '~/lib/prop-calculator';
-
 import {
     accountsMessage,
     AccountStage,
@@ -8,6 +6,7 @@ import {
     PlanKeyResolutionKind,
 } from '~/lib/prop-accounts/core';
 import { fundedSlotRoomOf } from '~/lib/prop-accounts/metrics';
+import type { Plan, TradingFirm } from '~/lib/prop-calculator';
 
 import { type AccountAlert, AlertSubjectKind } from './AccountAlert';
 import {

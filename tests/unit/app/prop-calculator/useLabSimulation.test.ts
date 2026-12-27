@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest';
-
-import type {
-    LabRunInputs,
-    LabScenarioInputs,
-    LabScenarioResult,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import {
     lifetimeCapPoolingGapOf,
     simulateLabScenario,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorker';
+import type {
+    LabRunInputs,
+    LabScenarioInputs,
+    LabScenarioResult,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
 import {
     CorrelationMode,
     DayStopRuleKind,
@@ -22,8 +22,6 @@ import {
     simulatePortfolio,
 } from '~/lib/prop-calculator';
 import { findFirm } from '~/lib/prop-calculator/firms';
-
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 const mffPro = findFirm(FirmId.Mffu)?.findPlan({
     accountSize: 50_000,

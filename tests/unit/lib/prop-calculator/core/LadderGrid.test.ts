@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { englishOf, inEnglish } from '~tests/stubs/engineText';
 
 import { describeLadderGridFailure } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useLadderSearch';
 import { propToolsMessages } from '~/lib/i18n/messages/en/propTools';
@@ -15,8 +16,6 @@ import {
     MAX_LADDER_SLOTS,
     validateLadderGrid,
 } from '~/lib/prop-calculator/core';
-
-import { englishOf, inEnglish } from '~tests/stubs/engineText';
 
 const valid: LadderGridConfig = { lo: 100, max: 800, slots: 4, step: 100 };
 

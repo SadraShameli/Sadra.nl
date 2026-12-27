@@ -1,5 +1,4 @@
 import type { EmailLink } from '~/lib/auth/EmailLink';
-
 import { sessionStorageOrNull } from '~/lib/browserStorage';
 
 const PENDING_EMAIL_KEY = 'auth.pendingEmail.v1';

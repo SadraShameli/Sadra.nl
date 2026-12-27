@@ -1,6 +1,5 @@
-import type { NextRequest } from 'next/server';
-
 import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
+import type { NextRequest } from 'next/server';
 
 import { PAGE_OWNER_HEADER, sessionForPage } from '~/lib/auth/pageOwner';
 import { auth } from '~/lib/auth/server';

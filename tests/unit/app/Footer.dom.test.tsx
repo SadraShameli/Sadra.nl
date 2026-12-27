@@ -5,8 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Footer from '~/app/[locale]/(app)/_components/Footer';
 import {
     LEGAL_NAV_ENTRIES,
-    navMenuOf,
     NavMenuId,
+    navMenuOf,
 } from '~/app/[locale]/(app)/_components/navigation/siteNavigation';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';

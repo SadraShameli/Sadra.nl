@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     type AccountState,
@@ -28,8 +29,6 @@ import {
     ReconstructedLiveKind,
     type SizingAdvisor,
 } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const ZERO_DAY = {
     dayPnL: dollars(0),

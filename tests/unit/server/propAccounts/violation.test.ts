@@ -1,7 +1,18 @@
-import { getTableConfig } from 'drizzle-orm/pg-core';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
+import { getTableConfig } from 'drizzle-orm/pg-core';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+    assertUserScopedWhere,
+    type FakeRow,
+    insertedColumnValues,
+    type IssuedQuery,
+    readTable,
+    TransactionStep,
+    transactionSteps,
+    writeTable,
+} from '~tests/unit/server/fakeDatabase';
 
 import { isWithinRateLimit } from '~/lib/observability/rate-limit';
 import { RuleViolationKind, ViolationSource } from '~/lib/prop-accounts';
@@ -13,16 +24,6 @@ import {
 } from '~/lib/schemas/propAccountOutputs';
 import { propRuleViolation } from '~/server/db/schemas/prop';
 
-import {
-    assertUserScopedWhere,
-    type FakeRow,
-    insertedColumnValues,
-    type IssuedQuery,
-    readTable,
-    TransactionStep,
-    transactionSteps,
-    writeTable,
-} from '~tests/unit/server/fakeDatabase';
 import {
     accountUpdateInput,
     callerFor,

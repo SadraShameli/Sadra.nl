@@ -6,9 +6,8 @@ import { isReducedMotionPreferred } from '~/components/useIsReducedMotion';
 import { cn } from '~/lib/utilities';
 
 import type { LetterState } from './LetterState';
-import type { ObjectKind } from './ObjectPart';
-
 import { isInMotion, type ObjectMotion, playMotion } from './ObjectMotion';
+import type { ObjectKind } from './ObjectPart';
 import { useObjectLean } from './useObjectLean';
 import { useRefusalShake } from './useRefusalShake';
 

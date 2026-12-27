@@ -4,8 +4,6 @@ import { createRoot, type Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { ProgramRow } from '~/lib/lifting/OfficialCatalog';
-
 import { LiftingSettingsForm } from '~/app/[locale]/(dashboard)/profile/_components/LiftingSettingsForm';
 import { AnalyticsDashboard } from '~/app/[locale]/(dashboard)/profile/lifting/_components/AnalyticsDashboard';
 import { BodyView } from '~/app/[locale]/(dashboard)/profile/lifting/_components/BodyView';
@@ -28,6 +26,7 @@ import { WorkoutDetailView } from '~/app/[locale]/(dashboard)/profile/lifting/_c
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { PendingPage } from '~/components/PendingPage';
 import { TooltipProvider } from '~/components/ui/tooltip';
+import type { ProgramRow } from '~/lib/lifting/OfficialCatalog';
 import { EMPTY_PROGRAM_DRAFT } from '~/lib/lifting/programs/ProgramDraft';
 
 const harness = vi.hoisted(() => ({ seeds: [] as unknown[] }));

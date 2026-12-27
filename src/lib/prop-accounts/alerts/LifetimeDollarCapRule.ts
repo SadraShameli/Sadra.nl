@@ -12,8 +12,8 @@ import {
     PayoutStatus,
     PlanKeyResolutionKind,
     sumUsdCents,
-    usdCents,
     type UsdCents,
+    usdCents,
     usdCentsFromDollars,
     usdCentsToDollars,
 } from '~/lib/prop-accounts/core';
@@ -26,7 +26,6 @@ import {
 } from '~/lib/prop-calculator/core';
 
 import type { AccountAlert } from './AccountAlert';
-
 import {
     type AlertContext,
     type AlertSnapshotRow,

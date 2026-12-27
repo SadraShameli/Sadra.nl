@@ -3,8 +3,6 @@
 import { useId } from 'react';
 import { z } from 'zod';
 
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import { LabelWithInfo } from '~/components/LabelWithInfo';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { Field, FieldDescription } from '~/components/ui/field';
@@ -23,8 +21,7 @@ import {
     objectiveApplicability,
     type RankingSurface,
 } from '~/lib/prop-calculator/advisor/actions';
-
-import type { ToolsText } from './ToolsText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import {
     type AutomaticObjectiveBasis,
@@ -36,6 +33,7 @@ import {
 } from './CalculatorProvider';
 import { CalculatorActionType } from './calculatorReducer';
 import { objectiveOptions } from './objectiveRanking';
+import type { ToolsText } from './ToolsText';
 
 const objectiveSchema = z.enum(SizingObjective);
 

@@ -1,11 +1,8 @@
-import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import type { CopyGroupRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/copyGroups/copyGroupRows';
-import type { AccountsText } from '~/lib/prop-accounts/core';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import { payoutBlockReasonText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutTexts';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
 import { exposureUnavailableText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountStateReasonText';
 import { readinessOverridesOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/personalRuleOptions';
+import type { CopyGroupRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/copyGroups/copyGroupRows';
 import {
     accountStatesForRows,
     ledgerOrDateFailure,
@@ -29,6 +26,7 @@ import {
     PortfolioLedger,
     replacementStats,
 } from '~/lib/prop-accounts';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import {
     DayStopRuleKind,
     findFirm,
@@ -51,6 +49,7 @@ import {
     type RulebookParameters,
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import {
     type CopyGroupSimulationMemberInput,

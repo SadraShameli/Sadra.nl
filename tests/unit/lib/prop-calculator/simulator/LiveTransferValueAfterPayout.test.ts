@@ -11,11 +11,11 @@ import {
 } from '~/lib/prop-calculator/core';
 import { findFirm } from '~/lib/prop-calculator/firms';
 import {
+    liveTransferValueAfterPayout,
     resolveDayPolicy,
     SIM_DEFAULTS,
     type SimInputs,
 } from '~/lib/prop-calculator/simulator';
-import { liveTransferValueAfterPayout } from '~/lib/prop-calculator/simulator';
 import { runLiveTransferContinuation } from '~/lib/prop-calculator/simulator/livePhase';
 import {
     liveTransferOptionsFor,

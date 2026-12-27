@@ -1,16 +1,14 @@
-import type { DateRange } from 'react-day-picker';
-
 import { act } from 'react';
+import type { DateRange } from 'react-day-picker';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { FilterDateRangeProperties } from '~/components/ui/filter-date-range';
 
 import {
     earliestReadingDay,
     readingsWindowOf,
 } from '~/app/[locale]/(app)/_components/Reading/helpers';
 import ReadingSection from '~/app/[locale]/(app)/_components/Reading/Reading';
+import type { FilterDateRangeProperties } from '~/components/ui/filter-date-range';
 import {
     finestGranularityForRange,
     isReadingsSpanWithinCap,

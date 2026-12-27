@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import {
     describeResetFee,
@@ -12,8 +13,6 @@ import {
     percent,
     RetryKind,
 } from '~/lib/prop-calculator';
-
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 const NO_FEES: FeeSchedule = {
     activation: dollars(0),

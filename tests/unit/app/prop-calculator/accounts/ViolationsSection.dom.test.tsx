@@ -1,17 +1,10 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { RouterOutputs } from '~/trpc/react';
-
-import { ViolationsSection } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/ViolationsSection';
-import { formatDisplayDate } from '~/lib/format';
 import {
-    RuleViolationKind,
-    usdCents,
-    ViolationSource,
-} from '~/lib/prop-accounts';
-
+    clickColumnHeader,
+    columnTexts,
+} from '~tests/unit/app/prop-calculator/tableSorting';
 import {
     dialogTitled,
     findDialogTitled,
@@ -23,7 +16,16 @@ import {
     openRowActions,
     rowActionLabels,
 } from '~tests/unit/components/rowActionsMenu';
-import { clickColumnHeader, columnTexts } from '~tests/unit/app/prop-calculator/tableSorting';
+
+import { ViolationsSection } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/ViolationsSection';
+import { formatDisplayDate } from '~/lib/format';
+import {
+    RuleViolationKind,
+    usdCents,
+    ViolationSource,
+} from '~/lib/prop-accounts';
+import type { RouterOutputs } from '~/trpc/react';
+
 import { pickOption } from './pickOption';
 
 type ViolationRow = RouterOutputs['propAccounts']['violation']['list'][number];

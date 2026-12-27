@@ -1,7 +1,6 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
 import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 import { TOOLS_TEXT } from '~tests/stubs/toolsText';

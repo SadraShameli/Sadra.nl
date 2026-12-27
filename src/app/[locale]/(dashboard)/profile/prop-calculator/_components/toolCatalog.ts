@@ -18,7 +18,6 @@ import {
 
 import type { NavigationKey } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import type { AppRoute } from '~/lib/i18n/AppRoute';
-
 import { BankrollUrlParameter } from '~/lib/schemas/bankrollUrlParameter';
 import { routes } from '~/lib/site/routes';
 

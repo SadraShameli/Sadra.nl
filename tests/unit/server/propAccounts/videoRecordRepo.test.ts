@@ -1,4 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
+import {
+    assertUserScopedWhere,
+    createFakeDatabase,
+    type FakeRow,
+    type IssuedQuery,
+    readTable,
+    TransactionStep,
+} from '~tests/unit/server/fakeDatabase';
 
 import {
     PROP_QUOTA_LIMITS,
@@ -8,14 +16,6 @@ import {
 } from '~/lib/prop-accounts/server';
 import { PropQuota, PropRecord } from '~/lib/schemas/propAccountOutputs';
 
-import {
-    assertUserScopedWhere,
-    createFakeDatabase,
-    type FakeRow,
-    type IssuedQuery,
-    readTable,
-    TransactionStep,
-} from '~tests/unit/server/fakeDatabase';
 import { accountRow, TABLES, USER_ID } from './propRouterHarness';
 import {
     bankrollTransferRow,

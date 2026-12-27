@@ -1,11 +1,10 @@
 import { Ban } from 'lucide-react';
 
-import type { AssessmentResult, ComponentScore } from '~/lib/schemas/trading';
-
 import { TextWithInfo } from '~/components/TextWithInfo';
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { Progress } from '~/components/ui/progress';
 import { useText } from '~/lib/i18n/useText';
+import type { AssessmentResult, ComponentScore } from '~/lib/schemas/trading';
 import { WEIGHT_CATEGORY_VALUES } from '~/lib/trading/types';
 
 const FULL_PERCENT = 100;

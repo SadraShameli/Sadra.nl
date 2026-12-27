@@ -10,8 +10,6 @@ import {
     ZeroFactor,
 } from 'three';
 
-import type { StagePalette } from '~/lib/site/stage/StagePalette';
-
 import { SeededRandom } from '~/lib/site/DecorativeSeries';
 import { mix } from '~/lib/site/stage/MotionTrack';
 import {
@@ -20,6 +18,7 @@ import {
     type StageCanvas,
     type StageTexture,
 } from '~/lib/site/stage/StageCanvas';
+import type { StagePalette } from '~/lib/site/stage/StagePalette';
 import { ColorMode } from '~/lib/theme';
 
 const TEXTURE_SIZE = 512;

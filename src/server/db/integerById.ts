@@ -1,6 +1,5 @@
-import type { AnyPgColumn } from 'drizzle-orm/pg-core';
-
 import { type SQL, sql } from 'drizzle-orm';
+import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 
 export function integerById(
     id: AnyPgColumn,

@@ -3,8 +3,6 @@
 import { useTranslations } from 'next-intl';
 import { useId } from 'react';
 
-import type { CredentialMetaField } from '~/lib/accounting/credentials/index';
-
 import { NumberInput } from '~/components/TypedNumberInput';
 import {
     Field,
@@ -13,6 +11,7 @@ import {
     FieldLabel,
 } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
+import type { CredentialMetaField } from '~/lib/accounting/credentials/index';
 import { MetaFieldType } from '~/lib/accounting/credentials/index';
 
 import { SelectFieldInput } from './SelectFieldInput';

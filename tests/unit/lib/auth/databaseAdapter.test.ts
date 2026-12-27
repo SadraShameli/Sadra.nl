@@ -1,12 +1,11 @@
 import { expect, it } from 'vitest';
-
-import { authDatabaseAdapter } from '~/lib/auth/databaseAdapter';
-
 import {
     createFakeDatabase,
     TransactionStep,
     transactionSteps,
 } from '~tests/unit/server/fakeDatabase';
+
+import { authDatabaseAdapter } from '~/lib/auth/databaseAdapter';
 
 function where(field: string) {
     return [{ field, value: 'user-1' }];

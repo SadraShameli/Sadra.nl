@@ -1,15 +1,14 @@
 import type { DocumentedRule } from './DocumentedRule';
-import type {
-    EvalRuleContext,
-    FundedRuleContext,
-    LiveRuleContext,
-} from './RuleContext';
-
 import { EvalLadderRule } from './EvalLadderRule';
 import { EvalMaxRiskRule } from './EvalMaxRiskRule';
 import { FundedFixedRiskRule } from './FundedFixedRiskRule';
 import { LiveCushionPercentRule } from './LiveCushionPercentRule';
 import { EvalSizingMode, type RulebookParameters } from './Rulebook';
+import type {
+    EvalRuleContext,
+    FundedRuleContext,
+    LiveRuleContext,
+} from './RuleContext';
 import { SizingStage } from './SizingStage';
 
 export function createDocumentedRule(

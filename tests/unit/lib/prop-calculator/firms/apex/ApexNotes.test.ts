@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { SPACED_DOUBLE_HYPHEN } from '~tests/unit/proseDashes';
 
 import { ApexVariant, FirmId } from '~/lib/prop-calculator/core';
 import { isFundedDpEligible } from '~/lib/prop-calculator/core/FundedStateValue';
 import { firmNotesOf } from '~/lib/prop-calculator/firms';
 import { ApexTraderFunding } from '~/lib/prop-calculator/firms/apex/ApexTraderFunding';
-
-import { SPACED_DOUBLE_HYPHEN } from '~tests/unit/proseDashes';
 
 const notes = firmNotesOf(FirmId.Apex);
 

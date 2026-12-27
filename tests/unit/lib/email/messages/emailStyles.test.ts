@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { htmlOf } from '~tests/stubs/renderedEmail';
 
 import { EmailKind } from '~/lib/email/EmailKind';
 import { AccountDeletionEmail } from '~/lib/email/messages/account-deletion';
@@ -16,8 +17,6 @@ import { SignUpNotificationEmail } from '~/lib/email/messages/signup-notificatio
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { theme } from '~/server/email/theme';
-
-import { htmlOf } from '~tests/stubs/renderedEmail';
 
 const TEXT = textIn(Locale.English, 'email');
 const TO = 'a@b.test';

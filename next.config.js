@@ -1,7 +1,8 @@
-import { withSentryConfig } from '@sentry/nextjs/config';
-import createNextIntlPlugin from 'next-intl/plugin';
 import { availableParallelism, totalmem } from 'node:os';
 import { fileURLToPath } from 'node:url';
+
+import { withSentryConfig } from '@sentry/nextjs/config';
+import createNextIntlPlugin from 'next-intl/plugin';
 
 import { developmentHosts } from './src/developmentHosts.js';
 import './src/environment.js';

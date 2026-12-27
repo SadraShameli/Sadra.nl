@@ -1,4 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    createFakeDatabase,
+    type FakeRow,
+    type IssuedQuery,
+} from '~tests/unit/server/fakeDatabase';
 
 import {
     forgetMailTo,
@@ -11,12 +16,6 @@ import { MagicLinkEmail } from '~/lib/email/messages/magic-link';
 import { signUpNoticeId } from '~/lib/email/messages/signup-notification';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
-
-import {
-    createFakeDatabase,
-    type FakeRow,
-    type IssuedQuery,
-} from '~tests/unit/server/fakeDatabase';
 
 const state = vi.hoisted(() => ({
     captureError: vi.fn(),

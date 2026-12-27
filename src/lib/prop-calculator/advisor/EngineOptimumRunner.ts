@@ -18,13 +18,6 @@ import {
 } from '~/lib/prop-calculator/optimize';
 import { type SimInputs, simulate } from '~/lib/prop-calculator/simulator';
 
-import type {
-    EngineOptimumRequest,
-    FundedSweepFreshRequest,
-    LadderSearchRequest,
-    LadderSearchRequestSource,
-} from './EngineOptimumRequest';
-
 import { AdviceSource } from './AdviceSource';
 import {
     liveTransferAssumptionOf,
@@ -39,6 +32,12 @@ import {
     type FundedSweepOptimumResult,
     FundedSweepOptimumResultKind,
 } from './EngineOptimum';
+import type {
+    EngineOptimumRequest,
+    FundedSweepFreshRequest,
+    LadderSearchRequest,
+    LadderSearchRequestSource,
+} from './EngineOptimumRequest';
 import { applyEnginePolicy } from './EnginePolicyBuilder';
 import {
     type FundedFromStateSweepResult,

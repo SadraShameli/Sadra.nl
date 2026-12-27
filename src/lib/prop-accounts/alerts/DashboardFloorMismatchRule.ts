@@ -2,7 +2,6 @@ import { accountsMessage, dollarsPart } from '~/lib/prop-accounts/core';
 import { AccountStateKind } from '~/lib/prop-accounts/metrics';
 
 import type { AccountAlert } from './AccountAlert';
-
 import { isActive, type MonitoredAccount } from './AlertContext';
 import { AlertKind } from './AlertKind';
 import { AccountAlertRule } from './AlertRule';

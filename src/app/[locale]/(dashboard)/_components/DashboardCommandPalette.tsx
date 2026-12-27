@@ -14,13 +14,12 @@ import {
     CommandList,
 } from '~/components/ui/command';
 
+import { useCalculatorQuery } from './calculatorQuery';
 import type {
     DashboardGroup,
     DashboardItem,
     DashboardPageLink,
 } from './navigationItems';
-
-import { useCalculatorQuery } from './calculatorQuery';
 import { paletteScore } from './paletteScore';
 
 export function DashboardCommandPalette({

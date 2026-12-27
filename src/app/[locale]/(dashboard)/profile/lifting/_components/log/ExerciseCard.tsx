@@ -25,7 +25,6 @@ import { cn } from '~/lib/utilities';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import type { LoggedSet, SetValues } from './setForm';
-
 import { SET_GRID_CLASS, SetRow } from './SetRow';
 
 type WorkoutExercise = NonNullable<

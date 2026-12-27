@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ProgramSchedule } from '~/lib/lifting/types';
-
 import { OFFICIAL_PROGRAMS } from '~/lib/lifting/programs/official';
 import {
     EMPTY_PROGRAM_DRAFT,
@@ -16,6 +14,7 @@ import {
 import { positionWithin } from '~/lib/lifting/programs/programPosition';
 import { isEveryWeekTheSame } from '~/lib/lifting/programs/programWeeks';
 import { customProgramInputSchema } from '~/lib/lifting/schemas';
+import type { ProgramSchedule } from '~/lib/lifting/types';
 
 const MIXED: ProgramSchedule = {
     weeks: [70, 60].map((percent, index) => ({

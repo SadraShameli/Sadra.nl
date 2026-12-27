@@ -1,16 +1,14 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { LightAssessment } from '~/lib/trading/analytics';
-
-import { KpiStrip } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/analytics/KpiStrip';
-
 import { MISSING_REASON_BUTTON_SELECTOR } from '~tests/unit/app/prop-calculator/missingValue';
 import {
     statStripCaption,
     statStripValue,
 } from '~tests/unit/app/prop-calculator/statStripValue';
+
+import { KpiStrip } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/analytics/KpiStrip';
+import type { LightAssessment } from '~/lib/trading/analytics';
 
 function graded(
     id: string,

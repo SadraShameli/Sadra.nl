@@ -1,9 +1,3 @@
-import type {
-    ReconstructedAccount,
-    ReconstructedFundedOrEvalAccount,
-} from '~/lib/prop-calculator/advisor/ReconstructedAccount';
-import type { UncertainValue } from '~/lib/prop-calculator/stats';
-
 import { errorMessage } from '~/lib/errorMessage';
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';
 import {
@@ -23,6 +17,10 @@ import {
     resolveDocumentedRetainedCushion,
     toSimInputs,
 } from '~/lib/prop-calculator/advisor/policy';
+import type {
+    ReconstructedAccount,
+    ReconstructedFundedOrEvalAccount,
+} from '~/lib/prop-calculator/advisor/ReconstructedAccount';
 import {
     activationFee,
     CENTS_PER_DOLLAR,
@@ -43,6 +41,7 @@ import {
     LiveTransferNoteKind,
     liveTransferValueAfterPayout,
 } from '~/lib/prop-calculator/simulator';
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
 
 import { evalStartAccount } from './EvalStartAccount';
 import { MilestoneKind } from './MilestoneKind';

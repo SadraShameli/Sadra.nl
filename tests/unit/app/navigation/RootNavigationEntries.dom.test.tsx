@@ -1,14 +1,13 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 import { NavMenuEntry } from '~/app/[locale]/(app)/_components/navigation/NavMenuEntry';
 import { RootAccountingEntry } from '~/app/[locale]/(app)/_components/navigation/RootNavigationEntries';
 import { ACCOUNTING_NAV_ENTRY } from '~/app/[locale]/(app)/_components/navigation/siteNavigation';
 import { NavEntryView } from '~/app/[locale]/(app)/_components/navigation/StreamedNavEntry';
 import { ROLE } from '~/lib/auth/roles';
-
-import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 interface SessionStub {
     current: null | { readonly user: { readonly role: string } };

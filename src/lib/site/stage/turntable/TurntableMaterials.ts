@@ -7,8 +7,6 @@ import {
     SRGBColorSpace,
 } from 'three';
 
-import type { StagePalette } from '~/lib/site/stage/StagePalette';
-
 import { SeededRandom } from '~/lib/site/DecorativeSeries';
 import {
     context2d,
@@ -16,6 +14,7 @@ import {
     type StageTexture,
 } from '~/lib/site/stage/StageCanvas';
 import { metal } from '~/lib/site/stage/StageMaterials';
+import type { StagePalette } from '~/lib/site/stage/StagePalette';
 
 const GRAIN_WIDTH = 1024;
 const GRAIN_HEIGHT = 256;

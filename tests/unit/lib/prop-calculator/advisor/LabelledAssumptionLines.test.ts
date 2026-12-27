@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     AssumptionBias,
@@ -14,8 +16,6 @@ import {
     LiveTransferContinuationKind,
     LiveTransferNoteKind,
 } from '~/lib/prop-calculator/simulator';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const LIVE_TRANSFER: LiveTransferHazardAssumption = {
     bias: AssumptionBias.Neutral,

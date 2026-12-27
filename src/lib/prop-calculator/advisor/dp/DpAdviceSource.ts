@@ -1,5 +1,3 @@
-import type { EvalStateValueResult } from '~/lib/prop-calculator/core';
-
 import {
     aggressiveOptimumChurnReasons,
     DifferenceReason,
@@ -25,6 +23,7 @@ import {
     DpSampleStage,
     DpSamplesUnavailableReason,
 } from '~/lib/prop-calculator/advisor/DpAdviceRow';
+import type { EvalStateValueResult } from '~/lib/prop-calculator/core';
 import {
     type AccountState,
     CENTS_PER_DOLLAR,

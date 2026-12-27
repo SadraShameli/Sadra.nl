@@ -1,13 +1,12 @@
 'use client';
 
-import type { DateRange } from 'react-day-picker';
-
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { parseISO, subDays } from 'date-fns';
 import { ChevronDown } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useId, useMemo, useState } from 'react';
+import type { DateRange } from 'react-day-picker';
 import {
     type ControllerRenderProps,
     useForm,
@@ -15,12 +14,6 @@ import {
     useWatch,
 } from 'react-hook-form';
 import { z } from 'zod';
-
-import type { MatchType } from '~/lib/accounting/core/rules/matcher';
-import type {
-    BookingDirection,
-    LedgerReference,
-} from '~/lib/accounting/core/types';
 
 import {
     LedgerLoadNotice,
@@ -48,10 +41,15 @@ import { Input } from '~/components/ui/input';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useToday } from '~/components/useToday';
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
+import type { MatchType } from '~/lib/accounting/core/rules/matcher';
 import {
     MATCH_TYPES,
     rulePatternProblem,
 } from '~/lib/accounting/core/rules/matcher';
+import type {
+    BookingDirection,
+    LedgerReference,
+} from '~/lib/accounting/core/types';
 import { BOOKING_DIRECTIONS } from '~/lib/accounting/core/types';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { useText } from '~/lib/i18n/useText';
@@ -544,11 +542,13 @@ function BacktestPreview({
     query,
 }: {
     query: LoadedQuery & {
-        data?: {
-            matchCount: number;
-            totalByCurrency: Record<string, number>;
-            transactionCount: number;
-        } | undefined;
+        data?:
+            | {
+                  matchCount: number;
+                  totalByCurrency: Record<string, number>;
+                  transactionCount: number;
+              }
+            | undefined;
         isFetching: boolean;
     };
 }) {

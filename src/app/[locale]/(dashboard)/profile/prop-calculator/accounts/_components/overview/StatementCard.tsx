@@ -15,11 +15,10 @@ import { DataTableColumnsMenuPlace } from '~/components/ui/data-table-columns-me
 import { useText } from '~/lib/i18n/useText';
 
 import type { StatementCardModel } from './overviewModel';
-import type { OverviewText } from './OverviewText';
-
 import { OverviewEmptyPanel, OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
+import type { OverviewText } from './OverviewText';
 import { PurchaseCohortsView } from './PurchaseCohortsView';
 
 const MonthlyPayoutChart = dynamic(

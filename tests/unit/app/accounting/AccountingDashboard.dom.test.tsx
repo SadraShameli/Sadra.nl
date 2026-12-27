@@ -3,17 +3,15 @@ import { addDays } from 'date-fns';
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { ConversionResult } from '~/lib/accounting/core/types';
-import type { UnreadImport } from '~/lib/accounting/runs/unreadImport';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { AccountingDashboard } from '~/app/[locale]/(dashboard)/profile/accounting/_components/AccountingDashboard';
 import { discardShownVisit } from '~/components/pageVisit';
 import { isoDateSchema } from '~/lib/accounting/core/date';
+import type { ConversionResult } from '~/lib/accounting/core/types';
+import type { UnreadImport } from '~/lib/accounting/runs/unreadImport';
 import { formatDisplayDate } from '~/lib/format';
 import { localIsoDate } from '~/lib/localDate';
-
-import { typeInto } from '~tests/unit/components/formDialog';
 
 const harness = vi.hoisted(() => ({
     credentials: {

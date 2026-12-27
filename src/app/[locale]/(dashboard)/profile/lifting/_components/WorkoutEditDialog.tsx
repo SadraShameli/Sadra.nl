@@ -8,13 +8,12 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
 
-import type { UnitWeight } from '~/lib/lifting/types';
-
 import { FormDialog } from '~/components/FormDialog';
 import { FormControlField, FormTextField } from '~/components/FormFields';
 import { Dialog } from '~/components/ui/dialog';
 import { Textarea } from '~/components/ui/textarea';
 import { WeightUnit } from '~/lib/lifting/format';
+import type { UnitWeight } from '~/lib/lifting/types';
 import {
     readWeight,
     weightTextSchema,

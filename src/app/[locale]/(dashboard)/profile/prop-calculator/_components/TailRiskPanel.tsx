@@ -3,8 +3,6 @@
 import { ChartNoAxesColumn } from 'lucide-react';
 import { type ReactNode, useMemo } from 'react';
 
-import type { SimOutputs } from '~/lib/prop-calculator';
-
 import { MissingValue } from '~/components/MissingValue';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { SampledSentence } from '~/components/SampledText';
@@ -18,6 +16,7 @@ import {
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useText } from '~/lib/i18n/useText';
+import type { SimOutputs } from '~/lib/prop-calculator';
 import { percentile } from '~/lib/prop-calculator/stats';
 
 import { readyValue } from './bankroll/bankrollStatItems';

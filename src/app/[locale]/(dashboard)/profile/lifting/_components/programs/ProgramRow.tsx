@@ -1,6 +1,5 @@
-import type { ReactNode } from 'react';
-
 import { ArrowRight } from 'lucide-react';
+import type { ReactNode } from 'react';
 
 import { UnbrokenFacts } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/UnbrokenFacts';
 import { PanelSubheading } from '~/components/PanelSubheading';

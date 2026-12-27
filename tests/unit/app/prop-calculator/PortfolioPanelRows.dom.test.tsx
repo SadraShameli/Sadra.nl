@@ -9,19 +9,6 @@ import {
     type Mock,
     vi,
 } from 'vitest';
-
-import type { PortfolioEntry } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
-
-import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
-import { buildSimInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorSimInputs';
-import PortfolioPanel from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/PortfolioPanel';
-import {
-    ALL_FIRMS,
-    InstrumentSymbol,
-    type PlanOptIns,
-} from '~/lib/prop-calculator';
-import { CALCULATOR_SCALAR_BOUNDS } from '~/lib/schemas/url';
-
 import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 import {
     dialogControl,
@@ -36,6 +23,18 @@ import {
     openRowActions,
     rowActionLabels,
 } from '~tests/unit/components/rowActionsMenu';
+
+import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
+import { buildSimInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorSimInputs';
+import PortfolioPanel from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/PortfolioPanel';
+import type { PortfolioEntry } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import {
+    ALL_FIRMS,
+    InstrumentSymbol,
+    type PlanOptIns,
+} from '~/lib/prop-calculator';
+import { CALCULATOR_SCALAR_BOUNDS } from '~/lib/schemas/url';
+
 import { pickOption } from './accounts/pickOption';
 import { expectDialogFieldGridsOneColumnBelowMd } from './dialogFieldGrids';
 import { fieldValidation } from './labelledControl';

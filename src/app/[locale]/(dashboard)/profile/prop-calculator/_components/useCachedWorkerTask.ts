@@ -9,13 +9,12 @@ import {
     useSyncExternalStore,
 } from 'react';
 
+import { ComputationCache } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/computationCache';
+import { useIsComputationHeld } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationHold';
 import type {
     ComputationId,
     ComputationResultMap,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationId';
-
-import { ComputationCache } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/computationCache';
-import { useIsComputationHeld } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationHold';
 import { subscribeNever } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/subscribeNever';
 import {
     ComputationCacheContext,

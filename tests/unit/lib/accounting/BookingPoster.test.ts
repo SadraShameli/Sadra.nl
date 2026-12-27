@@ -1,11 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { PostingAttempt } from '~/lib/accounting/providers/provider';
-
 import { BookingPoster } from '~/lib/accounting/BookingPoster';
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { LedgerId } from '~/lib/accounting/core/ids';
+import type { PostingAttempt } from '~/lib/accounting/providers/provider';
 import { PostingLease } from '~/lib/accounting/runs/PostingLease';
 import { errorTextIn } from '~/lib/i18n/errorTextIn';
 import { Locale } from '~/lib/i18n/Locale';

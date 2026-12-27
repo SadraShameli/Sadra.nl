@@ -27,8 +27,8 @@ import {
     RUIN_FIRST_NOT_APPLICABLE_MESSAGE,
     type TableColumn,
     TablePrinter,
-    tradingArguments,
     type TradingArguments,
+    tradingArguments,
     TradingInputs,
 } from '~/cli/commands/prop/shared';
 import {

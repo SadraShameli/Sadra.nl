@@ -1,5 +1,4 @@
 import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
-
 import { totalRoiOnCost } from '~/lib/prop-calculator';
 
 export function cashFlowRoiOnSpend(

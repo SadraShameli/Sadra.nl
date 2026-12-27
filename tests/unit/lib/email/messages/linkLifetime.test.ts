@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { htmlOf, textOf } from '~tests/stubs/renderedEmail';
 
 import { EmailVerificationEmail } from '~/lib/email/messages/email-verification';
 import { MagicLinkEmail } from '~/lib/email/messages/magic-link';
@@ -6,8 +7,6 @@ import { PasswordResetEmail } from '~/lib/email/messages/password-reset';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { SITE_NAME } from '~/lib/site/siteName';
-
-import { htmlOf, textOf } from '~tests/stubs/renderedEmail';
 
 const TEXT = textIn(Locale.English, 'email');
 const URL = 'https://sadra.nl/api/auth/link?token=abc';

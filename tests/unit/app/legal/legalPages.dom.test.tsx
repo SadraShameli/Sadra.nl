@@ -1,10 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { hrefOf, render, unmountAll } from '~tests/unit/app/auth/authScreen';
 
 import PrivacyPage from '~/app/[locale]/(app)/legal/privacy/page';
 import TermsPage from '~/app/[locale]/(app)/legal/terms/page';
 import { routes } from '~/lib/site/routes';
-
-import { hrefOf, render, unmountAll } from '~tests/unit/app/auth/authScreen';
 
 const PAGES = [
     ['privacy policy', PrivacyPage, 'Privacy policy'],

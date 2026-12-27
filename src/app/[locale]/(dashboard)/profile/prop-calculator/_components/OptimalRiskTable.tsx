@@ -3,14 +3,6 @@
 import { Target } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 
-import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
-import type {
-    Dollars,
-    Plan,
-    SimInputs,
-    SimOutputs,
-} from '~/lib/prop-calculator';
-
 import { packInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/simulationInputs';
 import { PendingSentence } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/PendingSentence';
 import {
@@ -22,7 +14,14 @@ import {
 } from '~/components/ui/data-table';
 import { DataTableColumnsMenuPlace } from '~/components/ui/data-table-columns-menu';
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
+import type {
+    Dollars,
+    Plan,
+    SimInputs,
+    SimOutputs,
+} from '~/lib/prop-calculator';
 import {
     objectiveApplicability,
     RankingSurface,
@@ -32,8 +31,6 @@ import {
     LOSS_RISK_DRAWS,
 } from '~/lib/prop-calculator/economics';
 import { ToolSectionId } from '~/lib/site/toolSectionIds';
-
-import type { ToolsText } from './ToolsText';
 
 import {
     AppliedEvalLadderNotice,
@@ -63,6 +60,7 @@ import {
 import { partitionBySizing } from './simulationFailure';
 import { SimulationFailureNotice } from './SimulationFailureNotice';
 import { ToolSection } from './ToolSection';
+import type { ToolsText } from './ToolsText';
 import { useDebouncedComputation } from './useDebouncedSimulation';
 import { ValueOrMissing } from './ValueOrMissing';
 

@@ -3,7 +3,6 @@
 import 'lenis/dist/lenis.css';
 
 import type Lenis from 'lenis';
-
 import { type ReactNode, useEffect, useRef } from 'react';
 
 import { PageGlide } from '~/components/pageGlide';

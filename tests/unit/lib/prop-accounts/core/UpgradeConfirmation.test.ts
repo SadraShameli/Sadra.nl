@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 import {
     FirmKeyKind,
@@ -7,8 +8,6 @@ import {
     upgradeChangeText,
 } from '~/lib/prop-accounts';
 import { findFirm, FirmId } from '~/lib/prop-calculator';
-
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 const OWN_FIRM = {
     id: '5d1e2f3a-4b5c-4d6e-8f70-81a2b3c4d5e6',

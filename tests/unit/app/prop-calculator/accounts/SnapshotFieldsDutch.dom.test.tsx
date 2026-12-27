@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import { emptySnapshotFormValues } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/snapshotFieldRules';
 import { SnapshotFields } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/SnapshotFields';
@@ -13,8 +14,6 @@ import {
     snapshotFieldRules,
 } from '~/lib/prop-accounts';
 import { ALL_FIRMS } from '~/lib/prop-calculator';
-
-import { withMessages } from '~tests/stubs/withMessages';
 
 const EVAL_PLAN = ALL_FIRMS.flatMap((firm) => firm.plans).find(
     (plan) => !plan.isInstantFunded,

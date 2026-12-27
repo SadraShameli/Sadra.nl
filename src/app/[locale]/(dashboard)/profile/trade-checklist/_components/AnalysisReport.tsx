@@ -3,15 +3,6 @@
 import { Pencil, RotateCcw } from 'lucide-react';
 import { type ReactNode, useState, useTransition } from 'react';
 
-import type { TextContext } from '~/lib/i18n/Translator';
-import type { OutcomeTally } from '~/lib/trading/analytics';
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
-import type {
-    Answers,
-    AssessmentResult,
-    TradingPlanConfig,
-} from '~/lib/trading/types';
-
 import { SaveBar } from '~/components/dashboard';
 import {
     useAskBeforeLosingChanges,
@@ -26,10 +17,18 @@ import { Card, CardContent } from '~/components/ui/card';
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { pageOwner } from '~/lib/auth/pageOwner';
 import { answerOf } from '~/lib/auth/refusedLogin';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { saveAssessment } from '~/lib/trading/actions';
+import type { OutcomeTally } from '~/lib/trading/analytics';
 import { readAssessmentText } from '~/lib/trading/AssessmentText';
 import { weightCategories } from '~/lib/trading/defaults';
+import type { StoredAssessment } from '~/lib/trading/storedAssessment';
+import type {
+    Answers,
+    AssessmentResult,
+    TradingPlanConfig,
+} from '~/lib/trading/types';
 
 import { expectancyStat } from './analytics/outcomeStats';
 import { ChecklistFrame } from './ChecklistFrame';

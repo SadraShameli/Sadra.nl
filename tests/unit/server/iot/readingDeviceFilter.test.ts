@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
+import {
+    createFakeDatabase,
+    type IssuedQuery,
+} from '~tests/unit/server/fakeDatabase';
 
 import { readingRouter } from '~/server/api/routers/iot/reading';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
-import { createFakeDatabase, type IssuedQuery } from '~tests/unit/server/fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', () => ({ db: {} }));

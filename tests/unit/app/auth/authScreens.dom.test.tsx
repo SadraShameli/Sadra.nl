@@ -1,12 +1,12 @@
 import { secondsToMilliseconds } from 'date-fns';
 import { act, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { stubLocationAssign } from '~tests/unit/app/stubLocationAssign';
 
 import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
 import { EMAIL_LINK_LIFETIME_SECONDS, EmailLink } from '~/lib/auth/EmailLink';
 import { routes, withQuery } from '~/lib/site/routes';
 
-import { stubLocationAssign } from '~tests/unit/app/stubLocationAssign';
 import {
     clickButton,
     hrefOf,
@@ -318,9 +318,7 @@ describe('screens whose address is still loading', () => {
             <LinkSent link={new Promise(() => undefined)} />,
         );
         expect(objectState('data-state')).toBe('sealed');
-        expect(pageText()).toContain(
-            'Open the link in the email to continue.',
-        );
+        expect(pageText()).toContain('Open the link in the email to continue.');
         expect(pageText()).toContain(EMAIL);
         expect(countOf('time')).toBe(1);
     });

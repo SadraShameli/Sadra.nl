@@ -11,7 +11,6 @@ import {
 } from 'vitest';
 
 import type { RecordingSummary } from '~/app/[locale]/(app)/_components/Recording/types';
-
 import { useAudioPlayer } from '~/app/[locale]/(app)/_components/Recording/useAudioPlayer';
 
 const RECORDINGS: RecordingSummary[] = [

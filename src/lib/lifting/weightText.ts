@@ -1,8 +1,7 @@
 import { z } from 'zod';
 
-import type { UnitWeight } from '~/lib/lifting/types';
-
 import { errorText } from '~/lib/i18n/ErrorText';
+import type { UnitWeight } from '~/lib/lifting/types';
 
 import { WeightUnit } from './format';
 

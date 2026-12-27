@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { englishOf } from '~tests/stubs/engineText';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
 
 import {
     type CalculatorAction,
@@ -27,9 +29,6 @@ import {
     PolicySizing,
 } from '~/lib/prop-calculator';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
-
-import { englishOf } from '~tests/stubs/engineText';
-import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
 
 const ABSENT: LabLinkOutcome = { status: LabLinkStatus.Absent };
 const ACCEPTED: LabLinkOutcome = { status: LabLinkStatus.Accepted };

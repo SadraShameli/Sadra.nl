@@ -3,9 +3,6 @@ import type { z } from 'zod';
 import 'server-only';
 import { TRPCError } from '@trpc/server';
 
-import type { Plan } from '~/lib/prop-calculator';
-import type { accountUpdateSchema } from '~/lib/schemas/propAccounts';
-
 import {
     errorText,
     type ErrorTextList,
@@ -41,12 +38,14 @@ import {
     PropQuotaExceededError,
     PropRecordNotFoundError,
 } from '~/lib/prop-accounts/server';
+import type { Plan } from '~/lib/prop-calculator';
 import {
     PropMutationRejection,
     type PropRecord,
     type PropRejection,
     type PropRejectionSource,
 } from '~/lib/schemas/propAccountOutputs';
+import type { accountUpdateSchema } from '~/lib/schemas/propAccounts';
 import { protectedProcedure } from '~/server/api/trpc';
 
 export enum ModeledOperation {

@@ -1,7 +1,5 @@
 import type { ArgsDef } from 'citty';
 
-import type { SignalShares } from '~/lib/prop-calculator/replay';
-
 import { ENGINE_TEXT } from '~/cli/commands/prop/engineText';
 import { isFlagExplicit } from '~/cli/commands/prop/replayFlags';
 import { formatDaysToPass, hasEvalPass } from '~/cli/commands/prop/shared';
@@ -17,6 +15,7 @@ import {
     simulateFromState,
     TradingPhase,
 } from '~/lib/prop-calculator';
+import type { SignalShares } from '~/lib/prop-calculator/replay';
 import { shareOfTrialsText } from '~/lib/prop-calculator/simulator';
 import { binomialStandardError } from '~/lib/prop-calculator/stats';
 

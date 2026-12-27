@@ -2,7 +2,6 @@ import { Receipt } from 'lucide-react';
 import { memo, useState } from 'react';
 
 import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
-
 import {
     type FigureColumn,
     figureColumns,
@@ -16,14 +15,13 @@ import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { useText } from '~/lib/i18n/useText';
 import { FeeKind } from '~/lib/prop-accounts/core';
 
-import type { CostCardModel, ReplacementCardModel } from './overviewModel';
-import type { OverviewText } from './OverviewText';
-
 import { CalculationNotes } from './CalculationNotes';
 import { expectedFigureReason } from './expectedFigureReason';
+import type { CostCardModel, ReplacementCardModel } from './overviewModel';
 import { OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
+import type { OverviewText } from './OverviewText';
 import { feeKindLabel } from './recordLabels';
 
 const FEWEST_SIZES = 2;

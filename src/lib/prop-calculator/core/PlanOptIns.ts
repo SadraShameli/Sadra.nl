@@ -1,7 +1,6 @@
-import type { Plan } from './Plan';
-
 import { withOneTimeEarlyWithdrawalTaken } from './FundedPayoutCycle';
 import { withFundedResetTaken } from './FundedReset';
+import type { Plan } from './Plan';
 
 export interface PlanOptIns {
     readonly takesFundedReset: boolean;

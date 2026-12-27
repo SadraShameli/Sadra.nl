@@ -2,9 +2,8 @@
 
 import { type RefObject, useEffect } from 'react';
 
-import type { LiveValue } from '~/lib/site/scroll/LiveValue';
-
 import { isReducedMotionPreferred } from '~/components/useIsReducedMotion';
+import type { LiveValue } from '~/lib/site/scroll/LiveValue';
 
 import { RevealState } from './useReveal';
 

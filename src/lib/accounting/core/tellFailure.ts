@@ -1,10 +1,6 @@
 import 'server-only';
 
-import {
-    captureError,
-    type Fields,
-    logger,
-} from '~/lib/observability/logger';
+import { captureError, type Fields, logger } from '~/lib/observability/logger';
 
 import { isExpectedAnswer } from './provider-error';
 

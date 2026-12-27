@@ -52,7 +52,7 @@ export function CardToggle({
             aria-expanded={isOpen}
             aria-label={t(isOpen ? 'hideDetails' : 'showDetails')}
             className={cn(
-                'absolute top-2 z-1 -mr-2 hidden size-8 items-center justify-center text-muted-foreground transition-colors before:absolute before:-inset-1 hover:text-ink table-cards:flex print:hidden!',
+                'absolute top-2 z-1 -mr-2 hidden size-8 items-center justify-center text-muted-foreground transition-colors before:absolute before:-inset-1 hover:text-ink print:hidden! table-cards:flex',
                 isBesideActions
                     ? 'right-[calc(var(--table-gutter)+2.5rem)] in-[tr:not(:has([data-row-actions]_:is(button,span)))]:right-(--table-gutter)'
                     : 'right-(--table-gutter)',

@@ -2,9 +2,8 @@
 
 import { useRef } from 'react';
 
-import type { EmphasisHeading } from '~/lib/site/content';
-
 import { HeadingWords } from '~/components/HeadingWords';
+import type { EmphasisHeading } from '~/lib/site/content';
 import { cn } from '~/lib/utilities';
 
 import { useTitleReveal } from './useTitleReveal';

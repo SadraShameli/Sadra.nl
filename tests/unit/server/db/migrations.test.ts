@@ -1,16 +1,16 @@
-import { DrizzleQueryError } from 'drizzle-orm/errors';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
+import { DrizzleQueryError } from 'drizzle-orm/errors';
 import pg from 'pg';
 import { describe, expect, it } from 'vitest';
+import { createFakeDatabase } from '~tests/unit/server/fakeDatabase';
 
 import {
     applyMigrations,
     failureText,
     pendingMigrations,
 } from '~/server/db/migrations';
-
-import { createFakeDatabase } from '~tests/unit/server/fakeDatabase';
 
 const PASSWORD = 'hunter2secret';
 const HOST = 'db.example.test';

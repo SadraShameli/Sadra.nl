@@ -1,8 +1,7 @@
 'use client';
 
-import type { SortingState } from '@tanstack/react-table';
-
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import type { SortingState } from '@tanstack/react-table';
 import { Download, History } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';

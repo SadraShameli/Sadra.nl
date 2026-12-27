@@ -1,9 +1,5 @@
 import type { ArgsDef } from 'citty';
-
 import { z } from 'zod';
-
-import type { DpAdviceRepo, PropDatabase } from '~/lib/prop-accounts/server';
-import type { DocumentedPolicySpec } from '~/lib/prop-calculator/advisor/policy';
 
 import { startSpinner } from '~/cli/base/spinner';
 import { ui } from '~/cli/base/ui';
@@ -39,6 +35,7 @@ import {
     personalMaxRiskOf,
     type PersonalRules,
 } from '~/lib/prop-accounts';
+import type { DpAdviceRepo, PropDatabase } from '~/lib/prop-accounts/server';
 import {
     dollars,
     findFirm,
@@ -87,8 +84,8 @@ import {
     type DpAdviceAccount,
     dpAdviceFor,
     dpConfigKey,
-    dpEligibility,
     type DpEligibility,
+    dpEligibility,
     dpSampleStageOf,
     type DpSolutionView,
     type DpSolveConfig,
@@ -103,6 +100,7 @@ import {
     type DpValuesSolution,
     ineligibleDpAdvice,
 } from '~/lib/prop-calculator/advisor/dp';
+import type { DocumentedPolicySpec } from '~/lib/prop-calculator/advisor/policy';
 import {
     type AverageRewardConfig,
     RateSearchStatus,

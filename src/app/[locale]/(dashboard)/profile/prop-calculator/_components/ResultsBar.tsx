@@ -1,9 +1,8 @@
 'use client';
 
-import type { SimOutputs } from '~/lib/prop-calculator';
-
 import { StatStrip, StatStripSize } from '~/components/StatStrip';
 import { useText } from '~/lib/i18n/useText';
+import type { SimOutputs } from '~/lib/prop-calculator';
 import { shareOfTrialsText } from '~/lib/prop-calculator/simulator';
 import { cn } from '~/lib/utilities';
 

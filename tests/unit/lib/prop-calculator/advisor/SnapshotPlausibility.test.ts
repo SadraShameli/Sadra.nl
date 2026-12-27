@@ -1,6 +1,8 @@
-import type { z } from 'zod';
-
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import type { z } from 'zod';
+import { englishIssues } from '~tests/stubs/accountsText';
+import { englishOf } from '~tests/stubs/engineText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import { DashboardBalanceConvention as AccountsDashboardBalanceConvention } from '~/lib/prop-accounts';
 import {
@@ -42,10 +44,6 @@ import {
     SnapshotPlausibilityIssueKind,
 } from '~/lib/prop-calculator/advisor';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
-
-import { englishIssues } from '~tests/stubs/accountsText';
-import { englishOf } from '~tests/stubs/engineText';
-import { EM_DASH } from '~tests/unit/proseDashes';
 
 type InputOverrides = Partial<z.input<typeof accountSnapshotInputSchema>>;
 

@@ -1,9 +1,8 @@
 import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
+import { type CouponDiscounts, resetFactor } from './FeeSchedule';
 import type { Dollars } from './lib/units';
 import type { Plan } from './Plan';
-
-import { type CouponDiscounts, resetFactor } from './FeeSchedule';
 
 export enum FundedResetEligibility {
     NoPayoutEverRequested = 'no-payout-ever-requested',

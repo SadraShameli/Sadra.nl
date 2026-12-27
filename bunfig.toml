@@ -27,26 +27,43 @@ stylesheet = "./src/styles/styles.css"
 typeAware = true
 inlineConfig = false
 maxWarnings = 0
-ignorePatterns = [".claude/worktrees", ".next", "private", "drizzle", "public", "node_modules", "next-env.d.ts"]
+ignorePatterns = [
+    ".claude/worktrees",
+    ".next",
+    "private",
+    "drizzle",
+    "public",
+    "node_modules",
+    "next-env.d.ts",
+]
 
 [lint.rules]
 "@typescript-eslint/adjacent-overload-signatures" = "error"
 "@typescript-eslint/array-type" = "off"
 "@typescript-eslint/await-thenable" = "error"
-"@typescript-eslint/ban-ts-comment" = ["error", { minimumDescriptionLength = 10 }]
+"@typescript-eslint/ban-ts-comment" = [
+    "error",
+    { minimumDescriptionLength = 10 },
+]
 "@typescript-eslint/ban-tslint-comment" = "error"
 "@typescript-eslint/class-literal-property-style" = "error"
 "@typescript-eslint/consistent-generic-constructors" = "error"
 "@typescript-eslint/consistent-indexed-object-style" = "error"
 "@typescript-eslint/consistent-type-assertions" = "error"
 "@typescript-eslint/consistent-type-definitions" = "off"
-"@typescript-eslint/consistent-type-imports" = ["error", { fixStyle = "inline-type-imports", prefer = "type-imports" }]
+"@typescript-eslint/consistent-type-imports" = [
+    "error",
+    { fixStyle = "inline-type-imports", prefer = "type-imports" },
+]
 "@typescript-eslint/dot-notation" = "error"
 "@typescript-eslint/no-array-constructor" = "error"
 "@typescript-eslint/no-array-delete" = "error"
 "@typescript-eslint/no-base-to-string" = "error"
 "@typescript-eslint/no-confusing-non-null-assertion" = "error"
-"@typescript-eslint/no-confusing-void-expression" = ["error", { ignoreArrowShorthand = true }]
+"@typescript-eslint/no-confusing-void-expression" = [
+    "error",
+    { ignoreArrowShorthand = true },
+]
 "@typescript-eslint/no-deprecated" = "error"
 "@typescript-eslint/no-duplicate-enum-values" = "error"
 "@typescript-eslint/no-duplicate-type-constituents" = "error"
@@ -65,7 +82,10 @@ ignorePatterns = [".claude/worktrees", ".next", "private", "drizzle", "public", 
 "@typescript-eslint/no-invalid-void-type" = "error"
 "@typescript-eslint/no-meaningless-void-operator" = "error"
 "@typescript-eslint/no-misused-new" = "error"
-"@typescript-eslint/no-misused-promises" = ["error", { checksVoidReturn = { attributes = false } }]
+"@typescript-eslint/no-misused-promises" = [
+    "error",
+    { checksVoidReturn = { attributes = false } },
+]
 "@typescript-eslint/no-misused-spread" = "error"
 "@typescript-eslint/no-mixed-enums" = "error"
 "@typescript-eslint/no-namespace" = "error"
@@ -115,10 +135,19 @@ ignorePatterns = [".claude/worktrees", ".next", "private", "drizzle", "public", 
 "@typescript-eslint/prefer-return-this-type" = "error"
 "@typescript-eslint/prefer-string-starts-ends-with" = "error"
 "@typescript-eslint/related-getter-setter-pairs" = "error"
-"@typescript-eslint/require-array-sort-compare" = ["error", { ignoreStringArrays = true }]
+"@typescript-eslint/require-array-sort-compare" = [
+    "error",
+    { ignoreStringArrays = true },
+]
 "@typescript-eslint/require-await" = "off"
-"@typescript-eslint/restrict-plus-operands" = ["error", { allowAny = false, allowBoolean = false, allowNullish = false, allowNumberAndString = false, allowRegExp = false }]
-"@typescript-eslint/restrict-template-expressions" = ["error", { allowBoolean = true, allowNumber = true }]
+"@typescript-eslint/restrict-plus-operands" = [
+    "error",
+    { allowAny = false, allowBoolean = false, allowNullish = false, allowNumberAndString = false, allowRegExp = false },
+]
+"@typescript-eslint/restrict-template-expressions" = [
+    "error",
+    { allowBoolean = true, allowNumber = true },
+]
 "@typescript-eslint/return-await" = ["error", "error-handling-correctness-only"]
 "@typescript-eslint/switch-exhaustiveness-check" = "error"
 "@typescript-eslint/triple-slash-reference" = "error"
@@ -140,19 +169,52 @@ ignorePatterns = [".claude/worktrees", ".next", "private", "drizzle", "public", 
 "jsx-a11y/html-has-lang" = "error"
 "jsx-a11y/iframe-has-title" = "error"
 "jsx-a11y/img-redundant-alt" = "error"
-"jsx-a11y/interactive-supports-focus" = ["error", { tabbable = ["button", "checkbox", "link", "searchbox", "spinbutton", "switch", "textbox"] }]
+"jsx-a11y/interactive-supports-focus" = [
+    "error",
+    { tabbable = [
+        "button",
+        "checkbox",
+        "link",
+        "searchbox",
+        "spinbutton",
+        "switch",
+        "textbox",
+    ] },
+]
 "jsx-a11y/label-has-associated-control" = "error"
 "jsx-a11y/media-has-caption" = "error"
 "jsx-a11y/mouse-events-have-key-events" = "error"
 "jsx-a11y/no-access-key" = "error"
 "jsx-a11y/no-autofocus" = "error"
 "jsx-a11y/no-distracting-elements" = "error"
-"jsx-a11y/no-interactive-element-to-noninteractive-role" = ["error", { canvas = ["img"], tr = ["none", "presentation"] }]
-"jsx-a11y/no-noninteractive-element-interactions" = ["error", { alert = ["onKeyUp", "onKeyDown", "onKeyPress"], body = ["onError", "onLoad"], dialog = ["onKeyUp", "onKeyDown", "onKeyPress"], handlers = ["onClick", "onError", "onLoad", "onMouseDown", "onMouseUp", "onKeyPress", "onKeyDown", "onKeyUp"], iframe = ["onError", "onLoad"], img = ["onError", "onLoad"] }]
-"jsx-a11y/no-noninteractive-element-to-interactive-role" = ["error", { fieldset = ["radiogroup", "presentation"], li = ["menuitem", "menuitemradio", "menuitemcheckbox", "option", "row", "tab", "treeitem"], ol = ["listbox", "menu", "menubar", "radiogroup", "tablist", "tree", "treegrid"], table = ["grid"], td = ["gridcell"], ul = ["listbox", "menu", "menubar", "radiogroup", "tablist", "tree", "treegrid"] }]
-"jsx-a11y/no-noninteractive-tabindex" = ["error", { allowExpressionValues = true, roles = ["tabpanel"], tags = [] }]
+"jsx-a11y/no-interactive-element-to-noninteractive-role" = [
+    "error",
+    { canvas = ["img"], tr = ["none", "presentation"] },
+]
+"jsx-a11y/no-noninteractive-element-interactions" = [
+    "error",
+    { alert = ["onKeyUp", "onKeyDown", "onKeyPress"], body = ["onError", "onLoad"], dialog = ["onKeyUp", "onKeyDown", "onKeyPress"], handlers = ["onClick", "onError", "onLoad", "onMouseDown", "onMouseUp", "onKeyPress", "onKeyDown", "onKeyUp"], iframe = ["onError", "onLoad"], img = ["onError", "onLoad"] },
+]
+"jsx-a11y/no-noninteractive-element-to-interactive-role" = [
+    "error",
+    { fieldset = ["radiogroup", "presentation"], li = ["menuitem", "menuitemradio", "menuitemcheckbox", "option", "row", "tab", "treeitem"], ol = ["listbox", "menu", "menubar", "radiogroup", "tablist", "tree", "treegrid"], table = ["grid"], td = ["gridcell"], ul = ["listbox", "menu", "menubar", "radiogroup", "tablist", "tree", "treegrid"] },
+]
+"jsx-a11y/no-noninteractive-tabindex" = [
+    "error",
+    { allowExpressionValues = true, roles = ["tabpanel"], tags = [] },
+]
 "jsx-a11y/no-redundant-roles" = "error"
-"jsx-a11y/no-static-element-interactions" = ["error", { allowExpressionValues = true, handlers = ["onClick", "onMouseDown", "onMouseUp", "onKeyPress", "onKeyDown", "onKeyUp"] }]
+"jsx-a11y/no-static-element-interactions" = [
+    "error",
+    { allowExpressionValues = true, handlers = [
+        "onClick",
+        "onMouseDown",
+        "onMouseUp",
+        "onKeyPress",
+        "onKeyDown",
+        "onKeyUp",
+    ] },
+]
 "jsx-a11y/role-has-required-aria-props" = "error"
 "jsx-a11y/role-supports-aria-props" = "error"
 "jsx-a11y/scope" = "error"
@@ -205,7 +267,13 @@ ignorePatterns = [".claude/worktrees", ".next", "private", "drizzle", "public", 
 "no-octal" = "error"
 "no-prototype-builtins" = "error"
 "no-regex-spaces" = "error"
-"no-restricted-syntax" = ["error", { message = "Name a function that calls a hook useSomething, also in an object: the React Compiler keeps the first answer of any other and never calls it again.", selector = "Property[key.name!=/^(?:use)?[A-Z]/] > :matches(ArrowFunctionExpression, FunctionExpression) CallExpression[callee.name=/^use[A-Z]/]" }, { message = "Wait for what the page shows, not for time: expect(...), expect.poll, waitForResponse or page.clock.", selector = "CallExpression[callee.property.name='waitForTimeout']" }, { message = "The web has this itself, without an import: crypto.randomUUID(), crypto.getRandomValues(), crypto.subtle, performance, URL, TextEncoder, TextDecoder.", selector = "ImportDeclaration[source.value=/^(?:node:)?(?:crypto|perf_hooks|url|util)$/] > ImportSpecifier[imported.name=/^(?:randomUUID|getRandomValues|webcrypto|performance|URL|URLSearchParams|TextEncoder|TextDecoder)$/]" }, { message = "Name what you need from node:crypto: a whole import hides the crypto of the web.", selector = "ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportDefaultSpecifier, ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportNamespaceSpecifier" }]
+"no-restricted-syntax" = [
+    "error",
+    { message = "Name a function that calls a hook useSomething, also in an object: the React Compiler keeps the first answer of any other and never calls it again.", selector = "Property[key.name!=/^(?:use)?[A-Z]/] > :matches(ArrowFunctionExpression, FunctionExpression) CallExpression[callee.name=/^use[A-Z]/]" },
+    { message = "Wait for what the page shows, not for time: expect(...), expect.poll, waitForResponse or page.clock.", selector = "CallExpression[callee.property.name='waitForTimeout']" },
+    { message = "The web has this itself, without an import: crypto.randomUUID(), crypto.getRandomValues(), crypto.subtle, performance, URL, TextEncoder, TextDecoder.", selector = "ImportDeclaration[source.value=/^(?:node:)?(?:crypto|perf_hooks|url|util)$/] > ImportSpecifier[imported.name=/^(?:randomUUID|getRandomValues|webcrypto|performance|URL|URLSearchParams|TextEncoder|TextDecoder)$/]" },
+    { message = "Name what you need from node:crypto: a whole import hides the crypto of the web.", selector = "ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportDefaultSpecifier, ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportNamespaceSpecifier" },
+]
 "no-self-assign" = "error"
 "no-shadow-restricted-names" = "error"
 "no-sparse-arrays" = "error"
@@ -259,7 +327,10 @@ ignorePatterns = [".claude/worktrees", ".next", "private", "drizzle", "public", 
 "unicorn/escape-case" = "error"
 "unicorn/explicit-length-check" = "error"
 "unicorn/explicit-timer-delay" = "error"
-"unicorn/filename-case" = ["error", { cases = { camelCase = true, kebabCase = true, pascalCase = true }, ignore = [{ "$regexp" = ["^\\[.+\\]", "u"] }, { "$regexp" = ["\\.d\\.ts$", "u"] }] }]
+"unicorn/filename-case" = [
+    "error",
+    { cases = { camelCase = true, kebabCase = true, pascalCase = true }, ignore = [{ "$regexp" = ["^\\[.+\\]", "u"] }, { "$regexp" = ["\\.d\\.ts$", "u"] }] },
+]
 "unicorn/import-style" = "error"
 "unicorn/new-for-builtins" = "error"
 "unicorn/no-abusive-eslint-disable" = "error"
@@ -446,7 +517,11 @@ files = ["**/*.{js,mjs,cjs}"]
 "prefer-spread" = "off"
 
 [[lint.overrides]]
-files = ["**/tests/**/*.{ts,tsx}", "**/*.{test,spec}.{ts,tsx}", "**/e2e/**/*.{ts,tsx}"]
+files = [
+    "**/tests/**/*.{ts,tsx}",
+    "**/*.{test,spec}.{ts,tsx}",
+    "**/e2e/**/*.{ts,tsx}",
+]
 
 [lint.overrides.rules]
 "react/globals" = "off"
@@ -457,14 +532,32 @@ files = ["**/tests/**/*.{ts,tsx}", "**/*.{test,spec}.{ts,tsx}", "**/e2e/**/*.{ts
 files = ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts}"]
 
 [lint.overrides.rules]
-"jsx-a11y/control-has-associated-label" = ["off", { ignoreElements = ["audio", "canvas", "embed", "input", "textarea", "tr", "video"], ignoreRoles = ["grid", "listbox", "menu", "menubar", "radiogroup", "row", "tablist", "toolbar", "tree", "treegrid"], includeRoles = ["alert", "dialog"] }]
+"jsx-a11y/control-has-associated-label" = [
+    "off",
+    { ignoreElements = ["audio", "canvas", "embed", "input", "textarea", "tr", "video"], ignoreRoles = ["grid", "listbox", "menu", "menubar", "radiogroup", "row", "tablist", "toolbar", "tree", "treegrid"], includeRoles = ["alert", "dialog"] },
+]
 
 [[lint.overrides]]
 files = ["tests/**/*.{ts,tsx}"]
 
 [lint.overrides.rules]
-"no-restricted-imports" = ["error", { patterns = [{ message = "Import through ~tests/ or ~/ instead of climbing folders.", regex = "^(?:\\.\\./){3}" }] }]
-"no-restricted-syntax" = ["error", { message = "Name a function that calls a hook useSomething, also in an object: the React Compiler keeps the first answer of any other and never calls it again.", selector = "Property[key.name!=/^(?:use)?[A-Z]/] > :matches(ArrowFunctionExpression, FunctionExpression) CallExpression[callee.name=/^use[A-Z]/]" }, { message = "Wait for what the page shows, not for time: expect(...), expect.poll, waitForResponse or page.clock.", selector = "CallExpression[callee.property.name='waitForTimeout']" }, { message = "The web has this itself, without an import: crypto.randomUUID(), crypto.getRandomValues(), crypto.subtle, performance, URL, TextEncoder, TextDecoder.", selector = "ImportDeclaration[source.value=/^(?:node:)?(?:crypto|perf_hooks|url|util)$/] > ImportSpecifier[imported.name=/^(?:randomUUID|getRandomValues|webcrypto|performance|URL|URLSearchParams|TextEncoder|TextDecoder)$/]" }, { message = "Name what you need from node:crypto: a whole import hides the crypto of the web.", selector = "ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportDefaultSpecifier, ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportNamespaceSpecifier" }, { message = "A test, hook or suite timeout above 10 seconds hides a slow test: make the test faster instead of raising its timeout.", selector = ":matches(CallExpression[callee.name=/^(it|test|describe|suite|bench|beforeAll|beforeEach|afterAll|afterEach)$/], CallExpression[callee.object.name=/^(it|test|describe|suite|bench)$/]) > Literal[value>10000]" }, { message = "A test, hook or suite timeout above 10 seconds hides a slow test: make the test faster instead of raising its timeout.", selector = "Property[key.name=/^(timeout|testTimeout|hookTimeout|teardownTimeout)$/][value.value>10000]" }, { message = "A test, hook or suite timeout above 10 seconds hides a slow test: make the test faster instead of raising its timeout.", selector = "Property[key.value=/^(timeout|testTimeout|hookTimeout|teardownTimeout)$/][value.value>10000]" }, { message = "A test, hook or suite timeout above 10 seconds hides a slow test: make the test faster instead of raising its timeout.", selector = ":matches(CallExpression[callee.name='setDefaultTimeout'], CallExpression[callee.property.name='setTimeout']) > Literal[value>10000]" }]
+"no-restricted-imports" = [
+    "error",
+    { patterns = [
+        { message = "Import through ~tests/ or ~/ instead of climbing folders.", regex = "^(?:\\.\\./){3}" },
+    ] },
+]
+"no-restricted-syntax" = [
+    "error",
+    { message = "Name a function that calls a hook useSomething, also in an object: the React Compiler keeps the first answer of any other and never calls it again.", selector = "Property[key.name!=/^(?:use)?[A-Z]/] > :matches(ArrowFunctionExpression, FunctionExpression) CallExpression[callee.name=/^use[A-Z]/]" },
+    { message = "Wait for what the page shows, not for time: expect(...), expect.poll, waitForResponse or page.clock.", selector = "CallExpression[callee.property.name='waitForTimeout']" },
+    { message = "The web has this itself, without an import: crypto.randomUUID(), crypto.getRandomValues(), crypto.subtle, performance, URL, TextEncoder, TextDecoder.", selector = "ImportDeclaration[source.value=/^(?:node:)?(?:crypto|perf_hooks|url|util)$/] > ImportSpecifier[imported.name=/^(?:randomUUID|getRandomValues|webcrypto|performance|URL|URLSearchParams|TextEncoder|TextDecoder)$/]" },
+    { message = "Name what you need from node:crypto: a whole import hides the crypto of the web.", selector = "ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportDefaultSpecifier, ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportNamespaceSpecifier" },
+    { message = "A test, hook or suite timeout above 10 seconds hides a slow test: make the test faster instead of raising its timeout.", selector = ":matches(CallExpression[callee.name=/^(it|test|describe|suite|bench|beforeAll|beforeEach|afterAll|afterEach)$/], CallExpression[callee.object.name=/^(it|test|describe|suite|bench)$/]) > Literal[value>10000]" },
+    { message = "A test, hook or suite timeout above 10 seconds hides a slow test: make the test faster instead of raising its timeout.", selector = "Property[key.name=/^(timeout|testTimeout|hookTimeout|teardownTimeout)$/][value.value>10000]" },
+    { message = "A test, hook or suite timeout above 10 seconds hides a slow test: make the test faster instead of raising its timeout.", selector = "Property[key.value=/^(timeout|testTimeout|hookTimeout|teardownTimeout)$/][value.value>10000]" },
+    { message = "A test, hook or suite timeout above 10 seconds hides a slow test: make the test faster instead of raising its timeout.", selector = ":matches(CallExpression[callee.name='setDefaultTimeout'], CallExpression[callee.property.name='setTimeout']) > Literal[value>10000]" },
+]
 "vitest/no-focused-tests" = "error"
 
 [[lint.overrides]]
@@ -477,8 +570,23 @@ files = ["tests/**/*.tsx"]
 files = ["src/**/*.{ts,tsx}"]
 
 [lint.overrides.rules]
-"no-restricted-imports" = ["error", { patterns = [{ message = "Import through the ~/ alias (for example '~/lib/...'); only same-folder './' imports stay relative.", regex = "^\\.\\.(?:/|$)" }] }]
-"no-restricted-syntax" = ["error", { message = "Name a function that calls a hook useSomething, also in an object: the React Compiler keeps the first answer of any other and never calls it again.", selector = "Property[key.name!=/^(?:use)?[A-Z]/] > :matches(ArrowFunctionExpression, FunctionExpression) CallExpression[callee.name=/^use[A-Z]/]" }, { message = "Wait for what the page shows, not for time: expect(...), expect.poll, waitForResponse or page.clock.", selector = "CallExpression[callee.property.name='waitForTimeout']" }, { message = "The web has this itself, without an import: crypto.randomUUID(), crypto.getRandomValues(), crypto.subtle, performance, URL, TextEncoder, TextDecoder.", selector = "ImportDeclaration[source.value=/^(?:node:)?(?:crypto|perf_hooks|url|util)$/] > ImportSpecifier[imported.name=/^(?:randomUUID|getRandomValues|webcrypto|performance|URL|URLSearchParams|TextEncoder|TextDecoder)$/]" }, { message = "Name what you need from node:crypto: a whole import hides the crypto of the web.", selector = "ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportDefaultSpecifier, ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportNamespaceSpecifier" }, { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "CallExpression[callee.type='MemberExpression'][callee.property.name='watch']" }, { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "VariableDeclarator[init.callee.name=/^use(Form|FormContext)$/] > ObjectPattern > Property[key.name='watch']" }, { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "Literal[value=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" }, { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "TemplateElement[value.raw=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" }]
+"no-restricted-imports" = [
+    "error",
+    { patterns = [
+        { message = "Import through the ~/ alias (for example '~/lib/...'); only same-folder './' imports stay relative.", regex = "^\\.\\.(?:/|$)" },
+    ] },
+]
+"no-restricted-syntax" = [
+    "error",
+    { message = "Name a function that calls a hook useSomething, also in an object: the React Compiler keeps the first answer of any other and never calls it again.", selector = "Property[key.name!=/^(?:use)?[A-Z]/] > :matches(ArrowFunctionExpression, FunctionExpression) CallExpression[callee.name=/^use[A-Z]/]" },
+    { message = "Wait for what the page shows, not for time: expect(...), expect.poll, waitForResponse or page.clock.", selector = "CallExpression[callee.property.name='waitForTimeout']" },
+    { message = "The web has this itself, without an import: crypto.randomUUID(), crypto.getRandomValues(), crypto.subtle, performance, URL, TextEncoder, TextDecoder.", selector = "ImportDeclaration[source.value=/^(?:node:)?(?:crypto|perf_hooks|url|util)$/] > ImportSpecifier[imported.name=/^(?:randomUUID|getRandomValues|webcrypto|performance|URL|URLSearchParams|TextEncoder|TextDecoder)$/]" },
+    { message = "Name what you need from node:crypto: a whole import hides the crypto of the web.", selector = "ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportDefaultSpecifier, ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportNamespaceSpecifier" },
+    { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "CallExpression[callee.type='MemberExpression'][callee.property.name='watch']" },
+    { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "VariableDeclarator[init.callee.name=/^use(Form|FormContext)$/] > ObjectPattern > Property[key.name='watch']" },
+    { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "Literal[value=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" },
+    { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "TemplateElement[value.raw=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" },
+]
 "react/jsx-key" = "off"
 
 [[lint.overrides]]
@@ -498,7 +606,11 @@ files = ["src/components/**/*.{ts,tsx}"]
 excludeFiles = ["src/components/ui/**"]
 
 [lint.overrides.rules]
-"no-restricted-properties" = ["error", { message = "Format numbers for display with formatCount, formatNumber, formatCurrency or formatPercent from ~/lib/format, so every page groups and rounds the same way.", property = "toLocaleString" }, { message = "Format numbers for display with formatCount, formatNumber, formatCurrency or formatPercent from ~/lib/format, so every page groups and rounds the same way.", object = "Intl", property = "NumberFormat" }]
+"no-restricted-properties" = [
+    "error",
+    { message = "Format numbers for display with formatCount, formatNumber, formatCurrency or formatPercent from ~/lib/format, so every page groups and rounds the same way.", property = "toLocaleString" },
+    { message = "Format numbers for display with formatCount, formatNumber, formatCurrency or formatPercent from ~/lib/format, so every page groups and rounds the same way.", object = "Intl", property = "NumberFormat" },
+]
 "react/jsx-key" = "off"
 
 [[lint.overrides]]
@@ -513,7 +625,22 @@ files = ["src/components/**/*.tsx"]
 excludeFiles = ["src/components/ui/**", "src/components/ToolPanel.tsx"]
 
 [lint.overrides.rules]
-"no-restricted-syntax" = ["error", { message = "Name a function that calls a hook useSomething, also in an object: the React Compiler keeps the first answer of any other and never calls it again.", selector = "Property[key.name!=/^(?:use)?[A-Z]/] > :matches(ArrowFunctionExpression, FunctionExpression) CallExpression[callee.name=/^use[A-Z]/]" }, { message = "Wait for what the page shows, not for time: expect(...), expect.poll, waitForResponse or page.clock.", selector = "CallExpression[callee.property.name='waitForTimeout']" }, { message = "The web has this itself, without an import: crypto.randomUUID(), crypto.getRandomValues(), crypto.subtle, performance, URL, TextEncoder, TextDecoder.", selector = "ImportDeclaration[source.value=/^(?:node:)?(?:crypto|perf_hooks|url|util)$/] > ImportSpecifier[imported.name=/^(?:randomUUID|getRandomValues|webcrypto|performance|URL|URLSearchParams|TextEncoder|TextDecoder)$/]" }, { message = "Name what you need from node:crypto: a whole import hides the crypto of the web.", selector = "ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportDefaultSpecifier, ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportNamespaceSpecifier" }, { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "CallExpression[callee.type='MemberExpression'][callee.property.name='watch']" }, { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "VariableDeclarator[init.callee.name=/^use(Form|FormContext)$/] > ObjectPattern > Property[key.name='watch']" }, { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "Literal[value=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" }, { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "TemplateElement[value.raw=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" }, { message = "Use the shadcn component from ~/components/ui (Button, Input, Label, FieldSet, Select, Textarea, Dialog, Collapsible, Progress) instead of a native form element.", selector = "JSXOpeningElement[name.name=/^(button|datalist|details|dialog|fieldset|input|label|legend|meter|option|progress|select|summary|textarea)$/]" }, { message = "Use Tooltip from ~/components/ui/tooltip instead of a native title tooltip.", selector = "JSXOpeningElement[name.name=/^(?!iframe$|svg$)[a-z]/] > JSXAttribute[name.name='title']" }, { message = "Spread CHART_BAR_PROPS from ~/components/ui/chart on every Bar, so a chart with one or two bars keeps a capped width instead of a slab.", selector = "JSXOpeningElement[name.name='Bar']:not(:has(JSXSpreadAttribute[argument.name='CHART_BAR_PROPS']))" }, { message = "Give a panel its heading through ToolPanel from ~/components/ToolPanel (serif title and optional description), not a hand-built CardHeader, CardTitle or CardDescription.", selector = "JSXOpeningElement[name.name=/^Card(Description|Header|Title)$/]" }, { message = "Show figures with StatStrip and label and value facts with DetailList from ~/components, not a hand-built dl, dt or dd list.", selector = "JSXOpeningElement[name.name=/^(dl|dt|dd)$/]" }]
+"no-restricted-syntax" = [
+    "error",
+    { message = "Name a function that calls a hook useSomething, also in an object: the React Compiler keeps the first answer of any other and never calls it again.", selector = "Property[key.name!=/^(?:use)?[A-Z]/] > :matches(ArrowFunctionExpression, FunctionExpression) CallExpression[callee.name=/^use[A-Z]/]" },
+    { message = "Wait for what the page shows, not for time: expect(...), expect.poll, waitForResponse or page.clock.", selector = "CallExpression[callee.property.name='waitForTimeout']" },
+    { message = "The web has this itself, without an import: crypto.randomUUID(), crypto.getRandomValues(), crypto.subtle, performance, URL, TextEncoder, TextDecoder.", selector = "ImportDeclaration[source.value=/^(?:node:)?(?:crypto|perf_hooks|url|util)$/] > ImportSpecifier[imported.name=/^(?:randomUUID|getRandomValues|webcrypto|performance|URL|URLSearchParams|TextEncoder|TextDecoder)$/]" },
+    { message = "Name what you need from node:crypto: a whole import hides the crypto of the web.", selector = "ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportDefaultSpecifier, ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportNamespaceSpecifier" },
+    { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "CallExpression[callee.type='MemberExpression'][callee.property.name='watch']" },
+    { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "VariableDeclarator[init.callee.name=/^use(Form|FormContext)$/] > ObjectPattern > Property[key.name='watch']" },
+    { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "Literal[value=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" },
+    { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "TemplateElement[value.raw=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" },
+    { message = "Use the shadcn component from ~/components/ui (Button, Input, Label, FieldSet, Select, Textarea, Dialog, Collapsible, Progress) instead of a native form element.", selector = "JSXOpeningElement[name.name=/^(button|datalist|details|dialog|fieldset|input|label|legend|meter|option|progress|select|summary|textarea)$/]" },
+    { message = "Use Tooltip from ~/components/ui/tooltip instead of a native title tooltip.", selector = "JSXOpeningElement[name.name=/^(?!iframe$|svg$)[a-z]/] > JSXAttribute[name.name='title']" },
+    { message = "Spread CHART_BAR_PROPS from ~/components/ui/chart on every Bar, so a chart with one or two bars keeps a capped width instead of a slab.", selector = "JSXOpeningElement[name.name='Bar']:not(:has(JSXSpreadAttribute[argument.name='CHART_BAR_PROPS']))" },
+    { message = "Give a panel its heading through ToolPanel from ~/components/ToolPanel (serif title and optional description), not a hand-built CardHeader, CardTitle or CardDescription.", selector = "JSXOpeningElement[name.name=/^Card(Description|Header|Title)$/]" },
+    { message = "Show figures with StatStrip and label and value facts with DetailList from ~/components, not a hand-built dl, dt or dd list.", selector = "JSXOpeningElement[name.name=/^(dl|dt|dd)$/]" },
+]
 "react/jsx-key" = "off"
 
 [[lint.overrides]]
@@ -523,32 +650,93 @@ files = ["src/components/ui/**"]
 "react/jsx-key" = "off"
 
 [[lint.overrides]]
-files = ["src/components/StatStrip.tsx", "src/components/StatStripFrame.tsx", "src/components/DetailList.tsx"]
+files = [
+    "src/components/StatStrip.tsx",
+    "src/components/StatStripFrame.tsx",
+    "src/components/DetailList.tsx",
+]
 
 [lint.overrides.rules]
-"no-restricted-syntax" = ["error", { message = "Name a function that calls a hook useSomething, also in an object: the React Compiler keeps the first answer of any other and never calls it again.", selector = "Property[key.name!=/^(?:use)?[A-Z]/] > :matches(ArrowFunctionExpression, FunctionExpression) CallExpression[callee.name=/^use[A-Z]/]" }, { message = "Wait for what the page shows, not for time: expect(...), expect.poll, waitForResponse or page.clock.", selector = "CallExpression[callee.property.name='waitForTimeout']" }, { message = "The web has this itself, without an import: crypto.randomUUID(), crypto.getRandomValues(), crypto.subtle, performance, URL, TextEncoder, TextDecoder.", selector = "ImportDeclaration[source.value=/^(?:node:)?(?:crypto|perf_hooks|url|util)$/] > ImportSpecifier[imported.name=/^(?:randomUUID|getRandomValues|webcrypto|performance|URL|URLSearchParams|TextEncoder|TextDecoder)$/]" }, { message = "Name what you need from node:crypto: a whole import hides the crypto of the web.", selector = "ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportDefaultSpecifier, ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportNamespaceSpecifier" }, { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "CallExpression[callee.type='MemberExpression'][callee.property.name='watch']" }, { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "VariableDeclarator[init.callee.name=/^use(Form|FormContext)$/] > ObjectPattern > Property[key.name='watch']" }, { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "Literal[value=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" }, { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "TemplateElement[value.raw=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" }, { message = "Use the shadcn component from ~/components/ui (Button, Input, Label, FieldSet, Select, Textarea, Dialog, Collapsible, Progress) instead of a native form element.", selector = "JSXOpeningElement[name.name=/^(button|datalist|details|dialog|fieldset|input|label|legend|meter|option|progress|select|summary|textarea)$/]" }, { message = "Use Tooltip from ~/components/ui/tooltip instead of a native title tooltip.", selector = "JSXOpeningElement[name.name=/^(?!iframe$|svg$)[a-z]/] > JSXAttribute[name.name='title']" }, { message = "Spread CHART_BAR_PROPS from ~/components/ui/chart on every Bar, so a chart with one or two bars keeps a capped width instead of a slab.", selector = "JSXOpeningElement[name.name='Bar']:not(:has(JSXSpreadAttribute[argument.name='CHART_BAR_PROPS']))" }, { message = "Give a panel its heading through ToolPanel from ~/components/ToolPanel (serif title and optional description), not a hand-built CardHeader, CardTitle or CardDescription.", selector = "JSXOpeningElement[name.name=/^Card(Description|Header|Title)$/]" }]
+"no-restricted-syntax" = [
+    "error",
+    { message = "Name a function that calls a hook useSomething, also in an object: the React Compiler keeps the first answer of any other and never calls it again.", selector = "Property[key.name!=/^(?:use)?[A-Z]/] > :matches(ArrowFunctionExpression, FunctionExpression) CallExpression[callee.name=/^use[A-Z]/]" },
+    { message = "Wait for what the page shows, not for time: expect(...), expect.poll, waitForResponse or page.clock.", selector = "CallExpression[callee.property.name='waitForTimeout']" },
+    { message = "The web has this itself, without an import: crypto.randomUUID(), crypto.getRandomValues(), crypto.subtle, performance, URL, TextEncoder, TextDecoder.", selector = "ImportDeclaration[source.value=/^(?:node:)?(?:crypto|perf_hooks|url|util)$/] > ImportSpecifier[imported.name=/^(?:randomUUID|getRandomValues|webcrypto|performance|URL|URLSearchParams|TextEncoder|TextDecoder)$/]" },
+    { message = "Name what you need from node:crypto: a whole import hides the crypto of the web.", selector = "ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportDefaultSpecifier, ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportNamespaceSpecifier" },
+    { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "CallExpression[callee.type='MemberExpression'][callee.property.name='watch']" },
+    { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "VariableDeclarator[init.callee.name=/^use(Form|FormContext)$/] > ObjectPattern > Property[key.name='watch']" },
+    { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "Literal[value=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" },
+    { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "TemplateElement[value.raw=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" },
+    { message = "Use the shadcn component from ~/components/ui (Button, Input, Label, FieldSet, Select, Textarea, Dialog, Collapsible, Progress) instead of a native form element.", selector = "JSXOpeningElement[name.name=/^(button|datalist|details|dialog|fieldset|input|label|legend|meter|option|progress|select|summary|textarea)$/]" },
+    { message = "Use Tooltip from ~/components/ui/tooltip instead of a native title tooltip.", selector = "JSXOpeningElement[name.name=/^(?!iframe$|svg$)[a-z]/] > JSXAttribute[name.name='title']" },
+    { message = "Spread CHART_BAR_PROPS from ~/components/ui/chart on every Bar, so a chart with one or two bars keeps a capped width instead of a slab.", selector = "JSXOpeningElement[name.name='Bar']:not(:has(JSXSpreadAttribute[argument.name='CHART_BAR_PROPS']))" },
+    { message = "Give a panel its heading through ToolPanel from ~/components/ToolPanel (serif title and optional description), not a hand-built CardHeader, CardTitle or CardDescription.", selector = "JSXOpeningElement[name.name=/^Card(Description|Header|Title)$/]" },
+]
 "react/jsx-key" = "off"
 
 [[lint.overrides]]
 files = ["src/app/**/*.{ts,tsx}"]
 
 [lint.overrides.rules]
-"no-restricted-imports" = ["error", { paths = [{ importNames = ["format"], message = "Format dates for display with formatDisplayDate, formatDisplayDateTime, formatDisplayDateRange or formatDisplayMonth from ~/lib/format, so every page shows one format (18 Oct 2026, 08:58).", name = "date-fns" }, { importNames = ["formatDistanceToNow"], message = "Show relative times with RelativeTime from ~/components/RelativeTime, which formats after hydration so the server and client render the same text.", name = "date-fns" }], patterns = [{ message = "Import through the ~/ alias (for example '~/lib/...'); only same-folder './' imports stay relative.", regex = "^\\.\\.(?:/|$)" }] }]
-"no-restricted-properties" = ["error", { message = "Format dates for display with formatDisplayDate, formatDisplayDateTime, formatDisplayDateRange or formatDisplayMonth from ~/lib/format, so every page shows one format (18 Oct 2026, 08:58).", property = "toLocaleDateString" }, { message = "Format dates for display with formatDisplayDate, formatDisplayDateTime, formatDisplayDateRange or formatDisplayMonth from ~/lib/format, so every page shows one format (18 Oct 2026, 08:58).", property = "toLocaleTimeString" }, { message = "Format dates for display with formatDisplayDate, formatDisplayDateTime, formatDisplayDateRange or formatDisplayMonth from ~/lib/format, so every page shows one format (18 Oct 2026, 08:58).", object = "Intl", property = "DateTimeFormat" }, { message = "Format numbers for display with formatCount, formatNumber, formatCurrency or formatPercent from ~/lib/format, so every page groups and rounds the same way.", property = "toLocaleString" }, { message = "Format numbers for display with formatCount, formatNumber, formatCurrency or formatPercent from ~/lib/format, so every page groups and rounds the same way.", object = "Intl", property = "NumberFormat" }]
+"no-restricted-imports" = [
+    "error",
+    { paths = [{ importNames = ["format"], message = "Format dates for display with formatDisplayDate, formatDisplayDateTime, formatDisplayDateRange or formatDisplayMonth from ~/lib/format, so every page shows one format (18 Oct 2026, 08:58).", name = "date-fns" }, { importNames = ["formatDistanceToNow"], message = "Show relative times with RelativeTime from ~/components/RelativeTime, which formats after hydration so the server and client render the same text.", name = "date-fns" }], patterns = [{ message = "Import through the ~/ alias (for example '~/lib/...'); only same-folder './' imports stay relative.", regex = "^\\.\\.(?:/|$)" }] },
+]
+"no-restricted-properties" = [
+    "error",
+    { message = "Format dates for display with formatDisplayDate, formatDisplayDateTime, formatDisplayDateRange or formatDisplayMonth from ~/lib/format, so every page shows one format (18 Oct 2026, 08:58).", property = "toLocaleDateString" },
+    { message = "Format dates for display with formatDisplayDate, formatDisplayDateTime, formatDisplayDateRange or formatDisplayMonth from ~/lib/format, so every page shows one format (18 Oct 2026, 08:58).", property = "toLocaleTimeString" },
+    { message = "Format dates for display with formatDisplayDate, formatDisplayDateTime, formatDisplayDateRange or formatDisplayMonth from ~/lib/format, so every page shows one format (18 Oct 2026, 08:58).", object = "Intl", property = "DateTimeFormat" },
+    { message = "Format numbers for display with formatCount, formatNumber, formatCurrency or formatPercent from ~/lib/format, so every page groups and rounds the same way.", property = "toLocaleString" },
+    { message = "Format numbers for display with formatCount, formatNumber, formatCurrency or formatPercent from ~/lib/format, so every page groups and rounds the same way.", object = "Intl", property = "NumberFormat" },
+]
 "react/jsx-key" = "off"
 
 [[lint.overrides]]
 files = ["src/app/**/*.tsx"]
 
 [lint.overrides.rules]
-"no-restricted-syntax" = ["error", { message = "Name a function that calls a hook useSomething, also in an object: the React Compiler keeps the first answer of any other and never calls it again.", selector = "Property[key.name!=/^(?:use)?[A-Z]/] > :matches(ArrowFunctionExpression, FunctionExpression) CallExpression[callee.name=/^use[A-Z]/]" }, { message = "Wait for what the page shows, not for time: expect(...), expect.poll, waitForResponse or page.clock.", selector = "CallExpression[callee.property.name='waitForTimeout']" }, { message = "The web has this itself, without an import: crypto.randomUUID(), crypto.getRandomValues(), crypto.subtle, performance, URL, TextEncoder, TextDecoder.", selector = "ImportDeclaration[source.value=/^(?:node:)?(?:crypto|perf_hooks|url|util)$/] > ImportSpecifier[imported.name=/^(?:randomUUID|getRandomValues|webcrypto|performance|URL|URLSearchParams|TextEncoder|TextDecoder)$/]" }, { message = "Name what you need from node:crypto: a whole import hides the crypto of the web.", selector = "ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportDefaultSpecifier, ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportNamespaceSpecifier" }, { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "CallExpression[callee.type='MemberExpression'][callee.property.name='watch']" }, { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "VariableDeclarator[init.callee.name=/^use(Form|FormContext)$/] > ObjectPattern > Property[key.name='watch']" }, { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "Literal[value=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" }, { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "TemplateElement[value.raw=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" }, { message = "Use the shadcn component from ~/components/ui (Button, Input, Label, FieldSet, Select, Textarea, Dialog, Collapsible, Progress) instead of a native form element.", selector = "JSXOpeningElement[name.name=/^(button|datalist|details|dialog|fieldset|input|label|legend|meter|option|progress|select|summary|textarea)$/]" }, { message = "Use Tooltip from ~/components/ui/tooltip instead of a native title tooltip.", selector = "JSXOpeningElement[name.name=/^(?!iframe$|svg$)[a-z]/] > JSXAttribute[name.name='title']" }, { message = "Spread CHART_BAR_PROPS from ~/components/ui/chart on every Bar, so a chart with one or two bars keeps a capped width instead of a slab.", selector = "JSXOpeningElement[name.name='Bar']:not(:has(JSXSpreadAttribute[argument.name='CHART_BAR_PROPS']))" }, { message = "Give a panel its heading through ToolPanel from ~/components/ToolPanel (serif title and optional description), not a hand-built CardHeader, CardTitle or CardDescription.", selector = "JSXOpeningElement[name.name=/^Card(Description|Header|Title)$/]" }, { message = "Use Alert only with variant=\"destructive\", for errors. Show a computed verdict or state with StatusRow from ~/components/StatusRow, and an explanation with InfoNote from ~/components/InfoNote or the info prop of ToolPanel.", selector = "JSXOpeningElement[name.name='Alert']:not(:has(JSXAttribute[name.name='variant'][value.value='destructive']))" }, { message = "Use the shared headings: PageHeader for the page title, ToolPanel for a panel title, ToolSectionHeading above a group of panels, PanelSubheading for a sub-section inside a panel.", selector = "JSXOpeningElement[name.name=/^h[1-6]$/]" }, { message = "Show figures with StatStrip and label and value facts with DetailList from ~/components, not a hand-built dl, dt or dd list.", selector = "JSXOpeningElement[name.name=/^(dl|dt|dd)$/]" }]
+"no-restricted-syntax" = [
+    "error",
+    { message = "Name a function that calls a hook useSomething, also in an object: the React Compiler keeps the first answer of any other and never calls it again.", selector = "Property[key.name!=/^(?:use)?[A-Z]/] > :matches(ArrowFunctionExpression, FunctionExpression) CallExpression[callee.name=/^use[A-Z]/]" },
+    { message = "Wait for what the page shows, not for time: expect(...), expect.poll, waitForResponse or page.clock.", selector = "CallExpression[callee.property.name='waitForTimeout']" },
+    { message = "The web has this itself, without an import: crypto.randomUUID(), crypto.getRandomValues(), crypto.subtle, performance, URL, TextEncoder, TextDecoder.", selector = "ImportDeclaration[source.value=/^(?:node:)?(?:crypto|perf_hooks|url|util)$/] > ImportSpecifier[imported.name=/^(?:randomUUID|getRandomValues|webcrypto|performance|URL|URLSearchParams|TextEncoder|TextDecoder)$/]" },
+    { message = "Name what you need from node:crypto: a whole import hides the crypto of the web.", selector = "ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportDefaultSpecifier, ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportNamespaceSpecifier" },
+    { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "CallExpression[callee.type='MemberExpression'][callee.property.name='watch']" },
+    { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "VariableDeclarator[init.callee.name=/^use(Form|FormContext)$/] > ObjectPattern > Property[key.name='watch']" },
+    { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "Literal[value=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" },
+    { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "TemplateElement[value.raw=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" },
+    { message = "Use the shadcn component from ~/components/ui (Button, Input, Label, FieldSet, Select, Textarea, Dialog, Collapsible, Progress) instead of a native form element.", selector = "JSXOpeningElement[name.name=/^(button|datalist|details|dialog|fieldset|input|label|legend|meter|option|progress|select|summary|textarea)$/]" },
+    { message = "Use Tooltip from ~/components/ui/tooltip instead of a native title tooltip.", selector = "JSXOpeningElement[name.name=/^(?!iframe$|svg$)[a-z]/] > JSXAttribute[name.name='title']" },
+    { message = "Spread CHART_BAR_PROPS from ~/components/ui/chart on every Bar, so a chart with one or two bars keeps a capped width instead of a slab.", selector = "JSXOpeningElement[name.name='Bar']:not(:has(JSXSpreadAttribute[argument.name='CHART_BAR_PROPS']))" },
+    { message = "Give a panel its heading through ToolPanel from ~/components/ToolPanel (serif title and optional description), not a hand-built CardHeader, CardTitle or CardDescription.", selector = "JSXOpeningElement[name.name=/^Card(Description|Header|Title)$/]" },
+    { message = "Use Alert only with variant=\"destructive\", for errors. Show a computed verdict or state with StatusRow from ~/components/StatusRow, and an explanation with InfoNote from ~/components/InfoNote or the info prop of ToolPanel.", selector = "JSXOpeningElement[name.name='Alert']:not(:has(JSXAttribute[name.name='variant'][value.value='destructive']))" },
+    { message = "Use the shared headings: PageHeader for the page title, ToolPanel for a panel title, ToolSectionHeading above a group of panels, PanelSubheading for a sub-section inside a panel.", selector = "JSXOpeningElement[name.name=/^h[1-6]$/]" },
+    { message = "Show figures with StatStrip and label and value facts with DetailList from ~/components, not a hand-built dl, dt or dd list.", selector = "JSXOpeningElement[name.name=/^(dl|dt|dd)$/]" },
+]
 "react/jsx-key" = "off"
 
 [[lint.overrides]]
 files = ["src/app/[[]locale]/(app)/_components/home/**/*.tsx"]
 
 [lint.overrides.rules]
-"no-restricted-syntax" = ["error", { message = "Name a function that calls a hook useSomething, also in an object: the React Compiler keeps the first answer of any other and never calls it again.", selector = "Property[key.name!=/^(?:use)?[A-Z]/] > :matches(ArrowFunctionExpression, FunctionExpression) CallExpression[callee.name=/^use[A-Z]/]" }, { message = "Wait for what the page shows, not for time: expect(...), expect.poll, waitForResponse or page.clock.", selector = "CallExpression[callee.property.name='waitForTimeout']" }, { message = "The web has this itself, without an import: crypto.randomUUID(), crypto.getRandomValues(), crypto.subtle, performance, URL, TextEncoder, TextDecoder.", selector = "ImportDeclaration[source.value=/^(?:node:)?(?:crypto|perf_hooks|url|util)$/] > ImportSpecifier[imported.name=/^(?:randomUUID|getRandomValues|webcrypto|performance|URL|URLSearchParams|TextEncoder|TextDecoder)$/]" }, { message = "Name what you need from node:crypto: a whole import hides the crypto of the web.", selector = "ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportDefaultSpecifier, ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportNamespaceSpecifier" }, { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "CallExpression[callee.type='MemberExpression'][callee.property.name='watch']" }, { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "VariableDeclarator[init.callee.name=/^use(Form|FormContext)$/] > ObjectPattern > Property[key.name='watch']" }, { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "Literal[value=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" }, { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "TemplateElement[value.raw=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" }, { message = "Use the shadcn component from ~/components/ui (Button, Input, Label, FieldSet, Select, Textarea, Dialog, Collapsible, Progress) instead of a native form element.", selector = "JSXOpeningElement[name.name=/^(button|datalist|details|dialog|fieldset|input|label|legend|meter|option|progress|select|summary|textarea)$/]" }, { message = "Use Tooltip from ~/components/ui/tooltip instead of a native title tooltip.", selector = "JSXOpeningElement[name.name=/^(?!iframe$|svg$)[a-z]/] > JSXAttribute[name.name='title']" }, { message = "Spread CHART_BAR_PROPS from ~/components/ui/chart on every Bar, so a chart with one or two bars keeps a capped width instead of a slab.", selector = "JSXOpeningElement[name.name='Bar']:not(:has(JSXSpreadAttribute[argument.name='CHART_BAR_PROPS']))" }, { message = "Give a panel its heading through ToolPanel from ~/components/ToolPanel (serif title and optional description), not a hand-built CardHeader, CardTitle or CardDescription.", selector = "JSXOpeningElement[name.name=/^Card(Description|Header|Title)$/]" }, { message = "Use Alert only with variant=\"destructive\", for errors. Show a computed verdict or state with StatusRow from ~/components/StatusRow, and an explanation with InfoNote from ~/components/InfoNote or the info prop of ToolPanel.", selector = "JSXOpeningElement[name.name='Alert']:not(:has(JSXAttribute[name.name='variant'][value.value='destructive']))" }, { message = "Show figures with StatStrip and label and value facts with DetailList from ~/components, not a hand-built dl, dt or dd list.", selector = "JSXOpeningElement[name.name=/^(dl|dt|dd)$/]" }]
+"no-restricted-syntax" = [
+    "error",
+    { message = "Name a function that calls a hook useSomething, also in an object: the React Compiler keeps the first answer of any other and never calls it again.", selector = "Property[key.name!=/^(?:use)?[A-Z]/] > :matches(ArrowFunctionExpression, FunctionExpression) CallExpression[callee.name=/^use[A-Z]/]" },
+    { message = "Wait for what the page shows, not for time: expect(...), expect.poll, waitForResponse or page.clock.", selector = "CallExpression[callee.property.name='waitForTimeout']" },
+    { message = "The web has this itself, without an import: crypto.randomUUID(), crypto.getRandomValues(), crypto.subtle, performance, URL, TextEncoder, TextDecoder.", selector = "ImportDeclaration[source.value=/^(?:node:)?(?:crypto|perf_hooks|url|util)$/] > ImportSpecifier[imported.name=/^(?:randomUUID|getRandomValues|webcrypto|performance|URL|URLSearchParams|TextEncoder|TextDecoder)$/]" },
+    { message = "Name what you need from node:crypto: a whole import hides the crypto of the web.", selector = "ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportDefaultSpecifier, ImportDeclaration[source.value=/^(?:node:)?crypto$/] > ImportNamespaceSpecifier" },
+    { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "CallExpression[callee.type='MemberExpression'][callee.property.name='watch']" },
+    { message = "Read form values with useWatch({ control, name }): react-hook-form's watch() is not React Compiler safe, so the component can stop re-rendering.", selector = "VariableDeclarator[init.callee.name=/^use(Form|FormContext)$/] > ObjectPattern > Property[key.name='watch']" },
+    { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "Literal[value=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" },
+    { message = "No colour coding: show a value, sign, grade or state with words, a sign (+ or -) or an icon in the default ink. Errors use FieldError or Alert variant=\"destructive\", destructive actions use the destructive Button or menu item variant, and charts take their series colours from the --chart-* palette.", selector = "TemplateElement[value.raw=/--(?:color-)?(?:success|warning|danger|destructive)\\b/]" },
+    { message = "Use the shadcn component from ~/components/ui (Button, Input, Label, FieldSet, Select, Textarea, Dialog, Collapsible, Progress) instead of a native form element.", selector = "JSXOpeningElement[name.name=/^(button|datalist|details|dialog|fieldset|input|label|legend|meter|option|progress|select|summary|textarea)$/]" },
+    { message = "Use Tooltip from ~/components/ui/tooltip instead of a native title tooltip.", selector = "JSXOpeningElement[name.name=/^(?!iframe$|svg$)[a-z]/] > JSXAttribute[name.name='title']" },
+    { message = "Spread CHART_BAR_PROPS from ~/components/ui/chart on every Bar, so a chart with one or two bars keeps a capped width instead of a slab.", selector = "JSXOpeningElement[name.name='Bar']:not(:has(JSXSpreadAttribute[argument.name='CHART_BAR_PROPS']))" },
+    { message = "Give a panel its heading through ToolPanel from ~/components/ToolPanel (serif title and optional description), not a hand-built CardHeader, CardTitle or CardDescription.", selector = "JSXOpeningElement[name.name=/^Card(Description|Header|Title)$/]" },
+    { message = "Use Alert only with variant=\"destructive\", for errors. Show a computed verdict or state with StatusRow from ~/components/StatusRow, and an explanation with InfoNote from ~/components/InfoNote or the info prop of ToolPanel.", selector = "JSXOpeningElement[name.name='Alert']:not(:has(JSXAttribute[name.name='variant'][value.value='destructive']))" },
+    { message = "Show figures with StatStrip and label and value facts with DetailList from ~/components, not a hand-built dl, dt or dd list.", selector = "JSXOpeningElement[name.name=/^(dl|dt|dd)$/]" },
+]
 "react/jsx-key" = "off"
 
 [[lint.overrides]]

@@ -1,9 +1,8 @@
 'use client';
 
-import type * as React from 'react';
-
 import * as TabsPrimitive from '@radix-ui/react-tabs';
 import { cva, type VariantProps } from 'class-variance-authority';
+import type * as React from 'react';
 
 import { cn } from '~/lib/utilities';
 
@@ -90,7 +89,7 @@ function TabsTrigger({
         <TabsPrimitive.Trigger
             className={cn(
                 TABS_TRIGGER_CLASS,
-                'relative gap-1.5 before:absolute before:-inset-y-1 before:inset-x-0 md:before:hidden group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start group-data-[variant=line]/tabs-list:rounded-none group-data-[variant=line]/tabs-list:data-[state=active]:bg-transparent',
+                'relative gap-1.5 group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start group-data-[variant=line]/tabs-list:rounded-none before:absolute before:inset-x-0 before:-inset-y-1 group-data-[variant=line]/tabs-list:data-[state=active]:bg-transparent md:before:hidden',
                 'after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-[orientation=horizontal]/tabs:after:inset-x-0 group-data-[orientation=horizontal]/tabs:after:bottom-[-5px] group-data-[orientation=horizontal]/tabs:after:h-0.5 group-data-[orientation=vertical]/tabs:after:inset-y-0 group-data-[orientation=vertical]/tabs:after:-right-1 group-data-[orientation=vertical]/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-[state=active]:after:opacity-100',
                 className,
             )}

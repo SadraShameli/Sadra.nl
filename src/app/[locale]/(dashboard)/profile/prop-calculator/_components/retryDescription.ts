@@ -8,9 +8,8 @@ import {
     retryPath,
 } from '~/lib/prop-calculator';
 
-import type { ToolsText } from './ToolsText';
-
 import { describeDiscountedFee } from './feePreview';
+import type { ToolsText } from './ToolsText';
 
 export function describeResetFee(
     { format, t }: ToolsText,

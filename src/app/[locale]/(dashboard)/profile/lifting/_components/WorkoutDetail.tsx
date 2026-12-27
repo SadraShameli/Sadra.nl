@@ -1,15 +1,12 @@
 'use client';
 
-import type { z } from 'zod';
-
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { BookmarkPlus, Trash2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-
-import type { UnitWeight } from '~/lib/lifting/types';
+import type { z } from 'zod';
 
 import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { RoutineDraft } from '~/app/[locale]/(dashboard)/profile/lifting/_components/RoutineDraft';
@@ -42,6 +39,7 @@ import { Link, useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { DurationFormat, WeightUnit } from '~/lib/lifting/format';
 import { routineInputSchema } from '~/lib/lifting/schemas';
+import type { UnitWeight } from '~/lib/lifting/types';
 import { WorkoutDuration } from '~/lib/lifting/workout-duration';
 import { workoutName } from '~/lib/lifting/workout-name';
 import { routes } from '~/lib/site/routes';

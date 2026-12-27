@@ -1,6 +1,15 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import {
+    evalReconstructed,
+    fundedReconstructed,
+    liveReconstructed,
+    mffProPlan,
+    reconstructedEntry,
+    unavailableEntry,
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import { usdCentsFromDollars } from '~/lib/prop-accounts/core';
 import {
@@ -18,15 +27,6 @@ import {
     NO_PERSONAL_CAPS,
     RetainedCushionBasis,
 } from '~/lib/prop-calculator/advisor';
-
-import {
-    evalReconstructed,
-    fundedReconstructed,
-    liveReconstructed,
-    mffProPlan,
-    reconstructedEntry,
-    unavailableEntry,
-} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 describe('cushionBoardOf', () => {
     it('reports the funded cushion ratio against the documented funded risk', () => {

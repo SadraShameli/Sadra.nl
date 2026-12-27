@@ -3,7 +3,6 @@ import SuperJSON from 'superjson';
 import { describe, expect, it } from 'vitest';
 
 import type { AppRouter } from '~/server/api/root';
-
 import { unreachableLink } from '~/trpc/unreachableLink';
 
 const MESSAGE = 'Not reached. Check your connection and try again.';

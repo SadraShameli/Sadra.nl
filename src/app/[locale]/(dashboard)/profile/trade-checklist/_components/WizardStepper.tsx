@@ -18,9 +18,6 @@ import {
 } from 'react';
 import { type FieldPath, FormProvider, useForm } from 'react-hook-form';
 
-import type { Answers, AssessmentResult } from '~/lib/schemas/trading';
-import type { TradingPlanRow } from '~/lib/schemas/tradingRows';
-
 import { SaveBar } from '~/components/dashboard';
 import { useBlockNavigationWhile } from '~/components/NavigationBlocker';
 import { useIsPagePending } from '~/components/PendingPage';
@@ -35,6 +32,8 @@ import {
 } from '~/components/ui/dropdown-menu';
 import { Progress } from '~/components/ui/progress';
 import { useText } from '~/lib/i18n/useText';
+import type { Answers, AssessmentResult } from '~/lib/schemas/trading';
+import type { TradingPlanRow } from '~/lib/schemas/tradingRows';
 import { findCurrentWindow, scoreAssessment } from '~/lib/trading/scoring';
 
 import { ChecklistFrame } from './ChecklistFrame';

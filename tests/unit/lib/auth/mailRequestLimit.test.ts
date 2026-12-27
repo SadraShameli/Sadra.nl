@@ -1,6 +1,7 @@
 import { betterAuth } from 'better-auth';
 import { memoryAdapter } from 'better-auth/adapters/memory';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { RequestCounter } from '~tests/stubs/RequestCounter';
 
 import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
 import { rememberBrowser } from '~/lib/auth/knownBrowser';
@@ -11,8 +12,6 @@ import {
     authRateLimitOptions,
 } from '~/lib/auth/rateLimitOptions';
 import { EmailKind } from '~/lib/email/EmailKind';
-
-import { RequestCounter } from '~tests/stubs/RequestCounter';
 
 const BASE = 'http://localhost:3000';
 const DAY_MS = 24 * 60 * 60 * 1000;

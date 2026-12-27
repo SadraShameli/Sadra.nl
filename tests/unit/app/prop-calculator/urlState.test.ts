@@ -5,7 +5,6 @@ import type {
     LabScenario,
     PortfolioEntry,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
-
 import {
     LabLinkStatus,
     LinkParameter,

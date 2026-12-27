@@ -3,9 +3,6 @@
 import { CalendarOff, Undo2 } from 'lucide-react';
 import { useRef, useState } from 'react';
 
-import type { DailyPreparationRow } from '~/lib/schemas/tradingRows';
-import type { PrepChecks, TimeWindow } from '~/lib/trading/types';
-
 import { useFreshPlanDay } from '~/app/[locale]/(dashboard)/profile/_components/overview/useFreshPlanDay';
 import { useAskBeforeLosingChanges } from '~/components/NavigationBlocker';
 import { PendingPage, useIsPagePending } from '~/components/PendingPage';
@@ -15,7 +12,9 @@ import { Button } from '~/components/ui/button';
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { useNow } from '~/components/useNow';
 import { useText } from '~/lib/i18n/useText';
+import type { DailyPreparationRow } from '~/lib/schemas/tradingRows';
 import { DEFAULT_WINDOWS } from '~/lib/trading/defaults';
+import type { PrepChecks, TimeWindow } from '~/lib/trading/types';
 
 import { PastPrep } from './prep/PastPrep';
 import { PrepChecklist } from './prep/PrepChecklist';

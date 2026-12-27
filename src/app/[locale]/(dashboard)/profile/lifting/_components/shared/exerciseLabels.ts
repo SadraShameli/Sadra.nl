@@ -1,5 +1,4 @@
 import type { Translator } from '~/lib/i18n/Translator';
-
 import { EQUIPMENT_VALUES, MUSCLE_VALUES } from '~/lib/lifting/types';
 
 export function equipmentName(t: Translator<'lifting'>, value: string): string {

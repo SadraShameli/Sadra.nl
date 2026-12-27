@@ -21,9 +21,8 @@ import {
 import { quietSurroundings } from '~/lib/site/quietSurroundings';
 import { cn } from '~/lib/utilities';
 
-import type { NavMenuId } from './navMenus';
-
 import { PhoneMenuPanel } from './NavMenuPanels';
+import type { NavMenuId } from './navMenus';
 import { NAV_MENU_SCROLL_CLASS } from './navMenuStyle';
 import { clickedLink, returnToSection } from './sectionClick';
 import { NAV_MENUS } from './siteNavigation';

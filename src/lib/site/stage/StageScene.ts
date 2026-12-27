@@ -16,12 +16,10 @@ import {
 
 import { ColorMode } from '~/lib/theme';
 
-import type { StageCanvas } from './StageCanvas';
-import type { StageTokens } from './stageTokens';
-
 import { FrameBudget } from './FrameBudget';
 import { mergeStillParts } from './mergeStillParts';
 import { damp } from './MotionTrack';
+import type { StageCanvas } from './StageCanvas';
 import {
     type Stage,
     StageMotion,
@@ -31,6 +29,7 @@ import {
 } from './StageOptions';
 import { createStagePalette, type StagePalette } from './StagePalette';
 import { ScreenPulse, type StagePulse } from './StagePulse';
+import type { StageTokens } from './stageTokens';
 import { WorkSlice } from './WorkSlice';
 
 const PROGRESS_RATE = 7;

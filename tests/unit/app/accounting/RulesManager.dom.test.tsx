@@ -1,10 +1,6 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { RulesManager } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RulesManager';
-import { waits } from '~/components/waits';
-
 import {
     cancelDialog,
     dialogButton,
@@ -19,6 +15,9 @@ import {
     confirmRowAction,
     openRowActions,
 } from '~tests/unit/components/rowActionsMenu';
+
+import { RulesManager } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RulesManager';
+import { waits } from '~/components/waits';
 
 const backend = vi.hoisted(() => {
     const ledger = { id: '4000', label: '4000 Office' };

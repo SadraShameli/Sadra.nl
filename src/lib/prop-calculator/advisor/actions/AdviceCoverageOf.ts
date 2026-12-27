@@ -1,11 +1,10 @@
-import type { Advice } from '~/lib/prop-calculator/advisor/Advice';
-
 import { AccountReconstruction } from '~/lib/prop-calculator/advisor/AccountReconstruction';
 import {
     type AccountSnapshotInput,
     NO_PENDING_PAYOUT_COUNTS,
 } from '~/lib/prop-calculator/advisor/AccountSnapshotInput';
 import { AccountSubstate } from '~/lib/prop-calculator/advisor/AccountSubstate';
+import type { Advice } from '~/lib/prop-calculator/advisor/Advice';
 import { AssumptionKind } from '~/lib/prop-calculator/advisor/AssumptionKind';
 import {
     createSizingAdvisor,

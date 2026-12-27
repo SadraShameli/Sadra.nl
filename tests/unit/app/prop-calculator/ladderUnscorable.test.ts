@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import { describeUnscorableLadderRun } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ladderUnscorable';
 import { formatPercent } from '~/lib/format';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { LADDER_EVAL_PASS_FLOOR } from '~/lib/prop-calculator';
-
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 describe('describeUnscorableLadderRun (Ladder Lab explains empty or thinned rankings)', () => {
     const floor = formatPercent(LADDER_EVAL_PASS_FLOOR, 0);

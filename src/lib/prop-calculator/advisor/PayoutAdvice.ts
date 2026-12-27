@@ -1,6 +1,6 @@
 import {
-    dollars,
     type Dollars,
+    dollars,
     type FirmAccountPolicy,
     type Fraction0to1,
     isAtOrBelowWithinCentTolerance,
@@ -17,15 +17,12 @@ import {
     SingleDayProfitTrigger,
 } from '~/lib/prop-calculator/core';
 
-import type { PolicyCitation } from './PayoutBlockReason';
-import type { LiveTriggerCountLimit } from './PayoutReadiness';
-import type { PersonalPayoutOverrideWarning } from './PayoutSizeSweep';
-import type { RulebookParameters } from './Rulebook';
-
 import { type Assumption, AssumptionBias, inputAssumption } from './Assumption';
 import { AssumptionKind } from './AssumptionKind';
 import { isConfirmedTrigger } from './ConfirmedTrigger';
 import { combinedProfitCeiling, liveTriggerCeilingFor } from './DailyPlanCard';
+import type { PolicyCitation } from './PayoutBlockReason';
+import type { LiveTriggerCountLimit } from './PayoutReadiness';
 import {
     type PayoutRequestDecision,
     PayoutRequestDecisionKind,
@@ -37,10 +34,12 @@ import {
     type PayoutRuleContext,
     ruleCappedWithdrawable,
 } from './PayoutRequestRule';
+import type { PersonalPayoutOverrideWarning } from './PayoutSizeSweep';
 import {
     advisorPlaceableMinimum,
     type SizingPlacement,
 } from './PlaceableMinimum';
+import type { RulebookParameters } from './Rulebook';
 import { SizingStage } from './SizingStage';
 
 export enum LiveTriggerCoverage {

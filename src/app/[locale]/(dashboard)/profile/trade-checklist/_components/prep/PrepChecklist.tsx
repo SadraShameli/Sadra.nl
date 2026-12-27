@@ -6,8 +6,6 @@ import { type ReactNode, useEffect, useTransition } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 
-import type { PrepCheckKey, PrepChecks } from '~/lib/trading/types';
-
 import { FormControlField } from '~/components/FormFields';
 import { useBlockNavigationWhile } from '~/components/NavigationBlocker';
 import { useIsPagePending } from '~/components/PendingPage';
@@ -25,6 +23,7 @@ import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { prepChecksSchema } from '~/lib/schemas/trading';
 import { deletePrep, savePrep } from '~/lib/trading/actions';
+import type { PrepCheckKey, PrepChecks } from '~/lib/trading/types';
 import { PREP_CHECK_KEYS } from '~/lib/trading/types';
 
 const FULL_PERCENT = 100;

@@ -16,8 +16,6 @@ import {
 } from '~/lib/prop-calculator/portfolioTimeline';
 import { stableJson } from '~/lib/stableJson';
 
-import type { BankrollFields } from './useBankrollFields';
-
 import { BankrollField } from './BankrollField';
 import { BankrollNumberId, SHARED_FIELDS } from './bankrollFields';
 import {
@@ -43,6 +41,7 @@ import {
 import { FoldedFields } from './FoldedFields';
 import { PurchaseOutlookNote } from './PurchaseOutlookNote';
 import { rulebookOwnerOf } from './rulebookSource';
+import type { BankrollFields } from './useBankrollFields';
 import { useBankrollVariant } from './useBankrollVariant';
 import { useToolsRequest } from './useToolsRequest';
 

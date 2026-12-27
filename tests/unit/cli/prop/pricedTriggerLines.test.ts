@@ -1,5 +1,6 @@
 import { type ArgsDef, type CommandDef, parseArgs } from 'citty';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import batchCommand, {
     batchArguments,
@@ -30,7 +31,6 @@ import {
     liveTransferNoteText,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { resetExitCode } from './exitCode';
 
 const SMALL_PLAN = ['--firm', 'mffu', '--variant', 'rapid-eod'];

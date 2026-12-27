@@ -1,4 +1,14 @@
+import { errorMessage } from '~/lib/errorMessage';
+import {
+    DpSampleStage,
+    DpSamplesUnavailableReason,
+} from '~/lib/prop-calculator/advisor/DpAdviceRow';
 import type { DocumentedPolicySpec } from '~/lib/prop-calculator/advisor/policy';
+import {
+    VALUE_CHAIN_STEP_ORDER,
+    valueChainStepAccount,
+    ValueChainStepKind,
+} from '~/lib/prop-calculator/advisor/value';
 import type {
     AccountState,
     DpTradeValue,
@@ -6,19 +16,8 @@ import type {
     EvalStateValueResult,
     FundedCycleSnapshot,
 } from '~/lib/prop-calculator/core';
-import type { FundedStateValueResult } from '~/lib/prop-calculator/core/FundedStateValue';
-
-import { errorMessage } from '~/lib/errorMessage';
-import {
-    DpSampleStage,
-    DpSamplesUnavailableReason,
-} from '~/lib/prop-calculator/advisor/DpAdviceRow';
-import {
-    VALUE_CHAIN_STEP_ORDER,
-    valueChainStepAccount,
-    ValueChainStepKind,
-} from '~/lib/prop-calculator/advisor/value';
 import { centsOf } from '~/lib/prop-calculator/core/EvalDayTopology';
+import type { FundedStateValueResult } from '~/lib/prop-calculator/core/FundedStateValue';
 
 import {
     type DpAdviceAccount,

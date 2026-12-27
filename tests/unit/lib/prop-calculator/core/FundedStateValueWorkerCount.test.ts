@@ -1,4 +1,5 @@
 import { availableParallelism } from 'node:os';
+
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { dollars } from '~/lib/prop-calculator/core';

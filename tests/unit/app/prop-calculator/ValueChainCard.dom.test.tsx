@@ -1,9 +1,9 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import type * as UseToolsWorkerModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
-
 import {
     type ValueCardsInput,
     ValueCardsInputKind,
@@ -28,7 +28,6 @@ import {
 } from '~/lib/prop-calculator/advisor/value';
 import { MffuVariant } from '~/lib/prop-calculator/core';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { hasComputingIndicator } from './computingIndicator';
 import { infoContent } from './infoPopover';
 

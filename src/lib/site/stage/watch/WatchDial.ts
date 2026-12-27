@@ -11,9 +11,6 @@ import {
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-import type { StagePalette } from '~/lib/site/stage/StagePalette';
-import type { WatchContent } from '~/lib/site/stage/StageRecipe';
-
 import {
     CANDLE_BOX_HEIGHT,
     CandleKind,
@@ -27,6 +24,8 @@ import {
     type StageContext,
 } from '~/lib/site/stage/StageCanvas';
 import { circlePath, extrude, lathe } from '~/lib/site/stage/StageGeometry';
+import type { StagePalette } from '~/lib/site/stage/StagePalette';
+import type { WatchContent } from '~/lib/site/stage/StageRecipe';
 
 import type { WatchMaterials } from './WatchMaterials';
 

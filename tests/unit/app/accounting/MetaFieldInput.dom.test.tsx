@@ -1,6 +1,7 @@
 import { act, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { MetaFieldInput } from '~/app/[locale]/(dashboard)/profile/accounting/_components/MetaFieldInput';
 import { ZodLocale } from '~/components/ZodLocale';
@@ -10,8 +11,6 @@ import {
     MetaFieldType,
 } from '~/lib/accounting/credentials/index';
 import { credentialMetaProblems } from '~/lib/schemas/accounting';
-
-import { typeInto } from '~tests/unit/components/formDialog';
 
 const FIELD = {
     key: 'profileId',

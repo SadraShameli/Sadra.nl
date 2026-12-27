@@ -23,9 +23,7 @@ const BROKEN = {
         values: [
             {
                 stacktrace: {
-                    frames: [
-                        { filename: `${SITE}/_next/static/chunks/a1.js` },
-                    ],
+                    frames: [{ filename: `${SITE}/_next/static/chunks/a1.js` }],
                 },
                 type: 'TypeError',
             },
@@ -91,17 +89,22 @@ it.each([
         'omid',
         { ip_address: VISITOR },
     ],
-])('names %s, and never extends the login', async (_name, session, owner, user) => {
-    getSession.mockImplementation(session);
-    const { status } = await POST(report('event', { ...BROKEN, user: { id: owner } }));
+])(
+    'names %s, and never extends the login',
+    async (_name, session, owner, user) => {
+        getSession.mockImplementation(session);
+        const { status } = await POST(
+            report('event', { ...BROKEN, user: { id: owner } }),
+        );
 
-    expect(status).toBe(200);
-    expect(await reportedPerson()).toMatchObject({ user });
-    expect(JSON.stringify(await reportedPerson())).not.toMatch(/omid|a@b/u);
-    const [question] = getSession.mock.calls[0] ?? [];
-    expect(question?.headers.get('cookie')).toBe('invented=session');
-    expect(question?.query).toEqual({ disableRefresh: true });
-});
+        expect(status).toBe(200);
+        expect(await reportedPerson()).toMatchObject({ user });
+        expect(JSON.stringify(await reportedPerson())).not.toMatch(/omid|a@b/u);
+        const [question] = getSession.mock.calls[0] ?? [];
+        expect(question?.headers.get('cookie')).toBe('invented=session');
+        expect(question?.query).toEqual({ disableRefresh: true });
+    },
+);
 
 it('sends the report without a name when the database takes too long', async () => {
     vi.useFakeTimers();

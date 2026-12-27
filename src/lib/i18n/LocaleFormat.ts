@@ -1,5 +1,4 @@
 import {
-    type Locale as DateLocale,
     format,
     formatDistanceToNow,
     formatDuration,
@@ -9,6 +8,7 @@ import {
     isSameDay,
     isSameMonth,
     isSameYear,
+    type Locale as DateLocale,
     parseISO,
 } from 'date-fns';
 import { enUS } from 'date-fns/locale/en-US';

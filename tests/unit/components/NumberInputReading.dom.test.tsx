@@ -2,6 +2,7 @@ import { act, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { useForm } from 'react-hook-form';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import { PercentInput } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/PercentInput';
 import { FormNumberField } from '~/components/FormFields';
@@ -13,7 +14,6 @@ import {
     parseMoneyText,
 } from '~/lib/prop-accounts';
 
-import { withMessages } from '~tests/stubs/withMessages';
 import { typeInto } from './formDialog';
 import { appendTo, pasteOver, typeOver } from './numberTyping';
 

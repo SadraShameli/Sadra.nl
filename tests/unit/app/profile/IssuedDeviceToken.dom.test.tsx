@@ -6,11 +6,6 @@ import {
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-
-import { DevicesPanel } from '~/app/[locale]/(dashboard)/profile/_components/sensor-hub/DevicesPanel';
-import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
-import { discardShownVisit } from '~/components/pageVisit';
-
 import { dialogButton, isDialogOpen } from '~tests/unit/components/formDialog';
 import { openLeavablePage } from '~tests/unit/components/leavablePage';
 import {
@@ -19,6 +14,10 @@ import {
     isRowActionDisabled,
     openRowActions,
 } from '~tests/unit/components/rowActionsMenu';
+
+import { DevicesPanel } from '~/app/[locale]/(dashboard)/profile/_components/sensor-hub/DevicesPanel';
+import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
+import { discardShownVisit } from '~/components/pageVisit';
 
 const SAVED = 'I’ve saved it';
 const TOKEN = 'shdev_only-shown-once';

@@ -4,16 +4,6 @@ import { createTRPCOptionsProxy } from '@trpc/tanstack-react-query';
 import { act, type ComponentProps } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { AppRouter } from '~/server/api/root';
-
-import { RunDetail } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RunDetail';
-import { currencyCodeSchema } from '~/lib/accounting/core/currency';
-import { isoDateSchema } from '~/lib/accounting/core/date';
-import { CredentialId, LedgerId, RunId } from '~/lib/accounting/core/ids';
-import { formatDisplayDateTime } from '~/lib/format';
-import { createQueryClient } from '~/trpc/query-client';
-
 import {
     dialogControl,
     dialogField,
@@ -25,6 +15,15 @@ import {
     confirmButton,
     confirmRowAction,
 } from '~tests/unit/components/rowActionsMenu';
+
+import { RunDetail } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RunDetail';
+import { currencyCodeSchema } from '~/lib/accounting/core/currency';
+import { isoDateSchema } from '~/lib/accounting/core/date';
+import { CredentialId, LedgerId, RunId } from '~/lib/accounting/core/ids';
+import { formatDisplayDateTime } from '~/lib/format';
+import type { AppRouter } from '~/server/api/root';
+import { createQueryClient } from '~/trpc/query-client';
+
 import { AnsweringTrpc } from './AnsweringTrpc';
 
 interface BookingUpdate {

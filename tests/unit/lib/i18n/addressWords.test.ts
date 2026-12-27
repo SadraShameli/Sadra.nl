@@ -1,7 +1,8 @@
-import { getRewrittenUrl } from 'next/experimental/testing/server';
-import { NextRequest } from 'next/server';
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
+
+import { getRewrittenUrl } from 'next/experimental/testing/server';
+import { NextRequest } from 'next/server';
 import { describe, expect, it } from 'vitest';
 
 import {

@@ -1,43 +1,5 @@
 import { runCommand } from 'citty';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type * as DpValidatedPlansModule from '~/lib/prop-calculator/advisor/dp/DpValidatedPlans';
-import type * as AverageRewardSolverModule from '~/lib/prop-calculator/core/AverageRewardSolver';
-
-import advise from '~/cli/commands/prop/advise/command';
-import { localIsoDate } from '~/lib/localDate';
-import {
-    findFirm,
-    FirmId,
-    InstrumentSymbol,
-    MffuVariant,
-} from '~/lib/prop-calculator';
-import {
-    DEFAULT_RULEBOOK,
-    DifferenceReason,
-    differenceReasonText,
-    DP_ADVICE_SOLVER_VERSION,
-    DpAdviceGap,
-    DpGateFailureCode,
-    DpGateMetric,
-    DpGateResultKind,
-    DpNotValidatedCause,
-    fundedRetainedCushionResolution,
-} from '~/lib/prop-calculator/advisor';
-import { dpValidationFor } from '~/lib/prop-calculator/advisor/dp/DpValidatedPlans';
-import {
-    type DpTradeValue,
-    type DpValueReading,
-    PayoutRequestPolicy,
-} from '~/lib/prop-calculator/core';
-import {
-    type AverageRewardConfig,
-    type AverageRewardSolution,
-    RateSearchStatus,
-    solveAverageRewardPolicy,
-} from '~/lib/prop-calculator/core/AverageRewardSolver';
-import { DpValueStateKind } from '~/lib/schemas/propAccountOutputs';
-
 import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import {
     assertInsertedForUser,
@@ -59,6 +21,43 @@ import {
     TABLES,
     USER_ID,
 } from '~tests/unit/server/propAccounts/propRouterHarness';
+
+import advise from '~/cli/commands/prop/advise/command';
+import { localIsoDate } from '~/lib/localDate';
+import {
+    findFirm,
+    FirmId,
+    InstrumentSymbol,
+    MffuVariant,
+} from '~/lib/prop-calculator';
+import {
+    DEFAULT_RULEBOOK,
+    DifferenceReason,
+    differenceReasonText,
+    DP_ADVICE_SOLVER_VERSION,
+    DpAdviceGap,
+    DpGateFailureCode,
+    DpGateMetric,
+    DpGateResultKind,
+    DpNotValidatedCause,
+    fundedRetainedCushionResolution,
+} from '~/lib/prop-calculator/advisor';
+import type * as DpValidatedPlansModule from '~/lib/prop-calculator/advisor/dp/DpValidatedPlans';
+import { dpValidationFor } from '~/lib/prop-calculator/advisor/dp/DpValidatedPlans';
+import {
+    type DpTradeValue,
+    type DpValueReading,
+    PayoutRequestPolicy,
+} from '~/lib/prop-calculator/core';
+import type * as AverageRewardSolverModule from '~/lib/prop-calculator/core/AverageRewardSolver';
+import {
+    type AverageRewardConfig,
+    type AverageRewardSolution,
+    RateSearchStatus,
+    solveAverageRewardPolicy,
+} from '~/lib/prop-calculator/core/AverageRewardSolver';
+import { DpValueStateKind } from '~/lib/schemas/propAccountOutputs';
+
 import { capturedExitCode, resetExitCode } from './exitCode';
 
 const GATE_RESULT = {

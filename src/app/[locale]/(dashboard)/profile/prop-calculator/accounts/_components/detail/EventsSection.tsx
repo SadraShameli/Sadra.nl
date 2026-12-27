@@ -9,8 +9,6 @@ import { Controller, useForm, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
 
-import type { LoadedQuery } from '~/components/LoadedContent';
-
 import {
     useFollowToday,
     useTodayIsoDate,
@@ -23,6 +21,7 @@ import { accountEventKindLabel } from '~/app/[locale]/(dashboard)/profile/prop-c
 import { QueryErrorNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import { FormDialog } from '~/components/FormDialog';
 import { InfoNote } from '~/components/InfoNote';
+import type { LoadedQuery } from '~/components/LoadedContent';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { CheckboxCard } from '~/components/ToggleCard';
 import { Button } from '~/components/ui/button';

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import {
     describeActivationFee,
@@ -21,8 +22,6 @@ import {
     type PlanId,
     resetFee,
 } from '~/lib/prop-calculator';
-
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 const NO_COUPON = {
     activationDiscountPercent: 0,

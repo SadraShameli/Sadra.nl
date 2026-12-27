@@ -1,5 +1,3 @@
-import type { Plan } from '~/lib/prop-calculator/core/Plan';
-
 import {
     ActivationWindowKind,
     timedWindowOf,
@@ -19,6 +17,7 @@ import {
     dollars,
     fraction,
 } from '~/lib/prop-calculator/core/lib/units';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
 import { resolvePositionSizing } from '~/lib/prop-calculator/core/PositionSizing';
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
 import {

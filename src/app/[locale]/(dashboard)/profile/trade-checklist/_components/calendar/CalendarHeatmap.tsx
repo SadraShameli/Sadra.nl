@@ -2,12 +2,11 @@
 
 import type { ReactNode } from 'react';
 
-import type { TextContext } from '~/lib/i18n/Translator';
-
 import { resultParts } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/tradeText';
 import { useIsPagePending } from '~/components/PendingPage';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { Link } from '~/lib/i18n/navigation';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { routes, withQuery } from '~/lib/site/routes';
 import {

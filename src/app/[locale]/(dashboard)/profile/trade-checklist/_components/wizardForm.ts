@@ -1,13 +1,7 @@
 import { z } from 'zod';
 
-import type { MessageKey } from '~/lib/i18n/Translator';
-import type {
-    Answers,
-    BiasDirection,
-    TradingPlanConfig,
-} from '~/lib/trading/types';
-
 import { errorText } from '~/lib/i18n/ErrorText';
+import type { MessageKey } from '~/lib/i18n/Translator';
 import {
     accountTypeSchema,
     answersSchema,
@@ -17,6 +11,11 @@ import {
     dolTypeSchema,
     setupTypeSchema,
 } from '~/lib/schemas/trading';
+import type {
+    Answers,
+    BiasDirection,
+    TradingPlanConfig,
+} from '~/lib/trading/types';
 
 export type WizardValues = z.input<typeof wizardSchema>;
 

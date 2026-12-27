@@ -1,15 +1,15 @@
 import { readFileSync } from 'node:fs';
+
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { DEFAULT_PLAN } from '~/lib/trading/defaults';
-import { loadTradingPlans } from '~/lib/trading/loadTradingPlans';
-
 import {
     assertUserScopedWhere,
     type FakeRow,
     type IssuedQuery,
     readTable,
 } from '~tests/unit/server/fakeDatabase';
+
+import { DEFAULT_PLAN } from '~/lib/trading/defaults';
+import { loadTradingPlans } from '~/lib/trading/loadTradingPlans';
 
 const USER_ID = 'user-plan-list';
 
@@ -19,7 +19,8 @@ const fake = vi.hoisted(() => ({
 }));
 
 vi.mock('~/server/db', async () => {
-    const { createFakeDatabase } = await import('~tests/unit/server/fakeDatabase');
+    const { createFakeDatabase } =
+        await import('~tests/unit/server/fakeDatabase');
     const { tradingPlans } = await import('~/server/db/schemas/trading');
     const { database, queries } = createFakeDatabase(() => fake.rows);
     fake.queries = queries;

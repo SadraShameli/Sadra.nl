@@ -1,12 +1,11 @@
 import type { ReactNode } from 'react';
-
 import { renderToReadableStream, renderToString } from 'react-dom/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { withEnglishMessages } from '~tests/stubs/withMessages';
 
 import { EmailLink } from '~/lib/auth/EmailLink';
 import { routes } from '~/lib/site/routes';
 
-import { withEnglishMessages } from '~tests/stubs/withMessages';
 import { render, unmountAll } from './authScreen';
 
 const navigation = vi.hoisted(() => ({

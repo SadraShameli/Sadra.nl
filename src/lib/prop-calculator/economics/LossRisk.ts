@@ -1,7 +1,7 @@
 import {
     CENTS_PER_DOLLAR,
-    dollars,
     type Dollars,
+    dollars,
     fraction,
     type Fraction0to1,
 } from '~/lib/prop-calculator/core';

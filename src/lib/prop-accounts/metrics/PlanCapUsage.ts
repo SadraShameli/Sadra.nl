@@ -1,8 +1,7 @@
 import type { FirmId } from '~/lib/prop-calculator';
 
-import type { PlanGroup, PortfolioLedger } from './PortfolioLedger';
-
 import { arePooledCapsModeled, fundedSlotCountsOf } from './PooledCapUsage';
+import type { PlanGroup, PortfolioLedger } from './PortfolioLedger';
 
 export interface PlanCapRow {
     readonly cap: number;

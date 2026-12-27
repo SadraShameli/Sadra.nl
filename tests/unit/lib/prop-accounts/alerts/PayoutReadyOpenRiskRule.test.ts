@@ -1,4 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import {
+    evalReconstructed,
+    fundedReconstructed,
+    mffProPlan,
+    reconstructedEntry,
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     AlertKind,
@@ -20,12 +26,6 @@ import {
     type RulebookParameters,
 } from '~/lib/prop-calculator/advisor';
 
-import {
-    evalReconstructed,
-    fundedReconstructed,
-    mffProPlan,
-    reconstructedEntry,
-} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 import {
     accountFor,
     alertsOf,

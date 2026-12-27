@@ -5,13 +5,12 @@ import { type ReactNode, useState } from 'react';
 import { AccordionContent } from '~/components/ui/accordion';
 import { cn } from '~/lib/utilities';
 
-import type { NavMenuId } from './navMenus';
-import type { NavEntry, NavMenu } from './siteNavigation';
-
 import { NavMenuEntry } from './NavMenuEntry';
 import { NavMenuLinkRow } from './NavMenuLinkRow';
+import type { NavMenuId } from './navMenus';
 import { NAV_PANEL_CLASS } from './navMenuStyle';
 import { NavSelectionContext } from './navSelection';
+import type { NavEntry, NavMenu } from './siteNavigation';
 import { navMenuOf } from './siteNavigation';
 import { NavEntryView } from './StreamedNavEntry';
 
@@ -58,9 +57,7 @@ function PagesPanel({ extra, menu }: NavMenuPanelProperties) {
                     {menu.entries.map((entry) => (
                         <NavMenuEntry entry={entry} key={entry.id} />
                     ))}
-                    <NavEntryView value={entryOf}>
-                        {extra}
-                    </NavEntryView>
+                    <NavEntryView value={entryOf}>{extra}</NavEntryView>
                 </ul>
             </div>
         </NavSelectionContext>

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { fundedDpModelGapClause } from '~/lib/prop-calculator/advisor';
 import {
@@ -25,8 +26,6 @@ import { FtmoFutures } from '~/lib/prop-calculator/firms/ftmo-futures/FtmoFuture
 import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
 import { TopStep } from '~/lib/prop-calculator/firms/topstep/TopStep';
 import { TakeProfitTrader } from '~/lib/prop-calculator/firms/tpt/TakeProfitTrader';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 function apexEodPlan(): Plan {
     const plan = new ApexTraderFunding().findPlan({

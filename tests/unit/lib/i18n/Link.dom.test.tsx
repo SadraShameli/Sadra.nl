@@ -1,6 +1,5 @@
-import type { ComponentProps } from 'react';
-
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime';
+import type { ComponentProps } from 'react';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -50,15 +49,13 @@ describe('a press on a link', () => {
             );
         });
         act(() => {
-            container
-                .querySelector('a')
-                ?.dispatchEvent(
-                    new MouseEvent('click', {
-                        bubbles: true,
-                        cancelable: true,
-                        ...keys,
-                    }),
-                );
+            container.querySelector('a')?.dispatchEvent(
+                new MouseEvent('click', {
+                    bubbles: true,
+                    cancelable: true,
+                    ...keys,
+                }),
+            );
         });
         return fades;
     }

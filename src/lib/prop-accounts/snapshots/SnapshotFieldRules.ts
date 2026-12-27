@@ -1,5 +1,4 @@
 import type { MessageKey } from '~/lib/i18n/Translator';
-
 import { AccountStage, type AccountsText } from '~/lib/prop-accounts/core';
 import { DrawdownKind, type Plan, TradingPhase } from '~/lib/prop-calculator';
 

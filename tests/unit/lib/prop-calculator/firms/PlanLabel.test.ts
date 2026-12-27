@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 import { planLabel } from '~/lib/prop-calculator/firms/shared';
-
-import { EM_DASH } from '~tests/unit/proseDashes';
 
 describe('planLabel (WP21b: no em dash in any plan label)', () => {
     it('joins the account size and the suffix with the middle dot the UI already uses', () => {

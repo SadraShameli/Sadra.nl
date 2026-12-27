@@ -1,10 +1,9 @@
 import { and, eq } from 'drizzle-orm';
 
 import type { Seed } from '~/cli/base/seed-group';
-import type { BookingDirection } from '~/lib/accounting/core/types';
-
 import { ui } from '~/cli/base/ui';
 import { LedgerId } from '~/lib/accounting/core/ids';
+import type { BookingDirection } from '~/lib/accounting/core/types';
 import { CredentialKind } from '~/lib/accounting/credentials/registry';
 import { VatCode } from '~/lib/accounting/providers/eboekhouden/enums';
 import {

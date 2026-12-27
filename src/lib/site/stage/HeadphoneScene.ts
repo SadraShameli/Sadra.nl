@@ -2,13 +2,12 @@ import { DirectionalLight, MathUtils, PointLight } from 'three';
 
 import { ColorMode } from '~/lib/theme';
 
-import type { StagePalette } from './StagePalette';
-
 import { Headphone } from './headphone/Headphone';
 import { MotionTrack } from './MotionTrack';
 import { MovingPart } from './MovingPart';
 import { StageFloor } from './StageFloor';
 import { StageMotion, type StageOptions } from './StageOptions';
+import type { StagePalette } from './StagePalette';
 import { isTallStage, type StageFrame, StageScene } from './StageScene';
 
 const FIELD_OF_VIEW = 26;

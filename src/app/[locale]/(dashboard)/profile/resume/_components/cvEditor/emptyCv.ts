@@ -1,7 +1,6 @@
 import type { Locale } from '~/lib/i18n/Locale';
-import type { CvInput } from '~/lib/schemas/resume';
-
 import { defaultCvSections } from '~/lib/resume';
+import type { CvInput } from '~/lib/schemas/resume';
 import { plainRichTextDocument } from '~/lib/schemas/richText';
 
 export function emptyCv(locale: Locale): CvInput {

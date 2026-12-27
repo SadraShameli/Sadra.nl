@@ -1,6 +1,14 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    ledger,
+    payout,
+    purchased,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import { measuredHazardsOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/rulebook/rulebookFormValues';
 import {
@@ -16,15 +24,6 @@ import {
     liveTransferRate,
     LiveTransferRateUnavailable,
 } from '~/lib/prop-accounts/firms';
-
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    ledger,
-    payout,
-    purchased,
-} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 interface FakeQuery {
     data: unknown;

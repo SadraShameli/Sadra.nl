@@ -1,10 +1,9 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 import { PanelErrorBoundary } from '~/components/PanelErrorBoundary';
-
-import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 const report = vi.fn();
 const PANEL_FAILURE = 'The chart data was malformed.';

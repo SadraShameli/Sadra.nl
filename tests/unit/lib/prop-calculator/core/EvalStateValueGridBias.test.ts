@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { toyPlan } from '~tests/unit/lib/prop-calculator/evalStateValueToy';
 
 import {
     computeEvalStateValue,
@@ -7,8 +8,6 @@ import {
     type Plan,
     StaticDrawdown,
 } from '~/lib/prop-calculator/core';
-
-import { toyPlan } from '~tests/unit/lib/prop-calculator/evalStateValueToy';
 
 const TOY_DRAWDOWN = 100;
 const HALF_STEP_RISK = 50;

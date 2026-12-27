@@ -3,8 +3,6 @@
 import { useSearchParams } from 'next/navigation';
 import { startTransition, useOptimistic } from 'react';
 
-import type { FirmId } from '~/lib/prop-calculator';
-
 import { shareLinkForQuery } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/shareLink';
 import ShareLinkButton from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ShareLinkButton';
 import { ToolId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
@@ -20,6 +18,7 @@ import {
 } from '~/components/ui/select';
 import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
+import type { FirmId } from '~/lib/prop-calculator';
 
 import { type FirmRules, PlanRulesCard } from './PlanRulesCard';
 import { RulesUrlParameter } from './RulesUrlParameter';

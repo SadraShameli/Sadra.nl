@@ -2,8 +2,6 @@
 
 import { lazy, Suspense, useCallback } from 'react';
 
-import type { TextContext } from '~/lib/i18n/Translator';
-
 import { PlotPlaceholder } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/charts/PlotPlaceholder';
 import { ToolsWorkerPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
 import {
@@ -19,14 +17,13 @@ import {
 } from '~/components/ui/data-table';
 import { FieldRow } from '~/components/ui/field';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     economicsReasonText,
     LOSS_RISK_DRAWS,
 } from '~/lib/prop-calculator/economics';
 import { stableJson } from '~/lib/stableJson';
-
-import type { BankrollFields } from './useBankrollFields';
 
 import { BankrollField } from './BankrollField';
 import { BankrollListId } from './bankrollFields';
@@ -36,6 +33,7 @@ import {
     isAwaitingRequestedResult,
 } from './BankrollRunStatus';
 import { BankrollSection } from './BankrollSection';
+import type { BankrollFields } from './useBankrollFields';
 import { useBankrollVariant } from './useBankrollVariant';
 import { useToolsRequest } from './useToolsRequest';
 

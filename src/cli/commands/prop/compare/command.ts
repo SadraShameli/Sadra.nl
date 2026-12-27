@@ -1,8 +1,6 @@
 import { defineCommand } from 'citty';
 import { z } from 'zod';
 
-import type { ReplayTally } from '~/lib/prop-calculator/replay';
-
 import { startSpinner } from '~/cli/base/spinner';
 import { ui } from '~/cli/base/ui';
 import {
@@ -103,6 +101,7 @@ import {
     rankRuinFirst,
     type RuinFirstFallback,
 } from '~/lib/prop-calculator/economics';
+import type { ReplayTally } from '~/lib/prop-calculator/replay';
 import {
     shareOfFundedText,
     shareOfTrialsText,

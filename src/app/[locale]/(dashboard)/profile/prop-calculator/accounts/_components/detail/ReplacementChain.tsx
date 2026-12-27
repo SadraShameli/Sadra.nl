@@ -3,8 +3,6 @@
 import { useMemo } from 'react';
 
 import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
-import type { RouterOutputs } from '~/trpc/react';
-
 import {
     type RebuyLagLine,
     RebuyLagLineKind,
@@ -14,6 +12,7 @@ import { periodTerminated } from '~/app/[locale]/(dashboard)/profile/prop-calcul
 import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
+import type { RouterOutputs } from '~/trpc/react';
 
 import { DetailSection, type ListQuery, ListQueryStatus } from './DetailParts';
 

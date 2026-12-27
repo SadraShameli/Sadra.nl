@@ -26,11 +26,7 @@ export function AccountMenu({ signedIn }: { readonly signedIn: boolean }) {
             ref: button,
         },
     } = useHoverMenu();
-    const {
-        loadPart,
-        needPart,
-        Part: Panel,
-    } = useLoadedOnIntent(loadPanel);
+    const { loadPart, needPart, Part: Panel } = useLoadedOnIntent(loadPanel);
     const isOpen = menu.open === true;
     const isShown = isOpen && Panel !== null;
     const close = () => menu.onOpenChange?.(false);

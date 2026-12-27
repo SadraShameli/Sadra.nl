@@ -1,6 +1,9 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { chooseStage } from '~tests/stubs/planChoice';
+import { withMessages } from '~tests/stubs/withMessages';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { AccountCreator } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountForm';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
@@ -12,10 +15,6 @@ import {
     NO_PLAN_OPT_INS,
     serializePlanId,
 } from '~/lib/prop-calculator';
-
-import { chooseStage } from '~tests/stubs/planChoice';
-import { withMessages } from '~tests/stubs/withMessages';
-import { typeInto } from '~tests/unit/components/formDialog';
 
 const ACCOUNT_ID = '11111111-1111-4111-8111-111111111111';
 

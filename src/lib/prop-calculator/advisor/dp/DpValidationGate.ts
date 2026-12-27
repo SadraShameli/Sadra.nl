@@ -1,8 +1,3 @@
-import type {
-    InstrumentSymbol,
-    PayoutRequestPolicy,
-} from '~/lib/prop-calculator/core';
-
 import {
     DpGateFailureCode,
     DpGateMetric,
@@ -10,6 +5,10 @@ import {
     DpGateResultKind,
     DpNotValidatedCause,
 } from '~/lib/prop-calculator/advisor';
+import type {
+    InstrumentSymbol,
+    PayoutRequestPolicy,
+} from '~/lib/prop-calculator/core';
 import { RateSearchStatus } from '~/lib/prop-calculator/core/AverageRewardSolver';
 
 export const DP_GATE_MIN_ITERATIONS = 12;

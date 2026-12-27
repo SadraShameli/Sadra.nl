@@ -1,6 +1,23 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { DUTCH_ROUNDS_TEXT, ROUNDS_TEXT } from '~tests/stubs/accountPagesText';
+import { ACCOUNTS_TEXT, DUTCH_ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    fee,
+    ledger,
+    OTHER_FIRM_EVAL_PLAN,
+    payout,
+    purchased,
+    round,
+    SAME_FIRM_SECOND_EVAL_PLAN,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
+import { TEST_ASSUMPTIONS } from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 import {
     firmColumnsFromSelectValue,
@@ -34,29 +51,6 @@ import {
     PurchaseOutlookKind,
     WaitingLimitKind,
 } from '~/lib/prop-calculator/portfolioTimeline';
-
-import {
-    DUTCH_ROUNDS_TEXT,
-    ROUNDS_TEXT,
-} from '~tests/stubs/accountPagesText';
-import {
-    ACCOUNTS_TEXT,
-    DUTCH_ACCOUNTS_TEXT,
-} from '~tests/stubs/accountsText';
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    fee,
-    ledger,
-    OTHER_FIRM_EVAL_PLAN,
-    payout,
-    purchased,
-    round,
-    SAME_FIRM_SECOND_EVAL_PLAN,
-} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
-import { TEST_ASSUMPTIONS } from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 const TODAY = '2026-09-26';
 

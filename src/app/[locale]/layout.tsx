@@ -1,7 +1,6 @@
 import '~/styles/styles.css';
 
 import type { Metadata, Viewport } from 'next';
-
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
 import { Suspense } from 'react';

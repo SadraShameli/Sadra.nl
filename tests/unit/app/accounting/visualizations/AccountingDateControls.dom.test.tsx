@@ -1,14 +1,13 @@
 import { act, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { pickOption } from '~tests/unit/app/prop-calculator/accounts/pickOption';
 
 import { AccountingDateControls } from '~/app/[locale]/(dashboard)/profile/accounting/visualizations/_components/AccountingDateControls';
 import {
     type AccountingDateRange,
     AccountingGrouping,
 } from '~/lib/accounting/visualization';
-
-import { pickOption } from '~tests/unit/app/prop-calculator/accounts/pickOption';
 
 const BOOKS: AccountingDateRange = { from: '2025-11-01', to: '2026-12-19' };
 

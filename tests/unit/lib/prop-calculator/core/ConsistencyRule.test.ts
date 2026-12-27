@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     ConsistencyBasis,
@@ -9,8 +10,6 @@ import {
     ConsistencyViolationEffect,
     fraction,
 } from '~/lib/prop-calculator/core';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 function ruleWith(
     boundary?: ConsistencyBoundary,

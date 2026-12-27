@@ -9,8 +9,10 @@ import {
     type Mock,
     vi,
 } from 'vitest';
-
-import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import { EvalLadderScope } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/AppliedEvalLadderNotice';
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
@@ -20,6 +22,7 @@ import {
     InputsSummaryField,
     inputsSummaryRows,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/inputsSummaryRows';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import { formatCurrency } from '~/lib/format';
 import {
     type DayPolicy,
@@ -29,11 +32,6 @@ import {
     PolicySizing,
     RungSizing,
 } from '~/lib/prop-calculator';
-
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
-import { TOOLS_TEXT } from '~tests/stubs/toolsText';
-import { EM_DASH } from '~tests/unit/proseDashes';
 
 interface SummaryHarness {
     dialogScope: EvalLadderScope | undefined;

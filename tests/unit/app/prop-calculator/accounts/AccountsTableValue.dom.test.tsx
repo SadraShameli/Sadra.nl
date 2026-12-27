@@ -1,12 +1,13 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
+import { clickColumnHeader } from '~tests/unit/app/prop-calculator/tableSorting';
 
 import type {
     OverviewRequest,
     OverviewResult,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
-
 import {
     type DocumentedRunFigures,
     OverviewRequestKind,
@@ -39,8 +40,6 @@ import {
     ValueResultKind,
 } from '~/lib/prop-calculator/advisor/value';
 
-import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
-import { clickColumnHeader } from '~tests/unit/app/prop-calculator/tableSorting';
 import {
     AccountDetailValuesProbe,
     AccountFiguresWithData,

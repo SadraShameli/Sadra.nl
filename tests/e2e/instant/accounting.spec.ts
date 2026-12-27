@@ -1,6 +1,5 @@
 import { instant } from '@next/playwright';
 import { expect } from '@playwright/test';
-
 import { PRIVATE, rootTest } from '~tests/e2e/support/rootSession';
 
 rootTest(

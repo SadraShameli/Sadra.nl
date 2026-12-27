@@ -1,17 +1,14 @@
-import type { RequestLimit } from '~/lib/observability/requestCounts';
-
 import { EmailLink } from '~/lib/auth/EmailLink';
 import { hashOf } from '~/lib/crypto/hashOf';
 import { EmailKind } from '~/lib/email/EmailKind';
+import type { RequestLimit } from '~/lib/observability/requestCounts';
 
 export type Admission =
     | { readonly kind: EmailKind }
     | { readonly kind: null; readonly limit: null | RequestLimit };
 
 export type AskedLink =
-    | EmailLink.PasswordReset
-    | EmailLink.SignIn
-    | EmailLink.Verification;
+    EmailLink.PasswordReset | EmailLink.SignIn | EmailLink.Verification;
 
 export interface MailAsker {
     readonly address: string;

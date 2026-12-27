@@ -8,8 +8,6 @@ import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
-import type { MessageKey } from '~/lib/i18n/Translator';
-
 import { idSelectKey } from '~/app/[locale]/(dashboard)/profile/_components/idSelectKey';
 import {
     MutedCell,
@@ -70,6 +68,7 @@ import { FieldRow } from '~/components/ui/field';
 import { Skeleton } from '~/components/ui/skeleton';
 import { useOnDiscard } from '~/components/useOnDiscard';
 import { useOnLeave } from '~/components/useOnLeave';
+import type { MessageKey } from '~/lib/i18n/Translator';
 import { useLocaleFormat } from '~/lib/i18n/useText';
 import { DurationFormat } from '~/lib/lifting/format';
 import {

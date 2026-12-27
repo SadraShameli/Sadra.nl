@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { perTrialRowsTotal } from '~tests/unit/lib/prop-calculator/perTrialRowsTotal';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 import {
     ApexVariant,
@@ -29,9 +31,6 @@ import {
     simulatePortfolio,
 } from '~/lib/prop-calculator/simulator';
 import { simulateTrial } from '~/lib/prop-calculator/simulator/trial';
-
-import { perTrialRowsTotal } from '~tests/unit/lib/prop-calculator/perTrialRowsTotal';
-import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 const APEX_EOD: PlanId = {
     accountSize: 50_000,

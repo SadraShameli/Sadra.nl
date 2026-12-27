@@ -1,15 +1,18 @@
 import { afterEach, describe, expect, it } from 'vitest';
-
-import type {
-    OverviewAccountRow,
-    OverviewPayoutRow,
-    OverviewSnapshotRow,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { COPY_GROUPS_TEXT } from '~tests/stubs/accountPagesText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     type CopyGroupAccount,
     copyGroupRows,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/copyGroups/copyGroupRows';
+import type {
+    OverviewAccountRow,
+    OverviewPayoutRow,
+    OverviewSnapshotRow,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import {
     type CopyGroupSizingSection,
     copyGroupSizingSectionsOf,
@@ -47,10 +50,6 @@ import {
     SizingConstraint,
 } from '~/lib/prop-calculator/advisor';
 
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { COPY_GROUPS_TEXT } from '~tests/stubs/accountPagesText';
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { soloRungSumOf } from './copyGroupSizedRungs';
 
 const USER_ID = 'user-a';

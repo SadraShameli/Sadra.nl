@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { memoise } from '~tests/unit/memoise';
 
 import {
     ConsistencyBoundary,
@@ -12,7 +13,6 @@ import {
     isFundedDpEligible,
 } from '~/lib/prop-calculator/core/FundedStateValue';
 
-import { memoise } from '~tests/unit/memoise';
 import {
     alphaToy,
     lossExemptRuleOf,

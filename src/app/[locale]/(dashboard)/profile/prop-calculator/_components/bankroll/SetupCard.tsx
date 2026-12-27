@@ -3,13 +3,10 @@
 import { useQuery } from '@tanstack/react-query';
 import { type ReactNode, useCallback, useMemo } from 'react';
 
-import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
-import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
-import type { EngineText } from '~/lib/prop-calculator/EngineText';
-
 import { useCalculatorInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
 import { SAMPLE_COUNT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/pendingSamples';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
 import { ToolsWorkerPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
 import { ValueOrMissing } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ValueOrMissing';
 import { ToolsResponseKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
@@ -37,6 +34,7 @@ import {
     fraction,
     type Fraction0to1,
 } from '~/lib/prop-calculator';
+import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
 import {
     bankrollAttempts,
     EconomicsReason,
@@ -45,10 +43,9 @@ import {
     LOSS_RISK_DRAWS,
     type Quantity,
 } from '~/lib/prop-calculator/economics';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import { stableJson } from '~/lib/stableJson';
 import { useTRPC } from '~/trpc/react';
-
-import type { BankrollFields } from './useBankrollFields';
 
 import {
     bankrollBudgetCheck,
@@ -75,6 +72,7 @@ import { readyValue } from './bankrollStatItems';
 import { FoldedFields } from './FoldedFields';
 import { isRulebookLoading, rulebookOwnerOf } from './rulebookSource';
 import { useBankrollAttempts } from './useBankrollAttempts';
+import type { BankrollFields } from './useBankrollFields';
 import { useBankrollVariant } from './useBankrollVariant';
 import {
     type RealizedBankrollRiskState,

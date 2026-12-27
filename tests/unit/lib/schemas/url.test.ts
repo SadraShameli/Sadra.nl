@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { englishOf } from '~tests/stubs/engineText';
 
 import { readLadder, readStopRule } from '~/cli/commands/prop/shared';
 import { EmailLink } from '~/lib/auth/EmailLink';
@@ -20,8 +21,6 @@ import {
     usableResetToken,
     verifyRequestSearchSchema,
 } from '~/lib/schemas/url';
-
-import { englishOf } from '~tests/stubs/engineText';
 
 describe('loginSearchSchema', () => {
     it('accepts empty params', () => {

@@ -1,6 +1,12 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { COPY_GROUPS_TEXT } from '~tests/stubs/accountPagesText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
+import { fundedReconstructed } from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     type CopyGroupAccount,
@@ -35,13 +41,6 @@ import {
     type CopyGroupSizingMember,
     DEFAULT_RULEBOOK,
 } from '~/lib/prop-calculator/advisor';
-
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { COPY_GROUPS_TEXT } from '~tests/stubs/accountPagesText';
-import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { fundedReconstructed } from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
-import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 
 const GROUP = {
     id: '30000000-0000-4000-8000-000000000001',

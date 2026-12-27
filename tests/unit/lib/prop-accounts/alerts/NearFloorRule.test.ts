@@ -1,4 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import {
+    evalReconstructed,
+    fundedReconstructed,
+    liveReconstructed,
+    mffProPlan,
+    reconstructedEntry,
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     AlertKind,
@@ -10,13 +17,6 @@ import { documentedFundedRiskOf } from '~/lib/prop-accounts/metrics';
 import { TradingPhase } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 
-import {
-    evalReconstructed,
-    fundedReconstructed,
-    liveReconstructed,
-    mffProPlan,
-    reconstructedEntry,
-} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 import { accountFor, alertsOf } from './alertFixtures';
 
 const rule = new NearFloorRule();

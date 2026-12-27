@@ -11,9 +11,8 @@ import {
     toCreasedNormals,
 } from 'three/addons/utils/BufferGeometryUtils.js';
 
-import type { OutlinePoint } from '~/lib/site/stage/GearTrain';
-
 import { ExplodedLayer } from '~/lib/site/stage/ExplodedLayer';
+import type { OutlinePoint } from '~/lib/site/stage/GearTrain';
 import { MovingPart } from '~/lib/site/stage/MovingPart';
 import { extrude, lathe, polygonHole } from '~/lib/site/stage/StageGeometry';
 

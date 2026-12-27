@@ -1,4 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import * as labMath from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/lab/labMath';
 import {
@@ -9,8 +10,8 @@ import {
 import {
     EconomicsDisclosure,
     EconomicsReason,
-    evalPace,
     type EvalPace,
+    evalPace,
     MAX_WALK_WORK,
     type Quantity,
     requiredR,
@@ -18,8 +19,6 @@ import {
     twoBarrierPassProbability,
     walkPassProbability,
 } from '~/lib/prop-calculator/economics';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const FORTY_AT_ONE_TO_TWO_EXPECTED_TRADES = 59.51084082420812;
 

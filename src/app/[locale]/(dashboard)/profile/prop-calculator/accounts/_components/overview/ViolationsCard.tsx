@@ -13,7 +13,6 @@ import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 
 import type { ViolationsCardModel } from './overviewModel';
-
 import {
     infoLinesOf,
     OverviewEmptyPanel,

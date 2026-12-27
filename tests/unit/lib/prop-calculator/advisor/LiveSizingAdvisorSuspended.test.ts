@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     buildMffuRapidLivePlan,
@@ -21,8 +22,6 @@ import {
     type ReconstructedLiveAccount,
     ReconstructedLiveKind,
 } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const MFF_RAPID_ID: PlanId = {
     accountSize: 50_000,

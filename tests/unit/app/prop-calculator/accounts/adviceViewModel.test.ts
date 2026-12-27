@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ADVICE_TEXTS } from '~tests/stubs/adviceTexts';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import { payoutBlockReasonText as plannerPayoutBlockReasonText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutTexts';
 import { accountActionFor } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/accountActionModel';
@@ -55,10 +59,6 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { PayoutGate } from '~/lib/prop-calculator/core';
 
-import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
-import { ADVICE_TEXTS } from '~tests/stubs/adviceTexts';
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 import { NO_PERSONAL_LIMITS } from './personalLimitsFixture';
 
 const TOPSTEP_STANDARD_ID: PlanId = {

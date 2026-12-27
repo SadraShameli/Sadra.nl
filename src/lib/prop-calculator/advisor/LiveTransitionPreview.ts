@@ -1,6 +1,6 @@
 import {
-    dollars,
     type Dollars,
+    dollars,
     type Plan,
     TradingPhase,
 } from '~/lib/prop-calculator/core';

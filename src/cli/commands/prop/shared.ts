@@ -1,11 +1,9 @@
 import type { ArgsDef } from 'citty';
-
 import { z } from 'zod';
-
-import type { ReplayRun } from '~/cli/commands/prop/replayFlags';
 
 import { ui } from '~/cli/base/ui';
 import { ENGINE_TEXT } from '~/cli/commands/prop/engineText';
+import type { ReplayRun } from '~/cli/commands/prop/replayFlags';
 import { formatCurrency, NOT_APPLICABLE } from '~/lib/format';
 import {
     ALL_FIRMS,

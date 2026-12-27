@@ -1,6 +1,5 @@
-import type { Grade, Outcome, WeightCategory } from '~/lib/trading/types';
-
 import { PLAN_TIMEZONE } from '~/lib/trading/defaults';
+import type { Grade, Outcome, WeightCategory } from '~/lib/trading/types';
 import { wallClockIn } from '~/lib/wallClock';
 
 export type CalendarAssessment = Pick<
@@ -821,8 +820,6 @@ function summarizeImpactBucket(b: ImpactBucket): ImpactSummary {
     };
 }
 
-function winsIn(
-    rows: readonly Pick<LightAssessment, 'outcome'>[],
-): number {
+function winsIn(rows: readonly Pick<LightAssessment, 'outcome'>[]): number {
     return rows.filter((r) => r.outcome === 'win').length;
 }

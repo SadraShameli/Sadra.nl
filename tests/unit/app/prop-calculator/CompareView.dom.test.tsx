@@ -1,18 +1,17 @@
 import { act, type ComponentType } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { ComparisonRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useComparisonView';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { CompareView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/compare/CompareView';
 import { CalculatorProvider } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
+import type { ComparisonRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useComparisonView';
 import {
     DEFAULT_RULEBOOK,
     type RulebookParameters,
     SizingObjective,
 } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import {
     chosenObjective,
     hasObjectiveSelect,

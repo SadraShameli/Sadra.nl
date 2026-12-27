@@ -1,6 +1,10 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withMessages } from '~tests/stubs/withMessages';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
+import { labelledSelect } from '~tests/unit/app/prop-calculator/labelledControl';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import {
     type TradingPlanSource,
@@ -23,10 +27,6 @@ import {
 } from '~/lib/schemas/propAccountOutputs';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 
-import { withMessages } from '~tests/stubs/withMessages';
-import { typeInto } from '~tests/unit/components/formDialog';
-import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
-import { labelledSelect } from '~tests/unit/app/prop-calculator/labelledControl';
 import { pickOption } from './pickOption';
 
 interface FakeRulebookQuery {

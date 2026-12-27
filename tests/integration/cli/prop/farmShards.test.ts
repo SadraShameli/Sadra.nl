@@ -2,14 +2,14 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { cellInput } from '~tests/unit/cli/prop/farmCellInput';
 
 import {
     fixedWinRateTrades,
     tradeFileText,
 } from '~/lib/prop-calculator/replay';
-
-import { cellInput } from '~tests/unit/cli/prop/farmCellInput';
 
 const ID_LENGTH = 400;
 const FINISHED_FARMS = 3000;

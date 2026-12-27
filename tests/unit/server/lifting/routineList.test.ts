@@ -1,13 +1,12 @@
 import { expect, it, vi } from 'vitest';
-
-import { liftingRoutineRouter } from '~/server/api/routers/lifting/routine';
-import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
 import {
     assertUserScopedWhere,
     createFakeDatabase,
     type FakeRow,
 } from '~tests/unit/server/fakeDatabase';
+
+import { liftingRoutineRouter } from '~/server/api/routers/lifting/routine';
+import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {

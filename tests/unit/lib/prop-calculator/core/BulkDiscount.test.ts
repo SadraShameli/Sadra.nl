@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { perTrialRowsTotal } from '~tests/unit/lib/prop-calculator/perTrialRowsTotal';
 
 import {
     DayStopRuleKind,
@@ -10,8 +11,6 @@ import {
     TradeifyVariant,
 } from '~/lib/prop-calculator';
 import { Tradeify } from '~/lib/prop-calculator/firms/tradeify/Tradeify';
-
-import { perTrialRowsTotal } from '~tests/unit/lib/prop-calculator/perTrialRowsTotal';
 
 const tradeify = new Tradeify();
 

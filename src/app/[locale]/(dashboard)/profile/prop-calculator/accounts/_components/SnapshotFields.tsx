@@ -28,7 +28,6 @@ import { snapshotFieldLabel } from '~/lib/prop-accounts/snapshots';
 import { cn } from '~/lib/utilities';
 
 import type { AccountDetailText } from './AccountDetailText';
-
 import { QueryErrorNotice } from './QueryErrorNotice';
 import { RequirementLabel } from './RequirementLabel';
 import {

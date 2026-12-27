@@ -1,13 +1,13 @@
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
+
 import { expect, it } from 'vitest';
+import { posixPath } from '~tests/unit/posixPath';
 
 import { addressTemplates } from '~/lib/i18n/addressWords';
 import { CHOICES } from '~/lib/observability/choices';
 import { cleanAddress } from '~/lib/observability/scrub';
 import { routes } from '~/lib/site/routes';
-
-import { posixPath } from '~tests/unit/posixPath';
 
 const APP = path.join(process.cwd(), 'src', 'app');
 const ROUTE = /(?:^|\/)(?:opengraph-image\.tsx|page\.tsx|route\.tsx?)$/u;

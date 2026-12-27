@@ -8,8 +8,6 @@ import { type Control, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
 
-import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
-
 import { FormDialog } from '~/components/FormDialog';
 import {
     FormControlField,
@@ -23,6 +21,7 @@ import { FieldRow } from '~/components/ui/field';
 import { Textarea } from '~/components/ui/textarea';
 import { useOnLeave } from '~/components/useOnLeave';
 import { errorText } from '~/lib/i18n/ErrorText';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
 import {
     EQUIPMENT_VALUES,

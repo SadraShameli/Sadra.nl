@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { freshFundedCycle } from '~tests/unit/lib/prop-calculator/dayRunOptions';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 import * as core from '~/lib/prop-calculator/core';
 import {
@@ -37,9 +39,6 @@ import {
     newPhaseStats,
     TradeTotals,
 } from '~/lib/prop-calculator/simulator/PhaseStats';
-
-import { freshFundedCycle } from '~tests/unit/lib/prop-calculator/dayRunOptions';
-import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 const NQ: PositionSizingConfig = {
     instrument: INSTRUMENTS[InstrumentSymbol.NQ],

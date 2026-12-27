@@ -2,10 +2,6 @@ import { act, Activity } from 'react';
 import { createRoot } from 'react-dom/client';
 import { useController, useForm, useFormState } from 'react-hook-form';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { useOnLeave } from '~/components/useOnLeave';
-import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
-
 import {
     inputNamed,
     render,
@@ -13,6 +9,9 @@ import {
     typeInto,
     unmountAll,
 } from '~tests/unit/app/auth/authScreen';
+
+import { useOnLeave } from '~/components/useOnLeave';
+import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
 
 const MISSING = 'Enter your name.';
 

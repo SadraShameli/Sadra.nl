@@ -1,6 +1,5 @@
 import type { DayProgress } from '~/lib/prop-calculator/advisor/RuleContext';
 import type { SizingAdvisor } from '~/lib/prop-calculator/advisor/SizingAdvisor';
-
 import { dollars } from '~/lib/prop-calculator/core';
 
 export function dayProgressFromCounts(

@@ -1,13 +1,12 @@
+import { documentedPayoutRequest } from '~/lib/prop-calculator/advisor/DocumentedPayoutRequest';
 import type {
     PayoutParameters,
     RulebookParameters,
 } from '~/lib/prop-calculator/advisor/Rulebook';
-
-import { documentedPayoutRequest } from '~/lib/prop-calculator/advisor/DocumentedPayoutRequest';
 import {
     CENTS_PER_DOLLAR,
-    dollars,
     type Dollars,
+    dollars,
     type FirmAccountPolicy,
     type FirmId,
     fraction,

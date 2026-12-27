@@ -28,9 +28,9 @@ describe('the scroll to top button', () => {
     });
 
     it('steps aside once the footer comes into view', () => {
-        expect(isScrollToTopVisible({ ...FAR_DOWN, footerTop: () => 600 })).toBe(
-            false,
-        );
+        expect(
+            isScrollToTopVisible({ ...FAR_DOWN, footerTop: () => 600 }),
+        ).toBe(false);
     });
 
     it('steps aside while a button or link sits under it', () => {
@@ -40,9 +40,9 @@ describe('the scroll to top button', () => {
     });
 
     it('shows on a page without a footer', () => {
-        expect(isScrollToTopVisible({ ...FAR_DOWN, footerTop: () => null })).toBe(
-            true,
-        );
+        expect(
+            isScrollToTopVisible({ ...FAR_DOWN, footerTop: () => null }),
+        ).toBe(true);
     });
 
     it.each([{ isScrollingUp: false }, { scrollY: 400 }])(

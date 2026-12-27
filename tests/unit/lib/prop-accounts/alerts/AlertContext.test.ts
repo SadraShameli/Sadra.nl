@@ -1,8 +1,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { describe, expect, expectTypeOf, it } from 'vitest';
 
-import type { PropAccountRow } from '~/server/db/schemas/prop';
+import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import {
     type AlertAccountRow,
@@ -41,6 +40,7 @@ import {
 } from '~/lib/prop-accounts/metrics';
 import { dollars, type FirmId, NO_PLAN_OPT_INS } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
+import type { PropAccountRow } from '~/server/db/schemas/prop';
 
 import {
     accountFor,

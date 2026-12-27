@@ -1,12 +1,7 @@
-import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
-import type {
-    BankrollPolicy,
-    BankrollTimelineResult,
-} from '~/lib/prop-calculator/portfolioTimeline';
-
 import { toCouponDiscounts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/couponDiscounts';
 import { riskPercentToDollars } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/riskConversion';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import { SizingMode } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import {
     type AttemptOutcomesToolsRequest,
@@ -25,8 +20,8 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
 import {
     CENTS_PER_DOLLAR,
-    dollars,
     type Dollars,
+    dollars,
     findFirm,
     fraction,
     type Fraction0to1,
@@ -54,11 +49,14 @@ import {
     independentBatches,
     type Quantity,
 } from '~/lib/prop-calculator/economics';
+import type {
+    BankrollPolicy,
+    BankrollTimelineResult,
+} from '~/lib/prop-calculator/portfolioTimeline';
 import { mean } from '~/lib/prop-calculator/stats';
 
-import type { BankrollFields } from './useBankrollFields';
-
 import { SHARED_FIELDS } from './bankrollFields';
+import type { BankrollFields } from './useBankrollFields';
 
 export enum BankrollSetupStatus {
     NoPositiveEdge = 'no-positive-edge',

@@ -1,6 +1,6 @@
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
 
+import { describe, expect, it } from 'vitest';
 import { moduleGraphFrom } from '~tests/unit/importSpecifiers';
 
 const SOURCE_ROOT = path.join(process.cwd(), 'src');

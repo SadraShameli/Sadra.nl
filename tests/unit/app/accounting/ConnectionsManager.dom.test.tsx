@@ -2,10 +2,6 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { ConnectionsManager } from '~/app/[locale]/(dashboard)/profile/accounting/_components/ConnectionsManager';
-import { formatDisplayDate } from '~/lib/format';
-
 import { dialogTitled, submitDialog } from '~tests/unit/components/formDialog';
 import {
     chooseRowAction,
@@ -14,6 +10,9 @@ import {
     openRowActions,
     rowActionLabels,
 } from '~tests/unit/components/rowActionsMenu';
+
+import { ConnectionsManager } from '~/app/[locale]/(dashboard)/profile/accounting/_components/ConnectionsManager';
+import { formatDisplayDate } from '~/lib/format';
 
 const backend = vi.hoisted(() => ({
     activate: vi.fn(),

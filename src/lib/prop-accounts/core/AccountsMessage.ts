@@ -1,10 +1,9 @@
+import { writeKeyedText } from '~/lib/i18n/KeyedText';
 import type {
     FullTextContext,
     MessageKey,
     Translator,
 } from '~/lib/i18n/Translator';
-
-import { writeKeyedText } from '~/lib/i18n/KeyedText';
 
 import { type UsdCents, usdCentsFromDollars, usdCentsText } from './UsdCents';
 

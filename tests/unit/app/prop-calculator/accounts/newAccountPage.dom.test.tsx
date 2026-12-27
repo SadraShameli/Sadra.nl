@@ -1,6 +1,7 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 import NewPropAccountPage from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/new/page';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
@@ -12,8 +13,6 @@ import {
     type TradingFirm,
 } from '~/lib/prop-calculator';
 import { CalculatorUrlParameter, UrlFlag } from '~/lib/schemas/url';
-
-import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 vi.mock('next/cache', async (importOriginal) => {
     const stubs = await import('~tests/unit/app/nextRequestStubs');

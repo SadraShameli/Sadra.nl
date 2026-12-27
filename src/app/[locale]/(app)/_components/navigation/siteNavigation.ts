@@ -1,8 +1,6 @@
 import type { UrlObject } from 'node:url';
 
 import type { NavigationKey } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
-import type { AppRoute } from '~/lib/i18n/AppRoute';
-
 import {
     ACCOUNTING_NAV,
     ACCOUNTING_TITLE_KEY,
@@ -11,6 +9,7 @@ import { LIFTING_NAV } from '~/app/[locale]/(dashboard)/profile/lifting/_compone
 import { LINKED_TOOL_CATALOG } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
 import { ACCOUNTS_NAV_ITEMS } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountsNavItems';
 import { TRADE_CHECKLIST_NAV } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/tradeChecklistNav';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import {
     type ExternalUrl,
     type PortfolioProject,

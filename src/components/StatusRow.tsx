@@ -1,5 +1,3 @@
-import type { ReactNode } from 'react';
-
 import {
     CircleCheck,
     CircleX,
@@ -7,6 +5,7 @@ import {
     type LucideIcon,
     TriangleAlert,
 } from 'lucide-react';
+import type { ReactNode } from 'react';
 
 import { ErrorTextLine } from '~/components/ErrorTextLine';
 import { cn } from '~/lib/utilities';

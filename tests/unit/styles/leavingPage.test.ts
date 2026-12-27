@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { expect, it } from 'vitest';
 
 import { MAIN_CONTENT_ID } from '~/app/[locale]/(app)/_components/mainContent';

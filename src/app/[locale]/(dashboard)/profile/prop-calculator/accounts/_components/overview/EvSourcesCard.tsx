@@ -2,7 +2,6 @@ import { Sigma } from 'lucide-react';
 import { memo } from 'react';
 
 import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
-
 import {
     type FigureColumn,
     figureColumns,
@@ -19,11 +18,10 @@ import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { useText } from '~/lib/i18n/useText';
 
 import type { EvSourcesCardModel } from './overviewModel';
-import type { OverviewText } from './OverviewText';
-
 import { InfoLines, InfoStack, OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
+import type { OverviewText } from './OverviewText';
 
 enum ConversionEvColumn {
     AttemptCost = 'attempt-cost',

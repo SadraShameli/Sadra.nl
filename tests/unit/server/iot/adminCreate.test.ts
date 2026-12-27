@@ -1,4 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
+import {
+    createFakeDatabase,
+    type FakeRow,
+    readTable,
+    writeTable,
+} from '~tests/unit/server/fakeDatabase';
 
 import { errorText } from '~/lib/i18n/ErrorText';
 import { errorTextIn } from '~/lib/i18n/errorTextIn';
@@ -6,13 +12,6 @@ import { Locale } from '~/lib/i18n/Locale';
 import { readingRouter } from '~/server/api/routers/iot/reading';
 import { recordingsRouter } from '~/server/api/routers/iot/recording';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
-import {
-    createFakeDatabase,
-    type FakeRow,
-    readTable,
-    writeTable,
-} from '~tests/unit/server/fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', () => ({ db: {} }));

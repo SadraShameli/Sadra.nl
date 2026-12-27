@@ -1,10 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-
-import { CoverLetters } from '~/app/[locale]/(dashboard)/profile/resume/_components/CoverLetters';
-import { plainRichTextDocument } from '~/lib/schemas/richText';
-
 import { settle } from '~tests/unit/app/auth/authScreen';
 import { isDialogOpen, submitDialog } from '~tests/unit/components/formDialog';
 import {
@@ -12,6 +8,9 @@ import {
     openLeavablePage,
 } from '~tests/unit/components/leavablePage';
 import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
+
+import { CoverLetters } from '~/app/[locale]/(dashboard)/profile/resume/_components/CoverLetters';
+import { plainRichTextDocument } from '~/lib/schemas/richText';
 
 const harness = vi.hoisted(() => ({
     addLanguage: vi.fn<() => Promise<unknown>>(),

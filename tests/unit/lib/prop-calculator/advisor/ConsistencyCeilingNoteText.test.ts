@@ -1,7 +1,10 @@
-import { parseArgs } from 'citty';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
+import { parseArgs } from 'citty';
 import { describe, expect, it } from 'vitest';
+import { ADVICE_TEXTS } from '~tests/stubs/adviceTexts';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     AdviceDisplayKind,
@@ -22,9 +25,6 @@ import {
     NO_PENDING_PAYOUT_COUNTS,
     NO_PERSONAL_CAPS,
 } from '~/lib/prop-calculator/advisor';
-
-import { ADVICE_TEXTS } from '~tests/stubs/adviceTexts';
-import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const CONSISTENCY_CEILING_NOTE_TEXT =
     englishMessages.propEngine.advisor.sizing.consistencyCeilingNote;

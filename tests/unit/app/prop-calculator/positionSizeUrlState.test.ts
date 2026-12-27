@@ -1,7 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
-import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
-
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import {
     fundedTierOptions,
@@ -22,17 +20,18 @@ import {
     parsePositionSizeUnit,
     PositionSizeUrlParameter,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/positionSize/positionSizeUrlState';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import { encodeState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/urlState';
 import {
     ALL_FIRMS,
     ContractLimitKind,
     DayStopRuleKind,
-    dollars,
     type Dollars,
+    dollars,
     InstrumentSymbol,
     type Plan,
-    points,
     type Points,
+    points,
     serializePlanId,
     TradingPhase,
 } from '~/lib/prop-calculator';

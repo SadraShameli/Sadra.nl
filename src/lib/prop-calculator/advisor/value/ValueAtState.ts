@@ -1,5 +1,3 @@
-import type { Plan } from '~/lib/prop-calculator/core';
-
 import { liveTransferAssumptionOf } from '~/lib/prop-calculator/advisor/Assumption';
 import {
     type DocumentedPolicySpec,
@@ -10,6 +8,7 @@ import {
     type ReconstructedAccount,
     ReconstructedLiveKind,
 } from '~/lib/prop-calculator/advisor/ReconstructedAccount';
+import type { Plan } from '~/lib/prop-calculator/core';
 import {
     type FreshRun,
     freshRunOf,

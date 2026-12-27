@@ -1,16 +1,15 @@
-import type { ReactNode } from 'react';
-
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
+import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { propCalculatorAppDir } from '~tests/unit/app/prop-calculator/appPageFiles';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 import { Locale } from '~/lib/i18n/Locale';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { proxyRedirect } from '~/proxy';
-
-import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
-import { propCalculatorAppDir } from '~tests/unit/app/prop-calculator/appPageFiles';
 
 const harness = vi.hoisted(() => ({
     redirect: vi.fn((href: string): never => {

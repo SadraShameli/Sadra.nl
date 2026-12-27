@@ -23,8 +23,6 @@ import { useText } from '~/lib/i18n/useText';
 import { binomialStandardError } from '~/lib/prop-calculator/stats';
 import { stableJson } from '~/lib/stableJson';
 
-import type { ToolsText } from './ToolsText';
-
 import { SimOutputColumn } from './simOutputColumns';
 import {
     defaultTakeProfitWhatIfInputs,
@@ -32,6 +30,7 @@ import {
     type TakeProfitWhatIfRowView,
     takeProfitWhatIfRowViews,
 } from './takeProfitWhatIfModel';
+import type { ToolsText } from './ToolsText';
 
 const NUMBER = { kind: DataTableColumnKind.Number } as const;
 

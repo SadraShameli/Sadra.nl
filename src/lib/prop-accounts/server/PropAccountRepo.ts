@@ -15,9 +15,6 @@ import {
 import 'server-only';
 import { ZodError } from 'zod';
 
-import type { RulebookParameters } from '~/lib/prop-calculator/advisor';
-import type { db } from '~/server/db';
-
 import {
     errorText,
     type ErrorTextList,
@@ -51,6 +48,7 @@ import {
     NO_PLAN_OPT_INS,
     type PlanOptIns,
 } from '~/lib/prop-calculator';
+import type { RulebookParameters } from '~/lib/prop-calculator/advisor';
 import { planRulesFingerprint } from '~/lib/prop-calculator/describe';
 import {
     PropLimitRejection,
@@ -62,6 +60,7 @@ import {
 } from '~/lib/schemas/propAccountOutputs';
 import { stableJson } from '~/lib/stableJson';
 import { unreadableValuesText } from '~/lib/validationMessage';
+import type { db } from '~/server/db';
 import {
     propAccount,
     propAccountEvent,

@@ -1,5 +1,6 @@
-import { type CommandDef, parseArgs } from 'citty';
 import { stripVTControlCharacters } from 'node:util';
+
+import { type CommandDef, parseArgs } from 'citty';
 import { describe, expect, it, vi } from 'vitest';
 
 import {

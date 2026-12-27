@@ -1,8 +1,8 @@
-import type { BetterAuthPlugin } from 'better-auth';
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
+import type { BetterAuthPlugin } from 'better-auth';
 import { createAuthMiddleware } from 'better-auth/api';
 import { parseCookies } from 'better-auth/cookies';
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 const COOKIE = 'known-browser';
 const KEPT_SECONDS = 365 * 24 * 60 * 60;

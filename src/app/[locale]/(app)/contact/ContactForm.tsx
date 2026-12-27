@@ -5,8 +5,6 @@ import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { type UseFormReturn, useFormState } from 'react-hook-form';
 
-import type { ContactInput } from '~/lib/schemas/contact';
-
 import { FormControlField, FormTextField } from '~/components/FormTextFields';
 import { useBlockNavigationWhile } from '~/components/NavigationBlocker';
 import { ObjectCardNotice } from '~/components/ObjectCardNotice';
@@ -17,6 +15,7 @@ import { Spinner } from '~/components/ui/spinner';
 import { Textarea } from '~/components/ui/textarea';
 import { useOnDiscard } from '~/components/useOnDiscard';
 import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
+import type { ContactInput } from '~/lib/schemas/contact';
 
 import { preloadMessageForm } from './useSendMessage';
 

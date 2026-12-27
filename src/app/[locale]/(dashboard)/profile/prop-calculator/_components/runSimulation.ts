@@ -4,9 +4,8 @@ import type {
     JobReply,
     JobResult,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/simulationJobs';
-import type { SimOutputs } from '~/lib/prop-calculator';
-
 import { errorText } from '~/lib/i18n/ErrorText';
+import type { SimOutputs } from '~/lib/prop-calculator';
 
 import { isWorkerImportFailure } from './workerImportFailure';
 

@@ -33,7 +33,9 @@ describe('requireAdminUser', () => {
         'shows the not-found page to role %s',
         async (role) => {
             signInAs(role);
-            await expect(requireAdminUser(LOGIN)).rejects.toMatchObject(NOT_FOUND);
+            await expect(requireAdminUser(LOGIN)).rejects.toMatchObject(
+                NOT_FOUND,
+            );
         },
     );
 

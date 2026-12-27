@@ -3,8 +3,6 @@
 import { useTranslations } from 'next-intl';
 import { useRef, useState, useSyncExternalStore } from 'react';
 
-import type { EmphasisHeading } from '~/lib/site/content';
-
 import { ChapterHeading } from '~/app/[locale]/(app)/_components/home/chapter/ChapterHeading';
 import {
     type StageLoader,
@@ -15,6 +13,7 @@ import {
     FlatStage,
     useStageProgress,
 } from '~/app/[locale]/(app)/_components/home/stage/useStageProgress';
+import type { EmphasisHeading } from '~/lib/site/content';
 import {
     DeckStatus,
     INITIAL_DECK,

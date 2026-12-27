@@ -1,8 +1,3 @@
-import type {
-    FundedSimStart,
-    SimInputs,
-} from '~/lib/prop-calculator/simulator';
-
 import {
     type Dollars,
     dollars,
@@ -24,41 +19,24 @@ import {
     fundedCandidateKey,
     type FundedCandidateLabel,
 } from '~/lib/prop-calculator/optimize';
+import type {
+    FundedSimStart,
+    SimInputs,
+} from '~/lib/prop-calculator/simulator';
 import {
     noiseThreshold,
-    noiseVerdict,
     NoiseVerdict,
+    noiseVerdict,
     type UncertainValue,
 } from '~/lib/prop-calculator/stats';
 
 import type { AccountSubstate } from './AccountSubstate';
 import type { Advice } from './Advice';
-import type {
-    EngineOptimumRequest,
-    FundedSweepFreshRequest,
-    NextPayoutProjectionRequest,
-} from './EngineOptimumRequest';
-import type {
-    EngineOptimumRunnerResult,
-    FundedFromStateEngineOptimumResult,
-    FundedSweepEngineOptimumResult,
-    PayoutSizeSweepEngineOptimumResult,
-} from './EngineOptimumRunner';
-import type {
-    FundedFromStateOptimum,
-    FundedFromStateSweepRequest,
-} from './FundedFromStateSweep';
-import type {
-    PayoutSizeSweepOptimum,
-    PayoutSizeSweepRequest,
-} from './PayoutSizeSweep';
-import type { SizingPlacement } from './PlaceableMinimum';
-
 import { adviceProvenance } from './AdviceProvenance';
 import { AdviceSource } from './AdviceSource';
 import {
-    adviceStaleness,
     type AdviceStaleness,
+    adviceStaleness,
     type PlanRulesFingerprintCheck,
 } from './AdviceStaleness';
 import {
@@ -85,6 +63,17 @@ import {
     EngineOptimumRowKind,
     FundedSweepOptimumResultKind,
 } from './EngineOptimum';
+import type {
+    EngineOptimumRequest,
+    FundedSweepFreshRequest,
+    NextPayoutProjectionRequest,
+} from './EngineOptimumRequest';
+import type {
+    EngineOptimumRunnerResult,
+    FundedFromStateEngineOptimumResult,
+    FundedSweepEngineOptimumResult,
+    PayoutSizeSweepEngineOptimumResult,
+} from './EngineOptimumRunner';
 import {
     buildEnginePolicy,
     type EnginePolicyBuild,
@@ -96,13 +85,17 @@ import {
 } from './FundedConsistencyCeiling';
 import { fundedCycleSeedFromTracker } from './FundedCycleSeedFromTracker';
 import { FundedFromStateOptimumResultKind } from './FundedFromStateOptimumResultKind';
+import type {
+    FundedFromStateOptimum,
+    FundedFromStateSweepRequest,
+} from './FundedFromStateSweep';
 import {
     areLiveTriggersEnginePriced,
     type LiveTriggerLimits,
     liveTriggerLimitsFor,
     liveTriggerRuleCaps,
-    payoutAdvice,
     type PayoutAdvice,
+    payoutAdvice,
 } from './PayoutAdvice';
 import { PayoutBlockReasonKind } from './PayoutBlockReason';
 import { PayoutRequestDecisionKind } from './PayoutRequestDecision';
@@ -110,8 +103,13 @@ import {
     type FundedPayoutRuleContext,
     fundedPayoutRuleContextOf,
 } from './PayoutRequestRule';
+import type {
+    PayoutSizeSweepOptimum,
+    PayoutSizeSweepRequest,
+} from './PayoutSizeSweep';
 import { PayoutSizeSweepResultKind } from './PayoutSizeSweepResultKind';
 import { NO_PERSONAL_CAPS, type PersonalCaps } from './PersonalCaps';
+import type { SizingPlacement } from './PlaceableMinimum';
 import {
     cappedRisk,
     documentedFundedRisk,
@@ -125,7 +123,7 @@ import {
     pendingPayoutCountsOf,
     type ReconstructedFundedOrEvalAccount,
 } from './ReconstructedAccount';
-import { contractLimitOf, riskCaps, type RiskCaps } from './RiskCaps';
+import { contractLimitOf, type RiskCaps, riskCaps } from './RiskCaps';
 import {
     fundedStopRuleToDayStopRule,
     type RulebookParameters,
@@ -147,11 +145,15 @@ export interface FundedSizingAdvisorInput {
     readonly personalDll?: Dollars | null;
     readonly personalPayoutOverride?: Dollars | null;
     readonly personalRetainedCushion?: Dollars | null | undefined;
-    readonly planRulesFingerprint?: null | PlanRulesFingerprintCheck | undefined;
-    readonly positionSizing?: null | {
-        readonly instrument: InstrumentSymbol;
-        readonly stopPoints: number;
-    } | undefined;
+    readonly planRulesFingerprint?:
+        null | PlanRulesFingerprintCheck | undefined;
+    readonly positionSizing?:
+        | null
+        | {
+              readonly instrument: InstrumentSymbol;
+              readonly stopPoints: number;
+          }
+        | undefined;
     readonly rulebook: RulebookParameters;
     readonly seed?: number;
     readonly snapshotAsOf: string;

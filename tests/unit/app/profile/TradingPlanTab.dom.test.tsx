@@ -2,11 +2,6 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { TradingPlanRow } from '~/lib/trading/types';
-
-import { DEFAULT_PLAN } from '~/lib/trading/defaults';
-
 import {
     dialogField,
     discardDialog,
@@ -19,6 +14,9 @@ import {
     openRowActions,
     rowActionLabels,
 } from '~tests/unit/components/rowActionsMenu';
+
+import { DEFAULT_PLAN } from '~/lib/trading/defaults';
+import type { TradingPlanRow } from '~/lib/trading/types';
 
 const UPDATED = new Date('2026-10-01T09:00:00Z');
 
