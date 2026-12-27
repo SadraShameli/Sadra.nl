@@ -2,6 +2,8 @@ import 'server-only';
 
 import type * as serverSentry from '~/lib/observability/server-sentry';
 
+import { hideFiguresAt } from '~/lib/observability/figures';
+
 type Reports = typeof serverSentry;
 
 const told = new WeakSet<Error>();
@@ -25,6 +27,7 @@ export function reportToSentry(error: unknown, tag: string): void {
         if (causesOf(error).some((cause) => told.has(cause))) return;
         told.add(error);
     }
+    hideFiguresAt(error, tag);
     void withReports(({ reportCaught }) => {
         reportCaught(error, tag);
     });

@@ -4,6 +4,7 @@ import { Writable } from 'node:stream';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { captureError, logger } from '~/lib/observability/logger';
+import { holdsData } from '~/lib/observability/scrub';
 import { nameMember } from '~/lib/observability/serverReports';
 
 const lines = vi.hoisted((): string[] => []);
@@ -82,6 +83,15 @@ it('reports a caught error with its place, and keeps its fields in the log', asy
         'images',
     );
     expect(reports.nameVisitor).toHaveBeenCalledExactlyOnceWith('mina');
+});
+
+it('takes the words of an accounting error off its report, not off the log', () => {
+    vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', 'https://a@errors.example.test/1');
+    const error = new Error('no booking for this amount');
+    captureError(error, { tag: 'accounting.finish' });
+
+    expect(lines.join('')).toContain('no booking for this amount');
+    expect(holdsData(error)).toBe(true);
 });
 
 it('only writes the log without an address to report to', async () => {

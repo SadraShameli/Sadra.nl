@@ -1,6 +1,5 @@
 import 'server-only';
 
-import { hideFigures } from '~/lib/observability/figures';
 import {
     captureError,
     type Fields,
@@ -18,6 +17,5 @@ export function tellFailure(
         logger.warn(`[accounting.${step}] failed`, { ...fields, err: error });
         return;
     }
-    hideFigures(error, step);
     captureError(error, { fields, tag: `accounting.${step}` });
 }
