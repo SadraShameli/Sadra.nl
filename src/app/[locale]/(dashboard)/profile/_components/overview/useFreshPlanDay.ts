@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 
+import { isPageCovered } from '~/lib/auth/pageCover';
 import { useRouter } from '~/lib/i18n/navigation';
 import { dateKey } from '~/lib/trading/analytics';
 
@@ -14,6 +15,6 @@ export function useFreshPlanDay(
     const isStale =
         now !== null && shownDay !== undefined && shownDay !== dateKey(now);
     useEffect(() => {
-        if (isStale) router.refresh();
+        if (isStale && !isPageCovered()) router.refresh();
     }, [isStale, minute, router]);
 }

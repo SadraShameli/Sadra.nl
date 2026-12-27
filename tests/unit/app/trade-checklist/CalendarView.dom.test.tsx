@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LightAssessment } from '~/lib/trading/analytics';
 
 import { CalendarView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/CalendarView';
+import { coverPage, uncoverPage } from '~/lib/auth/pageCover';
 
 import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
 
@@ -160,6 +161,17 @@ describe('the trade calendar', () => {
         render('2026-12');
         passMinute();
         expect(router.refresh).toHaveBeenCalledTimes(2);
+    });
+
+    it('leaves a covered page alone and catches up once it is given back', () => {
+        coverPage();
+        render('2026-12', ROWS, '2026-12-23');
+        expect(router.refresh).not.toHaveBeenCalled();
+        uncoverPage();
+        act(() => {
+            vi.advanceTimersByTime(minutesToMilliseconds(1));
+        });
+        expect(router.refresh).toHaveBeenCalledOnce();
     });
 
     it('counts the trading days in a row up to the day it is given', () => {
