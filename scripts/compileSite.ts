@@ -65,6 +65,7 @@ try {
         (file) =>
             !file.startsWith('.next/node_modules/') &&
             !file.startsWith('.next/server/chunks/') &&
+            !file.endsWith('.map') &&
             !file.endsWith('.nft.json'),
     );
     const fonts = new Glob('node_modules/pdfkit/js/standard-fonts/*.cjs');

@@ -102,6 +102,7 @@ const sentryConfig = withSentryConfig(withNextIntl(config), {
     org: process.env.SENTRY_ORG,
     project: process.env.SENTRY_PROJECT,
     silent: false,
+    telemetry: false,
 });
 
 export default sentryConfig;
