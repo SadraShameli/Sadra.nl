@@ -1,11 +1,17 @@
 'use client';
 
-import { type RefObject, useEffect, useState } from 'react';
+import {
+    type RefObject,
+    useEffect,
+    useState,
+    useSyncExternalStore,
+} from 'react';
 
 import type { LiveValue } from '~/lib/site/scroll/LiveValue';
 import type { StageRecipe } from '~/lib/site/stage/StageRecipe';
 
 import { useIsReducedMotion } from '~/components/useIsReducedMotion';
+import { isSavingData } from '~/lib/site/dataSaving';
 import { hasFinePointer } from '~/lib/site/finePointer';
 import { openStage } from '~/lib/site/stage/openStage';
 import { PreparationLine } from '~/lib/site/stage/PreparationLine';
@@ -63,12 +69,13 @@ export function useStage(
     progress: LiveValue<number>,
 ): StageView {
     const isReducedMotion = useIsReducedMotion();
+    const isSaving = useSyncExternalStore(neverChanges, isSavingData, isUnknown);
     const [status, setStatus] = useState(StageStatus.Loading);
     const [canvasKey, setCanvasKey] = useState(0);
 
     useEffect(() => {
         const canvas = canvasReference.current;
-        if (canvas === null) return;
+        if (canvas === null || isSaving) return;
         const cleanups: (() => void)[] = [];
         const lifetime = new AbortController();
         const { signal } = lifetime;
@@ -151,9 +158,9 @@ export function useStage(
             setStatus(StageStatus.Loading);
             setCanvasKey((key) => key + 1);
         };
-    }, [canvasKey, canvasReference, isReducedMotion, load, progress]);
+    }, [canvasKey, canvasReference, isReducedMotion, isSaving, load, progress]);
 
-    return { canvasKey, status };
+    return { canvasKey, status: isSaving ? StageStatus.Unavailable : status };
 }
 
 function connect(
@@ -240,6 +247,10 @@ function isDarkPage(): boolean {
     return document.documentElement.classList.contains(ColorMode.Dark);
 }
 
+function isUnknown(): false {
+    return false;
+}
+
 async function loadInTime(
     load: StageLoader,
     options: StageOptions<HTMLCanvasElement>,
@@ -252,6 +263,10 @@ async function loadInTime(
         void disposeLate(loading);
         throw error;
     }
+}
+
+function neverChanges(): () => void {
+    return () => undefined;
 }
 
 function readOverhang(canvas: HTMLCanvasElement): number {

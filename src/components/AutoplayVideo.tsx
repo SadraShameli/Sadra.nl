@@ -4,6 +4,8 @@ import { useLayoutEffect, useRef } from 'react';
 
 import type { LoopingVideo } from '~/lib/site/content';
 
+import { isSavingData } from '~/lib/site/dataSaving';
+
 enum RefusedPlaybackError {
     Aborted = 'AbortError',
     NotAllowed = 'NotAllowedError',
@@ -24,7 +26,7 @@ export function AutoplayVideo({
 
     useLayoutEffect(() => {
         const element = videoRef.current;
-        if (!element) return;
+        if (!element || isSavingData()) return;
         const observer = new IntersectionObserver(([entry]) => {
             if (entry?.isIntersecting) {
                 void playUnlessInterrupted(element);
