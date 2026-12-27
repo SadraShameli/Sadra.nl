@@ -12,6 +12,7 @@ import {
     type SQL,
     sql,
 } from 'drizzle-orm';
+import { cacheLife, cacheTag } from 'next/cache';
 import { z } from 'zod';
 
 import type { ReadingsPeriod } from '~/lib/schemas/sensor';
@@ -45,12 +46,14 @@ import {
     readingsQueryProperties,
     serialIdSchema,
 } from '~/server/api/types/zod';
+import { db } from '~/server/db';
 import {
     location,
     reading,
     sensor,
     sensorsToDevices,
 } from '~/server/db/schemas/iot';
+import { IotCacheTag } from '~/server/iot/iotCache';
 
 import { readingsAdminProcedure } from './iotAdminProcedures';
 
@@ -76,6 +79,8 @@ const readingsQueryInputSchema = z.union([
     readingsQueryProperties,
     z.undefined(),
 ]);
+
+type ReadingsQuery = z.infer<typeof readingsQueryProperties>;
 
 const ALERT_COOLDOWN_MS = 10 * 60 * 1000;
 const lastAlertAt = new Map<number, number>();
@@ -131,6 +136,8 @@ export interface BucketedReading {
     readonly sensor_id: number;
 }
 
+type DatabaseContext = Pick<ContextType, 'db'>;
+
 type DeviceFilter =
     | { id: number; kind: DeviceFilterKind.Device }
     | { kind: DeviceFilterKind.AllDevices }
@@ -144,7 +151,7 @@ export function readingPointOf(row: BucketedReading): ReadingRecord {
 }
 
 function newestReadings(
-    context: ContextType,
+    context: DatabaseContext,
     where: SQL | undefined,
     sensorIds: number[],
 ) {
@@ -194,7 +201,7 @@ function readingsPeriodOf(spanMs: number): ReadingsPeriod {
 
 async function resolveDateRange(
     input: z.infer<typeof readingsQueryProperties>,
-    context: ContextType,
+    context: DatabaseContext,
 ): Promise<{ from: Date; to: Date }> {
     const periodMs = DEFAULT_SPAN_MS[input.granularity];
 
@@ -227,6 +234,8 @@ async function resolveDateRange(
     };
 }
 
+const FIRST_GRANULARITY: Granularity = 'hour';
+
 const NO_READINGS = 'No readings could be found';
 
 async function assertSensorOnDevice(
@@ -251,7 +260,7 @@ async function assertSensorOnDevice(
 }
 
 function rankedBuckets(
-    context: ContextType,
+    context: DatabaseContext,
     where: SQL | undefined,
     granularity: Exclude<Granularity, 'raw'>,
 ) {
@@ -273,7 +282,7 @@ function rankedBuckets(
         .as('ranked');
 }
 
-function rankedReadings(context: ContextType, where: SQL | undefined) {
+function rankedReadings(context: DatabaseContext, where: SQL | undefined) {
     return context.db
         .select({
             avg: sql<number>`${reading.value}`.as('avg'),
@@ -289,7 +298,7 @@ function rankedReadings(context: ContextType, where: SQL | undefined) {
         .as('ranked');
 }
 
-function reportingSensors(context: ContextType, where: SQL | undefined) {
+function reportingSensors(context: DatabaseContext, where: SQL | undefined) {
     return context.db.query.sensor.findMany({
         columns: publicSensorColumns,
         orderBy: (sensor, { asc }) => asc(sensor.id),
@@ -308,7 +317,7 @@ function reportingSensors(context: ContextType, where: SQL | undefined) {
 async function resolveDeviceFilter(
     locationPkId: number,
     devicePublicId: number | undefined,
-    context: ContextType,
+    context: DatabaseContext,
 ): Promise<DeviceFilter> {
     if (devicePublicId === undefined) {
         return { kind: DeviceFilterKind.AllDevices };
@@ -335,6 +344,112 @@ function seriesPointsPerSensor(sensorCount: number): number {
         READINGS_SERIES_MIN_SENSOR_POINTS,
         Math.floor(READINGS_SERIES_MAX_POINTS / sensorCount),
     );
+}
+
+function isFirstView({
+    date_from,
+    date_to,
+    device_id,
+    granularity,
+}: ReadingsQuery): boolean {
+    return (
+        granularity === FIRST_GRANULARITY &&
+        (date_from ?? date_to ?? device_id) === undefined
+    );
+}
+
+async function readFirstView(input: ReadingsQuery) {
+    'use cache';
+    cacheLife({ expire: 5 * 60, revalidate: 60, stale: 30 });
+    cacheTag(IotCacheTag.Readings, IotCacheTag.Registry);
+    return readSeries(input, { db });
+}
+
+async function readSeries(
+    input: ReadingsQuery,
+    context: DatabaseContext,
+): Promise<Result<GetReadingsRecord[]>> {
+    const deviceFilter = await resolveDeviceFilter(
+        input.location_id,
+        input.device_id,
+        context,
+    );
+    if (deviceFilter.kind === DeviceFilterKind.UnknownDevice) {
+        return { error: NO_READINGS };
+    }
+    const { from, to } = await resolveDateRange(input, context);
+
+    const sourceWhere = and(
+        eq(reading.location_id, input.location_id),
+        deviceFilter.kind === DeviceFilterKind.Device
+            ? eq(reading.device_id, deviceFilter.id)
+            : undefined,
+    );
+    const baseWhere = and(
+        sourceWhere,
+        gte(reading.created_at, from),
+        lte(reading.created_at, to),
+    );
+
+    const sensors = await reportingSensors(context, baseWhere);
+    if (sensors.length === 0) {
+        return { error: NO_READINGS };
+    }
+
+    const pointsPerSensor = seriesPointsPerSensor(sensors.length);
+    const ranked =
+        input.granularity === 'raw'
+            ? rankedReadings(context, baseWhere)
+            : rankedBuckets(context, baseWhere, input.granularity);
+    const [rows, newest] = await Promise.all([
+        context.db
+            .select({
+                avg: ranked.avg,
+                bucket: ranked.bucket,
+                sensor_id: ranked.sensor_id,
+            })
+            .from(ranked)
+            .where(lte(ranked.newest_rank, pointsPerSensor + 1))
+            .orderBy(ranked.bucket),
+        newestReadings(
+            context,
+            sourceWhere,
+            sensors.map(({ id }) => id),
+        ),
+    ]);
+    const newestBySensor = new Map(
+        newest.map((row) => [row.sensor_id, row]),
+    );
+
+    const out: GetReadingsRecord[] = [];
+
+    for (const s of sensors) {
+        const found = rows.filter((r) => r.sensor_id === s.id);
+        const sensorRows = found.slice(-pointsPerSensor);
+        const points = sensorRows.map(readingPointOf);
+        const latest = newestBySensor.get(s.id);
+        if (latest === undefined || points.length === 0) continue;
+
+        const isTruncated = found.length > sensorRows.length;
+        const shownFrom = isTruncated
+            ? (points[0]?.at ?? from.getTime())
+            : from.getTime();
+        const values = points.map(({ value }) => value);
+        out.push({
+            highest: Math.max(...values),
+            is_truncated: isTruncated,
+            latestReading: {
+                at: latest.created_at.getTime(),
+                value: roundedValue(latest.value),
+            },
+            lowest: Math.min(...values),
+            period: readingsPeriodOf(to.getTime() - shownFrom),
+            readings: points,
+            sensor: s,
+        });
+    }
+
+    return { data: out };
 }
 
 export const readingRouter = createTRPCRouter({
@@ -531,91 +646,10 @@ export const readingRouter = createTRPCRouter({
     getReadingsInput: publicProcedure
         .input(readingsQueryInputSchema)
         .query(async ({ ctx, input }): Promise<Result<GetReadingsRecord[]>> => {
-            if (!input) {
-                return { error: NO_READINGS };
-            }
-
-            const deviceFilter = await resolveDeviceFilter(
-                input.location_id,
-                input.device_id,
-                ctx,
-            );
-            if (deviceFilter.kind === DeviceFilterKind.UnknownDevice) {
-                return { error: NO_READINGS };
-            }
-            const { from, to } = await resolveDateRange(input, ctx);
-
-            const sourceWhere = and(
-                eq(reading.location_id, input.location_id),
-                deviceFilter.kind === DeviceFilterKind.Device
-                    ? eq(reading.device_id, deviceFilter.id)
-                    : undefined,
-            );
-            const baseWhere = and(
-                sourceWhere,
-                gte(reading.created_at, from),
-                lte(reading.created_at, to),
-            );
-
-            const sensors = await reportingSensors(ctx, baseWhere);
-            if (sensors.length === 0) {
-                return { error: NO_READINGS };
-            }
-
-            const pointsPerSensor = seriesPointsPerSensor(sensors.length);
-            const ranked =
-                input.granularity === 'raw'
-                    ? rankedReadings(ctx, baseWhere)
-                    : rankedBuckets(ctx, baseWhere, input.granularity);
-            const [rows, newest] = await Promise.all([
-                ctx.db
-                    .select({
-                        avg: ranked.avg,
-                        bucket: ranked.bucket,
-                        sensor_id: ranked.sensor_id,
-                    })
-                    .from(ranked)
-                    .where(lte(ranked.newest_rank, pointsPerSensor + 1))
-                    .orderBy(ranked.bucket),
-                newestReadings(
-                    ctx,
-                    sourceWhere,
-                    sensors.map(({ id }) => id),
-                ),
-            ]);
-            const newestBySensor = new Map(
-                newest.map((row) => [row.sensor_id, row]),
-            );
-
-            const out: GetReadingsRecord[] = [];
-
-            for (const s of sensors) {
-                const found = rows.filter((r) => r.sensor_id === s.id);
-                const sensorRows = found.slice(-pointsPerSensor);
-                const points = sensorRows.map(readingPointOf);
-                const latest = newestBySensor.get(s.id);
-                if (latest === undefined || points.length === 0) continue;
-
-                const isTruncated = found.length > sensorRows.length;
-                const shownFrom = isTruncated
-                    ? (points[0]?.at ?? from.getTime())
-                    : from.getTime();
-                const values = points.map(({ value }) => value);
-                out.push({
-                    highest: Math.max(...values),
-                    is_truncated: isTruncated,
-                    latestReading: {
-                        at: latest.created_at.getTime(),
-                        value: roundedValue(latest.value),
-                    },
-                    lowest: Math.min(...values),
-                    period: readingsPeriodOf(to.getTime() - shownFrom),
-                    readings: points,
-                    sensor: s,
-                });
-            }
-
-            return { data: out };
+            if (!input) return { error: NO_READINGS };
+            return isFirstView(input)
+                ? readFirstView(input)
+                : readSeries(input, ctx);
         }),
 
     listAdmin: adminProcedure

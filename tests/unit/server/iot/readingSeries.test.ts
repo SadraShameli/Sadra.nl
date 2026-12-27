@@ -11,7 +11,14 @@ import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 import { createFakeDatabase, type FakeRow } from '../fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
-vi.mock('~/server/db', () => ({ db: {} }));
+const stored = vi.hoisted(() => ({ database: {} as object }));
+
+vi.mock('next/cache', () => ({ cacheLife: vi.fn(), cacheTag: vi.fn() }));
+vi.mock('~/server/db', () => ({
+    get db() {
+        return stored.database;
+    },
+}));
 vi.mock('~/lib/auth/server', () => ({
     auth: { api: { getSession: vi.fn() } },
 }));
@@ -57,6 +64,7 @@ async function seriesOf(
               }))
             : [];
     });
+    stored.database = database;
     const caller = createCallerFactory(
         createTRPCRouter({ reading: readingRouter }),
     )({ db: database, headers: new Headers(), session: null });
@@ -134,6 +142,7 @@ async function labelOf(
             ? [{ created_at: FROM, id: 1, name: 'Humidity', unit: '%' }]
             : [];
     });
+    stored.database = database;
     const caller = createCallerFactory(
         createTRPCRouter({ reading: readingRouter }),
     )({ db: database, headers: new Headers(), session: null });
