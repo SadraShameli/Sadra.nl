@@ -41,9 +41,10 @@ const PLAN_ID = '00000000-0000-4000-8000-000000000001';
 const OTHER_PLAN_ID = '00000000-0000-4000-8000-000000000003';
 const ASSESSMENT_ID = '00000000-0000-4000-8000-000000000002';
 const TRADING_PLAN_TABLE = /trading_plan$/;
+const LOCK_IN_ID_ORDER = /order by "sadranl_trading_plan"."id" for update$/u;
 const ACTIVE_AND_OTHER_PLAN = [
-    { id: PLAN_ID, is_active: true },
-    { id: OTHER_PLAN_ID, is_active: false },
+    { id: PLAN_ID, is_active: true, sort_order: 0 },
+    { id: OTHER_PLAN_ID, is_active: false, sort_order: 1 },
 ];
 const DEFAULT_PLAN_LOCK = `trading-default-plan:${USER_ID}`;
 
@@ -107,6 +108,26 @@ async function redirectDigest(action: Promise<unknown>): Promise<string> {
     return '';
 }
 
+function expectCheckUnderLock(): void {
+    const [begin, lock, check] = fake.queries;
+    expect(begin?.text).toBe(TransactionStep.Begin);
+    expect(lock?.text).toBe(
+        'select pg_advisory_xact_lock(hashtextextended($1, 0))',
+    );
+    expect(lock?.params).toEqual([DEFAULT_PLAN_LOCK]);
+    if (!check) throw new Error('no existence check issued');
+    expect(readTable(check)).toMatch(TRADING_PLAN_TABLE);
+    assertUserScopedWhere(check, USER_ID);
+}
+
+function firstLock(): IssuedQuery {
+    const [begin, lock] = fake.queries;
+    expect(begin?.text).toBe(TransactionStep.Begin);
+    if (!lock) throw new Error('no plans were locked');
+    assertUserScopedWhere(lock, USER_ID);
+    return lock;
+}
+
 function withPlans(plans: FakeRow[]): FakeState['respond'] {
     return (query) => (readTable(query) === null ? [] : plans);
 }
@@ -133,16 +154,22 @@ describe('deleteTradingPlan', () => {
                 deleteTradingPlan({ planId: PLAN_ID }, USER_ID),
             ),
         ).toContain('success=plan_deleted');
-        const [begin, read] = fake.queries;
-        expect(begin?.text).toBe(TransactionStep.Begin);
-        if (!read) throw new Error('no plans were read');
-        expect(read.text).toMatch(/ for update$/u);
-        assertUserScopedWhere(read, USER_ID);
+        expect(firstLock().text).toMatch(LOCK_IN_ID_ORDER);
         expect(fake.queries.at(-1)?.text).toBe(TransactionStep.Commit);
         expect(transactionSteps(fake.queries)).toEqual([
             TransactionStep.Begin,
             TransactionStep.Commit,
         ]);
+    });
+
+    it('hands the active mark to the plan that stands first', async () => {
+        fake.respond = withPlans([
+            { id: ASSESSMENT_ID, is_active: false, sort_order: 2 },
+            { id: PLAN_ID, is_active: true, sort_order: 0 },
+            { id: OTHER_PLAN_ID, is_active: false, sort_order: 1 },
+        ]);
+        await redirectDigest(deleteTradingPlan({ planId: PLAN_ID }, USER_ID));
+        expect(writes().at(1)?.params).toContain(OTHER_PLAN_ID);
     });
 
     it.each([
@@ -179,12 +206,12 @@ describe('setActiveTradingPlan', () => {
     });
 
     it('leaves only the chosen plan of the user active', async () => {
-        fake.respond = (query) =>
-            query.text.includes(' returning ') ? [{ id: PLAN_ID }] : [];
-        await setActiveTradingPlan({ planId: PLAN_ID }, USER_ID);
+        fake.respond = withPlans(ACTIVE_AND_OTHER_PLAN);
+        await setActiveTradingPlan({ planId: OTHER_PLAN_ID }, USER_ID);
+        expect(firstLock().text).toMatch(LOCK_IN_ID_ORDER);
         expect(writes()).toHaveLength(2);
         for (const write of writes()) assertUserScopedWhere(write, USER_ID);
-        expect(writes().at(1)?.params).toContain(PLAN_ID);
+        expect(writes().at(1)?.params).toContain(OTHER_PLAN_ID);
         expect(transactionSteps(fake.queries)).toEqual([
             TransactionStep.Begin,
             TransactionStep.Commit,
@@ -193,12 +220,13 @@ describe('setActiveTradingPlan', () => {
     });
 
     it('keeps the active plan when the chosen one is gone', async () => {
-        fake.respond = () => [];
+        fake.respond = withPlans([{ id: OTHER_PLAN_ID, is_active: true }]);
         expect(
             await redirectDigest(
                 setActiveTradingPlan({ planId: PLAN_ID }, USER_ID),
             ),
         ).toContain('error=plan_not_found');
+        expect(writes()).toEqual([]);
         expect(transactionSteps(fake.queries)).toEqual([
             TransactionStep.Begin,
             TransactionStep.Rollback,
@@ -215,9 +243,10 @@ describe('reorderTradingPlans', () => {
             { orderedIds: [OTHER_PLAN_ID, PLAN_ID] },
             USER_ID,
         );
-        const [update] = fake.queries;
+        expect(firstLock().text).toMatch(LOCK_IN_ID_ORDER);
+        const [update, ...others] = writes();
         if (!update) throw new Error('no update issued');
-        expect(fake.queries).toHaveLength(1);
+        expect(others).toEqual([]);
         expect(writeTable(update)).toMatch(TRADING_PLAN_TABLE);
         assertUserScopedWhere(update, USER_ID);
         expect(update.params).toEqual([
@@ -247,6 +276,43 @@ describe('updateTradingPlan', () => {
         const digest = await redirectDigest(updateTradingPlan(input, USER_ID));
         expect(digest).toContain('error=plan_not_found');
         expect(digest).not.toContain('plan_saved');
+    });
+});
+
+describe('createTradingPlan', () => {
+    beforeEach(() => {
+        fake.queries.length = 0;
+        request.headers = new Headers();
+    });
+
+    it.each([
+        { isActive: true, plans: [], title: 'the first plan active' },
+        {
+            isActive: false,
+            plans: ACTIVE_AND_OTHER_PLAN,
+            title: 'a later plan inactive',
+        },
+    ])('makes $title, under one lock', async ({ isActive, plans }) => {
+        fake.respond = (query) =>
+            query.text.includes(' returning ')
+                ? [{ id: PLAN_ID }]
+                : withPlans(plans)(query);
+        const digest = await redirectDigest(
+            createTradingPlan({ name: 'Winter' }, USER_ID),
+        );
+        expect(digest).toContain('success=plan_created');
+        expect(digest).toContain(`plan=${PLAN_ID}`);
+        expectCheckUnderLock();
+        const [insert, ...others] = inserts();
+        if (!insert) throw new Error('no insert issued');
+        expect(others).toEqual([]);
+        assertInsertedForUser(insert, USER_ID);
+        expect(insertedColumnValues(insert, 'is_active')).toEqual([isActive]);
+        expect(transactionSteps(fake.queries)).toEqual([
+            TransactionStep.Begin,
+            TransactionStep.Commit,
+        ]);
+        expect(fake.queries.at(-1)?.text).toBe(TransactionStep.Commit);
     });
 });
 
@@ -289,15 +355,7 @@ describe('createDefaultTradingPlan', () => {
 
     it('takes a per-user lock before checking, inside one transaction', async () => {
         await createDefaultTradingPlan(USER_ID);
-        const [begin, lock, check] = fake.queries;
-        expect(begin?.text).toBe(TransactionStep.Begin);
-        expect(lock?.text).toBe(
-            'select pg_advisory_xact_lock(hashtextextended($1, 0))',
-        );
-        expect(lock?.params).toEqual([DEFAULT_PLAN_LOCK]);
-        if (!check) throw new Error('no existence check issued');
-        expect(readTable(check)).toMatch(TRADING_PLAN_TABLE);
-        assertUserScopedWhere(check, USER_ID);
+        expectCheckUnderLock();
         expect(transactionSteps(fake.queries)).toEqual([
             TransactionStep.Begin,
             TransactionStep.Commit,
@@ -336,7 +394,9 @@ describe('mutating trading actions refresh the router', () => {
     beforeEach(() => {
         fake.queries.length = 0;
         fake.respond = (query) =>
-            query.text.includes(' returning ') ? [{ id: ASSESSMENT_ID }] : [];
+            query.text.includes(' returning ')
+                ? [{ id: ASSESSMENT_ID }]
+                : withPlans([{ id: PLAN_ID }])(query);
         refresh.mockClear();
     });
 

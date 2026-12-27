@@ -98,15 +98,7 @@ export async function createDefaultTradingPlan(
     const userId = await readUserId(owner);
     if (userId === null) return ActionRefusal.LoginEnded;
     await db.transaction(async (tx) => {
-        await tx.execute(
-            sql`select pg_advisory_xact_lock(hashtextextended(${`${DEFAULT_PLAN_LOCK_PREFIX}${userId}`}, 0))`,
-        );
-        const [existing] = await tx
-            .select({ id: tradingPlans.id })
-            .from(tradingPlans)
-            .where(eq(tradingPlans.userId, userId))
-            .limit(1);
-        if (existing) return;
+        if (!(await isFirstPlanUnderLock(tx, userId))) return;
         await tx.insert(tradingPlans).values({
             config: DEFAULT_PLAN,
             isActive: true,
@@ -126,23 +118,18 @@ export async function createTradingPlan(
     const userId = await readUserId(owner);
     if (userId === null) return ActionRefusal.LoginEnded;
 
-    const existing = await db
-        .select({ id: tradingPlans.id })
-        .from(tradingPlans)
-        .where(eq(tradingPlans.userId, userId))
-        .limit(1);
-    const shouldBeActive = existing.length === 0;
     const text = textIn(await requestLocale(), 'tradeChecklist');
-
-    const [created] = await db
-        .insert(tradingPlans)
-        .values({
-            config: DEFAULT_PLAN,
-            isActive: shouldBeActive,
-            name: storedPlanName(text, data.name),
-            userId,
-        })
-        .returning({ id: tradingPlans.id });
+    const [created] = await db.transaction(async (tx) =>
+        tx
+            .insert(tradingPlans)
+            .values({
+                config: DEFAULT_PLAN,
+                isActive: await isFirstPlanUnderLock(tx, userId),
+                name: storedPlanName(text, data.name),
+                userId,
+            })
+            .returning({ id: tradingPlans.id }),
+    );
 
     if (!created) throw new Error('Failed to create trading plan');
     redirect({
@@ -213,12 +200,7 @@ export async function deleteTradingPlan(
     if (userId === null) return ActionRefusal.LoginEnded;
 
     await db.transaction(async (tx) => {
-        const all = await tx
-            .select({ id: tradingPlans.id, isActive: tradingPlans.isActive })
-            .from(tradingPlans)
-            .where(eq(tradingPlans.userId, userId))
-            .orderBy(tradingPlans.sortOrder, tradingPlans.id)
-            .for('update');
+        const all = await lockPlans(tx, userId);
 
         if (all.length <= 1) {
             redirect({
@@ -243,7 +225,9 @@ export async function deleteTradingPlan(
                 ),
             );
 
-        const next = all.find((p) => p.id !== planId);
+        const [next] = all
+            .filter((p) => p.id !== planId)
+            .toSorted((a, b) => a.sortOrder - b.sortOrder);
         if (target.isActive && next) {
             await tx
                 .update(tradingPlans)
@@ -304,15 +288,18 @@ export async function reorderTradingPlans(
     const data = reorderTradingPlansInputSchema.parse(input);
     const userId = await readUserId(owner);
     if (userId === null) return ActionRefusal.LoginEnded;
-    await db
-        .update(tradingPlans)
-        .set({ sortOrder: positionById(tradingPlans.id, data.orderedIds) })
-        .where(
-            and(
-                inArray(tradingPlans.id, data.orderedIds),
-                eq(tradingPlans.userId, userId),
-            ),
-        );
+    await db.transaction(async (tx) => {
+        await lockPlans(tx, userId);
+        await tx
+            .update(tradingPlans)
+            .set({ sortOrder: positionById(tradingPlans.id, data.orderedIds) })
+            .where(
+                and(
+                    inArray(tradingPlans.id, data.orderedIds),
+                    eq(tradingPlans.userId, userId),
+                ),
+            );
+    });
     refresh();
     return undefined;
 }
@@ -386,11 +373,13 @@ export async function setActiveTradingPlan(
     const userId = await readUserId(owner);
     if (userId === null) return ActionRefusal.LoginEnded;
     await db.transaction(async (tx) => {
+        const all = await lockPlans(tx, userId);
+        if (!all.some((p) => p.id === planId)) await redirectForMissingPlan();
         await tx
             .update(tradingPlans)
             .set({ isActive: false })
             .where(eq(tradingPlans.userId, userId));
-        const activated = await tx
+        await tx
             .update(tradingPlans)
             .set({ isActive: true })
             .where(
@@ -398,9 +387,7 @@ export async function setActiveTradingPlan(
                     eq(tradingPlans.id, planId),
                     eq(tradingPlans.userId, userId),
                 ),
-            )
-            .returning({ id: tradingPlans.id });
-        if (activated.length === 0) await redirectForMissingPlan();
+            );
     });
     refresh();
     return undefined;
@@ -438,6 +425,34 @@ export async function updateTradingPlan(
         }),
         locale: await requestLocale(),
     });
+}
+
+async function isFirstPlanUnderLock(
+    tx: Pick<typeof db, 'execute' | 'select'>,
+    userId: string,
+): Promise<boolean> {
+    await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`${DEFAULT_PLAN_LOCK_PREFIX}${userId}`}, 0))`,
+    );
+    const existing = await tx
+        .select({ id: tradingPlans.id })
+        .from(tradingPlans)
+        .where(eq(tradingPlans.userId, userId))
+        .limit(1);
+    return existing.length === 0;
+}
+
+function lockPlans(tx: Pick<typeof db, 'select'>, userId: string) {
+    return tx
+        .select({
+            id: tradingPlans.id,
+            isActive: tradingPlans.isActive,
+            sortOrder: tradingPlans.sortOrder,
+        })
+        .from(tradingPlans)
+        .where(eq(tradingPlans.userId, userId))
+        .orderBy(tradingPlans.id)
+        .for('update');
 }
 
 async function readUserId(owner: PageOwner): Promise<null | string> {
