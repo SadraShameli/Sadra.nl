@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -78,9 +78,12 @@ describe('the database on the server', () => {
     });
 
     it('is never touched by a deploy without the command of the README', () => {
-        expect(textOf('docker-compose.dokploy.yml')).toMatch(
-            /^x-command: \$\{DEPLOY_COMMAND:\?/mu,
-        );
+        const [, missing = ''] =
+            /^include:\n {4}- (\S+)\n$/u.exec(
+                textOf('docker-compose.dokploy.yml'),
+            ) ?? [];
+        expect(missing).toContain('README.md');
+        expect(existsSync(path.join(process.cwd(), missing))).toBe(false);
         expect(textOf('README.md')).toContain(DEPLOY_STEPS);
     });
 

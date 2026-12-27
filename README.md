@@ -32,6 +32,8 @@ DATABASE_URL=postgresql://sadra:sadra@localhost:5532/trial bun run db:migrate
 docker compose exec -T postgres dropdb --username=sadra trial
 ```
 
+`bun run db:seed` fills the local database with samples and can run twice. It knows the database of the hosted site by its address or, behind a tunnel, by the login `site` that a deploy makes there. Nothing runs on that one without `--live`, and with it only the seeds that `bun run cli seed list` marks `(also live)`, so name them: `bun run db:seed lifting --live`. A dump restored here has no such login and counts as local. A migration here with `SITE_DATABASE_PASSWORD` set makes it, and then the local database counts as the hosted one until `drop owned by site; drop role site;`.
+
 ### Environment variables
 
 | Purpose                       | Variables                                                                                             |
@@ -57,7 +59,7 @@ The hosted site runs this executable: the [Dockerfile](Dockerfile) builds it for
 | `bun run build` / `bun run start`            | Build and serve the production application.                                                           |
 | `bun run db:generate` / `bun run db:migrate` | Generate and apply Drizzle migrations.                                                                |
 | `bun run db:push`                            | Apply the schema to the local database, without a migration.                                          |
-| `bun run db:seed`                            | Run seeds: by name or group (`iot`), from a list, or `--all`. Elsewhere only with `--remote`.         |
+| `bun run db:seed`                            | Run seeds: by name or group (`iot`), from a list, or `--all`. On the live site only with `--live`.    |
 | `bun lint` / `bun fmt --check`               | Check code and formatting with Bun using [bunfig.toml](bunfig.toml).                                  |
 | `bun run fix`                                | Apply lint fixes and format the project. Stylelint checks CSS and SCSS rules.                         |
 | `bun run check`                              | Run Bun type checks, lint and formatting checks, Stylelint, Knip and route tests.                     |
@@ -111,7 +113,7 @@ These steps are for a server that has no database of this site yet. For the serv
     compose -p <app> -f docker-compose.production.yml build migrate && docker compose -p <app> -f docker-compose.production.yml up -d --wait --wait-timeout 300 --no-recreate database && docker compose -p <app> -f docker-compose.production.yml run --rm --no-deps -T migrate && docker compose -p <app> -f docker-compose.production.yml up -d --wait --wait-timeout 600 --remove-orphans
     ```
 
-    Without this command every deploy stops at once with a message, because Dokploy's own command would take the old site away before the migration has run. When the command changes here, change it in Dokploy too.
+    Without this command every deploy stops at once, before it builds anything: `docker-compose.dokploy.yml` asks for a file that does not exist, on purpose, and the name of that file says what to do. Dokploy's own command would take the old site away before the migration has run. No variable switches this off, and the missing file should stay missing. When the command changes here, change it in Dokploy too.
 
 5. Fill in the **Environment** tab: `SITE_HOST` (the host name without `https://`), `POSTGRES_PASSWORD` and `SITE_DATABASE_PASSWORD` (each its own `openssl rand -hex 32`; the database keeps the first `POSTGRES_PASSWORD` it was made with), `AUTH_SECRET`, `LETTERMINT_PROJECT_TOKEN` and `RESEND_API_KEY`. The sign-in providers, `EMAIL_FROM`, `LOG_LEVEL` and `SENTRY_DSN` are optional. With `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` the build uploads source maps, so error reports show the original code; the token is a build secret and stays out of the image. The login page is built with the sign-in providers, so deploy again after changing them. Set `TRAEFIK_ENABLE` to `false` until the DNS records point at the server: Let's Encrypt blocks a host name for an hour after five failed attempts at a certificate. `AUTH_SECRET` also encrypts the stored accounting credentials, so a new value makes them unreadable.
 6. Deploy once. `migrate` fails on the empty database, because the first tables predate the migrations. Restore a full dump, the `drizzle` schema included, and deploy again:
@@ -129,9 +131,9 @@ The live database stands in a volume that Compose made, and Dokploy can delete t
 
 Until step 5 the site is online. From step 5 until step 9 it is offline, and what sensors send is lost. Do not make the volume earlier, do not press **Clean unused volumes**, and turn **Daily Docker Cleanup** off in Dokploy for the day: it deletes stopped containers, and with them the way back.
 
-1. **Try it first.** Restore the newest backup into the local database and apply the migrations, as under [Local development](#local-development). Build the image once and start it against such a copy.
+1. **Rehearse it first,** steps 4 to 9 word for word, on a computer that is not the server and with invented data of the same size. Then apply the migrations to a copy of the newest backup, as under [Local development](#local-development).
 
-    *Check:* `migrate` names `0030_reading_newest_per_sensor` and ends without an error.
+    *Check:* every check below held, and `migrate` names `0030_reading_newest_per_sensor` and ends without an error.
 
     *Way back:* nothing has changed.
 
@@ -147,28 +149,34 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
 
     *Way back:* nothing on the server has changed.
 
-4. **Open one shell on the server** and keep it until the end.
+4. **Open one shell on the server** and keep it until the end. After a lost connection, this step is the only one to repeat: it finds everything again, also after step 8.
 
     ```sh
     app=<app>
     image=postgres:19.0-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
     of() { docker ps -aq --filter label=com.docker.compose.project="$app" --filter label=com.docker.compose.service="$1" --filter label=com.docker.compose.oneoff=False; }
     volume_of() { docker inspect --format '{{range .Mounts}}{{if eq .Destination "/var/lib/postgresql"}}{{.Name}}{{end}}{{end}}' "$1"; }
-    counts() { printf '%s\n' "select format('select %L, count(*) from %I.%I', tablename, schemaname, tablename) from pg_tables where schemaname in ('public', 'drizzle') order by schemaname, tablename \gexec" | docker exec -i "$1" psql --username=sadra --dbname=sadra --tuples-only --no-align; }
-    web=$(of web); database=$(of database); old=$(volume_of "$database")
-    echo "web=$web database=$database old=$old"
-    df -h /var/lib/docker; docker system df -v | grep "$old"
+    counts() { printf '%s\n' "select format('select %L, count(*) from %I.%I', tablename, schemaname, tablename) from pg_tables where schemaname in ('public', 'drizzle') order by schemaname, tablename \gexec" | docker exec -i "$1" psql --username=sadra --dbname=sadra --set=ON_ERROR_STOP=1 --tuples-only --no-align; }
+    web=$(of web)
+    database=$(of database)
+    [ -n "$database" ] || database=sadra-nl-way-back
+    old=$(volume_of sadra-nl-old-database 2> /dev/null) || old=$(volume_of "$database")
+    backend=$(docker inspect --format '{{range $name, $_ := .NetworkSettings.Networks}}{{println $name}}{{end}}' "$web" | grep '_backend$')
+    echo "web=$web database=$database old=$old backend=$backend"
+    df -h "$(docker info --format '{{.DockerRootDir}}')"
+    docker system df -v | grep -- "$old"
+    docker ps --all --filter volume=sadra-nl-postgres19
     ```
 
-    *Check:* each of the three names holds exactly one value, `old` is not `sadra-nl-postgres19`, and the disk has room for a second copy.
+    *Check:* each of the four names holds exactly one value, `old` is not `sadra-nl-postgres19`, and the disk has room for a second copy. The first time the last command lists no container. After a lost connection it may show `sadra-nl-copy`: wait until that is gone, remove the volume as in the way back of step 7, and do step 7 again.
 
     *Way back:* nothing has changed.
 
-5. **Stop the site and count the rows.** The site gets up to 30 seconds to finish.
+5. **Stop the site and count the rows.** The site gets up to 30 seconds to finish. The result only replaces `before.txt` when the count worked, so a repeat after step 6 does no harm.
 
     ```sh
     docker stop "$web"
-    counts "$database" | tee before.txt
+    counts "$database" > counted.txt && test -s counted.txt && mv counted.txt before.txt && cat before.txt
     ```
 
     *Check:* `before.txt` names every table with a number.
@@ -186,28 +194,46 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
 
     *Way back:* `docker start "$database"`, then `docker start "$web"`.
 
-7. **Make the volume, copy into it and compare,** in one go. The second container keeps the old volume in use, so that no cleanup deletes it.
+7. **Make the volume, copy into it and compare,** in one go. It refuses while the database runs and when the volume holds anything already, so it never writes over a database. The second container keeps the old volume in use, so that no cleanup deletes it, and remembers its name.
 
     ```sh
-    docker volume create sadra-nl-postgres19 \
-        && docker run --rm --network none --volume "$old":/from:ro --volume sadra-nl-postgres19:/to --entrypoint sh "$image" -c 'cp -a /from/. /to/ && diff -r /from /to' \
-        && docker run --detach --name sadra-nl-old-database --restart unless-stopped --network none --volume "$old":/old:ro --entrypoint sleep "$image" infinity \
+    test "$(docker inspect --format '{{.State.Running}}' "$database")" = false \
+        && docker volume create sadra-nl-postgres19 \
+        && docker run --rm --name sadra-nl-copy --network none --volume "$old":/from:ro --volume sadra-nl-postgres19:/to --entrypoint sh "$image" -c 'test -z "$(ls -A /to)" && cp -a /from/. /to/ && sync && diff -r /from /to' \
+        && docker run --detach --name sadra-nl-old-database --restart unless-stopped --network none --volume "$old":/var/lib/postgresql:ro --entrypoint sleep "$image" infinity \
         && echo "the copy is the same"
     ```
 
-    *Check:* it says `the copy is the same`, with no differences above it.
+    *Check:* it says `the copy is the same`, with no differences above it. Without that line, do not go on.
 
-    *Way back:* `docker rm -f sadra-nl-old-database`, `docker volume rm sadra-nl-postgres19`, then as in step 6. A copy that is not the same is removed in the same way and made again.
+    *Way back:* `docker rm -f sadra-nl-copy sadra-nl-old-database`, `docker volume rm sadra-nl-postgres19`, then as in step 6. A copy that is not the same is removed in the same way and made again.
 
-8. **Remove the old database container and press Deploy.** Without this the deploy would start the old container again, and `migrate` would stop it.
+8. **Remove the old database container and press Deploy.** Without this the deploy would start the old container again, and `migrate` would stop it. The first half refuses when step 7 did not finish.
 
     ```sh
-    docker rm "$database"
+    docker inspect sadra-nl-old-database > /dev/null && docker rm "$database"
     ```
 
     *Check:* the log says `Applied: 0030_reading_newest_per_sensor` and `The role site may read and write rows.`, and the deploy ends well.
 
-    *Way back while the log has not reached the last step:* the new database runs on the copy and takes the old login, so `docker start "$web"` brings the old site back with all its data. *After the last step* the old site is gone: repair forward. If the new database itself does not start, both volumes still hold all the data: read `docker logs`, repair the cause and deploy again.
+    *Way back while the log has not reached the last step:* the new database runs on the copy and takes the old login, so `docker start "$web"` brings the old site back with all its data. After the last step the old site is gone: repair forward.
+
+    *The new database does not start:* the next deploy keeps an unhealthy container as it is. Read `docker logs "$(of database)"`, repair the cause, remove it with `docker rm -f "$(of database)"`, and deploy again.
+
+    *That takes too long, and the last step has not run yet:* put the old site back on the old volume.
+
+    ```sh
+    if docker inspect "$web" > /dev/null; then
+        of database | xargs -r docker rm -f
+        docker run --detach --name sadra-nl-way-back --restart unless-stopped --network "$backend" --network-alias sadra-nl-database --shm-size 128m --volume "$old":/var/lib/postgresql "$image" \
+            && docker start "$web" \
+            && docker rm -f sadra-nl-old-database \
+            && docker volume rm sadra-nl-postgres19 \
+            && database=sadra-nl-way-back
+    fi
+    ```
+
+    The site then writes to the old volume again, so the copy is out of date; that is why this removes it, and why a deploy stops at the missing volume. To begin anew, go on from step 5 in the same shell, or from step 4 in a new one.
 
 9. **Look at the result.**
 
@@ -217,7 +243,7 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
     docker exec "$database" psql --username=sadra --dbname=sadra --command "select usename, count(*) from pg_stat_activity where client_addr is not null group by usename"
     ```
 
-    *Check:* the volume is `sadra-nl-postgres19`. `__drizzle_migrations` has one row more; other differences are only what the new site has written since, such as readings, sessions and request limits. The site logs in as `site`. Then log in, open a photo, a CV as PDF and the accounting, and see a new reading arrive.
+    *Check:* the volume is `sadra-nl-postgres19`. `__drizzle_migrations` has one row more; other differences are only what the new site has written since, such as readings, sessions and request limits. **Fewer rows in `sadranl_reading` than before mean a wrong copy: stop the site at once with `docker stop "$(of web)"`,** and look before anything else is written. The site logs in as `site`. Then log in, open a photo, a CV as PDF and the accounting, and see a new reading arrive.
 
     *Way back:* there is none without loss. The old volume holds the data of step 6 and nothing after it, so a fault from here on is repaired with a new release.
 
@@ -225,25 +251,31 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
 
     *Check:* the backup is there and about as large as the last one.
 
-11. **Later, when the owner says so,** delete the old data. This cannot be undone.
+11. **Delete the old data within 45 days of step 6,** when the owner says so: the privacy policy promises that no backup is kept longer, and the old volume is one. This cannot be undone. It works in any shell, because the container of step 7 still knows the name.
 
     ```sh
-    docker rm -f sadra-nl-old-database
-    docker volume rm "$old"
+    old=$(docker inspect --format '{{range .Mounts}}{{if eq .Destination "/var/lib/postgresql"}}{{.Name}}{{end}}{{end}}' sadra-nl-old-database)
+    case $old in
+        '' | sadra-nl-postgres19) echo "Stop: this is not the old volume" ;;
+        *) docker rm -f sadra-nl-old-database && docker volume rm "$old" ;;
+    esac
     ```
 
-What happens when a step was forgotten or done too early:
+    *Check:* `docker volume ls` shows `sadra-nl-postgres19` and not the old name.
 
-| Situation                                                 | What a deploy does                                                                                          | Site                       |
-| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------- |
-| No `SITE_DATABASE_PASSWORD`                               | Stops before the build, and names the variable                                                              | Stays online               |
-| Dokploy's own command, or one that names another file     | Stops before the build, and asks for the command                                                            | Stays online               |
-| No volume `sadra-nl-postgres19`                           | Stops after the build, before it touches a container                                                        | Stays online               |
-| The volume exists but is empty                            | `migrate` stops it: the running database is not on that volume                                              | Stays online               |
-| The copy was made while the site ran                      | The same. Remove the volume and copy again with the site stopped, or every write since the copy is lost     | Stays online               |
-| Step 8 without `docker rm`                                | Starts the old container, and `migrate` stops the deploy for the same reason. Remove it and deploy again    | Offline since step 5       |
-| A new `POSTGRES_PASSWORD`                                 | `migrate` cannot log in. Put the old value back and deploy again                                            | As it was before           |
-| `up` by hand on the production file, with an empty volume | **Not caught in time:** Compose replaces the database and removes the site before `migrate` runs            | Offline; the old data stay |
+What happens when a step was forgotten or done too early. "Stays online" holds while the old containers still run, so until step 5:
+
+| Situation                                                 | What a deploy does                                                                                           | Site                       |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------- |
+| No `SITE_DATABASE_PASSWORD`                               | Stops before the build, and names the variable                                                               | Stays online               |
+| Dokploy's own command, or an older one                    | Stops before the build; the name of the missing file says what to do                                         | Stays online               |
+| No volume `sadra-nl-postgres19`                           | Stops after the build, before it touches a container                                                         | Stays online               |
+| The volume exists but is empty                            | `migrate` stops it: the running database is not on that volume                                               | Stays online               |
+| The copy was made while the site ran                      | The same. Remove the volume and copy again with the site stopped, or every write since the copy is lost      | Stays online               |
+| Step 8 without `docker rm`                                | Starts the old container, and `migrate` stops the deploy. First `docker stop "$database"`, then step 8 again | Offline since step 5       |
+| A new `POSTGRES_PASSWORD`                                 | `migrate` cannot log in. Put the old value back and deploy again                                             | As it was before           |
+| An empty volume after step 8                              | **Not caught:** the new database starts empty and `migrate` fails. Way back of step 8, then begin anew       | Offline since step 5       |
+| `up` by hand on the production file, with an empty volume | **Not caught in time:** Compose replaces the database and removes the site before `migrate` runs             | Offline; the old data stay |
 
 ## Licence
 
