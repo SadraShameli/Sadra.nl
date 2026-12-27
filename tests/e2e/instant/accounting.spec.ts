@@ -7,6 +7,10 @@ test('accounting dashboard shell commits under instant()', async ({
     baseURL,
     page,
 }) => {
+    test.skip(
+        process.env.E2E_ROOT_EMAIL === undefined,
+        'Requires a root account',
+    );
     if (baseURL === undefined) throw new TypeError('baseURL is not set');
     await signInAsRoot(page, baseURL);
     const mainContent = page.locator('#main-content');

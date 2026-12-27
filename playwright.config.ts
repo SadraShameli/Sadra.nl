@@ -1,33 +1,53 @@
 import { defineConfig, devices } from '@playwright/test';
+import { createHash } from 'node:crypto';
 
-const PORT = Number(process.env.PORT ?? 3000);
-const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://localhost:${PORT}`;
+const FIRST_PORT = 20_000;
+const PORT_COUNT = 10_000;
+const SHARED_LOGIN_TESTS = '**/endedSession.spec.ts';
+
+const checkout = createHash('sha256')
+    .update(new URL('.', import.meta.url).pathname)
+    .digest();
+const port = FIRST_PORT + (checkout.readUInt32BE() % PORT_COUNT);
+const baseURL = `http://localhost:${String(port)}`;
 
 const config = defineConfig({
-    forbidOnly: !!process.env.CI,
+    forbidOnly: true,
     fullyParallel: true,
     projects: [
         {
             name: 'chromium',
+            testIgnore: SHARED_LOGIN_TESTS,
             use: { ...devices['Desktop Chrome'] },
         },
+        {
+            fullyParallel: false,
+            name: 'shared login',
+            testMatch: SHARED_LOGIN_TESTS,
+            use: { ...devices['Desktop Chrome'] },
+            workers: 1,
+        },
     ],
-    reporter: process.env.CI ? 'github' : 'list',
-    retries: process.env.CI ? 2 : 0,
+    reporter: 'list',
+    retries: 0,
     testDir: './tests/e2e',
     use: {
         baseURL,
-        trace: 'on-first-retry',
+        screenshot: 'only-on-failure',
+        timezoneId: 'Europe/Amsterdam',
+        trace: 'retain-on-failure',
     },
-    webServer: process.env.PLAYWRIGHT_NO_SERVER
-        ? undefined
-        : {
-              command: 'bun run dev',
-              reuseExistingServer: !process.env.CI,
-              timeout: 120_000,
-              url: baseURL,
-          },
-    workers: process.env.CI ? 1 : undefined,
+    webServer: {
+        command: 'bun run start',
+        env: {
+            HOSTNAME: '0.0.0.0',
+            NODE_ENV: 'production',
+            PORT: String(port),
+            SENTRY_DSN: '',
+        },
+        reuseExistingServer: false,
+        url: baseURL,
+    },
 });
 
 export default config;

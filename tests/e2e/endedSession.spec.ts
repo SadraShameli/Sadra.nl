@@ -10,7 +10,7 @@ const EMAIL = process.env.E2E_PROBE_EMAIL ?? '';
 const PASSWORD = process.env.E2E_PROBE_PASSWORD ?? '';
 const GONE_WITHIN_MS = 1500;
 
-test.describe.configure({ mode: 'serial' });
+test.use({ trace: 'off' });
 test.skip(
     EMAIL === '' || PASSWORD === '',
     'Requires a probe account on a local test database',

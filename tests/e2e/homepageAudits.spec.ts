@@ -266,16 +266,19 @@ test('the wheel leaves the page alone while a dialog holds it still', async ({
     await page.evaluate(() => {
         document.body.dataset.scrollLocked = '1';
         document.body.style.overflow = 'hidden';
-        window.addEventListener('wheel', (event) => event.preventDefault(), {
-            passive: false,
-        });
+        window.addEventListener(
+            'wheel',
+            (event) => {
+                event.preventDefault();
+                document.body.dataset.wheel = 'turned';
+            },
+            { passive: false },
+        );
     });
     await page.mouse.move(700, 450);
     await page.mouse.wheel(0, 300);
-    await page.evaluate(
-        () => new Promise((resolve) => setTimeout(resolve, 400)),
-    );
-    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(page.locator('body')).toHaveAttribute('data-wheel', 'turned');
+    expect(await restingScroll(page)).toBe(0);
 });
 
 test('dragging the scroll bar eases the page towards the pointer', async ({
@@ -405,8 +408,7 @@ test('clicking a photo without dragging leaves the page where it is', async ({
     const box = await photo.boundingBox();
     if (box === null) throw new Error('No photo on the page');
     await page.mouse.click(box.x + 80, box.y + 40);
-    await page.waitForTimeout(700);
-    expect(await page.evaluate(() => window.scrollY)).toBeCloseTo(before, -1);
+    expect(await restingScroll(page)).toBeCloseTo(before, -1);
 });
 
 test('a footer link returns to its section every time it is clicked', async ({
@@ -437,12 +439,14 @@ test('opening a section in a new tab leaves this page where it is', async ({
         .getByRole('navigation', { name: 'Main' })
         .getByRole('button', { name: 'Portfolio' })
         .click();
-    await page
+    const link = page
         .getByRole('navigation', { name: 'Main' })
-        .getByRole('link', { name: 'Selected projects' })
-        .click({ modifiers: ['ControlOrMeta'] });
-    await page.waitForTimeout(300);
-    expect(await topOf(footer)).toBeCloseTo(before, -1);
+        .getByRole('link', { name: 'Selected projects' });
+    await Promise.all([
+        page.context().waitForEvent('page'),
+        link.click({ modifiers: ['ControlOrMeta'] }),
+    ]);
+    expect(await resting(() => topOf(footer))).toBeCloseTo(before, -1);
 });
 
 test('a printed page shows the titles that were not scrolled to yet', async ({
@@ -1103,14 +1107,22 @@ async function paintedShare(canvas: Locator): Promise<number> {
     });
 }
 
-async function restingLeft(row: Locator): Promise<number> {
-    let left = NaN;
+async function resting(read: () => Promise<number>): Promise<number> {
+    let position = NaN;
     await expect(async () => {
-        const previous = left;
-        left = await leftOf(row);
-        expect(Math.abs(left - previous)).toBeLessThan(0.5);
+        const previous = position;
+        position = await read();
+        expect(Math.abs(position - previous)).toBeLessThan(0.5);
     }).toPass({ intervals: [150], timeout: 10_000 });
-    return left;
+    return position;
+}
+
+async function restingLeft(row: Locator): Promise<number> {
+    return resting(() => leftOf(row));
+}
+
+async function restingScroll(page: Page): Promise<number> {
+    return resting(() => page.evaluate(() => window.scrollY));
 }
 
 async function scrollThrough(section: Locator, share: number): Promise<void> {

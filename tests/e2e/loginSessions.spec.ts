@@ -9,7 +9,12 @@ import {
 } from '~/server/db/DatabaseConnection';
 import { account, session, user } from '~/server/db/schemas/auth';
 
-test.use({ screenshot: 'off', trace: 'off', video: 'off' });
+test.use({
+    extraHTTPHeaders: { 'x-real-ip': '198.51.100.1' },
+    screenshot: 'off',
+    trace: 'off',
+    video: 'off',
+});
 
 test('password login, aged sessions, revocation and logout share one account', async ({
     baseURL,
