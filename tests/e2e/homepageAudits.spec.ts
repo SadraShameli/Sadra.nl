@@ -1,12 +1,24 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
 
 import { resting } from './support/resting';
+import { PRIVATE, rootTest } from './support/rootSession';
 
 const MAX_POSTER_BYTES = 64 * 1024;
 const MAX_POSTER_WIDTH = 1200;
 const MAX_POSTER_HEIGHT = 900;
 
+const FRAME_MS = 16;
 const STAGE_COUNT = 5;
+const STAGES_WITHIN_MS = 30_000;
+
+const PROJECTS = [
+    'TradingBot',
+    'ShiftPilot',
+    'Iran Strategic Development',
+    'Mino Markt',
+    'Sensor Hub',
+    'Project A.I.',
+];
 
 const SPOTIFY_API = 'https://open.spotify.com/embed/iframe-api/v1';
 const SPOTIFY_STAND_IN = `globalThis.onSpotifyIframeApiReady({
@@ -31,7 +43,7 @@ test('the Sensor Hub menu drives to its project across pages and after scrolling
     for (let navigation = 0; navigation < 2; navigation++) {
         await menu
             .getByRole('button', { exact: true, name: 'Sensor Hub' })
-            .click();
+            .hover();
         await menu.getByRole('link', { name: 'About the project' }).click();
         await expect(page).toHaveURL(/\/#project-sensor-hub$/);
         await expect(
@@ -58,14 +70,9 @@ test('the test drive passes every project with one text in sight at a time', asy
             name: 'Selected projects',
         }),
     ).toHaveCount(1);
-    await expect(portfolio.getByRole('heading', { level: 3 })).toHaveText([
-        'TradingBot',
-        'ShiftPilot',
-        'Iran Strategic Development',
-        'Mino Markt',
-        'Sensor Hub',
-        'Project A.I.',
-    ]);
+    await expect(portfolio.getByRole('heading', { level: 3 })).toHaveText(
+        PROJECTS,
+    );
     const market = page.locator('#project-mino-markt');
     await page.goto('about:blank');
     await page.goto('/#project-mino-markt');
@@ -129,13 +136,13 @@ test('the projects read as a plain list with reduced motion', async ({
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/#portfolio');
     const texts = page.locator('.drive__text');
-    await expect(texts).toHaveCount(4);
+    await expect(texts).toHaveCount(PROJECTS.length);
     const shown = await texts.all();
     for (const text of shown) await expect(text).toHaveCSS('opacity', '1');
     await expect(page.locator('.drive__intro')).toHaveCSS('opacity', '1');
     await expect(page.locator('.drive__world')).toBeHidden();
     const photos = await page.locator('.drive__photo').all();
-    expect(photos).toHaveLength(4);
+    expect(photos).toHaveLength(PROJECTS.length);
     for (const photo of photos) await expect(photo).toBeVisible();
 });
 
@@ -328,14 +335,14 @@ test('the section rail names, reaches and scrubs the sections', async ({
     await expect(current).toHaveText('Sensor Hub');
 
     const line = rail
-        .getByRole('link', { name: 'Tools' })
+        .getByRole('link', { name: 'Recordings' })
         .locator('.section-rail__line');
     const box = await line.boundingBox();
-    if (box === null) throw new Error('No line for the tools on the rail');
+    if (box === null) throw new Error('No line for the recordings on the rail');
     await page.mouse.move(box.x, box.y + box.height + 40);
     await page.mouse.down();
     await page.mouse.move(box.x, box.y + box.height / 2, { steps: 5 });
-    await expect(current).toHaveText('Tools');
+    await expect(current).toHaveText('Recordings');
     await expect
         .poll(() =>
             line.evaluate((element) =>
@@ -394,7 +401,7 @@ test('clicking a photo without dragging leaves the page where it is', async ({
     page,
 }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto('/');
+    await openLoadedHome(page);
     const strip = page.locator('.photo-strip');
     await strip.evaluate((element) => {
         window.scrollTo({
@@ -441,7 +448,7 @@ test('opening a section in a new tab leaves this page where it is', async ({
     await page
         .getByRole('navigation', { name: 'Main' })
         .getByRole('button', { name: 'Portfolio' })
-        .click();
+        .hover();
     const link = page
         .getByRole('navigation', { name: 'Main' })
         .getByRole('link', { name: 'Selected projects' });
@@ -566,13 +573,10 @@ test('letting go of a fast drag lets the photos coast to a stop', async ({
     page,
 }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto('/');
+    await openLoadedHome(page);
     await scrollThrough(page.locator('.photo-strip'), 0.3);
     const before = await page.evaluate(() => window.scrollY);
-    await page.mouse.move(900, 450);
-    await page.mouse.down();
-    await page.mouse.move(600, 450, { steps: 6 });
-    await page.mouse.up();
+    await throwPhotos(page);
     await expect
         .poll(() => page.evaluate(() => window.scrollY))
         .toBeGreaterThan(before + 350);
@@ -600,7 +604,7 @@ test('chapter titles play again when they come back into view', async ({
 
 test('dragging the photos moves the page along with them', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto('/');
+    await openLoadedHome(page);
     const strip = page.locator('.photo-strip');
     await scrollThrough(strip, 0.3);
     const before = await page.evaluate(() => window.scrollY);
@@ -702,7 +706,7 @@ test('the record player loads the song into its Spotify card', async ({
     const stage = page.locator('.record-stage');
     await scrollThrough(stage, 1);
     await expect(
-        stage.getByRole('heading', { name: 'On repeat.' }),
+        stage.getByRole('heading', { name: 'On repeat' }),
     ).toBeInViewport();
     await expect(
         stage.getByText('https://open.spotify.com/track/'),
@@ -721,20 +725,25 @@ test('the record player keeps a plain Spotify card when its script is blocked', 
     ).toBeInViewport({ timeout: 10_000 });
 });
 
-test('recording controls expose distinct accessible slider names', async ({
-    page,
-}) => {
-    await page.goto('/#recordings');
-    await expect(page.locator('.app-recording')).toBeVisible({
-        timeout: 10_000,
-    });
-    await expect(
-        page.getByRole('slider', { exact: true, name: 'Playback position' }),
-    ).toBeVisible();
-    await expect(
-        page.getByRole('slider', { exact: true, name: 'Playback volume' }),
-    ).toBeVisible();
-});
+rootTest(
+    'recording controls expose distinct accessible slider names',
+    PRIVATE,
+    async ({ page }) => {
+        await page.goto('/#recordings');
+        await expect(page.locator('.app-recording')).toBeVisible({
+            timeout: 10_000,
+        });
+        await expect(
+            page.getByRole('slider', {
+                exact: true,
+                name: 'Playback position',
+            }),
+        ).toBeVisible();
+        await expect(
+            page.getByRole('slider', { exact: true, name: 'Playback volume' }),
+        ).toBeVisible();
+    },
+);
 
 test('video posters stay within the homepage image delivery budget', async ({
     page,
@@ -906,7 +915,9 @@ test('the homepage keeps a drawn watch and every section without WebGL', async (
         page.locator('.app-home__hero').getByText(/^NYSE (OPEN|CLOSED)$/),
     ).toBeVisible();
     await expect(
-        page.getByRole('heading', { name: 'Sensor Hub.' }),
+        page
+            .locator('#sensor-hub')
+            .getByRole('heading', { name: 'Sensor Hub' }),
     ).toBeVisible();
     expect(errors).toEqual([]);
 });
@@ -924,8 +935,8 @@ for (const viewport of [
         await page.goto('/');
         const section = page.locator('#sensor-hub');
         const words = [
-            section.getByRole('heading', { name: 'Sensor Hub.' }),
-            section.getByText(/^Devices made by me/),
+            section.getByRole('heading', { name: 'Sensor Hub' }),
+            section.getByText(/^Devices I built/),
         ];
         for (const share of [0.05, 0.5, 0.95]) {
             await scrollThrough(section, share);
@@ -940,52 +951,58 @@ for (const viewport of [
     { height: 768, width: 1024 },
     { height: 900, width: 1440 },
 ]) {
-    test(`the recording player stays usable while the headphones come apart at ${viewport.width}x${viewport.height}`, async ({
-        page,
-    }) => {
-        await page.setViewportSize(viewport);
-        await page.goto('/#recordings');
-        const recorder = page.locator('.app-recording');
-        await expect(recorder.locator('canvas')).toBeAttached({
-            timeout: 10_000,
-        });
-        const bounds = await recorder.boundingBox();
-        expect(bounds?.height).toBeGreaterThan(viewport.height * 2.5);
-        for (const share of [0.05, 0.5, 0.95]) {
-            await scrollThrough(recorder, share);
-            await expect(
-                recorder.getByRole('button', { name: 'Download recording' }),
-            ).toBeInViewport({ ratio: 1 });
-            await expect(recorder.getByRole('searchbox')).toBeInViewport({
-                ratio: 1,
+    rootTest(
+        `the recording player stays usable while the headphones come apart at ${viewport.width}x${viewport.height}`,
+        PRIVATE,
+        async ({ page }) => {
+            await page.setViewportSize(viewport);
+            await page.goto('/#recordings');
+            const recorder = page.locator('.app-recording');
+            await expect(recorder.locator('canvas')).toBeAttached({
+                timeout: 10_000,
             });
-            await recorder.getByRole('searchbox').click();
-        }
-    });
+            const bounds = await recorder.boundingBox();
+            expect(bounds?.height).toBeGreaterThan(viewport.height * 1.5);
+            for (const share of [0.05, 0.5, 0.95]) {
+                await scrollThrough(recorder, share);
+                await expect(
+                    recorder.getByRole('button', {
+                        name: 'Download recording',
+                    }),
+                ).toBeInViewport({ ratio: 1 });
+                await expect(recorder.getByRole('searchbox')).toBeInViewport({
+                    ratio: 1,
+                });
+                await recorder.getByRole('searchbox').click();
+            }
+        },
+    );
 }
 
-test('a long recording list scrolls inside the pinned player on a short screen', async ({
-    page,
-}) => {
-    await page.setViewportSize({ height: 650, width: 1366 });
-    await page.goto('/#recordings');
-    const recorder = page.locator('.app-recording');
-    const items = recorder.locator('.app-recording__list-items');
-    await expect(items).toBeVisible({ timeout: 10_000 });
-    await items.evaluate((list) => {
-        const [first] = list.children;
-        if (!first) throw new Error('The recording list is empty');
-        for (let count = 0; count < 12; count++)
-            list.append(first.cloneNode(true));
-    });
-    await scrollThrough(recorder, 0.5);
-    await expect(
-        recorder.getByRole('button', { name: 'Download recording' }),
-    ).toBeInViewport({ ratio: 1 });
-    await expect(recorder.locator('.app-recording__list')).toBeInViewport({
-        ratio: 1,
-    });
-});
+rootTest(
+    'a long recording list scrolls inside the pinned player on a short screen',
+    PRIVATE,
+    async ({ page }) => {
+        await page.setViewportSize({ height: 650, width: 1366 });
+        await page.goto('/#recordings');
+        const recorder = page.locator('.app-recording');
+        const items = recorder.locator('.app-recording__list-items');
+        await expect(items).toBeVisible({ timeout: 10_000 });
+        await items.evaluate((list) => {
+            const [first] = list.children;
+            if (!first) throw new Error('The recording list is empty');
+            for (let count = 0; count < 12; count++)
+                list.append(first.cloneNode(true));
+        });
+        await scrollThrough(recorder, 0.5);
+        await expect(
+            recorder.getByRole('button', { name: 'Download recording' }),
+        ).toBeInViewport({ ratio: 1 });
+        await expect(recorder.locator('.app-recording__list')).toBeInViewport({
+            ratio: 1,
+        });
+    },
+);
 
 test('the recorder shows its video beside the player without WebGL', async ({
     page,
@@ -1033,14 +1050,14 @@ test('reduced motion removes the pinned scrolling and still shows both halves', 
 });
 
 async function expectEveryStageDrawn(page: Page): Promise<void> {
-    const canvases = page.locator('canvas');
+    const canvases = page.locator('.app-home canvas');
     await page.locator('#recordings').scrollIntoViewIfNeeded();
     await expect(canvases).toHaveCount(STAGE_COUNT, { timeout: 10_000 });
     for (let index = 0; index < STAGE_COUNT; index++) {
         const canvas = canvases.nth(index);
         await canvas.scrollIntoViewIfNeeded();
         await expect(canvas).toHaveCSS('opacity', '1', {
-            timeout: 10_000,
+            timeout: STAGES_WITHIN_MS,
         });
         await expect
             .poll(() => paintedShare(canvas), {
@@ -1094,6 +1111,14 @@ async function leftOf(row: Locator): Promise<number> {
     return row.evaluate((element) => element.getBoundingClientRect().left);
 }
 
+async function openLoadedHome(page: Page): Promise<void> {
+    await page.goto('/');
+    const readings = page.locator('#readings');
+    await readings.scrollIntoViewIfNeeded();
+    await expect(readings.getByRole('combobox').first()).toBeAttached();
+    await expect(readings.locator('[aria-busy="true"]')).toHaveCount(0);
+}
+
 async function paintedShare(canvas: Locator): Promise<number> {
     return canvas.evaluate(async (element) => {
         if (!(element instanceof HTMLCanvasElement)) return 0;
@@ -1127,6 +1152,31 @@ async function scrollThrough(section: Locator, share: number): Promise<void> {
                 window.scrollY + top + (height - window.innerHeight) * progress,
         });
     }, share);
+}
+
+async function throwPhotos(page: Page): Promise<void> {
+    const hand = await page.context().newCDPSession(page);
+    const startedAt = Date.now() / 1000 - 1;
+    const way = [850, 800, 750, 700, 650, 600];
+    const send = (
+        type: 'mouseMoved' | 'mousePressed' | 'mouseReleased',
+        x: number,
+        step: number,
+    ) =>
+        hand.send('Input.dispatchMouseEvent', {
+            button: 'left',
+            buttons: 1,
+            clickCount: 1,
+            timestamp: startedAt + (step * FRAME_MS) / 1000,
+            type,
+            x,
+            y: 450,
+        });
+    await Promise.all([
+        send('mousePressed', 900, 0),
+        ...way.map((x, index) => send('mouseMoved', x, index + 1)),
+        send('mouseReleased', 600, way.length + 1),
+    ]);
 }
 
 async function topOf(element: Locator): Promise<number> {

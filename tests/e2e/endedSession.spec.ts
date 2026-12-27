@@ -9,10 +9,16 @@ import {
 import { routes } from '~/lib/site/routes';
 
 import { PROBE_ACCOUNT } from './support/accounts';
+import { settle } from './support/sitePages';
 
 const { email: EMAIL, password: PASSWORD } = PROBE_ACCOUNT;
 const GONE_WITHIN_MS = 1500;
+const ONLY_HTTPS = 'upgrade-insecure-requests';
+const POLICY = 'content-security-policy';
+const TEST_NETWORK = '203.0.113';
 const UNSAVED = 'Typed, not saved';
+
+let logins = 0;
 
 const test = base.extend<{ readonly origin: string }>({
     origin: async ({ baseURL }, use) => {
@@ -24,21 +30,43 @@ const test = base.extend<{ readonly origin: string }>({
 test.use({ trace: 'off' });
 
 async function login(context: BrowserContext, origin: string): Promise<void> {
-    await expect(async () => {
-        const answer = await context.request.post(
-            `${origin}/api/auth/sign-in/email`,
-            {
-                data: { email: EMAIL, password: PASSWORD },
-                headers: { origin },
+    logins++;
+    const answer = await context.request.post(
+        `${origin}/api/auth/sign-in/email`,
+        {
+            data: { email: EMAIL, password: PASSWORD },
+            headers: {
+                origin,
+                'x-real-ip': `${TEST_NETWORK}.${String(logins)}`,
             },
-        );
-        expect(answer.status()).toBe(200);
-    }).toPass({ intervals: [3300], timeout: 10_000 });
+        },
+    );
+    expect(answer.status()).toBe(200);
+}
+
+async function allowPlainAddress(page: Page): Promise<void> {
+    await page.route('**/*', async (route) => {
+        if (route.request().resourceType() !== 'document') {
+            await route.fallback();
+            return;
+        }
+        const response = await route.fetch({ maxRedirects: 0 });
+        if (response.headers().location !== undefined) {
+            await route.continue();
+            return;
+        }
+        const { [POLICY]: policy = '', ...headers } = response.headers();
+        await route.fulfill({
+            headers: { ...headers, [POLICY]: policy.replace(ONLY_HTTPS, '') },
+            response,
+        });
+    });
 }
 
 async function openAccount(page: Page, origin: string): Promise<void> {
     await login(page.context(), origin);
     await page.goto(`${origin}/profile/account`);
+    await settle(page);
     await expect(page.getByText(EMAIL).first()).toBeVisible();
 }
 
@@ -132,6 +160,7 @@ test('Back shows nothing private in WebKit after logging out', async ({
     const browser = await webkit.launch();
     try {
         const page = await browser.newPage();
+        await allowPlainAddress(page);
         await openAccount(page, origin);
         await page.getByRole('button', { name: /^Account menu for/u }).click();
         await page.getByRole('menuitem', { name: 'Log out' }).click();

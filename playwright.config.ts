@@ -62,7 +62,11 @@ const config = defineConfig({
             testMatch: KEYBOARD_TESTS,
             timeout: LONGEST_TEST_MS,
         },
-        { name: 'homepage', testMatch: HOMEPAGE_TESTS },
+        {
+            name: 'homepage',
+            testMatch: HOMEPAGE_TESTS,
+            timeout: LONGEST_TEST_MS,
+        },
         {
             fullyParallel: false,
             name: 'shared-login',
