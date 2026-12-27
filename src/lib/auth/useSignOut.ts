@@ -11,14 +11,15 @@ import { localizedPath } from '~/lib/i18n/localePath';
 import { routes } from '~/lib/site/routes';
 import { currentQueryClient } from '~/trpc/currentQueryClient';
 
+import { askAuth } from './askAuth';
+
 export function useSignOut() {
     const t = useTranslations('navigation.account');
     const [isPending, startTransition] = useTransition();
     const { ask, stay } = useAskBeforeLeavingSite();
     const leave = () =>
         startTransition(async () => {
-            const { authClient } = await import('./client');
-            const result = await authClient.signOut();
+            const result = await askAuth((client) => client.signOut());
             if (result.error || !result.data.success) {
                 stay();
                 toast.error(t('signOutFailed'));
