@@ -1,3 +1,9 @@
+@media (width >= 64rem) {
+    html:has(.app-dashboard) {
+        scrollbar-gutter: auto;
+    }
+}
+
 html:has([data-slot='save-bar']),
 html:has([data-slot='save-bar']) main {
     scroll-padding-bottom: 8rem;

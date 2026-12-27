@@ -12,7 +12,7 @@ const WIDE_GUTTER_PX = 24;
 const NARROW_GUTTER_PX = 16;
 
 export const CALENDAR_POPOVER_CLASS =
-    'max-h-(--radix-popover-content-available-height) w-auto max-w-(--radix-popover-content-available-width) overflow-y-auto p-0';
+    'max-h-(--radix-popover-content-available-height) w-auto max-w-(--radix-popover-content-available-width) overflow-y-auto overscroll-contain p-0';
 
 function Popover({
     ...properties

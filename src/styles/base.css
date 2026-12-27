@@ -43,6 +43,7 @@
     html {
         accent-color: var(--primary);
         scrollbar-color: var(--border) transparent;
+        scrollbar-gutter: stable;
     }
 
     ::selection {
@@ -91,7 +92,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        *,
+        *:not(.animate-spin),
         *::before,
         *::after {
             animation-duration: 0.01ms !important;
