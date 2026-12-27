@@ -31,7 +31,12 @@ export class InvoiceFilter {
         return new InvoiceFilter(isDocumented ? { from, to: until } : null);
     }
 
-    private constructor(private readonly period: null | Required<DateBounds>) {}
+    private constructor(
+        private readonly period: null | {
+            readonly from: ISODate;
+            readonly to: ISODate;
+        },
+    ) {}
 
     private terms(): [InvoiceFilterKey, string][] {
         const state: [InvoiceFilterKey, string] = [

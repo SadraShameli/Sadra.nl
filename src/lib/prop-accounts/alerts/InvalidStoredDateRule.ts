@@ -15,7 +15,7 @@ import { AlertSeverity } from './AlertSeverity';
 export class InvalidStoredDateRule extends AccountAlertRule {
     readonly kind = AlertKind.InvalidStoredDate;
 
-    protected checksAccount(monitored: MonitoredAccount): boolean {
+    protected override checksAccount(monitored: MonitoredAccount): boolean {
         return monitored.invalidDates.length > 0;
     }
 

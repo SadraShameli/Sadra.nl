@@ -18,7 +18,7 @@ export interface AttemptDaySamples {
 }
 
 export interface CurrentAttemptInputs {
-    readonly attemptDays?: AttemptDaySamples;
+    readonly attemptDays?: AttemptDaySamples | undefined;
     readonly meanDaysOnFail: number;
     readonly meanDaysOnPass: number;
     readonly passRate: number;
@@ -37,7 +37,7 @@ export interface ReplacementFromStateInputs {
 }
 
 export interface ReplacementInputs {
-    readonly attemptDays?: AttemptDaySamples;
+    readonly attemptDays?: AttemptDaySamples | undefined;
     readonly discounts: CouponDiscounts | undefined;
     readonly evalPassRate: number;
     readonly fees: FeeSchedule;

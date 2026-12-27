@@ -828,7 +828,7 @@ export class FundedSizingAdvisor extends SizingAdvisor<FundedRuleContext> {
         return this.input.positionSizing ?? null;
     }
 
-    protected payoutEligibleForRiskCheck(): boolean {
+    protected override payoutEligibleForRiskCheck(): boolean {
         return this.isPayoutRequestDecision(this.payoutRuleContext());
     }
 }

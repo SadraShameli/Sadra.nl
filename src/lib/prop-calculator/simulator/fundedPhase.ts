@@ -81,10 +81,10 @@ export interface FundedDaysOptions extends Omit<
     discounts: CouponDiscounts | undefined;
     equityCurve: null | number[];
     initialTracker?: FundedCycleTracker;
-    liveTransfer?: LiveTransferOptions;
+    liveTransfer?: LiveTransferOptions | undefined;
     maxDays: number;
     minRetainedCushion: number;
-    payoutRequestPolicy?: PayoutRequestPolicy;
+    payoutRequestPolicy?: PayoutRequestPolicy | undefined;
     payoutRequestSize: number | undefined;
     priorFundedResetsUsed?: number;
     sink: PayoutSink;

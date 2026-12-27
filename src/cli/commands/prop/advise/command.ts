@@ -130,7 +130,6 @@ import {
     PayoutWaitBasis,
     type PersonalPayoutOverrideResult,
     personalPayoutOverrideWarningText,
-    type ReconstructedAccount,
     type RulebookParameters,
     rulebookSchema,
     RuleSource,
@@ -747,7 +746,7 @@ const command = defineCommand({
             if (riskRaw !== undefined) {
                 const risk = readPositiveNumber(riskRaw, 'risk');
                 const rr = readPositiveNumber(context.args.rr, 'rr');
-                const spec = documentedPolicySpecFor(account, plan, options);
+                const spec = documentedPolicySpecFor(plan, options);
                 const outcome = tradeValueSwing(account, spec, { risk, rr });
                 const documentedRewardMultiple =
                     advice.documented?.rewardMultiple ?? null;
@@ -1212,7 +1211,6 @@ function dailyPlanCardLines(card: DailyPlanCard): string[] {
 }
 
 function documentedPolicySpecFor(
-    account: ReconstructedAccount,
     plan: Plan,
     options: SizingAdvisorCreateOptions,
 ): DocumentedPolicySpec {

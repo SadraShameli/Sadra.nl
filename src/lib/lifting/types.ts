@@ -124,7 +124,7 @@ export const PROGRESSION_RULE_VALUES = [
 export interface AmrapBlock {
     exerciseSlug: string;
     kind: 'amrap';
-    pct1rm?: number;
+    pct1rm?: number | undefined;
     restSeconds?: number;
     targetReps?: number;
 }

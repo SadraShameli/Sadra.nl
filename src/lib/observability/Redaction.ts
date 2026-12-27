@@ -31,7 +31,7 @@ interface SerializedError {
     cause?: SerializedError;
     message: string;
     name: string;
-    stack?: string;
+    stack?: string | undefined;
 }
 
 export function redacted<T extends object>(target: T): T {

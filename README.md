@@ -12,7 +12,7 @@ Sadra Shameli's personal site combines a portfolio and résumé with tools for t
 
 ## Local development
 
-Use Bun 1.5 or later, Make and Docker with Compose. `[run] bun = true` in [bunfig.toml](bunfig.toml) makes `bun run` start every tool with Bun, and also the child processes in which Turbopack isolates PostCSS and source loaders. The unit tests that read source code use the synchronous compiler API of TypeScript 7.1, which requires Node child-process streams: run those from a terminal with `bunx vitest run <file>` and Node.js 26 LTS, because `bunx` ignores that setting. From the repository root:
+Use Bun 1.5 or later, Make and Docker with Compose. `[run] bun = true` in [bunfig.toml](bunfig.toml) makes `bun run` start every tool with Bun, and also the child processes in which Turbopack isolates PostCSS and source loaders. `bunx` ignores that setting, so start a single test file with `bun run vitest run <file>`. From the repository root:
 
 ```sh
 make install

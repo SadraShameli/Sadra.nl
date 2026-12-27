@@ -50,12 +50,12 @@ export interface EnginePolicyBuild {
 }
 
 export interface EnginePolicyBuilderInput {
-    readonly accountPolicy?: FirmAccountPolicy;
+    readonly accountPolicy?: FirmAccountPolicy | undefined;
     readonly fundedHorizonDays: number;
-    readonly measuredRebuyLag?: MeasuredRebuyLag | null;
+    readonly measuredRebuyLag?: MeasuredRebuyLag | null | undefined;
     readonly personalCaps?: PersonalCaps;
     readonly personalDll?: Dollars | null;
-    readonly personalRetainedCushion?: Dollars;
+    readonly personalRetainedCushion?: Dollars | undefined;
     readonly plan: Plan;
     readonly positionSizing?: EnginePolicyPositionSizing | null;
     readonly rulebook: RulebookParameters;

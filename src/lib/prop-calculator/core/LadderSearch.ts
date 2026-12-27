@@ -154,13 +154,15 @@ export interface LadderScoreRanking {
 
 export interface LadderSearchOptions {
     grid: LadderGridConfig;
-    maxGridSize?: number;
+    maxGridSize?: number | undefined;
     onProgress?: (progress: LadderSearchProgress) => void;
     progressEvery?: number;
     score: LadderScoreConfig;
     seed: number;
-    topN?: number;
-    transformLadder?: (ladder: readonly number[]) => readonly number[];
+    topN?: number | undefined;
+    transformLadder?:
+        | ((ladder: readonly number[]) => readonly number[])
+        | undefined;
 }
 
 export interface LadderSearchProgress {

@@ -23,11 +23,11 @@ export interface AverageRewardConfig {
     readonly fundedGrid?: FundedGridConfig;
     readonly fundedWorkers?: FundedWorkerSession;
     readonly maxSolves: number;
-    readonly maxWorkers?: number;
+    readonly maxWorkers?: number | undefined;
     readonly objective: RenewalCycleObjective;
     readonly rateTolerancePerDay?: number;
     readonly rrRatio: number;
-    readonly startRatePerDay?: number;
+    readonly startRatePerDay?: number | undefined;
     readonly winrate: Fraction0to1;
 }
 

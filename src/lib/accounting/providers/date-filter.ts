@@ -13,8 +13,8 @@ enum DateFilterOperator {
 }
 
 export interface DateBounds {
-    readonly from?: ISODate;
-    readonly to?: ISODate;
+    readonly from?: ISODate | undefined;
+    readonly to?: ISODate | undefined;
 }
 
 export class DateFilter {

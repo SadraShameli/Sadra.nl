@@ -275,7 +275,7 @@ export class LiveSizingAdvisor extends SizingAdvisor<LiveRuleContext> {
         return context;
     }
 
-    protected payoutEligibleForRiskCheck(): boolean {
+    protected override payoutEligibleForRiskCheck(): boolean {
         return this.isPayoutRequestDecision(this.payoutRuleContext());
     }
 }

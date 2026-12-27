@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import { availableParallelism } from 'node:os';
 import {
     isMainThread,
@@ -7,7 +8,6 @@ import {
     Worker,
     workerData,
 } from 'node:worker_threads';
-import { require as tsxRequire } from 'tsx/cjs/api';
 
 import type * as FirmsModule from '~/lib/prop-calculator/firms';
 
@@ -125,21 +125,21 @@ export interface FundedResolvedCushionGrid extends FundedCushionGridSummary {
 }
 
 export interface FundedStateValueConfig {
-    readonly actionStepMultiple?: number;
+    readonly actionStepMultiple?: number | undefined;
     readonly commission?: Dollars;
     readonly convergenceTolerance?: number;
-    readonly cushionStepMultiple?: number;
+    readonly cushionStepMultiple?: number | undefined;
     readonly cycleBaselineFineRangeMultiple?: number;
     readonly cycleBestDayBucketCount?: number;
     readonly dayCost?: number;
     readonly discounts?: CouponDiscounts;
     readonly evalInitialValue: number;
     readonly feePerAttempt: Dollars;
-    readonly maxActionMultiple?: number;
-    readonly maxCushionMultiple?: number;
+    readonly maxActionMultiple?: number | undefined;
+    readonly maxCushionMultiple?: number | undefined;
     readonly maxIterationsPerLevel?: number;
     readonly maxPreLockOffsetMultiple?: number;
-    readonly maxTailCushionMultiple?: number;
+    readonly maxTailCushionMultiple?: number | undefined;
     readonly meanHorizonDays?: number;
     readonly minRetainedCushion?: number;
     readonly payoutRegimeCap?: number;
@@ -150,9 +150,9 @@ export interface FundedStateValueConfig {
     readonly rrRatio: number;
     readonly rungSizing?: RungSizing;
     readonly stopRule?: DayStopRule;
-    readonly tailCushionStepMultiple?: number;
+    readonly tailCushionStepMultiple?: number | undefined;
     readonly tradesPerDay?: number;
-    readonly warmStartValues?: Float64Array;
+    readonly warmStartValues?: Float64Array | undefined;
     readonly winrate: number;
 }
 
@@ -2175,7 +2175,7 @@ function regimeZeroValuesOf(
 }
 
 function requireFirmsModule(): typeof FirmsModule {
-    return tsxRequire('../firms', import.meta.url) as typeof FirmsModule;
+    return createRequire(import.meta.url)('../firms') as typeof FirmsModule;
 }
 
 function resetLayerContext(
@@ -3281,7 +3281,6 @@ class FundedWorkerPool {
             try {
                 this.workers.push(
                     new Worker(new URL(import.meta.url), {
-                        execArgv: ['--import', 'tsx'],
                         transferList: [port2],
                         workerData: init,
                     }),

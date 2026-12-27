@@ -121,7 +121,7 @@ export interface DpSolveConfigInput extends Omit<
         'minRetainedCushion' | 'payoutRequestPolicy' | 'payoutRequestSize'
     >;
     readonly personalPayoutRequest: null | number;
-    readonly personalRetainedCushion?: number;
+    readonly personalRetainedCushion?: number | undefined;
     readonly plan: Plan;
     readonly rulebook: RulebookParameters;
 }

@@ -32,7 +32,7 @@ export type PayoutStakeComparisonOutcome =
     PayoutStakeComparisonResult | ValueNotModeledResult;
 
 export interface PayoutStakeComparisonRequest {
-    readonly reducedRiskDollars?: number;
+    readonly reducedRiskDollars?: number | undefined;
     readonly requestNowDollars?: number;
 }
 

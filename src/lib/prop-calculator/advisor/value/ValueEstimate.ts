@@ -35,9 +35,11 @@ export interface ValueNotModeledResult {
 export type ValueOutcome = ValueNotModeledResult | ValueResult;
 
 export interface ValueResult extends DualValueEstimate {
-    readonly cumulativePayoutTrigger?: CumulativePayoutTriggerAssumption;
+    readonly cumulativePayoutTrigger?:
+        | CumulativePayoutTriggerAssumption
+        | undefined;
     readonly kind: ValueResultKind.Value;
-    readonly liveTransfer?: LiveTransferHazardAssumption;
+    readonly liveTransfer?: LiveTransferHazardAssumption | undefined;
     readonly seed: number;
     readonly sharedError?: FromStateSharedError;
     readonly trials: number;

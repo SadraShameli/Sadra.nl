@@ -109,7 +109,7 @@ export interface CouponDiscountPercents {
 export interface EdgeInputs {
     readonly compoundStartDollars?: number;
     readonly rrRatio: number;
-    readonly tradesPerDay?: number;
+    readonly tradesPerDay?: number | undefined;
     readonly winrate: Fraction0to1;
 }
 
@@ -123,7 +123,7 @@ export interface LiveTransferHazardArguments {
 }
 
 export interface ObjectiveArguments {
-    bankroll?: string;
+    bankroll?: string | undefined;
     objective?: string;
 }
 

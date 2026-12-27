@@ -16,7 +16,7 @@ export type EdgePlausibilityNoteInputs = Pick<
     'rrRatio' | 'winrate'
 > & {
     compoundStartDollars?: number;
-    tradesPerDay?: number;
+    tradesPerDay?: number | undefined;
 };
 
 interface SecondExpectancySource {

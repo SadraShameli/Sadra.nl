@@ -55,7 +55,7 @@ export const NO_LIVE_TRANSFER_CASH: LiveTransferCash = Object.freeze({
 interface LiveHorizonOptions {
     commission: Dollars;
     horizonDays: number;
-    idleDayProbability?: number;
+    idleDayProbability?: number | undefined;
     payoutRequestSize: number | undefined;
     plan: LivePlan;
     positionSizing: PositionSizingConfig;

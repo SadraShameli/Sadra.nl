@@ -503,7 +503,7 @@ function statusCondition(status: RunListStatus | undefined) {
             );
         }
         case undefined: {
-            return;
+            return undefined;
         }
     }
 }

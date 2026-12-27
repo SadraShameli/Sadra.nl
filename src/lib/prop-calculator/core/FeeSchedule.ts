@@ -10,10 +10,10 @@ export enum RetryKind {
 
 export interface CouponDiscounts {
     activationPercent: Percent0to100;
-    bundlePercent?: Percent0to100;
+    bundlePercent?: Percent0to100 | undefined;
     evalPercent: Percent0to100;
-    monthlySubscriptionPercent?: Percent0to100;
-    resetPercent?: Percent0to100;
+    monthlySubscriptionPercent?: Percent0to100 | undefined;
+    resetPercent?: Percent0to100 | undefined;
 }
 
 export interface EvalPhaseBilling {

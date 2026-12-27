@@ -23,10 +23,12 @@ import { startStateOf } from './StartState';
 import { freshFundedAccount } from './ValueChain';
 
 export interface FundedValueEstimateResult {
-    readonly cumulativePayoutTrigger?: CumulativePayoutTriggerAssumption;
+    readonly cumulativePayoutTrigger?:
+        | CumulativePayoutTriggerAssumption
+        | undefined;
     readonly dollarSampleRange: FundedValueSampleRange | null;
     readonly fundedValue: UncertainValue;
-    readonly liveTransfer?: LiveTransferHazardAssumption;
+    readonly liveTransfer?: LiveTransferHazardAssumption | undefined;
     readonly meanPayoutsPerAccount: UncertainValue;
     readonly payoutCountDistribution: readonly number[];
     readonly probabilityZeroPayouts: UncertainValue;
