@@ -9,7 +9,13 @@ import {
     ChevronDown,
     Sparkles,
 } from 'lucide-react';
-import { type ReactNode, useMemo, useRef, useState } from 'react';
+import {
+    type MouseEvent,
+    type ReactNode,
+    useMemo,
+    useRef,
+    useState,
+} from 'react';
 import { type FieldPath, FormProvider, useForm } from 'react-hook-form';
 
 import type { Answers, AssessmentResult } from '~/lib/schemas/trading';
@@ -101,16 +107,21 @@ export function WizardStepper({
         if (isValid) goTo(target);
     };
 
-    const submit = methods.handleSubmit(
-        (answers) => onSubmit(answers, scoreAssessment(plan.config, answers)),
-        (errors) => {
-            const open = WIZARD_STEPS.filter((id) => errors[id] !== undefined);
-            setDoneSteps(
-                (done) => new Set([...done].filter((id) => !open.includes(id))),
-            );
-            if (open[0] !== undefined) goTo(open[0]);
-        },
-    );
+    const submit = (event: MouseEvent) =>
+        methods.handleSubmit(
+            (answers) =>
+                onSubmit(answers, scoreAssessment(plan.config, answers)),
+            (errors) => {
+                const open = WIZARD_STEPS.filter(
+                    (id) => errors[id] !== undefined,
+                );
+                setDoneSteps(
+                    (done) =>
+                        new Set([...done].filter((id) => !open.includes(id))),
+                );
+                if (open[0] !== undefined) goTo(open[0]);
+            },
+        )(event);
 
     return (
         <FormProvider {...methods}>
