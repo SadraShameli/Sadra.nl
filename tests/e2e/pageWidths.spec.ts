@@ -28,9 +28,16 @@ const PRIVATE_PAGES = [
 
 function overlappingTexts(): string[] {
     const leastPixels = 5;
-    const isPinned = (element: Element) =>
-        element.closest('header') !== null ||
-        ['fixed', 'sticky'].includes(getComputedStyle(element).position);
+    const isPinned = (element: Element) => {
+        for (
+            let box: Element | null = element;
+            box !== null;
+            box = box.parentElement
+        )
+            if (['fixed', 'sticky'].includes(getComputedStyle(box).position))
+                return true;
+        return false;
+    };
     const texts = [...document.querySelectorAll('body *')]
         .filter(
             (element) =>

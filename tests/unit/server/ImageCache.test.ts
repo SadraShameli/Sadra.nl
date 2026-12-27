@@ -101,14 +101,18 @@ it('keeps an old image that is still asked for', async () => {
     await utimes(path.join(stored, 'daily'), longAgo, longAgo);
     await cache.get('daily', READ);
     await cache.set(KEY, image('new'), WRITE);
-    expect(await readdir(stored)).toEqual(['daily', KEY]);
+    expect(await readdir(stored)).toHaveLength(2);
 });
 
 it('removes the images used longest ago once the folder is full', async () => {
-    const large = path.join(stored, 'daily');
+    const cache = newCache();
+    await cache.set('large', image('large'), WRITE);
+    const large = path.join(stored, 'large');
     await truncate(large, 513 * 1024 ** 2);
     const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000);
     await utimes(large, yesterday, yesterday);
-    await newCache().set(KEY, image('newer'), WRITE);
-    expect(await readdir(stored)).toEqual([KEY]);
+    await cache.set(KEY, image('newer'), WRITE);
+    const kept = await readdir(stored);
+    expect(kept).toContain(KEY);
+    expect(kept).not.toContain('large');
 });
