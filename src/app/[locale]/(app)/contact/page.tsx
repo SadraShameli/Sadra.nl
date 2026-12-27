@@ -3,10 +3,12 @@ import type { Metadata } from 'next';
 import { CapsulePage } from '~/components/CapsulePage';
 import { PageTransition } from '~/components/PageTransition';
 import { ScopedMessages } from '~/components/ScopedMessages';
+import { ZodLocale } from '~/components/ZodLocale';
 import { serverText } from '~/lib/i18n/serverText';
 import { siteContent } from '~/lib/site/content';
 import { buildPublicPageMetadata } from '~/lib/site/metadata';
 import { routes } from '~/lib/site/routes';
+import { TRPCReactProvider } from '~/trpc/react';
 
 import { ContactCard } from './ContactCard';
 
@@ -27,7 +29,10 @@ export default function ContactPage() {
         <PageTransition>
             <CapsulePage>
                 <ScopedMessages namespaces={['site']}>
-                    <ContactCard />
+                    <ZodLocale />
+                    <TRPCReactProvider>
+                        <ContactCard />
+                    </TRPCReactProvider>
                 </ScopedMessages>
             </CapsulePage>
         </PageTransition>

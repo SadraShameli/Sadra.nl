@@ -24,6 +24,7 @@ vi.mock('next-intl/server', async () => {
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('@sentry/nextjs', () => ({ captureException: vi.fn() }));
 vi.mock('~/trpc/react', () => ({
+    TRPCReactProvider: ({ children }: { children: ReactNode }) => children,
     useTRPC: () => ({
         contact: { send: { mutationOptions: (options: object) => options } },
     }),

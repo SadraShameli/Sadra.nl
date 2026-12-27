@@ -9,7 +9,6 @@ import { INITIAL_HEADER_HEIGHT } from '~/app/[locale]/(app)/_components/headerHe
 import { MeshBackground } from '~/components/MeshBackground';
 import { SiteThemeProvider } from '~/components/SiteThemeProvider';
 import { Toaster } from '~/components/ui/sonner';
-import { ZodLocale } from '~/components/ZodLocale';
 import { geist, geistMono, newsreader } from '~/fonts';
 import { type Locale, LOCALES } from '~/lib/i18n/Locale';
 import { sharedCatalog } from '~/lib/i18n/messageScope';
@@ -19,7 +18,6 @@ import { tabTitle } from '~/lib/site/tabTitle';
 import { THEME_BACKGROUND_COLOR } from '~/lib/site/themeColor';
 import { getPublicSiteOrigin } from '~/lib/site/url';
 import { cn } from '~/lib/utilities';
-import { TRPCReactProvider } from '~/trpc/react';
 
 export const viewport: Viewport = {
     themeColor: THEME_BACKGROUND_COLOR,
@@ -79,8 +77,7 @@ export default async function RootLayout({
                         locale={locale}
                         messages={sharedCatalog(await getMessages())}
                     >
-                        <ZodLocale />
-                        <TRPCReactProvider>{children}</TRPCReactProvider>
+                        {children}
                         <Toaster position="bottom-center" />
                     </NextIntlClientProvider>
                 </SiteThemeProvider>

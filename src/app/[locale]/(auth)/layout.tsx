@@ -4,6 +4,7 @@ import { MAIN_CONTENT_ID } from '~/app/[locale]/(app)/_components/mainContent';
 import { SiteHeader } from '~/app/[locale]/(app)/_components/SiteHeader';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { ScopedMessages } from '~/components/ScopedMessages';
+import { ZodLocale } from '~/components/ZodLocale';
 import { requireKnownLocale } from '~/lib/i18n/requireKnownLocale';
 import { serverText } from '~/lib/i18n/serverText';
 
@@ -20,6 +21,7 @@ export default async function AuthLayout({
     const { t } = await serverText('navigation.page');
     return (
         <NavigationBlockerProvider>
+            <ZodLocale />
             <AuthStage>
                 <a className="skip-link" href={`#${MAIN_CONTENT_ID}`}>
                     {t('skipToContent')}
