@@ -10,6 +10,7 @@ import { DashboardPage } from '~/components/dashboard';
 import { PendingPage } from '~/components/PendingPage';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { caller } from '~/trpc/server';
 
@@ -39,7 +40,7 @@ export default async function LiftingSettingsPage() {
 }
 
 async function LiftingSettingsContent() {
-    await requireSessionUser();
+    await requireSessionUser(loginRedirectFor(routes.lifting.settings));
     return (
         <LiftingSettingsForm initial={await caller.lifting.settings.get()} />
     );

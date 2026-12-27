@@ -20,6 +20,7 @@ import { requireAdminUser } from '~/lib/auth/guards';
 import { resolveRole, ROLE } from '~/lib/auth/roles';
 import { auth } from '~/lib/auth/server';
 import { serverText } from '~/lib/i18n/serverText';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { HydrateClient, prefetch } from '~/trpc/server';
 
@@ -81,7 +82,7 @@ async function loadUsers(): Promise<UserRow[]> {
 }
 
 async function UsersContent() {
-    const user = await requireAdminUser();
+    const user = await requireAdminUser(loginRedirectFor(routes.profile.users));
     await prefetch({ queryFn: loadUsers, queryKey: USERS_QUERY_KEY });
     return (
         <HydrateClient>

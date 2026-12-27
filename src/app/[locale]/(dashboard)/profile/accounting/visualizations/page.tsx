@@ -7,6 +7,8 @@ import { AccountingPageFrame } from '~/app/[locale]/(dashboard)/profile/accounti
 import { AccountingSection } from '~/app/[locale]/(dashboard)/profile/accounting/_components/AccountingSection';
 import { PendingPage } from '~/components/PendingPage';
 import { requireRootUser } from '~/lib/auth/guards';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
+import { routes } from '~/lib/site/routes';
 import { HydrateClient, prefetch, trpc } from '~/trpc/server';
 
 import {
@@ -45,7 +47,7 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 async function loadCredentials(): Promise<void> {
-    await requireRootUser();
+    await requireRootUser(loginRedirectFor(routes.accounting.visualizations));
     await prefetch(trpc.accounting.credentials.list.queryOptions());
 }
 

@@ -7,6 +7,8 @@ import { RunDetail } from '~/app/[locale]/(dashboard)/profile/accounting/_compon
 import { PageTransition } from '~/components/PageTransition';
 import { PendingPage } from '~/components/PendingPage';
 import { requireRootUser } from '~/lib/auth/guards';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
+import { routes } from '~/lib/site/routes';
 import { loadOrNotFound, routeIdOrNotFound } from '~/trpc/loadOrNotFound';
 import { HydrateClient, load, prefetch, trpc } from '~/trpc/server';
 
@@ -43,8 +45,8 @@ export default function AccountingRunDetailPage({
 export async function generateMetadata({
     params,
 }: PageProps<'/[locale]/profile/accounting/runs/[id]'>): Promise<Metadata> {
-    await requireRootUser();
     const { id } = await params;
+    await requireRootUser(loginRedirectFor(routes.accounting.run(id)));
     const { createdAt } = await loadRun(id);
     return accountingRunMetadata(createdAt);
 }
@@ -52,8 +54,8 @@ export async function generateMetadata({
 async function AccountingRunDetailContent({
     params,
 }: Pick<PageProps<'/[locale]/profile/accounting/runs/[id]'>, 'params'>) {
-    await requireRootUser();
     const { id } = await params;
+    await requireRootUser(loginRedirectFor(routes.accounting.run(id)));
     const [run] = await Promise.all([
         loadRun(id),
         prefetch(trpc.accounting.credentials.list.queryOptions()),

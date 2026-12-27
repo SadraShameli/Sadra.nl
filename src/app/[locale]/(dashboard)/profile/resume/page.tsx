@@ -10,6 +10,7 @@ import { DashboardPage } from '~/components/dashboard';
 import { PendingPage } from '~/components/PendingPage';
 import { requireRootUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { HydrateClient, prefetch, trpc } from '~/trpc/server';
 
@@ -40,7 +41,7 @@ export default async function ResumePage() {
 }
 
 async function ResumeContent() {
-    await requireRootUser();
+    await requireRootUser(loginRedirectFor(routes.resume.index));
     await Promise.all([
         prefetch(trpc.resume.cvs.list.queryOptions()),
         prefetch(trpc.resume.coverLetters.list.queryOptions()),

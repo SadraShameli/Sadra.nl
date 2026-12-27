@@ -42,6 +42,17 @@ export function loginRedirectFor(
     return withQuery(routes.auth.login, { callbackUrl });
 }
 
+export function loginRedirectForPage(
+    pathname: string,
+    searchParameters: Readonly<Record<string, string | string[] | undefined>>,
+): PathWithQuery<typeof routes.auth.login> {
+    const query = new URLSearchParams();
+    for (const [name, value] of Object.entries(searchParameters)) {
+        for (const single of [value ?? []].flat()) query.append(name, single);
+    }
+    return loginRedirectFor(pathname, query.toString());
+}
+
 export function readCallbackUrl(
     searchParameters: Pick<URLSearchParams, 'get'>,
 ): AppRoute {

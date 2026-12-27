@@ -14,6 +14,7 @@ import { PageTransition } from '~/components/PageTransition';
 import { PendingPage } from '~/components/PendingPage';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { HydrateClient, prefetch, trpc } from '~/trpc/server';
 
@@ -51,7 +52,7 @@ export default async function LiftingExercisesPage() {
 }
 
 async function LiftingExercisesContent() {
-    await requireSessionUser();
+    await requireSessionUser(loginRedirectFor(routes.lifting.exercises));
     await prefetch(trpc.lifting.exercise.list.queryOptions(INITIAL_EXERCISES));
     return (
         <HydrateClient>

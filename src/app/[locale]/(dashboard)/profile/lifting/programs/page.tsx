@@ -26,6 +26,7 @@ import {
     loadOfficialPrograms,
     type ProgramRow,
 } from '~/lib/lifting/OfficialCatalog';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { HydrateClient, prefetch, trpc } from '~/trpc/server';
 
@@ -91,7 +92,7 @@ async function LiftingProgramsContent({
 }: {
     readonly officialPrograms: ProgramRow[];
 }) {
-    await requireSessionUser();
+    await requireSessionUser(loginRedirectFor(routes.lifting.programs));
     const [exerciseNames] = await Promise.all([
         loadExerciseNames(),
         prefetch(trpc.lifting.program.listMine.queryOptions()),

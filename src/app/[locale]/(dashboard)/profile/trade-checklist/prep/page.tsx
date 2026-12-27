@@ -16,6 +16,7 @@ import { DashboardPage } from '~/components/dashboard';
 import { PageTransition } from '~/components/PageTransition';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { dateKey } from '~/lib/trading/analytics';
 import { loadActiveTradingPlan } from '~/lib/trading/loadActiveTradingPlan';
@@ -50,7 +51,7 @@ export default async function PreMarketPrepPage() {
 }
 
 async function PreMarketPrepContent() {
-    const user = await requireSessionUser(routes.auth.login);
+    const user = await requireSessionUser(loginRedirectFor(routes.tradeChecklist.prep));
     const userId = user.id;
 
     const today = dateKey(new Date());

@@ -9,6 +9,8 @@ import { PendingPage } from '~/components/PendingPage';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { workoutName } from '~/lib/lifting/workout-name';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
+import { routes } from '~/lib/site/routes';
 import { loadOrNotFound, routeIdOrNotFound } from '~/trpc/loadOrNotFound';
 import { HydrateClient, load, prefetch, trpc } from '~/trpc/server';
 
@@ -25,8 +27,8 @@ const loadWorkout = cache((id: string) =>
 export async function generateMetadata({
     params,
 }: PageProps<'/[locale]/profile/lifting/workouts/[id]'>): Promise<Metadata> {
-    await requireSessionUser();
     const { id } = await params;
+    await requireSessionUser(loginRedirectFor(routes.lifting.workout(id)));
     const { t } = await serverText('lifting');
     return {
         description: t('pages.workout.metaDescription'),
@@ -55,8 +57,8 @@ export default function LiftingWorkoutDetailPage({
 async function LiftingWorkoutDetailContent({
     params,
 }: Pick<PageProps<'/[locale]/profile/lifting/workouts/[id]'>, 'params'>) {
-    await requireSessionUser();
     const { id } = await params;
+    await requireSessionUser(loginRedirectFor(routes.lifting.workout(id)));
     const [workout] = await Promise.all([
         loadWorkout(id),
         prefetch(trpc.lifting.settings.get.queryOptions()),

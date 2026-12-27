@@ -17,6 +17,7 @@ import {
     EMPTY_PROGRAM_DRAFT,
     programDraftOf,
 } from '~/lib/lifting/programs/ProgramDraft';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 
 type EditProgramPageProperties =
@@ -37,8 +38,8 @@ export default function EditProgramPage({ params }: EditProgramPageProperties) {
 export async function generateMetadata({
     params,
 }: EditProgramPageProperties): Promise<Metadata> {
-    await requireSessionUser();
     const { slug } = await params;
+    await requireSessionUser(loginRedirectFor(routes.lifting.programEdit(slug)));
     const { t } = await serverText('lifting');
     const { name } = await loadProgram(slug);
     return {
@@ -51,7 +52,7 @@ async function EditProgramContent({
     params,
 }: Pick<EditProgramPageProperties, 'params'>) {
     const { slug } = await params;
-    await requireSessionUser();
+    await requireSessionUser(loginRedirectFor(routes.lifting.programEdit(slug)));
     const { t } = await serverText('lifting');
     const common = await serverText('common.actions');
     const [program, exerciseNames] = await Promise.all([

@@ -13,15 +13,23 @@ import { DashboardPage } from '~/components/dashboard';
 import { PageTransition } from '~/components/PageTransition';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
+import { loginRedirectForPage } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { shownAssessment, shownPlanName } from '~/lib/trading/planText';
 import { readStoredAssessment } from '~/lib/trading/readStoredRecords';
 import { db, tradeAssessments, tradingPlans } from '~/server/db';
 
+type TradeJournalProperties = Pick<
+    PageProps<'/[locale]/profile/trade-checklist/journal'>,
+    'searchParams'
+>;
+
 export const generateMetadata = () =>
     pageMetadata(routes.tradeChecklist.journal);
 
-export default async function TradeJournalPage() {
+export default async function TradeJournalPage({
+    searchParams,
+}: TradeJournalProperties) {
     const { t } = await serverText('tradeChecklist');
     return (
         <PageTransition>
@@ -31,7 +39,7 @@ export default async function TradeJournalPage() {
                     title={await readPageName(routes.tradeChecklist.journal)}
                 >
                     <Suspense fallback={<PendingJournal />}>
-                        <TradeJournalContent />
+                        <TradeJournalContent searchParams={searchParams} />
                     </Suspense>
                 </DashboardPage>
             </div>
@@ -39,9 +47,15 @@ export default async function TradeJournalPage() {
     );
 }
 
-async function TradeJournalContent() {
-    const user = await requireSessionUser(routes.auth.login);
-    const userId = user.id;
+async function TradeJournalContent({
+    searchParams,
+}: TradeJournalProperties) {
+    const { id: userId } = await requireSessionUser(
+        loginRedirectForPage(
+            routes.tradeChecklist.journal,
+            await searchParams,
+        ),
+    );
 
     const text = await serverText('tradeChecklist');
     const [storedPlans, rawRows] = await Promise.all([

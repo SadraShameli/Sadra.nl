@@ -18,6 +18,7 @@ import {
     type ExerciseRow,
     loadOfficialExercise,
 } from '~/lib/lifting/OfficialCatalog';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { loadOrNotFound } from '~/trpc/loadOrNotFound';
 import { caller, HydrateClient, prefetch, trpc } from '~/trpc/server';
@@ -62,17 +63,23 @@ export default function LiftingExerciseDetailPage({
 }
 
 async function CustomExerciseDetail({ slug }: { readonly slug: string }) {
-    await requireSessionUser();
+    await requireSessionUser(loginRedirectFor(routes.lifting.exercise(slug)));
     const exercise = await loadOwnExercise(slug);
     return (
         <ExerciseOverview exercise={exercise}>
-            <ExerciseData exerciseId={exercise.id} />
+            <ExerciseData exerciseId={exercise.id} slug={slug} />
         </ExerciseOverview>
     );
 }
 
-async function ExerciseData({ exerciseId }: { readonly exerciseId: string }) {
-    await requireSessionUser();
+async function ExerciseData({
+    exerciseId,
+    slug,
+}: {
+    readonly exerciseId: string;
+    readonly slug: string;
+}) {
+    await requireSessionUser(loginRedirectFor(routes.lifting.exercise(slug)));
     const to = new Date();
     const trend = { exerciseId, from: subDays(to, 90), to };
     await Promise.all([
@@ -151,7 +158,7 @@ async function LiftingExerciseDetailContent({
                     </PendingPage>
                 }
             >
-                <ExerciseData exerciseId={official.id} />
+                <ExerciseData exerciseId={official.id} slug={slug} />
             </Suspense>
         </ExerciseOverview>
     ) : (
@@ -160,7 +167,7 @@ async function LiftingExerciseDetailContent({
 }
 
 async function ownExerciseName(slug: string): Promise<string> {
-    await requireSessionUser();
+    await requireSessionUser(loginRedirectFor(routes.lifting.exercise(slug)));
     const { name } = await loadOwnExercise(slug);
     return name;
 }

@@ -7,6 +7,7 @@ import { ScopedMessages } from '~/components/ScopedMessages';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { loadProfileOverview } from '~/lib/dashboard/loadProfileOverview';
 import { serverText } from '~/lib/i18n/serverText';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 
 import {
@@ -33,7 +34,7 @@ export default function ProfileOverviewPage() {
 }
 
 async function OverviewContent() {
-    const user = await requireSessionUser();
+    const user = await requireSessionUser(loginRedirectFor(routes.profile.index));
     const [accounts, checklist, lifting] = await Promise.all([
         serverText('propAccounts'),
         serverText('tradeChecklist'),

@@ -10,6 +10,7 @@ import { PendingPage } from '~/components/PendingPage';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { EMPTY_PROGRAM_DRAFT } from '~/lib/lifting/programs/ProgramDraft';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -50,6 +51,6 @@ export default async function NewProgramPage() {
 }
 
 async function NewProgramContent() {
-    await requireSessionUser();
+    await requireSessionUser(loginRedirectFor(routes.lifting.programNew));
     return <ProgramEditor draft={EMPTY_PROGRAM_DRAFT} />;
 }
