@@ -180,7 +180,9 @@ describe('trade checklist pages with one unreadable stored row', () => {
         });
 
         it('is listed in the journal and opens with a notice', async () => {
-            await render(JournalPage());
+            await render(
+                JournalPage({ searchParams: Promise.resolve({}) }),
+            );
             const rows = container.querySelectorAll<HTMLElement>(
                 ':scope tbody [data-row-open]',
             );

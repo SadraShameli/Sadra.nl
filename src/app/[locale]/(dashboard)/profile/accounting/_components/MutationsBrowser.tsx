@@ -156,7 +156,7 @@ export function MutationsBrowser() {
     const columns = useMemo<DataTableColumn<Mutation>[]>(
         () => [
             ...(hasDescriptions
-                ? [
+                ? ([
                       {
                           accessorFn: titleOf,
                           cell: ({ row }) => (
@@ -166,7 +166,7 @@ export function MutationsBrowser() {
                           id: 'description',
                           meta: { isRowHeader: true, isShortened: true },
                       },
-                  ]
+                  ] satisfies DataTableColumn<Mutation>[])
                 : []),
             ...columnWhenAnyRow<Mutation>(
                 allMutations,

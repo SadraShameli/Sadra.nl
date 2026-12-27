@@ -28,7 +28,7 @@ function PrivatePage({
     refreshAt = null,
     userId = 'user-1',
 }: {
-    readonly refreshAt?: number;
+    readonly refreshAt?: null | number;
     readonly userId?: null | string;
 }) {
     useSessionCheck({ refreshAt, userId }, { isPrivate: true });

@@ -54,8 +54,10 @@ describe.skipIf(!DATABASE_URL)(
                             : {
                                   [`txn-${run}-0`]: {
                                       error: 'x',
-                                      mayBePosted: run % 2 === 0,
                                       status: 'failed' as const,
+                                      ...(run % 2 === 0 && {
+                                          mayBePosted: true as const,
+                                      }),
                                   },
                               },
                     startDate: '2026-01-01',
