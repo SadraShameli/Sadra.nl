@@ -54,11 +54,14 @@ const config = {
     allowedDevOrigins: isProduction ? undefined : developmentHosts(),
     cacheComponents: true,
     experimental: {
+        cpus: 4,
+        devMemoryThresholdRestart: false,
         exposeTestingApiInProductionBuild:
             process.env.EXPOSE_TESTING_API === '1',
         ...(isAotBuild && { isrFlushToDisk: false }),
         optimizePackageImports: ['framer-motion'],
         turbopackPluginRuntimeStrategy: 'childProcesses',
+        turbopackRustReactCompiler: true,
     },
     async headers() {
         return [{ headers: securityHeaders, source: '/:path*' }];
