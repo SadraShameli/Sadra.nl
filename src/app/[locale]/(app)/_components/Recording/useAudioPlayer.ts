@@ -1,7 +1,7 @@
 import {
     type RefObject,
-    useCallback,
     useEffect,
+    useEffectEvent,
     useLayoutEffect,
     useRef,
     useState,
@@ -39,8 +39,10 @@ export function useAudioPlayer({
         0,
         Math.min(currentRecordingIndex, (recordings?.length ?? 1) - 1),
     );
+    if (currentRecordingIndex !== safeCurrentIndex)
+        setCurrentRecordingIndex(safeCurrentIndex);
 
-    const playAudio = useCallback(async () => {
+    const playAudio = async () => {
         if (!audio.current) return;
         try {
             await audio.current.play();
@@ -49,36 +51,36 @@ export function useAudioPlayer({
             console.error('Failed to play audio:', error);
             setIsPlaying(false);
         }
-    }, []);
+    };
 
-    const pauseAudio = useCallback(() => {
+    const pauseAudio = () => {
         if (!audio.current) return;
         audio.current.pause();
         setIsPlaying(false);
-    }, []);
+    };
 
-    const togglePlayPause = useCallback(() => {
+    const togglePlayPause = () => {
         if (!recordings?.length) return;
         if (isPlaying) {
             pauseAudio();
         } else {
             void playAudio();
         }
-    }, [isPlaying, recordings?.length, playAudio, pauseAudio]);
+    };
 
-    const handlePrevious = useCallback(() => {
+    const handlePrevious = () => {
         if (!recordings?.length) return;
         setCurrentRecordingIndex((previous) => Math.max(0, previous - 1));
-    }, [recordings?.length]);
+    };
 
-    const handleNext = useCallback(() => {
+    const handleNext = () => {
         if (!recordings?.length) return;
         setCurrentRecordingIndex((previous) =>
             Math.min(recordings.length - 1, previous + 1),
         );
-    }, [recordings?.length]);
+    };
 
-    const handleShuffle = useCallback(() => {
+    const handleShuffle = () => {
         if (!recordings?.length) return;
         if (isRepeat) setIsRepeat(false);
         if (isAutoPlay) setIsAutoPlay(false);
@@ -91,64 +93,61 @@ export function useAudioPlayer({
             setCurrentRecordingIndex(newIndex);
         }
         setIsShuffle(isNextIsShuffle);
-    }, [recordings?.length, safeCurrentIndex, isRepeat, isAutoPlay, isShuffle]);
+    };
 
-    const handleRepeat = useCallback(() => {
+    const handleRepeat = () => {
         if (isShuffle) setIsShuffle(false);
         if (isAutoPlay) setIsAutoPlay(false);
         setIsRepeat((previous) => !previous);
-    }, [isShuffle, isAutoPlay]);
+    };
 
-    const handleAutoPlay = useCallback(() => {
+    const handleAutoPlay = () => {
         if (isShuffle) setIsShuffle(false);
         if (isRepeat) setIsRepeat(false);
         setIsAutoPlay((previous) => !previous);
-    }, [isShuffle, isRepeat]);
+    };
 
-    const handleRecordingSelect = useCallback(
-        (recording: RecordingSummary) => {
-            if (!recordings) return;
-            const newIndex = recordings.indexOf(recording);
-            if (newIndex === -1) {
-                return;
-            }
+    const handleRecordingSelect = (recording: RecordingSummary) => {
+        if (!recordings) return;
+        const newIndex = recordings.indexOf(recording);
+        if (newIndex === -1) {
+            return;
+        }
 
-            setCurrentRecordingIndex(newIndex);
-            if (isShuffle) setIsShuffle(false);
-        },
-        [recordings, isShuffle],
-    );
+        setCurrentRecordingIndex(newIndex);
+        if (isShuffle) setIsShuffle(false);
+    };
 
-    const toggleMute = useCallback(() => {
+    const toggleMute = () => {
         if (volume === 0) {
             setVolume(previousVolume);
         } else {
             setPreviousVolume(volume);
             setVolume(0);
         }
-    }, [volume, previousVolume]);
+    };
 
-    const handleVolumeChange = useCallback((newVolume: number) => {
+    const handleVolumeChange = (newVolume: number) => {
         setVolume(newVolume);
-    }, []);
+    };
 
-    const handleTimeChange = useCallback((newTime: number) => {
+    const handleTimeChange = (newTime: number) => {
         if (!audio.current) {
             return;
         }
 
         audio.current.currentTime = newTime;
         setTime(newTime);
-    }, []);
+    };
 
-    const handleSpeedChange = useCallback((speed: PlaybackSpeed) => {
+    const handleSpeedChange = (speed: PlaybackSpeed) => {
         setPlaybackRate(speed);
         if (audio.current) {
             audio.current.playbackRate = speed;
         }
-    }, []);
+    };
 
-    const handleAudioEnded = useCallback(() => {
+    const handleAudioEnded = () => {
         if (!recordings?.length) return;
         setCurrentRecordingIndex((previous) => {
             if (isShuffle && recordings.length > 1) {
@@ -166,24 +165,7 @@ export function useAudioPlayer({
             }
             return previous;
         });
-    }, [recordings?.length, isShuffle, isAutoPlay, isRepeat]);
-
-    const keyboardReference = useRef({
-        duration,
-        handleTimeChange,
-        handleVolumeChange,
-        hasRecordings: Boolean(recordings?.length),
-        time,
-        togglePlayPause,
-        volume,
-    });
-    keyboardReference.current.togglePlayPause = togglePlayPause;
-    keyboardReference.current.handleTimeChange = handleTimeChange;
-    keyboardReference.current.handleVolumeChange = handleVolumeChange;
-    keyboardReference.current.hasRecordings = Boolean(recordings?.length);
-    keyboardReference.current.time = time;
-    keyboardReference.current.volume = volume;
-    keyboardReference.current.duration = duration;
+    };
 
     useEffect(() => {
         if (!recordings?.length || !audio.current) return;
@@ -212,71 +194,59 @@ export function useAudioPlayer({
         }
     }, [playbackRate]);
 
-    useEffect(() => {
-        if (currentRecordingIndex !== safeCurrentIndex) {
-            setCurrentRecordingIndex(safeCurrentIndex);
-        }
-    }, [safeCurrentIndex, currentRecordingIndex]);
+    const pauseOnLeave = useEffectEvent(pauseAudio);
+    useLayoutEffect(() => () => pauseOnLeave(), []);
 
-    useLayoutEffect(() => pauseAudio, [pauseAudio]);
-
-    useEffect(() => {
-        function onKeyDown(event: KeyboardEvent) {
-            const { target } = event;
-            const ownKeys =
-                event.code === 'Space' ? PRESSED_BY_SPACE : MOVED_BY_ARROWS;
-            if (
-                !(target instanceof Element) ||
-                target instanceof HTMLInputElement ||
-                controls.current?.contains(target) !== true ||
-                target.closest(ownKeys) !== null
-            )
-                return;
-            const {
-                duration,
-                handleTimeChange,
-                handleVolumeChange,
-                hasRecordings,
-                time,
-                togglePlayPause,
-                volume,
-            } = keyboardReference.current;
-            if (!hasRecordings) return;
-            switch (event.code) {
-                case 'ArrowDown': {
-                    event.preventDefault();
-                    handleVolumeChange(
-                        Math.max(0, Math.round((volume - 0.1) * 10) / 10),
-                    );
-                    break;
-                }
-                case 'ArrowLeft': {
-                    event.preventDefault();
-                    handleTimeChange(Math.max(0, time - 10));
-                    break;
-                }
-                case 'ArrowRight': {
-                    event.preventDefault();
-                    handleTimeChange(Math.min(duration, time + 10));
-                    break;
-                }
-                case 'ArrowUp': {
-                    event.preventDefault();
-                    handleVolumeChange(
-                        Math.min(1, Math.round((volume + 0.1) * 10) / 10),
-                    );
-                    break;
-                }
-                case 'Space': {
-                    event.preventDefault();
-                    togglePlayPause();
-                    break;
-                }
+    const pressKey = useEffectEvent((event: KeyboardEvent) => {
+        const { target } = event;
+        const ownKeys =
+            event.code === 'Space' ? PRESSED_BY_SPACE : MOVED_BY_ARROWS;
+        if (
+            !(target instanceof Element) ||
+            target instanceof HTMLInputElement ||
+            controls.current?.contains(target) !== true ||
+            target.closest(ownKeys) !== null
+        )
+            return;
+        if (!recordings?.length) return;
+        switch (event.code) {
+            case 'ArrowDown': {
+                event.preventDefault();
+                handleVolumeChange(
+                    Math.max(0, Math.round((volume - 0.1) * 10) / 10),
+                );
+                break;
+            }
+            case 'ArrowLeft': {
+                event.preventDefault();
+                handleTimeChange(Math.max(0, time - 10));
+                break;
+            }
+            case 'ArrowRight': {
+                event.preventDefault();
+                handleTimeChange(Math.min(duration, time + 10));
+                break;
+            }
+            case 'ArrowUp': {
+                event.preventDefault();
+                handleVolumeChange(
+                    Math.min(1, Math.round((volume + 0.1) * 10) / 10),
+                );
+                break;
+            }
+            case 'Space': {
+                event.preventDefault();
+                togglePlayPause();
+                break;
             }
         }
+    });
+
+    useEffect(() => {
+        const onKeyDown = (event: KeyboardEvent) => pressKey(event);
         window.addEventListener('keydown', onKeyDown);
         return () => window.removeEventListener('keydown', onKeyDown);
-    }, [controls]);
+    }, []);
 
     const currentRecording = recordings?.[safeCurrentIndex];
 
