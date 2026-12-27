@@ -376,6 +376,22 @@ describe('Navbar', () => {
         );
     });
 
+    it.each([
+        ['stays open under the click of a mouse', 'mouse', 'true'],
+        ['closes on a second tap', 'touch', 'false'],
+    ])('%s', async (_name, pointerType, isExpanded) => {
+        await openMenu('Tools');
+        const trigger = desktopTrigger('Tools');
+        expect(trigger.getAttribute('aria-expanded')).toBe('true');
+        await act(async () => {
+            trigger.dispatchEvent(
+                new PointerEvent('click', { bubbles: true, pointerType }),
+            );
+            await nextFrame();
+        });
+        expect(trigger.getAttribute('aria-expanded')).toBe(isExpanded);
+    });
+
     it('closes the menu when the focus moves on to the home button', async () => {
         await openMenu('Tools');
         act(() => {

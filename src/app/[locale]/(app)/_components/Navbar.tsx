@@ -3,7 +3,14 @@
 import { House, Menu, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useSelectedLayoutSegment } from 'next/navigation';
-import { type ReactNode, Suspense, useId, useRef, useState } from 'react';
+import {
+    type MouseEvent,
+    type ReactNode,
+    Suspense,
+    useId,
+    useRef,
+    useState,
+} from 'react';
 
 import { BlockableLink } from '~/components/NavigationBlocker';
 import { useIsOpenHere, useOpenedPart } from '~/components/openedPart';
@@ -90,6 +97,17 @@ function navbarHighlight(
     return activeItem === HomeNavTarget.Top
         ? HomeNavTarget.Top
         : HOME_SECTION_MENU[activeItem];
+}
+
+function isMousePressOnOpen({
+    currentTarget,
+    nativeEvent,
+}: MouseEvent<HTMLElement>): boolean {
+    return (
+        currentTarget.getAttribute('aria-expanded') === 'true' &&
+        nativeEvent instanceof PointerEvent &&
+        nativeEvent.pointerType === 'mouse'
+    );
 }
 
 function NavbarView({
@@ -196,6 +214,10 @@ function NavbarView({
                                                     ? 'location'
                                                     : undefined
                                             }
+                                            onClick={(event) => {
+                                                if (isMousePressOnOpen(event))
+                                                    event.preventDefault();
+                                            }}
                                             ref={registerItem(item.id)}
                                         >
                                             {t(item.labelKey)}
