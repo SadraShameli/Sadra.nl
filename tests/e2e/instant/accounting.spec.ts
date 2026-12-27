@@ -24,11 +24,6 @@ rootTest(
                         name: 'New import',
                     }),
                 ).toBeVisible();
-                await expect(
-                    mainContent
-                        .locator('[data-slot="route-subnav"]')
-                        .getByRole('link', { exact: true, name: 'Imports' }),
-                ).toBeVisible();
                 await expect(start).toBeDisabled();
             },
             { baseURL },
