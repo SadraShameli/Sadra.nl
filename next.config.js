@@ -70,7 +70,18 @@ const config = {
         turbopackRustReactCompiler: true,
     },
     async headers() {
-        return [{ headers: securityHeaders, source: '/:path*' }];
+        return [
+            { headers: securityHeaders, source: '/:path*' },
+            {
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=86400, stale-while-revalidate=2592000',
+                    },
+                ],
+                source: '/:file(.+\\.(?:ico|mp4|png|webp))',
+            },
+        ];
     },
     images: {
         customCacheHandler: isAotBuild,

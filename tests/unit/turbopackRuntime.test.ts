@@ -38,3 +38,18 @@ it('keeps optimised images beside the executable and all else out of the read-on
         vi.resetModules();
     }
 });
+
+it('lets browsers keep the files of the public folder for a day', async () => {
+    const { default: config } = await import('../../next.config.js');
+    const rules = await config.headers?.();
+    const rule = rules?.find(({ headers }) =>
+        headers.some(({ key }) => key === 'Cache-Control'),
+    );
+    expect(rule?.source).toBe('/:file(.+\\.(?:ico|mp4|png|webp))');
+    expect(rule?.headers).toEqual([
+        {
+            key: 'Cache-Control',
+            value: 'public, max-age=86400, stale-while-revalidate=2592000',
+        },
+    ]);
+});
