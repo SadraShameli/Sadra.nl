@@ -928,9 +928,9 @@ describe('the ladder worker (F-21)', () => {
     ])(
         '%s takes the ladder types from ladderSearchTypes, not the hook',
         (file) => {
-            const imports = staticImports(readSource('_components', file));
-            expect(imports).not.toContain('./useLadderSearch');
-            expect(imports).toContain('./ladderSearchTypes');
+            const source = readSource('_components', file);
+            expect(staticImports(source)).not.toContain('./useLadderSearch');
+            expect(source).toContain("from './ladderSearchTypes'");
         },
     );
 
