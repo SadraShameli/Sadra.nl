@@ -17,6 +17,13 @@ vi.mock('~/lib/auth/useSignOut', () => ({
     }),
 }));
 
+const NORA = {
+    email: 'nora@example.test',
+    name: 'Nora',
+    role: ROLE.USER,
+    shownSession: { refreshAt: null, userId: 'nora' },
+};
+
 beforeEach(() => {
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
 });
@@ -27,7 +34,7 @@ afterEach(async () => {
 });
 
 it('names an account without a name by its address', async () => {
-    const user = { email: 'nora@example.test', name: ' ', role: ROLE.USER };
+    const user = { ...NORA, name: ' ' };
     await render(
         <SidebarProvider>
             <DashboardAccountMenu user={user} />
@@ -39,14 +46,9 @@ it('names an account without a name by its address', async () => {
 });
 
 it('holds the place of the account with the same row', async () => {
-    const user = {
-        email: 'nora@example.test',
-        name: 'Nora',
-        role: ROLE.USER,
-    };
     await render(
         <SidebarProvider>
-            <DashboardAccountMenu user={user} />
+            <DashboardAccountMenu user={NORA} />
             <DashboardAccountMenuSkeleton />
         </SidebarProvider>,
     );

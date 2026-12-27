@@ -56,7 +56,14 @@ describe.skipIf(!DATABASE_URL)('the figures of the imports list', () => {
                           },
                 startDate: '2026-01-01',
                 status: run % 3 === 0 ? ('planned' as const) : ('failed' as const),
-                summary: {} as never,
+                summary: {
+                    bookingsCount: run * 5,
+                    missingBankCurrencies: [],
+                    skippedCurrency: 0,
+                    skippedNoBank: 0,
+                    totalEur: 0,
+                    unknownsCount: 0,
+                },
                 userId: USER_ID,
             })),
         );
