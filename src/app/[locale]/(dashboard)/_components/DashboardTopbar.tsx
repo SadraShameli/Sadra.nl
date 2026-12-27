@@ -24,6 +24,7 @@ import { usePathname } from '~/lib/i18n/navigation';
 import { parseSameOriginRoute, routes } from '~/lib/site/routes';
 import { cn } from '~/lib/utilities';
 
+import { loadMenuDialog, prepareDialog } from './dashboardDialogs';
 import { dashboardLocation } from './navigationItems';
 import { usePublishedCrumb } from './pageCrumbStore';
 
@@ -42,6 +43,8 @@ export function DashboardTopbar() {
                     aria-label={t('openNavigation')}
                     className="-ml-2 size-10 text-ink-muted lg:hidden"
                     onClick={toggleSidebar}
+                    onFocus={() => prepareDialog(loadMenuDialog)}
+                    onPointerEnter={() => prepareDialog(loadMenuDialog)}
                     size="icon"
                     type="button"
                     variant="capsule"

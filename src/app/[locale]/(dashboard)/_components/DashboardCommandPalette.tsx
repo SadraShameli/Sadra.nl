@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 
 import { subnavHref } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import { BlockableLink } from '~/components/NavigationBlocker';
@@ -23,8 +23,6 @@ import type {
 import { useCalculatorQuery } from './calculatorQuery';
 import { paletteScore } from './paletteScore';
 
-const PALETTE_KEY = 'k';
-
 export function DashboardCommandPalette({
     groups,
     isOpen,
@@ -36,19 +34,6 @@ export function DashboardCommandPalette({
 }) {
     const t = useTranslations('profile');
     const query = useCalculatorQuery();
-    useEffect(() => {
-        const openOnShortcut = (event: KeyboardEvent) => {
-            if (
-                event.key.toLowerCase() !== PALETTE_KEY ||
-                !(event.metaKey || event.ctrlKey)
-            )
-                return;
-            event.preventDefault();
-            onOpenChange(!isOpen);
-        };
-        window.addEventListener('keydown', openOnShortcut);
-        return () => window.removeEventListener('keydown', openOnShortcut);
-    }, [isOpen, onOpenChange]);
 
     return (
         <CommandDialog
