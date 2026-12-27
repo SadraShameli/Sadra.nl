@@ -10,7 +10,13 @@ import {
     type SortingState,
     useTable,
 } from '@tanstack/react-table';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+    useEffect,
+    useEffectEvent,
+    useMemo,
+    useRef,
+    useState,
+} from 'react';
 
 import { useIsPagePending } from '~/components/pagePending';
 import { Button } from '~/components/ui/button';
@@ -179,6 +185,7 @@ export function DataTable<TData extends RowData>({
     const [expanded, setExpanded] = useState<ExpandedState>({});
     const [globalFilter, setGlobalFilter] = useState('');
     const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+    const [keptRows, setKeptRows] = useState<null | TData[]>(null);
     const [page, setPage] = useState({ index: 0, size: DATA_TABLE_PAGE_SIZE });
     const [loadedCount, setLoadedCount] = useState(data.length);
     const showFirstPage = () => setPage((shown) => ({ ...shown, index: 0 }));
@@ -286,14 +293,22 @@ export function DataTable<TData extends RowData>({
     });
 
     const foundRows = table.getFilteredRowModel().rows;
-    useEffect(() => {
-        const ticked = Object.values(rowSelection).filter(Boolean).length;
-        if (ticked === 0) return;
-        const kept = foundRows.filter(({ id }) => rowSelection[id]);
-        if (kept.length === ticked) return;
+    const ticked = Object.values(rowSelection).filter(Boolean).length;
+    const kept =
+        ticked === 0 ? [] : foundRows.filter(({ id }) => rowSelection[id]);
+    if (kept.length !== ticked) {
         setRowSelection(Object.fromEntries(kept.map(({ id }) => [id, true])));
-        onRowSelectionChange?.(kept.map(({ original }) => original));
-    }, [foundRows, onRowSelectionChange, rowSelection]);
+        setKeptRows(kept.map(({ original }) => original));
+    }
+    const tellKeptRows = useEffectEvent((rows: TData[]) =>
+        onRowSelectionChange?.(rows),
+    );
+    const toldRows = useRef(keptRows);
+    useEffect(() => {
+        if (keptRows === null || toldRows.current === keptRows) return;
+        toldRows.current = keptRows;
+        tellKeptRows(keptRows);
+    }, [keptRows]);
 
     const lastPageIndex = Math.max(0, table.getPageCount() - 1);
     if (!isServerPaged && page.index > lastPageIndex)

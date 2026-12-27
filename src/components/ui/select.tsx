@@ -9,8 +9,13 @@ import { cn } from '~/lib/utilities';
 
 type ListAlign = 'end' | 'start';
 
-const PressedTriggerContext =
-    React.createContext<null | React.RefObject<HTMLButtonElement | null>>(null);
+interface PressedTrigger {
+    readonly forget: () => void;
+    readonly read: () => HTMLButtonElement | null;
+    readonly remember: (trigger: HTMLButtonElement) => void;
+}
+
+const PressedTriggerContext = React.createContext<null | PressedTrigger>(null);
 
 const ListAlignContext = React.createContext<
     readonly [ListAlign, (align: ListAlign) => void]
@@ -26,7 +31,16 @@ function listAlignOf(trigger: HTMLElement): ListAlign {
 function Select({
     ...properties
 }: React.ComponentProps<typeof SelectPrimitive.Root>) {
-    const pressedTrigger = React.useRef<HTMLButtonElement>(null);
+    const pressed = React.useRef<HTMLButtonElement>(null);
+    const pressedTrigger: PressedTrigger = {
+        forget: () => {
+            pressed.current = null;
+        },
+        read: () => pressed.current,
+        remember: (trigger) => {
+            pressed.current = trigger;
+        },
+    };
     const listAlign = React.useState<ListAlign>('start');
     return (
         <PressedTriggerContext value={pressedTrigger}>
@@ -63,14 +77,14 @@ function SelectContent({
                 data-slot="select-content"
                 onCloseAutoFocus={(event) => {
                     onCloseAutoFocus?.(event);
-                    const trigger = pressedTrigger?.current ?? null;
+                    const trigger = pressedTrigger?.read() ?? null;
                     if (trigger === null || event.defaultPrevented) return;
                     event.preventDefault();
                     trigger.focus({ focusVisible: false, preventScroll: true });
                 }}
                 onKeyDown={(event) => {
                     onKeyDown?.(event);
-                    if (pressedTrigger) pressedTrigger.current = null;
+                    pressedTrigger?.forget();
                 }}
                 position={position}
                 {...properties}
@@ -218,13 +232,12 @@ function SelectTrigger({
             onKeyDown={(event) => {
                 onKeyDown?.(event);
                 setListAlign(listAlignOf(event.currentTarget));
-                if (pressedTrigger) pressedTrigger.current = null;
+                pressedTrigger?.forget();
             }}
             onPointerDown={(event) => {
                 onPointerDown?.(event);
                 setListAlign(listAlignOf(event.currentTarget));
-                if (pressedTrigger)
-                    pressedTrigger.current = event.currentTarget;
+                pressedTrigger?.remember(event.currentTarget);
             }}
             {...properties}
         >
