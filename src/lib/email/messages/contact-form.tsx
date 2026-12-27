@@ -20,7 +20,6 @@ interface ContactFormTemplateProperties {
 }
 
 export class ContactFormEmail extends EmailMessage {
-    readonly kind = EmailKind.ContactForm;
     override readonly replyTo: string;
     readonly subject: string;
     readonly to: string;
@@ -31,6 +30,7 @@ export class ContactFormEmail extends EmailMessage {
         senderEmail: string,
         private readonly ip: string,
         private readonly message: string,
+        readonly kind: EmailKind = EmailKind.ContactForm,
     ) {
         super();
         this.replyTo = replyAddressSchema.parse(senderEmail);

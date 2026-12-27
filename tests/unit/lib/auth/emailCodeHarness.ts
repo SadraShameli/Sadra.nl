@@ -14,7 +14,7 @@ import {
     authMagicLinkOptions,
 } from '~/lib/auth/emailLinkOptions';
 import { linkErrorRedirect } from '~/lib/auth/linkErrorRedirect';
-import { type CodeEmailLink, issueMailProof } from '~/lib/auth/mailProofs';
+import { type CodeEmailLink, withMailProof } from '~/lib/auth/mailProofs';
 import { mailText } from '~/lib/auth/mailText';
 import { adminPluginOptions } from '~/lib/auth/permissions';
 import { authRateLimitOptions } from '~/lib/auth/rateLimitOptions';
@@ -38,7 +38,9 @@ interface HarnessOptions {
     readonly consume?: typeof isWithinRateLimit;
     readonly databaseHooks?: Parameters<typeof betterAuth>[0]['databaseHooks'];
     readonly isRateLimited?: boolean;
+    readonly keep?: () => Promise<boolean>;
     readonly log?: (...parts: unknown[]) => void;
+    readonly mayMailNewAddress?: (address: string) => Promise<boolean>;
 }
 
 const errorBodySchema = z.object({ code: z.string() });
@@ -47,22 +49,30 @@ export function buildHarness({
     consume = () => Promise.resolve(true),
     databaseHooks,
     isRateLimited = false,
+    keep = () => Promise.resolve(true),
     log = vi.fn(),
+    mayMailNewAddress = () => Promise.resolve(true),
 }: HarnessOptions = {}) {
     const sent: SentEmail[] = [];
-    const record = (
+    const record = async (
         to: string,
         url: string,
         code: null | string,
         request: Request | undefined,
     ) => {
-        sent.push({
-            code,
-            locale: mailText(request).format.locale,
-            to,
-            url,
-        });
-        return Promise.resolve();
+        const isKept = await keep();
+        if (isKept) {
+            const { locale } = mailText(request).format;
+            sent.push({ code, locale, to, url });
+        }
+        return isKept;
+    };
+    const recordPlain = async (
+        to: string,
+        url: string,
+        request: Request | undefined,
+    ) => {
+        await record(to, url, null, request);
     };
     const tables = {
         account: [],
@@ -78,19 +88,18 @@ export function buildHarness({
         database: memoryAdapter(tables),
         databaseHooks,
         disabledPaths: emailCode.disabledPaths,
-        emailAndPassword: authEmailAndPasswordOptions((to, url, request) =>
-            record(to, url, null, request),
-        ),
+        emailAndPassword: authEmailAndPasswordOptions(recordPlain),
         emailVerification: authEmailVerificationOptions(
-            issueCode,
+            withProof,
             (to, url, signUp, request) =>
                 record(to, url, signUp?.code ?? null, request),
+            mayMailNewAddress,
         ),
         hooks: { after: retireReplacedSession },
         logger: { level: 'debug', log },
         onAPIError: { errorURL: routes.auth.error },
         plugins: [
-            magicLink(authMagicLinkOptions(issueCode, record)),
+            magicLink(authMagicLinkOptions(withProof, record)),
             emailCode.plugin,
             emailCode.guard,
             linkErrorRedirect(),
@@ -102,19 +111,19 @@ export function buildHarness({
             github: { clientId: 'client', clientSecret: 'secret' },
         },
         user: authUserOptions({
-            confirmAccountDeletion: (to, url, request) =>
-                record(to, url, null, request),
+            confirmAccountDeletion: recordPlain,
             confirmEmailChange: (to, _newEmail, url, request) =>
-                record(to, url, null, request),
+                recordPlain(to, url, request),
         }),
     });
 
-    function issueCode(
+    function withProof(
         link: CodeEmailLink,
         email: string,
         token: string,
-    ): Promise<string> {
-        return issueMailProof(auth, link, email, token);
+        keepIt: (code: string) => Promise<boolean>,
+    ): Promise<void> {
+        return withMailProof(auth, link, email, token, keepIt);
     }
 
     const get = (url: string, cookie = '') =>

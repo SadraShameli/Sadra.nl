@@ -105,7 +105,12 @@ describe('the start of the sending', () => {
         const problem = new Error('no database');
         onProblem(problem);
         expect(state.captureError.mock.calls).toEqual([
-            [new Error('It is lost.'), { tag: 'email' }],
+            [
+                new Error(
+                    'It is lost. What waits is shown by the command "email list", its text by "email show".',
+                ),
+                { tag: 'email' },
+            ],
             [problem, { tag: 'email' }],
         ]);
     });

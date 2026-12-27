@@ -148,11 +148,11 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
         collect: {
             account: {
                 name: 'Accountgegevens',
-                text: 'Je e-mailadres, je naam en, als je er een kiest, een wachtwoord. Daarvan wordt alleen een hash opgeslagen, waaruit het wachtwoord niet is terug te lezen.',
+                text: 'Je e-mailadres, je naam en, als je er een kiest, een wachtwoord. Daarvan wordt alleen een hash opgeslagen, waaruit het wachtwoord niet is terug te lezen. Als je je registreert, krijg ik een e-mail met je naam en adres.',
             },
             contactMessages: {
                 name: 'Contactberichten',
-                text: 'De naam, het e-mailadres en het bericht die je via het contactformulier verstuurt, samen met je IP-adres. Ze bereiken mij per e-mail. De database bewaart ze tot die e-mail is verstuurd, meestal een paar seconden, en hooguit 28 dagen als dat niet lukt.',
+                text: 'De naam, het e-mailadres en het bericht die je via het contactformulier verstuurt, samen met je IP-adres. Ze bereiken mij per e-mail, in mijn mailbox bij Google. De database bewaart ze tot die e-mail is verstuurd, meestal een paar seconden, en hooguit 28 dagen als dat niet lukt.',
             },
             errorReports: {
                 name: 'Foutmeldingen en logs',
@@ -172,7 +172,7 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
             },
             requestLimits: {
                 name: 'Limieten op verzoeken',
-                text: 'Om misbruik tegen te gaan tel ik verzoeken per IP-adres, account, sessie of e-mailadres. Sessies en e-mailadressen worden als hash opgeslagen.',
+                text: 'Om misbruik tegen te gaan tel ik verzoeken per IP-adres, account, sessie of e-mailadres. Sessies en e-mailadressen worden als hash opgeslagen. Een telling wordt verwijderd zodra de periode voorbij is: meestal na minuten, een uur of een dag, en na 31 dagen bij e-mails die je aanvraagt en berichten die je verstuurt.',
             },
             sensorHub: {
                 name: 'Sensor Hub',
@@ -206,7 +206,7 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
             title: 'Wat ik niet verzamel',
         },
         recipients: {
-            body: 'De site en de database staan bij het bedrijf waar ik de server huur. Sentry ontvangt foutmeldingen en laadtijden, en Backblaze bewaart de versleutelde back-ups. Lettermint verstuurt mijn e-mails vanuit de EU en bewaart ze 28 dagen. Google of GitHub is alleen betrokken als je daarmee inlogt.',
+            body: 'De site en de database staan bij het bedrijf waar ik de server huur. Sentry ontvangt foutmeldingen en laadtijden, en Backblaze bewaart de versleutelde back-ups. Lettermint verstuurt mijn e-mails vanuit de EU en bewaart ze 28 dagen. Mijn eigen mailbox staat bij Google, dus contactberichten en de melding van een nieuw account komen daar terecht. Google of GitHub is alleen betrokken als je daarmee inlogt.',
             spotify:
                 'Op de homepage staat een Spotify-speler. Die wordt bij Spotify geladen als je ernaartoe scrolt, dus Spotify ziet je IP-adres en browser, ook als je niet op afspelen drukt.',
             title: 'Wie gegevens ontvangt',
@@ -222,7 +222,7 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
             title: 'Je rechten (AVG)',
         },
         storage: {
-            body: 'Als je inlogt, worden cookies geplaatst die je ingelogd houden en het inloggen zelf beveiligen. Een cookie onthoudt een jaar lang je taal. Je browser onthoudt ook je kleurthema, menu-indeling, recente tools, opgeslagen scenario’s en de ID van het account dat er het laatst in is gebruikt. Zolang je bent ingelogd, bewaart hij ook de laatst berekende cijfers van je prop-accounts, zoals risico en verwachte uitbetaling. Die worden verwijderd als je uitlogt of als je account wordt verwijderd. Je laatste berekening bewaart hij tot je uitlogt of het tabblad sluit, en het e-mailadres waarvoor je een link hebt aangevraagd tot je het tabblad sluit.',
+            body: 'Als je inlogt, worden cookies geplaatst die je ingelogd houden en het inloggen zelf beveiligen. Een cookie onthoudt een jaar lang je taal. Een andere onthoudt een jaar lang dat je met deze browser hebt ingelogd, zodat je ook een inlogmail krijgt als anderen er veel aanvragen. Je browser onthoudt ook je kleurthema, menu-indeling, recente tools, opgeslagen scenario’s en de ID van het account dat er het laatst in is gebruikt. Zolang je bent ingelogd, bewaart hij ook de laatst berekende cijfers van je prop-accounts, zoals risico en verwachte uitbetaling. Die worden verwijderd als je uitlogt of als je account wordt verwijderd. Je laatste berekening bewaart hij tot je uitlogt of het tabblad sluit, en het e-mailadres waarvoor je een link hebt aangevraagd tot je het tabblad sluit.',
             title: 'Cookies en browseropslag',
         },
         title: 'Privacybeleid',

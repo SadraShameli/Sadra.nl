@@ -8,11 +8,16 @@ import { MAIL_RULES } from '~/server/email/rules';
 const { kinds, mostADay }: MailRules<EmailKind> = MAIL_RULES;
 const { budget } = MAIL_RULES;
 
-const ASKED_BY_STRANGERS = [
-    EmailKind.ContactForm,
+const FOR_NEWCOMERS = [
     EmailKind.EmailVerification,
     EmailKind.NewcomerMagicLink,
     EmailKind.NewcomerPasswordReset,
+];
+const NOTICES = [
+    EmailKind.DeviceCreated,
+    EmailKind.LocationCreated,
+    EmailKind.ReadingCreated,
+    EmailKind.RecordingCreated,
     EmailKind.SignUpNotification,
 ];
 const FOR_MEMBERS = [
@@ -23,9 +28,9 @@ const FOR_MEMBERS = [
 ];
 const WITH_A_LINK = [
     ...FOR_MEMBERS,
-    EmailKind.EmailVerification,
-    EmailKind.NewcomerMagicLink,
-    EmailKind.NewcomerPasswordReset,
+    ...FOR_NEWCOMERS,
+    EmailKind.SpareLink,
+    EmailKind.SpareLoginLink,
 ];
 
 function sumOf(numbers: readonly number[]): number {
@@ -46,21 +51,34 @@ describe('the limits for mail', () => {
         );
     });
 
-    it('keep a part for members and leave something for the rest', () => {
-        const shares = Object.values(kinds).map(({ share = 0 }) => share);
-        const forMembers = FOR_MEMBERS.map((kind) => kinds[kind].share ?? 0);
+    it('keep a part for members and for newcomers, and leave something', () => {
+        const shareOf = (kind: EmailKind) => kinds[kind].share ?? 0;
 
-        expect(sumOf(forMembers)).toBeCloseTo(0.45);
-        expect(sumOf(shares)).toBeLessThan(0.8);
+        expect(sumOf(FOR_MEMBERS.map(shareOf))).toBeCloseTo(0.4);
+        expect(sumOf(FOR_NEWCOMERS.map(shareOf))).toBeCloseTo(0.25);
+        for (const kind of FOR_NEWCOMERS) {
+            expect(shareOf(kind)).toBeGreaterThan(0);
+        }
+        expect(sumOf(Object.values(EmailKind).map(shareOf))).toBeCloseTo(0.9);
     });
+
+    it.each(NOTICES)('let %s take only what is kept for nobody', (kind) => {
+        expect(kinds[kind].canWait).toBe(true);
+        expect(kinds[kind].share).toBeUndefined();
+    });
+
+    it.each(WITH_A_LINK)(
+        'never drop a mail of the kind %s that the door let in',
+        (kind) => {
+            expect(kinds[kind].mostToOneAnHour).toBeGreaterThan(20);
+            expect(kinds[kind].mostADay).toBeGreaterThanOrEqual(100);
+        },
+    );
 
     it('never let strangers fill the door for everybody', () => {
         const all = Object.values(kinds).map((kind) => kind.mostADay);
 
         expect(sumOf(all)).toBeLessThan(mostADay);
-        for (const kind of ASKED_BY_STRANGERS) {
-            expect(kinds[kind].mostADay).toBeLessThanOrEqual(20);
-        }
     });
 
     it.each(WITH_A_LINK)('forget a mail of the kind %s with its link', (kind) => {

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 const checkImageLibrary = vi.hoisted(() => vi.fn());
+const startHousekeeping = vi.hoisted(() => vi.fn());
 const startMail = vi.hoisted(() => vi.fn());
 const reports = vi.hoisted(() => ({
     reportRequestError: vi.fn(),
@@ -11,6 +12,7 @@ const DSN = 'https://invented@errors.example.test/1';
 
 vi.mock('~/lib/observability/server-sentry', () => reports);
 vi.mock('~/server/email/mail', () => ({ startMail }));
+vi.mock('~/server/housekeeping', () => ({ startHousekeeping }));
 vi.mock('~/server/imageLibrary', () => ({ checkImageLibrary }));
 
 beforeEach(() => {
@@ -71,5 +73,6 @@ it.each([
         expect(reports.reportRequestError).not.toHaveBeenCalled();
         expect(checkImageLibrary).toHaveBeenCalledTimes(checks);
         expect(startMail).toHaveBeenCalledTimes(checks);
+        expect(startHousekeeping).toHaveBeenCalledTimes(checks);
     },
 );

@@ -2,21 +2,16 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
     forgetMailTo,
-    isVerifiedAddress,
     keepAuthMail,
-    mayGetLink,
-    MOST_LINKS_A_MONTH,
+    keepLinkMail,
+    keepOwnMail,
 } from '~/lib/auth/authMail';
 import { EmailLink } from '~/lib/auth/EmailLink';
-import {
-    authEmailVerificationOptions,
-    authMagicLinkOptions,
-} from '~/lib/auth/emailLinkOptions';
 import { EmailKind } from '~/lib/email/EmailKind';
 import { MagicLinkEmail } from '~/lib/email/messages/magic-link';
+import { signUpNoticeId } from '~/lib/email/messages/signup-notification';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
-import { MAIL_RULES } from '~/server/email/rules';
 
 import {
     createFakeDatabase,
@@ -27,23 +22,28 @@ import {
 const state = vi.hoisted(() => ({
     captureError: vi.fn(),
     database: {},
-    isWithinRateLimit: vi.fn<
-        (request: {
-            bucket: string;
-            key: string;
-            max: number;
-            windowMs: number;
-        }) => Promise<boolean>
-    >(),
-    keepMail: vi.fn<() => Promise<boolean>>(),
+    fullMailKinds: vi.fn<() => Promise<readonly string[]>>(),
+    isWithin: vi.fn<() => Promise<boolean>>(),
+    keepMail:
+        vi.fn<(db: unknown, message: { kind: string }) => Promise<boolean>>(),
 }));
 
-vi.mock('~/lib/email', () => ({ keepMail: state.keepMail }));
+vi.mock('~/environment', () => ({
+    environment: { AUTH_SECRET: 'auth-mail-test-secret-0123456789' },
+}));
+vi.mock('~/lib/email', async () => ({
+    ...(await import('~/lib/email/messages/signup-notification')),
+    fullMailKinds: state.fullMailKinds,
+    keepMail: state.keepMail,
+}));
 vi.mock('~/lib/observability/logger', () => ({
     captureError: state.captureError,
 }));
 vi.mock('~/lib/observability/rate-limit', () => ({
-    isWithinRateLimit: state.isWithinRateLimit,
+    isWithinRateLimit: state.isWithin,
+}));
+vi.mock('~/lib/observability/requestCounts', () => ({
+    isStillWithin: state.isWithin,
 }));
 vi.mock('~/server/db', () => ({
     db: new Proxy(
@@ -53,13 +53,19 @@ vi.mock('~/server/db', () => ({
 }));
 
 const EMAIL = 'Member@x.test';
-const LINK = 'https://sadra.nl/api/auth/magic-link/verify?token=abc';
-const MESSAGE = new MagicLinkEmail(
-    textIn(Locale.English, 'email'),
-    EMAIL,
-    LINK,
-    '481920',
-);
+const REQUEST = new Request('https://sadra.nl/api/auth/sign-in/magic-link', {
+    headers: { 'x-real-ip': '198.51.100.4' },
+});
+
+function linkOf(kind?: EmailKind): MagicLinkEmail {
+    return new MagicLinkEmail(
+        textIn(Locale.English, 'email'),
+        EMAIL,
+        'https://sadra.nl/api/auth/magic-link/verify?token=abc',
+        '481920',
+        kind,
+    );
+}
 
 function answerWith(respond: (query: IssuedQuery) => FakeRow[]) {
     const { database, queries } = createFakeDatabase(respond);
@@ -67,9 +73,14 @@ function answerWith(respond: (query: IssuedQuery) => FakeRow[]) {
     return queries;
 }
 
+function keptKinds(): string[] {
+    return state.keepMail.mock.calls.map(([, { kind }]) => kind);
+}
+
 beforeEach(() => {
     vi.resetAllMocks();
-    state.isWithinRateLimit.mockResolvedValue(true);
+    state.fullMailKinds.mockResolvedValue([]);
+    state.isWithin.mockResolvedValue(true);
     state.keepMail.mockResolvedValue(true);
 });
 
@@ -78,64 +89,39 @@ describe('mail about an account', () => {
         state.keepMail.mockRejectedValueOnce(
             new Error('timeout exceeded when trying to connect'),
         );
-        await keepAuthMail(MESSAGE);
+        await keepAuthMail(linkOf());
         expect(state.keepMail).toHaveBeenCalledTimes(2);
 
         state.keepMail.mockRejectedValueOnce(new Error('refused'));
-        await expect(keepAuthMail(MESSAGE)).rejects.toThrow('refused');
+        await expect(keepAuthMail(linkOf())).rejects.toThrow('refused');
         expect(state.keepMail).toHaveBeenCalledTimes(3);
     });
 
-    it('says nothing to the visitor when a limit is reached', async () => {
-        state.keepMail.mockResolvedValue(false);
-        await expect(keepAuthMail(MESSAGE)).resolves.toBeUndefined();
-    });
-
-    it.each([
-        [true, [{ id: 'user-7' }]],
-        [false, []],
-    ])('knows whether an address is verified: %s', async (isKnown, rows) => {
-        const queries = answerWith(() => rows);
-        await expect(isVerifiedAddress(EMAIL)).resolves.toBe(isKnown);
-        expect(queries[0]?.params).toEqual(['member@x.test', true, 1]);
-    });
-
-    it('counts links per address and kind, without the address itself', async () => {
-        await mayGetLink(EmailLink.SignIn, EMAIL);
-        await mayGetLink(EmailLink.PasswordReset, EMAIL.toLowerCase());
-        const asked = state.isWithinRateLimit.mock.calls.map(
-            ([request]) => request,
-        );
-        expect(asked).toMatchObject([
-            { bucket: 'auth-mail-sign-in', windowMs: 5 * 60_000 },
-            { bucket: 'auth-mail-sign-in-month', max: MOST_LINKS_A_MONTH },
-            { bucket: 'auth-mail-password-reset', windowMs: 60 * 60_000 },
-            { bucket: 'auth-mail-password-reset-month' },
+    it('takes the spare kind when a visitor asked often or no room is left', async () => {
+        const keep = () => keepLinkMail(EmailLink.SignIn, EMAIL, REQUEST, linkOf);
+        await keep();
+        state.isWithin.mockResolvedValueOnce(false);
+        await keep();
+        state.fullMailKinds.mockResolvedValue([EmailKind.NewcomerMagicLink]);
+        await keep();
+        expect(keptKinds()).toEqual([
+            EmailKind.NewcomerMagicLink,
+            EmailKind.SpareLoginLink,
+            EmailKind.SpareLoginLink,
         ]);
-        expect(new Set(asked.map(({ key }) => key)).size).toBe(1);
-        expect(asked[0]?.key).not.toContain('@');
     });
 
-    it('takes no link of the month while the last one still works', async () => {
-        state.isWithinRateLimit.mockResolvedValueOnce(false);
-        await expect(mayGetLink(EmailLink.SignIn, EMAIL)).resolves.toBe(false);
-        expect(state.isWithinRateLimit).toHaveBeenCalledOnce();
+    it('keeps its part for the first mails of a month to one account', async () => {
+        await keepOwnMail(EmailKind.AccountDeletion, EMAIL, linkOf);
+        state.isWithin.mockResolvedValueOnce(false);
+        await keepOwnMail(EmailKind.AccountDeletion, EMAIL, linkOf);
+        expect(keptKinds()).toEqual([
+            EmailKind.AccountDeletion,
+            EmailKind.SpareLink,
+        ]);
     });
 
-    it('leaves a part for others when one address is asked for all the time', () => {
-        const { budget, kinds } = MAIL_RULES;
-        for (const kind of [
-            EmailKind.MagicLink,
-            EmailKind.PasswordReset,
-        ] as const) {
-            const { mostADay, mostToOneAnHour, share } = kinds[kind];
-            expect(MOST_LINKS_A_MONTH).toBeLessThan(share * budget.mostAMonth);
-            expect(MOST_LINKS_A_MONTH).toBeLessThan(mostADay);
-            expect(MOST_LINKS_A_MONTH).toBeLessThan(mostToOneAnHour);
-        }
-    });
-
-    it('is forgotten with the person', async () => {
+    it('is forgotten with the person, and so is the notice about the person', async () => {
         const body = (to: string) =>
             JSON.stringify({ subject: '', text: '', to: [to] });
         const queries = answerWith(({ text }) =>
@@ -147,8 +133,16 @@ describe('mail about an account', () => {
                 : [],
         );
         await forgetMailTo({ email: 'gone@x.test', id: 'user-7' });
-        expect(queries.at(-1)?.text).toContain('delete from "mail_outbox"');
-        expect(queries.at(-1)?.params).toEqual(['theirs']);
+        const removed = queries.filter(({ text }) =>
+            text.startsWith('delete from "mail_outbox"'),
+        );
+        expect(removed.map(({ params }) => params)).toEqual([
+            [signUpNoticeId('user-7')],
+            ['theirs'],
+        ]);
+        expect(signUpNoticeId('user-7')).toMatch(
+            /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/u,
+        );
     });
 
     it('never lets a removal fail', async () => {
@@ -160,25 +154,5 @@ describe('mail about an account', () => {
         expect(JSON.stringify(state.captureError.mock.calls)).not.toContain(
             'gone@x.test',
         );
-    });
-});
-
-describe('an address that got enough links', () => {
-    it('gets no new one, so the last one keeps working', async () => {
-        const send = vi.fn<() => Promise<void>>().mockResolvedValue();
-        const refuse = () => Promise.resolve(null);
-        await authMagicLinkOptions(refuse, send).sendMagicLink(
-            { email: EMAIL, token: 'abc', url: LINK },
-            undefined,
-        );
-        await authEmailVerificationOptions(refuse, send).sendVerificationEmail(
-            {
-                token: 'abc',
-                url: LINK,
-                user: { createdAt: new Date(), email: EMAIL } as never,
-            },
-            undefined,
-        );
-        expect(send).not.toHaveBeenCalled();
     });
 });

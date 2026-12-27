@@ -25,9 +25,7 @@ export class MagicLinkEmail extends EmailMessage {
         to: string,
         private readonly url: string,
         private readonly code: string,
-        readonly kind:
-            | EmailKind.MagicLink
-            | EmailKind.NewcomerMagicLink = EmailKind.MagicLink,
+        readonly kind: EmailKind = EmailKind.MagicLink,
     ) {
         super();
         this.subject = text.t('magicLink.subject', { site: SITE_NAME });

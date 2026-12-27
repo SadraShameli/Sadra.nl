@@ -22,22 +22,31 @@ export async function scheduleFanOut(
     factory: EmailFactory,
     tag: string,
 ): Promise<void> {
-    try {
-        await transaction.transaction((savepoint) =>
-            fanOutEvent(savepoint, eventType, factory),
+    const attempt = async <Result>(
+        work: (savepoint: Transaction) => Promise<Result>,
+        userId?: string,
+    ): Promise<null | Result> => {
+        try {
+            return await transaction.transaction(work);
+        } catch (error: unknown) {
+            captureError(error, { fields: { eventType, userId }, tag });
+            return null;
+        }
+    };
+    const subscribers = await attempt((savepoint) =>
+        subscribersOf(savepoint, eventType),
+    );
+    for (const { email, userId } of subscribers ?? []) {
+        await attempt(
+            (savepoint) => keepMail(savepoint, factory(SUBSCRIBER_TEXT, email)),
+            userId,
         );
-    } catch (error: unknown) {
-        captureError(error, { fields: { eventType }, tag });
     }
 }
 
-async function fanOutEvent(
-    transaction: Transaction,
-    eventType: EventType,
-    factory: EmailFactory,
-): Promise<void> {
-    const subscribers = await transaction
-        .select({ email: user.email })
+function subscribersOf(transaction: Transaction, eventType: EventType) {
+    return transaction
+        .select({ email: user.email, userId: user.id })
         .from(notificationPreference)
         .innerJoin(user, eq(user.id, notificationPreference.userId))
         .where(
@@ -46,7 +55,4 @@ async function fanOutEvent(
                 eq(notificationPreference.enabled, true),
             ),
         );
-    for (const { email } of subscribers) {
-        await keepMail(transaction, factory(SUBSCRIBER_TEXT, email));
-    }
 }

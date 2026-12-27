@@ -71,7 +71,7 @@ describe('the language of account mail', () => {
 
         expect(mail.subject).toMatch(/^Inloggen bij /u);
         expect(html).toContain('lang="nl"');
-        expect(html).toContain('Deze link verloopt over 5 minuten.');
+        expect(html).toContain('Deze link verloopt 5 minuten na de aanvraag.');
         expect(html).toContain('Dan kun je deze e-mail gerust negeren.');
     });
 });

@@ -29,4 +29,6 @@ export async function register(): Promise<void> {
     void checkImageLibrary();
     const { startMail } = await import('~/server/email/mail');
     startMail();
+    const { startHousekeeping } = await import('~/server/housekeeping');
+    startHousekeeping();
 }

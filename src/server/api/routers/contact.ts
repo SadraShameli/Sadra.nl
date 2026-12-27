@@ -1,11 +1,12 @@
 import { TRPCError } from '@trpc/server';
 import { getIP } from 'better-auth/api';
 import { milliseconds } from 'date-fns';
-import { createHash } from 'node:crypto';
 
 import { authIpAddressOptions } from '~/lib/auth/rateLimitOptions';
 import { ROOT_EMAIL } from '~/lib/auth/roles';
-import { ContactFormEmail, keepMail } from '~/lib/email';
+import { hashOf } from '~/lib/crypto/hashOf';
+import { ContactFormEmail, fullMailKinds, keepMail } from '~/lib/email';
+import { EmailKind } from '~/lib/email/EmailKind';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { captureError } from '~/lib/observability/logger';
 import { isWithinRateLimit } from '~/lib/observability/rate-limit';
@@ -17,12 +18,12 @@ const MESSAGES_PER_EMAIL = 3;
 const VISITOR_LIMITS = [
     { bucket: 'contact:ip', max: 5, windowMs: HOUR_MS },
     { bucket: 'contact:ip-day', max: 8, windowMs: milliseconds({ days: 1 }) },
-    {
-        bucket: 'contact:ip-month',
-        max: 20,
-        windowMs: milliseconds({ days: 31 }),
-    },
 ] as const;
+const FIRST_MESSAGES = {
+    bucket: 'contact:ip-month',
+    max: 10,
+    windowMs: milliseconds({ days: 31 }),
+};
 
 export const contactRouter = createTRPCRouter({
     send: publicProcedure
@@ -35,19 +36,22 @@ export const contactRouter = createTRPCRouter({
                     advanced: { ipAddress: authIpAddressOptions },
                 }) ?? 'unknown';
             try {
-                const isReceived =
-                    (await isWithinContactLimits(ip, input.email)) &&
-                    (await keepMail(
-                        ctx.db,
-                        new ContactFormEmail(
-                            ROOT_EMAIL,
-                            input.name,
-                            input.email,
-                            ip,
-                            input.message,
-                        ),
-                    ));
-                if (isReceived) return { ok: true };
+                const visitor = hashOf(ip);
+                if (await isWithinContactLimits(visitor, input.email)) {
+                    const message = new ContactFormEmail(
+                        ROOT_EMAIL,
+                        input.name,
+                        input.email,
+                        ip,
+                        input.message,
+                        await contactKind(visitor),
+                    );
+                    const full = await fullMailKinds(ctx.db);
+                    if (full.includes(message.kind)) {
+                        throw new Error('There is no room for a message.');
+                    }
+                    if (await keepMail(ctx.db, message)) return { ok: true };
+                }
             } catch (error) {
                 captureError(error, { tag: 'contact.send' });
                 throw new TRPCError({
@@ -63,16 +67,22 @@ export const contactRouter = createTRPCRouter({
         }),
 });
 
+async function contactKind(visitor: string): Promise<EmailKind> {
+    return (await isWithinRateLimit({ ...FIRST_MESSAGES, key: visitor }))
+        ? EmailKind.ContactForm
+        : EmailKind.SpareContact;
+}
+
 async function isWithinContactLimits(
-    ip: string,
+    visitor: string,
     email: string,
 ): Promise<boolean> {
     for (const limit of VISITOR_LIMITS) {
-        if (!(await isWithinRateLimit({ ...limit, key: ip }))) return false;
+        if (!(await isWithinRateLimit({ ...limit, key: visitor }))) return false;
     }
     return isWithinRateLimit({
         bucket: 'contact:email',
-        key: createHash('sha256').update(email.toLowerCase()).digest('hex'),
+        key: hashOf(email.toLowerCase()),
         max: MESSAGES_PER_EMAIL,
         windowMs: HOUR_MS,
     });

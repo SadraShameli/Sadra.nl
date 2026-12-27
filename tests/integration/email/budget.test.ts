@@ -34,7 +34,7 @@ const RULES = {
 type Kind = keyof typeof RULES.kinds;
 
 
-describe.skipIf(!hasMailDatabase)('the budget for mail', () => {
+describe.skipIf(!hasMailDatabase)('the budget for mail (needs SITE_ROLE_DATABASE_URL)', () => {
     let database: MailDatabase;
     let desk: MailDesk;
 

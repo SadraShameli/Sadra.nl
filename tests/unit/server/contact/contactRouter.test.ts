@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { EmailMessage } from '~/lib/email/message';
 
+import { hashOf } from '~/lib/crypto/hashOf';
+import { EmailKind } from '~/lib/email/EmailKind';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { contactRouter } from '~/server/api/routers/contact';
 import { createCallerFactory } from '~/server/api/trpc';
@@ -15,6 +17,7 @@ interface RateLimitRequest {
 
 const mocks = vi.hoisted(() => ({
     captureError: vi.fn(),
+    fullMailKinds: vi.fn<() => Promise<readonly string[]>>(),
     isWithinRateLimit: vi.fn<(request: RateLimitRequest) => Promise<boolean>>(),
     keepMail:
         vi.fn<(db: unknown, message: EmailMessage) => Promise<boolean>>(),
@@ -27,6 +30,7 @@ vi.mock('~/lib/auth/server', () => ({
 }));
 vi.mock('~/lib/email', async () => ({
     ...(await import('~/lib/email/messages/contact-form')),
+    fullMailKinds: mocks.fullMailKinds,
     keepMail: mocks.keepMail,
 }));
 vi.mock('~/lib/observability/logger', () => ({
@@ -69,6 +73,7 @@ function send(
 beforeEach(() => {
     vi.resetAllMocks();
     mocks.isWithinRateLimit.mockResolvedValue(true);
+    mocks.fullMailKinds.mockResolvedValue([]);
     mocks.keepMail.mockResolvedValue(true);
 });
 
@@ -100,7 +105,7 @@ describe('contact.send', () => {
                 'x-real-ip': CLIENT_IP,
             },
         );
-        expect(limitedKeys()['contact:ip']).toBe(CLIENT_IP);
+        expect(limitedKeys()['contact:ip']).toBe(hashOf(CLIENT_IP));
     });
 
     it('never stores a forwarded header that is not an address', async () => {
@@ -140,7 +145,7 @@ describe('contact.send', () => {
         expect(mocks.keepMail).not.toHaveBeenCalled();
     });
 
-    it.each(['contact:ip', 'contact:ip-day', 'contact:ip-month'])(
+    it.each(['contact:ip', 'contact:ip-day'])(
         'stops one visitor by the limit %s',
         async (full) => {
             mocks.isWithinRateLimit.mockImplementation(({ bucket }) =>
@@ -152,6 +157,31 @@ describe('contact.send', () => {
             expect(mocks.keepMail).not.toHaveBeenCalled();
         },
     );
+
+    it('never stores the address of a visitor as it is', async () => {
+        await send();
+        expect(JSON.stringify(limitedKeys())).not.toContain(CLIENT_IP);
+    });
+
+    it('takes the kept part of a month only for the first messages', async () => {
+        mocks.isWithinRateLimit.mockImplementation(({ bucket }) =>
+            Promise.resolve(bucket !== 'contact:ip-month'),
+        );
+        await expect(send()).resolves.toEqual({ ok: true });
+        expect(mocks.keepMail.mock.calls[0]?.[1].kind).toBe(
+            EmailKind.SpareContact,
+        );
+    });
+
+    it('says that a message cannot be sent when the month is used up', async () => {
+        mocks.fullMailKinds.mockResolvedValue([EmailKind.ContactForm]);
+        await expect(send()).rejects.toMatchObject({
+            code: 'INTERNAL_SERVER_ERROR',
+            message: errorText('contact.sendFailed'),
+        });
+        expect(mocks.keepMail).not.toHaveBeenCalled();
+        expect(mocks.captureError).toHaveBeenCalledOnce();
+    });
 
     it('never says received when the mail was not kept', async () => {
         mocks.keepMail.mockResolvedValue(false);

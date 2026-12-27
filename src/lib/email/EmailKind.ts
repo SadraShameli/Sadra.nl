@@ -13,4 +13,7 @@ export enum EmailKind {
     ReadingCreated = 'reading-created',
     RecordingCreated = 'recording-created',
     SignUpNotification = 'sign-up-notification',
+    SpareContact = 'spare-contact',
+    SpareLink = 'spare-link',
+    SpareLoginLink = 'spare-login-link',
 }

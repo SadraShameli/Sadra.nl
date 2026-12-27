@@ -1,6 +1,6 @@
 export const emailMessages = {
     accountDeletion: {
-        body: 'Click the button below to permanently delete your account and all of its data. Open it in the browser where you are logged in. This link expires in {lifetime}.',
+        body: 'Click the button below to permanently delete your account and all of its data. Open it in the browser where you are logged in. This link expires {lifetime} after the request.',
         button: 'Delete my account',
         ignore: 'If you didn’t ask for this, ignore this email and change your password. Your account stays as it is.',
         subject: 'Confirm deleting your {site} account',
@@ -14,7 +14,7 @@ export const emailMessages = {
         title: 'New device registered',
     },
     emailChange: {
-        body: 'Someone logged in to your account asked to change its email address to {newEmail}. Click the button below to approve it; after that a verification link goes to the new address. This link expires in {lifetime}.',
+        body: 'Someone logged in to your account asked to change its email address to {newEmail}. Click the button below to approve it; after that a verification link goes to the new address. This link expires {lifetime} after the request.',
         button: 'Approve change',
         ignore: 'If this wasn’t you, don’t click the link and change your password right away.',
         preview: 'Approve the email change on your {site} account',
@@ -27,7 +27,7 @@ export const emailMessages = {
     },
     layout: {
         codeExpiry:
-            'The code expires in {lifetime} and works once. Never share it with anyone.',
+            'The code expires {lifetime} after the request and works once. Never share it with anyone.',
         ignore: 'If you didn’t request this, you can safely ignore this email.',
         manageNotifications: 'Manage notifications',
     },
@@ -47,14 +47,14 @@ export const emailMessages = {
         title: 'Loudness threshold exceeded',
     },
     magicLink: {
-        body: 'Click the button below to log in. This link expires in {lifetime}.',
+        body: 'Click the button below to log in. This link expires {lifetime} after the request.',
         button: 'Log in',
         codePrompt: 'Or enter this code to log in:',
         preview: 'Your login link for {site}',
         subject: 'Log in to {site}',
     },
     passwordReset: {
-        body: 'Click the button below to reset your password. This link expires in {lifetime}.',
+        body: 'Click the button below to reset your password. This link expires {lifetime} after the request.',
         button: 'Reset password',
         preview: 'Reset your password on {site}',
         subject: 'Reset your password',
@@ -71,13 +71,13 @@ export const emailMessages = {
         subject: 'New recording',
     },
     verification: {
-        body: 'Click the button below to verify your email address. This link expires in {lifetime}.',
+        body: 'Click the button below to verify your email address. This link expires {lifetime} after the request.',
         button: 'Verify email',
         codePrompt: 'Or enter this code to verify your email address:',
         notMe: 'Wasn’t you? Don’t use the link or the code: whoever created the account could then log in with your address. You can ignore this email. To use the account yourself, <link>ask for a login link</link> instead, which removes their access.',
         preview: 'Verify your email address for {site}',
         signUpBody:
-            'If that was you, click the button below to verify your email address. This link expires in {lifetime}.',
+            'If that was you, click the button below to verify your email address. This link expires {lifetime} after the request.',
         signUpNotice:
             'An account for {email} was created on {site} on {time} UTC.',
         subject: 'Verify your email',

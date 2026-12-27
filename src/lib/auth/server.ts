@@ -17,9 +17,10 @@ import { authCookies } from '~/lib/auth/authCookies';
 import { authLogger, logApiError } from '~/lib/auth/authLogger';
 import {
     forgetMailTo,
-    isVerifiedAddress,
     keepAuthMail,
-    mayGetLink,
+    keepLinkMail,
+    keepOwnMail,
+    mayMailNewAddress,
 } from '~/lib/auth/authMail';
 import { authBackgroundTasks } from '~/lib/auth/backgroundTasks';
 import { authBaseUrl } from '~/lib/auth/baseUrl';
@@ -32,15 +33,16 @@ import {
     authEmailVerificationOptions,
     authMagicLinkOptions,
 } from '~/lib/auth/emailLinkOptions';
+import { rememberBrowser } from '~/lib/auth/knownBrowser';
 import { linkErrorRedirect } from '~/lib/auth/linkErrorRedirect';
-import { type CodeEmailLink, issueMailProof } from '~/lib/auth/mailProofs';
+import { type CodeEmailLink, withMailProof } from '~/lib/auth/mailProofs';
+import { mailRequestLimit } from '~/lib/auth/mailRequestLimit';
 import { mailText } from '~/lib/auth/mailText';
 import { PAGE_OWNER_HEADER, sessionForPage } from '~/lib/auth/pageOwner';
 import { adminPluginOptions } from '~/lib/auth/permissions';
 import {
     authIpAddressOptions,
     authRateLimitOptions,
-    mailRequestLimit,
     sessionRateLimit,
 } from '~/lib/auth/rateLimitOptions';
 import { enforceRoleHierarchy } from '~/lib/auth/RoleHierarchy';
@@ -51,6 +53,7 @@ import {
     AccountDeletionEmail,
     EmailChangeConfirmationEmail,
     EmailVerificationEmail,
+    fullMailKinds,
     MagicLinkEmail,
     PasswordResetEmail,
     SignUpNotificationEmail,
@@ -58,6 +61,7 @@ import {
 import { EmailKind } from '~/lib/email/EmailKind';
 import { captureError } from '~/lib/observability/logger';
 import { isWithinRateLimit } from '~/lib/observability/rate-limit';
+import { secondsUntilReset } from '~/lib/observability/requestCounts';
 import { asNobody, nameMember } from '~/lib/observability/serverReports';
 import { routes } from '~/lib/site/routes';
 import { getPublicSiteOrigin } from '~/lib/site/url';
@@ -108,6 +112,7 @@ export const auth = betterAuth({
                                 await keepAuthMail(
                                     new SignUpNotificationEmail(
                                         ROOT_EMAIL,
+                                        createdUser.id,
                                         createdUser.email,
                                         createdUser.name,
                                     ),
@@ -128,65 +133,63 @@ export const auth = betterAuth({
     },
     disabledPaths: emailCode.disabledPaths,
     emailAndPassword: authEmailAndPasswordOptions(async (to, url, request) => {
-        if (!(await mayGetLink(EmailLink.PasswordReset, to))) return;
-        const isVerified = await isVerifiedAddress(to);
-        await keepAuthMail(
-            new PasswordResetEmail(
-                mailText(request),
-                to,
-                url,
-                isVerified
-                    ? EmailKind.PasswordReset
-                    : EmailKind.NewcomerPasswordReset,
-            ),
+        await keepLinkMail(
+            EmailLink.PasswordReset,
+            to,
+            request,
+            (kind) => new PasswordResetEmail(mailText(request), to, url, kind),
         );
     }),
     emailVerification: authEmailVerificationOptions(
-        issueEmailCode,
-        async (to, url, signUp, request) => {
-            await keepAuthMail(
+        proveInBackground,
+        (to, url, signUp, request) => {
+            const write = (kind: EmailKind) =>
                 new EmailVerificationEmail(
                     mailText(request, url),
                     to,
                     url,
                     signUp,
-                ),
-            );
+                    kind,
+                );
+            return signUp === null
+                ? keepOwnMail(EmailKind.EmailChange, to, write)
+                : keepLinkMail(EmailLink.Verification, to, request, write);
         },
+        mayMailNewAddress,
     ),
     hooks: { after: retireReplacedSession, before: enforceRoleHierarchy },
     logger: authLogger,
     onAPIError: { errorURL: routes.auth.error, onError: logApiError },
     plugins: [
         magicLink(
-            authMagicLinkOptions(issueEmailCode, (to, url, code, request) => {
-                after(async () => {
-                    try {
-                        const isVerified = await isVerifiedAddress(to);
-                        await keepAuthMail(
-                            new MagicLinkEmail(
-                                mailText(request),
-                                to,
-                                url,
-                                code,
-                                isVerified
-                                    ? EmailKind.MagicLink
-                                    : EmailKind.NewcomerMagicLink,
-                            ),
-                        );
-                    } catch (error: unknown) {
-                        captureError(error, { tag: 'auth.magicLink' });
-                    }
-                });
-                return Promise.resolve();
-            }),
+            authMagicLinkOptions(proveInBackground, (to, url, code, request) =>
+                keepLinkMail(
+                    EmailLink.SignIn,
+                    to,
+                    request,
+                    (kind) =>
+                        new MagicLinkEmail(
+                            mailText(request),
+                            to,
+                            url,
+                            code,
+                            kind,
+                        ),
+                ),
+            ),
         ),
         emailCode.plugin,
         emailCode.guard,
         linkErrorRedirect(),
         admin(adminPluginOptions),
         sessionRateLimit(isWithinRateLimit),
-        mailRequestLimit(isWithinRateLimit, () => mailSettings() !== null),
+        mailRequestLimit({
+            canSend: () => mailSettings() !== null,
+            consume: isWithinRateLimit,
+            fullKinds: () => fullMailKinds(db),
+            secondsUntilReset,
+        }),
+        rememberBrowser(environment.AUTH_SECRET),
         authCookies(),
     ],
     rateLimit: authRateLimitOptions(environment.NODE_ENV === 'production'),
@@ -215,18 +218,25 @@ export const auth = betterAuth({
     trustedOrigins: [getPublicSiteOrigin()],
     user: authUserOptions({
         confirmAccountDeletion: async (to, url, request) => {
-            await keepAuthMail(
-                new AccountDeletionEmail(mailText(request), to, url),
+            await keepOwnMail(
+                EmailKind.AccountDeletion,
+                to,
+                (kind) =>
+                    new AccountDeletionEmail(mailText(request), to, url, kind),
             );
         },
         confirmEmailChange: async (to, newEmail, url, request) => {
-            await keepAuthMail(
-                new EmailChangeConfirmationEmail(
-                    mailText(request),
-                    to,
-                    newEmail,
-                    url,
-                ),
+            await keepOwnMail(
+                EmailKind.EmailChange,
+                to,
+                (kind) =>
+                    new EmailChangeConfirmationEmail(
+                        mailText(request),
+                        to,
+                        newEmail,
+                        url,
+                        kind,
+                    ),
             );
         },
     }),
@@ -234,14 +244,20 @@ export const auth = betterAuth({
 
 export type Session = typeof auth.$Infer.Session;
 
-async function issueEmailCode(
+function proveInBackground(
     link: CodeEmailLink,
     email: string,
     token: string,
-): Promise<null | string> {
-    return (await mayGetLink(link, email))
-        ? issueMailProof(auth, link, email, token)
-        : null;
+    keep: (code: string) => Promise<boolean>,
+): Promise<void> {
+    after(async () => {
+        try {
+            await withMailProof(auth, link, email, token, keep);
+        } catch (error: unknown) {
+            captureError(error, { tag: 'auth.mail' });
+        }
+    });
+    return Promise.resolve();
 }
 
 export const getServerSession = cache(async () => {

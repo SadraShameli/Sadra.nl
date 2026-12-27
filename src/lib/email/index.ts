@@ -1,3 +1,4 @@
+export { fullMailKinds } from './fullMailKinds';
 export { keepMail } from './keepMail';
 export type { EmailMessage } from './message';
 export { AccountDeletionEmail } from './messages/account-deletion';
@@ -11,4 +12,7 @@ export { MagicLinkEmail } from './messages/magic-link';
 export { PasswordResetEmail } from './messages/password-reset';
 export { ReadingCreatedEmail } from './messages/reading-created';
 export { RecordingCreatedEmail } from './messages/recording-created';
-export { SignUpNotificationEmail } from './messages/signup-notification';
+export {
+    SignUpNotificationEmail,
+    signUpNoticeId,
+} from './messages/signup-notification';

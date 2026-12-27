@@ -13,7 +13,6 @@ import { MailButton } from '~/server/email/mail-button';
 import { DANGER_BUTTON } from '~/server/email/theme';
 
 export class AccountDeletionEmail extends EmailMessage {
-    readonly kind = EmailKind.AccountDeletion;
     readonly subject: string;
     readonly to: string;
 
@@ -21,6 +20,7 @@ export class AccountDeletionEmail extends EmailMessage {
         private readonly text: TextContext<'email'>,
         to: string,
         private readonly url: string,
+        readonly kind: EmailKind = EmailKind.AccountDeletion,
     ) {
         super();
         this.subject = text.t('accountDeletion.subject', { site: SITE_NAME });

@@ -11,61 +11,60 @@ export interface SignUpProof {
     readonly code: string;
 }
 
-type EmailCodeIssuer = (
+type ProofKeeper = (
     link: CodeEmailLink,
     email: string,
     token: string,
-) => Promise<null | string>;
+    keep: (code: string) => Promise<boolean>,
+) => Promise<void>;
 
 type SignInEmailSender = (
     to: string,
     url: string,
     code: string,
     request: Request | undefined,
-) => Promise<void>;
+) => Promise<boolean>;
 
 type VerificationEmailSender = (
     to: string,
     url: string,
     signUp: null | SignUpProof,
     request: Request | undefined,
-) => Promise<void>;
+) => Promise<boolean>;
 
 export function authEmailVerificationOptions(
-    issueCode: EmailCodeIssuer,
+    withProof: ProofKeeper,
     send: VerificationEmailSender,
+    mayMailNewAddress: (address: string) => Promise<boolean>,
 ) {
     return {
         autoSignInAfterVerification: true,
         expiresIn: EMAIL_LINK_LIFETIME_SECONDS[EmailLink.Verification],
         sendOnSignUp: true,
         sendVerificationEmail: async ({ token, url, user }, request) => {
+            const { createdAt: at, email } = user;
             if (isEmailChangeToken(token)) {
-                await send(user.email, url, null, request);
+                if (await mayMailNewAddress(email)) {
+                    await send(email, url, null, request);
+                }
                 return;
             }
-            const code = await issueCode(
-                EmailLink.Verification,
-                user.email,
-                token,
+            await withProof(EmailLink.Verification, email, token, (code) =>
+                send(email, url, { at, code }, request),
             );
-            if (code === null) return;
-            const signUp = { at: user.createdAt, code };
-            await send(user.email, url, signUp, request);
         },
     } satisfies BetterAuthOptions['emailVerification'];
 }
 
 export function authMagicLinkOptions(
-    issueCode: EmailCodeIssuer,
+    withProof: ProofKeeper,
     send: SignInEmailSender,
 ) {
     return {
         expiresIn: EMAIL_LINK_LIFETIME_SECONDS[EmailLink.SignIn],
-        sendMagicLink: async ({ email, token, url }, context) => {
-            const code = await issueCode(EmailLink.SignIn, email, token);
-            if (code === null) return;
-            await send(email, url, code, context?.request);
-        },
+        sendMagicLink: ({ email, token, url }, context) =>
+            withProof(EmailLink.SignIn, email, token, (code) =>
+                send(email, url, code, context?.request),
+            ),
     } satisfies Parameters<typeof magicLink>[0];
 }

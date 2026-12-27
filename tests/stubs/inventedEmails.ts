@@ -64,6 +64,7 @@ export const INVENTED_EMAILS = {
     }),
     signUp: new SignUpNotificationEmail(
         TO,
+        'invented-user',
         'nina@example.org',
         'Nina de Vries',
     ),

@@ -29,8 +29,10 @@ const LINK_EMAILS = [
     new AccountDeletionEmail(TEXT, TO, URL),
     new EmailChangeConfirmationEmail(TEXT, TO, 'new@b.test', URL),
     new EmailVerificationEmail(TEXT, TO, URL, SIGN_UP),
+    new EmailVerificationEmail(TEXT, TO, URL, SIGN_UP, EmailKind.SpareLink),
     new MagicLinkEmail(TEXT, TO, URL, CODE),
     new MagicLinkEmail(TEXT, TO, URL, CODE, EmailKind.NewcomerMagicLink),
+    new MagicLinkEmail(TEXT, TO, URL, CODE, EmailKind.SpareLoginLink),
     new PasswordResetEmail(TEXT, TO, URL),
     new PasswordResetEmail(TEXT, TO, URL, EmailKind.NewcomerPasswordReset),
 ];
@@ -38,6 +40,14 @@ const LINK_EMAILS = [
 const EMAILS = [
     ...LINK_EMAILS,
     new ContactFormEmail(TO, 'Ann', 'ann@b.test', '127.0.0.1', 'Hello'),
+    new ContactFormEmail(
+        TO,
+        'Ann',
+        'ann@b.test',
+        '127.0.0.1',
+        'Hello',
+        EmailKind.SpareContact,
+    ),
     new DeviceCreatedEmail(TEXT, TO, { deviceId: 1, deviceName: 'Hall' }),
     new LocationCreatedEmail(TEXT, TO, { locationId: 1, locationName: 'Home' }),
     new LoudnessAlertEmail(TEXT, TO, { threshold: 70, value: 82 }),
@@ -48,7 +58,7 @@ const EMAILS = [
         durationSeconds: 4,
         fileName: 'a.wav',
     }),
-    new SignUpNotificationEmail(TO, 'ann@b.test', 'Ann'),
+    new SignUpNotificationEmail(TO, 'user-7', 'ann@b.test', 'Ann'),
 ];
 
 const ARABIC_NAME = 'سارة';

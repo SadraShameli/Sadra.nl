@@ -29,7 +29,7 @@ import {
 const REPOSITORY = process.cwd();
 const PROGRAM = path.join(REPOSITORY, 'tests', 'stubs', 'send-mail.ts');
 
-describe.skipIf(!hasMailDatabase)('two programs that send', () => {
+describe.skipIf(!hasMailDatabase)('two programs that send (needs SITE_ROLE_DATABASE_URL)', () => {
     let database: MailDatabase;
     let desk: MailDesk;
 

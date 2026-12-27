@@ -9,12 +9,10 @@ import { EmailKind } from '~/lib/email/EmailKind';
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
 
-const LOGIN_LINK = {
-    mostToOneAnHour: 30,
-    usefulForMs: lifetimeOf(EmailLink.SignIn),
-};
-const PASSWORD_LINK = {
-    mostToOneAnHour: 30,
+const LINK = { mostADay: 100, mostToOneAnHour: 25 };
+const LOGIN_LINK = { ...LINK, usefulForMs: lifetimeOf(EmailLink.SignIn) };
+const ACCOUNT_LINK = {
+    ...LINK,
     usefulForMs: lifetimeOf(EmailLink.PasswordReset),
 };
 const NOTICE = {
@@ -27,32 +25,15 @@ const NOTICE = {
 export const MAIL_RULES = {
     budget: { mostADay: 20, mostAMonth: 200 },
     kinds: {
-        [EmailKind.MagicLink]: { ...LOGIN_LINK, mostADay: 40, share: 0.2 },
-        [EmailKind.PasswordReset]: {
-            ...PASSWORD_LINK,
-            mostADay: 30,
-            share: 0.15,
-        },
-        [EmailKind.EmailChange]: {
-            mostADay: 20,
-            mostToOneAnHour: 12,
-            share: 0.05,
-            usefulForMs: lifetimeOf(EmailLink.EmailChange),
-        },
-        [EmailKind.AccountDeletion]: {
-            mostADay: 20,
-            mostToOneAnHour: 12,
-            share: 0.05,
-            usefulForMs: lifetimeOf(EmailLink.AccountDeletion),
-        },
-        [EmailKind.EmailVerification]: {
-            mostADay: 20,
-            mostToOneAnHour: 30,
-            share: 0.1,
-            usefulForMs: lifetimeOf(EmailLink.Verification),
-        },
-        [EmailKind.NewcomerMagicLink]: { ...LOGIN_LINK, mostADay: 15 },
-        [EmailKind.NewcomerPasswordReset]: { ...PASSWORD_LINK, mostADay: 10 },
+        [EmailKind.MagicLink]: { ...LOGIN_LINK, share: 0.2 },
+        [EmailKind.PasswordReset]: { ...ACCOUNT_LINK, share: 0.1 },
+        [EmailKind.EmailChange]: { ...ACCOUNT_LINK, share: 0.05 },
+        [EmailKind.AccountDeletion]: { ...ACCOUNT_LINK, share: 0.05 },
+        [EmailKind.EmailVerification]: { ...ACCOUNT_LINK, share: 0.1 },
+        [EmailKind.NewcomerMagicLink]: { ...LOGIN_LINK, share: 0.1 },
+        [EmailKind.NewcomerPasswordReset]: { ...ACCOUNT_LINK, share: 0.05 },
+        [EmailKind.SpareLoginLink]: { ...LOGIN_LINK, share: 0.05 },
+        [EmailKind.SpareLink]: ACCOUNT_LINK,
         [EmailKind.LoudnessAlert]: {
             mostADay: 10,
             mostToOneAnHour: 3,
@@ -60,21 +41,22 @@ export const MAIL_RULES = {
             usefulForMs: DAY_MS,
         },
         [EmailKind.ContactForm]: {
-            mostADay: 20,
-            mostToOneAnHour: 20,
+            mostADay: 50,
+            mostToOneAnHour: 50,
             share: 0.15,
         },
+        [EmailKind.SpareContact]: { mostADay: 20, mostToOneAnHour: 20 },
         [EmailKind.SignUpNotification]: {
             canWait: true,
-            mostADay: 20,
-            mostToOneAnHour: 20,
+            mostADay: 50,
+            mostToOneAnHour: 50,
         },
         [EmailKind.RecordingCreated]: NOTICE,
         [EmailKind.DeviceCreated]: NOTICE,
         [EmailKind.LocationCreated]: NOTICE,
         [EmailKind.ReadingCreated]: NOTICE,
     },
-    mostADay: 300,
+    mostADay: 1200,
 } as const satisfies MailRules<EmailKind>;
 
 function lifetimeOf(link: EmailLink): number {

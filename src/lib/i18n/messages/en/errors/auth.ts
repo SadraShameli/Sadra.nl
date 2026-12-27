@@ -14,6 +14,8 @@ export const authErrorMessages = {
             'The email address or the password is not right.',
         INVALID_PASSWORD: 'This password is not right.',
         INVALID_TOKEN: 'This link no longer works. Ask for a new one.',
+        MAIL_UNAVAILABLE:
+            'This site cannot send this email right now. Try again later. To log in you can also use your password, Google or GitHub.',
         PASSWORD_TOO_LONG: 'This password is too long. Use a shorter one.',
         PASSWORD_TOO_SHORT: 'This password is too short. Use a longer one.',
         ROOT_USER_PROTECTED:
@@ -24,6 +26,8 @@ export const authErrorMessages = {
         SESSION_NOT_FRESH: 'You logged in too long ago. Log in again.',
         TOKEN_EXPIRED: 'This link has expired. Ask for a new one.',
         TOO_MANY_CODES: 'Too many codes tried. Use the link in the email.',
+        TOO_MANY_MAILS:
+            'Too many emails were requested. Try again tomorrow. To log in you can also use your password, Google or GitHub.',
         USER_ALREADY_EXISTS:
             'There is already an account with this email address.',
         USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL:

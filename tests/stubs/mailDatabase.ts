@@ -12,6 +12,12 @@ export type MailDatabase = Awaited<ReturnType<typeof startMailDatabase>>;
 
 export const hasMailDatabase = OWNER_URL !== '';
 
+if (!hasMailDatabase) {
+    process.stderr.write(
+        'SKIPPED: the tests of kept mail need SITE_ROLE_DATABASE_URL, a local server.\n',
+    );
+}
+
 export async function startMailDatabase() {
     if (!isLocalDatabase(OWNER_URL)) {
         throw new Error('SITE_ROLE_DATABASE_URL is not local');

@@ -19,9 +19,7 @@ export class PasswordResetEmail extends EmailMessage {
         private readonly text: TextContext<'email'>,
         to: string,
         private readonly url: string,
-        readonly kind:
-            | EmailKind.NewcomerPasswordReset
-            | EmailKind.PasswordReset = EmailKind.PasswordReset,
+        readonly kind: EmailKind = EmailKind.PasswordReset,
     ) {
         super();
         this.subject = text.t('passwordReset.subject');

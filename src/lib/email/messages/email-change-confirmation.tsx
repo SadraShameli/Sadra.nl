@@ -12,7 +12,6 @@ import { SITE_NAME } from '~/lib/site/siteName';
 import { MailButton } from '~/server/email/mail-button';
 
 export class EmailChangeConfirmationEmail extends EmailMessage {
-    readonly kind = EmailKind.EmailChange;
     readonly subject: string;
     readonly to: string;
 
@@ -21,6 +20,7 @@ export class EmailChangeConfirmationEmail extends EmailMessage {
         to: string,
         private readonly newEmail: string,
         private readonly url: string,
+        readonly kind: EmailKind = EmailKind.EmailChange,
     ) {
         super();
         this.subject = text.t('emailChange.subject', { site: SITE_NAME });

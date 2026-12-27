@@ -39,7 +39,7 @@ import {
     startMailDatabase,
 } from '~tests/stubs/mailDatabase';
 
-describe.skipIf(!hasMailDatabase)('the outbox', () => {
+describe.skipIf(!hasMailDatabase)('the outbox (needs SITE_ROLE_DATABASE_URL)', () => {
     let database: MailDatabase;
     let desk: MailDesk;
     let queue = queueFor(RULES);

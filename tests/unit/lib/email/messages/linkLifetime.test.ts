@@ -19,7 +19,7 @@ describe('authentication link lifetimes in email copy', () => {
         const html = await htmlOf(
             new MagicLinkEmail(TEXT, 'a@b.test', URL, CODE),
         );
-        expect(html).toContain('This link expires in 5 minutes');
+        expect(html).toContain('This link expires 5 minutes after the request');
         expect(html).not.toContain('24 hours');
     });
 
@@ -27,8 +27,8 @@ describe('authentication link lifetimes in email copy', () => {
         const html = await htmlOf(
             new EmailVerificationEmail(TEXT, 'a@b.test', URL, SIGN_UP),
         );
-        expect(html).toContain('This link expires in 1 hour');
-        expect(html).toContain('The code expires in 5 minutes');
+        expect(html).toContain('This link expires 1 hour after the request');
+        expect(html).toContain('The code expires 5 minutes after the request');
         expect(html).not.toContain('24 hours');
     });
 
@@ -36,7 +36,7 @@ describe('authentication link lifetimes in email copy', () => {
         const html = await htmlOf(
             new PasswordResetEmail(TEXT, 'a@b.test', URL),
         );
-        expect(html).toContain('This link expires in 1 hour');
+        expect(html).toContain('This link expires 1 hour after the request');
     });
 });
 
@@ -87,8 +87,8 @@ describe('a sign-up by somebody else', () => {
         expect(line).toContain(
             `Op 24 december 2026 om 00:10 UTC is op ${SITE_NAME} een account aangemaakt voor a@b.test.`,
         );
-        expect(line).toContain('Deze link verloopt over 1 uur.');
-        expect(line).toContain('De code verloopt over 5 minuten');
+        expect(line).toContain('Deze link verloopt 1 uur na de aanvraag.');
+        expect(line).toContain('De code verloopt 5 minuten na de aanvraag');
         expect(line).toContain('/nl/inloggen/e-mail');
         expect(line).not.toMatch(/\b(?:the|your|expires)\b/iu);
     });

@@ -21,7 +21,6 @@ import { MailButton } from '~/server/email/mail-button';
 import { MailCode } from '~/server/email/mail-code';
 
 export class EmailVerificationEmail extends EmailMessage {
-    readonly kind: EmailKind;
     readonly subject: string;
     readonly to: string;
 
@@ -30,12 +29,9 @@ export class EmailVerificationEmail extends EmailMessage {
         to: string,
         private readonly url: string,
         private readonly signUp: null | SignUpProof,
+        readonly kind: EmailKind = EmailKind.EmailVerification,
     ) {
         super();
-        this.kind =
-            signUp === null
-                ? EmailKind.EmailChange
-                : EmailKind.EmailVerification;
         this.subject = text.t('verification.subject');
         this.to = to;
     }

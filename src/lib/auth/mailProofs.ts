@@ -50,7 +50,33 @@ export async function isReplacedLink(
         : newest.value !== fingerprintOf(token);
 }
 
-export async function issueMailProof(
+export async function withMailProof(
+    issuer: MailProofIssuer,
+    link: CodeEmailLink,
+    email: string,
+    token: string,
+    keep: (code: string) => Promise<boolean>,
+): Promise<void> {
+    const { internalAdapter: store } = await issuer.$context;
+    const newest = newestLinkOf(link, email);
+    const previous = await Promise.all(
+        [newest, codeOf(link, email)].map(async (identifier) => ({
+            identifier,
+            row: await store.findVerificationValue(identifier),
+        })),
+    );
+    let isKept = false;
+    try {
+        isKept = await keep(await issueMailProof(issuer, link, email, token));
+    } finally {
+        const current = await store.findVerificationValue(newest);
+        const isOurs =
+            current === null || current.value === fingerprintOf(token);
+        if (!isKept && isOurs) await restoreProofs(store, previous);
+    }
+}
+
+async function issueMailProof(
     { $context, api }: MailProofIssuer,
     link: CodeEmailLink,
     email: string,
@@ -75,10 +101,8 @@ export async function retireCodes(
     store: VerificationStore,
     email: string,
 ): Promise<void> {
-    for (const type of Object.values(EMAIL_CODE_TYPE)) {
-        await store.deleteVerificationByIdentifier(
-            `${type}-otp-${email.toLowerCase()}`,
-        );
+    for (const link of [EmailLink.SignIn, EmailLink.Verification] as const) {
+        await store.deleteVerificationByIdentifier(codeOf(link, email));
     }
 }
 
@@ -101,8 +125,32 @@ async function emailOfLink(
     return record && signInRecordSchema.parse(record.value).email;
 }
 
+function codeOf(link: CodeEmailLink, email: string): string {
+    return `${EMAIL_CODE_TYPE[link]}-otp-${email.toLowerCase()}`;
+}
+
 function fingerprintOf(token: string): string {
     return createHash('sha256').update(token).digest('hex');
+}
+
+async function restoreProofs(
+    store: VerificationStore,
+    previous: readonly {
+        readonly identifier: string;
+        readonly row: Awaited<
+            ReturnType<VerificationStore['findVerificationValue']>
+        >;
+    }[],
+): Promise<void> {
+    for (const { identifier, row } of previous) {
+        await store.deleteVerificationByIdentifier(identifier);
+        if (row === null) continue;
+        await store.createVerificationValue({
+            expiresAt: row.expiresAt,
+            identifier,
+            value: row.value,
+        });
+    }
 }
 
 function newestLinkOf(link: CodeEmailLink, email: string): string {

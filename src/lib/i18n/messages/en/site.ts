@@ -144,11 +144,11 @@ export const siteMessages = {
         collect: {
             account: {
                 name: 'Account data',
-                text: 'Your email address, name and, if you choose one, a password. Only a hash of it is stored, from which the password cannot be read back.',
+                text: 'Your email address, name and, if you choose one, a password. Only a hash of it is stored, from which the password cannot be read back. When you sign up, I get an email with your name and address.',
             },
             contactMessages: {
                 name: 'Contact messages',
-                text: 'The name, email address and message you send through the contact form, together with your IP address. They reach me by email. The database keeps them until that email is sent, usually for a few seconds, and for at most 28 days if it cannot be sent.',
+                text: 'The name, email address and message you send through the contact form, together with your IP address. They reach me by email, in my mailbox at Google. The database keeps them until that email is sent, usually for a few seconds, and for at most 28 days if it cannot be sent.',
             },
             errorReports: {
                 name: 'Error reports and logs',
@@ -168,7 +168,7 @@ export const siteMessages = {
             },
             requestLimits: {
                 name: 'Request limits',
-                text: 'To stop abuse, I count requests per IP address, account, session or email address. Sessions and email addresses are stored as a hash.',
+                text: 'To stop abuse, I count requests per IP address, account, session or email address. Sessions and email addresses are stored as a hash. A count is deleted once its period is over: mostly after minutes, an hour or a day, and after 31 days for emails you ask for and messages you send.',
             },
             sensorHub: {
                 name: 'Sensor Hub',
@@ -202,7 +202,7 @@ export const siteMessages = {
             title: 'What I don’t collect',
         },
         recipients: {
-            body: 'The company I rent the server from hosts the site and its database. Sentry receives error reports and loading times, and Backblaze stores the encrypted backups. Lettermint sends my emails from the EU and keeps them for 28 days. Google or GitHub is involved only if you log in with it.',
+            body: 'The company I rent the server from hosts the site and its database. Sentry receives error reports and loading times, and Backblaze stores the encrypted backups. Lettermint sends my emails from the EU and keeps them for 28 days. My own mailbox is at Google, so contact messages and the notice of a new account go there. Google or GitHub is involved only if you log in with it.',
             spotify:
                 'The homepage has a Spotify player. It loads from Spotify when you scroll towards it, so Spotify sees your IP address and browser even if you don’t press play.',
             title: 'Who receives data',
@@ -218,7 +218,7 @@ export const siteMessages = {
             title: 'Your rights (GDPR)',
         },
         storage: {
-            body: 'Logging in sets cookies that keep you logged in and protect the login itself. A cookie remembers your language for a year. Your browser also remembers your color theme, menu layout, recent tools, saved scenarios and the ID of the account that was last used in it. While you are logged in, it also keeps the last calculated figures of your prop accounts, such as risk and expected payout. They are removed when you log out or your account is deleted. It keeps your last calculation until you log out or close the tab, and the email address you asked a link for until you close the tab.',
+            body: 'Logging in sets cookies that keep you logged in and protect the login itself. A cookie remembers your language for a year. Another one remembers for a year that you logged in with this browser, so that you still get a login email when others ask for many. Your browser also remembers your color theme, menu layout, recent tools, saved scenarios and the ID of the account that was last used in it. While you are logged in, it also keeps the last calculated figures of your prop accounts, such as risk and expected payout. They are removed when you log out or your account is deleted. It keeps your last calculation until you log out or close the tab, and the email address you asked a link for until you close the tab.',
             title: 'Cookies and browser storage',
         },
         title: 'Privacy policy',

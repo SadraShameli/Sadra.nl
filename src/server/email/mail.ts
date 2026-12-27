@@ -11,7 +11,10 @@ import { keepSending, type MailNews } from './mail-sender';
 import { MAIL_RULES } from './rules';
 
 const DEFAULT_ADDRESS = 'noreply@sadra.nl';
+const HOW_TO_READ = 'email show';
 const TAG = 'email';
+const WAITING =
+    'What waits is shown by the command "email list", its text by "email show".';
 
 export function mailSettings(): LettermintSettings | null {
     const { EMAIL_FROM, LETTERMINT_PROJECT_TOKEN, LETTERMINT_URL, NODE_ENV } =
@@ -51,6 +54,8 @@ function isPublicSite(): boolean {
 }
 
 function tell({ isSerious, line }: MailNews): void {
-    if (isSerious) captureError(new Error(line), { tag: TAG });
-    else logger.info(line);
+    if (isSerious) {
+        const text = line.includes(HOW_TO_READ) ? line : `${line} ${WAITING}`;
+        captureError(new Error(text), { tag: TAG });
+    } else logger.info(line);
 }
