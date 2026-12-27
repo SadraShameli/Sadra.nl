@@ -13,6 +13,11 @@ const ENDED = { data: null, error: null };
 const UNREACHABLE = { data: null, error: { status: 503 } };
 const SLOW_MS = 150;
 
+function PublicPage() {
+    useSessionCheck({ refreshAt: null, userId: null });
+    return null;
+}
+
 function PrivatePage() {
     useSessionCheck(
         { refreshAt: null, userId: 'user-1' },
@@ -98,6 +103,19 @@ describe('the session check of a private page', () => {
         await pass(2 * SLOW_MS);
         expect(isCovered()).toBe(false);
         expect(reload).not.toHaveBeenCalled();
+    });
+
+    it('lets a visitor of a public page keep what they typed', async () => {
+        act(() => root.render(<PublicPage />));
+        const ask = vi.fn();
+        window.addEventListener('beforeunload', ask, { once: true });
+        answerAfter(OWN, SLOW_MS);
+        document.dispatchEvent(new Event('visibilitychange'));
+        await pass(SLOW_MS);
+        expect(reload).toHaveBeenCalledOnce();
+        expect(isCovered()).toBe(false);
+        window.dispatchEvent(new Event('beforeunload'));
+        expect(ask).toHaveBeenCalledOnce();
     });
 
     it('still leaves when the answer comes after the page was left', async () => {

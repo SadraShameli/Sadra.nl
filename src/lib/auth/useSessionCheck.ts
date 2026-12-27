@@ -38,9 +38,11 @@ export function useSessionCheck(
                 release();
                 return;
             }
-            isLeaving = true;
-            document.body.style.visibility = 'hidden';
-            if (userId !== null) leaveWithoutAsking();
+            if (isPrivate) {
+                isLeaving = true;
+                document.body.style.visibility = 'hidden';
+                leaveWithoutAsking();
+            } else release();
             window.location.reload();
         };
         const checkNow = () => {
