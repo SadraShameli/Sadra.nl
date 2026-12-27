@@ -8,7 +8,7 @@ import './src/environment.js';
 
 const isAotBuild = process.env.SITE_AOT === '1';
 const isProduction = process.env.NODE_ENV === 'production';
-const BYTES_PER_WORKER = 8 * 1024 ** 3;
+const BYTES_PER_WORKER = 4 * 1024 ** 3;
 
 const ContentSecurityPolicy = [
     "default-src 'self'",
