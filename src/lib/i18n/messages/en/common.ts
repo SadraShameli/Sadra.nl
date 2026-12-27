@@ -111,6 +111,7 @@ export const commonMessages = {
         globalLead:
             'The site hit an unexpected error. Your data is safe. Try again, and if it keeps happening, come back in a few minutes.',
         globalTitle: 'Something went wrong',
+        page: 'This page',
         panelTitle: '{section} could not load',
         propAccounts: 'Prop accounts',
         propCalculator: 'Prop calculator',

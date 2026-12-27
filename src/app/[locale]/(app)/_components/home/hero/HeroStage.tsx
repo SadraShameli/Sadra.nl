@@ -1,7 +1,15 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { lazy, Suspense, useRef, useState } from 'react';
+import {
+    type ComponentType,
+    lazy,
+    Suspense,
+    useRef,
+    useState,
+} from 'react';
+
+import type { LiveValue } from '~/lib/site/scroll/LiveValue';
 
 import { RevealState } from '~/app/[locale]/(app)/_components/home/chapter/useReveal';
 import { useTitleReveal } from '~/app/[locale]/(app)/_components/home/chapter/useTitleReveal';
@@ -20,7 +28,17 @@ import { MarketStatus } from '~/lib/site/NyseBell';
 import { StageKind, type WatchContent } from '~/lib/site/stage/StageRecipe';
 import { cn } from '~/lib/utilities';
 
-const HeroWatchFallback = lazy(() => import('./HeroWatchFallback'));
+interface LoadedWatch {
+    readonly default: ComponentType<{ readonly progress: LiveValue<number> }>;
+}
+
+const HeroWatchFallback = lazy(async (): Promise<LoadedWatch> => {
+    try {
+        return await import('./HeroWatchFallback');
+    } catch {
+        return { default: NoWatch };
+    }
+});
 
 const ENGINEER_FROM = 0.5;
 const MODE_PROGRESS: Readonly<Record<HeroMode, number>> = {
@@ -162,6 +180,10 @@ function HeroWord({
             </RevealWord>
         </Toggle>
     );
+}
+
+function NoWatch(): null {
+    return null;
 }
 
 function watchLoader(status: WatchContent['status']): StageLoader {

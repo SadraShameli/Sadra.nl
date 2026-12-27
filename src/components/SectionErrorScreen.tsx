@@ -5,7 +5,10 @@ import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { DashboardPage } from '~/components/dashboard';
 import { ErrorScreen } from '~/components/ErrorScreen';
 import { PowerSwitch } from '~/components/objects';
-import { SectionErrorScope } from '~/components/SectionError';
+import {
+    SectionErrorScope,
+    type SectionErrorScreenProperties,
+} from '~/components/SectionError';
 import { Alert, AlertDescription, AlertTitle } from '~/components/ui/alert';
 import { Button } from '~/components/ui/button';
 
@@ -13,12 +16,6 @@ interface PanelErrorProperties {
     readonly lead: string;
     readonly retry: () => void;
     readonly title: string;
-}
-
-interface SectionErrorScreenProperties {
-    readonly retry: () => void;
-    readonly scope: SectionErrorScope;
-    readonly section: string;
 }
 
 export default function SectionErrorScreen({
