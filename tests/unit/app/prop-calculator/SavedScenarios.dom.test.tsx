@@ -262,7 +262,10 @@ describe('SavedScenarios session stores', () => {
         act(() => {
             trigger.click();
         });
-        await flush();
+        await vi.waitFor(async () => {
+            await flush();
+            expect(trigger.getAttribute('aria-expanded')).toBe('true');
+        });
         await flush();
     }
 
