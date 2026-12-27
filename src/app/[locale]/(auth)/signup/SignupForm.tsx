@@ -42,6 +42,7 @@ export function SignupForm({
     readonly providers: readonly OAuthProvider[];
 }) {
     const t = useTranslations('auth');
+    const differ = useTranslations('errors.auth')('passwordsDiffer');
     const authErrorText = useAuthErrorText();
     const mailLinkPath = useMailLinkPath();
     const router = useRouter();
@@ -67,6 +68,7 @@ export function SignupForm({
 
     const signUp = (data: SignupInput) =>
         attempt.run(async () => {
+            if (data.password !== data.confirm) return differ;
             const { error } = await askAuth((client) =>
                 client.signUp.email({
                     callbackURL: mailLinkPath(currentCallbackUrl()),

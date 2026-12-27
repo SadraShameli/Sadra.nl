@@ -41,6 +41,7 @@ export function ResetPasswordForm({
     readonly token: string | undefined;
 }) {
     const t = useTranslations('auth');
+    const differ = useTranslations('errors.auth')('passwordsDiffer');
     const authErrorText = useAuthErrorText();
     const router = useRouter();
     const attempt = useAuthAttempt();
@@ -66,6 +67,7 @@ export function ResetPasswordForm({
 
     const reset = (data: ResetPasswordInput) =>
         attempt.run(async () => {
+            if (data.password !== data.confirm) return differ;
             const { error } = await askAuth((client) =>
                 client.resetPassword({
                     newPassword: data.password,
