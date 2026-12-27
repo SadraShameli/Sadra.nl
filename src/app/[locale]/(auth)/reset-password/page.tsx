@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { serverText } from '~/lib/i18n/serverText';
 import { resetPasswordSearchSchema, usableResetToken } from '~/lib/schemas/url';
+import { preloadSerif } from '~/lib/site/serifFont';
 
 import { ResetPasswordScreen } from './ResetPasswordScreen';
 
@@ -23,6 +24,7 @@ export async function generateMetadata({
 export default function ResetPasswordPage({
     searchParams,
 }: ResetPasswordPageProperties) {
+    preloadSerif();
     return <ResetPasswordScreen token={readToken(searchParams)} />;
 }
 

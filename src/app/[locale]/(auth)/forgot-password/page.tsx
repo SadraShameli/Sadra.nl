@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { serverText } from '~/lib/i18n/serverText';
 import { forgotPasswordSearchSchema } from '~/lib/schemas/url';
+import { preloadSerif } from '~/lib/site/serifFont';
 
 import { ForgotPasswordScreen } from './ForgotPasswordScreen';
 
@@ -12,6 +13,7 @@ interface ForgotPasswordPageProperties {
 export default function ForgotPasswordPage({
     searchParams,
 }: ForgotPasswordPageProperties) {
+    preloadSerif();
     return <ForgotPasswordScreen isSent={wasLinkSent(searchParams)} />;
 }
 

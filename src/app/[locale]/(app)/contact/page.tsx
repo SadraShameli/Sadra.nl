@@ -7,6 +7,7 @@ import { serverText } from '~/lib/i18n/serverText';
 import { siteContent } from '~/lib/site/content';
 import { buildPublicPageMetadata } from '~/lib/site/metadata';
 import { routes } from '~/lib/site/routes';
+import { preloadSerifItalic } from '~/lib/site/serifFont';
 
 import { ContactCard } from './ContactCard';
 
@@ -23,6 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const ensureStatic = 'prefetch';
 
 export default function ContactPage() {
+    preloadSerifItalic();
     return (
         <PageTransition>
             <CapsulePage>

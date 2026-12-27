@@ -8,6 +8,7 @@ import { emphasisHeading } from '~/lib/site/emphasisHeading';
 import { HomeSectionId } from '~/lib/site/homeSections';
 import { buildPublicPageMetadata } from '~/lib/site/metadata';
 import { routes } from '~/lib/site/routes';
+import { preloadSerif } from '~/lib/site/serifFont';
 
 import { AboutSection } from './_components/home/about/AboutSection';
 import { Chapter, ChapterBody } from './_components/home/chapter/Chapter';
@@ -35,6 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const ensureStatic = 'prefetch';
 
 export default async function HomePage() {
+    preloadSerif();
     const text = await serverText('site');
     return (
         <PageTransition>

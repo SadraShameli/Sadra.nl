@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { EmailLink } from '~/lib/auth/EmailLink';
 import { serverText } from '~/lib/i18n/serverText';
 import { verifyRequestSearchSchema } from '~/lib/schemas/url';
+import { preloadSerif } from '~/lib/site/serifFont';
 
 import { LinkSent, type SentLink } from './LinkSent';
 
@@ -18,6 +19,7 @@ export default function VerifyRequestPage({
 }: {
     readonly searchParams: SearchParams;
 }) {
+    preloadSerif();
     return <LinkSent link={readSentLink(searchParams)} />;
 }
 

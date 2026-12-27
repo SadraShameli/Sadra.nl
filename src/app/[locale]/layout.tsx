@@ -10,7 +10,7 @@ import { MeshBackground } from '~/components/MeshBackground';
 import { SiteThemeProvider } from '~/components/SiteThemeProvider';
 import { Toaster } from '~/components/ui/sonner';
 import { ZodLocale } from '~/components/ZodLocale';
-import { geist, geistMono, newsreader } from '~/fonts';
+import { geist, geistMono } from '~/fonts';
 import { type Locale, LOCALES } from '~/lib/i18n/Locale';
 import { sharedCatalog } from '~/lib/i18n/messageScope';
 import { serverText } from '~/lib/i18n/serverText';
@@ -64,7 +64,6 @@ export default async function RootLayout({
             className={cn(
                 'scroll-smooth antialiased',
                 INITIAL_HEADER_HEIGHT,
-                newsreader.variable,
                 geist.variable,
                 geistMono.variable,
             )}

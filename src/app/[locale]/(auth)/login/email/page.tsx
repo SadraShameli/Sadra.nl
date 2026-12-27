@@ -7,6 +7,7 @@ import {
     RedirectWhenSignedIn,
 } from '~/app/[locale]/(auth)/_components/RedirectWhenSignedIn';
 import { serverText } from '~/lib/i18n/serverText';
+import { preloadSerif } from '~/lib/site/serifFont';
 
 import { EmailLinkForm } from './EmailLinkForm';
 
@@ -15,6 +16,7 @@ export default function EmailLinkPage({
 }: {
     searchParams: AuthSearchParams;
 }) {
+    preloadSerif();
     return (
         <>
             <Suspense fallback={null}>

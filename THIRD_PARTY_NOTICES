@@ -1,9 +1,11 @@
 Third-party notices
 
 The UI primitives under src/components/ui started from shadcn/ui components and remain under the
-MIT licence below. They are not covered by the proprietary grant in LICENSE. Fonts are loaded at
-build time from Google Fonts through next/font under the SIL Open Font License and are not
-bundled in this repository.
+MIT licence below. They are not covered by the proprietary grant in LICENSE. Geist and
+Geist Mono are loaded at build time from Google Fonts through next/font under the SIL Open Font
+License and are not bundled in this repository. The Newsreader files in
+src/assets/fonts/newsreader come from Google Fonts under the same licence, which stands next to
+them in OFL.txt.
 
 ----------------------------------------------------------------------
 shadcn/ui (https://github.com/shadcn-ui/ui)

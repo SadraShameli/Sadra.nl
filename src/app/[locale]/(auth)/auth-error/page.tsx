@@ -13,6 +13,7 @@ import { Link } from '~/lib/i18n/navigation';
 import { serverText } from '~/lib/i18n/serverText';
 import { authErrorSearchSchema, isExpiredLinkError } from '~/lib/schemas/url';
 import { routes } from '~/lib/site/routes';
+import { preloadSerif } from '~/lib/site/serifFont';
 
 import { authErrorMessage } from './authErrorMessage';
 
@@ -31,6 +32,7 @@ interface Problem {
 export default function AuthErrorPage({
     searchParams,
 }: AuthErrorPageProperties) {
+    preloadSerif();
     const t = useTranslations('auth.authError');
     return (
         <Suspense

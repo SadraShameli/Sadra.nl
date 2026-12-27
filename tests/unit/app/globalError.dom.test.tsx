@@ -8,7 +8,6 @@ vi.mock('@sentry/nextjs', () => ({ captureException: vi.fn() }));
 vi.mock('~/fonts', () => ({
     geist: { variable: 'sans' },
     geistMono: { variable: 'mono' },
-    newsreader: { variable: 'serif' },
 }));
 
 it('renders the last error page without any provider around it', async () => {

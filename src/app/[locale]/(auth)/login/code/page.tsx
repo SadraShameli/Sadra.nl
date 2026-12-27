@@ -7,6 +7,7 @@ import {
     RedirectWhenSignedIn,
 } from '~/app/[locale]/(auth)/_components/RedirectWhenSignedIn';
 import { serverText } from '~/lib/i18n/serverText';
+import { preloadSerif } from '~/lib/site/serifFont';
 
 import { CodeForm } from './CodeForm';
 
@@ -15,6 +16,7 @@ export default function CodePage({
 }: {
     searchParams: AuthSearchParams;
 }) {
+    preloadSerif();
     return (
         <>
             <Suspense fallback={null}>
