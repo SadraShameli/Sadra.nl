@@ -32,6 +32,7 @@ import {
     DATA_TABLE_CARD_CLASS,
     DATA_TABLE_EDGE_CLASS,
     DATA_TABLE_HEADER_CLASS,
+    DATA_TABLE_UNDER_HEADER_CLASS,
 } from '~/components/ui/data-table-layout';
 import {
     DataTableClientPagination,
@@ -62,6 +63,7 @@ import {
     TableHeader,
     TableRow,
 } from '~/components/ui/table';
+import { useFixedColumnRoom } from '~/components/useFixedColumnRoom';
 import { useScrollStrip } from '~/components/useScrollStrip';
 import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
@@ -176,6 +178,7 @@ export function DataTable<TData extends RowData>({
         activeSelector: '',
     });
     const isWiderThanFrame = edges.hasMoreLeft || edges.hasMoreRight;
+    useFixedColumnRoom(scrollerReference, isWiderThanFrame);
     const firstSorting = initialSorting ?? NO_SORTING;
     const firstVisibility = initialColumnVisibility ?? ALL_VISIBLE;
     const [sorting, setSorting] = useState<SortingState>(firstSorting);
@@ -393,7 +396,7 @@ export function DataTable<TData extends RowData>({
                 )}
                 <div
                     className={cn(
-                        'group/table @container/table min-w-0 overflow-clip rounded-lg border border-line [--table-gutter:1rem] print:overflow-visible',
+                        'group/table @container/table min-w-0 overflow-clip rounded-lg border border-line [--bars-over-table:var(--bars-above)] [--table-gutter:1rem] print:overflow-visible',
                         !hasRowActions && DATA_TABLE_EDGE_CLASS,
                     )}
                     data-more-left={edges.hasMoreLeft ? true : undefined}
@@ -454,9 +457,11 @@ export function DataTable<TData extends RowData>({
                             ))}
                         </TableHeader>
                         <TableBody
-                            className={
-                                isCards ? DATA_TABLE_CARD_CLASS.body : undefined
-                            }
+                            className={cn(
+                                !isWiderThanFrame &&
+                                    DATA_TABLE_UNDER_HEADER_CLASS,
+                                isCards && DATA_TABLE_CARD_CLASS.body,
+                            )}
                             key={isLoading ? 'skeleton' : 'data'}
                         >
                             {isLoading ? (

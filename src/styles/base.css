@@ -14,7 +14,23 @@
     }
 
     :root {
+        --bars-above: 0px;
+        --bars-below: 0px;
+        --bars-end: 0px;
+        --bars-start: 0px;
+
         color-scheme: light;
+    }
+
+    :where(a[href], button, input, select, summary, textarea, [tabindex]) {
+        scroll-margin-block: calc(var(--bars-above) + 5px)
+            calc(var(--bars-below) + 5px);
+    }
+
+    :where([data-slot='table-container'])
+        :where(a[href], button, input, select, summary, textarea, [tabindex]) {
+        scroll-margin-inline: calc(var(--bars-start) + 5px)
+            calc(var(--bars-end) + 5px);
     }
 
     @media screen {

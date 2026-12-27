@@ -69,7 +69,7 @@ export function PlanCodesDialog() {
                     <DialogTitle>{t('plans.title')}</DialogTitle>
                 </DialogHeader>
                 <DataTable
-                    className="*:data-[slot=data-table-toolbar]:sticky *:data-[slot=data-table-toolbar]:top-8 *:data-[slot=data-table-toolbar]:z-9 *:data-[slot=data-table-toolbar]:-my-2 *:data-[slot=data-table-toolbar]:bg-card *:data-[slot=data-table-toolbar]:py-2"
+                    className="*:data-[slot=data-table-toolbar]:sticky *:data-[slot=data-table-toolbar]:top-8 *:data-[slot=data-table-toolbar]:z-9 *:data-[slot=data-table-toolbar]:-my-2 *:data-[slot=data-table-toolbar]:bg-card *:data-[slot=data-table-toolbar]:py-2 *:data-[slot=data-table-toolbar]:[--bars-above:0px]"
                     columns={[
                         {
                             accessorFn: (row) => row.firm,

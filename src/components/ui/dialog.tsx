@@ -45,6 +45,7 @@ function DialogContent({
                 className={cn(
                     'fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] flex-col gap-(--dialog-gap) overflow-y-auto overscroll-contain rounded-xl border border-border bg-card p-(--dialog-pad) text-card-foreground shadow-2xl duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:max-w-lg',
                     '[--dialog-gap:--spacing(4)] [--dialog-pad:--spacing(6)]',
+                    'has-data-[slot=dialog-footer]:[--bars-below:5rem] has-data-[slot=dialog-header]:[--bars-above:7rem]',
                     className,
                 )}
                 data-slot="dialog-content"
@@ -52,7 +53,7 @@ function DialogContent({
             >
                 {children}
                 {showCloseButton && (
-                    <div className="sticky top-0 z-20 order-first -mb-(--dialog-gap) h-0 shrink-0 self-end">
+                    <div className="sticky top-0 z-20 order-first -mb-(--dialog-gap) h-0 shrink-0 self-end [--bars-above:0px]">
                         <DialogPrimitive.Close
                             className="absolute -top-0.5 -right-2 flex size-8 items-center justify-center rounded-md text-ink-muted transition-colors before:absolute before:-inset-1 hover:text-ink disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0"
                             data-slot="dialog-close"
@@ -94,7 +95,7 @@ function DialogFooter({
         <div
             className={cn(
                 WINDOW_BUTTONS_CLASS,
-                'sticky -bottom-(--dialog-pad) z-10 -mx-(--dialog-pad) -mb-(--dialog-pad) shrink-0 bg-card px-(--dialog-pad) pt-1 pb-(--dialog-pad)',
+                'sticky -bottom-(--dialog-pad) z-10 -mx-(--dialog-pad) -mb-(--dialog-pad) shrink-0 bg-card px-(--dialog-pad) pt-1 pb-(--dialog-pad) [--bars-below:0px]',
                 'before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-3 before:bg-linear-to-t before:from-card before:to-transparent',
                 className,
             )}
@@ -118,7 +119,7 @@ function DialogHeader({
     return (
         <div
             className={cn(
-                'sticky -top-(--dialog-pad) z-10 -mx-(--dialog-pad) -mt-(--dialog-pad) flex shrink-0 flex-col gap-2 bg-card px-(--dialog-pad) pt-(--dialog-pad) pb-1 *:data-[slot=dialog-title]:pr-8',
+                'sticky -top-(--dialog-pad) z-10 -mx-(--dialog-pad) -mt-(--dialog-pad) flex shrink-0 flex-col gap-2 bg-card px-(--dialog-pad) pt-(--dialog-pad) pb-1 [--bars-above:0px] *:data-[slot=dialog-title]:pr-8',
                 'after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:h-3 after:bg-linear-to-b after:from-card after:to-transparent',
                 className,
             )}

@@ -196,6 +196,7 @@ function PlanRulesGrid({
             >
                 <Table
                     className="[&_tbody_:is(td,th)]:h-auto [&_tbody_:is(td,th)]:py-3 [&_tbody_:is(td,th)]:align-top"
+                    containerClassName="[--bars-start:12rem]"
                     containerProps={{ ref: scrollerReference }}
                     isFirstColumnFixed
                 >

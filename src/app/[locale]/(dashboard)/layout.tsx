@@ -29,7 +29,7 @@ export default async function DashboardLayout({
                         <div className="flex min-w-0 flex-1 flex-col bg-ground lg:overflow-hidden print:overflow-visible!">
                             <DashboardTopbar />
                             <main
-                                className="relative min-h-0 min-w-0 flex-1 px-4 pt-6 outline-none lg:overflow-y-auto lg:px-6 print:overflow-visible! print:p-0!"
+                                className="relative min-h-0 min-w-0 flex-1 px-4 pt-6 outline-none [--bars-above:3.5rem] lg:overflow-y-auto lg:px-6 lg:[--bars-above:0px] print:overflow-visible! print:p-0!"
                                 id={MAIN_CONTENT_ID}
                                 tabIndex={-1}
                             >

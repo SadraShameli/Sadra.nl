@@ -109,7 +109,7 @@ export function LogShell({
     );
 
     return (
-        <div className="flex flex-col gap-6 pb-24">
+        <div className="flex flex-col gap-6 pb-24 [--bars-above:8rem] [--bars-below:6rem] lg:[--bars-above:4.5rem]">
             <LoadNotice noun={t('nouns.activeWorkout')} query={activeWorkout} />
             <WorkoutBar unsavedCount={unsavedSets.size} workout={workout} />
             {workout.exercises.length === 0 ? (
@@ -314,7 +314,7 @@ function WorkoutBar({
         now !== undefined && now - startedAt > FORGOTTEN_AFTER_MS;
     return (
         <div
-            className="sticky top-14 z-10 -mx-4 flex items-center justify-between gap-4 border-y border-line bg-ground px-4 py-3 lg:-top-6 lg:-mx-6 lg:px-6"
+            className="sticky top-14 z-10 -mx-4 flex items-center justify-between gap-4 border-y border-line bg-ground px-4 py-3 [--bars-above:3.5rem] lg:-top-6 lg:-mx-6 lg:px-6 lg:[--bars-above:0px]"
             data-slot="workout-bar"
         >
             <div className="flex min-w-0 flex-col gap-0.5">

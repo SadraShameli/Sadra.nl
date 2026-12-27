@@ -10,6 +10,7 @@ import { HOME_SECTIONS } from '~/lib/site/homeSections';
 import { routes } from '~/lib/site/routes';
 import { cn } from '~/lib/utilities';
 
+import { UNDER_HEADER } from './headerHeight';
 import { ChapterHeading } from './home/chapter/ChapterHeading';
 import { Marquee } from './home/Marquee';
 import { LanguagePicker } from './LanguagePicker';
@@ -32,7 +33,13 @@ export default async function Footer() {
     const { t } = text;
 
     return (
-        <footer className={cn('app-shell__footer', 'relative overflow-hidden')}>
+        <footer
+            className={cn(
+                'app-shell__footer',
+                'relative overflow-hidden',
+                UNDER_HEADER,
+            )}
+        >
             <div className="horizon-stage relative isolate overflow-hidden">
                 <Horizon />
                 <div className="relative mx-auto max-w-site px-6 pt-[calc(var(--horizon-top)+var(--horizon-depth))]">

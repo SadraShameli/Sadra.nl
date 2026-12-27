@@ -159,6 +159,9 @@ export function DataTableHead<TData extends RowData>({
                 isLead && DATA_TABLE_FIXED_CLASS.lead,
                 isRowActions === true && DATA_TABLE_FIXED_CLASS.actions,
             )}
+            data-fixed-at={
+                isLead ? 'start' : isRowActions === true ? 'end' : undefined
+            }
             scope="col"
         >
             {header.isPlaceholder ? null : isSortable ? (

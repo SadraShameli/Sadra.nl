@@ -277,6 +277,9 @@ export function ReadingsPanel() {
                     />
                 ) : (
                     <DataTable
+                        className={cn(
+                            selected.length > 0 && '[--bars-below:4.5rem]',
+                        )}
                         columns={columns}
                         data={rows}
                         emptyState={

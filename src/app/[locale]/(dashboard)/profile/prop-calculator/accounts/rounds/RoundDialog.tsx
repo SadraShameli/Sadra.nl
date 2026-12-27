@@ -266,7 +266,7 @@ function AccountChoices({
                     {t('form.noAccounts')}
                 </p>
             ) : (
-                <ul className="flex max-h-56 flex-col divide-y divide-line overflow-y-auto rounded-md border border-line">
+                <ul className="flex max-h-56 flex-col divide-y divide-line overflow-y-auto rounded-md border border-line [--bars-above:0px] [--bars-below:0px]">
                     {choices.map((account) => (
                         <li key={account.id}>
                             <Label

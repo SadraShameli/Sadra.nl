@@ -734,7 +734,7 @@ function PositionSizeTool({ search }: { readonly search: string }) {
                 toolId={ToolId.PositionSize}
             />
             <InputsBesideResults
-                className="app-prop-calculator__position-size lg:grid-cols-2"
+                className="app-prop-calculator__position-size [--bars-below:5rem] lg:grid-cols-2 lg:[--bars-below:0px]"
                 inputs={
                     <>
                         <section aria-labelledby={INPUTS_HEADING_ID}>
