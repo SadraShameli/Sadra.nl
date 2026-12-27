@@ -349,7 +349,7 @@ interface SortableContentProps extends React.ComponentProps<'div'> {
 
 interface SortableItemContextValue {
     attributes: DraggableAttributes;
-    disabled?: boolean;
+    disabled?: boolean | undefined;
     id: string;
     isDragging?: boolean;
     listeners: DraggableSyntheticListeners | undefined;

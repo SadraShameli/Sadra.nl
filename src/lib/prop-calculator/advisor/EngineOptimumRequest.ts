@@ -29,7 +29,7 @@ export interface FundedSweepFreshRequest {
 
 export interface LadderSearchRequest {
     readonly dayLimits?: PersonalDayLimits;
-    readonly documentedLadder?: readonly number[];
+    readonly documentedLadder?: readonly number[] | undefined;
     readonly grid: LadderGridConfig;
     readonly maxGridSize?: number;
     readonly policy: EnginePolicy;

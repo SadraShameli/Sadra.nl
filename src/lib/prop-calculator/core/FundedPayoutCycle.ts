@@ -70,7 +70,7 @@ export type FundedCycleSeed = z.input<typeof fundedCycleSeedSchema>;
 
 export interface FundedPayoutOptions {
     minRetainedCushion: number;
-    payoutRequestPolicy?: PayoutRequestPolicy;
+    payoutRequestPolicy?: PayoutRequestPolicy | undefined;
     payoutRequestSize: number | undefined;
     plan: Plan;
     state: AccountState;
@@ -106,7 +106,7 @@ export type ValidFundedCycleSeed = z.output<typeof fundedCycleSeedSchema>;
 
 export interface WithdrawableNowOptions {
     minRetainedCushion: number;
-    payoutRequestSize?: number;
+    payoutRequestSize?: number | undefined;
     plan: Plan;
     state: AccountState;
 }

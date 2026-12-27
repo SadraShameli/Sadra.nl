@@ -115,7 +115,7 @@ export interface CopyGroupSizingMember {
     readonly id: string;
     readonly label: string;
     readonly paidPayoutsSinceLastLiveAccount: null | number;
-    readonly personalCaps?: PersonalCaps;
+    readonly personalCaps?: PersonalCaps | undefined;
     readonly personalDll?: Dollars | null;
     readonly personalRequestOverride: Dollars | null;
     readonly personalRetainedCushion: Dollars | null;

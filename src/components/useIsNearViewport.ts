@@ -3,10 +3,10 @@ import { type RefObject, useEffect, useState } from 'react';
 import { onApproach } from '~/lib/site/onApproach';
 
 export interface NearViewportOptions {
-    readonly early?: number;
-    readonly idleAfterMs?: number;
+    readonly early?: number | undefined;
+    readonly idleAfterMs?: number | undefined;
     readonly isWaiting?: boolean;
-    readonly margin?: number;
+    readonly margin?: number | undefined;
 }
 
 const USUAL_MARGIN_PX = 800;

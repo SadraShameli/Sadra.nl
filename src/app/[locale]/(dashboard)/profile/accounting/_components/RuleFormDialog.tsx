@@ -163,7 +163,7 @@ export function RuleFormDialog({
     ledgerOptions: LedgerReference[];
     mode: 'new' | RuleFormDialogPrefill | RuleView;
     onClose: () => void;
-    sourceCredentialId?: string;
+    sourceCredentialId?: string | undefined;
 }) {
     const t = useTranslations('accounting.rules.form');
     const matchTypeText = useTranslations('accounting.rules.matchTypes');
@@ -547,7 +547,7 @@ function BacktestPreview({
             matchCount: number;
             totalByCurrency: Record<string, number>;
             transactionCount: number;
-        };
+        } | undefined;
         isFetching: boolean;
     };
 }) {

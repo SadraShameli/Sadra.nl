@@ -17,7 +17,7 @@ import { DurationFormat } from '~/lib/lifting/format';
 import { cn } from '~/lib/utilities';
 
 export interface StageState {
-    durationMs?: number;
+    durationMs?: number | undefined;
     status: StageStatus;
 }
 

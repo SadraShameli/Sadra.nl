@@ -155,27 +155,27 @@ enum DpValuesOutput {
 }
 
 export interface AdviseDpArguments {
-    account?: string;
-    'action-step-multiple'?: string;
+    account?: string | undefined;
+    'action-step-multiple'?: string | undefined;
     all?: boolean;
     candidates?: boolean;
     'copy-accounts': string;
-    'cushion-step-multiple'?: string;
+    'cushion-step-multiple'?: string | undefined;
     dp?: boolean;
     'eval-days': string;
     'funded-days': string;
     iterations: string;
-    'max-action-multiple'?: string;
-    'max-cushion-multiple'?: string;
-    'max-plans'?: string;
-    'max-tail-cushion-multiple'?: string;
-    'start-rate'?: string;
+    'max-action-multiple'?: string | undefined;
+    'max-cushion-multiple'?: string | undefined;
+    'max-plans'?: string | undefined;
+    'max-tail-cushion-multiple'?: string | undefined;
+    'start-rate'?: string | undefined;
     store?: boolean;
-    'tail-cushion-step-multiple'?: string;
-    'time-budget-min'?: string;
-    'user-email'?: string;
+    'tail-cushion-step-multiple'?: string | undefined;
+    'time-budget-min'?: string | undefined;
+    'user-email'?: string | undefined;
     values?: boolean;
-    workers?: string;
+    workers?: string | undefined;
 }
 
 export interface DpRequest {
@@ -200,8 +200,8 @@ export interface DpRunInput {
 export interface DpSettingsArguments extends AdviseDpArguments {
     commission: string;
     instrument: InstrumentSymbol;
-    'rebuy-lag-days'?: string;
-    'stop-points'?: string;
+    'rebuy-lag-days'?: string | undefined;
+    'stop-points'?: string | undefined;
 }
 
 export type DpTargetLoad =

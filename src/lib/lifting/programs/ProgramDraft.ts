@@ -77,7 +77,7 @@ export interface ProgramDraft {
 export interface WeekDraft {
     readonly days: readonly DayDraft[];
     readonly id: string;
-    readonly name?: string;
+    readonly name?: string | undefined;
 }
 
 interface StoredProgram {

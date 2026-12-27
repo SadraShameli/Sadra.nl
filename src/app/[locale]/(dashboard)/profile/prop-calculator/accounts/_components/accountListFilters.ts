@@ -74,7 +74,7 @@ export type AccountListAccount = Pick<
     | 'tags'
     | 'tracking'
 > & {
-    readonly hasCorruptTags?: boolean;
+    readonly hasCorruptTags?: boolean | undefined;
     readonly readIssues: readonly AccountReadIssue[];
 };
 

@@ -288,7 +288,7 @@ export function PortfolioEntryDialog({
 
 function couponErrorsOf(
     errors: FieldErrors<PortfolioEntry>,
-): Partial<Record<CouponPercentName, string>> {
+): Partial<Record<CouponPercentName, string | undefined>> {
     return {
         activationDiscountPercent: errors.activationDiscountPercent?.message,
         evalDiscountPercent: errors.evalDiscountPercent?.message,

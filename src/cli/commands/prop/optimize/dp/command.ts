@@ -108,24 +108,24 @@ export interface DpArguments
             | 'retain-cushion'
             | 'stop-points'
         > {
-    'action-step-multiple'?: string;
+    'action-step-multiple'?: string | undefined;
     'copy-accounts': string;
-    'cushion-step-multiple'?: string;
+    'cushion-step-multiple'?: string | undefined;
     'eval-days': string;
     'funded-days': string;
     iterations: string;
-    'max-action-multiple'?: string;
-    'max-cushion-multiple'?: string;
-    'max-tail-cushion-multiple'?: string;
+    'max-action-multiple'?: string | undefined;
+    'max-cushion-multiple'?: string | undefined;
+    'max-tail-cushion-multiple'?: string | undefined;
     'payout-policy': PayoutRequestPolicy;
     'rebuy-lag-days': string;
     rr: string;
     seed: string;
-    'start-rate'?: string;
-    'tail-cushion-step-multiple'?: string;
+    'start-rate'?: string | undefined;
+    'tail-cushion-step-multiple'?: string | undefined;
     trials: string;
     winrate: string;
-    workers?: string;
+    workers?: string | undefined;
 }
 
 export interface DpInputs {

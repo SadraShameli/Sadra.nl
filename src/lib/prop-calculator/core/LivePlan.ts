@@ -60,7 +60,7 @@ export interface LiveCushionPercent {
 
 export interface LivePlanInit {
     calendarWeekInactivity?: CalendarWeekInactivityRule;
-    contractLimits?: LiveContractLimits;
+    contractLimits?: LiveContractLimits | undefined;
     cushionPercent: LiveCushionPercent;
     label: string;
     liveDailyLossLimit: DailyLossLimitConfig | null;

@@ -125,8 +125,8 @@ export interface AmrapBlock {
     exerciseSlug: string;
     kind: 'amrap';
     pct1rm?: number | undefined;
-    restSeconds?: number;
-    targetReps?: number;
+    restSeconds?: number | undefined;
+    targetReps?: number | undefined;
 }
 export type AvailablePlatesKg = readonly number[];
 export interface EmomBlock {
@@ -134,7 +134,7 @@ export interface EmomBlock {
     kind: 'emom';
     minutes: number;
     repsPerMinute: number;
-    restSeconds?: number;
+    restSeconds?: number | undefined;
 }
 export type Equipment = (typeof EQUIPMENT_VALUES)[number];
 export type ForceVector = (typeof FORCE_VALUES)[number];
@@ -157,7 +157,7 @@ export type ProgramBlockKind = (typeof PROGRAM_BLOCK_KIND_VALUES)[number];
 export type ProgramCategory = (typeof PROGRAM_CATEGORY_VALUES)[number];
 export interface ProgramDay {
     blocks: ProgramBlock[];
-    isDeload?: boolean;
+    isDeload?: boolean | undefined;
     name: string;
 }
 
@@ -173,7 +173,7 @@ export interface ProgramSchedule {
 
 export interface ProgramWeek {
     days: ProgramDay[];
-    name?: string;
+    name?: string | undefined;
 }
 
 export type ProgressionRuleKind = (typeof PROGRESSION_RULE_VALUES)[number];
@@ -181,18 +181,22 @@ export type ProgressionRuleKind = (typeof PROGRESSION_RULE_VALUES)[number];
 export interface PyramidBlock {
     exerciseSlug: string;
     kind: 'pyramid';
-    restSeconds?: number;
-    setSchemes: Array<{ pct1rm?: number; reps: number; rpe?: number }>;
+    restSeconds?: number | undefined;
+    setSchemes: Array<{
+        pct1rm?: number | undefined;
+        reps: number;
+        rpe?: number | undefined;
+    }>;
 }
 
 export interface RoutineBlock {
     exerciseSlug: string;
-    isCustom?: boolean;
-    notes?: string;
-    restSeconds?: number;
+    isCustom?: boolean | undefined;
+    notes?: string | undefined;
+    restSeconds?: number | undefined;
     sets: number;
-    targetReps?: number;
-    targetRpe?: number;
+    targetReps?: number | undefined;
+    targetRpe?: number | undefined;
 }
 
 export type SetType = (typeof SET_TYPE_VALUES)[number];
@@ -200,17 +204,17 @@ export type SetType = (typeof SET_TYPE_VALUES)[number];
 export interface StraightBlock {
     exerciseSlug: string;
     kind: 'straight';
-    pct1rm?: number;
+    pct1rm?: number | undefined;
     reps: number | string;
-    restSeconds?: number;
-    rpe?: number;
+    restSeconds?: number | undefined;
+    rpe?: number | undefined;
     sets: number;
 }
 
 export interface SupersetBlock {
     group: ProgramBlock[];
     kind: 'superset';
-    restSeconds?: number;
+    restSeconds?: number | undefined;
 }
 
 export interface TopsetBackoffBlock {
@@ -219,7 +223,7 @@ export interface TopsetBackoffBlock {
     exerciseSlug: string;
     kind: 'topset_backoff';
     reps: number;
-    restSeconds?: number;
+    restSeconds?: number | undefined;
     topPct: number;
 }
 

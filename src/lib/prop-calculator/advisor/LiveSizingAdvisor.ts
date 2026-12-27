@@ -54,11 +54,11 @@ export interface LiveSizingAdvisorInput {
     readonly personalDll?: Dollars | null;
     readonly personalPayoutOverride?: Dollars | null;
     readonly personalRetainedCushion?: Dollars | null;
-    readonly planRulesFingerprint?: null | PlanRulesFingerprintCheck;
+    readonly planRulesFingerprint?: null | PlanRulesFingerprintCheck | undefined;
     readonly positionSizing?: null | {
         readonly instrument: InstrumentSymbol;
         readonly stopPoints: number;
-    };
+    } | undefined;
     readonly rulebook: RulebookParameters;
     readonly snapshotAsOf: string;
     readonly substate: AccountSubstate.Suspended | null;

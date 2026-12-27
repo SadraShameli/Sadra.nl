@@ -10,7 +10,7 @@ import {
 
 export interface RenewalCycleObjectiveInit {
     copyAccounts?: number;
-    discounts?: CouponDiscounts;
+    discounts?: CouponDiscounts | undefined;
     fundedHorizonDays: number;
     maxEvalDays: number;
     plan: Plan;

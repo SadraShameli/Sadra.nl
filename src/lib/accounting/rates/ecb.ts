@@ -22,7 +22,7 @@ interface CachedCurrencyRange {
 }
 
 interface EcbProviderOptions {
-    fetchImpl?: typeof fetch;
+    fetchImpl?: typeof fetch | undefined;
     timeoutMs?: number;
 }
 

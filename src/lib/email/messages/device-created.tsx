@@ -14,7 +14,7 @@ import { BaseEmail } from '~/lib/email/templates/base';
 interface DeviceCreatedTemplateProperties {
     deviceId: number;
     deviceName: string;
-    locationName?: string;
+    locationName?: string | undefined;
 }
 
 export class DeviceCreatedEmail extends NotificationEmail {

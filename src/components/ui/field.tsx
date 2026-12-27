@@ -90,7 +90,7 @@ function FieldError({
     errors,
     ...properties
 }: React.ComponentProps<'div'> & {
-    errors?: readonly (undefined | { message?: string })[];
+    errors?: readonly (undefined | { message?: string | undefined })[];
 }) {
     const translate = useErrorText();
     const content = React.useMemo(() => {
@@ -147,7 +147,7 @@ function FieldLabel({
     className,
     isOptional = false,
     ...properties
-}: React.ComponentProps<typeof Label> & { isOptional?: boolean }) {
+}: React.ComponentProps<typeof Label> & { isOptional?: boolean | undefined }) {
     return (
         <Label
             className={cn(
@@ -202,7 +202,7 @@ function FieldRow({
     isPairedOnPhone = false,
     ...properties
 }: React.ComponentProps<'div'> & {
-    columns?: keyof typeof FIELD_ROW_COLUMNS;
+    columns?: keyof typeof FIELD_ROW_COLUMNS | undefined;
     isPairedOnPhone?: boolean;
 }) {
     return (

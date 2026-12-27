@@ -16,7 +16,7 @@ export type DataTableDateRangeProperties<TData extends RowData> = {
     align?: 'center' | 'end' | 'start';
     column: Column<typeof dataTableFeatures, TData> | undefined;
     label: string;
-    maxDate?: Date;
+    maxDate?: Date | undefined;
     minDate?: Date;
     placeholder: string;
     span?: DateSpan;

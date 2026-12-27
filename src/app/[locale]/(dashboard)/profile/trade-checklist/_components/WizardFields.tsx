@@ -33,7 +33,7 @@ export function ChoiceCards<T extends string>({
     value,
 }: {
     className?: string;
-    error?: { readonly message?: string };
+    error?: { readonly message?: string } | undefined;
     legend: string;
     onClear?: () => void;
     onValueChange: (value: T) => void;

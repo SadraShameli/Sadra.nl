@@ -16,8 +16,8 @@ export function useReturnFocus({
     onCloseAutoFocus,
     onOpenAutoFocus,
 }: {
-    readonly onCloseAutoFocus?: AutoFocusHandler;
-    readonly onOpenAutoFocus?: AutoFocusHandler;
+    readonly onCloseAutoFocus?: AutoFocusHandler | undefined;
+    readonly onOpenAutoFocus?: AutoFocusHandler | undefined;
 }): { onCloseAutoFocus: AutoFocusHandler; onOpenAutoFocus: AutoFocusHandler } {
     const openerReference = useRef<HTMLElement | null>(null);
     return {

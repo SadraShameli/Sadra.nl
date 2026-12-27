@@ -121,7 +121,7 @@ function LabHarness({
 }: {
     fundedHorizonDays?: number;
     initial: LabScenario[];
-    liveTransferHazard?: number;
+    liveTransferHazard?: number | undefined;
     plan?: Plan;
 }) {
     const [current, setCurrent] = useState(initial);

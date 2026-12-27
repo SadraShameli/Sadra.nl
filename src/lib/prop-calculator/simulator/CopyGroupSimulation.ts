@@ -54,7 +54,7 @@ export interface CopyGroupSimulationInputs {
     readonly commission: Dollars;
     readonly fundedHorizonDays: number;
     readonly idleDayProbability?: number;
-    readonly intradayPathStepsPerR?: number;
+    readonly intradayPathStepsPerR?: number | undefined;
     readonly members: readonly CopyGroupSimulationMember[];
     readonly rrRatio: number;
     readonly seed: number;
@@ -64,10 +64,10 @@ export interface CopyGroupSimulationInputs {
 
 export interface CopyGroupSimulationMember {
     readonly dayPolicy: DayPolicy;
-    readonly discounts?: CouponDiscounts;
+    readonly discounts?: CouponDiscounts | undefined;
     readonly id: string;
     readonly minRetainedCushion: Dollars;
-    readonly payoutRequestPolicy?: PayoutRequestPolicy;
+    readonly payoutRequestPolicy?: PayoutRequestPolicy | undefined;
     readonly payoutRequestSize: Dollars | undefined;
     readonly plan: Plan;
     readonly positionSizing: null | PositionSizingConfig;

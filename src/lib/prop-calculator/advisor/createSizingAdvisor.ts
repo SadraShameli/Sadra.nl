@@ -26,7 +26,7 @@ import {
 export const DEFAULT_MAX_EVAL_DAYS = 150;
 
 export interface SizingAdvisorCreateOptions {
-    readonly accountPolicy?: FirmAccountPolicy;
+    readonly accountPolicy?: FirmAccountPolicy | undefined;
     readonly fundedHorizonDays?: number;
     readonly maxEvalDays?: number;
     readonly measuredRebuyLag?: MeasuredRebuyLag | null;

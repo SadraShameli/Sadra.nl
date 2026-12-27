@@ -21,17 +21,17 @@ import {
 import { TaxCode } from '~/lib/accounting/core/tax-code';
 
 export interface RuleRow {
-    currency?: null | string;
-    dateFrom?: null | string;
-    dateTo?: null | string;
+    currency?: null | string | undefined;
+    dateFrom?: null | string | undefined;
+    dateTo?: null | string | undefined;
     direction: BookingDirection;
     display: string;
     id: string;
     ledger: LedgerReference;
     match: string;
-    matchType?: MatchType | null;
-    maxAmount?: null | number;
-    minAmount?: null | number;
+    matchType?: MatchType | null | undefined;
+    maxAmount?: null | number | undefined;
+    minAmount?: null | number | undefined;
     taxCode: string;
 }
 

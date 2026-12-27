@@ -14,7 +14,7 @@ import { BaseEmail } from '~/lib/email/templates/base';
 
 interface ReadingCreatedTemplateProperties {
     deviceName?: string;
-    locationName?: string;
+    locationName?: string | undefined;
     sensorReadings: SensorReading[];
 }
 

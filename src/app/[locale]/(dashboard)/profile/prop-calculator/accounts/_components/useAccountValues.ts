@@ -127,7 +127,7 @@ interface AccountValuesInput {
     readonly accountId?: string;
     readonly extraRequests?: readonly OverviewRequest[];
     readonly includeFromStateDetail?: boolean;
-    readonly userId?: string;
+    readonly userId?: string | undefined;
 }
 
 interface AccountValuesPreparation {

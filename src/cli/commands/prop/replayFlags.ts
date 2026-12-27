@@ -41,11 +41,11 @@ export interface ReplayArguments {
     'extra-cost-r': string;
     instrument: InstrumentSymbol;
     'round-up-to-one-contract': boolean;
-    strategies?: string;
+    strategies?: string | undefined;
     'trade-cost': string;
-    trades?: string;
-    'trades-from'?: string;
-    'trades-to'?: string;
+    trades?: string | undefined;
+    'trades-from'?: string | undefined;
+    'trades-to'?: string | undefined;
 }
 
 export interface ReplayRun {

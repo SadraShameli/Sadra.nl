@@ -386,7 +386,7 @@ function renderNothing(): null {
 
 function rowWith(
     row: PayoutSizeSweepRow,
-    patch: { bust?: number; requestSize?: number },
+    patch: { bust?: number | undefined; requestSize?: number },
 ): PayoutSizeSweepRow {
     return {
         ...row,

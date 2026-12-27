@@ -154,7 +154,7 @@ export function RunFailureAlert({
 }: {
     readonly run: {
         readonly errorMessage: null | string;
-        readonly summary: null | { readonly errorText?: string };
+        readonly summary: null | { readonly errorText?: string | undefined };
     };
 }) {
     const t = useTranslations('accounting.runs.detail');

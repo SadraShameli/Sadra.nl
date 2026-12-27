@@ -53,8 +53,8 @@ export interface EnginePolicyBuilderInput {
     readonly accountPolicy?: FirmAccountPolicy | undefined;
     readonly fundedHorizonDays: number;
     readonly measuredRebuyLag?: MeasuredRebuyLag | null | undefined;
-    readonly personalCaps?: PersonalCaps;
-    readonly personalDll?: Dollars | null;
+    readonly personalCaps?: PersonalCaps | undefined;
+    readonly personalDll?: Dollars | null | undefined;
     readonly personalRetainedCushion?: Dollars | undefined;
     readonly plan: Plan;
     readonly positionSizing?: EnginePolicyPositionSizing | null;

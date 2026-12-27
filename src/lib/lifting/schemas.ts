@@ -506,7 +506,7 @@ function hasNeededExercise({
     exerciseId,
     kind,
 }: {
-    readonly exerciseId?: null | string;
+    readonly exerciseId?: null | string | undefined;
     readonly kind: GoalKind;
 }): boolean {
     return !EXERCISE_GOAL_KINDS.has(kind) || Boolean(exerciseId);

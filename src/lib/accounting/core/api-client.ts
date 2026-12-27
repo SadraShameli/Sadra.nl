@@ -25,7 +25,7 @@ export interface ApiRequestOptions {
     params?: Record<string, string | undefined>;
     purpose?: RequestPurpose;
     requiresAuth?: boolean;
-    signal?: AbortSignal;
+    signal?: AbortSignal | undefined;
 }
 
 export abstract class AccountingApiClientBase {

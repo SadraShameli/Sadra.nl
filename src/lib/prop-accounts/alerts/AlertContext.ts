@@ -172,7 +172,7 @@ export interface AlertInputs {
     readonly copyGroups: readonly AlertCopyGroupRow[];
     readonly decisions?: readonly AlertDecisionRow[];
     readonly evalValueLossDollars?: ReadonlyMap<string, number>;
-    readonly events?: readonly AlertEventRow[];
+    readonly events?: readonly AlertEventRow[] | undefined;
     readonly firmReconciliation?: readonly FirmReconciliationEntry[];
     readonly payouts: readonly AlertPayoutRow[];
     readonly personalPolicies?: ReadonlyMap<string, AccountPersonalPolicy>;

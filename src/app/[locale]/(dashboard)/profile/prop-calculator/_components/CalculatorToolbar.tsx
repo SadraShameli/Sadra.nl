@@ -27,7 +27,7 @@ interface CalculatorToolbarProperties {
     ownTool?:
         | { readonly id: OwnCodecToolId; readonly query: string }
         | undefined;
-    pageQuery?: string;
+    pageQuery?: string | undefined;
 }
 
 export function CalculatorToolbar({

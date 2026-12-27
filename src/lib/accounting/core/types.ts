@@ -18,7 +18,7 @@ export interface Booking {
     counterpartName: string;
     date: ISODate;
     direction: BookingDirection;
-    isRefund?: boolean;
+    isRefund?: boolean | undefined;
     notes: string[];
     sourceCurrency: CurrencyCode;
     taxCode: string;
@@ -58,7 +58,7 @@ export interface RawTransaction {
     bankCurrency?: CurrencyCode;
     date: ISODate;
     direction: BookingDirection;
-    isRefund?: boolean;
+    isRefund?: boolean | undefined;
     merchant: string;
     sourceAmount: number;
     sourceCurrency: CurrencyCode;

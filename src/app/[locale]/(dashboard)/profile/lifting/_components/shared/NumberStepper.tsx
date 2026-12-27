@@ -13,7 +13,7 @@ import { typedNumberValue } from '~/lib/i18n/typedNumber';
 import { useText } from '~/lib/i18n/useText';
 
 interface NumberStepperProperties {
-    readonly describedBy?: string;
+    readonly describedBy?: string | undefined;
     readonly id: string;
     readonly isInvalid?: boolean;
     readonly label: string;

@@ -46,11 +46,11 @@ import { TradingPhase } from './TradingPhase';
 export type { CushionGridSplit } from './FundedCushionGrid';
 
 export interface EvalStateValueConfig {
-    readonly actionStepDollars?: number;
+    readonly actionStepDollars?: number | undefined;
     readonly commission?: Dollars;
-    readonly cushionStepDollars?: number;
+    readonly cushionStepDollars?: number | undefined;
     readonly dayCost?: (day: number) => number;
-    readonly maxActionDollars?: number;
+    readonly maxActionDollars?: number | undefined;
     readonly maxEvalDays: number;
     readonly plan: Plan;
     readonly positionSizing?: null | PositionSizingConfig;
@@ -58,7 +58,7 @@ export interface EvalStateValueConfig {
     readonly rrRatio: number;
     readonly rungSizing?: RungSizing;
     readonly stopRule?: DayStopRule;
-    readonly terminalValueAtFail?: (failedAttemptDays: number) => number;
+    readonly terminalValueAtFail?: ((failedAttemptDays: number) => number) | undefined;
     readonly terminalValueAtPass?: number;
     readonly tradesPerDay?: number;
     readonly winrate: Fraction0to1;

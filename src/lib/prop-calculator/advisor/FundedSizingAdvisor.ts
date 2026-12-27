@@ -139,25 +139,25 @@ import { StartBasis } from './StartBasis';
 
 export interface FundedSizingAdvisorInput {
     readonly account: ReconstructedFundedOrEvalAccount;
-    readonly accountPolicy?: FirmAccountPolicy;
+    readonly accountPolicy?: FirmAccountPolicy | undefined;
     readonly fundedHorizonDays: number;
     readonly measuredRebuyLag?: MeasuredRebuyLag | null;
     readonly paidPayoutsSinceLastLiveAccount?: null | number;
     readonly personalCaps?: PersonalCaps;
     readonly personalDll?: Dollars | null;
     readonly personalPayoutOverride?: Dollars | null;
-    readonly personalRetainedCushion?: Dollars | null;
-    readonly planRulesFingerprint?: null | PlanRulesFingerprintCheck;
+    readonly personalRetainedCushion?: Dollars | null | undefined;
+    readonly planRulesFingerprint?: null | PlanRulesFingerprintCheck | undefined;
     readonly positionSizing?: null | {
         readonly instrument: InstrumentSymbol;
         readonly stopPoints: number;
-    };
+    } | undefined;
     readonly rulebook: RulebookParameters;
     readonly seed?: number;
     readonly snapshotAsOf: string;
     readonly substate: AccountSubstate.Suspended | null;
     readonly today: string;
-    readonly trials?: number;
+    readonly trials?: number | undefined;
 }
 
 type SweepOptimum = EngineOptimum | FundedFromStateOptimum;

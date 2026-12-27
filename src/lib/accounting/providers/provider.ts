@@ -36,8 +36,8 @@ export interface ListMutationsOptions extends MutationDateRange {
 }
 
 export interface MutationDateRange {
-    dateFrom?: string;
-    dateTo?: string;
+    dateFrom?: string | undefined;
+    dateTo?: string | undefined;
 }
 
 export interface OpenSessionOptions {
@@ -95,7 +95,7 @@ export interface ProviderSession {
         range: Required<MutationDateRange>,
         signal?: AbortSignal,
     ): Promise<LedgerMovement[]>;
-    listLedgers(options?: { category?: string }): Promise<ProviderLedger[]>;
+    listLedgers(options?: { category?: string | undefined }): Promise<ProviderLedger[]>;
     listMutations(options: ListMutationsOptions): Promise<ProviderMutation[]>;
     postBooking(
         booking: Booking,

@@ -32,8 +32,8 @@ export enum BookingPostingState {
 }
 
 export interface BookingPosting {
-    readonly externalId?: ExternalId;
-    readonly reason?: string;
+    readonly externalId?: ExternalId | undefined;
+    readonly reason?: string | undefined;
     readonly state: BookingPostingState;
 }
 

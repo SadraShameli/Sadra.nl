@@ -61,7 +61,7 @@ export function ChartTooltipBox({
     ref,
 }: {
     readonly children: ReactNode;
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly label: ReactNode;
     readonly ref?: Ref<HTMLDivElement>;
 }) {
@@ -124,7 +124,7 @@ function SeriesTooltip<Row>({
     notesOf,
     valueText,
 }: ChartTooltipProperties<Row> & {
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly entries: readonly TooltipPayloadEntry[];
 }) {
     const { config, patternPrefix } = useChart();

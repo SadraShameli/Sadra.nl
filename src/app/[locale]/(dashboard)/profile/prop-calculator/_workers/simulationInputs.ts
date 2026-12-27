@@ -12,8 +12,8 @@ import type { BankrollPlanReference } from './toolsWorkerMessages';
 
 export function packInputs<
     T extends {
-        evalDayPolicy?: DayPolicy;
-        fundedDayPolicy?: DayPolicy;
+        evalDayPolicy?: DayPolicy | undefined;
+        fundedDayPolicy?: DayPolicy | undefined;
         plan: Plan;
     },
 >({ plan, ...inputs }: T) {

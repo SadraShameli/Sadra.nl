@@ -15,7 +15,7 @@ interface RecordingCreatedTemplateProperties {
     deviceName?: string;
     durationSeconds: null | number | undefined;
     fileName: string;
-    locationName?: string;
+    locationName?: string | undefined;
 }
 
 export class RecordingCreatedEmail extends NotificationEmail {

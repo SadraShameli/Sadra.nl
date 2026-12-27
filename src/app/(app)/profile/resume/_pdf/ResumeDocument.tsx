@@ -369,7 +369,7 @@ function EntrySections({
 }: {
     entries: readonly CvEntry[];
     format: ResumeFormat;
-    startOnNewPage?: boolean;
+    startOnNewPage?: boolean | undefined;
     title: string;
 }) {
     return entries.map((entry, index) => (

@@ -21,7 +21,7 @@ export interface FigureColumn<Row extends RowData> {
     readonly header: string;
     readonly id: string;
     readonly isRowHeader?: boolean;
-    readonly missingReason?: ((row: Row) => string) | string;
+    readonly missingReason?: ((row: Row) => string) | string | undefined;
     readonly reasonOf?: (row: Row) => ReactNode;
     readonly sortValueOf?: (row: Row) => null | number | string | undefined;
     readonly textOf: (row: Row) => string;

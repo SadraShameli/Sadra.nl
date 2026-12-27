@@ -3,8 +3,8 @@ export interface CalendarWeekInactivityRule {
 }
 
 export interface CalendarWeekTrackedState {
-    calendarWeekSessionsElapsed?: number;
-    calendarWeekSessionsTraded?: number;
+    calendarWeekSessionsElapsed?: number | undefined;
+    calendarWeekSessionsTraded?: number | undefined;
 }
 
 export function advanceCalendarWeekForInactivity(

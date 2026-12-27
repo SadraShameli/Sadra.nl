@@ -20,7 +20,7 @@ import {
 
 interface AuthResult {
     readonly error: null | {
-        readonly code?: string;
+        readonly code?: string | undefined;
         readonly message?: string;
     };
 }

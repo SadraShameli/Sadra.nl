@@ -15,7 +15,7 @@ const PLAUSIBILITY_RR = 1;
 const INITIAL_TRADES_PER_DAY = 3;
 
 interface HarnessProperties {
-    onTradesPerDayChange?: (n: number) => void;
+    onTradesPerDayChange?: ((n: number) => void) | undefined;
     tradesPerDayRef: { current: ((n: number) => void) | null };
 }
 

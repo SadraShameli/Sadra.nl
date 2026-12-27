@@ -40,7 +40,7 @@ export interface FileCredential {
 export interface FileInput {
     content: string;
     credential: FileCredential;
-    payer?: string;
+    payer?: string | undefined;
 }
 
 export type ImportEvent =
@@ -68,7 +68,7 @@ export type ImportEvent =
 export type ImportEventKind = (typeof IMPORT_EVENT_KINDS)[number];
 
 export interface PlanInput {
-    accountingCredentialId?: string;
+    accountingCredentialId?: string | undefined;
     apiCredentials: DecryptedCredential[];
     bankAccounts: BankAccount[];
     fetchImpl?: typeof fetch;

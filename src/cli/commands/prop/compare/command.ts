@@ -125,9 +125,9 @@ export interface CompareRanking {
 }
 
 export interface CompareRankingArguments {
-    bankroll?: string;
-    objective?: string;
-    sort?: string;
+    bankroll?: string | undefined;
+    objective?: string | undefined;
+    sort?: string | undefined;
 }
 
 export type OrderedSortKey = Exclude<CompareSortKey, CompareSortKey.RuinFirst>;
@@ -154,7 +154,7 @@ export interface RankedRows<T> {
 }
 
 export interface TopLimitArguments {
-    top?: string;
+    top?: string | undefined;
 }
 
 export const SORT_KEYS: readonly CompareSortKey[] =
@@ -377,8 +377,8 @@ const FIRM_COLUMN_WIDTH = Math.max(
 );
 
 interface SplitArguments {
-    splits?: string;
-    'total-risk'?: string;
+    splits?: string | undefined;
+    'total-risk'?: string | undefined;
 }
 
 interface SplitRequest {

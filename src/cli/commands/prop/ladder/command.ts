@@ -75,7 +75,7 @@ type LadderArguments = LadderGridArguments &
 
 interface LadderGridArguments {
     lo: string;
-    max?: string;
+    max?: string | undefined;
     'max-grid': string;
     rungs: string;
     step: string;

@@ -6,7 +6,7 @@ export interface UserRow {
     createdAt: Date | string;
     email: string;
     id: string;
-    image?: null | string;
+    image?: null | string | undefined;
     name: string;
-    role?: null | string;
+    role?: null | string | undefined;
 }

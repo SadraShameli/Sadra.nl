@@ -590,7 +590,7 @@ function MemberItem({
     readonly isPending: boolean;
     readonly isStageShown: boolean;
     readonly member: CopyGroupMember;
-    readonly note?: MemberNote;
+    readonly note?: MemberNote | undefined;
 }) {
     const { t } = useText('propAccountPages.copyGroups');
     return (

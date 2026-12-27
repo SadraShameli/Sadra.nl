@@ -94,7 +94,7 @@ const recipientSchema = z.object({
 });
 
 export interface WiseClientOptions {
-    fetch?: typeof fetch;
+    fetch?: typeof fetch | undefined;
     sandbox?: boolean;
     timeoutMs?: number;
 }

@@ -17,7 +17,7 @@ export interface ApiSource {
 }
 
 export interface ApiSourceContext {
-    fetchImpl?: typeof fetch;
+    fetchImpl?: typeof fetch | undefined;
     from: string;
     meta: Record<string, unknown>;
     secret: string;

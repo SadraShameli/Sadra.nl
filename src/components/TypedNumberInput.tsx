@@ -27,7 +27,7 @@ type TypedNumberInputProperties = Omit<
     ComponentProps<typeof Input>,
     'onChange' | 'type' | 'value'
 > & {
-    readonly isGrouped?: boolean;
+    readonly isGrouped?: boolean | undefined;
     readonly onChange: (canonical: string) => void;
     readonly shape?: TypedNumberShape;
     readonly unit?: TypedNumberUnit | undefined;

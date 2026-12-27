@@ -54,12 +54,12 @@ enum QuickRange {
 
 interface DatePickerProperties {
     align?: 'center' | 'end' | 'start';
-    'aria-describedby'?: string;
+    'aria-describedby'?: string | undefined;
     'aria-invalid'?: boolean;
     className?: string;
     disabled?: boolean;
     id?: string;
-    maxDate?: Date;
+    maxDate?: Date | undefined;
     minDate?: Date;
     onChange: (date: Date | undefined) => void;
     placeholder?: string;
@@ -234,7 +234,7 @@ function formatRange(
 function quickRange(
     quick: QuickRange,
     today: Date,
-    { max, min }: { readonly max?: Date; readonly min?: Date },
+    { max, min }: { readonly max?: Date | undefined; readonly min?: Date | undefined },
 ): null | { from: Date; to: Date } {
     const { from, to } = wholeQuickRange(quick, today);
     const start = min === undefined ? from : latestOf([from, min]);

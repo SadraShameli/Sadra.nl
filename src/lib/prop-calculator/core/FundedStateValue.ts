@@ -129,10 +129,10 @@ export interface FundedStateValueConfig {
     readonly commission?: Dollars;
     readonly convergenceTolerance?: number;
     readonly cushionStepMultiple?: number | undefined;
-    readonly cycleBaselineFineRangeMultiple?: number;
-    readonly cycleBestDayBucketCount?: number;
+    readonly cycleBaselineFineRangeMultiple?: number | undefined;
+    readonly cycleBestDayBucketCount?: number | undefined;
     readonly dayCost?: number;
-    readonly discounts?: CouponDiscounts;
+    readonly discounts?: CouponDiscounts | undefined;
     readonly evalInitialValue: number;
     readonly feePerAttempt: Dollars;
     readonly maxActionMultiple?: number | undefined;
@@ -140,11 +140,11 @@ export interface FundedStateValueConfig {
     readonly maxIterationsPerLevel?: number;
     readonly maxPreLockOffsetMultiple?: number;
     readonly maxTailCushionMultiple?: number | undefined;
-    readonly meanHorizonDays?: number;
+    readonly meanHorizonDays?: number | undefined;
     readonly minRetainedCushion?: number;
-    readonly payoutRegimeCap?: number;
+    readonly payoutRegimeCap?: number | undefined;
     readonly payoutRequestPolicy?: PayoutRequestPolicy;
-    readonly payoutRequestSize?: Dollars;
+    readonly payoutRequestSize?: Dollars | undefined;
     readonly plan: Plan;
     readonly positionSizing?: null | PositionSizingConfig;
     readonly rrRatio: number;
@@ -3235,7 +3235,7 @@ if (!isMainThread) {
 }
 
 interface FundedWorkerSessionOptions {
-    readonly maxWorkers?: number;
+    readonly maxWorkers?: number | undefined;
 }
 
 class FundedWorkerPool {

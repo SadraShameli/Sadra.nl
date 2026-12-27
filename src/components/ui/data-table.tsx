@@ -100,7 +100,7 @@ export type DataTableProperties<TData extends RowData> = {
     initialSorting?: SortingState;
     isCurrentRow?: (row: TData) => boolean;
     isLoading?: boolean;
-    kind?: DataTableKind;
+    kind?: DataTableKind | undefined;
     labelledBy?: string;
     narrowLayout?: DataTableNarrowLayout;
     onResetFilters?: () => void;

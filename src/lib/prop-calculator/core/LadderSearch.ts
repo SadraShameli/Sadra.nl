@@ -89,7 +89,7 @@ export interface LadderScoreConfig {
     commission: number;
     cushion: number;
     cushionBucketDollars?: number;
-    discounts?: CouponDiscounts;
+    discounts?: CouponDiscounts | undefined;
     maxDays: number;
     plan: Plan;
     positionSizing: null | PositionSizingConfig;
@@ -246,7 +246,7 @@ export class LadderGridFieldError extends LadderGridError {
     readonly value: number;
 
     constructor(options: {
-        bound?: keyof LadderGridConfig;
+        bound?: keyof LadderGridConfig | undefined;
         field: keyof LadderGridConfig;
         requirement: LadderGridRequirement;
         value: number;

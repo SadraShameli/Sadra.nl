@@ -34,9 +34,9 @@ export interface FeeSchedule {
     monthlySubscription: Dollars;
     oneTimeEval: Dollars;
     reset: Dollars;
-    retry?: RetryKind;
-    undiscountableEval?: Dollars;
-    undiscountableReset?: Dollars;
+    retry?: RetryKind | undefined;
+    undiscountableEval?: Dollars | undefined;
+    undiscountableReset?: Dollars | undefined;
 }
 
 export function activationFee(

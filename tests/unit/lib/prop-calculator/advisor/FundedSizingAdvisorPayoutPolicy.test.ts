@@ -94,7 +94,7 @@ function accountState(): AccountState {
 
 function advisorWith(
     options: {
-        readonly personalPayoutOverride?: number;
+        readonly personalPayoutOverride?: number | undefined;
         readonly rulebook?: RulebookParameters;
     } = {},
 ): FundedSizingAdvisor {

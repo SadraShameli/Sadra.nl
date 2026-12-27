@@ -45,12 +45,12 @@ interface Arguments {
     linkActivationDiscount?: boolean;
     liveTransferHazard?: number | undefined;
     maxEvalDays: number;
-    minRetainedCushion?: number;
+    minRetainedCushion?: number | undefined;
     monthlySubscriptionDiscountPercent?: number;
-    payoutRequestSize?: number;
+    payoutRequestSize?: number | undefined;
     plan: Plan;
     resetDiscountPercent?: number;
-    rungSizing?: RungSizing;
+    rungSizing?: RungSizing | undefined;
     scenarios: LabScenario[];
     seed: number;
 }

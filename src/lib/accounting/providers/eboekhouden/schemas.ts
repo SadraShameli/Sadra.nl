@@ -103,13 +103,13 @@ export type AdministrationResponse = z.infer<typeof administrationSchema>;
 export interface CreateMutationRequestPayload {
     checkPaymentReference?: boolean;
     date: string;
-    description?: string;
+    description?: string | undefined;
     entryNumber?: string;
     inExVat?: InExVat;
-    invoiceNumber?: string;
+    invoiceNumber?: string | undefined;
     ledgerId: number;
     paymentReference?: string;
-    relationId?: number;
+    relationId?: number | undefined;
     rows: CreateMutationRowPayload[];
     termOfPayment?: number;
     type: MutationType;
@@ -118,7 +118,7 @@ export interface CreateMutationRequestPayload {
 export interface CreateMutationRowPayload {
     amount: number;
     costCenterId?: number;
-    description?: string;
+    description?: string | undefined;
     invoiceNumber?: string;
     ledgerId?: number;
     relationId?: number;

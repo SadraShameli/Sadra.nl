@@ -21,7 +21,7 @@ export interface ReadingRecord {
 }
 
 export interface Result<DataType> {
-    data?: DataType;
+    data?: DataType | undefined;
     error?: unknown;
-    status?: number;
+    status?: number | undefined;
 }

@@ -106,7 +106,7 @@ interface LabScenarioEdit {
 interface ResultColumn {
     readonly header: string;
     readonly id: string;
-    readonly meta?: DataTableColumnMeta;
+    readonly meta?: DataTableColumnMeta | undefined;
     readonly text: (value: number) => string;
     readonly valueOf: (result: LabResult) => number | undefined;
 }
@@ -119,7 +119,7 @@ interface StrategyLabPanelProperties {
     idleDayProbability?: number;
     labLink: LabLinkOutcome;
     linkActivationDiscount: boolean;
-    liveTransferHazard?: number;
+    liveTransferHazard?: number | undefined;
     maxEvalDays: number;
     minRetainedCushion: number | undefined;
     monthlySubscriptionDiscountPercent: number;

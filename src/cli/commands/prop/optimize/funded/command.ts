@@ -97,17 +97,17 @@ import {
 
 export interface FundedCandidateArguments {
     flat: string;
-    'funded-ladder'?: string;
-    percent?: string;
+    'funded-ladder'?: string | undefined;
+    percent?: string | undefined;
 }
 
 export interface FundedSortArguments {
-    objective?: string;
+    objective?: string | undefined;
     sort: string;
 }
 
 export interface TakeProfitWhatIfArguments extends EdgeModelArguments {
-    'rr-candidates'?: string;
+    'rr-candidates'?: string | undefined;
 }
 
 export interface TakeProfitWhatIfRequest {

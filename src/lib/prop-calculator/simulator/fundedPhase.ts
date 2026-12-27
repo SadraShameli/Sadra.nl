@@ -48,7 +48,7 @@ export interface FundedDayAdvanceOptions extends FundedDayStepOptions {
     discounts: CouponDiscounts | undefined;
     equityCurve: null | number[];
     minRetainedCushion: number;
-    payoutRequestPolicy?: PayoutRequestPolicy;
+    payoutRequestPolicy?: PayoutRequestPolicy | undefined;
     payoutRequestSize: number | undefined;
     resetsUsed: number;
 }
@@ -80,13 +80,13 @@ export interface FundedDaysOptions extends Omit<
     dayOffsetBase: number;
     discounts: CouponDiscounts | undefined;
     equityCurve: null | number[];
-    initialTracker?: FundedCycleTracker;
+    initialTracker?: FundedCycleTracker | undefined;
     liveTransfer?: LiveTransferOptions | undefined;
     maxDays: number;
     minRetainedCushion: number;
     payoutRequestPolicy?: PayoutRequestPolicy | undefined;
     payoutRequestSize: number | undefined;
-    priorFundedResetsUsed?: number;
+    priorFundedResetsUsed?: number | undefined;
     sink: PayoutSink;
 }
 

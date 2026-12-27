@@ -47,7 +47,11 @@ export function ChartPlaceholderFrame({
     );
 }
 
-export function ChartXAxisLabel({ children }: { readonly children?: string }) {
+export function ChartXAxisLabel({
+    children,
+}: {
+    readonly children?: string | undefined;
+}) {
     return children === undefined ? null : (
         <span className="text-center" data-slot="chart-x-label">
             {children}

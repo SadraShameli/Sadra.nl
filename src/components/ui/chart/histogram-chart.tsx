@@ -28,7 +28,7 @@ interface HistogramChartProperties {
     readonly className?: string;
     readonly countLabel: string;
     readonly isDiscrete?: boolean;
-    readonly marks?: readonly HistogramMark[];
+    readonly marks?: readonly HistogramMark[] | undefined;
     readonly maxTicks?: number;
     readonly size?: ChartSize;
     readonly tickTextOf: (scale: ValueScale) => TickText;

@@ -22,7 +22,7 @@ import { cn } from '~/lib/utilities';
 
 export interface SearchComboboxField {
     readonly className?: string;
-    readonly describedBy?: string;
+    readonly describedBy?: string | undefined;
     readonly id?: string;
     readonly isInvalid?: boolean;
     readonly label?: string;

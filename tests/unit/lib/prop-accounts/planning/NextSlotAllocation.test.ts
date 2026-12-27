@@ -208,7 +208,7 @@ function creditSensitiveSlot(): NextSlotEngineSlot<NextSlotOptimumFigures> {
 
 function documentedFigures(
     overrides: Partial<NextSlotDocumentedFigures> & {
-        readonly monthlyNet?: number;
+        readonly monthlyNet?: number | undefined;
     } = {},
 ): NextSlotDocumentedFigures {
     const { monthlyNet = 300, ...rest } = overrides;

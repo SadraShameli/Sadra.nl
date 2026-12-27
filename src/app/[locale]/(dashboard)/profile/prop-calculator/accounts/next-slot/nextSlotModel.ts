@@ -99,7 +99,7 @@ export interface NextSlotModelInputs {
     readonly objective?: SizingObjective | undefined;
     readonly requests: readonly OverviewRequest[];
     readonly rulebook: RulebookParameters;
-    readonly sortKey?: NextSlotSortKey;
+    readonly sortKey?: NextSlotSortKey | undefined;
     readonly today: string;
     readonly trades: number;
 }

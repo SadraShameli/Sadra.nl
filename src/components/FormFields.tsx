@@ -49,7 +49,7 @@ export function FormNumberField<
     label: string;
     name: FieldPathByValue<TFieldValues, null | number | undefined>;
     onValueChange?: (value: number) => void;
-    placeholder?: string;
+    placeholder?: string | undefined;
     scale?: number;
 }) {
     return (

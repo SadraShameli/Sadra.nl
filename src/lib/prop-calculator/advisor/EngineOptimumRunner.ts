@@ -87,7 +87,7 @@ export interface LadderRefusedEngineOptimumResult {
 }
 
 export interface LadderScoredEngineOptimumResult {
-    readonly documentedScore?: LadderScore;
+    readonly documentedScore?: LadderScore | undefined;
     readonly kind: LadderEngineOptimumResultKind.Scored;
     readonly ladder: LadderSearchResult;
     readonly source: LadderSearchRequestSource;

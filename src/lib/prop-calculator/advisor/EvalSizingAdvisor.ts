@@ -88,21 +88,21 @@ const EVAL_LADDER_DEFAULT_SEED = 42;
 
 export interface EvalSizingAdvisorInput {
     readonly account: ReconstructedFundedOrEvalAccount;
-    readonly accountPolicy?: FirmAccountPolicy;
+    readonly accountPolicy?: FirmAccountPolicy | undefined;
     readonly fundedHorizonDays?: number;
     readonly maxEvalDays: number;
     readonly measuredRebuyLag?: MeasuredRebuyLag | null;
     readonly personalCaps?: PersonalCaps;
     readonly personalDll?: Dollars | null;
     readonly personalRetainedCushion?: Dollars | null;
-    readonly planRulesFingerprint?: null | PlanRulesFingerprintCheck;
+    readonly planRulesFingerprint?: null | PlanRulesFingerprintCheck | undefined;
     readonly positionSizing?: null | {
         readonly instrument: InstrumentSymbol;
         readonly stopPoints: number;
     };
     readonly rulebook: RulebookParameters;
     readonly seed?: number;
-    readonly sims?: number;
+    readonly sims?: number | undefined;
     readonly snapshotAsOf: string;
     readonly substate: AccountSubstate.Suspended | null;
     readonly today: string;

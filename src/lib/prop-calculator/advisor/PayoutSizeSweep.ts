@@ -84,7 +84,7 @@ export interface PayoutSizeSweepNoOptimumResult {
 export interface PayoutSizeSweepOptimum {
     readonly creditSensitive: boolean;
     readonly cumulativePayoutTrigger?: CumulativePayoutTriggerAssumption;
-    readonly isDocumentedWithinNoise?: boolean;
+    readonly isDocumentedWithinNoise?: boolean | undefined;
     readonly liveTransfer?: LiveTransferHazardAssumption;
     readonly objective: PayoutSizeSweepObjective;
     readonly personalOverride: null | PersonalPayoutOverrideResult;
@@ -94,7 +94,7 @@ export interface PayoutSizeSweepOptimum {
 
 export interface PayoutSizeSweepRequest {
     readonly comparesDocumentedSize?: boolean;
-    readonly personalOverrideRequest?: null | number;
+    readonly personalOverrideRequest?: null | number | undefined;
     readonly source: AdviceSource.PayoutSizeSweep;
     readonly spec: DocumentedPolicySpec;
 }

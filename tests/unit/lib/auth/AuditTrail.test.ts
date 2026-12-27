@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { authAuditHooks } from '~/lib/auth/AuditTrail';
 
 const audited = vi.hoisted(() => {
-    const lines: { fields?: object; message: string }[] = [];
+    const lines: { fields?: object | undefined; message: string }[] = [];
     return {
         lines,
         record: (message: string, fields?: object) => {

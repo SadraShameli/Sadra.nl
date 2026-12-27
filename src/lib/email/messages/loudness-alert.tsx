@@ -13,8 +13,8 @@ import {
 import { BaseEmail } from '~/lib/email/templates/base';
 
 interface LoudnessAlertTemplateProperties {
-    deviceName?: string;
-    locationName?: string;
+    deviceName?: string | undefined;
+    locationName?: string | undefined;
     threshold: number;
     value: number;
 }

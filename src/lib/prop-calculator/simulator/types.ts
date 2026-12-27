@@ -82,8 +82,8 @@ export type DayRunOptions = EvalDayRunOptions | FundedDayRunOptions;
 export interface EvalAttemptOptions {
     commission: Dollars;
     dayPolicy: DayPolicy;
-    idleDayProbability?: number;
-    intradayPathStepsPerR?: number;
+    idleDayProbability?: number | undefined;
+    intradayPathStepsPerR?: number | undefined;
     maxEvalDays: number;
     plan: Plan;
     positionSizing: null | PositionSizingConfig;
@@ -124,7 +124,7 @@ export interface EvalSimStart {
 
 export type EvalWithRetriesOptions = EvalAttemptOptions &
     EvalRetryLimit & {
-        discounts?: CouponDiscounts;
+        discounts?: CouponDiscounts | undefined;
     };
 
 export interface EvalWithRetriesResult {
@@ -241,7 +241,7 @@ export interface FundedDayStepOptions {
     state: AccountState;
     stats: PhaseStats;
     tracker: FundedCycleTracker;
-    tradeRng?: (tradeIndex: number) => Rng;
+    tradeRng?: ((tradeIndex: number) => Rng) | undefined;
     winrate: Fraction0to1;
 }
 
@@ -262,15 +262,15 @@ export interface FundedHorizonOptions {
     dayPolicy: DayPolicy;
     discounts: CouponDiscounts | undefined;
     fundedHorizonDays: number;
-    idleDayProbability?: number;
-    intradayPathStepsPerR?: number;
-    liveTransfer?: LiveTransferOptions;
+    idleDayProbability?: number | undefined;
+    intradayPathStepsPerR?: number | undefined;
+    liveTransfer?: LiveTransferOptions | undefined;
     minRetainedCushion: Dollars;
-    payoutRequestPolicy?: PayoutRequestPolicy;
+    payoutRequestPolicy?: PayoutRequestPolicy | undefined;
     payoutRequestSize: Dollars | undefined;
     plan: Plan;
     positionSizing: null | PositionSizingConfig;
-    replay?: ReplayCursor;
+    replay?: ReplayCursor | undefined;
     rng: Rng;
     rrRatio: number;
     rungSizing: RungSizing;
@@ -302,7 +302,7 @@ export interface FundedSimStart {
 
 export interface LiveDayRunOptions {
     commission: Dollars;
-    idleDayProbability?: number;
+    idleDayProbability?: number | undefined;
     plan: LivePlan;
     positionSizing: PositionSizingConfig;
     rng: Rng;
@@ -337,13 +337,13 @@ export interface LiveOutputs {
 }
 
 export interface LiveSimInputs {
-    commissionPerRoundTrip?: number;
+    commissionPerRoundTrip?: number | undefined;
     horizonDays: number;
-    idleDayProbability?: number;
+    idleDayProbability?: number | undefined;
     instrument: InstrumentSymbol;
-    payoutRequestSize?: number;
+    payoutRequestSize?: number | undefined;
     plan: LivePlan;
-    retainedCushion?: number;
+    retainedCushion?: number | undefined;
     rrRatio: number;
     seed: number;
     stopPoints: number;
@@ -437,28 +437,28 @@ export interface SimEstimates {
 }
 
 export interface SimInputs {
-    commissionPerRoundTrip?: number;
-    copyAccounts?: number;
-    dayStop?: DayStopRule;
+    commissionPerRoundTrip?: number | undefined;
+    copyAccounts?: number | undefined;
+    dayStop?: DayStopRule | undefined;
     discounts?: CouponDiscounts | undefined;
     evalDayPolicy?: DayPolicy | undefined;
     fundedCushionPercent?: Fraction0to1 | undefined;
     fundedDayPolicy?: DayPolicy | undefined;
     fundedHorizonDays: number;
     fundedRiskPerTrade?: number | undefined;
-    fundedRrRatio?: number;
+    fundedRrRatio?: number | undefined;
     fundedTradesPerDay?: number | undefined;
     idleDayProbability?: number | undefined;
     instrument?: InstrumentSymbol | undefined;
     intradayPathStepsPerR?: number | undefined;
     liveTransferHazard?: Fraction0to1 | undefined;
-    maxAttempts?: number;
+    maxAttempts?: number | undefined;
     maxEvalDays: number;
     minRetainedCushion?: number | undefined;
-    payoutRequestPolicy?: PayoutRequestPolicy;
+    payoutRequestPolicy?: PayoutRequestPolicy | undefined;
     payoutRequestSize?: number | undefined;
     plan: Plan;
-    rebuyLagDays?: number;
+    rebuyLagDays?: number | undefined;
     riskPerTrade: number;
     rrRatio: number;
     rungSizing?: RungSizing | undefined;
@@ -466,7 +466,7 @@ export interface SimInputs {
     stopPoints?: number | undefined;
     tradesPerDay: number;
     trials: number;
-    verifiedCumulativePayoutTrigger?: number;
+    verifiedCumulativePayoutTrigger?: number | undefined;
     winrate: number;
 }
 
@@ -561,17 +561,17 @@ export interface TrialOptions {
     fundedDayPolicy: DayPolicy;
     fundedHorizonDays: number;
     fundedRrRatio?: number | undefined;
-    idleDayProbability?: number;
-    intradayPathStepsPerR?: number;
-    liveTransfer?: LiveTransferOptions;
+    idleDayProbability?: number | undefined;
+    intradayPathStepsPerR?: number | undefined;
+    liveTransfer?: LiveTransferOptions | undefined;
     maxAttempts: number;
     maxEvalDays: number;
     minRetainedCushion: Dollars;
-    payoutRequestPolicy?: PayoutRequestPolicy;
+    payoutRequestPolicy?: PayoutRequestPolicy | undefined;
     payoutRequestSize: Dollars | undefined;
     plan: Plan;
     positionSizing: null | PositionSizingConfig;
-    replay?: ReplayCursor;
+    replay?: ReplayCursor | undefined;
     rng: Rng;
     rrRatio: number;
     rungSizing: RungSizing;
@@ -632,17 +632,17 @@ export type TrialStart =
 interface DayRunCommonOptions {
     commission: Dollars;
     dayPolicy: DayPolicy;
-    idleDayProbability?: number;
-    intradayPathStepsPerR?: number;
+    idleDayProbability?: number | undefined;
+    intradayPathStepsPerR?: number | undefined;
     plan: Plan;
     positionSizing: null | PositionSizingConfig;
-    replay?: ReplayCursor;
+    replay?: ReplayCursor | undefined;
     rng: Rng;
     rrRatio: number;
     rungSizing: RungSizing;
     state: AccountState;
     stats: PhaseStats;
-    tradeRng?: (tradeIndex: number) => Rng;
+    tradeRng?: ((tradeIndex: number) => Rng) | undefined;
     winrate: Fraction0to1;
 }
 

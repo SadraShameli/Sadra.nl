@@ -35,7 +35,7 @@ export type RunListStatus = (typeof RUN_LIST_STATUSES)[number];
 
 export interface RunOutcome extends Partial<RunFailure> {
     externalId?: ExternalId;
-    mayBePosted?: true;
+    mayBePosted?: true | undefined;
     status: 'failed' | 'posted';
     uncertainAt?: string;
 }

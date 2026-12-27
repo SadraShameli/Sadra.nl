@@ -14,8 +14,8 @@ export interface PlannedLift {
 }
 
 export interface PlannedSets {
-    readonly effort?: number;
-    readonly percent?: number;
+    readonly effort?: number | undefined;
+    readonly percent?: number | undefined;
     readonly text: string;
 }
 

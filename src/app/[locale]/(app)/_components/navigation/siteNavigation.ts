@@ -61,7 +61,7 @@ export interface NavEntry {
     readonly id: NavEntryId;
     readonly labelKey: NavigationKey;
     readonly links: readonly NavLink[];
-    readonly site?: ExternalUrl;
+    readonly site?: ExternalUrl | undefined;
 }
 
 export interface NavLink {

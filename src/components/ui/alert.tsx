@@ -27,7 +27,7 @@ type AlertProperties = React.HTMLAttributes<HTMLDivElement> &
     VariantProps<typeof alertVariants>;
 
 type AlertTitleProperties = React.HTMLAttributes<HTMLHeadingElement> & {
-    as?: TitleTag;
+    as?: TitleTag | undefined;
 };
 
 type AlertVariant = NonNullable<AlertProperties['variant']>;

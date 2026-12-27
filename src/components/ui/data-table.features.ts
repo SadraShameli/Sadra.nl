@@ -126,13 +126,13 @@ export enum DataTableSubject {
 }
 
 export type DataTableColumnMeta = {
-    align?: DataTableAlign;
-    cardPriority?: DataTableCardPriority;
+    align?: DataTableAlign | undefined;
+    cardPriority?: DataTableCardPriority | undefined;
     isHeaderHidden?: boolean;
     isHiddenInCards?: boolean;
     isLongText?: boolean;
     isRowActions?: boolean;
-    isRowHeader?: boolean;
+    isRowHeader?: boolean | undefined;
     isShortened?: boolean;
     kind?: DataTableColumnKind;
     label?: string;
@@ -189,7 +189,7 @@ export type DataTableServerPagination = {
     onPageSizeChange?: (pageSize: number) => void;
     pageIndex: number;
     pageSize: number;
-    totalCount?: number;
+    totalCount?: number | undefined;
 };
 
 export type DataTableSlot<TData extends RowData> =

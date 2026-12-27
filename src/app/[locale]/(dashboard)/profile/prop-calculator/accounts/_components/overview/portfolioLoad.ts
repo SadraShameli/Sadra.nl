@@ -64,7 +64,7 @@ export type OverviewAccountRow = AlertAccountRow &
         PropAccountRow,
         'dashboardConvention' | 'firstFundedTradeOn' | 'liveStartBalanceCents'
     > & {
-        readonly hasCorruptTags?: boolean;
+        readonly hasCorruptTags?: boolean | undefined;
         readonly personalRules?: null | PropAccountRow['personalRules'];
     };
 

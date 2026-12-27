@@ -33,7 +33,7 @@ export interface DocumentedSizingOfOptions {
     readonly accountPolicy?: FirmAccountPolicy;
     readonly instrument?: InstrumentSymbol | null;
     readonly paidPayoutsSinceLastLiveAccount?: null | number;
-    readonly personalCaps?: PersonalCaps;
+    readonly personalCaps?: PersonalCaps | undefined;
     readonly personalDll?: Dollars | null;
     readonly stopPoints?: number;
 }

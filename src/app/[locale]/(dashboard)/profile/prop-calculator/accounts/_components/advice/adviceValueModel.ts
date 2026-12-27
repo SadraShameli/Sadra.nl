@@ -105,13 +105,13 @@ export enum ValueSectionKind {
 
 export interface AdviceValueRequestInput {
     readonly account: ReconstructedAccount;
-    readonly accountPolicy?: FirmAccountPolicy;
+    readonly accountPolicy?: FirmAccountPolicy | undefined;
     readonly advice: Advice;
     readonly measuredRebuyLag?: MeasuredRebuyLag | null;
     readonly personalCaps: PersonalCaps;
     readonly personalDll: Dollars | null;
-    readonly personalPayoutOverride?: Dollars | null;
-    readonly personalRetainedCushion?: Dollars | null;
+    readonly personalPayoutOverride?: Dollars | null | undefined;
+    readonly personalRetainedCushion?: Dollars | null | undefined;
     readonly plan: Plan;
     readonly positionSizing?: EnginePolicyPositionSizing | null;
     readonly rulebook: RulebookParameters;

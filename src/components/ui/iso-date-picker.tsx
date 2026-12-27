@@ -38,18 +38,18 @@ export function IsoDatePicker({
     value,
     weekStartsOn,
 }: {
-    readonly 'aria-describedby'?: string;
+    readonly 'aria-describedby'?: string | undefined;
     readonly 'aria-invalid'?: boolean;
     readonly 'aria-label'?: string;
     readonly className?: string;
     readonly disabled?: boolean;
     readonly id?: string;
     readonly max?: string | undefined;
-    readonly min?: string;
+    readonly min?: string | undefined;
     readonly name?: string;
     readonly onBlur?: () => void;
     readonly onChange: (isoDate: string) => void;
-    readonly placeholder?: string;
+    readonly placeholder?: string | undefined;
     readonly ref?: React.Ref<HTMLInputElement>;
     readonly value: null | string | undefined;
     readonly weekStartsOn?: CalendarWeekStart;

@@ -22,8 +22,8 @@ import { takenText } from './replayFlags';
 import { formatCurrencyWithSe, readFraction, TablePrinter } from './shared';
 
 export interface RoomShareArguments {
-    'funded-room-share'?: string;
-    'room-share'?: string;
+    'funded-room-share'?: string | undefined;
+    'room-share'?: string | undefined;
 }
 
 export interface RoomShares {

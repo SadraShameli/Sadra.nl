@@ -15,7 +15,7 @@ export type EdgePlausibilityNoteInputs = Pick<
     EdgePlausibilityInputs,
     'rrRatio' | 'winrate'
 > & {
-    compoundStartDollars?: number;
+    compoundStartDollars?: number | undefined;
     tradesPerDay?: number | undefined;
 };
 

@@ -19,7 +19,7 @@ interface StatusCardProperties {
     readonly heading: EmphasisHeading;
     readonly lead: string;
     readonly object: ReactNode;
-    readonly retry?: () => void;
+    readonly retry?: (() => void) | undefined;
 }
 
 export function StatusScreen(properties: StatusCardProperties) {

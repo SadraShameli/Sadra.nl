@@ -83,7 +83,7 @@ export type DpAdviceAccount = Pick<
 
 export interface DpAdviceInput {
     readonly account: DpAdviceAccount;
-    readonly accountPolicy?: FirmAccountPolicy;
+    readonly accountPolicy?: FirmAccountPolicy | undefined;
     readonly config: DpSolveConfig;
     readonly documentedPeakRisk: null | number;
     readonly documentedRungDollars: number;

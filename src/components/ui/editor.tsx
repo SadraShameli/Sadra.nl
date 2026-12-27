@@ -227,7 +227,7 @@ interface EditorContextValue {
     editor: null | TiptapEditor;
     instance: null | TiptapEditor;
     labels: EditorLabels;
-    limit?: number;
+    limit?: number | undefined;
     linkOpeners: Set<() => LinkOpenResult>;
 }
 
@@ -648,7 +648,7 @@ interface FloatingOptions {
 
 interface SlashMenuContextValue {
     getOptionId: (value: string) => string;
-    highlightedValue?: string;
+    highlightedValue?: string | undefined;
     listboxId: string;
     onHighlight: (value: string) => void;
     onSelect: (item: EditorSlashMenuItemData) => void;
@@ -1509,7 +1509,7 @@ interface EditorCharacterCountProps extends Omit<
     asChild?: boolean;
     children?: (count: {
         characters: number;
-        limit?: number;
+        limit?: number | undefined;
         words: number;
     }) => React.ReactNode;
     mode?: 'characters' | 'words';

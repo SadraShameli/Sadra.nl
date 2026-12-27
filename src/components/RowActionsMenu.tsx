@@ -48,7 +48,7 @@ export enum StandardRowAction {
 export type RowAction = RowDownloadAction | RowLinkAction | RowSelectAction;
 
 export interface RowSelectAction extends RowActionBase {
-    readonly confirm?: RowActionConfirm;
+    readonly confirm?: RowActionConfirm | undefined;
     readonly isDestructive?: boolean;
     readonly kind: RowActionKind.Select;
     readonly onSelect: () => void;

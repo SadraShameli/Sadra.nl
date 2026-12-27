@@ -42,7 +42,7 @@ interface SubscriptionPlanOptions {
     activation?: number;
     bustDay: number;
     evalFee?: number;
-    maxEvalTradingDays?: number;
+    maxEvalTradingDays?: number | undefined;
     monthlySubscription?: number;
     profitTarget?: number;
     reset: number;

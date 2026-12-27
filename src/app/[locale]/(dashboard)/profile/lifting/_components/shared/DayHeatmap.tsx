@@ -213,7 +213,7 @@ function MonthName({
     children,
     isLast = false,
 }: {
-    readonly children?: string;
+    readonly children?: string | undefined;
     readonly isLast?: boolean;
 }) {
     return (

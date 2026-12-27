@@ -43,7 +43,7 @@ import { cn } from '~/lib/utilities';
 
 interface AssessmentDetailDialogProperties {
     onClose: () => void;
-    planName?: string;
+    planName?: string | undefined;
     row: null | StoredAssessment;
 }
 

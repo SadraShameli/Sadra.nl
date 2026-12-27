@@ -21,7 +21,7 @@ export enum RateSearchStatus {
 export interface AverageRewardConfig {
     readonly evalGrid?: EvalGridConfig;
     readonly fundedGrid?: FundedGridConfig;
-    readonly fundedWorkers?: FundedWorkerSession;
+    readonly fundedWorkers?: FundedWorkerSession | undefined;
     readonly maxSolves: number;
     readonly maxWorkers?: number | undefined;
     readonly objective: RenewalCycleObjective;

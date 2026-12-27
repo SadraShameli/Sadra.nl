@@ -127,7 +127,7 @@ export interface DpSolveConfig {
 }
 
 export interface DpSolveRuntime {
-    readonly maxWorkers?: number;
+    readonly maxWorkers?: number | undefined;
 }
 
 type KeyedFieldsOf<Table> = {

@@ -238,7 +238,7 @@ function StrategySummary({
     risk,
     summary,
 }: {
-    readonly figure?: BankrollCycleFigure;
+    readonly figure?: BankrollCycleFigure | undefined;
     readonly label: string;
     readonly risk: number;
     readonly summary: BankrollProjectionSummary | null;

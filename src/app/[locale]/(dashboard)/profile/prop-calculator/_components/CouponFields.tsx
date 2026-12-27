@@ -54,7 +54,7 @@ export function CouponFields({
 }: {
     readonly accountCount: number;
     readonly discounts: CouponDiscountFields;
-    readonly errors?: Partial<Record<CouponPercentName, string>>;
+    readonly errors?: Partial<Record<CouponPercentName, string | undefined>>;
     readonly idPrefix?: string;
     readonly onChange: (patch: Partial<CouponDiscountFields>) => void;
     readonly onReset?: () => void;
@@ -212,7 +212,7 @@ function DiscountField({
     value,
 }: {
     readonly children?: ReactNode;
-    readonly error?: string;
+    readonly error?: string | undefined;
     readonly id: string;
     readonly info?: string;
     readonly isDisabled?: boolean;

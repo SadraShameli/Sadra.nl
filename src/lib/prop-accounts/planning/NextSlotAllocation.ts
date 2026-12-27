@@ -194,7 +194,7 @@ export interface NextSlotInputs {
     readonly objective: SizingObjective;
     readonly requestedPayoutDollars: number;
     readonly scaleGate: null | ScaleGate;
-    readonly sortKey?: NextSlotSortKey;
+    readonly sortKey?: NextSlotSortKey | undefined;
     readonly today: string;
 }
 

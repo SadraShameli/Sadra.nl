@@ -49,7 +49,7 @@ interface PlanStat {
 interface PlanStatsProperties {
     className?: string;
     plan: Plan;
-    stage?: AccountStage;
+    stage?: AccountStage | undefined;
 }
 
 export default function PlanStats({

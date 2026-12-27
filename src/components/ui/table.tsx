@@ -17,7 +17,7 @@ function Table({
     isFirstColumnFixed = false,
     ...properties
 }: React.ComponentProps<'table'> & {
-    readonly containerClassName?: string;
+    readonly containerClassName?: string | undefined;
     readonly containerProps?: TableContainerProperties;
     readonly isFirstColumnFixed?: boolean;
 }) {

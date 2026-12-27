@@ -19,19 +19,19 @@ import { groupedNumberList, withoutListGrouping } from './numberRule';
 
 interface CheckedFieldProperties {
     readonly children?: ReactNode;
-    readonly describedBy?: string;
+    readonly describedBy?: string | undefined;
     readonly end?: ReactNode;
-    readonly error?: null | string;
+    readonly error?: null | string | undefined;
     readonly hint?: ReactNode;
     readonly id: string;
     readonly info?: ReactNode;
     readonly isDisabled?: boolean;
-    readonly isOptional?: boolean;
-    readonly isWhole?: boolean;
+    readonly isOptional?: boolean | undefined;
+    readonly isWhole?: boolean | undefined;
     readonly label: string;
     readonly onTextChange: (canonical: string) => void;
     readonly placeholder?: string;
-    readonly shape?: TypedNumberShape;
+    readonly shape?: TypedNumberShape | undefined;
     readonly text: string;
 }
 

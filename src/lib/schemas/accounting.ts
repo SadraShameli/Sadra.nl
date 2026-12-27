@@ -14,8 +14,8 @@ import { errorText } from '~/lib/i18n/ErrorText';
 import { formNameSchema } from '~/lib/schemas/formText';
 
 function hasValidAmountRange(v: {
-    maxAmount?: null | number;
-    minAmount?: null | number;
+    maxAmount?: null | number | undefined;
+    minAmount?: null | number | undefined;
 }): boolean {
     return (
         v.minAmount == null || v.maxAmount == null || v.minAmount <= v.maxAmount
@@ -23,8 +23,8 @@ function hasValidAmountRange(v: {
 }
 
 function hasValidDateRange(v: {
-    dateFrom?: null | string;
-    dateTo?: null | string;
+    dateFrom?: null | string | undefined;
+    dateTo?: null | string | undefined;
 }): boolean {
     return v.dateFrom == null || v.dateTo == null || v.dateFrom <= v.dateTo;
 }

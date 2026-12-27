@@ -25,7 +25,7 @@ import {
 } from './emailCodeHarness';
 
 const audited = vi.hoisted(() => {
-    const lines: { fields?: object; message: string }[] = [];
+    const lines: { fields?: object | undefined; message: string }[] = [];
     return {
         lines,
         record: (message: string, fields?: object) => {

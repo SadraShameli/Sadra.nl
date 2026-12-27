@@ -63,7 +63,7 @@ export interface AdvisorWorkerRequest {
     readonly optIns: PlanOptIns;
     readonly planSerial: string;
     readonly requests: readonly EngineOptimumRequest[];
-    readonly values?: AdvisorValueRequest;
+    readonly values?: AdvisorValueRequest | undefined;
 }
 
 export interface AdvisorWorkerResult {

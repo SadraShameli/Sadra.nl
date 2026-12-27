@@ -187,7 +187,7 @@ describe('the web never runs a simulation the engine refuses (PT-11f)', () => {
         }: {
             computationKey: string;
             compute: (signal: AbortSignal) => Cell[] | Promise<Cell[]>;
-            refusal?: null | string;
+            refusal?: null | string | undefined;
         }) {
             latest = useDebouncedComputation(
                 ComputationId.Sensitivity,

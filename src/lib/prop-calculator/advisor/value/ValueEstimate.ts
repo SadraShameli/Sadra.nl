@@ -41,7 +41,7 @@ export interface ValueResult extends DualValueEstimate {
     readonly kind: ValueResultKind.Value;
     readonly liveTransfer?: LiveTransferHazardAssumption | undefined;
     readonly seed: number;
-    readonly sharedError?: FromStateSharedError;
+    readonly sharedError?: FromStateSharedError | undefined;
     readonly trials: number;
 }
 

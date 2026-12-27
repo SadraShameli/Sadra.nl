@@ -515,7 +515,7 @@ const payoutEditableShape = {
 };
 
 export interface PayoutDateOrderFields {
-    readonly approvedOn?: null | string;
+    readonly approvedOn?: null | string | undefined;
     readonly paidOn: null | string;
     readonly requestedOn: string;
 }
@@ -526,7 +526,7 @@ export interface PayoutDateOrderIssue {
 }
 
 interface PayoutConsistencyFields {
-    readonly approvedOn?: null | string;
+    readonly approvedOn?: null | string | undefined;
     readonly grossCents: number;
     readonly netCents: null | number;
     readonly paidOn: null | string;

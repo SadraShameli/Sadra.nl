@@ -14,7 +14,7 @@ export interface RoomDayPolicyOptions {
     readonly phase: TradingPhase;
     readonly plan: Plan;
     readonly share: Fraction0to1;
-    readonly stopRule?: DayStopRule;
+    readonly stopRule?: DayStopRule | undefined;
 }
 
 export function roomDayPolicy(options: RoomDayPolicyOptions): DayPolicy {

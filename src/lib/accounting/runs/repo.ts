@@ -128,16 +128,16 @@ export interface CreateRunInput {
 }
 
 export interface RunListFilter {
-    accountingCredentialId?: CredentialId;
-    counterpart?: string;
-    status?: RunListStatus;
+    accountingCredentialId?: CredentialId | undefined;
+    counterpart?: string | undefined;
+    status?: RunListStatus | undefined;
 }
 
 export interface RunListOptions extends RunListFilter {
     limit?: number;
     offset?: number;
-    sortBy?: RunSortKey;
-    sortDir?: SortDirection;
+    sortBy?: RunSortKey | undefined;
+    sortDir?: SortDirection | undefined;
 }
 
 export class AccountingRunRepo {

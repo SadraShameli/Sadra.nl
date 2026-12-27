@@ -53,12 +53,12 @@ export interface LiveArguments {
     'horizon-days': string;
     'idle-day-probability': string;
     instrument: InstrumentSymbol;
-    'request-size'?: string;
+    'request-size'?: string | undefined;
     rr: string;
     seed: string;
-    'stop-points'?: string;
+    'stop-points'?: string | undefined;
     tpd: string;
-    'transition-profit'?: string;
+    'transition-profit'?: string | undefined;
     trials: string;
     winrate: string;
 }

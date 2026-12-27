@@ -21,7 +21,11 @@ function currentHandle(): StreamHandle<StageEvent> {
     return latest.handle;
 }
 
-function Probe({ connectionLost }: { readonly connectionLost?: string }) {
+function Probe({
+    connectionLost,
+}: {
+    readonly connectionLost?: string | undefined;
+}) {
     latest.handle = useImportStream<StageEvent>(connectionLost);
     return null;
 }

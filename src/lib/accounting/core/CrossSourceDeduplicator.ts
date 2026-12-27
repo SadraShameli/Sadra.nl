@@ -58,7 +58,7 @@ export class CrossSourceDeduplicator {
 
 export function isIncomingPayout(tx: {
     direction: string;
-    isRefund?: boolean;
+    isRefund?: boolean | undefined;
 }): boolean {
     return tx.direction === 'IN' && tx.isRefund !== true;
 }

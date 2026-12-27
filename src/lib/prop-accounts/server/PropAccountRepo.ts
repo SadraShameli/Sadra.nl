@@ -115,9 +115,9 @@ const ACCOUNT_REF_COLUMNS = {
 };
 
 export interface AccountListFilter {
-    readonly firmId?: FirmId;
+    readonly firmId?: FirmId | undefined;
     readonly includeArchived: boolean;
-    readonly stage?: AccountStage;
+    readonly stage?: AccountStage | undefined;
 }
 
 export interface EditedAccount {
@@ -127,7 +127,7 @@ export interface EditedAccount {
 }
 
 export interface EventRange {
-    readonly accountId?: string;
+    readonly accountId?: string | undefined;
     readonly from: string;
     readonly to: string;
 }
