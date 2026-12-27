@@ -375,7 +375,7 @@ describe('the test suite speed guard', () => {
         },
     );
 
-    it('leaves the vitest config on its default 5 second test timeout and 10 second hook timeout', () => {
+    it('sets no test, hook or teardown timeout above 10 seconds in the vitest config', () => {
         expect(configuredTimeouts(config, 'vitest.config')).toEqual([]);
     });
 

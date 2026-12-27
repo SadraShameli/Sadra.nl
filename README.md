@@ -12,7 +12,7 @@ Sadra Shameli's personal site combines a portfolio and résumé with tools for t
 
 ## Local development
 
-Use Bun 1.5 or later, Make and Docker with `docker-compose` available. From the repository root, copy [the environment example](.env.example) and configure `.env` before running setup. Bun runs Next.js. The build starts the CLI directly so Turbopack can isolate PostCSS and source loaders in child processes without forwarding Bun flags to Node.js. Use Node.js 26 LTS for the full Vitest suite because the TypeScript 7.1 synchronous compiler API requires Node child-process streams. For the bundled database, point `DATABASE_URL` at the local PostgreSQL service defined in [docker-compose.yml](docker-compose.yml).
+Use Bun 1.5 or later, Make and Docker with `docker-compose` available. From the repository root, copy [the environment example](.env.example) and configure `.env` before running setup. `[run] bun = true` in [bunfig.toml](bunfig.toml) makes `bun run` start every tool with Bun, and also the child processes in which Turbopack isolates PostCSS and source loaders. The unit tests that read source code use the synchronous compiler API of TypeScript 7.1, which requires Node child-process streams: run those from a terminal with `bunx vitest run <file>` and Node.js 26 LTS, because `bunx` ignores that setting. For the bundled database, point `DATABASE_URL` at the local PostgreSQL service defined in [docker-compose.yml](docker-compose.yml).
 
 ```sh
 cp .env.example .env
@@ -54,10 +54,11 @@ The hosted site runs this executable: the [Dockerfile](Dockerfile) builds it for
 | `bun lint` / `bun fmt --check`               | Check code and formatting with Bun using [bunfig.toml](bunfig.toml).                                  |
 | `bun run fix`                                | Apply lint fixes and format the project. Stylelint checks CSS and SCSS rules.                         |
 | `bun run check`                              | Run Bun type checks, lint and formatting checks, Stylelint, Knip and route tests.                     |
-| `bun run test`                               | Run the Vitest suites in [tests/unit](tests/unit).                                                    |
-| `bun run test:e2e`                           | Run the Playwright suites in [tests/e2e](tests/e2e), including the homepage and endpoint smoke tests. |
+| `bun run test`                               | Run the unit and DOM tests in [tests/unit](tests/unit).                                               |
+| `bun run test:integration`                   | Run the tests in [tests/integration](tests/integration).                                              |
+| `bun run test:e2e`                           | Build the site, then run the Playwright suites in [tests/e2e](tests/e2e) on that build.               |
 
-Install the Playwright browser with `bunx playwright install chromium` before the first browser test run. The default [Playwright configuration](playwright.config.ts) can start the local development server.
+Install the Playwright browser with `bunx playwright install chromium` before the first browser test run. The [Playwright configuration](playwright.config.ts) starts the built site itself, on a port of its own.
 
 ## Production deployment
 

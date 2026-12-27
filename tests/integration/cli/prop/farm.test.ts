@@ -12,7 +12,7 @@ import {
     tradeFileText,
 } from '~/lib/prop-calculator/replay';
 
-import { restoreExitCode } from './exitCode';
+import { restoreExitCode } from '~tests/unit/cli/prop/exitCode';
 
 const FIRST_DAY = 17_000;
 

@@ -1,3 +1,9 @@
+[install]
+exact = true
+
+[run]
+bun = true
+
 [fmt]
 ignorePatterns = [
     "out/",
@@ -11,11 +17,11 @@ ignorePatterns = [
 ]
 printWidth = 80
 singleQuote = true
+sortImports = true
 tabWidth = 4
 
 [fmt.sortTailwindcss]
 stylesheet = "./src/styles/styles.css"
-functions = []
 
 [lint]
 typeAware = true

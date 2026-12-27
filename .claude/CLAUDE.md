@@ -79,6 +79,11 @@ line.
 - **Run Vitest from the repo root** (`bunx vitest run tests/unit/...`), never
   from inside `tests/`: from a subfolder it skips `vitest.config.ts` (the `~/`
   alias fails) and writes its cache to a nested `node_modules/.vite`.
+- **`bun run` starts every tool with Bun** (`[run] bun = true`), `bunx` in a
+  terminal uses the installed Node. The tests that reach `typescript/sync`
+  (through `tests/unit/parseSource.ts`) need Node: run those with `bunx`.
+- `bun run test` is the unit and DOM tests, `bun run test:integration` the
+  tests in `tests/integration`, `bun run test:e2e` builds the site first.
 - **Verify UI changes in a real browser**: drive the user's running dev
   server (`localhost:3000`) through the Chrome DevTools MCP or the built-in
   browser pane, and check both the Day and Night themes. If no dev server is
