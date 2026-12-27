@@ -1,5 +1,5 @@
 import type { BunOptions, ErrorEvent as ErrorReport } from '@sentry/bun';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
     cleanAddress,
@@ -9,6 +9,7 @@ import {
     cleanText,
     codeOf,
     holdsData,
+    limitOf,
     reportOptions,
     visitorAddress,
     withAbsoluteFilename,
@@ -105,6 +106,8 @@ const FULL = reportWith({
     },
 });
 
+const WORDS = ['afmelden', 'contact', 'print', 'tools', 'v1'];
+
 describe('a report', () => {
     it.each([true, false])(
         'holds nothing private, with words: %s',
@@ -118,7 +121,9 @@ describe('a report', () => {
     );
 
     it('says what broke, where, in which version and at whose', () => {
-        expect(cleanReport(FULL, { hasWords: false })).toMatchObject({
+        expect(
+            cleanReport(FULL, { addressWords: WORDS, hasWords: false }),
+        ).toMatchObject({
             contexts: { runtime: { name: 'bun', version: '1.5.0' } },
             exception: {
                 values: [
@@ -227,7 +232,7 @@ describe('a report', () => {
         expect(report.exception?.values?.[0]).not.toHaveProperty('value');
         expect(report).not.toHaveProperty('message');
         expect(report.request).toEqual({ method: 'POST' });
-        expect(report.transaction).toBe('*');
+        expect(report.transaction).toBe('/*/*');
     });
 });
 
@@ -436,6 +441,52 @@ describe('a text that is cut', () => {
     });
 });
 
+describe('a limit', () => {
+    const minute = { inAll: 3, ofOne: 2, what: 'reports', withinMs: 60_000 };
+
+    beforeEach(() => {
+        vi.useFakeTimers();
+        vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    });
+
+    afterEach(() => {
+        vi.useRealTimers();
+        vi.restoreAllMocks();
+    });
+
+    it('is for everybody apart and for all together, and starts anew', () => {
+        const hasRoom = limitOf(minute);
+        expect(['a', 'a', 'a', 'b', 'b', 'c'].map(hasRoom)).toEqual([
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+        ]);
+        expect(console.warn).toHaveBeenCalledExactlyOnceWith(
+            'More than 3 reports: Sentry gets no more for now.',
+        );
+
+        vi.advanceTimersByTime(60_000);
+        expect(hasRoom('a')).toBe(true);
+    });
+
+    it('stops a storm of errors, whatever kinds they are', () => {
+        const { beforeSend } = reportOptions({
+            dsn: 'https://invented@errors.example.test/1',
+            hasWords: false,
+            program: 'web',
+        });
+        const sent = Array.from({ length: 50 }, () =>
+            beforeSend?.(reportWith(), {}),
+        );
+
+        expect(sent.filter((report) => report !== null)).toHaveLength(20);
+        expect(console.warn).toHaveBeenCalledOnce();
+    });
+});
+
 describe('the worst report a stranger can send', () => {
     const MOST_MS = 100;
     const worst = (unit: string) => unit.repeat(4000 / unit.length);
@@ -516,7 +567,19 @@ describe('an address', () => {
         ['/[locale]/contact', '/[locale]/contact'],
         ['https://site.example.test', '/'],
     ])('%s becomes %s', (address, clean) => {
-        expect(cleanAddress(address)).toBe(clean);
+        expect(cleanAddress(address, WORDS)).toBe(clean);
+    });
+
+    it('shows no word that the site itself does not know', () => {
+        expect(cleanAddress('/contact/noor-in-the-garden', WORDS)).toBe(
+            '/contact/*',
+        );
+        expect(cleanAddress('/[locale]/(front)/:slug*/noor')).toBe(
+            '/[locale]/(front)/:slug*/*',
+        );
+        expect(
+            cleanText('No https://x.test/klant/noor or /klant/noor?q=1', WORDS),
+        ).toBe('No /*/* or /*/*');
     });
 });
 
@@ -545,17 +608,29 @@ describe('a measured step', () => {
             },
         });
 
-        expect(cleanSpan(span, true).attributes).toEqual({
+        expect(cleanSpan(span, { hasWords: true }).attributes).toEqual({
             'browser.web_vital.lcp.value': 1200,
         });
     });
 
     it.each([
         ['GET /:locale/contact', false, 'GET /:locale/contact'],
-        ['/contact/noor', false, '*'],
+        ['/contact/noor', false, '/contact/*'],
+        ['middleware GET /contact', false, 'middleware GET /contact'],
+        ['Noor opens /contact', false, '*'],
+        ['GET /contact/Noor van Voorbeeld/1234', true, 'GET /contact/*/*'],
+        [
+            'render route (app) /[a]/contact',
+            false,
+            'render route (app) /[a]/contact',
+        ],
+        ['noor', false, '*'],
         ['/contact/1234', true, '/contact/*'],
     ])('is named after its page: %s', (name, hasWords, clean) => {
-        expect(cleanSpan(spanWith({ name }), hasWords).name).toBe(clean);
+        expect(
+            cleanSpan(spanWith({ name }), { addressWords: WORDS, hasWords })
+                .name,
+        ).toBe(clean);
     });
 
     it('never shows a question to the database', () => {
@@ -564,7 +639,7 @@ describe('a measured step', () => {
             name: 'select noor',
         });
 
-        expect(cleanSpan(span, true).name).toBe('db.query');
+        expect(cleanSpan(span, { hasWords: true }).name).toBe('db.query');
     });
 });
 

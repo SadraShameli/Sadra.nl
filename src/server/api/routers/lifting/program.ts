@@ -27,7 +27,7 @@ import { integerById } from '~/server/db/integerById';
 import { programVisibleTo } from './visibility';
 
 const NAME_LENGTH = 128;
-const SLUG_NAME_LENGTH = 76;
+const SLUG_NAME_LENGTH = 80;
 
 export const liftingProgramRouter = createTRPCRouter({
     advance: protectedProcedure
@@ -101,7 +101,7 @@ export const liftingProgramRouter = createTRPCRouter({
             const locale = localeFromHeaders(ctx.headers);
             const { t } = textIn(locale, 'lifting');
             const common = textIn(locale, 'common');
-            const slug = `${program.slug.slice(0, SLUG_NAME_LENGTH)}-copy-${String(Date.now())}`;
+            const slug = `${program.slug.slice(0, SLUG_NAME_LENGTH)}-copy-${Date.now().toString(36)}`;
             const [row] = await ctx.db
                 .insert(liftingProgram)
                 .values({
@@ -147,7 +147,7 @@ export const liftingProgramRouter = createTRPCRouter({
                 .replaceAll(/[^a-z0-9]+/g, '-')
                 .replaceAll(/^-+|-+$/g, '')
                 .slice(0, SLUG_NAME_LENGTH);
-            const slug = `${baseSlug || 'program'}-${String(Date.now())}`;
+            const slug = `${baseSlug || 'program'}-${Date.now().toString(36)}`;
             const [row] = await ctx.db
                 .insert(liftingProgram)
                 .values({

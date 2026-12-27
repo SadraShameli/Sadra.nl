@@ -10,20 +10,40 @@ const passOn = vi.hoisted(() =>
 );
 
 vi.mock('~/lib/auth/server', () => ({ auth: { api: { getSession } } }));
-vi.mock('@sentry/nextjs', () => ({ handleTunnelRequestIfMatched: passOn }));
+vi.mock('@sentry/nextjs', () => ({
+    getClient: () => undefined,
+    handleTunnelRequestIfMatched: passOn,
+}));
 
 const DSN = 'https://invented@errors.example.test/1';
 const VISITOR = '192.0.2.7';
+const SITE = 'https://site.example.test';
+const BROKEN = {
+    exception: {
+        values: [
+            {
+                stacktrace: {
+                    frames: [
+                        { filename: `${SITE}/_next/static/chunks/a1.js` },
+                    ],
+                },
+                type: 'TypeError',
+            },
+        ],
+    },
+};
 
 function report(type: string, said: object): Request {
     const body = [{ dsn: DSN }, { type }, said]
         .map((line) => JSON.stringify(line))
         .join('\n');
-    return new Request('https://site.example.test/monitoring', {
+    return new Request(`${SITE}/monitoring`, {
         body,
         headers: {
             'content-length': String(body.length),
             cookie: 'invented=session',
+            host: new URL(SITE).host,
+            origin: SITE,
             'x-forwarded-for': VISITOR,
         },
         method: 'POST',
@@ -50,17 +70,30 @@ it.each([
     [
         'the account of the login',
         () => Promise.resolve({ user: { email: 'a@b.test', id: 'mina' } }),
+        'mina',
         { id: 'mina', ip_address: VISITOR },
     ],
-    ['nobody without one', () => Promise.resolve(null), { ip_address: VISITOR }],
+    [
+        'nobody when somebody else is logged in by now',
+        () => Promise.resolve({ user: { email: 'a@b.test', id: 'mina' } }),
+        'omid',
+        { ip_address: VISITOR },
+    ],
+    [
+        'nobody without one',
+        () => Promise.resolve(null),
+        'omid',
+        { ip_address: VISITOR },
+    ],
     [
         'nobody while the database is away',
         () => Promise.reject(new Error('away')),
+        'omid',
         { ip_address: VISITOR },
     ],
-])('names %s, and never extends the login', async (_name, session, user) => {
+])('names %s, and never extends the login', async (_name, session, owner, user) => {
     getSession.mockImplementation(session);
-    const { status } = await POST(report('event', { user: { id: 'omid' } }));
+    const { status } = await POST(report('event', { ...BROKEN, user: { id: owner } }));
 
     expect(status).toBe(200);
     expect(await reportedPerson()).toMatchObject({ user });
@@ -73,7 +106,7 @@ it.each([
 it('sends the report without a name when the database takes too long', async () => {
     vi.useFakeTimers();
     getSession.mockReturnValue(new Promise(() => undefined));
-    const answer = POST(report('event', {}));
+    const answer = POST(report('event', BROKEN));
     await vi.waitFor(() => {
         expect(getSession).toHaveBeenCalledOnce();
     });

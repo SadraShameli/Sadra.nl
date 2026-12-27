@@ -10,6 +10,7 @@ import {
 } from 'react';
 
 import { forgetLastToolQuery } from '~/lib/browserStorage';
+import { nameVisitor } from '~/lib/observability/browser-reports';
 
 import { endedLogin, letGoOfEndedLogin } from './endedLogin';
 import {
@@ -55,7 +56,11 @@ export function useSessionCheck(
     );
     useEffect(() => {
         setPageOwner(owner);
-        return () => setPageOwner(null);
+        nameVisitor(owner);
+        return () => {
+            setPageOwner(null);
+            nameVisitor(null);
+        };
     }, [owner]);
     useLayoutEffect(() => letGoOfEndedLogin, []);
     useLayoutEffect(() => {

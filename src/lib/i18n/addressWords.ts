@@ -115,6 +115,14 @@ export function addressTemplates(): Readonly<
     );
 }
 
+export function everyAddressWord(folders = ADDRESS_WORDS): readonly string[] {
+    return Object.entries(folders).flatMap(([shared, { dutch, inside }]) => [
+        shared,
+        dutch,
+        ...everyAddressWord(inside),
+    ]);
+}
+
 export function inOwnWords(address: string, locale: Locale): string {
     return inWords(address, (shared, dutch) =>
         locale === Locale.Dutch ? dutch : shared,

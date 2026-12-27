@@ -80,6 +80,10 @@ async function received(): Promise<z.infer<typeof sentSchema>> {
     return sentSchema.parse(await answer.json());
 }
 
+async function sentryListens(page: Page): Promise<void> {
+    await page.waitForFunction(() => '__sentry_original__' in setTimeout);
+}
+
 async function sessionValue(): Promise<string> {
     const signature = await makeSignature(PLANTED.session, BROKEN_SITE_SECRET);
     return encodeURIComponent(`${PLANTED.session}.${signature}`);
@@ -174,6 +178,7 @@ test.describe('the browser of a visitor', () => {
                 early.push(response.url());
         });
         await page.goto(withQuery(routes.contact, PLANTED));
+        await sentryListens(page);
         await throwIn(page, 'VisitorError');
 
         const error = await errorWith(({ exception }) =>
@@ -181,7 +186,7 @@ test.describe('the browser of a visitor', () => {
         );
         expect(error).toMatchObject({
             release: RELEASE,
-            tags: { program: 'browser' },
+            tags: { door: routes.contact, program: 'browser' },
         });
         expect(error.user).toEqual({ ip_address: VISITOR });
         expect(early).toEqual([]);
@@ -195,6 +200,7 @@ rootTest(
         await page.setExtraHTTPHeaders(forwarded);
         const id = await memberId(page.request);
         await page.goto(routes.profile.index);
+        await sentryListens(page);
         await throwIn(page, 'MemberError');
 
         const { user } = await errorWith(({ exception }) =>
