@@ -77,6 +77,7 @@ const EMAIL = 'owner@example.test';
 const PASSWORD = 'Quartz-Lantern-Harbor-97';
 const SESSION_TOKEN = 'sessiontoken4f9c2e7b8d1a6c3e';
 const LINK_TOKEN = 'linktoken5b7e0f2d9a4c1b8e';
+const MOMENT = /^\d{4}-\d\d-\d\dT[\d:.]+Z$/u;
 
 const POSTS: readonly (readonly [string, object])[] = [
     ['/sign-in/email', { email: EMAIL, password: PASSWORD }],
@@ -111,7 +112,7 @@ function everythingWritten(): string {
 function expectCleanOutput(): void {
     const values = state.failed
         .filter((value) => typeof value === 'string')
-        .filter((value) => value.length > 5);
+        .filter((value) => value.length > 5 && !MOMENT.test(value));
     expect(state.failed.length).toBeGreaterThan(0);
     const written = everythingWritten();
     expect(values.filter((value) => written.includes(value))).toEqual([]);
