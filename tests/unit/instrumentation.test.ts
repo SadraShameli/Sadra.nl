@@ -1,9 +1,15 @@
+import { readFileSync } from 'node:fs';
+
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+
+import { STOP_AFTER_MS } from '~/lib/accounting/runs/PostingLease';
 
 const checkImageLibrary = vi.hoisted(() => vi.fn());
 const startHousekeeping = vi.hoisted(() => vi.fn());
 const startMail = vi.hoisted(() => vi.fn());
-const endWithoutWaiting = vi.hoisted(() => vi.fn());
+const endWithoutWaiting = vi.hoisted(() =>
+    vi.fn<(endsWithinMs?: number) => void>(),
+);
 const reports = vi.hoisted(() => ({
     reportRequestError: vi.fn(),
     startServerReports: vi.fn(),
@@ -59,6 +65,17 @@ it('starts the reports first and passes on what breaks', async () => {
     );
     expect(reports.startServerReports).toHaveBeenCalledBefore(startMail);
     expect(reports.reportRequestError).toHaveBeenCalledOnce();
+});
+
+it('lets a posting to the bookkeeping end before it stops, within the time Docker gives', async () => {
+    await startOn('nodejs');
+    const [endsWithinMs] = endWithoutWaiting.mock.calls[0] ?? [];
+    const [, seconds] =
+        /stop_grace_period: (\d+)s/u.exec(
+            readFileSync('docker-compose.production.yml', 'utf8'),
+        ) ?? [];
+    expect(endsWithinMs).toBeGreaterThan(STOP_AFTER_MS);
+    expect(endsWithinMs).toBeLessThan(Number(seconds) * 1000);
 });
 
 it.each([

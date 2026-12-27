@@ -2,6 +2,8 @@ import type { Instrumentation } from 'next';
 
 import { hideFiguresAt } from '~/lib/observability/figures';
 
+const LONGEST_POSTING_ENDS_WITHIN_MS = 55_000;
+
 export const onRequestError: Instrumentation.onRequestError = async (
     ...failure
 ) => {
@@ -21,7 +23,7 @@ export const onRequestError: Instrumentation.onRequestError = async (
 export async function register(): Promise<void> {
     if (process.env.NEXT_RUNTIME !== 'nodejs') return;
     const { endWithoutWaiting } = await import('~/server/stopping');
-    endWithoutWaiting();
+    endWithoutWaiting(LONGEST_POSTING_ENDS_WITHIN_MS);
     if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
         const { startServerReports } =
             await import('~/lib/observability/server-sentry');
