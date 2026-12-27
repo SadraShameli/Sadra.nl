@@ -18,6 +18,7 @@ import { plainRichTextDocument } from '~/lib/schemas/richText';
 import { routes } from '~/lib/site/routes';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 
+import { lazyPartsLoaded } from '../../stubs/lazyParts';
 import { typeInto } from '../components/formDialog';
 
 const actions = vi.hoisted(() => ({
@@ -242,8 +243,9 @@ describe('leaving a form with unsaved changes', () => {
         expect(isUnloadHeld()).toBe(true);
     });
 
-    it('asks first when a section link is clicked', () => {
+    it('asks first when a section link is clicked', async () => {
         typeFirst('textarea')(render(PREP));
+        await lazyPartsLoaded();
         act(() => {
             container.querySelector<HTMLElement>(':scope nav button')?.click();
         });

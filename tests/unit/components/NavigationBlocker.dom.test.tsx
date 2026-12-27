@@ -12,6 +12,8 @@ import {
 } from '~/components/NavigationBlocker';
 import { routes } from '~/lib/site/routes';
 
+import { lazyPartsLoaded } from '../../stubs/lazyParts';
+
 interface Mounted {
     readonly container: HTMLDivElement;
     readonly root: Root;
@@ -106,12 +108,13 @@ function mount(): Root {
     return root;
 }
 
-function renderInProvider(root: Root, node: ReactNode): void {
+async function renderInProvider(root: Root, node: ReactNode): Promise<void> {
     act(() => {
         root.render(
             <NavigationBlockerProvider>{node}</NavigationBlockerProvider>,
         );
     });
+    await lazyPartsLoaded();
 }
 
 function SectionEditor({ href }: Pick<LinkProperties, 'href'>) {
@@ -161,8 +164,8 @@ describe('NavigationBlocker', () => {
             );
         });
 
-        it('stay on the page until leaving is confirmed, then go where they pointed', () => {
-            renderInProvider(mount(), <Editor isUnsaved />);
+        it('stay on the page until leaving is confirmed, then go where they pointed', async () => {
+            await renderInProvider(mount(), <Editor isUnsaved />);
             expect(traverse().defaultPrevented).toBe(true);
             answerDialog('Keep editing');
             expect(leaveDialog()).toBeNull();
@@ -180,26 +183,26 @@ describe('NavigationBlocker', () => {
             expect(traverseTo).toHaveBeenCalledExactlyOnceWith('earlier-entry');
         });
 
-        it('are left alone without unsaved changes, and when the browser does not let a page hold them', () => {
+        it('are left alone without unsaved changes, and when the browser does not let a page hold them', async () => {
             const root = mount();
-            renderInProvider(root, <Editor isUnsaved={false} />);
+            await renderInProvider(root, <Editor isUnsaved={false} />);
             expect(traverse().defaultPrevented).toBe(false);
-            renderInProvider(root, <Editor isUnsaved />);
+            await renderInProvider(root, <Editor isUnsaved />);
             traverse({ cancelable: false });
             expect(leaveDialog()).toBeNull();
             expect(traverse({ type: 'push' }).defaultPrevented).toBe(false);
         });
 
-        it('change nothing in a browser without the Navigation API', () => {
+        it('change nothing in a browser without the Navigation API', async () => {
             Reflect.deleteProperty(globalThis, 'navigation');
-            renderInProvider(mount(), <Editor isUnsaved />);
+            await renderInProvider(mount(), <Editor isUnsaved />);
             expect(isUnloadPrevented()).toBe(true);
         });
     });
 
-    it('hands its element to a parent that needs it, like a tooltip', () => {
+    it('hands its element to a parent that needs it, like a tooltip', async () => {
         const received = vi.fn<(element: HTMLAnchorElement | null) => void>();
-        renderInProvider(
+        await renderInProvider(
             mount(),
             <BlockableLink href={routes.home} ref={received}>
                 Leave
@@ -210,15 +213,15 @@ describe('NavigationBlocker', () => {
         );
     });
 
-    it('lets a link navigate while the form is clean, without asking', () => {
-        renderInProvider(mount(), <Editor isUnsaved={false} />);
+    it('lets a link navigate while the form is clean, without asking', async () => {
+        await renderInProvider(mount(), <Editor isUnsaved={false} />);
         expect(clickLeave()?.defaultPrevented).toBe(false);
         expect(leaveDialog()).toBeNull();
         expect(isUnloadPrevented()).toBe(false);
     });
 
-    it('cancels the navigation when the user declines to leave unsaved changes', () => {
-        renderInProvider(mount(), <Editor isUnsaved />);
+    it('cancels the navigation when the user declines to leave unsaved changes', async () => {
+        await renderInProvider(mount(), <Editor isUnsaved />);
         expect(clickLeave()?.defaultPrevented).toBe(true);
         expect(leaveDialog()).not.toBeNull();
         answerDialog('Keep editing');
@@ -226,8 +229,8 @@ describe('NavigationBlocker', () => {
         expect(router.push).not.toHaveBeenCalled();
     });
 
-    it('navigates when the user confirms leaving unsaved changes', () => {
-        renderInProvider(mount(), <Editor isUnsaved />);
+    it('navigates when the user confirms leaving unsaved changes', async () => {
+        await renderInProvider(mount(), <Editor isUnsaved />);
         expect(clickLeave()?.defaultPrevented).toBe(true);
         answerDialog('Discard');
         expect(router.push).toHaveBeenCalledExactlyOnceWith(
@@ -235,8 +238,8 @@ describe('NavigationBlocker', () => {
         );
     });
 
-    it('leaves for the section a link names, not only its page', () => {
-        renderInProvider(
+    it('leaves for the section a link names, not only its page', async () => {
+        await renderInProvider(
             mount(),
             <SectionEditor href={{ hash: 'about', pathname: routes.home }} />,
         );
@@ -245,20 +248,23 @@ describe('NavigationBlocker', () => {
         expect(router.push).toHaveBeenCalledExactlyOnceWith('/#about');
     });
 
-    it('names the page without its language when a link only adds a section', () => {
+    it('names the page without its language when a link only adds a section', async () => {
         window.history.replaceState(null, '', '/nl/contact?from=footer');
-        renderInProvider(mount(), <SectionEditor href={{ hash: 'form' }} />);
+        await renderInProvider(
+            mount(),
+            <SectionEditor href={{ hash: 'form' }} />,
+        );
         clickLeave();
         answerDialog('Discard');
         expect(router.push).toHaveBeenCalledExactlyOnceWith('/contact#form');
         window.history.replaceState(null, '', '/');
     });
 
-    it('still asks after the link itself is gone, as in a closing menu', () => {
+    it('still asks after the link itself is gone, as in a closing menu', async () => {
         const root = mount();
-        renderInProvider(root, <Editor isUnsaved />);
+        await renderInProvider(root, <Editor isUnsaved />);
         clickLeave();
-        renderInProvider(root, null);
+        await renderInProvider(root, null);
         expect(leaveDialog()).not.toBeNull();
         answerDialog('Discard');
         expect(router.push).toHaveBeenCalledExactlyOnceWith(
@@ -266,18 +272,18 @@ describe('NavigationBlocker', () => {
         );
     });
 
-    it('warns before unloading the page only while unsaved', () => {
+    it('warns before unloading the page only while unsaved', async () => {
         const root = mount();
-        renderInProvider(root, <Editor isUnsaved />);
+        await renderInProvider(root, <Editor isUnsaved />);
         expect(isUnloadPrevented()).toBe(true);
-        renderInProvider(root, <Editor isUnsaved={false} />);
+        await renderInProvider(root, <Editor isUnsaved={false} />);
         expect(isUnloadPrevented()).toBe(false);
     });
 
-    it('stops blocking once the editor unmounts', () => {
+    it('stops blocking once the editor unmounts', async () => {
         const root = mount();
-        renderInProvider(root, <Editor isUnsaved />);
-        renderInProvider(
+        await renderInProvider(root, <Editor isUnsaved />);
+        await renderInProvider(
             root,
             <BlockableLink href={routes.tradeChecklist.index}>
                 Leave
