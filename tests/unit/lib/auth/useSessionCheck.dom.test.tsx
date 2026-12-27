@@ -1,0 +1,101 @@
+import { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { useSessionCheck } from '~/lib/auth/useSessionCheck';
+
+const { getSession } = vi.hoisted(() => ({ getSession: vi.fn() }));
+
+vi.mock('~/lib/auth/client', () => ({ authClient: { getSession } }));
+
+const OWN = { data: { user: { id: 'user-1' } }, error: null };
+const ENDED = { data: null, error: null };
+const UNREACHABLE = { data: null, error: { status: 503 } };
+const SLOW_MS = 150;
+
+function PrivatePage() {
+    useSessionCheck(
+        { refreshAt: null, userId: 'user-1' },
+        { isPrivate: true },
+    );
+    return null;
+}
+
+const answerAfter = (answer: object, ms: number) =>
+    getSession.mockImplementation(
+        () =>
+            new Promise((resolve) => {
+                setTimeout(() => resolve(answer), ms);
+            }),
+    );
+const pass = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
+const isCovered = () => document.body.style.visibility === 'hidden';
+
+describe('the session check of a private page', () => {
+    let root: Root;
+    const reload = vi.fn();
+
+    beforeEach(async () => {
+        vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+        vi.useFakeTimers();
+        vi.spyOn(window.location, 'reload').mockImplementation(reload);
+        getSession.mockReset();
+        reload.mockReset();
+        await import('~/lib/auth/client');
+        root = createRoot(document.createElement('div'));
+        act(() => root.render(<PrivatePage />));
+    });
+
+    afterEach(() => {
+        act(() => root.unmount());
+        document.body.removeAttribute('style');
+        vi.useRealTimers();
+        vi.restoreAllMocks();
+        vi.unstubAllGlobals();
+    });
+
+    it('asks once when the window and the tab come back together', async () => {
+        answerAfter(OWN, SLOW_MS);
+        document.dispatchEvent(new Event('visibilitychange'));
+        window.dispatchEvent(new Event('focus'));
+        await pass(SLOW_MS);
+        expect(getSession).toHaveBeenCalledOnce();
+        expect(reload).not.toHaveBeenCalled();
+    });
+
+    it('never asks by itself', async () => {
+        await pass(60 * 60 * 1000);
+        expect(getSession).not.toHaveBeenCalled();
+    });
+
+    it('covers an earlier page only while the answer is late', async () => {
+        answerAfter(OWN, SLOW_MS);
+        window.dispatchEvent(new PopStateEvent('popstate'));
+        await pass(90);
+        expect(isCovered()).toBe(false);
+        await pass(20);
+        expect(isCovered()).toBe(true);
+        await pass(SLOW_MS);
+        expect(isCovered()).toBe(false);
+        expect(reload).not.toHaveBeenCalled();
+    });
+
+    it('shows the page again when the server cannot be reached', async () => {
+        answerAfter(UNREACHABLE, SLOW_MS);
+        window.dispatchEvent(new PopStateEvent('popstate'));
+        await pass(2 * SLOW_MS);
+        expect(isCovered()).toBe(false);
+        expect(reload).not.toHaveBeenCalled();
+    });
+
+    it.each(['focus', 'popstate'])(
+        'stays covered and leaves once the session has ended (%s)',
+        async (event) => {
+            answerAfter(ENDED, 10);
+            window.dispatchEvent(new Event(event));
+            await pass(20);
+            expect(reload).toHaveBeenCalledOnce();
+            expect(isCovered()).toBe(true);
+        },
+    );
+});

@@ -16,6 +16,8 @@ export function SessionWatch({
 }: {
     readonly user: Promise<DashboardUser | null>;
 }) {
-    useSessionCheck(use(user)?.shownSession ?? NO_SESSION);
+    useSessionCheck(use(user)?.shownSession ?? NO_SESSION, {
+        isPrivate: true,
+    });
     return null;
 }
