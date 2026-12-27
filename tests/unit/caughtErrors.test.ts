@@ -45,7 +45,6 @@ const BROWSER_CANNOT_PLAY_OR_DRAW = [
 const EXPECTED_ANSWERS = [
     'lib/accounting/core/tellFailure.ts',
     'server/api/routers/iot/reading.ts',
-    'server/stopping.ts',
 ];
 const HAVE_ANOTHER_ANSWER = [
     'lib/accounting/core/api-client.ts',
@@ -60,6 +59,7 @@ const HAVE_ANOTHER_ANSWER = [
     'lib/lazyResolver.ts',
     'lib/observability/tunnel.ts',
     'lib/prop-accounts/core/IsoDate.ts',
+    'lib/site/keepPresses.ts',
     'server/email/lettermint.ts',
 ];
 const COMMAND_LINE = [
