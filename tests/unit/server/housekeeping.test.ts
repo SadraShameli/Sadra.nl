@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { startHousekeeping } from '~/server/housekeeping';
 
-const HOUR_MS = 60 * 60 * 1000;
+const HALF_AN_HOUR_MS = 30 * 60 * 1000;
 
 const mocks = vi.hoisted(() => ({
     captureError: vi.fn(),
@@ -25,15 +25,15 @@ afterEach(() => {
     vi.useRealTimers();
 });
 
-it('clears old counts every hour, also after a failure', async () => {
+it('clears old counts at the start and every half hour, also after a failure', async () => {
     const reason = new Error('no connection');
     mocks.clearOldCounts.mockRejectedValueOnce(reason).mockResolvedValue();
     startHousekeeping();
-    expect(mocks.clearOldCounts).not.toHaveBeenCalled();
+    expect(mocks.clearOldCounts).toHaveBeenCalledOnce();
 
-    await vi.advanceTimersByTimeAsync(2 * HOUR_MS);
+    await vi.advanceTimersByTimeAsync(2 * HALF_AN_HOUR_MS);
 
-    expect(mocks.clearOldCounts).toHaveBeenCalledTimes(2);
+    expect(mocks.clearOldCounts).toHaveBeenCalledTimes(3);
     expect(mocks.captureError).toHaveBeenCalledExactlyOnceWith(reason, {
         tag: 'housekeeping',
     });

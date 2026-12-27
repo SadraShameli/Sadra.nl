@@ -11,6 +11,7 @@ import {
     EMAIL_LINK_LIFETIME_SECONDS,
     EmailLink,
 } from '~/lib/auth/EmailLink';
+import { retryOnPoolConnectionTimeout } from '~/server/db/retryOnPoolConnectionTimeout';
 
 export type CodeEmailLink = EmailLink.SignIn | EmailLink.Verification;
 
@@ -70,7 +71,9 @@ export function withMailProof(
     return inTurn(newestLinkOf(link, email), async () => {
         const code = generateRandomString(EMAIL_CODE_LENGTH, '0-9');
         if (await keep(code)) {
-            await storeMailProof(issuer, link, email, token, code);
+            await retryOnPoolConnectionTimeout(() =>
+                storeMailProof(issuer, link, email, token, code),
+            );
         }
     });
 }

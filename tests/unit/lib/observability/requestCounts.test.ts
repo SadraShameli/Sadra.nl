@@ -46,10 +46,14 @@ describe('counts of requests', () => {
 
     it('removes only what has ended', async () => {
         await clearOldCounts();
-        const [query] = state.queries;
+        const [query, logins] = state.queries;
         expect(query?.text).toMatch(
             /^delete from "sadranl_rate_limit_bucket" where "[^=]*"reset_at" <= \$1$/u,
         );
         expect(query?.params).toEqual([NOW.toISOString()]);
+        expect(logins?.text).toMatch(
+            /^delete from "sadranl_auth_rate_limit" where "[^=]*"last_request" <= \$1$/u,
+        );
+        expect(logins?.params).toEqual([NOW.getTime() - 30 * 60 * 1000]);
     });
 });
