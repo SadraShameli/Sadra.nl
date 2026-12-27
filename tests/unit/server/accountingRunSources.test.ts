@@ -5,7 +5,7 @@ import { POST } from '~/app/(app)/api/accounting/run/route';
 import { errorTextIn } from '~/lib/i18n/errorTextIn';
 import { Locale } from '~/lib/i18n/Locale';
 
-import type { FakeRow, IssuedQuery } from './fakeDatabase';
+import { type FakeRow, type IssuedQuery, readTable } from './fakeDatabase';
 
 const API_ID = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
 const FILE_ID = '3f2504e0-4f89-41d3-9a0c-0305e82c3302';
@@ -126,6 +126,20 @@ describe('an import with a source that cannot be read', () => {
         expect(savedImport()).toContain(
             `"sourceIds":${JSON.stringify([API_ID, FILE_ID])}`,
         );
+    });
+
+    it('reads all sources at once, and only those of the person', async () => {
+        await errorsOf({
+            apiCredentialIds: [API_ID],
+            files: [{ content: 'a,b', credentialId: FILE_ID }],
+        });
+        const reads = fake.queries.filter(
+            (query) =>
+                readTable(query) === 'sadranl_accounting_importer_credential' &&
+                query.params.includes(FILE_ID),
+        );
+        expect(reads).toHaveLength(1);
+        expect(reads[0]?.params).toEqual([API_ID, FILE_ID, 'root-1']);
     });
 
     it('reports a file whose source was deleted', async () => {

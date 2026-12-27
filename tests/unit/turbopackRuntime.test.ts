@@ -85,3 +85,8 @@ it('lets browsers keep the files of the public folder for a day', async () => {
         },
     ]);
 });
+
+it('lets a browser reuse a page it loaded ahead for half a minute only', async () => {
+    const { default: config } = await import('../../next.config.js');
+    expect(config.experimental?.staleTimes).toEqual({ static: 30 });
+});

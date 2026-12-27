@@ -43,11 +43,52 @@ describe('a new login link', () => {
             keep: () => Promise.resolve(false),
         });
         await post('/sign-in/magic-link', { email: EMAIL });
-        expect(
-            tables.verification.filter(
-                ({ identifier }) => !identifier.startsWith('magic-link:'),
-            ),
-        ).toEqual([]);
+        expect(tables.verification.map(({ value }) => value)).toEqual([
+            JSON.stringify({ type: 'magic-link', email: EMAIL }),
+        ]);
+    });
+});
+
+describe('what the database keeps of a request', () => {
+    it('holds no link, no code and no address to look it up by', async () => {
+        const { post, requestSignIn, sent, signUp, tables } = buildHarness();
+        const otp = await requestSignIn(EMAIL);
+        await signUp('new@example.test');
+        await post('/request-password-reset', { email: 'new@example.test' });
+
+        const tokens = sent.map(
+            ({ url }) =>
+                new URL(url).searchParams.get('token') ??
+                new URL(url).pathname.split('/').at(-1) ??
+                '',
+        );
+        expect(tokens).toHaveLength(3);
+        const kept = JSON.stringify(tables.verification);
+        for (const secret of [...tokens, otp]) {
+            expect(secret).not.toBe('');
+            expect(kept).not.toContain(secret);
+        }
+        for (const { identifier } of tables.verification) {
+            expect(identifier).toMatch(/^[\w-]{43}$/u);
+        }
+    });
+
+    it('still takes a link from before that', async () => {
+        const { get, lastSent, requestSignIn, tables } = buildHarness();
+        await requestSignIn(EMAIL);
+        const { url } = lastSent();
+        const token = new URL(url).searchParams.get('token') ?? '';
+        const named = [
+            ['"type":"magic-link"', `magic-link:${token}`],
+            [':0', `sign-in-otp-${EMAIL}`],
+            ['', `newest-sign-in-link-${EMAIL}`],
+        ] as const;
+        for (const row of tables.verification) {
+            row.identifier =
+                named.find(([part]) => row.value.includes(part))?.[1] ?? '';
+        }
+        expect(sessionCookie(await get(url))).not.toBe('');
+        expect(sessionCookie(await get(url))).toBe('');
     });
 });
 

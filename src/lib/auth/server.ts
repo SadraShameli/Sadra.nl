@@ -30,6 +30,7 @@ import { EmailLink } from '~/lib/auth/EmailLink';
 import {
     authEmailVerificationOptions,
     authMagicLinkOptions,
+    authVerificationOptions,
 } from '~/lib/auth/emailLinkOptions';
 import { rememberBrowser } from '~/lib/auth/knownBrowser';
 import { linkErrorRedirect } from '~/lib/auth/linkErrorRedirect';
@@ -233,6 +234,7 @@ export const auth = betterAuth({
             );
         },
     }),
+    verification: authVerificationOptions,
 });
 
 export type Session = typeof auth.$Infer.Session;

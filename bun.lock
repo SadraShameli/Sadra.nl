@@ -135,7 +135,7 @@
     "use-intl@4.16.2": "patches/use-intl@4.16.2.patch",
   },
   "overrides": {
-    "@esbuild-kit/esm-loader": "npm:tsx@^4.23.16",
+    "@esbuild-kit/esm-loader": "npm:tsx@4.23.16",
     "postcss-selector-parser": "7.2.1",
   },
   "packages": {

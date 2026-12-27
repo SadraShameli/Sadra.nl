@@ -65,6 +65,7 @@ function createPool(): pg.Pool {
         keepAlive: true,
         max: 20,
         min: 10,
+        pipeline: true,
         ssl: databaseUrl ? databaseTls(databaseUrl) : false,
         statement_timeout: 15_000,
     });

@@ -10,6 +10,7 @@ import { emailCodeSecurity } from '~/lib/auth/emailCodeOptions';
 import {
     authEmailVerificationOptions,
     authMagicLinkOptions,
+    authVerificationOptions,
 } from '~/lib/auth/emailLinkOptions';
 import { rememberBrowser } from '~/lib/auth/knownBrowser';
 import { linkErrorRedirect } from '~/lib/auth/linkErrorRedirect';
@@ -113,6 +114,7 @@ export function buildHarness({
             confirmEmailChange: (to, _newEmail, url, request) =>
                 recordPlain(to, url, request),
         }),
+        verification: authVerificationOptions,
     });
 
     function withProof(

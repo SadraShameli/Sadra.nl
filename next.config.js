@@ -78,6 +78,7 @@ const config = {
             process.env.EXPOSE_TESTING_API === '1',
         ...(isAotBuild && { isrFlushToDisk: false }),
         optimizePackageImports: ['framer-motion'],
+        staleTimes: { static: 30 },
         turbopackCjsScopeHoisting: true,
         turbopackCjsTreeShaking: true,
         turbopackCrossModuleConstants: true,

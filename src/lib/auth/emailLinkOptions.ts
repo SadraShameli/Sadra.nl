@@ -10,6 +10,10 @@ export interface SignUpProof {
     readonly code: string;
 }
 
+export const authVerificationOptions = {
+    storeIdentifier: 'hashed',
+} satisfies BetterAuthOptions['verification'];
+
 type ProofKeeper = (
     link: CodeEmailLink,
     email: string,
