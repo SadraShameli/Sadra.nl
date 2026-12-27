@@ -72,7 +72,7 @@ function useDismissErrorsOnInput(): void {
     const { toasts } = useSonner();
     useEffect(() => {
         const failed = toasts.filter((shown) => shown.type === 'error');
-        if (failed.length === 0) return;
+        if (failed.length === 0) return undefined;
         const dismiss = () => {
             for (const { id } of failed) toast.dismiss(id);
         };

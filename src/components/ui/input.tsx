@@ -3,10 +3,13 @@ import type * as React from 'react';
 import { FIELD_SURFACE_CLASS } from '~/components/ui/field-surface';
 import { cn } from '~/lib/utilities';
 
+const FREE_TEXT_TYPES: ReadonlySet<string> = new Set(['search', 'text']);
+
 export const NUMBER_INPUT_CLASS = 'max-w-28 tabular-nums';
 
 function Input({
     className,
+    inputMode,
     type,
     ...properties
 }: React.ComponentProps<'input'>) {
@@ -21,6 +24,12 @@ function Input({
                 className,
             )}
             data-slot="input"
+            dir={
+                inputMode === undefined && FREE_TEXT_TYPES.has(type ?? 'text')
+                    ? 'auto'
+                    : undefined
+            }
+            inputMode={inputMode}
             type={type}
             {...properties}
         />

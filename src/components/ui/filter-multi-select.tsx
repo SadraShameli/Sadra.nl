@@ -40,7 +40,7 @@ export function FilterMultiSelect<T extends string>({
     readonly bulkLabels?: { readonly all: string; readonly none: string };
     readonly className?: string;
     readonly countText?: (count: number) => string;
-    readonly disabled?: boolean;
+    readonly disabled?: boolean | undefined;
     readonly id?: string;
     readonly label: string;
     readonly onChange: (selected: T[]) => void;
@@ -128,7 +128,7 @@ export function FilterMultiSelect<T extends string>({
                         }
                         onSelect={(event) => event.preventDefault()}
                     >
-                        {option.label}
+                        <bdi>{option.label}</bdi>
                     </DropdownMenuCheckboxItem>
                 ))}
             </DropdownMenuContent>

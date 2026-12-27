@@ -75,7 +75,7 @@ export function useStage(
 
     useEffect(() => {
         const canvas = canvasReference.current;
-        if (canvas === null || isSaving) return;
+        if (canvas === null || isSaving) return undefined;
         const cleanups: (() => void)[] = [];
         const lifetime = new AbortController();
         const { signal } = lifetime;

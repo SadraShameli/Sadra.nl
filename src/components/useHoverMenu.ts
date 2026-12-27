@@ -14,6 +14,8 @@ import type {
     DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
 
+import { isFocusElsewhere } from '~/components/ui/use-return-focus';
+
 const OPEN_DELAY_MS = 80;
 const CLOSE_DELAY_MS = 180;
 
@@ -75,6 +77,7 @@ export function useHoverMenu(): HoverMenu {
             onCloseAutoFocus: (event) => {
                 if (!hasLeft.current) return;
                 event.preventDefault();
+                if (isFocusElsewhere(event)) return;
                 if (focusedBefore.current instanceof HTMLElement)
                     focusedBefore.current.focus({ preventScroll: true });
             },

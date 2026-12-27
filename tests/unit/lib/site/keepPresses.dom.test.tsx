@@ -9,6 +9,13 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
+import {
+    NavigationMenu,
+    NavigationMenuContent,
+    NavigationMenuItem,
+    NavigationMenuList,
+    NavigationMenuTrigger,
+} from '~/components/ui/navigation-menu';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
 import { keepPresses, PRESSES_READY } from '~/lib/site/keepPresses';
 
@@ -117,6 +124,28 @@ it.each([
         '[data-example="menu"]',
     );
     expect(document.querySelectorAll('[role="menuitem"]')).toHaveLength(1);
+});
+
+it.each([
+    ['opens a menu of the main bar', ''],
+    ['leaves a menu of the main bar open that already is', 'tools'],
+])('%s, whose button has no type', async (_name, defaultValue) => {
+    await pressEarly(
+        <NavigationMenu defaultValue={defaultValue}>
+            <NavigationMenuList>
+                <NavigationMenuItem value="tools">
+                    <NavigationMenuTrigger data-example="tools">
+                        Tools
+                    </NavigationMenuTrigger>
+                    <NavigationMenuContent>Pages</NavigationMenuContent>
+                </NavigationMenuItem>
+            </NavigationMenuList>
+        </NavigationMenu>,
+        '[data-example="tools"]',
+    );
+    const trigger = document.querySelector('[data-example="tools"]');
+    expect(trigger?.hasAttribute('type')).toBe(false);
+    expect(trigger?.getAttribute('aria-expanded')).toBe('true');
 });
 
 it('changes the tab', async () => {

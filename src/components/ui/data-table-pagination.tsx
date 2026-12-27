@@ -52,7 +52,7 @@ interface PagerProperties {
     readonly isPending?: boolean;
     readonly label: string;
     readonly onPageIndexChange: (pageIndex: number) => void;
-    readonly onPageSizeChange?: (pageSize: number) => void;
+    readonly onPageSizeChange?: ((pageSize: number) => void) | undefined;
     readonly pageCount: number;
     readonly pageIndex: number;
     readonly pageSize: number;

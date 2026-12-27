@@ -19,7 +19,7 @@ export function useReveal(reference: RefObject<HTMLElement | null>): void {
             isReducedMotionPreferred() ||
             element.getBoundingClientRect().top < window.innerHeight
         )
-            return;
+            return undefined;
         showState(element, RevealState.Armed);
         const observer = new IntersectionObserver(
             ([entry]) => {

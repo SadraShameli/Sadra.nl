@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 
 const REST_MS = 80;
 
-export function useIntentPrefetch() {
-    const [active, setActive] = useState(false);
+export function useIntentPrefetch(target = '') {
+    const [wanted, setWanted] = useState<string>();
     const rest = useRef<number>(undefined);
     const forget = () => window.clearTimeout(rest.current);
     const activate = () => {
         forget();
-        setActive(true);
+        setWanted(target);
     };
     useEffect(() => () => window.clearTimeout(rest.current), []);
     return {
@@ -21,6 +21,6 @@ export function useIntentPrefetch() {
         },
         onPointerLeave: forget,
         onTouchStart: activate,
-        prefetch: active,
+        prefetch: wanted === target,
     } as const;
 }

@@ -15,6 +15,10 @@ html:not([data-save-bar='false'])
     bottom: 5rem;
 }
 
+body[style*='visibility: hidden'] .recharts-tooltip-wrapper {
+    display: none;
+}
+
 :where(html:not([data-dashboard='false'])) body:has(.app-dashboard) {
     --font-serif: var(--font-sans);
     --radius: 0.5rem;

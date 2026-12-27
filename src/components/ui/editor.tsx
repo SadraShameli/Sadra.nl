@@ -341,7 +341,7 @@ interface EditorProps<TFormat extends EditorFormat> extends Omit<
     labels?: Partial<EditorLabels>;
     limit?: number;
     onValueChange?: (value: EditorValueMap[TFormat]) => void;
-    placeholder?: string;
+    placeholder?: string | undefined;
     readOnly?: boolean;
     schemaExtensions?: AnyExtension[];
     value?: EditorValueMap[TFormat];
@@ -469,7 +469,7 @@ function Editor<TFormat extends EditorFormat>({
     const [createdEditor, setCreatedEditor] =
         React.useState<null | TiptapEditor>(null);
     React.useEffect(() => {
-        if (!editor) return;
+        if (!editor) return undefined;
         const onCreate = () => setCreatedEditor(editor);
         editor.on('create', onCreate);
         return () => {
@@ -637,13 +637,13 @@ interface EditorToolbarProps extends DivProps {
 }
 
 interface FloatingOptions {
-    align?: Align;
-    alignOffset?: number;
-    avoidCollisions?: boolean;
-    collisionPadding?: number;
+    align?: Align | undefined;
+    alignOffset?: number | undefined;
+    avoidCollisions?: boolean | undefined;
+    collisionPadding?: number | undefined;
     portalContainer?: DocumentFragment | Element | null;
-    side?: Side;
-    sideOffset?: number;
+    side?: Side | undefined;
+    sideOffset?: number | undefined;
 }
 
 interface SlashMenuContextValue {
@@ -1422,7 +1422,7 @@ function useRovingFocus(
 
     useIsoLayoutEffect(() => {
         const toolbar = ref.current;
-        if (!toolbar) return;
+        if (!toolbar) return undefined;
         sync();
         const observer = new MutationObserver(sync);
         observer.observe(toolbar, {
@@ -1662,7 +1662,7 @@ function EditorSlashMenu({
     });
 
     React.useEffect(() => {
-        if (!editor || editor.isDestroyed) return;
+        if (!editor || editor.isDestroyed) return undefined;
 
         const plugin = Suggestion<
             EditorSlashMenuItemData,
@@ -1732,7 +1732,7 @@ function EditorSlashMenu({
     );
 
     useIsoLayoutEffect(() => {
-        if (!editor || !state.open) return;
+        if (!editor || !state.open) return undefined;
         const dom = editor.view.dom;
         dom.setAttribute('aria-controls', listboxId);
         dom.setAttribute('aria-autocomplete', 'list');
@@ -1809,7 +1809,7 @@ function EditorSlashMenu({
                     role="listbox"
                     {...props}
                     className={cn(
-                        'flex max-h-80 w-64 flex-col overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
+                        'flex max-h-80 w-64 flex-col overflow-y-auto overscroll-contain rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
                         className,
                     )}
                     onMouseDown={(event: React.MouseEvent<HTMLDivElement>) => {

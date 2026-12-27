@@ -35,6 +35,7 @@ function TagsInputInput({
                 className,
             )}
             data-slot="tags-input-input"
+            dir="auto"
             {...props}
         />
     );

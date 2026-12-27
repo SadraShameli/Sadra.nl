@@ -128,10 +128,12 @@ export function RecordingList({
                                                         : 'font-normal',
                                                 )}
                                             >
-                                                {recordingTitle(
-                                                    format,
-                                                    recording,
-                                                )}
+                                                <bdi>
+                                                    {recordingTitle(
+                                                        format,
+                                                        recording,
+                                                    )}
+                                                </bdi>
                                             </span>
                                             {isCurrent && isPlaying && (
                                                 <PlayingIndicator />

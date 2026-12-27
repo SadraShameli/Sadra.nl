@@ -29,13 +29,9 @@ export interface ProxyRedirect {
 
 export default function proxy(request: NextRequest) {
     const { pathname, search } = request.nextUrl;
+    if (!isReadable(pathname)) return showMissingPage(request);
     if (isResumePdf(pathname)) return NextResponse.next();
-    if (!hasOwnWords(pathname)) {
-        const locale = splitLocale(pathname).locale ?? DEFAULT_LOCALE;
-        return NextResponse.rewrite(
-            new URL(`/${locale}${MISSING_PATH}`, request.url),
-        );
-    }
+    if (!hasOwnWords(pathname)) return showMissingPage(request);
     const redirect = proxyRedirect(
         pathname,
         search,
@@ -71,14 +67,29 @@ export function proxyRedirect(
 
 export const config = {
     matcher: [
-        '/((?!api/|_next/|monitoring|apple-icon|icon|opengraph-image|.*[.].*).*)',
+        '/((?!api/|_next/|monitoring|apple-icon|icon|opengraph-image/|.*[.].*).*)',
+        '/((?!api/|_next/).*%.*)',
         '/:locale(en|nl)?/(profile|profiel)/:path*',
     ],
 };
 
+function isReadable(pathname: string): boolean {
+    try {
+        decodeURIComponent(pathname);
+        return true;
+    } catch {
+        return false;
+    }
+}
+
 function isResumePdf(pathname: string): boolean {
     const name = pathname.split('/').at(-2);
     return name !== undefined && pathname === routes.resume.pdf(name);
+}
+
+function showMissingPage({ nextUrl, url }: NextRequest): NextResponse {
+    const locale = splitLocale(nextUrl.pathname).locale ?? DEFAULT_LOCALE;
+    return NextResponse.rewrite(new URL(`/${locale}${MISSING_PATH}`, url));
 }
 
 function temporaryRedirect(location: string): ProxyRedirect {

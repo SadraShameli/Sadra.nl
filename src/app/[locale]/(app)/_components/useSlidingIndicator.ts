@@ -13,7 +13,7 @@ export function useSlidingIndicator<Key, Item extends HTMLElement>(
             container === null ||
             container === undefined
         ) {
-            return;
+            return undefined;
         }
         const place = () =>
             placeOver(

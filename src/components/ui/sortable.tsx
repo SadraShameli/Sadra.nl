@@ -251,7 +251,7 @@ function Sortable<T>(props: SortableProps<T>) {
             },
             onDragOver({ active, over }) {
                 const overIndex = getIndex(over);
-                if (overIndex === overIndexRef.current) return;
+                if (overIndex === overIndexRef.current) return undefined;
                 overIndexRef.current = overIndex;
                 return overIndex === undefined
                     ? t('outside', { label: getLabel(active.id) })

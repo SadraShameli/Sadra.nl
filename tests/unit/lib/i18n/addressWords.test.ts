@@ -17,6 +17,10 @@ import proxy from '~/proxy';
 const PAGES = path.join(process.cwd(), 'src', 'app', '[locale]');
 const PLAIN_WORD = /^[a-z]+(?:-[a-z]+)*$/u;
 const ORIGIN = 'https://sadra.nl';
+const MISSING_ADDRESSES: ReadonlySet<string> = new Set([
+    '/[...missing]',
+    '/missing',
+]);
 
 type Folders = typeof ADDRESS_WORDS;
 
@@ -38,13 +42,15 @@ function pageAddresses(): readonly string[] {
                 .map((part) => `/${part}`)
                 .join(''),
         )
-        .filter((address) => address !== '' && address !== '/[...missing]');
+        .filter((address) => address !== '');
 }
 
 describe('the words of an address', () => {
     it('name every page', () => {
         const templates = Object.keys(addressTemplates());
-        const pages = pageAddresses();
+        const pages = pageAddresses().filter(
+            (address) => !MISSING_ADDRESSES.has(address),
+        );
         expect(pages.length).toBeGreaterThan(50);
         for (const page of pages) expect(templates).toContain(page);
     });
@@ -122,5 +128,29 @@ describe('an address with words of another language', () => {
         const response = proxy(new NextRequest(`${ORIGIN}${address}`));
         expect(getRewrittenUrl(response)).toBe(`${ORIGIN}${shown}`);
         expect(response.headers.get('location')).toBeNull();
+    });
+});
+
+describe('an address with a broken percent code', () => {
+    it.each([
+        ['/%E0%A4%A', '/en/missing'],
+        ['/en/%E0%A4%A', '/en/missing'],
+        ['/en/foo%zz.html', '/en/missing'],
+        ['/nl/%E0%A4%A', '/nl/missing'],
+        ['/nl/profiel/%', '/nl/missing'],
+        ['/profile/resume/%E0%A4%A/pdf', '/en/missing'],
+    ])('shows the missing page at %s', (address, shown) => {
+        const response = proxy(new NextRequest(`${ORIGIN}${address}`));
+        expect(getRewrittenUrl(response)).toBe(`${ORIGIN}${shown}`);
+        expect(response.headers.get('location')).toBeNull();
+    });
+
+    it('leaves a sound code to the page behind it', () => {
+        const response = proxy(new NextRequest(`${ORIGIN}/nl/caf%C3%A9`));
+        expect(getRewrittenUrl(response)).not.toBe(`${ORIGIN}/nl/missing`);
+    });
+
+    it('has a page with a fixed address, which reads no code', () => {
+        expect(pageAddresses()).toContain('/missing');
     });
 });

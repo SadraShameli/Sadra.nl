@@ -9,6 +9,8 @@ import {
 } from 'next/navigation';
 import { useMemo } from 'react';
 
+import { fadeFor } from '~/components/pageLeave';
+
 import type { AppRoute, SearchOrHash } from './AppRoute';
 
 import { localizedPath, splitLocale } from './localePath';
@@ -39,9 +41,14 @@ export function useRouter(): AppRouter {
             ...router,
             prefetch: (href, options) =>
                 router.prefetch(localized(href), options),
-            push: (href, options) => router.push(localized(href), options),
-            replace: (href, options) =>
-                router.replace(localized(href), options),
+            push: (href, options) => {
+                fadeFor(href);
+                router.push(localized(href), options);
+            },
+            replace: (href, options) => {
+                if (options?.scroll !== false) fadeFor(href);
+                router.replace(localized(href), options);
+            },
         };
     }, [locale, router]);
 }

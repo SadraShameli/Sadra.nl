@@ -11,7 +11,7 @@ export function ChartHeader({
     yAxisLabel,
 }: {
     readonly children?: ReactNode;
-    readonly yAxisLabel?: string;
+    readonly yAxisLabel?: string | undefined;
 }) {
     return children || yAxisLabel !== undefined ? (
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">

@@ -2,8 +2,9 @@ export const PRESSES_READY = 'site:presses-ready';
 
 export function keepPresses(readyEvent: string): void {
     const WAITS_FOR_CODE =
-        'button[type="button"], form[method="post" i]:not([action]) [type="submit"], [role="checkbox"], [role="radio"], [role="switch"]';
-    const OPEN_MENU = '[aria-haspopup][aria-expanded="true"]';
+        'button:not([type="submit"]), form[method="post" i]:not([action]) [type="submit"], [role="checkbox"], [role="radio"], [role="switch"]';
+    const OPEN_MENU =
+        '[aria-haspopup][aria-expanded="true"], [data-slot="navigation-menu-trigger"][aria-expanded="true"]';
     const listening = new AbortController();
     const { signal } = listening;
     let kept: Element | null = null;

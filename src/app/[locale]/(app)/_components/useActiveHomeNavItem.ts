@@ -44,7 +44,7 @@ export function useActiveHomeNavItem(isHome: boolean): ActiveHomeNav {
     );
 
     useEffect(() => {
-        if (!isHome) return;
+        if (!isHome) return undefined;
         let frame = 0;
         const measure = () => {
             frame = 0;

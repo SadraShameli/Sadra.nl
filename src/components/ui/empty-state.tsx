@@ -21,7 +21,7 @@ export enum EmptyStateSize {
 
 interface EmptyStateProperties {
     readonly action?: React.ReactNode;
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly description?: React.ReactNode;
     readonly icon?: LucideIcon;
     readonly size?: EmptyStateSize;

@@ -152,6 +152,23 @@ export const ACCOUNTING_NAV_ENTRY: NavEntry = {
     links: pathLinks(ACCOUNTING_NAV),
 };
 
+export const LEGAL_NAV_ENTRIES: readonly NavEntry[] = [
+    {
+        descriptionKey: 'menu.privacyPolicyDescription',
+        href: sameOriginRoute(routes.legal.privacy, ''),
+        id: NavEntryId.Privacy,
+        labelKey: 'menu.privacyPolicy',
+        links: [],
+    },
+    {
+        descriptionKey: 'menu.termsOfUseDescription',
+        href: sameOriginRoute(routes.legal.terms, ''),
+        id: NavEntryId.Terms,
+        labelKey: 'menu.termsOfUse',
+        links: [],
+    },
+];
+
 const PROJECT_ENTRY_IDS: Readonly<Record<FeaturedProjectId, NavEntryId>> = {
     [FeaturedProjectId.IranBook]: NavEntryId.IranBook,
     [FeaturedProjectId.MinoMarkt]: NavEntryId.MinoMarkt,
@@ -257,20 +274,7 @@ export const NAV_MENUS: readonly NavMenu[] = [
                 labelKey: 'menu.contact',
                 links: [],
             },
-            {
-                descriptionKey: 'menu.privacyPolicyDescription',
-                href: sameOriginRoute(routes.legal.privacy, ''),
-                id: NavEntryId.Privacy,
-                labelKey: 'menu.privacyPolicy',
-                links: [],
-            },
-            {
-                descriptionKey: 'menu.termsOfUseDescription',
-                href: sameOriginRoute(routes.legal.terms, ''),
-                id: NavEntryId.Terms,
-                labelKey: 'menu.termsOfUse',
-                links: [],
-            },
+            ...LEGAL_NAV_ENTRIES,
         ],
         id: NavMenuId.About,
         labelKey: 'homeSections.about',

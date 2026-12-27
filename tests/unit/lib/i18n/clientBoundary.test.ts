@@ -23,11 +23,26 @@ const CLIENT_DIRECTIVE = /^\s*['"]use client['"]/u;
 const SERVER_ENTRY =
     /^app\/.*\/(?:default|layout|not-found|page|route|sitemap)\.tsx?$/u;
 
+const SERVER_START =
+    /^(?:app\/(?:.*\/)?(?:apple-icon|default|icon|layout|loading|manifest|not-found|opengraph-image|page|robots|route|sitemap|template)|instrumentation|proxy)\.tsx?$/u;
+const NAMED_IMPORT =
+    /^import\s+(?!type\s)(?:\w+,\s*)?\{(?<names>[^}]*)\}\s+from\s+'(?<from>[^']+)'/gmu;
+const NAMED_EXPORT =
+    /^export\s+\{(?<names>[^}]*)\}\s+from\s+'(?<from>[^']+)'/gmu;
+const PASCAL_CASE = /^[A-Z][A-Z\d]*[a-z]/u;
+
+interface NamedEdge {
+    readonly local: string;
+    readonly shared: string;
+    readonly target: string;
+}
+
 const importsOf = new Map<string, readonly string[]>();
 const firstLoadOf = new Map<string, readonly string[]>();
 const packagesOf = new Map<string, readonly string[]>();
 const actionFiles = new Set<string>();
 const clientFiles = new Set<string>();
+const sources = new Map<string, string>();
 
 function isClient(file: string): boolean {
     return clientFiles.has(file);
@@ -46,6 +61,7 @@ const sourceNames = globSync('**/*.{ts,tsx}', { cwd: SOURCE_ROOT });
 for (const name of sourceNames) {
     const file = path.join(SOURCE_ROOT, name);
     const source = readFileSync(file, 'utf8');
+    sources.set(file, source);
     if (CLIENT_DIRECTIVE.test(source)) clientFiles.add(file);
     if (ACTION_DIRECTIVE.test(source)) actionFiles.add(file);
     const values = importSpecifiersOf(file, source).filter(
@@ -132,7 +148,79 @@ function filesVisitorsLoadAtOnce(): ReadonlyMap<string, null | string> {
     return cameFrom;
 }
 
+function comesFromClient(file: string, name: string): boolean {
+    if (isClient(file)) return true;
+    const edge = namedEdgesOf(file, NAMED_EXPORT).find(
+        ({ local }) => local === name,
+    );
+    return edge !== undefined && comesFromClient(edge.target, edge.shared);
+}
+
+function filesDrawnOnServer(): ReadonlySet<string> {
+    const found = new Set(
+        importsOf
+            .keys()
+            .filter(
+                (file) =>
+                    actionFiles.has(file) ||
+                    (SERVER_START.test(sourcePath(file)) && !isClient(file)),
+            ),
+    );
+    for (const file of found) {
+        for (const next of valueImportsOf(file)) {
+            if (!isClient(next)) found.add(next);
+        }
+    }
+    return found;
+}
+
+function isReadAsValue(name: string, file: string): boolean {
+    return (
+        !PASCAL_CASE.test(name) ||
+        new RegExp(String.raw`(?<![<\w/.])${name}[.(\[]`, 'u').test(
+            sources.get(file) ?? '',
+        )
+    );
+}
+
+function namedEdgesOf(file: string, pattern: RegExp): readonly NamedEdge[] {
+    return (sources.get(file) ?? '')
+        .matchAll(pattern)
+        .flatMap(({ groups }) => {
+            const target = resolveLocalSpecifier(
+                file,
+                groups?.from ?? '',
+                SOURCE_ROOT,
+            );
+            if (target === null) return [];
+            return (groups?.names ?? '')
+                .split(',')
+                .map((name) => name.trim())
+                .filter((name) => name !== '' && !name.startsWith('type '))
+                .map((name) => {
+                    const [shared = name, local = shared] = name.split(' as ');
+                    return { local, shared, target };
+                });
+        })
+        .toArray();
+}
+
 describe('the client boundary', () => {
+    it('reads no value on the server from a file that only the browser runs', () => {
+        const files = filesDrawnOnServer();
+        expect(files.size).toBeGreaterThan(500);
+        const misread = [...files].flatMap((file) =>
+            namedEdgesOf(file, NAMED_IMPORT)
+                .filter(
+                    ({ local, shared, target }) =>
+                        isReadAsValue(local, file) &&
+                        comesFromClient(target, shared),
+                )
+                .map(({ local }) => `${sourcePath(file)}: ${local}`),
+        );
+        expect(misread).toEqual([]);
+    });
+
     it('loads the error reports only through the file that starts them', () => {
         const clientEntries = new Set([
             ...clientFiles,

@@ -22,7 +22,7 @@ export function useTitleReveal(
 ): void {
     useEffect(() => {
         const element = title.current;
-        if (element === null || isReducedMotionPreferred()) return;
+        if (element === null || isReducedMotionPreferred()) return undefined;
         let isInReadingArea = false;
         const followText = () => {
             const opacity = opacityOf(text?.current);

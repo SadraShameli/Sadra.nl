@@ -88,12 +88,13 @@ export function AccountMenu({ signedIn }: { readonly signedIn: boolean }) {
                     content={{
                         ...content,
                         onCloseAutoFocus: (event) => {
+                            const wasLeftBehind = isLeftBehind.current;
+                            isLeftBehind.current = false;
                             content.onCloseAutoFocus?.(event);
                             if (event.defaultPrevented) return;
                             event.preventDefault();
-                            if (!isLeftBehind.current)
+                            if (!wasLeftBehind)
                                 place.current?.querySelector('button')?.focus();
-                            isLeftBehind.current = false;
                         },
                         onInteractOutside: (event) => {
                             content.onInteractOutside?.(event);

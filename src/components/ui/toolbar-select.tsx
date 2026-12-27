@@ -22,8 +22,8 @@ export type ToolbarSelectOption = {
 
 export type ToolbarSelectProperties = {
     className?: string;
-    disabled?: boolean;
-    id?: string;
+    disabled?: boolean | undefined;
+    id?: string | undefined;
     label: string;
     onValueChange: (value: string) => void;
     options: readonly ToolbarSelectOption[];
@@ -56,7 +56,9 @@ export function ToolbarSelect({
                 title={typeof shown === 'string' ? shown : undefined}
             >
                 <span className={FILTER_CHOICE_TEXT_CLASS}>
-                    <SelectValue placeholder={placeholder}>{shown}</SelectValue>
+                    <SelectValue placeholder={placeholder}>
+                        {typeof shown === 'string' ? <bdi>{shown}</bdi> : shown}
+                    </SelectValue>
                 </span>
             </SelectTrigger>
             <SelectContent>

@@ -274,7 +274,8 @@ describe('the proxy matcher', () => {
             '/api/health',
             '/_next/static/chunk.js',
             '/monitoring',
-            '/opengraph-image',
+            '/opengraph-image/en',
+            '/opengraph-image/nl',
             '/icon',
             '/apple-icon',
             '/robots.txt',
@@ -282,6 +283,24 @@ describe('the proxy matcher', () => {
         ]) {
             expect(isProxied(pathname), pathname).toBe(false);
         }
+    });
+
+    it('covers a broken percent code everywhere, dots included', () => {
+        for (const pathname of [
+            '/%E0%A4%A',
+            '/en/%E0%A4%A',
+            '/nl/%E0%A4%A.html',
+            '/foo%zz.html',
+        ]) {
+            expect(isProxied(pathname), pathname).toBe(true);
+        }
+        for (const pathname of ['/api/foo%zz', '/_next/static/foo%zz.js']) {
+            expect(isProxied(pathname), pathname).toBe(false);
+        }
+    });
+
+    it('answers a share picture without a language as a missing page', () => {
+        expect(isProxied('/opengraph-image')).toBe(true);
     });
 });
 

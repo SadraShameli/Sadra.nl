@@ -18,16 +18,27 @@ export function LeavingPage() {
     useEffect(() => pageLeave.set(false), [place]);
 
     useEffect(() => {
-        if (!('navigation' in window)) return;
-        const { navigation } = window;
+        const lifetime = new AbortController();
+        const { signal } = lifetime;
         const arrive = () => queueMicrotask(() => pageLeave.set(false));
-        navigation.addEventListener('currententrychange', arrive);
-        return () =>
-            navigation.removeEventListener('currententrychange', arrive);
+        window.addEventListener('popstate', arrive, { signal });
+        window.addEventListener(
+            'pageshow',
+            ({ persisted }) => {
+                if (persisted) arrive();
+            },
+            { signal },
+        );
+        if ('navigation' in window) {
+            window.navigation.addEventListener('currententrychange', arrive, {
+                signal,
+            });
+        }
+        return () => lifetime.abort();
     }, []);
 
     useEffect(() => {
-        if (!isLeaving) return;
+        if (!isLeaving) return undefined;
         const { dataset } = document.documentElement;
         dataset.leaving = '';
         const said = setTimeout(() => setIsLong(true), SAID_AFTER_MS);

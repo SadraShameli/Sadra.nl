@@ -45,6 +45,7 @@ export function PhoneMenu({
         <Popover onOpenChange={onOpenChange} open={isOpen}>
             <PopoverAnchor virtualRef={bar} />
             <PopoverContent
+                aria-label={t('menu.main')}
                 className={cn(
                     'w-(--radix-popper-anchor-width) rounded-4xl border bg-ground p-2',
                     NAV_MENU_SCROLL_CLASS,
@@ -70,7 +71,6 @@ export function PhoneMenu({
                         event.preventDefault();
                     else isLeftBehind.current = true;
                 }}
-                onOpenAutoFocus={(event) => event.preventDefault()}
                 sideOffset={12}
             >
                 <Accordion collapsible type="single">

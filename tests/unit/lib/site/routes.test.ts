@@ -15,14 +15,17 @@ import {
 
 const APP_ROOT = path.join(process.cwd(), 'src', 'app', '[locale]');
 
-const MISSING_PAGE_SEGMENT = '[...missing]';
+const MISSING_PAGE_SEGMENTS: ReadonlySet<string> = new Set([
+    '[...missing]',
+    'missing',
+]);
 
 function pageRoutes(): ReadonlyMap<string, string> {
     const found = new Map<string, string>();
     const walk = (directory: string, segments: readonly string[]) => {
         for (const entry of readdirSync(directory)) {
             const full = path.join(directory, entry);
-            if (entry === MISSING_PAGE_SEGMENT) continue;
+            if (MISSING_PAGE_SEGMENTS.has(entry)) continue;
             if (statSync(full).isDirectory()) {
                 const isGroup = entry.startsWith('(') && entry.endsWith(')');
                 walk(full, isGroup ? segments : [...segments, entry]);

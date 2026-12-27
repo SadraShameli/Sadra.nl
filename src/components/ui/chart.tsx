@@ -54,7 +54,7 @@ type ChartContainerProperties = React.ComponentProps<'div'> & {
     >['children'];
     readonly config: ChartConfig;
     readonly hasLegend?: boolean;
-    readonly size?: ChartSize;
+    readonly size?: ChartSize | undefined;
     readonly xAxisLabel?: string;
     readonly yAxisLabel?: string;
 };

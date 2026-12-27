@@ -133,7 +133,7 @@ function SelectItem({
                     <CheckIcon className="size-4" />
                 </SelectPrimitive.ItemIndicator>
             </span>
-            <span className="min-w-0 wrap-anywhere">
+            <span className="min-w-0 wrap-anywhere" dir="auto">
                 <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
             </span>
         </SelectPrimitive.Item>

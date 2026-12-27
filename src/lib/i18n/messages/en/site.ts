@@ -218,7 +218,7 @@ export const siteMessages = {
             title: 'Your rights (GDPR)',
         },
         storage: {
-            body: 'Logging in sets cookies that keep you logged in and protect the login itself. A cookie remembers your language for a year. Your browser also remembers your color theme, menu layout, recent tools and saved scenarios. While you are logged in, it also keeps the last calculated figures of your prop accounts, such as risk and expected payout. They are removed when you log out or your account is deleted. Until you close the tab, it keeps your last calculation and the email address you asked a link for.',
+            body: 'Logging in sets cookies that keep you logged in and protect the login itself. A cookie remembers your language for a year. Your browser also remembers your color theme, menu layout, recent tools, saved scenarios and the ID of the account that was last used in it. While you are logged in, it also keeps the last calculated figures of your prop accounts, such as risk and expected payout. They are removed when you log out or your account is deleted. It keeps your last calculation until you log out or close the tab, and the email address you asked a link for until you close the tab.',
             title: 'Cookies and browser storage',
         },
         title: 'Privacy policy',

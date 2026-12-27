@@ -87,7 +87,9 @@ export function RecordingPlayer() {
                                     : 'emptyTitle',
                             )
                         ) : (
-                            recordingTitle(format, currentRecording)
+                            <bdi>
+                                {recordingTitle(format, currentRecording)}
+                            </bdi>
                         )}
                     </p>
                 </div>

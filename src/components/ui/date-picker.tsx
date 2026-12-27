@@ -68,19 +68,19 @@ interface DatePickerProperties {
 }
 
 interface DateRangePickerProperties {
-    align?: 'center' | 'end' | 'start';
+    align?: 'center' | 'end' | 'start' | undefined;
     'aria-label'?: string;
-    calendarStart?: Date;
+    calendarStart?: Date | undefined;
     className?: string;
     disabled?: boolean;
     id?: string;
-    maxDate?: Date;
-    minDate?: Date;
+    maxDate?: Date | undefined;
+    minDate?: Date | undefined;
     onChange: (range: DateRange | undefined) => void;
     placeholder?: string;
     span?: DateSpan;
     value: DateRange | undefined;
-    weekStartsOn?: CalendarWeekStart;
+    weekStartsOn?: CalendarWeekStart | undefined;
 }
 
 const WIDE_SCREEN = '(width >= 768px)';

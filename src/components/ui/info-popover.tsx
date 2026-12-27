@@ -22,8 +22,6 @@ const WIDTH_CLASS: Record<InfoPopoverWidth, string> = {
     [InfoPopoverWidth.Wide]: 'w-xl',
 };
 
-export const INFO_ROOM_CLASS = 'pr-5.5';
-
 const GAP_PX = 8;
 const ROOM_ABOVE_PX = 220;
 const FIELD_SELECTOR = '[data-slot="field"]';

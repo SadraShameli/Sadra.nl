@@ -84,7 +84,7 @@ export type DataTableProperties<TData extends RowData> = {
     areFiltersPermanent?: boolean;
     'aria-label'?: string;
     caption?: string;
-    className?: string;
+    className?: string | undefined;
     columns: DataTableColumn<TData>[];
     columnsMenuPlace?: HTMLElement | null;
     data: TData[];
@@ -95,7 +95,7 @@ export type DataTableProperties<TData extends RowData> = {
     hasBar?: boolean;
     hasColumnsMenu?: boolean;
     hasExternalFilters?: boolean;
-    headerActions?: DataTableSlot<TData>;
+    headerActions?: DataTableSlot<TData> | undefined;
     initialColumnVisibility?: ColumnVisibilityState;
     initialSorting?: SortingState;
     isCurrentRow?: (row: TData) => boolean;
@@ -118,10 +118,10 @@ export type DataTableProperties<TData extends RowData> = {
     search?: DataTableSearch;
     searchSubject?: DataTableSubject;
     serverPagination?: DataTableServerPagination;
-    skeletonRows?: number;
+    skeletonRows?: number | undefined;
     tableClassName?: string;
     toolbarEnd?: React.ReactNode;
-    totalRows?: number;
+    totalRows?: number | undefined;
 };
 
 export function DataTable<TData extends RowData>({

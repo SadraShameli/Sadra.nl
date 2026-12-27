@@ -1,0 +1,96 @@
+import { act, useEffect, useRef } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+
+import { Button } from '~/components/ui/button';
+import { Input } from '~/components/ui/input';
+import { useHoverMenu } from '~/components/useHoverMenu';
+
+const CLOSING = 'example-closing';
+const LONGER_THAN_THE_DELAYS_MS = 200;
+
+let root: Root;
+
+function ExampleMenu() {
+    const { content, trigger } = useHoverMenu();
+    const { onCloseAutoFocus } = content;
+    const list = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const lifetime = new AbortController();
+        list.current?.addEventListener(
+            CLOSING,
+            (event) => onCloseAutoFocus?.(event),
+            { signal: lifetime.signal },
+        );
+        return () => lifetime.abort();
+    }, [onCloseAutoFocus]);
+    return (
+        <>
+            <Input aria-label="First" id="first" />
+            <Input aria-label="Second" id="second" />
+            <Button
+                id="trigger"
+                onPointerEnter={trigger.onPointerEnter}
+                onPointerLeave={trigger.onPointerLeave}
+                type="button"
+            >
+                Menu
+            </Button>
+            <div id="list" ref={list} role="menu" tabIndex={-1} />
+        </>
+    );
+}
+
+function focus(id: string): void {
+    document.querySelector<HTMLElement>(`#${id}`)?.focus();
+}
+
+function movePointer(type: 'pointerout' | 'pointerover'): void {
+    act(() => {
+        document.querySelector('#trigger')?.dispatchEvent(
+            new PointerEvent(type, {
+                bubbles: true,
+                pointerType: 'mouse',
+                relatedTarget: document.body,
+            }),
+        );
+        vi.advanceTimersByTime(LONGER_THAN_THE_DELAYS_MS);
+    });
+}
+
+beforeEach(() => {
+    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+    vi.useFakeTimers({ toFake: ['clearTimeout', 'setTimeout'] });
+    const container = document.createElement('div');
+    document.body.append(container);
+    root = createRoot(container);
+    act(() => root.render(<ExampleMenu />));
+});
+
+afterEach(() => {
+    act(() => root.unmount());
+    document.body.replaceChildren();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+});
+
+it.each([
+    ['gives the cursor back to the field it came from', 'list', 'first'],
+    [
+        'leaves the cursor in the field the person is in by then',
+        'second',
+        'second',
+    ],
+])('a menu the mouse has left %s', (_name, focusedAtTheEnd, expected) => {
+    act(() => focus('first'));
+    movePointer('pointerover');
+    act(() => focus('list'));
+    movePointer('pointerout');
+    act(() => focus(focusedAtTheEnd));
+    act(() => {
+        document
+            .querySelector('#list')
+            ?.dispatchEvent(new Event(CLOSING, { cancelable: true }));
+    });
+    expect(document.activeElement?.id).toBe(expected);
+});

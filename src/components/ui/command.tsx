@@ -82,7 +82,7 @@ const CommandInput = React.forwardRef<
     React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
 >(({ className, ...properties }, reference) => (
     <div
-        className="flex items-center border-b border-border/60 px-3"
+        className="flex items-center rounded-t-[inherit] border-b border-border/60 px-3 has-[[data-slot=command-input]:focus-visible]:outline-2 has-[[data-slot=command-input]:focus-visible]:-outline-offset-2 has-[[data-slot=command-input]:focus-visible]:outline-ring has-[[data-slot=command-input]:focus-visible]:outline-solid"
         data-slot="command-input-wrapper"
     >
         <Search className="mr-2 size-4 shrink-0 text-muted-foreground" />
@@ -92,6 +92,7 @@ const CommandInput = React.forwardRef<
                 className,
             )}
             data-slot="command-input"
+            dir="auto"
             ref={reference}
             {...properties}
         />

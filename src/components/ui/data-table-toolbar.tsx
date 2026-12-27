@@ -69,7 +69,7 @@ export function DataTableToolbar<TData extends RowData>({
     readonly isFiltered: boolean;
     readonly onClearFilters: () => void;
     readonly onSort: (sorting: SortingState) => void;
-    readonly search?: DataTableSearch;
+    readonly search?: DataTableSearch | undefined;
     readonly searchLabel?: string;
     readonly sort: ColumnSort | undefined;
     readonly table: DataTableInstance<TData>;

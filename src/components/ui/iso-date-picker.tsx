@@ -44,7 +44,7 @@ export function IsoDatePicker({
     readonly className?: string;
     readonly disabled?: boolean;
     readonly id?: string;
-    readonly max?: string;
+    readonly max?: string | undefined;
     readonly min?: string;
     readonly name?: string;
     readonly onBlur?: () => void;

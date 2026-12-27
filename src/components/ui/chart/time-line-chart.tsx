@@ -24,7 +24,7 @@ interface TimeLineChartProperties extends Pick<
 > {
     readonly hasZero?: boolean;
     readonly label: string;
-    readonly limitLabel?: string;
+    readonly limitLabel?: string | undefined;
     readonly marks?: {
         readonly label: string;
         readonly times: readonly number[];

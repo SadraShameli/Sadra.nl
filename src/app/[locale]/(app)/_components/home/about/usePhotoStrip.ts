@@ -43,7 +43,8 @@ export function usePhotoStrip(
             view.current,
             row.current,
         ];
-        if (section === null || pinned === null || strip === null) return;
+        if (section === null || pinned === null || strip === null)
+            return undefined;
         let placed: null | readonly PlacedPhoto[] = null;
         let stopFollowing: (() => void) | null = null;
 

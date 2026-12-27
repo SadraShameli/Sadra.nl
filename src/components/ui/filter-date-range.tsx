@@ -9,16 +9,16 @@ import { FILTER_CONTROL_CLASS } from '~/components/ui/filter-control';
 import { cn } from '~/lib/utilities';
 
 export type FilterDateRangeProperties = {
-    align?: 'center' | 'end' | 'start';
-    calendarStart?: Date;
+    align?: 'center' | 'end' | 'start' | undefined;
+    calendarStart?: Date | undefined;
     label: string;
-    maxDate?: Date;
-    minDate?: Date;
+    maxDate?: Date | undefined;
+    minDate?: Date | undefined;
     onChange: (range: DateRange | undefined) => void;
     placeholder: string;
-    span?: DateSpan;
+    span?: DateSpan | undefined;
     value: DateRange | undefined;
-    weekStartsOn?: CalendarWeekStart;
+    weekStartsOn?: CalendarWeekStart | undefined;
 };
 
 export function FilterDateRange({

@@ -4,9 +4,12 @@ import { useForm } from 'react-hook-form';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FormDialog } from '~/components/FormDialog';
+import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { Dialog, DialogTrigger } from '~/components/ui/dialog';
 
 import { dialogButton, isDialogOpen, typeInto } from './formDialog';
+
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
 function Editor({ isSaving }: { readonly isSaving: boolean }) {
     const [isOpen, setIsOpen] = useState(false);
@@ -90,6 +93,10 @@ function answer(label: string): Promise<void> {
     });
 }
 
+function isUnloadHeld(): boolean {
+    return !dispatchEvent(new Event('beforeunload', { cancelable: true }));
+}
+
 function nameField(): HTMLInputElement {
     const field = document.querySelector<HTMLInputElement>('#name');
     if (field === null) throw new Error('no name field');
@@ -114,7 +121,11 @@ describe('closing a form dialog', () => {
 
     async function open(isSaving = false) {
         act(() => {
-            root.render(<Editor isSaving={isSaving} />);
+            root.render(
+                <NavigationBlockerProvider>
+                    <Editor isSaving={isSaving} />
+                </NavigationBlockerProvider>,
+            );
         });
         const trigger = container.querySelector('button');
         trigger?.focus();
@@ -135,6 +146,16 @@ describe('closing a form dialog', () => {
         });
         document.body.replaceChildren();
         vi.unstubAllGlobals();
+    });
+
+    it('holds the page while the window has changes', async () => {
+        await open();
+        expect(isUnloadHeld()).toBe(false);
+        typeInto(nameField(), 'New');
+        expect(isUnloadHeld()).toBe(true);
+        await settle(() => dialogButton('Cancel').click());
+        await answer('Discard');
+        expect(isUnloadHeld()).toBe(false);
     });
 
     describe.each(WAYS_OUT)('with %s', (_name, leave) => {

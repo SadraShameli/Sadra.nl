@@ -16,9 +16,9 @@ export function roundBins(
         isWhole = false,
         maxBins = DEFAULT_MAX_BINS,
     }: {
-        readonly including?: readonly number[];
+        readonly including?: readonly number[] | undefined;
         readonly isWhole?: boolean;
-        readonly maxBins?: number;
+        readonly maxBins?: number | undefined;
     } = {},
 ): RoundBin[] {
     if (values.length === 0) return [];
