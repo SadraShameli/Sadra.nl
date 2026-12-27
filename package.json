@@ -15,7 +15,7 @@
         "check:rest": "bun run --parallel typecheck stylelint format:check knip check:routes",
         "check:routes": "bunx --bun --no-install vitest run tests/unit/lib/site/routes.test.ts tests/unit/lib/site/privateRoutes.test.ts",
         "verify": "bun run fix && bun run check:rest",
-        "typecheck": "bun run next typegen && bun check --no-script --no-pretty --threads 2 && bun check --no-script --no-pretty --threads 2 --project scripts",
+        "typecheck": "bun run next typegen && bun check --no-script --no-pretty && bun check --no-script --no-pretty --project scripts",
         "lint": "bun lint --no-script",
         "lint:fix": "bun run lint --fix",
         "format": "bun fmt",
