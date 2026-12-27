@@ -254,11 +254,26 @@ export async function settle(page: Page): Promise<void> {
         await expect(page.locator(STILL_LOADING)).toHaveCount(0, {
             timeout: 1000,
         });
+        expect(await page.evaluate(controlsWithoutCode)).toEqual([]);
     }).toPass({ timeout: SETTLED_WITHIN_MS });
 }
 
 function accountButton(page: Page): Locator {
     return page.getByRole('button', { name: 'Account and settings' });
+}
+
+function controlsWithoutCode(): readonly string[] {
+    return [
+        ...document.querySelectorAll(
+            'main :is(button, input, select, textarea)',
+        ),
+    ]
+        .filter(
+            (control) =>
+                control.checkVisibility({ visibilityProperty: true }) &&
+                !Object.keys(control).some((key) => key.startsWith('__react')),
+        )
+        .map((control) => control.outerHTML.slice(0, 80));
 }
 
 function fixedRoutesIn(branch: unknown): readonly string[] {

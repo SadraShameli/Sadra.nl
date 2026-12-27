@@ -8,9 +8,9 @@ rootTest(
     async ({ baseURL, page }) => {
         if (baseURL === undefined) throw new TypeError('baseURL is not set');
         const mainContent = page.locator('#main-content');
-        const newRunPanel = mainContent.getByRole('heading', {
+        const start = mainContent.getByRole('button', {
             exact: true,
-            name: 'Start import',
+            name: 'Read transactions',
         });
 
         await instant(
@@ -21,20 +21,23 @@ rootTest(
                     page.getByRole('heading', {
                         exact: true,
                         level: 1,
-                        name: 'Import',
+                        name: 'New import',
                     }),
                 ).toBeVisible();
                 await expect(
                     mainContent
                         .locator('[data-slot="route-subnav"]')
-                        .getByRole('link', { exact: true, name: 'Runs' }),
+                        .getByRole('link', { exact: true, name: 'Imports' }),
                 ).toBeVisible();
-                await expect(newRunPanel).toHaveCount(0);
+                await expect(start).toBeDisabled();
             },
             { baseURL },
         );
 
         await page.reload();
-        await expect(newRunPanel).toBeVisible();
+        await expect(start).toBeVisible();
+        await expect(
+            mainContent.getByRole('cell', { name: '1', exact: true }),
+        ).toBeVisible();
     },
 );
