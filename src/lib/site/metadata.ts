@@ -5,7 +5,7 @@ import type { AppRoute } from '~/lib/i18n/AppRoute';
 import { Locale } from '~/lib/i18n/Locale';
 import { languageAlternates, localizedPath } from '~/lib/i18n/localePath';
 
-import { BRAND_CARD_SIZE, brandCardAlt } from './brandImage';
+import { BRAND_CARD_ALT, BRAND_CARD_SIZE } from './brandImage';
 import { siteContent } from './content';
 
 const OPEN_GRAPH_LOCALES: Readonly<Record<Locale, string>> = {
@@ -33,8 +33,8 @@ export function buildPublicPageMetadata({
         : `${title} · ${siteContent.metaTitle}`;
     const image = {
         ...BRAND_CARD_SIZE,
-        alt: brandCardAlt(locale),
-        url: `/opengraph-image/${locale}`,
+        alt: BRAND_CARD_ALT,
+        url: '/opengraph-image',
     };
 
     return {

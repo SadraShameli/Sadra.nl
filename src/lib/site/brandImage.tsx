@@ -4,8 +4,7 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-import type { Locale } from '~/lib/i18n/Locale';
-
+import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { siteContent } from '~/lib/site/content';
 import { SITE_NAME } from '~/lib/site/siteName';
@@ -40,6 +39,10 @@ export const BRAND_APPLE_ICON: BrandIconSpec = {
     size: BRAND_APPLE_ICON_SIZE,
 };
 
+const JOB_TITLE = textIn(Locale.English, 'site.identity').t('jobTitle');
+
+export const BRAND_CARD_ALT = `${siteContent.metaTitle}: ${JOB_TITLE}`;
+
 enum BrandColor {
     Background = '#000000',
     Border = '#262626',
@@ -60,12 +63,8 @@ const BRAND_FONT_FILE = path.join(
 
 const ICON_GLYPH_RATIO = 0.62;
 
-export function brandCardAlt(locale: Locale): string {
-    return `${siteContent.metaTitle}: ${jobTitleIn(locale)}`;
-}
-
-export async function brandCardImage(locale: Locale): Promise<Response> {
-    return imageResponse(await drawBrandCard(locale));
+export async function brandCardImage(): Promise<Response> {
+    return imageResponse(await drawBrandCard());
 }
 
 export async function brandIconImage(spec: BrandIconSpec): Promise<Response> {
@@ -84,7 +83,7 @@ async function brandFonts() {
     ];
 }
 
-async function drawBrandCard(locale: Locale): Promise<ArrayBuffer> {
+async function drawBrandCard(): Promise<ArrayBuffer> {
     'use cache';
     cacheLife('max');
     const image = new ImageResponse(
@@ -124,7 +123,7 @@ async function drawBrandCard(locale: Locale): Promise<ArrayBuffer> {
                         fontSize: 44,
                     }}
                 >
-                    {jobTitleIn(locale)}
+                    {JOB_TITLE}
                 </div>
             </div>
         </div>,
@@ -165,8 +164,4 @@ function imageResponse(image: ArrayBuffer): Response {
     return new Response(image, {
         headers: { 'Content-Type': BRAND_IMAGE_CONTENT_TYPE },
     });
-}
-
-function jobTitleIn(locale: Locale): string {
-    return textIn(locale, 'site.identity').t('jobTitle');
 }

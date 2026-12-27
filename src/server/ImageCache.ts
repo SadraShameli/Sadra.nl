@@ -1,5 +1,4 @@
 import FileSystemCache from 'next/dist/server/lib/incremental-cache/file-system-cache';
-import { randomUUID } from 'node:crypto';
 import {
     mkdir,
     readdir,
@@ -99,7 +98,7 @@ async function removeUnused(folder: string): Promise<void> {
 async function writeImage(key: string, image: Image): Promise<void> {
     const { buffer, etag, extension, revalidate, upstreamEtag } = image;
     const target = imagePath(key);
-    const unfinished = `${target}.${randomUUID()}`;
+    const unfinished = `${target}.${crypto.randomUUID()}`;
     await mkdir(path.dirname(target), { recursive: true });
     try {
         await writeFile(

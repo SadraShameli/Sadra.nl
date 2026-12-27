@@ -1,6 +1,5 @@
 import type { z } from 'zod';
 
-import { randomUUID } from 'node:crypto';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -86,7 +85,7 @@ function planKeyFields(entry: { firm: TradingFirm; plan: Plan }) {
     };
 }
 
-const ACCOUNT_ID = randomUUID();
+const ACCOUNT_ID = crypto.randomUUID();
 
 const VALID_CREATE = {
     ...planKeyFields(EVAL_ENTRY),
@@ -137,7 +136,7 @@ function isAccepted(
 function snapshotRows(count: number): unknown[] {
     return Array.from({ length: count }, () => ({
         ...VALID_SNAPSHOT,
-        accountId: randomUUID(),
+        accountId: crypto.randomUUID(),
     }));
 }
 
@@ -376,7 +375,7 @@ describe('accountCreateSchema', () => {
         expect(
             isAccepted(accountCreateSchema, {
                 ...VALID_CREATE,
-                copyGroupId: randomUUID(),
+                copyGroupId: crypto.randomUUID(),
             }),
         ).toBe(true);
     });
@@ -453,7 +452,7 @@ describe('accountUpdateSchema', () => {
         expect(
             isAccepted(accountUpdateSchema, {
                 ...VALID_UPDATE,
-                replacesAccountId: randomUUID(),
+                replacesAccountId: crypto.randomUUID(),
             }),
         ).toBe(true);
     });
@@ -503,7 +502,7 @@ describe('accountIdSchema and accountListSchema', () => {
             ...VALID_UPDATE,
             copyGroupId: upper,
             id: upper,
-            replacesAccountId: randomUUID().toUpperCase(),
+            replacesAccountId: crypto.randomUUID().toUpperCase(),
         });
         expect(update.id).toBe(ACCOUNT_ID);
         expect(update.copyGroupId).toBe(ACCOUNT_ID);
@@ -757,7 +756,7 @@ describe('snapshotCreateSchema', () => {
     });
 
     it('bulk create treats account ids that differ only in letter case as one account', () => {
-        const lower = randomUUID();
+        const lower = crypto.randomUUID();
         expect(lower).toBe(lower.toLowerCase());
         const result = snapshotBulkCreateSchema.safeParse([
             { ...VALID_SNAPSHOT, accountId: lower },
@@ -774,7 +773,7 @@ describe('snapshotCreateSchema', () => {
             isAccepted(snapshotBulkCreateSchema, [
                 VALID_SNAPSHOT,
                 { ...VALID_SNAPSHOT, asOf: '2026-09-24' },
-                { ...VALID_SNAPSHOT, accountId: randomUUID() },
+                { ...VALID_SNAPSHOT, accountId: crypto.randomUUID() },
             ]),
         ).toBe(true);
     });
@@ -882,14 +881,14 @@ describe('payout schemas', () => {
         expect(
             isAccepted(payoutUpdateSchema, {
                 ...PAYOUT_EDIT,
-                id: randomUUID(),
+                id: crypto.randomUUID(),
             }),
         ).toBe(true);
         expect(
             isAccepted(payoutUpdateSchema, {
                 ...PAYOUT_EDIT,
                 accountId: ACCOUNT_ID,
-                id: randomUUID(),
+                id: crypto.randomUUID(),
             }),
         ).toBe(false);
         expect(isAccepted(payoutUpdateSchema, PAYOUT_EDIT)).toBe(false);
@@ -897,7 +896,7 @@ describe('payout schemas', () => {
         expect(
             isAccepted(payoutUpdateSchema, {
                 ...withoutNote,
-                id: randomUUID(),
+                id: crypto.randomUUID(),
             }),
         ).toBe(false);
     });
@@ -906,14 +905,14 @@ describe('payout schemas', () => {
         expect(
             isAccepted(payoutUpdateSchema, {
                 ...PAYOUT_EDIT,
-                id: randomUUID(),
+                id: crypto.randomUUID(),
                 status: PayoutStatus.Paid,
             }),
         ).toBe(false);
         expect(
             isAccepted(payoutUpdateSchema, {
                 ...PAYOUT_EDIT,
-                id: randomUUID(),
+                id: crypto.randomUUID(),
                 netCents: 100_001,
             }),
         ).toBe(false);
@@ -964,7 +963,7 @@ describe('fee schemas', () => {
         expect(
             isAccepted(feeUpdateSchema, {
                 ...rest,
-                id: randomUUID(),
+                id: crypto.randomUUID(),
                 note: null,
             }),
         ).toBe(true);
@@ -972,13 +971,13 @@ describe('fee schemas', () => {
             isAccepted(feeUpdateSchema, {
                 ...rest,
                 accountId: ACCOUNT_ID,
-                id: randomUUID(),
+                id: crypto.randomUUID(),
                 note: null,
             }),
         ).toBe(false);
-        expect(isAccepted(feeUpdateSchema, { ...rest, id: randomUUID() })).toBe(
-            false,
-        );
+        expect(
+            isAccepted(feeUpdateSchema, { ...rest, id: crypto.randomUUID() }),
+        ).toBe(false);
     });
 
     it('ledger lists filter by an optional account id', () => {
@@ -1343,7 +1342,7 @@ describe('free text rejects invisible and control characters', () => {
             'updated copy group name',
             (text) =>
                 isAccepted(copyGroupUpdateSchema, {
-                    id: randomUUID(),
+                    id: crypto.randomUUID(),
                     name: text,
                     notes: null,
                 }),
@@ -1643,7 +1642,7 @@ describe('copy group schemas', () => {
     it('updates by uuid id', () => {
         expect(
             isAccepted(copyGroupUpdateSchema, {
-                id: randomUUID(),
+                id: crypto.randomUUID(),
                 name: 'A',
                 notes: null,
             }),
@@ -1661,7 +1660,7 @@ describe('copy group schemas', () => {
         expect(
             isAccepted(copyGroupAssignSchema, {
                 accountId: ACCOUNT_ID,
-                copyGroupId: randomUUID(),
+                copyGroupId: crypto.randomUUID(),
             }),
         ).toBe(true);
         expect(
@@ -1759,13 +1758,13 @@ describe('decision schemas', () => {
         expect(
             isAccepted(decisionRecordActualSchema, {
                 actualRiskCents: 24_000,
-                id: randomUUID(),
+                id: crypto.randomUUID(),
             }),
         ).toBe(true);
         expect(
             isAccepted(decisionRecordActualSchema, {
                 actualRiskCents: -1,
-                id: randomUUID(),
+                id: crypto.randomUUID(),
             }),
         ).toBe(false);
     });
