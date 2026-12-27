@@ -17,7 +17,7 @@ import { CardWithFields } from './CardWithFields';
 
 const harness = vi.hoisted(() => ({ requests: [] as unknown[] }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: false }),
 }));
 

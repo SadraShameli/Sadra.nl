@@ -27,7 +27,7 @@ interface SessionResult {
 const queryMock = vi.hoisted(() => vi.fn());
 const sessionMock = vi.hoisted(() => vi.fn());
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => sessionMock() as SessionResult,
 }));
 

@@ -24,7 +24,7 @@ vi.mock('next/navigation', () => ({
     useSearchParams: () => new URLSearchParams(window.location.search),
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: false }),
 }));
 

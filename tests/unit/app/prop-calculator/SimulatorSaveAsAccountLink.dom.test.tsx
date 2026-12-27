@@ -68,7 +68,7 @@ vi.mock(
     }),
 );
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({
         data: harness.isVisitor ? null : { user: { id: 'user-1' } },
         error: null,

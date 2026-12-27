@@ -1,20 +1,18 @@
 'use client';
 
+import { useQueryClient } from '@tanstack/react-query';
 import { useLayoutEffect } from 'react';
 
-import { authClient } from '~/lib/auth/client';
-
-export type HydratedSession = NonNullable<
-    Parameters<typeof authClient.hydrateSession>[0]
->;
+import { type KnownSession, SESSION_QUERY } from '~/lib/auth/useSession';
 
 export function SessionHydrator({
     session,
 }: {
-    readonly session: HydratedSession;
+    readonly session: KnownSession;
 }) {
+    const queryClient = useQueryClient();
     useLayoutEffect(() => {
-        authClient.hydrateSession(session);
-    }, [session]);
+        queryClient.setQueryData(SESSION_QUERY.queryKey, session);
+    }, [queryClient, session]);
     return null;
 }

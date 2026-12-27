@@ -50,7 +50,7 @@ vi.mock('next/dynamic', () => ({
     },
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({
         data: harness.userId === null ? null : { user: { id: harness.userId } },
         error: harness.sessionError,

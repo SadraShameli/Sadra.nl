@@ -116,7 +116,7 @@ vi.mock(
     { spy: true },
 );
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () =>
         useSyncExternalStore(harness.subscribe, () => harness.store.session),
 }));

@@ -29,7 +29,7 @@ import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { Field, FieldError } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import { Skeleton } from '~/components/ui/skeleton';
-import { useSession } from '~/lib/auth/client';
+import { useSession } from '~/lib/auth/useSession';
 import { errorMessage } from '~/lib/errorMessage';
 import { useErrorText, useText } from '~/lib/i18n/useText';
 import { formNameSchema } from '~/lib/schemas/formText';

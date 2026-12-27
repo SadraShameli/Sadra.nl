@@ -9,7 +9,7 @@ import type { SetupChecklistCardModel } from '~/app/[locale]/(dashboard)/profile
 import { latePart } from '~/components/latePart';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { Button } from '~/components/ui/button';
-import { useSession } from '~/lib/auth/client';
+import { useSession } from '~/lib/auth/useSession';
 import { Link } from '~/lib/i18n/navigation';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';

@@ -24,7 +24,7 @@ import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { Button } from '~/components/ui/button';
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { FieldDescription, FieldRow } from '~/components/ui/field';
-import { useSession } from '~/lib/auth/client';
+import { useSession } from '~/lib/auth/useSession';
 import { useText } from '~/lib/i18n/useText';
 import {
     type RealizedLossRisk,

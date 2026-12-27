@@ -85,7 +85,7 @@ vi.mock('next/navigation', async () => {
     };
 });
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: false }),
 }));
 

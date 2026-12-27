@@ -52,7 +52,7 @@ import { Dialog } from '~/components/ui/dialog';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { IsoDatePicker } from '~/components/ui/iso-date-picker';
 import { SkeletonText } from '~/components/ui/skeleton';
-import { useSession } from '~/lib/auth/client';
+import { useSession } from '~/lib/auth/useSession';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';

@@ -32,7 +32,7 @@ vi.mock('~/lib/i18n/navigation', async (importOriginal) => ({
     useRouter: () => ({ push: vi.fn() }),
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: true }),
 }));
 

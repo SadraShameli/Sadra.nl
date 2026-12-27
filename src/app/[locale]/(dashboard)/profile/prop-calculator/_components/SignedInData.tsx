@@ -21,11 +21,8 @@ export function SignedInData(properties: SignedInDataProperties) {
 async function LoadedSignedInData({ load }: SignedInDataProperties) {
     const current = await getServerSession();
     if (current === null) return null;
-    const { session, user } = current;
     const hydrator = (
-        <SessionHydrator
-            session={{ session: { ...session, token: '' }, user }}
-        />
+        <SessionHydrator session={{ user: { id: current.user.id } }} />
     );
     if (load === undefined) return hydrator;
     await load();
