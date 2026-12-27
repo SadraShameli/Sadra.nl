@@ -8,7 +8,11 @@ import { z } from 'zod';
 import { EUR_CODE } from '~/lib/accounting/core/currency';
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { LedgerId } from '~/lib/accounting/core/ids';
-import { accountingRun } from '~/server/db/schemas/accounting';
+import { CredentialKind } from '~/lib/accounting/credentials/registry';
+import {
+    accountingCredential,
+    accountingRun,
+} from '~/server/db/schemas/accounting';
 import {
     liftingExercise,
     liftingSet,
@@ -49,6 +53,11 @@ export default async function makeSiteDatabase(): Promise<() => Promise<void>> {
 }
 
 async function addImport(database: NodePgDatabase): Promise<void> {
+    await database.insert(accountingCredential).values({
+        kind: CredentialKind.Rise,
+        label: 'Invented statements',
+        userId: ROOT_ACCOUNT.id,
+    });
     await database.insert(accountingRun).values({
         bookings: [
             {

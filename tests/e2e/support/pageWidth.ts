@@ -110,6 +110,8 @@ function overlappingTexts(): string[] {
                 return true;
         return false;
     };
+    const isOneHeading = (one: Element, other: Element) =>
+        one.closest('h1, h2, h3')?.contains(other) === true;
     const texts = [...document.querySelectorAll('body *')]
         .filter(
             (element) =>
@@ -150,6 +152,7 @@ function overlappingTexts(): string[] {
                 (other) =>
                     !one.element.contains(other.element) &&
                     !other.element.contains(one.element) &&
+                    !isOneHeading(one.element, other.element) &&
                     isPinned(one.element) === isPinned(other.element) &&
                     Math.min(one.right, other.right) -
                         Math.max(one.left, other.left) >

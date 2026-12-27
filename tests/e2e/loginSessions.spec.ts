@@ -6,6 +6,7 @@ import { ROLE } from '~/lib/auth/roles';
 import { session, user } from '~/server/db/schemas/auth';
 
 import { addAccount } from './support/accounts';
+import { settle } from './support/sitePages';
 import { SITE_DATABASE_URL } from './support/testSites';
 
 test.use({
@@ -79,7 +80,7 @@ test('password login, aged sessions, revocation and logout share one account', a
         });
         await submit.click();
         const current = page
-            .getByText('Current', { exact: true })
+            .getByText('This device', { exact: true })
             .filter({ visible: true });
         await expect(current).toHaveCount(1);
         await expect(current).toBeVisible();
@@ -99,6 +100,7 @@ test('password login, aged sessions, revocation and logout share one account', a
             .returning({ id: session.id });
         expect(aged).toHaveLength(2);
         await page.reload();
+        await settle(page);
         await expect(current).toBeVisible();
         await page.route(
             '**/api/trpc/user.sessions.list*',
@@ -128,7 +130,12 @@ test('password login, aged sessions, revocation and logout share one account', a
         await expect(revokeOthers).toHaveCount(0);
         await signInOther();
         await page.reload();
+        await settle(page);
         await revokeOthers.click();
+        await page
+            .getByRole('alertdialog')
+            .getByRole('button', { exact: true, name: 'Log out' })
+            .click();
         await expect(revokeOthers).toHaveCount(0);
         await expect(current).toBeVisible();
         const nextPassword = crypto.randomUUID() + 'aA1';

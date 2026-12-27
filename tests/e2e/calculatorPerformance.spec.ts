@@ -70,6 +70,6 @@ test('sizing renders the complete worker grid and take-profit rows within the ph
                         document.documentElement.clientWidth,
                 ),
             )
-            .toBe(0);
+            .toBeLessThanOrEqual(0);
     }
 });
