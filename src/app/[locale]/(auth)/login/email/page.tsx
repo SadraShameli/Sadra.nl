@@ -6,8 +6,8 @@ import {
     type AuthSearchParams,
     RedirectWhenSignedIn,
 } from '~/app/[locale]/(auth)/_components/RedirectWhenSignedIn';
+import { SerifRomanPreload } from '~/components/SerifPreload';
 import { serverText } from '~/lib/i18n/serverText';
-import { preloadSerif } from '~/lib/site/serifFont';
 
 import { EmailLinkForm } from './EmailLinkForm';
 
@@ -16,9 +16,9 @@ export default function EmailLinkPage({
 }: {
     searchParams: AuthSearchParams;
 }) {
-    preloadSerif();
     return (
         <>
+            <SerifRomanPreload />
             <Suspense fallback={null}>
                 <RedirectWhenSignedIn searchParams={searchParams} />
             </Suspense>

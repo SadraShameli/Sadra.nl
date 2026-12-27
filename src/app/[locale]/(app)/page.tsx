@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 
 import { PageTransition } from '~/components/PageTransition';
 import { ScopedMessages } from '~/components/ScopedMessages';
+import { SerifPreload } from '~/components/SerifPreload';
 import { serverText } from '~/lib/i18n/serverText';
 import { homepageContent, siteContent } from '~/lib/site/content';
 import { emphasisHeading } from '~/lib/site/emphasisHeading';
 import { HomeSectionId } from '~/lib/site/homeSections';
 import { buildPublicPageMetadata } from '~/lib/site/metadata';
 import { routes } from '~/lib/site/routes';
-import { preloadSerif } from '~/lib/site/serifFont';
 
 import { AboutSection } from './_components/home/about/AboutSection';
 import { Chapter, ChapterBody } from './_components/home/chapter/Chapter';
@@ -36,10 +36,10 @@ export async function generateMetadata(): Promise<Metadata> {
 export const ensureStatic = 'prefetch';
 
 export default async function HomePage() {
-    preloadSerif();
     const text = await serverText('site');
     return (
         <PageTransition>
+            <SerifPreload />
             <ScopedMessages namespaces={['sensorHub', 'site']}>
                 <main className="app-home overflow-x-clip">
                     <HeroStage />

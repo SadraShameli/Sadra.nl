@@ -1,6 +1,5 @@
 import type { Instant, Metadata } from 'next';
 
-import { SignedInData } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SignedInData';
 import { ScopedMessages } from '~/components/ScopedMessages';
 
 import { AccountsCacheProvider } from './_components/AccountsCacheProvider';
@@ -20,7 +19,6 @@ export default function PropAccountsLayout({
         >
             <div className="app-prop-accounts">
                 <AccountsCacheProvider>{children}</AccountsCacheProvider>
-                <SignedInData />
             </div>
         </ScopedMessages>
     );

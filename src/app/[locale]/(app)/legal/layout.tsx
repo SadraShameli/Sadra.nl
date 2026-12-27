@@ -1,11 +1,15 @@
 import { CapsulePage } from '~/components/CapsulePage';
-import { preloadSerif } from '~/lib/site/serifFont';
+import { SerifPreload } from '~/components/SerifPreload';
 
 export const ensureStatic = 'prefetch';
 
 export default function LegalLayout({
     children,
 }: LayoutProps<'/[locale]/legal'>) {
-    preloadSerif();
-    return <CapsulePage>{children}</CapsulePage>;
+    return (
+        <CapsulePage>
+            <SerifPreload />
+            {children}
+        </CapsulePage>
+    );
 }
