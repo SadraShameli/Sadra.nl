@@ -7,7 +7,6 @@ import {
 } from '~/lib/observability/SentryOptions';
 
 export async function register(): Promise<void> {
-    if (process.env.NEXT_RUNTIME === 'nodejs') await import('zod/compile');
     startSentry();
     if (process.env.NEXT_RUNTIME === 'nodejs') {
         const { checkImageLibrary } = await import('~/server/imageLibrary');

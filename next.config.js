@@ -91,7 +91,6 @@ const config = {
     partialPrefetching: true,
     poweredByHeader: false,
     reactCompiler: true,
-    serverExternalPackages: ['zod'],
     typedRoutes: true,
 };
 

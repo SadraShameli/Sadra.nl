@@ -14,6 +14,7 @@ const { prototype, ...statics } = Object.getOwnPropertyDescriptors(NativeDate);
 Object.defineProperties(RuntimeDate, statics);
 const clock = new Proxy(RuntimeDate, { apply: () => NativeDate() });
 Object.defineProperty(globalThis, 'Date', { value: clock });
+Object.assign(globalThis, { __zod_globalConfig: { jitless: true } });
 
 const { values } = parseArgs({
     args: process.argv.slice(2),
