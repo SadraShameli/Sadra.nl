@@ -12,7 +12,7 @@ import {
     tradeFileText,
 } from '~/lib/prop-calculator/replay';
 
-import { restoreExitCode } from '~tests/unit/cli/prop/exitCode';
+import { resetExitCode } from '~tests/unit/cli/prop/exitCode';
 
 const FIRST_DAY = 17_000;
 
@@ -50,7 +50,6 @@ function firstPayoutDays(out: string): number[] {
 }
 
 describe('prop bankroll farm', () => {
-    const { exitCode } = process;
     let folder = '';
     const lines: string[] = [];
     const failures: string[] = [];
@@ -76,6 +75,7 @@ describe('prop bankroll farm', () => {
     }
 
     beforeEach(() => {
+        resetExitCode();
         folder = mkdtempSync(path.join(tmpdir(), 'prop-farm-'));
         lines.length = 0;
         failures.length = 0;
@@ -106,7 +106,7 @@ describe('prop bankroll farm', () => {
     afterEach(() => {
         vi.restoreAllMocks();
         rmSync(folder, { force: true, recursive: true });
-        restoreExitCode(exitCode);
+        resetExitCode();
     });
 
     it('prints one farm with its net beside the share of signals taken', async () => {

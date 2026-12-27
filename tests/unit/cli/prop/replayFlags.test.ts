@@ -13,7 +13,7 @@ import simCommand from '~/cli/commands/prop/sim/command';
 import checkCommand from '~/cli/commands/prop/trades/check';
 import makeCommand from '~/cli/commands/prop/trades/make';
 
-import { restoreExitCode } from './exitCode';
+import { resetExitCode } from './exitCode';
 
 const PLAN_FLAGS = ['--firm', 'ftmo-futures', '--variant', 'growth'];
 
@@ -24,13 +24,13 @@ async function runSim(...flags: string[]): Promise<void> {
 }
 
 describe('trade replay flags', () => {
-    const { exitCode } = process;
     let folder = '';
     let file = '';
     const lines: string[] = [];
     const failures: string[] = [];
 
     beforeEach(async () => {
+        resetExitCode();
         folder = mkdtempSync(path.join(tmpdir(), 'prop-replay-'));
         file = path.join(folder, 'trades.csv');
         lines.length = 0;
@@ -51,7 +51,7 @@ describe('trade replay flags', () => {
     afterEach(() => {
         vi.restoreAllMocks();
         rmSync(folder, { recursive: true });
-        restoreExitCode(exitCode);
+        resetExitCode();
     });
 
     it('replays a file, names what it replays and leaves the win-rate rows out', async () => {

@@ -59,7 +59,7 @@ import {
     TABLES,
     USER_ID,
 } from '~tests/unit/server/propAccounts/propRouterHarness';
-import { capturedExitCode, resetExitCode, restoreExitCode } from './exitCode';
+import { capturedExitCode, resetExitCode } from './exitCode';
 
 const GATE_RESULT = {
     kind: DpGateResultKind.BelowFlat,
@@ -114,7 +114,7 @@ const OTHER_SNAPSHOT_ID = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 const TODAY = localIsoDate(new Date());
 
 interface CapturedRun {
-    readonly exitCode: number | string | undefined;
+    readonly exitCode: number | string;
     readonly stderr: string;
     readonly stdout: string;
 }
@@ -294,7 +294,6 @@ async function runAdvise(
     holder.database = database;
     const stdout: string[] = [];
     const stderr: string[] = [];
-    const previousExitCode = process.exitCode;
     resetExitCode();
     vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
         stdout.push(String(chunk));
@@ -313,7 +312,7 @@ async function runAdvise(
             stdout: stdout.join(''),
         };
     } finally {
-        restoreExitCode(previousExitCode);
+        resetExitCode();
     }
 }
 
@@ -449,7 +448,7 @@ describe('prop advise --dp from snapshot flags (PT-30c step 14)', () => {
         ]);
 
         expect(run.stderr).toBe('');
-        expect(run.exitCode).toBeUndefined();
+        expect(run.exitCode).toBe(0);
         const headline = run.stdout.indexOf('Your rule');
         const dp = run.stdout.indexOf('DP advice');
         expect(headline).toBeGreaterThanOrEqual(0);
@@ -561,7 +560,7 @@ describe('prop advise --dp from snapshot flags (PT-30c step 14)', () => {
             '2',
         ]);
 
-        expect(run.exitCode).toBeUndefined();
+        expect(run.exitCode).toBe(0);
         expect(solverCalls()).toHaveLength(0);
         expect(run.stdout).toContain(
             'eval DP rows are shown only for a validated plan',
@@ -640,7 +639,7 @@ describe('prop advise --dp --store (PT-30c step 14, the DB write path)', () => {
         const run = await runAdvise(storeArguments(), dbResponder());
 
         expect(run.stderr).toBe('');
-        expect(run.exitCode).toBeUndefined();
+        expect(run.exitCode).toBe(0);
         const userLookup = run.queries.find(
             (query) => readTable(query) === USER_TABLE,
         );
@@ -775,7 +774,7 @@ describe('prop advise --dp --store (PT-30c step 14, the DB write path)', () => {
             dbResponder(),
         );
 
-        expect(run.exitCode, run.stderr).toBeUndefined();
+        expect(run.exitCode, run.stderr).toBe(0);
         const [insert] = insertsInto(run.queries, TABLES.dpAdvice);
         if (insert === undefined) throw new Error('no insert');
         expect(insertedValue(insert, 'assumed_instrument')).toBe(
@@ -798,7 +797,7 @@ describe('prop advise --dp --store (PT-30c step 14, the DB write path)', () => {
 
         const run = await runAdvise(storeArguments(), dbResponder());
 
-        expect(run.exitCode, run.stderr).toBeUndefined();
+        expect(run.exitCode, run.stderr).toBe(0);
         const [insert] = insertsInto(run.queries, TABLES.dpAdvice);
         if (insert === undefined) throw new Error('no insert');
         expect(insertedValue(insert, 'validated')).toBe(false);
@@ -835,7 +834,7 @@ describe('prop advise --dp --store (PT-30c step 14, the DB write path)', () => {
 
         const run = await runAdvise(storeArguments(), responder);
 
-        expect(run.exitCode).toBeUndefined();
+        expect(run.exitCode).toBe(0);
         expect(solverCalls(), run.stdout).toHaveLength(0);
         const [insert] = insertsInto(run.queries, TABLES.dpAdvice);
         if (insert === undefined) throw new Error('no insert');
@@ -915,7 +914,7 @@ describe('prop advise --dp --store (PT-30c step 14, the DB write path)', () => {
             dbResponder({ [TABLES.dpAdvice]: [storedRow(configKey)] }),
         );
 
-        expect(second.exitCode).toBeUndefined();
+        expect(second.exitCode).toBe(0);
         expect(solverCalls()).toHaveLength(0);
         expect(insertsInto(second.queries, TABLES.dpAdvice)).toHaveLength(0);
         expect(second.stdout).toContain('already stored');
@@ -929,7 +928,7 @@ describe('prop advise --dp --store --all (PT-30c step 14)', () => {
             dbResponder(sameAccountTables()),
         );
 
-        expect(run.exitCode).toBeUndefined();
+        expect(run.exitCode).toBe(0);
         expect(solverCalls()).toHaveLength(1);
         const inserts = insertsInto(run.queries, TABLES.dpAdvice);
         expect(inserts).toHaveLength(2);
@@ -1045,7 +1044,7 @@ describe('prop advise --dp --values --candidates (PT-30c, F-V17)', () => {
         ]);
 
         expect(run.stderr).toBe('');
-        expect(run.exitCode).toBeUndefined();
+        expect(run.exitCode).toBe(0);
         expect(run.stdout).toContain('DP values (funded, solved rate $1 a day');
         expect(run.stdout).toContain(
             'Your state: $1,200 cash, $1,200 net of the rate',
@@ -1102,7 +1101,7 @@ describe('prop advise --dp --values --candidates (PT-30c, F-V17)', () => {
                 ? null
                 : String(insertedValue(insert, 'value_samples'));
 
-        expect(run.exitCode).toBeUndefined();
+        expect(run.exitCode).toBe(0);
         expect(stored === null ? null : JSON.parse(stored)).toEqual([
             {
                 kind: DpValueStateKind.Current,

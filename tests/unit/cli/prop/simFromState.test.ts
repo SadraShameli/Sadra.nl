@@ -10,7 +10,7 @@ import simCommand from '~/cli/commands/prop/sim/command';
 import makeCommand from '~/cli/commands/prop/trades/make';
 import { DrawdownKind } from '~/lib/prop-calculator';
 
-import { restoreExitCode } from './exitCode';
+import { resetExitCode } from './exitCode';
 
 const CAPPED_PLAN = ['--firm', 'apex', '--variant', 'eod'];
 const DOUBLE_TARGET_PLAN = ['--firm', 'tpt'];
@@ -91,7 +91,6 @@ function startFlags(
 }
 
 describe('prop sim from the state of an account', () => {
-    const { exitCode } = process;
     let folder = '';
     let file = '';
     const lines: string[] = [];
@@ -99,6 +98,7 @@ describe('prop sim from the state of an account', () => {
     const written: string[] = [];
 
     beforeEach(async () => {
+        resetExitCode();
         folder = mkdtempSync(path.join(tmpdir(), 'prop-from-state-'));
         file = path.join(folder, 'trades.csv');
         lines.length = 0;
@@ -124,7 +124,7 @@ describe('prop sim from the state of an account', () => {
     afterEach(() => {
         vi.restoreAllMocks();
         rmSync(folder, { recursive: true });
-        restoreExitCode(exitCode);
+        resetExitCode();
     });
 
     async function run(...flags: string[]): Promise<void> {

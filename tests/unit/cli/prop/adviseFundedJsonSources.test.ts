@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 import advise, { adviseArguments } from '~/cli/commands/prop/advise/command';
 import { AdviceSource } from '~/lib/prop-calculator/advisor';
 
-import { restoreExitCode } from './exitCode';
+import { resetExitCode } from './exitCode';
 
 const FUNDED_APEX_EOD = [
     '--firm',
@@ -41,7 +41,7 @@ async function adviseJson(argv: readonly string[]): Promise<JsonAdvice> {
     const cached = JSON_CACHE.get(key);
     if (cached !== undefined) return cached;
     const written: string[] = [];
-    const previousExitCode = process.exitCode;
+    resetExitCode();
     const writeSpies = [
         vi
             .spyOn(process.stdout, 'write')
@@ -58,7 +58,7 @@ async function adviseJson(argv: readonly string[]): Promise<JsonAdvice> {
         });
     } finally {
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(previousExitCode);
+        resetExitCode();
     }
     const advice = JSON.parse(written.join('')) as JsonAdvice;
     JSON_CACHE.set(key, advice);

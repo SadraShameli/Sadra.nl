@@ -31,7 +31,7 @@ import {
 } from '~/lib/prop-calculator/simulator';
 
 import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { restoreExitCode } from './exitCode';
+import { resetExitCode } from './exitCode';
 
 const SMALL_PLAN = ['--firm', 'mffu', '--variant', 'rapid-eod'];
 const SMALL_SIM = [
@@ -61,12 +61,12 @@ async function capturedRun(
             }),
         vi.spyOn(process.stderr, 'write').mockImplementation(() => true),
     ];
-    const exitCode = process.exitCode;
+    resetExitCode();
     try {
         await command.run?.({ args, cmd: command, rawArgs: argv } as never);
     } finally {
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(exitCode);
+        resetExitCode();
     }
     return written.join('');
 }

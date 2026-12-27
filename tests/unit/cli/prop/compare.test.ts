@@ -81,7 +81,7 @@ import {
     mffProLifetimeCapFixture,
     WINNING_TRADER,
 } from '~tests/unit/lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
-import { capturedExitCode, resetExitCode, restoreExitCode } from './exitCode';
+import { capturedExitCode, resetExitCode } from './exitCode';
 import { acceptedFlags, flagsNamedButNotAccepted } from './helpFlags';
 
 const RUIN_FIRST_FALLBACK_NOTE =
@@ -760,7 +760,7 @@ describe('compare --sort hour (PT-54, F-V25)', () => {
 });
 
 interface CapturedCompare {
-    exitCode: number | string | undefined;
+    exitCode: number | string;
     output: string;
 }
 
@@ -781,7 +781,6 @@ async function capturedCompare(argv: string[]): Promise<CapturedCompare> {
                 return true;
             }),
     ];
-    const previousExitCode = process.exitCode;
     resetExitCode();
     let exitCode: CapturedCompare['exitCode'];
     try {
@@ -793,7 +792,7 @@ async function capturedCompare(argv: string[]): Promise<CapturedCompare> {
         exitCode = capturedExitCode();
     } finally {
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(previousExitCode);
+        resetExitCode();
     }
     return { exitCode, output: written.join('') };
 }

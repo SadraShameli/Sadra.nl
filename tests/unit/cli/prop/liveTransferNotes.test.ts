@@ -15,7 +15,7 @@ import {
 } from '~/lib/prop-calculator/simulator';
 
 import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { restoreExitCode } from './exitCode';
+import { resetExitCode } from './exitCode';
 
 const FLEX_NOTE = ENGINE_TEXT.t(
     `simulator.liveTransfer.note.${LiveApplicabilityNote.FundedNextFlexTriggerConflict}`,
@@ -92,7 +92,7 @@ async function capturedOptimizeFundedRun(argv: string[]): Promise<string> {
             }),
         vi.spyOn(process.stderr, 'write').mockImplementation(() => true),
     ];
-    const exitCode = process.exitCode;
+    resetExitCode();
     try {
         await optimizeFunded.run?.({
             args: parseArgs(argv, definition) as never,
@@ -101,7 +101,7 @@ async function capturedOptimizeFundedRun(argv: string[]): Promise<string> {
         });
     } finally {
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(exitCode);
+        resetExitCode();
     }
     return written.join('');
 }
@@ -117,7 +117,7 @@ async function capturedSimRun(argv: string[]): Promise<string> {
             }),
         vi.spyOn(process.stderr, 'write').mockImplementation(() => true),
     ];
-    const exitCode = process.exitCode;
+    resetExitCode();
     try {
         await simCommand.run?.({
             args: parseArgs<typeof simArguments>(argv, simArguments),
@@ -126,7 +126,7 @@ async function capturedSimRun(argv: string[]): Promise<string> {
         });
     } finally {
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(exitCode);
+        resetExitCode();
     }
     return written.join('');
 }

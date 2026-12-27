@@ -61,7 +61,7 @@ import { ApexTraderFunding } from '~/lib/prop-calculator/firms/apex/ApexTraderFu
 import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
 
 import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { capturedExitCode, resetExitCode, restoreExitCode } from './exitCode';
+import { capturedExitCode, resetExitCode } from './exitCode';
 import { flagsNamedButNotAccepted } from './helpFlags';
 
 function apexEodPlan(): Plan {
@@ -778,15 +778,14 @@ async function capturedLadder(argv: string[]) {
                 return true;
             }),
     ];
-    const previous = process.exitCode;
     resetExitCode();
-    let exitCode: typeof process.exitCode;
+    let exitCode: number | string;
     try {
         await runCommand(ladder, { rawArgs: argv });
         exitCode = capturedExitCode();
     } finally {
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(previous);
+        resetExitCode();
     }
     return { exitCode, output: written.join('') };
 }
@@ -863,7 +862,7 @@ describe('prop ladder --objective (PT-63, F-V15)', () => {
 
     it('prints MonthlyNet and the speed table first by default', async () => {
         const { exitCode, output } = await capturedLadder(smallRun);
-        expect(exitCode).toBeUndefined();
+        expect(exitCode).toBe(0);
         expect(output).toContain('objective: Net per month');
         expect(output.indexOf('FASTEST TO FUNDED')).toBeGreaterThan(-1);
         expect(output.indexOf('FASTEST TO FUNDED')).toBeLessThan(
@@ -885,7 +884,7 @@ describe('prop ladder --objective (PT-63, F-V15)', () => {
             '--objective',
             'cycle',
         ]);
-        expect(exitCode).toBeUndefined();
+        expect(exitCode).toBe(0);
         expect(output).toContain('objective: Net per cycle');
         expect(output.indexOf('CHEAPEST PER FUNDED ACCOUNT')).toBeLessThan(
             output.indexOf('FASTEST TO FUNDED'),
@@ -913,7 +912,7 @@ describe('prop ladder plausibility note carries the pace (F-V22, PT-94b)', () =>
             '--rr',
             '1',
         ]);
-        expect(exitCode).toBeUndefined();
+        expect(exitCode).toBe(0);
         expect(output).toContain(
             'Kelly would grow your own money by 8.58% per trade; with 2 trades a day for 21 trading days it becomes 31.',
         );
@@ -951,7 +950,7 @@ describe('prop ladder says it does not price a confirmed cumulative trigger (PT-
                 rapidEodPlan(),
                 UnpricedTriggerSurface.Ladder,
             );
-            expect(exitCode).toBeUndefined();
+            expect(exitCode).toBe(0);
             expect(line).not.toBeNull();
             expect(output.split(line ?? '').length - 1).toBe(1);
         } finally {

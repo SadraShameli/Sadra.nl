@@ -111,7 +111,7 @@ import {
 } from '~/lib/prop-calculator/simulator';
 
 import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { restoreExitCode } from './exitCode';
+import { resetExitCode } from './exitCode';
 
 vi.mock('~/cli/base/spinner', { spy: true });
 
@@ -1187,12 +1187,12 @@ async function capturedStdout(run: () => Promise<unknown>): Promise<string> {
             }),
         vi.spyOn(process.stderr, 'write').mockImplementation(() => true),
     ];
-    const exitCode = process.exitCode;
+    resetExitCode();
     try {
         await run();
     } finally {
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(exitCode);
+        resetExitCode();
     }
     return written.join('');
 }

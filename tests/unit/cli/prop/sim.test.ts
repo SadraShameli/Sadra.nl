@@ -81,7 +81,7 @@ import {
     mffProLifetimeCapFixture,
     WINNING_TRADER,
 } from '~tests/unit/lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
-import { restoreExitCode } from './exitCode';
+import { resetExitCode } from './exitCode';
 import { acceptedFlags, flagsNamedButNotAccepted } from './helpFlags';
 
 function apexEodPlan(): Plan {
@@ -1351,7 +1351,7 @@ async function capturedSimRun(argv: string[]): Promise<string> {
             }),
         vi.spyOn(process.stderr, 'write').mockImplementation(() => true),
     ];
-    const exitCode = process.exitCode;
+    resetExitCode();
     try {
         await simCommand.run?.({
             args: parseArgs<typeof simArguments>(argv, simArguments),
@@ -1360,7 +1360,7 @@ async function capturedSimRun(argv: string[]): Promise<string> {
         });
     } finally {
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(exitCode);
+        resetExitCode();
     }
     return written.join('');
 }

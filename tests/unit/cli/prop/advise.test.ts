@@ -74,7 +74,7 @@ import { planRulesFingerprint } from '~/lib/prop-calculator/describe';
 
 import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { flatLabel, percentLabel } from '~tests/stubs/fundedCandidateLabels';
-import { restoreExitCode } from './exitCode';
+import { resetExitCode } from './exitCode';
 
 function instantFundedPlan(): Plan {
     const plan = ALL_FIRMS.flatMap((firm) => firm.plans).find(
@@ -1371,7 +1371,7 @@ describe('adviceReportLines: the next payout projection line reads the engine el
 
 async function adviseOutput(argv: readonly string[]): Promise<string> {
     const written: string[] = [];
-    const previousExitCode = process.exitCode;
+    resetExitCode();
     const writeSpies = [
         vi
             .spyOn(process.stdout, 'write')
@@ -1388,7 +1388,7 @@ async function adviseOutput(argv: readonly string[]): Promise<string> {
         });
     } finally {
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(previousExitCode);
+        resetExitCode();
     }
     return stripVTControlCharacters(written.join(''));
 }

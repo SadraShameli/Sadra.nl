@@ -42,7 +42,7 @@ import {
 } from '~/lib/prop-calculator/firms';
 
 import { ENGINE_TEXT } from '~tests/stubs/engineText';
-import { capturedExitCode, resetExitCode, restoreExitCode } from './exitCode';
+import { capturedExitCode, resetExitCode } from './exitCode';
 import { flagsNamedButNotAccepted } from './helpFlags';
 
 const TOPSTEP_CUSHION = {
@@ -1107,7 +1107,7 @@ const LIVE_STOP_POINTS_REFUSAL =
     'prop live needs --stop-points: live risk is a percent of the drawdown cushion placed in whole contracts at that stop (with --instrument, default NQ), at least one contract and at most the live contract limit. Add --stop-points.';
 
 async function capturedLiveRun(argv: string[]): Promise<{
-    exitCode: typeof process.exitCode;
+    exitCode: number | string;
     stderr: string;
     stdout: string;
 }> {
@@ -1127,8 +1127,7 @@ async function capturedLiveRun(argv: string[]): Promise<{
                 return true;
             }),
     ];
-    const exitCode = process.exitCode;
-    let runExitCode: typeof process.exitCode;
+    let runExitCode: number | string;
     resetExitCode();
     try {
         await liveCommand.run?.({
@@ -1139,7 +1138,7 @@ async function capturedLiveRun(argv: string[]): Promise<{
     } finally {
         runExitCode = capturedExitCode();
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(exitCode);
+        resetExitCode();
     }
     return {
         exitCode: runExitCode,

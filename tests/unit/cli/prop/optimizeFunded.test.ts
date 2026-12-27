@@ -63,7 +63,7 @@ import { simInputsSizingIssue } from '~/lib/prop-calculator/simulator';
 
 import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { labelText } from '~tests/stubs/fundedCandidateLabels';
-import { capturedExitCode, resetExitCode, restoreExitCode } from './exitCode';
+import { capturedExitCode, resetExitCode } from './exitCode';
 import { acceptedFlags, flagsNamedButNotAccepted } from './helpFlags';
 
 async function resolveArguments(): Promise<ArgsDef> {
@@ -560,7 +560,7 @@ describe('optimize funded survivors (D2)', () => {
 });
 
 async function capturedRun(argv: string[]): Promise<{
-    exitCode: number | string | undefined;
+    exitCode: number | string;
     stderr: string;
     stdout: string;
 }> {
@@ -581,9 +581,8 @@ async function capturedRun(argv: string[]): Promise<{
                 return true;
             }),
     ];
-    const exitCode = process.exitCode;
     resetExitCode();
-    let runExitCode: number | string | undefined;
+    let runExitCode: number | string;
     try {
         await optimizeFunded.run?.({
             args: parseArgs(argv, arguments_) as never,
@@ -593,7 +592,7 @@ async function capturedRun(argv: string[]): Promise<{
         runExitCode = capturedExitCode();
     } finally {
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(exitCode);
+        resetExitCode();
     }
     return {
         exitCode: runExitCode,
@@ -675,13 +674,13 @@ describe('optimize funded --percent needs --stop-points (T33, N-71)', () => {
             '--stop-points',
             '10',
         ]);
-        expect(result.exitCode).toBeUndefined();
+        expect(result.exitCode).toBe(0);
         expect(result.stdout).toContain('10% of the cushion');
     });
 
     it('runs the default sweep without --stop-points, printing why the percent rows are left out', async () => {
         const result = await capturedRun([...SMALL_RUN, '--flat', '200']);
-        expect(result.exitCode).toBeUndefined();
+        expect(result.exitCode).toBe(0);
         expect(result.stdout).toContain('Fixed $200');
         expect(result.stdout).not.toContain('% cushion');
         expect(result.stdout).toMatch(/--stop-points/);
@@ -737,7 +736,7 @@ describe('optimize funded flat rows at a stop are placed in whole contracts (T33
             '--stop-points',
             '10',
         ]);
-        expect(result.exitCode).toBeUndefined();
+        expect(result.exitCode).toBe(0);
         expect(result.stdout).toContain('Fixed $250 (1 NQ = $200)');
         expect(result.stdout).not.toMatch(/flat \$150(?! left out)/);
         expect(result.stdout).toMatch(
@@ -757,7 +756,7 @@ describe('optimize funded flat rows at a stop are placed in whole contracts (T33
             '--stop-points',
             '10',
         ]);
-        expect(result.exitCode).toBeUndefined();
+        expect(result.exitCode).toBe(0);
         expect(result.stdout).toContain('Ladder 400/600 (2/3 NQ = $400/$600)');
         expect(result.stdout).toMatch(
             /Risks are rounded down to whole NQ contracts/,
@@ -773,7 +772,7 @@ describe('optimize funded flat rows at a stop are placed in whole contracts (T33
             '--funded-ladder',
             '400,600',
         ]);
-        expect(result.exitCode).toBeUndefined();
+        expect(result.exitCode).toBe(0);
         expect(result.stdout).not.toMatch(/not rounded to whole contracts/);
     });
 });
@@ -948,7 +947,7 @@ describe('optimize funded --funded-ladder refuses a rung with the cent-tolerant 
             '--stop-points',
             '12.301',
         ]);
-        expect(result.exitCode).toBeUndefined();
+        expect(result.exitCode).toBe(0);
         expect(result.stdout).toContain(
             '$20 left out: less than one MNQ contract with a stop of 12.301 points ($24.61)',
         );
@@ -1027,7 +1026,7 @@ describe('optimize funded shows the horizon credit and a credit-free monthly net
 
     it('prints per-cycle net, horizon credit, monthly net and monthly ex-credit, in that order', async () => {
         const result = await capturedRun([...SMALL_RUN, '--flat', '200']);
-        expect(result.exitCode).toBeUndefined();
+        expect(result.exitCode).toBe(0);
         expect(result.stdout).toMatch(
             /Net per cycle\s+Still open at the end\s+Net per month\s+Net without open payouts\s+Lost when funded\s+Chance to stay funded/,
         );
@@ -1180,7 +1179,7 @@ describe('optimize funded labels show the placement at the funded start-tier con
 
     it('prints the capped labels and a note that flat $150 and $1000 are one policy on MFF Pro', async () => {
         const result = await capturedCapRun(MffuVariant.Pro);
-        expect(result.exitCode).toBeUndefined();
+        expect(result.exitCode).toBe(0);
         expect(result.stdout).toContain('Fixed $80 (4 MNQ = $80)');
         expect(result.stdout).not.toMatch(/Fixed \$80 \(4 MNQ = \$80, at most/);
         expect(result.stdout).toContain(
@@ -1199,7 +1198,7 @@ describe('optimize funded labels show the placement at the funded start-tier con
             '--funded-ladder',
             '80,150',
         ]);
-        expect(result.exitCode).toBeUndefined();
+        expect(result.exitCode).toBe(0);
         expect(result.stdout).toContain(
             `Ladder 80/150 (4/7 MNQ = $80/$140, at most 4/5 MNQ = $80/$100 ${capSuffix})`,
         );
@@ -1207,7 +1206,7 @@ describe('optimize funded labels show the placement at the funded start-tier con
 
     it('prints no cap marker and no collapse note on MFF Rapid', async () => {
         const result = await capturedCapRun(MffuVariant.Rapid);
-        expect(result.exitCode).toBeUndefined();
+        expect(result.exitCode).toBe(0);
         expect(result.stdout).toContain('Fixed $1,000 (50 MNQ = $1,000)');
         expect(result.stdout).not.toContain('at most');
         expect(result.stdout).not.toContain(', so they count as one');
@@ -1215,7 +1214,7 @@ describe('optimize funded labels show the placement at the funded start-tier con
 
     it('names every flat of three or more that places the same risk', async () => {
         const result = await capturedCapRun(MffuVariant.Pro, '100,150,1000');
-        expect(result.exitCode).toBeUndefined();
+        expect(result.exitCode).toBe(0);
         expect(result.stdout).toContain(
             '$100, $150 and $1,000 are all 5 MNQ = $100, so they count as one',
         );
@@ -1246,7 +1245,7 @@ describe('optimize funded labels show the placement at the funded start-tier con
             '--percent',
             '',
         ]);
-        expect(result.exitCode).toBeUndefined();
+        expect(result.exitCode).toBe(0);
         expect(result.stdout).toContain(
             `Fixed $1,000 (50 MNQ = $1,000, at most 20 MNQ = $400 ${capSuffix})`,
         );
@@ -1475,7 +1474,7 @@ describe('printTakeProfitWhatIf and the full CLI run (PT-64a, F-V23, video figur
             '--rr-candidates',
             '1,1.5,2,3',
         ]);
-        expect(exitCode).toBeUndefined();
+        expect(exitCode).toBe(0);
         expect(stdout).toContain(TAKE_PROFIT_WHAT_IF_LABEL);
         expect(stdout).toContain('1:1');
         expect(stdout).toContain('1:1.5');
@@ -1527,7 +1526,7 @@ describe('optimize funded --payout-policy (PT-32 step 8)', () => {
             '--payout-policy',
             'up-to-request',
         ]);
-        expect(withoutFlag.exitCode).toBeUndefined();
+        expect(withoutFlag.exitCode).toBe(0);
         expect(withFlag.stdout).toBe(withoutFlag.stdout);
     });
 
@@ -1555,7 +1554,7 @@ describe('optimize funded --payout-policy (PT-32 step 8)', () => {
             '--request-size',
             '500',
         ]);
-        expect(result.exitCode).toBeUndefined();
+        expect(result.exitCode).toBe(0);
     });
 });
 
@@ -1619,7 +1618,7 @@ describe('optimize funded --objective is an alias over --sort (PT-63, F-V15)', (
             '--flat',
             '150',
         ]);
-        expect(exitCode).toBeUndefined();
+        expect(exitCode).toBe(0);
         expect(stdout).toContain('objective: Net per month');
     });
 
@@ -1631,7 +1630,7 @@ describe('optimize funded --objective is an alias over --sort (PT-63, F-V15)', (
             '--objective',
             'cycle',
         ]);
-        expect(exitCode).toBeUndefined();
+        expect(exitCode).toBe(0);
         expect(stdout).toContain('objective: Net per cycle');
         expect(stdout).toContain(
             'Sorted by net per cycle: up to 5 eval days and 5 funded days.',
