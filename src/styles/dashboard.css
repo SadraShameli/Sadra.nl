@@ -1,15 +1,21 @@
 @media (width >= 64rem) {
-    html:has(.app-dashboard) {
+    html:has(.app-dashboard):not([data-dashboard='false']) {
         scrollbar-gutter: auto;
     }
 }
 
-html:has([data-slot='save-bar']),
-html:has([data-slot='save-bar']) main {
+html:has([data-slot='save-bar']):not([data-save-bar='false']),
+html:has([data-slot='save-bar']):not([data-save-bar='false']) main {
     scroll-padding-bottom: 8rem;
 }
 
-body:has(.app-dashboard) {
+html:not([data-save-bar='false'])
+    body:has(.app-dashboard):has([data-slot='save-bar'])
+    [data-sonner-toaster][data-y-position='bottom'] {
+    bottom: 5rem;
+}
+
+:where(html:not([data-dashboard='false'])) body:has(.app-dashboard) {
     --font-serif: var(--font-sans);
     --radius: 0.5rem;
     --sidebar: var(--surface-sunken);
@@ -108,11 +114,6 @@ body:has(.app-dashboard) {
                 padding: 0;
             }
         }
-    }
-
-    &:has([data-slot='save-bar'])
-        [data-sonner-toaster][data-y-position='bottom'] {
-        bottom: 5rem;
     }
 
     :is(
@@ -246,7 +247,7 @@ body:has(.app-dashboard) {
     }
 }
 
-.dark body:has(.app-dashboard) {
+.dark:where(:not([data-dashboard='false'])) body:has(.app-dashboard) {
     --ink-nav: var(--ink);
     --sidebar: var(--ground);
 }

@@ -1,4 +1,4 @@
-body:has(.app-dashboard)
+:where(html:not([data-dashboard='false'])) body:has(.app-dashboard)
     :is(
         a,
         button,

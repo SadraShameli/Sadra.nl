@@ -23,11 +23,11 @@
     z-index: -11;
 }
 
-body:has(.app-auth) .app-shell__mesh canvas {
+:where(html:not([data-auth='false'])) body:has(.app-auth) .app-shell__mesh canvas {
     visibility: hidden;
 }
 
-body:has(.app-auth) .mesh-dots {
+:where(html:not([data-auth='false'])) body:has(.app-auth) .mesh-dots {
     background-image: radial-gradient(var(--ink-muted) 1px, transparent 1px);
 }
 
