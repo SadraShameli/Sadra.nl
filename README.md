@@ -32,9 +32,9 @@ DATABASE_URL=postgresql://sadra:sadra@localhost:5532/trial bun run db:migrate
 docker compose exec -T postgres dropdb --username=sadra trial
 ```
 
-`bun run db:seed` fills the local database with samples and can run twice. It knows the database of the hosted site by its address or, behind a tunnel, by the login `site` that a deploy makes there. Nothing runs on that one without `--live`, and with it only the seeds that `bun run cli seed list` marks `(also live)`, so name them: `bun run db:seed lifting --live`. A dump restored here has no such login and counts as local. A migration here with `SITE_DATABASE_PASSWORD` set makes it, and then the local database counts as the hosted one until `drop owned by site; drop role site;`.
+`bun run db:seed` fills the local database with samples and can run twice. It knows the database of the hosted site by its address or, behind a tunnel, by the login `site` that a deploy makes there. Nothing runs on that one without `--live`, and with it only the seeds that `bun run cli seed list` marks `(also live)`, so name them: `bun run db:seed lifting --live`. **That login is the only sign behind a tunnel.** Where it is not there yet, a tunnel to the live database counts as local, and every sample would go in: before the first deploy of the release that brings the login, after a way back to the [old volume](#moving-the-live-server), and on a new server until `migrate` has gone through once. Open no tunnel to the live database then. A dump restored here has no such login and rightly counts as local. A migration here with `SITE_DATABASE_PASSWORD` set makes it, and then the local database counts as the hosted one until `drop owned by site; drop role site;`.
 
-`accounting:rules` only adds. Each e-Boekhouden credential remembers which rules and bank accounts it was ever given, so what somebody changed or deleted on the site stays that way, and a change in the code to a rule it already gave does not arrive. A new rule goes behind the others, because the first match wins. On a credential whose rules are older than this memory, the first run adds nothing: it lists what is not there, to be added by hand on the site. Do that run soon after the release that brings this memory, before a new rule comes into the code, and keep the output: it lists them only once.
+`accounting:rules` only adds. Each e-Boekhouden credential remembers which rules and bank accounts it was ever given, so what somebody changed or deleted on the site stays that way. A rule is known by its direction and the text it matches, a bank account by its currency. So a new name, ledger or VAT code in the code does not arrive where the rule was given before, while a new `match` or `direction` makes it another rule: that one arrives, and the old one stays beside it. A new rule goes behind the others, because the first match wins. On a credential whose rules are older than this memory, the first run adds nothing: it lists what is not there, to be added by hand on the site. Do that run soon after the release that brings this memory, before a new rule comes into the code, and keep the output: it lists them only once.
 
 ### Environment variables
 
@@ -218,26 +218,41 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
     docker inspect sadra-nl-old-database > /dev/null && docker rm "$database"
     ```
 
-    *Check:* the log says `Applied:` with the same migrations as in step 1 and `The role site may read and write rows.`, and the deploy ends well.
-
-    *Way back while the log has not reached the last step:* the new database runs on the copy and takes the old login, so `docker start "$web"` brings the old site back with all its data. After the last step the old site is gone: repair forward.
+    *Check:* the log says `Applied:` with the same migrations as in step 1 and `The role site may read and write rows.`, and the deploy ends well. When an earlier deploy got as far as `migrate`, a repeated one says `Nothing to apply` instead, and that is right.
 
     *The new database does not start:* the next deploy keeps an unhealthy container as it is. Read `docker logs "$(of database)"`, repair the cause, remove it with `docker rm -f "$(of database)"`, and deploy again.
 
-    *That takes too long, and the last step has not run yet:* put the old site back on the old volume.
+    *First way back, while the new database runs and the last step has not run yet:* the new database takes the old login, so this brings the old site back on the copy, with all its data.
 
     ```sh
-    if docker inspect "$web" > /dev/null; then
-        of database | xargs -r docker rm -f
-        docker run --detach --name sadra-nl-way-back --restart unless-stopped --network "$backend" --network-alias sadra-nl-database --shm-size 128m --volume "$old":/var/lib/postgresql "$image" \
+    docker start "$web"
+    ```
+
+    From then on the site writes to the new volume, and only that one is complete. Repair the cause and press Deploy again; nothing has to be copied or removed. **The second way back is closed now:** it would go back to the data of step 6 and delete everything written since, so it refuses.
+
+    *Second way back, only when the new database does not run and the repair takes too long:* put the old site back on the old volume. It refuses when the site has run since the copy was made, and can be repeated when it was interrupted.
+
+    ```sh
+    started=$(docker inspect --format '{{.State.StartedAt}}' "$web")
+    copied=$(docker inspect --format '{{.Created}}' sadra-nl-old-database 2> /dev/null)
+    if [ -z "$started" ] || [ -z "$old" ] || [ "$old" = sadra-nl-postgres19 ]; then
+        echo "Stop: do step 4 again first"
+    elif ! docker inspect sadra-nl-way-back > /dev/null 2>&1 && ! [[ $started < $copied ]]; then
+        echo "Stop: the site has run since the copy was made, so only the new volume is complete"
+    else
+        of database | xargs -r docker rm -f \
+            && docker volume rm --force sadra-nl-postgres19 \
+            && { docker start sadra-nl-way-back 2> /dev/null || docker run --detach --name sadra-nl-way-back --restart unless-stopped --network "$backend" --network-alias sadra-nl-database --shm-size 128m --volume "$old":/var/lib/postgresql "$image"; } \
+            && docker ps -aq --filter name='^sadra-nl-old-database$' | xargs -r docker rm -f \
             && docker start "$web" \
-            && docker rm -f sadra-nl-old-database \
-            && docker volume rm sadra-nl-postgres19 \
-            && database=sadra-nl-way-back
+            && database=sadra-nl-way-back \
+            && echo "the old site is back on the old volume"
     fi
     ```
 
-    The site then writes to the old volume again, so the copy is out of date; that is why this removes it, and why a deploy stops at the missing volume. To begin anew, go on from step 5 in the same shell, or from step 4 in a new one.
+    *Check:* it says `the old site is back on the old volume`, and the site answers. The copy is gone, because it is out of date from now on, and every deploy stops at the missing volume. To begin anew, go on from step 5 in the same shell, or from step 4 in a new one.
+
+    After the last step of the deploy the old site is gone, and both ways back with it: repair forward.
 
 9. **Look at the result.**
 
@@ -253,7 +268,27 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
 
 10. **Finish.** Turn **Auto Deploy** and **Daily Docker Cleanup** on again, and make a backup by hand. **Isolated Deployments** can go off now; the network stays.
 
-    *Check:* the backup is there and about as large as the last one.
+    Then run the booking rules once, from a checkout of this release on your own computer. This release starts to remember which rules an e-Boekhouden credential was given, and this first run only lists what is missing there; it adds nothing to a credential that has rules. The database publishes no port, but the server itself reaches it. On the server, in the shell of step 4, print its address:
+
+    ```sh
+    docker inspect --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$(of database)"
+    ```
+
+    On your own computer, keep a tunnel to that address open in one terminal:
+
+    ```sh
+    ssh -N -L 127.0.0.1:5433:<address>:5432 <server>
+    ```
+
+    In a second terminal, in the checkout. It asks for `SITE_DATABASE_PASSWORD`, so that the password stays out of the history of the shell:
+
+    ```sh
+    printf 'SITE_DATABASE_PASSWORD: '; read -rs password; echo
+    DATABASE_URL="postgresql://site:$password@127.0.0.1:5433/sadra?sslmode=disable" bun run db:seed accounting:rules --live 2>&1 | tee -a ~/accounting-rules.txt
+    unset password
+    ```
+
+    *Check:* the backup is there and about as large as the last one. The seed ends with `Finished: accounting:rules`. **Keep `accounting-rules.txt`:** it lists the rules and bank accounts that are not there only this once, and what you miss is added by hand on the site. Close the tunnel afterwards, and never write that address into `.env`.
 
 11. **Delete the old data within 45 days of step 6,** when the owner says so: the privacy policy promises that no backup is kept longer, and the old volume is one. This cannot be undone. It works in any shell, because the container of step 7 still knows the name.
 
@@ -278,7 +313,7 @@ What happens when a step was forgotten or done too early. "Stays online" holds w
 | The copy was made while the site ran                      | The same. Remove the volume and copy again with the site stopped, or every write since the copy is lost      | Stays online               |
 | Step 8 without `docker rm`                                | Starts the old container, and `migrate` stops the deploy. First `docker stop "$database"`, then step 8 again | Offline since step 5       |
 | A new `POSTGRES_PASSWORD`                                 | `migrate` cannot log in. Put the old value back and deploy again                                             | As it was before           |
-| An empty volume after step 8                              | **Not caught:** the new database starts empty and `migrate` fails. Way back of step 8, then begin anew       | Offline since step 5       |
+| An empty volume after step 8                              | **Not caught:** the new database starts empty and `migrate` fails. Second way back of step 8, begin anew     | Offline since step 5       |
 | `up` by hand on the production file, with an empty volume | **Not caught in time:** Compose replaces the database and removes the site before `migrate` runs             | Offline; the old data stay |
 
 ## Licence
