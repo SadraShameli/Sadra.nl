@@ -6,6 +6,7 @@ import { lazy, Suspense } from 'react';
 
 import type { SetupChecklistCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio';
 
+import { latePart } from '~/components/latePart';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { Button } from '~/components/ui/button';
 import { useSession } from '~/lib/auth/client';
@@ -22,7 +23,12 @@ const VISITOR_REASONS = [
     { icon: ListChecks, id: 'next' },
 ] as const;
 
-const SignedInTeaser = lazy(() => import('./SignedInTeaser'));
+const SignedInTeaser = lazy(
+    latePart(async () => {
+        const part = await import('./SignedInTeaser');
+        return part.default;
+    }),
+);
 
 export function HubAccountsTeaser({
     onSetupChange,

@@ -10,6 +10,7 @@ import {
     type SpendPayoutCurveRow,
     ToolsResponseKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
+import { latePart } from '~/components/latePart';
 import {
     DataTable,
     DataTableCardPriority,
@@ -49,7 +50,12 @@ enum CurveColumn {
     NetP90 = 'net-p90',
 }
 
-const CurveChart = lazy(() => import('./CurveChart'));
+const CurveChart = lazy(
+    latePart(async () => {
+        const part = await import('./CurveChart');
+        return part.default;
+    }),
+);
 
 export function SpendPayoutCurveCard({
     fields,

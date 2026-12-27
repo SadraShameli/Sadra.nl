@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { HEADER_SCROLL_MARGIN } from '~/app/[locale]/(app)/_components/headerHeight';
 import { ChartSize } from '~/components/ChartSkeleton';
 import { LabelWithInfo } from '~/components/LabelWithInfo';
+import { latePart } from '~/components/latePart';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { ToolPanel } from '~/components/ToolPanel';
 import { Alert, AlertDescription } from '~/components/ui/alert';
@@ -97,7 +98,10 @@ import { useLadderSearch } from './useLadderSearch';
 import { ValueOrMissing } from './ValueOrMissing';
 
 const LadderFrontierChartView = lazy(
-    () => import('./charts/LadderFrontierChartView'),
+    latePart(async () => {
+        const part = await import('./charts/LadderFrontierChartView');
+        return part.default;
+    }),
 );
 
 interface LadderLabPanelProperties {

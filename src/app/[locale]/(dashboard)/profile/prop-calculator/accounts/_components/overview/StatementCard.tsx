@@ -7,6 +7,7 @@ import { memo, useState } from 'react';
 import { FigureText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/FigureText';
 import { ChartSize, ChartSkeleton } from '~/components/ChartSkeleton';
 import { SegmentedSwitch } from '~/components/dashboard';
+import { latePart } from '~/components/latePart';
 import { PanelErrorBoundary } from '~/components/PanelErrorBoundary';
 import { useIsPagePending } from '~/components/PendingPage';
 import { DataTableAlign, DataTableKind } from '~/components/ui/data-table';
@@ -22,10 +23,10 @@ import { OverviewTable } from './OverviewTable';
 import { PurchaseCohortsView } from './PurchaseCohortsView';
 
 const MonthlyPayoutChart = dynamic(
-    async () => {
+    latePart(async () => {
         const chart = await import('./MonthlyPayoutChart');
         return chart.MonthlyPayoutChart;
-    },
+    }),
     { loading: () => <ChartSkeleton size={ChartSize.Tall} /> },
 );
 

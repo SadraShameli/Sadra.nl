@@ -8,6 +8,7 @@ import type { ProjectionMonthEnd } from '~/lib/prop-calculator/economics';
 import { PlotPlaceholder } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/charts/PlotPlaceholder';
 import { ToolsWorkerPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
 import { ToolsResponseKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
+import { latePart } from '~/components/latePart';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { StatStrip, type StatStripItem } from '~/components/StatStrip';
 import {
@@ -61,7 +62,12 @@ enum ProjectionCardColumn {
     SpendP50 = 'spend-p50',
 }
 
-const MonthEndChart = lazy(() => import('./MonthEndChart'));
+const MonthEndChart = lazy(
+    latePart(async () => {
+        const part = await import('./MonthEndChart');
+        return part.default;
+    }),
+);
 
 const CYCLE_FIELDS = [
     BankrollNumberId.CycleMultipleA,

@@ -2,16 +2,21 @@
 
 import { Bookmark } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { type ComponentProps, type ComponentType, useState } from 'react';
-import { toast } from 'sonner';
+import {
+    type ComponentProps,
+    type ComponentType,
+    Suspense,
+    useState,
+} from 'react';
 
+import { latePart } from '~/components/latePart';
 import { Button } from '~/components/ui/button';
 import {
     Popover,
     PopoverContent,
     PopoverTrigger,
 } from '~/components/ui/popover';
-import { errorMessage } from '~/lib/errorMessage';
+import { Skeleton } from '~/components/ui/skeleton';
 
 import type { ScenarioStores } from './ScenarioStores';
 import type { SavedScenarioRecord } from './urlState';
@@ -25,6 +30,11 @@ interface SavedScenariosProperties {
 }
 
 type StoresView = ComponentType<ComponentProps<typeof ScenarioStores>>;
+
+const loadStores = latePart(async () => {
+    const stores = await import('./ScenarioStores');
+    return stores.ScenarioStores;
+});
 
 export default function SavedScenarios({
     onLoad,
@@ -42,13 +52,8 @@ export default function SavedScenarios({
 
     const handleOpenChange = async (isOpen: boolean) => {
         if (isOpen && Stores === null) {
-            try {
-                const loaded = await loadStores();
-                setStores(() => loaded);
-            } catch (error) {
-                toast.error(t('loadFailed', { error: errorMessage(error) }));
-                return;
-            }
+            const stores = await loadStores();
+            setStores(() => stores.default);
         }
         setOpen(isOpen);
     };
@@ -60,8 +65,8 @@ export default function SavedScenarios({
         >
             <PopoverTrigger asChild>
                 <Button
-                    onFocus={preloadStores}
-                    onPointerEnter={preloadStores}
+                    onFocus={() => void loadStores()}
+                    onPointerEnter={() => void loadStores()}
                     variant="outline"
                 >
                     <Bookmark />
@@ -69,23 +74,16 @@ export default function SavedScenarios({
                 </Button>
             </PopoverTrigger>
             <PopoverContent align="start" className="w-80">
-                {Stores !== null && (
-                    <Stores
-                        onLoad={handleLoad}
-                        query={scenarioQueryOf(query, tool)}
-                        tool={tool}
-                    />
-                )}
+                <Suspense fallback={<Skeleton className="h-40 w-full" />}>
+                    {Stores !== null && (
+                        <Stores
+                            onLoad={handleLoad}
+                            query={scenarioQueryOf(query, tool)}
+                            tool={tool}
+                        />
+                    )}
+                </Suspense>
             </PopoverContent>
         </Popover>
     );
-}
-
-async function loadStores(): Promise<StoresView> {
-    const stores = await import('./ScenarioStores');
-    return stores.ScenarioStores;
-}
-
-function preloadStores(): void {
-    void Promise.allSettled([loadStores()]);
 }

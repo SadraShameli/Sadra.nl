@@ -11,6 +11,7 @@ import {
 import { ChartSize } from '~/components/ChartSkeleton';
 import { SegmentedSwitch } from '~/components/dashboard';
 import { InfoNote } from '~/components/InfoNote';
+import { latePart } from '~/components/latePart';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { StatStrip } from '~/components/StatStrip';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
@@ -42,13 +43,22 @@ import {
 import { ValueOrMissing } from './ValueOrMissing';
 
 const BreakevenMonthHistogramView = lazy(
-    () => import('./charts/BreakevenMonthHistogramView'),
+    latePart(async () => {
+        const part = await import('./charts/BreakevenMonthHistogramView');
+        return part.default;
+    }),
 );
 const CashFlowBandChartView = lazy(
-    () => import('./charts/CashFlowBandChartView'),
+    latePart(async () => {
+        const part = await import('./charts/CashFlowBandChartView');
+        return part.default;
+    }),
 );
 const CashFlowPaybackChartView = lazy(
-    () => import('./charts/CashFlowPaybackChartView'),
+    latePart(async () => {
+        const part = await import('./charts/CashFlowPaybackChartView');
+        return part.default;
+    }),
 );
 
 enum CashFlowHorizon {

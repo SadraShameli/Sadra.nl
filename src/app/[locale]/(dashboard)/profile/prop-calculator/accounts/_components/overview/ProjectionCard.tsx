@@ -5,6 +5,7 @@ import { memo, useState } from 'react';
 import { SimulationFailureNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SimulationFailureNotice';
 import { figureColumns } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/FigureText';
 import { ChartSize, ChartSkeleton } from '~/components/ChartSkeleton';
+import { latePart } from '~/components/latePart';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { useIsPagePending } from '~/components/PendingPage';
 import { DataTableAlign, DataTableKind } from '~/components/ui/data-table';
@@ -25,8 +26,11 @@ import { OverviewTable } from './OverviewTable';
 import { PlanSelect } from './PlanSelect';
 
 const CashFlowBandChartView = dynamic(
-    () =>
-        import('~/app/[locale]/(dashboard)/profile/prop-calculator/_components/charts/CashFlowBandChartView'),
+    latePart(async () => {
+        const chart =
+            await import('~/app/[locale]/(dashboard)/profile/prop-calculator/_components/charts/CashFlowBandChartView');
+        return chart.default;
+    }),
     { loading: () => <ChartSkeleton /> },
 );
 

@@ -5,11 +5,17 @@ import { lazy, Suspense, useState } from 'react';
 import type { SetupChecklistCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio';
 
 import { HubToolCards } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/HubToolCards';
+import { latePart } from '~/components/latePart';
 
 import { HubAccountsTeaser } from './HubAccountsTeaser';
 import { HubRecentTools } from './HubRecentTools';
 
-const HubSetup = lazy(() => import('./HubSetup'));
+const HubSetup = lazy(
+    latePart(async () => {
+        const part = await import('./HubSetup');
+        return part.default;
+    }),
+);
 
 export function HubBody() {
     const [setup, setSetup] = useState<null | SetupChecklistCardModel>(null);

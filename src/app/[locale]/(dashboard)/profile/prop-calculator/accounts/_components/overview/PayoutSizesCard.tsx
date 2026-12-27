@@ -9,6 +9,7 @@ import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculat
 import { FigureText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/FigureText';
 import { hasFigure } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/figureValues';
 import { ChartSkeleton } from '~/components/ChartSkeleton';
+import { latePart } from '~/components/latePart';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { useIsPagePending } from '~/components/PendingPage';
 import { StatStrip } from '~/components/StatStrip';
@@ -33,10 +34,10 @@ import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
 
 const HistogramChart = dynamic(
-    async () => {
+    latePart(async () => {
         const chart = await import('~/components/ui/chart/histogram-chart');
         return chart.HistogramChart;
-    },
+    }),
     { loading: () => <ChartSkeleton /> },
 );
 
