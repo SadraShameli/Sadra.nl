@@ -1,13 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { hashPassword } from 'better-auth/crypto';
 import { and, eq, sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
 
-import {
-    databaseConnectionString,
-    databaseTls,
-} from '~/server/db/DatabaseConnection';
-import { account, session, user } from '~/server/db/schemas/auth';
+import { ROLE } from '~/lib/auth/roles';
+import { session, user } from '~/server/db/schemas/auth';
+
+import { addAccount } from './support/accounts';
+import { SITE_DATABASE_URL } from './support/testSites';
 
 test.use({
     extraHTTPHeaders: { 'x-real-ip': '198.51.100.1' },
@@ -21,30 +20,19 @@ test('password login, aged sessions, revocation and logout share one account', a
     browser,
     page,
 }) => {
-    const url = process.env.E2E_SESSION_DATABASE_URL;
-    test.skip(!url, 'Requires an explicit session test database');
-    if (!url || !baseURL || new URL(baseURL).hostname !== 'localhost')
-        throw new Error('Expected a local test server and database URL');
-    const db = drizzle({
-        connection: {
-            connectionString: databaseConnectionString(url),
-            ssl: databaseTls(url),
-        },
-    });
+    if (baseURL === undefined) throw new TypeError('Expected a base URL');
+    const db = drizzle(SITE_DATABASE_URL);
     const id = crypto.randomUUID();
     const email = `${id}@example.invalid`;
     const password = crypto.randomUUID();
     const other = await browser.newContext({ baseURL });
     try {
-        await db
-            .insert(user)
-            .values({ email, emailVerified: true, id, name: 'Session test' });
-        await db.insert(account).values({
-            accountId: id,
-            id: crypto.randomUUID(),
-            password: await hashPassword(password),
-            providerId: 'credential',
-            userId: id,
+        await addAccount(db, {
+            email,
+            id,
+            name: 'Session test',
+            password,
+            role: ROLE.USER,
         });
         const signInOther = async () => {
             const result = await other.request.post('/api/auth/sign-in/email', {

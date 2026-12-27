@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import pg from 'pg';
 
-import { isLocalDatabase } from '~/server/db/DatabaseConnection';
+import { makeDatabase } from './ownDatabase';
 
 const MIGRATION = 'drizzle/0032_mail_outbox.sql';
 const OWNER_URL = process.env.SITE_ROLE_DATABASE_URL ?? '';
@@ -20,21 +20,14 @@ if (!hasMailDatabase) {
 }
 
 export async function startMailDatabase() {
-    if (!isLocalDatabase(OWNER_URL)) {
-        throw new Error('SITE_ROLE_DATABASE_URL is not local');
-    }
-    const name = `mail_${randomBytes(8).toString('hex')}`;
-    const server = new pg.Client({ connectionString: OWNER_URL });
-    await server.connect();
-    await server.query(`create database ${name}`);
-    const address = new URL(OWNER_URL);
-    address.pathname = `/${name}`;
-    const url = address.href;
+    const { drop, url } = await makeDatabase(
+        OWNER_URL,
+        `mail_${randomBytes(8).toString('hex')}`,
+    );
     const pool = new pg.Pool({ connectionString: url });
     const stop = async (): Promise<void> => {
         await pool.end();
-        await server.query(`drop database ${name} with (force)`);
-        await server.end();
+        await drop();
     };
     try {
         await pool.query(await readFile(MIGRATION, 'utf8'));

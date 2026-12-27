@@ -5,6 +5,8 @@ import {
     BROKEN_SITE_PORT,
     BROKEN_SITE_SECRET,
     BUILD_SETTINGS,
+    NO_DATABASE,
+    SITE_DATABASE_URL,
     SITE_PORT,
     SITE_PROGRAM,
 } from './tests/e2e/support/testSites';
@@ -13,7 +15,6 @@ const HOMEPAGE_TESTS = '**/homepageAudits.spec.ts';
 const KEYBOARD_TESTS = '**/keyboard.spec.ts';
 const LONGEST_RUN_MS = 300_000;
 const LONGEST_TEST_MS = 120_000;
-const NO_DATABASE = 'postgres://nobody@127.0.0.1:1/none';
 const PRIVATE_TESTS = /@private\b/u;
 const REPORT_TESTS = '**/reports.spec.ts';
 const SHARED_LOGIN_TESTS = '**/endedSession.spec.ts';
@@ -29,7 +30,10 @@ const baseURL = addressAt(SITE_PORT);
 const config = defineConfig({
     forbidOnly: true,
     fullyParallel: true,
-    globalSetup: './tests/e2e/support/receiveReports.ts',
+    globalSetup: [
+        './tests/e2e/support/receiveReports.ts',
+        './tests/e2e/support/makeSiteDatabase.ts',
+    ],
     globalTimeout: LONGEST_RUN_MS,
     metadata: { buildSettings: BUILD_SETTINGS },
     projects: [
@@ -84,7 +88,7 @@ const config = defineConfig({
         trace: 'retain-on-failure',
     },
     webServer: [
-        siteOn(SITE_PORT),
+        siteOn(SITE_PORT, { DATABASE_URL: SITE_DATABASE_URL }),
         siteOn(BROKEN_SITE_PORT, {
             AUTH_SECRET: BROKEN_SITE_SECRET,
             DATABASE_URL: NO_DATABASE,
@@ -94,7 +98,11 @@ const config = defineConfig({
 
 export default config;
 
-function siteOn(port: number, settings: Readonly<Record<string, string>> = {}) {
+function siteOn(
+    port: number,
+    settings: Readonly<Record<'DATABASE_URL', string>> &
+        Readonly<Record<string, string>>,
+) {
     return {
         command: 'bun run start',
         env: {

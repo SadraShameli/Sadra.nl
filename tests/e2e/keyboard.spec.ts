@@ -110,10 +110,7 @@ for (const record of RECORDS)
         PRIVATE,
         async ({ page }) => {
             await page.emulateMedia({ reducedMotion: 'reduce' });
-            rootTest.skip(
-                !(await openRecord(page, record)),
-                `The test database holds no ${record.name}`,
-            );
+            await openRecord(page, record);
             await walkPage(page);
         },
     );

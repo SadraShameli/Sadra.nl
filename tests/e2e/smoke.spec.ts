@@ -24,9 +24,8 @@ test('sitemap route exposes static paths', async ({ request }) => {
 
 test('health endpoint reports ok', async ({ request }) => {
     const response = await request.get('/api/health');
-    expect([200, 503]).toContain(response.status());
-    const body = (await response.json()) as { status: string };
-    expect(['ok', 'degraded']).toContain(body.status);
+    expect(response.status()).toBe(200);
+    expect(await response.json()).toMatchObject({ status: 'ok' });
 });
 
 test('iot ingest rejects requests without a device token', async ({

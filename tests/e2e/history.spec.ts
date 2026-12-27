@@ -4,13 +4,27 @@ import { routes } from '~/lib/site/routes';
 import { ColorMode } from '~/lib/theme';
 
 import { PRIVATE, rootTest } from './support/rootSession';
-import { OPENINGS, openPage, settle } from './support/sitePages';
+import {
+    COMPUTER_WIDTH,
+    OpenedPart,
+    type Opening,
+    OPENINGS,
+    openPage,
+    openPart,
+    settle,
+} from './support/sitePages';
 
+const CAME_FROM: ReadonlyMap<string, string> = new Map([
+    [routes.contact, routes.legal.privacy],
+    [routes.profile.account, routes.profile.index],
+    [routes.propCalculator.index, routes.propCalculator.sizing],
+]);
 const EARLY_OPENINGS = OPENINGS.filter(
     ({ address, isPrivate = false }) =>
         address === routes.contact && !isPrivate,
 );
 const HEIGHT = 900;
+const PRESSED_OPENINGS = OPENINGS.filter(({ isHovered = false }) => !isHovered);
 
 type Look = Readonly<Record<string, boolean | null | string>>;
 
@@ -98,6 +112,44 @@ const PRIVATE_WALK: Walk = {
 
 test.use({ viewport: { height: HEIGHT, width: 1440 } });
 
+async function comeByLink(page: Page, address: string): Promise<string> {
+    const start = CAME_FROM.get(address) ?? routes.propCalculator.index;
+    await openPage(page, start);
+    const link = `a[href="${address}"]`;
+    const isInMenu = address === routes.profile.account;
+    if (isInMenu)
+        await page.getByRole('button', { name: /^Account menu for /u }).click();
+    await page
+        .locator(isInMenu ? `${OpenedPart.Menu} ${link}` : link)
+        .filter({ visible: true })
+        .first()
+        .click();
+    await expectPathname(page, address);
+    await settle(page);
+    return start;
+}
+
+async function expectClosedAfterBack(
+    page: Page,
+    opening: Opening,
+): Promise<void> {
+    const start = await comeByLink(page, opening.address);
+    const [width = COMPUTER_WIDTH] = opening.widths;
+    await page.setViewportSize({ height: HEIGHT, width });
+    const title = page.locator('h1').filter({ visible: true });
+    const text = (await title.textContent()) ?? '';
+    const part = page.locator(opening.part).filter({ visible: true });
+    await openPart(page, opening);
+    await page.goBack();
+    await expectPathname(page, start);
+    await expect(title).not.toHaveText(text);
+    await expect(part, 'after Back').toHaveCount(0);
+    await page.goForward();
+    await expectPathname(page, opening.address);
+    await expect(title).toHaveText(text);
+    await expect(part, 'after Forward').toHaveCount(0);
+}
+
 async function expectFreshLook(
     page: Page,
     address: string,
@@ -108,6 +160,10 @@ async function expectFreshLook(
     await expect
         .poll(() => page.evaluate(lookOfPage), { message: address })
         .toEqual(looks.get(address));
+}
+
+async function expectPathname(page: Page, address: string): Promise<void> {
+    await expect.poll(() => new URL(page.url()).pathname).toBe(address);
 }
 
 async function freshLooks(
@@ -203,6 +259,18 @@ for (const theme of [ColorMode.Dark, ColorMode.Light]) {
             await walkThereAndBack(page, PRIVATE_WALK, theme);
         },
     );
+}
+
+for (const opening of PRESSED_OPENINGS) {
+    const title = `${opening.name} is gone after Back and Forward`;
+    if (opening.isPrivate === true)
+        rootTest(title, PRIVATE, async ({ page }) => {
+            await expectClosedAfterBack(page, opening);
+        });
+    else
+        test(title, async ({ page }) => {
+            await expectClosedAfterBack(page, opening);
+        });
 }
 
 for (const { address, name, part, trigger, widths } of EARLY_OPENINGS) {

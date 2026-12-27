@@ -1,5 +1,7 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
 
+import { resting } from './support/resting';
+
 const MAX_POSTER_BYTES = 64 * 1024;
 const MAX_POSTER_WIDTH = 1200;
 const MAX_POSTER_HEIGHT = 900;
@@ -1103,16 +1105,6 @@ async function paintedShare(canvas: Locator): Promise<number> {
         const alphas = data.filter((_value, index) => index % 4 === 3);
         return alphas.filter((alpha) => alpha > 0).length / alphas.length;
     });
-}
-
-async function resting(read: () => Promise<number>): Promise<number> {
-    let position = NaN;
-    await expect(async () => {
-        const previous = position;
-        position = await read();
-        expect(Math.abs(position - previous)).toBeLessThan(0.5);
-    }).toPass({ intervals: [150], timeout: 10_000 });
-    return position;
 }
 
 async function restingLeft(row: Locator): Promise<number> {

@@ -14,11 +14,13 @@ export enum OpenedPart {
     List = '[role="listbox"]',
     Menu = '[role="menu"]',
     NavigationPanel = '[data-slot="navigation-menu-viewport"]',
+    Question = '[role="alertdialog"]',
     Window = '[role="dialog"]',
 }
 
 export interface Opening {
     readonly address: string;
+    readonly holdsPage?: boolean;
     readonly isHovered?: boolean;
     readonly isPrivate?: boolean;
     readonly keepsFocus?: boolean;
@@ -148,6 +150,7 @@ export const OPENINGS: readonly Opening[] = [
     },
     {
         address: routes.propCalculator.index,
+        holdsPage: true,
         keepsFocus: true,
         name: 'the phone menu of the dashboard',
         part: OpenedPart.Window,
@@ -157,6 +160,7 @@ export const OPENINGS: readonly Opening[] = [
     },
     {
         address: routes.propCalculator.index,
+        holdsPage: true,
         keepsFocus: true,
         name: 'the search',
         part: OpenedPart.Window,
@@ -166,6 +170,7 @@ export const OPENINGS: readonly Opening[] = [
     },
     {
         address: routes.profile.index,
+        holdsPage: true,
         isPrivate: true,
         name: 'the account menu of the dashboard',
         part: OpenedPart.Menu,
@@ -175,6 +180,7 @@ export const OPENINGS: readonly Opening[] = [
     },
     {
         address: routes.propCalculator.positionSize,
+        holdsPage: true,
         name: 'the list of firms',
         part: OpenedPart.List,
         trigger: (page) => page.locator('#firm-select'),
@@ -182,10 +188,20 @@ export const OPENINGS: readonly Opening[] = [
     },
     {
         address: routes.propCalculator.sizing,
+        holdsPage: true,
         keepsFocus: true,
         name: 'the window with the inputs',
         part: OpenedPart.Window,
         trigger: (page) => page.getByRole('button', { name: 'Change inputs' }),
+        widths: BOTH_WIDTHS,
+    },
+    {
+        address: routes.profile.account,
+        holdsPage: true,
+        isPrivate: true,
+        name: 'the question before an account is deleted',
+        part: OpenedPart.Question,
+        trigger: (page) => page.getByRole('button', { name: 'Delete account' }),
         widths: BOTH_WIDTHS,
     },
 ];
@@ -210,10 +226,16 @@ export async function openPart(
 export async function openRecord(
     page: Page,
     record: RecordKind,
-): Promise<boolean> {
-    const address = await firstRecordOf(page, record);
-    if (address !== null) await openRoute(page, address, DEFAULT_LOCALE);
-    return address !== null;
+): Promise<void> {
+    await openRoute(page, record.list, DEFAULT_LOCALE);
+    let address: string | undefined;
+    await expect(async () => {
+        [address] = await recordsOf(page, record);
+        expect(address, `one ${record.name}`).toBeDefined();
+    }).toPass({ timeout: 10_000 });
+    if (address === undefined)
+        throw new Error(`The test database holds no ${record.name}`);
+    await openRoute(page, address, DEFAULT_LOCALE);
 }
 
 export async function openRoute(
@@ -239,28 +261,25 @@ function accountButton(page: Page): Locator {
     return page.getByRole('button', { name: 'Account and settings' });
 }
 
-async function firstRecordOf(
-    page: Page,
-    { list, parent }: RecordKind,
-): Promise<null | string> {
-    await openRoute(page, list, DEFAULT_LOCALE);
-    const addresses = await page
-        .locator(`a[href^="${parent}"]`)
-        .evaluateAll((links) =>
-            links.map((link) => link.getAttribute('href') ?? ''),
-        );
-    return (
-        addresses.find(
-            (address) =>
-                !PRIVATE_ROUTES.includes(address) &&
-                /^[^/?#]+$/u.test(address.slice(parent.length)),
-        ) ?? null
-    );
-}
-
 function fixedRoutesIn(branch: unknown): readonly string[] {
     if (typeof branch === 'string') return [branch];
     return typeof branch === 'object' && branch !== null
         ? Object.values(branch).flatMap((inner) => fixedRoutesIn(inner))
         : [];
+}
+
+async function recordsOf(
+    page: Page,
+    { parent }: RecordKind,
+): Promise<readonly string[]> {
+    const addresses = await page
+        .locator(`a[href^="${parent}"]`)
+        .evaluateAll((links) =>
+            links.map((link) => link.getAttribute('href') ?? ''),
+        );
+    return addresses.filter(
+        (address) =>
+            !PRIVATE_ROUTES.includes(address) &&
+            /^[^/?#]+$/u.test(address.slice(parent.length)),
+    );
 }

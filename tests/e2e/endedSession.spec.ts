@@ -2,19 +2,26 @@ import {
     type BrowserContext,
     expect,
     type Page,
-    test,
+    test as base,
     webkit,
 } from '@playwright/test';
 
-const EMAIL = process.env.E2E_PROBE_EMAIL ?? '';
-const PASSWORD = process.env.E2E_PROBE_PASSWORD ?? '';
+import { routes } from '~/lib/site/routes';
+
+import { PROBE_ACCOUNT } from './support/accounts';
+
+const { email: EMAIL, password: PASSWORD } = PROBE_ACCOUNT;
 const GONE_WITHIN_MS = 1500;
+const UNSAVED = 'Typed, not saved';
+
+const test = base.extend<{ readonly origin: string }>({
+    origin: async ({ baseURL }, use) => {
+        if (baseURL === undefined) throw new TypeError('Expected a base URL');
+        await use(baseURL);
+    },
+});
 
 test.use({ trace: 'off' });
-test.skip(
-    EMAIL === '' || PASSWORD === '',
-    'Requires a probe account on a local test database',
-);
 
 async function login(context: BrowserContext, origin: string): Promise<void> {
     await expect(async () => {
@@ -33,6 +40,10 @@ async function openAccount(page: Page, origin: string): Promise<void> {
     await login(page.context(), origin);
     await page.goto(`${origin}/profile/account`);
     await expect(page.getByText(EMAIL).first()).toBeVisible();
+}
+
+async function returnToWindow(page: Page): Promise<void> {
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
 }
 
 async function endSessions(page: Page, origin: string): Promise<void> {
@@ -58,49 +69,73 @@ async function expectNothingPrivate(page: Page): Promise<void> {
 }
 
 test('Back shows nothing private once the session was ended elsewhere', async ({
-    baseURL = '',
+    origin,
     page,
 }) => {
-    await openAccount(page, baseURL);
+    await openAccount(page, origin);
     await page.locator('a[href="/profile/lifting"]').first().click();
     await page.waitForURL('**/profile/lifting');
-    await endSessions(page, baseURL);
+    await endSessions(page, origin);
     await page.evaluate(() => history.back());
     await expectNothingPrivate(page);
 });
 
 test('Back from the public site shows nothing private', async ({
-    baseURL = '',
+    origin,
     page,
 }) => {
-    await openAccount(page, baseURL);
-    await endSessions(page, baseURL);
+    await openAccount(page, origin);
+    await endSessions(page, origin);
     await page.getByRole('link', { name: 'View site' }).click();
-    await page.waitForURL(`${baseURL}/`);
+    await page.waitForURL(`${origin}/`);
     await page.evaluate(() => history.back());
     await expectNothingPrivate(page);
 });
 
 test('an open window shows nothing private once a person returns to it', async ({
-    baseURL = '',
+    origin,
     page,
 }) => {
-    await openAccount(page, baseURL);
-    await endSessions(page, baseURL);
-    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    await openAccount(page, origin);
+    await endSessions(page, origin);
+    await returnToWindow(page);
     await expectNothingPrivate(page);
 });
 
+test('text that was not saved stays while a person logs in again', async ({
+    origin,
+    page,
+}) => {
+    await login(page.context(), origin);
+    await page.goto(routes.profile.tradingPlans);
+    await page.locator('tbody').getByRole('link').first().click();
+    const name = page.locator('input[name="name"]');
+    await name.fill(UNSAVED);
+    await endSessions(page, origin);
+    await returnToWindow(page);
+    const message = page.getByRole('alertdialog', {
+        name: 'Your login has ended',
+    });
+    await expect(message).toBeVisible();
+    await expect(name).toBeHidden();
+    await expect(name).toHaveValue(UNSAVED);
+    await login(page.context(), origin);
+    await returnToWindow(page);
+    await expect(message).toHaveCount(0);
+    await expect(name).toBeVisible();
+    await expect(name).toHaveValue(UNSAVED);
+});
+
 test('Back shows nothing private in WebKit after logging out', async ({
-    baseURL = '',
+    origin,
 }) => {
     const browser = await webkit.launch();
     try {
         const page = await browser.newPage();
-        await openAccount(page, baseURL);
+        await openAccount(page, origin);
         await page.getByRole('button', { name: /^Account menu for/u }).click();
         await page.getByRole('menuitem', { name: 'Log out' }).click();
-        await page.waitForURL(`${baseURL}/`);
+        await page.waitForURL(`${origin}/`);
         await page.evaluate(() => history.back());
         await expectNothingPrivate(page);
     } finally {

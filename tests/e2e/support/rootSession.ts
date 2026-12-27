@@ -1,5 +1,7 @@
 import { type BrowserContextOptions, expect, test } from '@playwright/test';
 
+import { ROOT_ACCOUNT } from './accounts';
+
 const UNTIL_THE_BROWSER_CLOSES = -1;
 const SESSION_COOKIE = /^(\S*session_token)=([^;\s]+)/mu;
 const TEST_ADDRESS_COUNT = 254;
@@ -12,7 +14,7 @@ type StorageState = Exclude<
 >;
 
 interface RootWorker {
-    readonly rootSession: null | SessionCookie;
+    readonly rootSession: SessionCookie;
     readonly testNetwork: string;
 }
 
@@ -29,17 +31,8 @@ interface Visitor {
 export const rootTest = test.extend<object, RootWorker>({
     rootSession: [
         async ({ testNetwork }, use, { project, workerIndex }) => {
-            const { E2E_ROOT_EMAIL: email, E2E_ROOT_PASSWORD: password } =
-                process.env;
+            const { email, password } = ROOT_ACCOUNT;
             const { baseURL } = project.use;
-            if (!email && !password) {
-                await use(null);
-                return;
-            }
-            if (!email || !password)
-                throw new TypeError(
-                    'Expected both E2E_ROOT_EMAIL and E2E_ROOT_PASSWORD',
-                );
             if (baseURL === undefined)
                 throw new TypeError('Expected a base URL');
             const host = (workerIndex % TEST_ADDRESS_COUNT) + 1;
@@ -57,12 +50,7 @@ export const rootTest = test.extend<object, RootWorker>({
         expect(testInfo.tags, 'the tag of a private test').toContain(
             PRIVATE.tag,
         );
-        testInfo.skip(
-            rootSession === null,
-            'Requires a root account in E2E_ROOT_EMAIL and E2E_ROOT_PASSWORD',
-        );
-        if (rootSession === null || baseURL === undefined)
-            throw new TypeError('Expected a session and a base URL');
+        if (baseURL === undefined) throw new TypeError('Expected a base URL');
         await use(stateOf(rootSession, baseURL));
     },
     testNetwork: ['192.0.2', { option: true, scope: 'worker' }],

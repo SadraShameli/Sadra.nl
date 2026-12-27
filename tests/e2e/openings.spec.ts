@@ -7,6 +7,7 @@ import { routes } from '~/lib/site/routes';
 import { expectAccessible } from './accessibility';
 import { showTheme, THEMES } from './support/pageAccess';
 import { partsTooWide } from './support/pageWidth';
+import { resting } from './support/resting';
 import { PRIVATE, rootTest } from './support/rootSession';
 import {
     COMPUTER_WIDTH,
@@ -15,14 +16,39 @@ import {
     OPENINGS,
     openPart,
     openRoute,
+    PHONE_WIDTH,
 } from './support/sitePages';
 
+const CONTROLS = 'a[href], button, [role^="menuitem"], [role="option"]';
 const LOW_SCREEN = 600;
+const PAGE_EDGE = 22;
 const MOTIONS = ['no-preference', 'reduce'] as const;
 const NAMED_PARTS: ReadonlySet<OpenedPart> = new Set([
     OpenedPart.Menu,
+    OpenedPart.Question,
     OpenedPart.Window,
 ]);
+const OTHER_KINDS: readonly Opening[] = [
+    {
+        address: routes.propCalculator.positionSize,
+        name: 'the note at a field',
+        part: OpenedPart.Window,
+        trigger: (page) =>
+            page.getByRole('button', { name: 'About Room left today ($)' }),
+        widths: [PHONE_WIDTH, COMPUTER_WIDTH],
+    },
+    {
+        address: routes.home,
+        holdsPage: true,
+        name: 'the calendar of a phone',
+        part: OpenedPart.Window,
+        trigger: (page) =>
+            page
+                .locator('#readings')
+                .getByRole('button', { exact: true, name: 'Date' }),
+        widths: [PHONE_WIDTH],
+    },
+];
 
 type MovedParts = () => string[];
 
@@ -75,6 +101,50 @@ async function expectGoodOpening(page: Page, opening: Opening): Promise<void> {
     }
 }
 
+async function expectHeldAtWidths(page: Page, opening: Opening): Promise<void> {
+    for (const width of opening.widths) {
+        await page.setViewportSize({ height: LOW_SCREEN, width });
+        await openRoute(page, opening.address, DEFAULT_LOCALE);
+        await expectHeldPage(page, opening);
+    }
+}
+
+async function expectHeldPage(page: Page, opening: Opening): Promise<void> {
+    await scrollDown(page);
+    await opening.trigger(page).scrollIntoViewIfNeeded();
+    const part = await openPart(page, opening);
+    await finishMovement(page);
+    await part.evaluate((element, controls) => {
+        element
+            .querySelector<HTMLElement>(controls)
+            ?.focus({ preventScroll: true });
+    }, CONTROLS);
+    const place = await restingPlace(page);
+    const expectSamePlace = async (after: string) => {
+        expect(await restingPlace(page), after).toBe(place);
+    };
+
+    for (const key of ['PageDown', 'PageUp']) {
+        await page.keyboard.press(key);
+        await expectSamePlace(key);
+    }
+    await part.hover();
+    await expectStillUnderWheel(page, 'the wheel over it', expectSamePlace);
+    if (opening.holdsPage === true) {
+        await moveToEdge(page);
+        await expectStillUnderWheel(
+            page,
+            'the wheel beside it',
+            expectSamePlace,
+        );
+    }
+
+    await closePart(page, opening);
+    await moveToEdge(page);
+    await turnWheel(page, place > 0 ? -LOW_SCREEN : LOW_SCREEN);
+    expect(await restingPlace(page), 'once it is closed').not.toBe(place);
+}
+
 async function expectStillPage(
     page: Page,
     opening: Opening,
@@ -100,6 +170,17 @@ async function expectStillPage(
     expect(await readBar()).toEqual(bar);
 }
 
+async function expectStillUnderWheel(
+    page: Page,
+    name: string,
+    expectSamePlace: (after: string) => Promise<void>,
+): Promise<void> {
+    for (const pixels of [LOW_SCREEN, -LOW_SCREEN]) {
+        await turnWheel(page, pixels);
+        await expectSamePlace(name);
+    }
+}
+
 async function finishMovement(page: Page): Promise<void> {
     await page.evaluate(async () => {
         const ending = document
@@ -113,6 +194,11 @@ async function finishMovement(page: Page): Promise<void> {
         await Promise.allSettled(ending.map(({ finished }) => finished));
         await new Promise(requestAnimationFrame);
     });
+}
+
+async function moveToEdge(page: Page): Promise<void> {
+    const width = page.viewportSize()?.width ?? COMPUTER_WIDTH;
+    await page.mouse.move(width - PAGE_EDGE, LOW_SCREEN / 2);
 }
 
 function readScrollBar(): ScrollBar {
@@ -136,6 +222,17 @@ function readScrollBar(): ScrollBar {
     };
 }
 
+async function restingPlace(page: Page): Promise<number> {
+    return resting(() =>
+        page.evaluate(() =>
+            Math.max(
+                document.documentElement.scrollTop,
+                document.querySelector('main')?.scrollTop ?? 0,
+            ),
+        ),
+    );
+}
+
 async function scrollDown(page: Page): Promise<void> {
     await page.evaluate(() => {
         for (const part of [
@@ -144,6 +241,21 @@ async function scrollDown(page: Page): Promise<void> {
         ])
             part?.scrollTo({ behavior: 'instant', top: 80 });
     });
+}
+
+async function turnWheel(page: Page, pixels: number): Promise<void> {
+    const turned = page.evaluate(
+        () =>
+            new Promise<void>((resolve) => {
+                addEventListener('wheel', () => resolve(), {
+                    capture: true,
+                    once: true,
+                    passive: true,
+                });
+            }),
+    );
+    await page.mouse.wheel(0, pixels);
+    await turned;
 }
 
 function watchPlaces(): MovedParts {
@@ -192,6 +304,18 @@ for (const opening of OPENINGS) {
     else
         test(title, async ({ page }) => {
             await expectGoodOpening(page, opening);
+        });
+}
+
+for (const opening of [...OPENINGS, ...OTHER_KINDS]) {
+    const title = `the page behind ${opening.name} stays where it is`;
+    if (opening.isPrivate === true)
+        rootTest(title, PRIVATE, async ({ page }) => {
+            await expectHeldAtWidths(page, opening);
+        });
+    else
+        test(title, async ({ page }) => {
+            await expectHeldAtWidths(page, opening);
         });
 }
 
