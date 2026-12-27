@@ -389,10 +389,16 @@ const cvsRouter = createTRPCRouter({
             .where(eq(resumeCv.userId, ctx.session.user.id))
             .orderBy(asc(resumeCv.createdAt), asc(resumeCv.id));
         return groupTranslations(
-            rows.map((row) => ({
-                ...row,
-                document: cvDocumentSchema.safeParse(row.document).data ?? null,
-            })),
+            rows.map(({ document, ...row }) => {
+                const readable = cvDocumentSchema.safeParse(document).data;
+                return {
+                    ...row,
+                    document:
+                        readable === undefined
+                            ? null
+                            : { headline: readable.headline },
+                };
+            }),
         );
     }),
     update: rootProcedure
