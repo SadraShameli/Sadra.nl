@@ -12,6 +12,7 @@ import { cn } from '~/lib/utilities';
 
 import { ChapterHeading } from './home/chapter/ChapterHeading';
 import { Marquee } from './home/Marquee';
+import { LanguagePicker } from './LanguagePicker';
 import { HomeSectionLink } from './navigation/HomeSectionLink';
 import { EverywhereExcept, OnlyOn } from './RoutePart';
 
@@ -109,6 +110,7 @@ export default async function Footer() {
                                 </BlockableLink>
                             ))}
                         </nav>
+                        <LanguagePicker className="text-xs text-ink-muted" />
                     </div>
                 </div>
             </div>
