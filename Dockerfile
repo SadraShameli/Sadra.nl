@@ -37,6 +37,7 @@ ENV NODE_ENV=production \
     PORT=3000
 COPY --link --from=build /app/drizzle ./drizzle
 COPY --link --from=build /app/dist/migrate.js ./migrate.js
+COPY --link --from=build /app/node_modules/@img ./node_modules/@img
 COPY --link --from=build /app/.next/site ./site
 RUN install --directory --owner=bun --group=bun image-cache
 USER bun

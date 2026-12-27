@@ -38,9 +38,9 @@ bun run dev
 
 ### Production runtime
 
-`bun run build` generates the Next.js standalone server and compiles it with Bun 1.5's experimental AOT compiler. Build on the target operating system and architecture. Run `bun run start` or copy `.next/site` to the host and supply the runtime environment there. The executable reads `.env` from its launch directory. Browser code still runs as JavaScript. Development keeps Next.js hot reload.
+`bun run build` generates the Next.js standalone server and compiles it with Bun 1.5's experimental AOT compiler. Build on the target operating system and architecture. Run `bun run start`, or copy `.next/site` and `node_modules/@img` to the same paths on the host and supply the runtime environment there. The executable reads `.env` from its launch directory. Browser code still runs as JavaScript. Development keeps Next.js hot reload.
 
-The executable embeds the site assets and server routes. The build uses Sentry's Bun plugin to instrument bundled modules before compiling them. Next.js installs its clock hook on a writable Date subclass because AOT protects built-in prototypes. The embedded filesystem is read-only, so the standalone server uses memory for revalidation and disables image disk caching.
+The executable embeds the site assets and server routes. The build uses Sentry's Bun plugin to instrument bundled modules before compiling them. Next.js installs its clock hook on a writable Date subclass because AOT protects built-in prototypes. The embedded filesystem is read-only, so the standalone server uses memory for revalidation and keeps optimised images in `image-cache` beside the executable. The native image library stays on disk in `node_modules/@img`: inside the executable, Bun would first unpack it to `/tmp`, and where that folder is read-only or mounted `noexec` every photo would silently go out in its original size. When the library does not load, the log and Sentry get an error tagged `images`.
 
 The hosted site runs this executable: the [Dockerfile](Dockerfile) builds it for Linux.
 

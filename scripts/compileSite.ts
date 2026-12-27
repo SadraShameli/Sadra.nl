@@ -33,6 +33,19 @@ const initialisation: BunPlugin = {
     },
 };
 
+const nativeLibraries: BunPlugin = {
+    name: 'native-libraries-on-disk',
+    setup(builder) {
+        builder.onResolve({ filter: /^\..*\.node$/u }, (library) => {
+            const file = path.resolve(path.dirname(library.importer), library.path);
+            return {
+                external: true,
+                path: path.join(project, path.relative(process.cwd(), file)),
+            };
+        });
+    },
+};
+
 const IMAGE_CACHE = 'src/server/ImageCache.ts';
 
 async function stage(source: string, destination = source) {
@@ -76,7 +89,6 @@ try {
                 ...siteFiles,
                 'public',
                 'src/assets',
-                'node_modules/@img',
                 'node_modules/geist/dist/fonts/geist-sans',
             ],
             autoloadDotenv: true,
@@ -88,7 +100,7 @@ try {
             ...chunks.scanSync({ dot: true }),
             ...fonts.scanSync({ followSymlinks: true }),
         ],
-        plugins: [instrumentation, initialisation],
+        plugins: [instrumentation, initialisation, nativeLibraries],
         root: staging,
         target: 'bun',
     });
