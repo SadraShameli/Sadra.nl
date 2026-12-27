@@ -16,7 +16,13 @@ export function useSessionCheck(
     { refreshAt, userId }: ShownSession,
     { isPrivate = false }: { readonly isPrivate?: boolean } = {},
 ): void {
-    const wasShown = useRef(false);
+    const wasLeft = useRef(false);
+    useEffect(
+        () => () => {
+            wasLeft.current = true;
+        },
+        [],
+    );
     useEffect(() => {
         setPageOwner(userId);
         return () => setPageOwner(null);
@@ -66,8 +72,8 @@ export function useSessionCheck(
             }
             checkNow();
         };
-        const isShownAgain = isPrivate && wasShown.current;
-        wasShown.current = true;
+        const isShownAgain = isPrivate && wasLeft.current;
+        wasLeft.current = false;
         if (isShownAgain) checkEarlierPage();
         else if (refreshAt !== null && Date.now() >= refreshAt) checkNow();
         document.addEventListener('visibilitychange', checkNow, { signal });

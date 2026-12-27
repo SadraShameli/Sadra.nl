@@ -19,9 +19,9 @@ function PublicPage({ userId }: { readonly userId: null | string }) {
     return null;
 }
 
-function PrivatePage() {
+function PrivatePage({ refreshAt = null }: { readonly refreshAt?: number }) {
     useSessionCheck(
-        { refreshAt: null, userId: 'user-1' },
+        { refreshAt, userId: 'user-1' },
         { isPrivate: true },
     );
     return null;
@@ -98,6 +98,14 @@ describe('the session check of a private page', () => {
         expect(isCovered()).toBe(true);
         await pass(SLOW_MS);
         expect(reload).toHaveBeenCalledOnce();
+    });
+
+    it('asks nothing when the login of an open page was extended', async () => {
+        act(() =>
+            root.render(<PrivatePage refreshAt={Date.now() + 60 * 60 * 1000} />),
+        );
+        await pass(SLOW_MS);
+        expect(getSession).not.toHaveBeenCalled();
     });
 
     it('covers an earlier page only while the answer is late', async () => {
