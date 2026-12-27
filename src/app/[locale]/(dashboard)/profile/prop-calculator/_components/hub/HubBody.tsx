@@ -6,6 +6,7 @@ import type { SetupChecklistCardModel } from '~/app/[locale]/(dashboard)/profile
 
 import { HubToolCards } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/HubToolCards';
 import { latePart } from '~/components/latePart';
+import { ScopedMessages } from '~/components/ScopedMessages';
 
 import { HubAccountsTeaser } from './HubAccountsTeaser';
 import { HubRecentTools } from './HubRecentTools';
@@ -26,7 +27,9 @@ export function HubBody() {
             <HubRecentTools />
             {setup !== null && !setup.isComplete && (
                 <Suspense fallback={null}>
-                    <HubSetup model={setup} />
+                    <ScopedMessages namespaces={['propOverview']}>
+                        <HubSetup model={setup} />
+                    </ScopedMessages>
                 </Suspense>
             )}
         </div>

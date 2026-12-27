@@ -33,7 +33,9 @@ export default async function PropAccountsNextSlotPage() {
     const { t } = await serverText('propAccountPages.nextSlot');
     return (
         <PageTransition>
-            <ScopedMessages namespaces={['propAccountPages', 'propTools']}>
+            <ScopedMessages
+                namespaces={['propAccountPages', 'propEngine', 'propTools']}
+            >
                 <div className="app-prop-accounts__next-slot">
                     <AccountsPageHeader
                         description={t('lead')}

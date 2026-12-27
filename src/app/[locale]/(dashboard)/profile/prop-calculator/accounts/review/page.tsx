@@ -32,7 +32,7 @@ export default async function PropAccountsReviewPage() {
     const title = await readPageName(routes.propCalculator.accounts.review);
     return (
         <PageTransition>
-            <ScopedMessages namespaces={['propAccountPages']}>
+            <ScopedMessages namespaces={['propAccountPages', 'propEngine']}>
                 <div className="app-prop-accounts__review">
                     <AccountsPageHeader description={t('lead')} title={title} />
                     <Suspense

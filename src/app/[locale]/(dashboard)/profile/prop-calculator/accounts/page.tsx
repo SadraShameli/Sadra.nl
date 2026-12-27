@@ -55,7 +55,12 @@ export default async function PropAccountsPage() {
                     title={title}
                 />
                 <ScopedMessages
-                    namespaces={['propOverview', 'propToolPages', 'propTools']}
+                    namespaces={[
+                        'propEngine',
+                        'propOverview',
+                        'propToolPages',
+                        'propTools',
+                    ]}
                 >
                     <Suspense fallback={<PendingOverview />}>
                         <PropAccountsContent />

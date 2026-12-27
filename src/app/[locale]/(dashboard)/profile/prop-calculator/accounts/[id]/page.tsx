@@ -42,7 +42,12 @@ export default function PropAccountDetailPage({
         <PageTransition>
             <div className="app-prop-accounts__detail">
                 <ScopedMessages
-                    namespaces={['propOverview', 'propToolPages', 'propTools']}
+                    namespaces={[
+                        'propEngine',
+                        'propOverview',
+                        'propToolPages',
+                        'propTools',
+                    ]}
                 >
                     <Suspense fallback={<PendingAccountPage />}>
                         <PropAccountDetailContent params={params} />

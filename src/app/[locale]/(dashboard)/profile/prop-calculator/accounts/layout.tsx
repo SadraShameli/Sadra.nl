@@ -15,9 +15,7 @@ export default function PropAccountsLayout({
     children,
 }: LayoutProps<'/[locale]/profile/prop-calculator/accounts'>) {
     return (
-        <ScopedMessages
-            namespaces={['propAccountDetail', 'propAccounts', 'propEngine']}
-        >
+        <ScopedMessages namespaces={['propAccountDetail', 'propAccounts']}>
             <div className="app-prop-accounts">
                 <AccountsCacheProvider>{children}</AccountsCacheProvider>
                 <SignedInData />

@@ -24,16 +24,7 @@ export function generateMetadata(): Promise<Metadata> {
 export default async function PropertyCalculatorPage() {
     const { t } = await serverText('propToolPages.hub');
     return (
-        <ScopedMessages
-            namespaces={[
-                'propAccountDetail',
-                'propAccounts',
-                'propEngine',
-                'propOverview',
-                'propToolPages',
-                'propTools',
-            ]}
-        >
+        <ScopedMessages namespaces={['propToolPages', 'propTools']}>
             <PageTransition>
                 <div className="app-prop-calculator">
                     <PageHeader

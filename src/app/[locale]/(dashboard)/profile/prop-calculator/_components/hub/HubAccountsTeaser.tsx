@@ -7,6 +7,7 @@ import { lazy, Suspense } from 'react';
 import type { SetupChecklistCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio';
 
 import { latePart } from '~/components/latePart';
+import { ScopedMessages } from '~/components/ScopedMessages';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { Button } from '~/components/ui/button';
 import { useSession } from '~/lib/auth/useSession';
@@ -58,10 +59,18 @@ export function HubAccountsTeaser({
         <SignInCallToAction />
     ) : (
         <Suspense fallback={<PendingTeaser />}>
-            <SignedInTeaser
-                onSetupChange={onSetupChange}
-                userId={session.data.user.id}
-            />
+            <ScopedMessages
+                namespaces={[
+                    'propAccountDetail',
+                    'propAccounts',
+                    'propOverview',
+                ]}
+            >
+                <SignedInTeaser
+                    onSetupChange={onSetupChange}
+                    userId={session.data.user.id}
+                />
+            </ScopedMessages>
         </Suspense>
     );
 }

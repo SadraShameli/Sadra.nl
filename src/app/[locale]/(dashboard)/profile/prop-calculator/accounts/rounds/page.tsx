@@ -31,7 +31,7 @@ export default async function PropAccountsRoundsPage() {
     const title = await readPageName(routes.propCalculator.accounts.rounds);
     return (
         <PageTransition>
-            <ScopedMessages namespaces={['propAccountPages']}>
+            <ScopedMessages namespaces={['propAccountPages', 'propEngine']}>
                 <div className="app-prop-accounts__rounds">
                     <Suspense
                         fallback={

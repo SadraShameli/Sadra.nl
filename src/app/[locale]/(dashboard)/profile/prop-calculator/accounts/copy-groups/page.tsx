@@ -32,7 +32,12 @@ export default async function PropAccountsCopyGroupsPage() {
     return (
         <PageTransition>
             <ScopedMessages
-                namespaces={['propAccountPages', 'propToolPages', 'propTools']}
+                namespaces={[
+                    'propAccountPages',
+                    'propEngine',
+                    'propToolPages',
+                    'propTools',
+                ]}
             >
                 <div className="app-prop-accounts__copy-groups">
                     <Suspense
