@@ -67,3 +67,28 @@ describe('checks of the fields a visitor typed in', () => {
         expect(shownError()).toBe('');
     });
 });
+
+function FilledForm() {
+    const form = useForm({ defaultValues: { name: '' } });
+    const { name } = form.watch();
+    const checks = useTypedFieldChecks(form);
+    return (
+        <form
+            {...checks}
+            ref={(element) => {
+                const field = element?.querySelector('input');
+                if (field && name === '') field.value = 'Nora';
+                checks.ref.current = element;
+            }}
+        >
+            <input name="name" />
+            <p>{name}</p>
+        </form>
+    );
+}
+
+it('takes over what was typed before the code arrived', async () => {
+    await unmountAll();
+    await render(<FilledForm />);
+    expect(shownError()).toBe('Nora');
+});
