@@ -1,6 +1,13 @@
 import type { CacheFs } from 'next/dist/shared/lib/utils';
 
-import { mkdtemp, readdir, rm, utimes, writeFile } from 'node:fs/promises';
+import {
+    mkdtemp,
+    readdir,
+    rm,
+    truncate,
+    utimes,
+    writeFile,
+} from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterAll, expect, it, vi } from 'vitest';
@@ -84,5 +91,24 @@ it('removes images that nobody asked for in a month', async () => {
     const longAgo = new Date(Date.now() - 31 * 24 * 60 * 60 * 1000);
     await utimes(path.join(stored, 'forgotten'), longAgo, longAgo);
     await cache.set(KEY, image('new'), WRITE);
+    expect(await readdir(stored)).toEqual([KEY]);
+});
+
+it('keeps an old image that is still asked for', async () => {
+    const cache = newCache();
+    await cache.set('daily', image('daily'), WRITE);
+    const longAgo = new Date(Date.now() - 31 * 24 * 60 * 60 * 1000);
+    await utimes(path.join(stored, 'daily'), longAgo, longAgo);
+    await cache.get('daily', READ);
+    await cache.set(KEY, image('new'), WRITE);
+    expect(await readdir(stored)).toEqual(['daily', KEY]);
+});
+
+it('removes the images used longest ago once the folder is full', async () => {
+    const large = path.join(stored, 'daily');
+    await truncate(large, 513 * 1024 ** 2);
+    const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000);
+    await utimes(large, yesterday, yesterday);
+    await newCache().set(KEY, image('newer'), WRITE);
     expect(await readdir(stored)).toEqual([KEY]);
 });

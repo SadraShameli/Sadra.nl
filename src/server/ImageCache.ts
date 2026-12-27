@@ -7,6 +7,7 @@ import {
     rename,
     rm,
     stat,
+    utimes,
     writeFile,
 } from 'node:fs/promises';
 import path from 'node:path';
@@ -22,6 +23,7 @@ type Reading = Parameters<FileSystemCache['get']>;
 type Writing = Parameters<FileSystemCache['set']>;
 
 const IMAGE_KIND = 'IMAGE';
+const LARGEST_FOLDER_BYTES = 512 * 1024 ** 2;
 const UNUSED_AFTER_MS = 30 * 24 * 60 * 60 * 1000;
 
 const storedImageSchema = z.object({
@@ -64,7 +66,10 @@ function isImage(value: unknown): value is Image {
 }
 
 async function readImage(key: string): Promise<Found> {
-    const stored: unknown = deserialize(await readFile(imagePath(key)));
+    const file = imagePath(key);
+    const stored: unknown = deserialize(await readFile(file));
+    const now = new Date();
+    await utimes(file, now, now).catch(() => null);
     const { lastModified, ...image } = storedImageSchema.parse(stored);
     const value: unknown = { ...image, kind: IMAGE_KIND };
     return isImage(value) ? { lastModified, value } : null;
@@ -73,13 +78,22 @@ async function readImage(key: string): Promise<Found> {
 async function removeUnused(folder: string): Promise<void> {
     const oldest = Date.now() - UNUSED_AFTER_MS;
     const names = await readdir(folder);
-    await Promise.all(
+    const files = await Promise.all(
         names.map(async (name) => {
             const file = path.join(folder, name);
             const found = await stat(file).catch(() => null);
-            if (found && found.mtimeMs < oldest) await rm(file, { force: true });
+            return found && { file, size: found.size, usedAt: found.mtimeMs };
         }),
     );
+    const lastUsedFirst = files
+        .filter((file) => file !== null)
+        .toSorted((left, right) => right.usedAt - left.usedAt);
+    let total = 0;
+    for (const { file, size, usedAt } of lastUsedFirst) {
+        total += size;
+        if (usedAt < oldest || total > LARGEST_FOLDER_BYTES)
+            await rm(file, { force: true });
+    }
 }
 
 async function writeImage(key: string, image: Image): Promise<void> {
