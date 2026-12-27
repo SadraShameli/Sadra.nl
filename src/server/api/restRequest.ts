@@ -15,7 +15,7 @@ import {
 
 const inEnglish = errorTextIn(Locale.English);
 
-export const PRIVATE_HEADERS = { 'Cache-Control': 'private, no-store' };
+const PRIVATE_HEADERS = { 'Cache-Control': 'private, no-store' };
 
 export function parseJsonBody(body: Buffer): unknown {
     try {

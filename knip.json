@@ -19,7 +19,6 @@
         "caniuse-lite",
         "cssnano",
         "geist",
-        "pino-pretty",
-        "sharp"
+        "pino-pretty"
     ]
 }
