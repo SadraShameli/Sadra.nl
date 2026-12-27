@@ -5,6 +5,7 @@ import {
     TopStepVariant,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 import { TopStep } from '~/lib/prop-calculator/firms/topstep/TopStep';
 
 const topStep = new TopStep();
@@ -12,7 +13,9 @@ const COMBINE_TARGET = 3000;
 const ACCOUNT_SIZE = 50_000;
 
 function noteContaining(fragment: string): string {
-    const found = topStep.notes.find((note) => note.includes(fragment));
+    const found = firmNotesOf(topStep.id).find((note) =>
+        note.includes(fragment),
+    );
     if (!found) throw new Error(`no TopStep note contains ${fragment}`);
     return found;
 }

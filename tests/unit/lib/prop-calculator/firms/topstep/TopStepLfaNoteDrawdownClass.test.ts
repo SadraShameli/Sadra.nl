@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { TopStep } from '~/lib/prop-calculator/firms';
+import { FirmId } from '~/lib/prop-calculator/core';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 
 describe('TopStep LFA note names the strictly-below floor class everywhere (WP62c, N-94)', () => {
-    const notes = new TopStep().notes.join('\n');
+    const notes = firmNotesOf(FirmId.TopStep).join('\n');
 
     it('says the LFA floor is a StrictlyBelowStaticDrawdown in the livePhase paragraph, not a StaticDrawdown', () => {
         expect(notes).toContain(

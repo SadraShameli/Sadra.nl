@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { FirmId } from '~/lib/prop-calculator/core';
-import { findFirm } from '~/lib/prop-calculator/firms';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 
 function noteOf(firmId: FirmId, text: string): string {
-    const note = findFirm(firmId)?.notes.find((candidate) =>
+    const note = firmNotesOf(firmId).find((candidate) =>
         candidate.includes(text),
     );
     if (note === undefined) throw new Error(`no ${firmId} note with "${text}"`);

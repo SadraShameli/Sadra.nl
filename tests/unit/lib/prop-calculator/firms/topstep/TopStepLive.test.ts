@@ -4,6 +4,7 @@ import {
     createInitialLiveAccountState,
     dollars,
     DrawdownKind,
+    FirmId,
     fraction,
     INSTRUMENTS,
     InstrumentSymbol,
@@ -14,7 +15,7 @@ import {
 import {
     buildTopStepLivePlan,
     computeTopStepLiveStartingBalance,
-    TopStep,
+    firmNotesOf,
 } from '~/lib/prop-calculator/firms';
 import {
     runLiveDay,
@@ -581,7 +582,7 @@ function fullyReleasedAtFifteenThousandProfit() {
 
 function topStepLfaNote(): string {
     const marker = 'Live Funded Account (modeled in TopStepLive.ts';
-    const note = new TopStep().notes.find((candidate) =>
+    const note = firmNotesOf(FirmId.TopStep).find((candidate) =>
         candidate.includes(marker),
     );
     if (note === undefined) {
