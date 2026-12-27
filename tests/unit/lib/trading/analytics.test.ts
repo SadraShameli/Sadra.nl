@@ -6,6 +6,7 @@ import {
     computeStreaks,
     cumulativeRSeries,
     dayCellGrid,
+    dayOfWeekStats,
     drawdownStats,
     equityCurveFromR,
     expectancyR,
@@ -388,5 +389,28 @@ describe('calendarWeeks', () => {
 
     it('leaves out a week that only has an empty weekend', () => {
         expect(calendarWeeks('2026-08', [])).toHaveLength(5);
+    });
+});
+
+describe('the figures of the calendar', () => {
+    it('stay equal with only the fields the calendar gets', () => {
+        const whole = [
+            assessment(0, 2),
+            assessment(1, -1, 'loss'),
+            assessment(1, 0, 'breakeven'),
+            assessment(9, null, null),
+            assessment(9, 1.25),
+        ];
+        const light = whole.map(({ createdAt, grade, outcome, outcomeR }) => ({
+            createdAt,
+            grade,
+            outcome,
+            outcomeR,
+        }));
+        expect(calendarWeeks('2025-01', light)).toStrictEqual(
+            calendarWeeks('2025-01', whole),
+        );
+        expect(computeStreaks(light)).toStrictEqual(computeStreaks(whole));
+        expect(dayOfWeekStats(light)).toStrictEqual(dayOfWeekStats(whole));
     });
 });
