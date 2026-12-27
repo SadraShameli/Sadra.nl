@@ -26,7 +26,10 @@ describe('explicitLocalePath', () => {
     it.each([
         ['/', Locale.English, '/en'],
         ['/login?a=1', Locale.English, '/en/login?a=1'],
-        ['/login', Locale.Dutch, '/nl/login'],
+        ['/login', Locale.Dutch, '/nl/inloggen'],
+        ['/?a=1#fees', Locale.Dutch, '/nl?a=1#fees'],
+        ['//evil.example', Locale.Dutch, '/nl//evil.example'],
+        ['?tab=a', Locale.Dutch, '?tab=a'],
     ])('names the language of %s in %s', (pathname, locale, expected) => {
         expect(explicitLocalePath(pathname, locale)).toBe(expected);
     });

@@ -255,6 +255,9 @@ describe('the proxy matcher', () => {
                 for (const pathname of [prefix, `${prefix}/a/b.c`]) {
                     expect(isProxied(pathname), pathname).toBe(true);
                     expect(isProxied(`/${locale}${pathname}`)).toBe(true);
+                    expect(
+                        isProxied(explicitLocalePath(pathname, locale)),
+                    ).toBe(true);
                 }
             }
         }

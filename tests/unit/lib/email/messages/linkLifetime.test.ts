@@ -102,7 +102,7 @@ describe('a sign-up by somebody else', () => {
         );
         expect(line).toContain('Deze link verloopt over 1 uur.');
         expect(line).toContain('De code verloopt over 5 minuten');
-        expect(line).toContain('/nl/login/email');
+        expect(line).toContain('/nl/inloggen/e-mail');
         expect(line).not.toMatch(/\b(?:the|your|expires)\b/iu);
     });
 
