@@ -7,7 +7,9 @@ import { CalculatorQueryPublisher } from '~/app/[locale]/(dashboard)/profile/pro
 import { RecentToolRecorder } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/hub/HubRecentTools';
 import { LinkParameterNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/LinkParameterNotice';
 import { PendingCalculator } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/PendingCalculator';
+import { SignedInData } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SignedInData';
 import { ScopedMessages } from '~/components/ScopedMessages';
+import { prefetch, trpc } from '~/trpc/server';
 
 export const instant: Instant = true;
 
@@ -39,6 +41,15 @@ export default function PropCalculatorToolsLayout({
                     </div>
                 </CalculatorProvider>
             </Suspense>
+            <SignedInData load={loadRulebookAndBankroll} />
         </ScopedMessages>
     );
+}
+
+function loadRulebookAndBankroll() {
+    const { bankroll, rulebook } = trpc.propAccounts;
+    return Promise.all([
+        prefetch(bankroll.summary.queryOptions()),
+        prefetch(rulebook.get.queryOptions()),
+    ]);
 }
