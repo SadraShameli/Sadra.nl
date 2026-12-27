@@ -3,7 +3,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { GET as getRecordingRoute } from '~/app/(app)/api/recording/[id]/route';
 
-const mocks = vi.hoisted(() => ({ findRecordingFile: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+    findRecordingFile: vi.fn(),
+    readRecordingBytes: vi.fn(),
+}));
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', () => ({ db: {} }));
@@ -16,15 +19,23 @@ vi.mock('~/lib/notify', () => ({ scheduleFanOut: vi.fn() }));
 vi.mock('~/trpc/server', () => ({ caller: {} }));
 vi.mock('~/server/iot/RecordingFile', () => ({
     findRecordingFile: mocks.findRecordingFile,
+    readRecordingBytes: mocks.readRecordingBytes,
 }));
 
 const PARTIAL_CONTENT = 206;
 const RANGE_NOT_SATISFIABLE = 416;
+const NOT_MODIFIED = 304;
 const FILE_SIZE = 100;
+const CREATED_AT = new Date('2026-01-01T00:00:00Z');
+const ETAG = `"7-${FILE_SIZE}-${CREATED_AT.getTime()}"`;
 
 async function requestRange(range: string): Promise<Response> {
+    return requestWith({ range });
+}
+
+async function requestWith(headers: Record<string, string>): Promise<Response> {
     const request = new NextRequest('http://localhost/api/recording/7', {
-        headers: { range },
+        headers,
     });
     return getRecordingRoute(request, { params: Promise.resolve({ id: '7' }) });
 }
@@ -32,9 +43,15 @@ async function requestRange(range: string): Promise<Response> {
 beforeEach(() => {
     mocks.findRecordingFile.mockReset();
     mocks.findRecordingFile.mockResolvedValue({
-        file: Buffer.alloc(FILE_SIZE, 1),
-        file_name: 'clip.wav',
+        createdAt: CREATED_AT,
+        fileName: 'clip.wav',
+        size: FILE_SIZE,
     });
+    mocks.readRecordingBytes.mockReset();
+    mocks.readRecordingBytes.mockImplementation(
+        (_id: number, { end, start }: { end: number; start: number }) =>
+            Promise.resolve(Buffer.alloc(end - start + 1, 1)),
+    );
 });
 
 describe('GET /api/recording/[id] ranges', () => {
@@ -51,5 +68,28 @@ describe('GET /api/recording/[id] ranges', () => {
     it('rejects a range that starts past the file', async () => {
         const response = await requestRange('bytes=100-199');
         expect(response.status).toBe(RANGE_NOT_SATISFIABLE);
+    });
+
+    it('reads only the asked bytes from the database', async () => {
+        await requestRange('bytes=10-19');
+        expect(mocks.readRecordingBytes).toHaveBeenCalledExactlyOnceWith(7, {
+            end: 19,
+            start: 10,
+        });
+    });
+
+    it('sends nothing again when the browser still has the file', async () => {
+        const response = await requestWith({ 'if-none-match': ETAG });
+        expect(response.status).toBe(NOT_MODIFIED);
+        expect(mocks.readRecordingBytes).not.toHaveBeenCalled();
+    });
+
+    it('sends the whole file when the kept part is of another file', async () => {
+        const response = await requestWith({
+            'if-range': '"older"',
+            range: 'bytes=10-19',
+        });
+        expect(response.status).toBe(200);
+        expect(response.headers.get('Content-Length')).toBe(String(FILE_SIZE));
     });
 });

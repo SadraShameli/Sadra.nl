@@ -19,13 +19,16 @@ import {
     DEVICE_MISMATCH_MESSAGE,
 } from '~/server/api/deviceAuthentication';
 import {
-    PRIVATE_HEADERS,
     privateJson,
     readBodyWithin,
     restErrorResponse,
 } from '~/server/api/restRequest';
 import { db } from '~/server/db';
-import { findRecordingFile } from '~/server/iot/RecordingFile';
+import {
+    type ByteRange,
+    findRecordingFile,
+    readRecordingBytes,
+} from '~/server/iot/RecordingFile';
 import { caller } from '~/trpc/server';
 
 export async function GET(
@@ -45,49 +48,49 @@ export async function GET(
         );
     }
 
-    const recording = await findRecordingFile(parsed.data.id);
+    const { id } = parsed.data;
+    const recording = await findRecordingFile(id);
+    if (recording === null) return recordingMissing(id);
 
-    if (!recording) {
-        return privateJson(
-            { error: `Recording id ${parsed.data.id} not found`, status: 404 },
-            404,
-        );
-    }
-
-    const file = recording.file;
-    const size = file.length;
-    const range = parseRangeHeader(request.headers.get('range'), size);
-
+    const { size } = recording;
+    const etag = `"${id}-${size}-${recording.createdAt.getTime()}"`;
     const baseHeaders = {
-        ...PRIVATE_HEADERS,
         'Accept-Ranges': 'bytes',
+        'Cache-Control': 'private, no-cache',
         'Content-Disposition': contentDisposition(
             ContentDispositionType.Attachment,
-            recordingFileName(recording.file_name),
+            recordingFileName(recording.fileName),
         ),
         'Content-Type': 'audio/wav',
+        ETag: etag,
     };
-
-    if (range) {
-        const slice = file.subarray(range.start, range.end + 1);
-        return new Response(new Uint8Array(slice), {
-            headers: {
-                ...baseHeaders,
-                'Content-Length': slice.length.toString(),
-                'Content-Range': `bytes ${range.start}-${range.end}/${size}`,
-            },
-            status: 206,
-        });
+    if (request.headers.get('if-none-match') === etag) {
+        return new Response(null, { headers: baseHeaders, status: 304 });
     }
 
-    return request.headers.has('range')
-        ? new Response(null, {
-              headers: { ...baseHeaders, 'Content-Range': `bytes */${size}` },
-              status: 416,
-          })
-        : new Response(new Uint8Array(file), {
-              headers: { ...baseHeaders, 'Content-Length': size.toString() },
-              status: 200,
+    const requested = requestedRange(request.headers, etag);
+    const range = parseRangeHeader(requested, size);
+    if (requested !== null && range === null) {
+        return new Response(null, {
+            headers: { ...baseHeaders, 'Content-Range': `bytes */${size}` },
+            status: 416,
+        });
+    }
+    const bytes = await readRecordingBytes(
+        id,
+        range ?? { end: size - 1, start: 0 },
+    );
+    return bytes === null
+        ? recordingMissing(id)
+        : new Response(new Uint8Array(bytes), {
+              headers: {
+                  ...baseHeaders,
+                  'Content-Length': bytes.length.toString(),
+                  ...(range !== null && {
+                      'Content-Range': `bytes ${range.start}-${range.end}/${size}`,
+                  }),
+              },
+              status: range === null ? 200 : 206,
           });
 }
 
@@ -128,7 +131,7 @@ export async function POST(
 function parseRangeHeader(
     header: null | string,
     size: number,
-): null | { end: number; start: number } {
+): ByteRange | null {
     if (!header) return null;
     const match = /^bytes=(\d*)-(\d*)$/.exec(header.trim());
     if (!match) return null;
@@ -152,4 +155,18 @@ function parseRangeHeader(
         start > end
         ? null
         : { end, start };
+}
+
+function recordingMissing(id: number): Response {
+    return privateJson(
+        { error: `Recording id ${id} not found`, status: 404 },
+        404,
+    );
+}
+
+function requestedRange(headers: Headers, etag: string): null | string {
+    const condition = headers.get('if-range');
+    return condition === null || condition === etag
+        ? headers.get('range')
+        : null;
 }
