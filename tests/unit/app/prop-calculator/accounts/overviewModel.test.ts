@@ -28,6 +28,7 @@ import {
     setupChecklistCardOf,
     SetupRowStatus,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio';
+import { NO_OVERVIEW_ENGINE } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewEngine';
 import {
     BankrollLossRiskKind,
     buildOverview,
@@ -37,7 +38,6 @@ import {
     isAwaitingOnlySnapshots,
     KpiState,
     loadFailureTitle,
-    NO_OVERVIEW_ENGINE,
     overviewAccountRequestsOf,
     overviewEngineRequestsOf,
     type OverviewExposure,

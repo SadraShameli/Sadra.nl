@@ -30,7 +30,7 @@ import {
     slotEngineFromGroups,
     uniformSlotEngine,
 } from './engineSlot';
-import { NO_OVERVIEW_ENGINE } from './overviewModel';
+import { NO_OVERVIEW_ENGINE } from './overviewEngine';
 import { writtenOutcome } from './writtenOutcome';
 
 const WORKERS_UNAVAILABLE = errorText('propTools.worker.unavailable');

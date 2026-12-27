@@ -279,7 +279,6 @@ import {
     engineSlotOf,
     failureReasonOf,
     groupFailureOf,
-    uniformSlotEngine,
 } from './engineSlot';
 import {
     realizedLossRiskOf,
@@ -287,6 +286,7 @@ import {
     setupChecklistCardOf,
     staleSnapshotNotesOf,
 } from './hubPortfolio';
+import { NO_OVERVIEW_ENGINE } from './overviewEngine';
 import {
     type PayoutTimingCardModel,
     payoutTimingCardOf,
@@ -1425,8 +1425,6 @@ interface ViolationRow {
     readonly occurredOn: string;
     readonly source: string;
 }
-
-export const NO_OVERVIEW_ENGINE: OverviewEngine = uniformSlotEngine(null);
 
 export const FUNNEL_COHORT_STAGES: readonly FunnelCohortStage[] = [
     FunnelCohortStage.Purchased,
