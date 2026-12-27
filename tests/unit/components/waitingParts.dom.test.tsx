@@ -147,9 +147,9 @@ describe('a shape that stands in', () => {
 });
 
 describe('the figures of the accounts', () => {
-    function figures(isRunning: boolean): ReactNode {
+    function figures(isRunning: boolean, hasFailed = false): ReactNode {
         return (
-            <FiguresRunProvider state={{ isRunning, last: null }}>
+            <FiguresRunProvider state={{ hasFailed, isRunning, last: null }}>
                 <FiguresState />
                 <FiguresState />
             </FiguresRunProvider>
@@ -172,5 +172,11 @@ describe('the figures of the accounts', () => {
         expect(voice?.textContent).toBe(
             'From your latest balances and rulebook.',
         );
+    });
+
+    it('are not called ready when the calculation has failed', () => {
+        render(figures(true));
+        render(figures(false, true));
+        expect(container.textContent).toBe('');
     });
 });

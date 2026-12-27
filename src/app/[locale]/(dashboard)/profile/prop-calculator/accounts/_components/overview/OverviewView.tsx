@@ -236,7 +236,11 @@ export function OverviewView({ userId }: { readonly userId: string }) {
         }),
         [lastFigures, values],
     );
-    const run = useMemo(() => ({ isRunning, last }), [isRunning, last]);
+    const hasFailed = engine.failure !== null;
+    const run = useMemo(
+        () => ({ hasFailed, isRunning, last }),
+        [hasFailed, isRunning, last],
+    );
     const accountsTable = useMemo(
         () => <AccountsSection values={shownValues} />,
         [shownValues],

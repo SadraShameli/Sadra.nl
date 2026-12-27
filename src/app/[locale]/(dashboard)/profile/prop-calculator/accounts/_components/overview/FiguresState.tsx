@@ -11,11 +11,13 @@ import { useText } from '~/lib/i18n/useText';
 const SECONDS_PER_MINUTE = 60;
 
 export interface FiguresRunState {
+    readonly hasFailed: boolean;
     readonly isRunning: boolean;
     readonly last: null | Pick<LastFigures<unknown>, 'savedAt' | 'seconds'>;
 }
 
 const FiguresRunContext = createContext<FiguresRunState>({
+    hasFailed: false,
     isRunning: false,
     last: null,
 });
@@ -30,10 +32,11 @@ export function FiguresRunProvider({
     const { t } = useText('propOverview');
     const [hasRun, setHasRun] = useState(state.isRunning);
     if (state.isRunning && !hasRun) setHasRun(true);
+    const isReady = hasRun && !state.isRunning && !state.hasFailed;
     return (
         <FiguresRunContext value={state}>
             <p className="sr-only" role="status">
-                {hasRun && !state.isRunning && t('figures.ready')}
+                {isReady && t('figures.ready')}
             </p>
             {children}
         </FiguresRunContext>
@@ -42,7 +45,7 @@ export function FiguresRunProvider({
 
 export function FiguresState() {
     const isPending = useIsPagePending();
-    const { isRunning, last } = use(FiguresRunContext);
+    const { hasFailed, isRunning, last } = use(FiguresRunContext);
     const { format, t } = useText('propOverview');
     const isBusy = isPending || isRunning;
     const updating =
@@ -74,7 +77,9 @@ export function FiguresState() {
                     </span>
                 </span>
             ) : (
-                <span>{t(isBusy ? 'figures.first' : 'figures.ready')}</span>
+                (isBusy || !hasFailed) && (
+                    <span>{t(isBusy ? 'figures.first' : 'figures.ready')}</span>
+                )
             )}
         </span>
     );
