@@ -228,7 +228,7 @@ function fundedColumn(
                 </span>
             );
         },
-        ...(header !== undefined && { header }),
+        header: header ?? '',
         id: fundedColumnId(column),
         meta: isPolicy
             ? { isRowHeader: true }

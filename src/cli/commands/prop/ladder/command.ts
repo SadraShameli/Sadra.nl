@@ -478,7 +478,7 @@ export default command;
 function assertSupportedLadderFlags(
     arguments_: LadderArguments,
 ): asserts arguments_ is LadderArguments &
-    Partial<Record<UnsupportedLadderFlag, undefined>> {
+    Partial<Record<UnsupportedLadderFlag, never>> {
     for (const flag of UNSUPPORTED_LADDER_FLAG_NAMES) {
         if (arguments_[flag] !== undefined) {
             throw new TypeError(unsupportedLadderFlagReason(flag));

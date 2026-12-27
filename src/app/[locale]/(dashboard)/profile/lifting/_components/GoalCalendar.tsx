@@ -140,7 +140,7 @@ export function GoalCalendar({
                     labels={{ labelDayButton: labelDay }}
                     mode="single"
                     modifiers={markers}
-                    month={shownMonth}
+                    {...(shownMonth && { month: shownMonth })}
                     onMonthChange={setMonth}
                     selected={undefined}
                     weekStartsOn={weekStartsOn}

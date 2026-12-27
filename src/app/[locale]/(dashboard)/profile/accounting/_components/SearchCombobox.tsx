@@ -93,7 +93,7 @@ export function SearchCombobox<TOption extends SearchComboboxOption>({
                 align="start"
                 className="w-(--radix-popover-trigger-width) min-w-72 p-0"
             >
-                <Command defaultValue={chosen?.label}>
+                <Command {...(chosen && { defaultValue: chosen.label })}>
                     <CommandInput placeholder={searchText} />
                     <CommandList>
                         <CommandEmpty>{emptyText}</CommandEmpty>

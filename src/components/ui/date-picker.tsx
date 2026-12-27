@@ -317,9 +317,10 @@ function RangeCalendar({
                     ...(minDate === undefined ? [] : [{ before: minDate }]),
                     ...(lastDay === undefined ? [] : [{ after: lastDay }]),
                 ]}
-                endMonth={
-                    isPast || calendarStart !== undefined ? lastDay : undefined
-                }
+                {...(lastDay !== undefined &&
+                    (isPast || calendarStart !== undefined) && {
+                        endMonth: lastDay,
+                    })}
                 key={String(isWide)}
                 mode="range"
                 numberOfMonths={isWide ? 2 : 1}

@@ -1,7 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
-import { ui } from '~/cli/base/ui';
 import { accountingRulesSeed } from '~/server/db/seeds/accounting/rules';
 
 import {
@@ -18,9 +17,13 @@ import {
 } from '~tests/unit/server/fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
-vi.mock('~/cli/base/ui', () => ({ ui: { heading: vi.fn(), note: vi.fn() } }));
+vi.mock('~/cli/base/ui', () => ({ ui: printed }));
 
 const current = vi.hoisted(() => ({ database: {} }));
+const printed = vi.hoisted(() => ({
+    heading: vi.fn<(line: string) => void>(),
+    note: vi.fn<(line: string) => void>(),
+}));
 
 vi.mock('~/server/db', async () => {
     const { databaseSchema } = await import('~/server/db/databaseSchema');
@@ -84,6 +87,7 @@ async function seeded({
             case RULES: {
                 return [...rules];
             }
+            case null:
             default: {
                 return [];
             }
@@ -130,10 +134,7 @@ function rememberedKeys(queries: readonly IssuedQuery[]): string[] {
 }
 
 function told(): string {
-    return vi
-        .mocked(ui.note)
-        .mock.calls.map(([line]) => line)
-        .join('\n');
+    return printed.note.mock.calls.map(([line]) => line).join('\n');
 }
 
 async function allKeys(): Promise<string[]> {
@@ -160,7 +161,7 @@ describe('the seed of the booking rules', () => {
                 'USD',
             ]);
             expect(rememberedKeys(queries)).toHaveLength(matches.length + 2);
-            expect(ui.heading).not.toHaveBeenCalled();
+            expect(printed.heading).not.toHaveBeenCalled();
         },
     );
 

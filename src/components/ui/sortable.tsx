@@ -127,6 +127,10 @@ function Sortable<T>(props: SortableProps<T>) {
         value,
         ...sortableProps
     } = props;
+    const contextProps: Omit<
+        DndContextProps,
+        'collisionDetection' | 'modifiers' | 'sensors'
+    > = sortableProps;
 
     const id = React.useId();
     const [activeId, setActiveId] = React.useState<null | UniqueIdentifier>(
@@ -313,7 +317,7 @@ function Sortable<T>(props: SortableProps<T>) {
                 }
                 modifiers={modifiers ?? config.modifiers}
                 sensors={sensors}
-                {...sortableProps}
+                {...contextProps}
                 accessibility={{
                     announcements,
                     screenReaderInstructions,
@@ -368,13 +372,15 @@ function SortableContent(props: SortableContentProps) {
 
     const context = useSortableContext(CONTENT_NAME);
 
+    const strategy = strategyProp ?? context.strategy;
+
     const ContentPrimitive = asChild ? Slot : 'div';
 
     return (
         <SortableContentContext.Provider value={true}>
             <SortableContext
                 items={context.items}
-                strategy={strategyProp ?? context.strategy}
+                {...(strategy && { strategy })}
             >
                 {withoutSlot ? (
                     children
@@ -446,7 +452,7 @@ function SortableItem(props: SortableItemProps) {
         transition,
     } = useSortable({
         attributes: { roleDescription: t('roleDescription') },
-        disabled,
+        ...(disabled !== undefined && { disabled }),
         id: value,
     });
 
@@ -610,7 +616,7 @@ function SortableOverlay(props: SortableOverlayProps) {
         <DragOverlay
             className={cn(!context.flatCursor && 'cursor-grabbing')}
             dropAnimation={dropAnimation}
-            modifiers={context.modifiers}
+            {...(context.modifiers && { modifiers: context.modifiers })}
             {...overlayProps}
         >
             <SortableOverlayContext.Provider value={true}>

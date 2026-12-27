@@ -1,4 +1,4 @@
-import { act, useState } from 'react';
+import { act, useEffect, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -37,7 +37,9 @@ function Harness({
     tradesPerDayRef,
 }: HarnessProperties) {
     const [tradesPerDay, setTradesPerDay] = useState(INITIAL_TRADES_PER_DAY);
-    tradesPerDayRef.current = setTradesPerDay;
+    useEffect(() => {
+        tradesPerDayRef.current = setTradesPerDay;
+    }, [tradesPerDayRef]);
     return (
         <TradingInputs
             {...tradingInputsProperties({

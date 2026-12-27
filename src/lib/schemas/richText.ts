@@ -50,7 +50,7 @@ const richTextMarkSchema = z.discriminatedUnion('type', [
 const richTextMarksSchema = z
     .array(richTextMarkSchema)
     .max(Object.values(RichTextMarkType).length)
-    .optional();
+    .exactOptional();
 
 const richTextInlineSchema = z.discriminatedUnion('type', [
     z.object({
@@ -65,7 +65,7 @@ const richTextInlineSchema = z.discriminatedUnion('type', [
 ]);
 
 const richTextParagraphSchema = z.object({
-    content: z.array(richTextInlineSchema).optional(),
+    content: z.array(richTextInlineSchema).exactOptional(),
     type: z.literal(RichTextNodeType.Paragraph),
 });
 
@@ -87,7 +87,7 @@ const richTextBulletListSchema = z.object({
 });
 
 const richTextOrderedListSchema = z.object({
-    attrs: z.object({ start: z.number().int().min(0) }).optional(),
+    attrs: z.object({ start: z.number().int().min(0) }).exactOptional(),
     content: richTextListItemsSchema,
     type: z.literal(RichTextNodeType.OrderedList),
 });

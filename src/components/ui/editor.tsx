@@ -384,7 +384,7 @@ function Editor<TFormat extends EditorFormat>({
     const editor = useEditor(
         {
             autofocus: autoFocus,
-            content: initialValue,
+            ...(initialValue !== undefined && { content: initialValue }),
             contentType: format,
             editable: isEditable,
             editorProps: {

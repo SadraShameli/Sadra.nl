@@ -67,7 +67,7 @@ export abstract class AccountingApiClientBase {
         );
         try {
             const response = await fetch(url, {
-                body: json === undefined ? undefined : JSON.stringify(json),
+                ...(json !== undefined && { body: JSON.stringify(json) }),
                 cache: 'no-store',
                 headers,
                 method,

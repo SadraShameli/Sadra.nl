@@ -39,7 +39,9 @@ export function ChartTooltip<Row>(properties: ChartTooltipProperties<Row>) {
     const above = useTooltipAbove();
     return (
         <Tooltip
-            axisId={properties.axisId}
+            {...(properties.axisId !== undefined && {
+                axisId: properties.axisId,
+            })}
             content={(tooltip: TooltipContentProps) => (
                 <SeriesTooltip
                     {...properties}
@@ -48,7 +50,7 @@ export function ChartTooltip<Row>(properties: ChartTooltipProperties<Row>) {
                 />
             )}
             isAnimationActive={false}
-            position={above?.position}
+            {...(above && { position: above.position })}
             wrapperStyle={{ zIndex: BELOW_TOP_BAR }}
         />
     );

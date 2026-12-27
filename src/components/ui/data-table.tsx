@@ -241,7 +241,7 @@ export function DataTable<TData extends RowData>({
         enableSortingRemoval: false,
         features: dataTableFeatures,
         getColumnCanGlobalFilter: () => true,
-        getRowCanExpand,
+        ...(getRowCanExpand && { getRowCanExpand }),
         getRowId: rowId ? (row) => rowId(row) : (_row, index) => String(index),
         globalFilterFn: (row, columnId, query: string) =>
             isFoundBySearch(row.getValue(columnId), query, format.date),

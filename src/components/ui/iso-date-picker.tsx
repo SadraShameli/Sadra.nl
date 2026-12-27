@@ -114,7 +114,7 @@ export function IsoDatePicker({
             </PopoverAnchor>
             <PopoverContent align="start" className={CALENDAR_POPOVER_CLASS}>
                 <Calendar
-                    defaultMonth={selected}
+                    {...(selected && { defaultMonth: selected })}
                     disabled={[
                         ...(minDate === undefined ? [] : [{ before: minDate }]),
                         ...(maxDate === undefined ? [] : [{ after: maxDate }]),
