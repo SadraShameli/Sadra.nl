@@ -13,8 +13,8 @@ const ENDED = { data: null, error: null };
 const UNREACHABLE = { data: null, error: { status: 503 } };
 const SLOW_MS = 150;
 
-function PublicPage() {
-    useSessionCheck({ refreshAt: null, userId: null });
+function PublicPage({ userId }: { readonly userId: null | string }) {
+    useSessionCheck({ refreshAt: null, userId });
     return null;
 }
 
@@ -106,7 +106,7 @@ describe('the session check of a private page', () => {
     });
 
     it('lets a visitor of a public page keep what they typed', async () => {
-        act(() => root.render(<PublicPage />));
+        act(() => root.render(<PublicPage userId={null} />));
         const ask = vi.fn();
         window.addEventListener('beforeunload', ask, { once: true });
         answerAfter(OWN, SLOW_MS);
@@ -118,15 +118,22 @@ describe('the session check of a private page', () => {
         expect(ask).toHaveBeenCalledOnce();
     });
 
-    it('still leaves when the answer comes after the page was left', async () => {
-        answerAfter(ENDED, SLOW_MS);
-        window.dispatchEvent(new PopStateEvent('popstate'));
-        await pass(0);
-        act(() => root.unmount());
-        await pass(SLOW_MS);
-        expect(reload).toHaveBeenCalledOnce();
-        root = createRoot(document.createElement('div'));
-    });
+    it.each([
+        ['leaves', 1, <PublicPage key="public" userId="user-1" />],
+        ['stays', 0, <PrivatePage key="private" />],
+    ])(
+        '%s when the answer comes after the page was left',
+        async (_name, reloads, page) => {
+            act(() => root.render(page));
+            answerAfter(ENDED, SLOW_MS);
+            window.dispatchEvent(new PopStateEvent('popstate'));
+            await pass(0);
+            act(() => root.render(null));
+            await pass(SLOW_MS);
+            expect(reload).toHaveBeenCalledTimes(reloads);
+            expect(isCovered()).toBe(false);
+        },
+    );
 
     it('shows the page again when the server cannot be reached', async () => {
         answerAfter(UNREACHABLE, SLOW_MS);

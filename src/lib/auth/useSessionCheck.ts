@@ -34,6 +34,7 @@ export function useSessionCheck(
             const givingUp = window.setTimeout(release, GIVE_UP_AFTER_MS);
             const currentUserId = await readUserId();
             window.clearTimeout(givingUp);
+            if (signal.aborted && isPrivate) return;
             if (currentUserId === undefined || currentUserId === userId) {
                 release();
                 return;
