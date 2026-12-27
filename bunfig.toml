@@ -8,9 +8,6 @@ ignorePatterns = [
     "src/lib/theme/bundled.json",
     ".claude/worktrees/",
     "next-env.d.ts",
-    "package-lock.json",
-    "yarn.lock",
-    "pnpm-lock.yaml",
 ]
 printWidth = 80
 singleQuote = true
@@ -1314,7 +1311,6 @@ rules = {
 [[lint.overrides]]
 files = [
     "src/app/[[]locale]/(app)/_components/home/**/*.tsx",
-    "src/app/(app)/_components/Portfolio/**/*.tsx",
 ]
 rules = {
     "bun:test/no-disabled-tests" = "off",
