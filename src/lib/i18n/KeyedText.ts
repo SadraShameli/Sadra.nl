@@ -48,7 +48,7 @@ export class KeyedTextCodec<Value> {
         const length = jsonLength(encoded);
         const payload = parsedJson(encoded.slice(0, length));
         if (!Array.isArray(payload) || payload.length !== 2) return null;
-        const [key, written]: unknown[] = payload;
+        const [key, written] = payload as readonly unknown[];
         const values = this.readValues(written);
         if (typeof key !== 'string' || values === null) return null;
         return {

@@ -16,7 +16,16 @@ export function AccountMenu({ signedIn }: { readonly signedIn: boolean }) {
     const id = useId();
     const place = useRef<HTMLSpanElement>(null);
     const isLeftBehind = useRef(false);
-    const { content, menu, trigger } = useHoverMenu();
+    const {
+        content,
+        menu,
+        trigger: {
+            onPointerDown: pressHover,
+            onPointerEnter,
+            onPointerLeave,
+            ref: button,
+        },
+    } = useHoverMenu();
     const {
         loadPart,
         needPart,
@@ -31,7 +40,7 @@ export function AccountMenu({ signedIn }: { readonly signedIn: boolean }) {
     };
 
     const onPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
-        trigger.onPointerDown?.(event);
+        pressHover?.(event);
         if (event.defaultPrevented || event.button !== 0 || event.ctrlKey)
             return;
         if (!isShown) event.preventDefault();
@@ -66,10 +75,10 @@ export function AccountMenu({ signedIn }: { readonly signedIn: boolean }) {
                 onPointerDown={onPointerDown}
                 onPointerEnter={(event) => {
                     loadPart();
-                    trigger.onPointerEnter?.(event);
+                    onPointerEnter?.(event);
                 }}
-                onPointerLeave={trigger.onPointerLeave}
-                ref={trigger.ref}
+                onPointerLeave={onPointerLeave}
+                ref={button}
                 size="icon-tap"
                 type="button"
                 variant="capsule"

@@ -24,11 +24,11 @@ export function useIsNearViewport(
     useEffect(() => {
         const element = container.current;
         if (!element || !isWaiting || ready) return;
+        const reveal = () => setReady(true);
         if (typeof IntersectionObserver === 'undefined') {
-            setReady(true);
+            queueMicrotask(reveal);
             return;
         }
-        const reveal = () => setReady(true);
         const keyboard = (event: KeyboardEvent) => {
             if (
                 event.key === 'Tab' ||

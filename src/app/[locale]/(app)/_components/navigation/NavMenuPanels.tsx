@@ -6,7 +6,7 @@ import { AccordionContent } from '~/components/ui/accordion';
 import { cn } from '~/lib/utilities';
 
 import type { NavMenuId } from './navMenus';
-import type { NavMenu } from './siteNavigation';
+import type { NavEntry, NavMenu } from './siteNavigation';
 
 import { NavMenuEntry } from './NavMenuEntry';
 import { NavMenuLinkRow } from './NavMenuLinkRow';
@@ -44,7 +44,7 @@ export function PhoneMenuPanel({ extra, menu }: NavMenuPanelProperties) {
             {menu.entries.map((entry) => (
                 <NavMenuEntry entry={entry} key={entry.id} />
             ))}
-            <NavEntryView value={NavMenuEntry}>{extra}</NavEntryView>
+            <NavEntryView value={entryOf}>{extra}</NavEntryView>
         </AccordionContent>
     );
 }
@@ -58,11 +58,15 @@ function PagesPanel({ extra, menu }: NavMenuPanelProperties) {
                     {menu.entries.map((entry) => (
                         <NavMenuEntry entry={entry} key={entry.id} />
                     ))}
-                    <NavEntryView value={NavMenuEntry}>
+                    <NavEntryView value={entryOf}>
                         {extra}
                     </NavEntryView>
                 </ul>
             </div>
         </NavSelectionContext>
     );
+}
+
+function entryOf(entry: NavEntry) {
+    return <NavMenuEntry entry={entry} />;
 }

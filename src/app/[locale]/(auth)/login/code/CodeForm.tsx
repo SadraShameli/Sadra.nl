@@ -2,7 +2,13 @@
 
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
 import { useTranslations } from 'next-intl';
-import { useEffect, useId, useRef, useState } from 'react';
+import {
+    type BaseSyntheticEvent,
+    useEffect,
+    useId,
+    useRef,
+    useState,
+} from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 
 import type { EmailCodeInput } from '~/lib/schemas/auth';
@@ -99,7 +105,8 @@ export function CodeForm() {
             return failure;
         });
     };
-    const submit = form.handleSubmit(check, () => attempt.refuse(null));
+    const submit = (event?: BaseSyntheticEvent) =>
+        form.handleSubmit(check, () => attempt.refuse(null))(event);
     const isBusy = attempt.isPending || isOpen;
     return (
         <AuthCard
@@ -129,7 +136,7 @@ export function CodeForm() {
                 className="app-auth__form"
                 method="post"
                 noValidate
-                onSubmit={submit}
+                onSubmit={(event) => void submit(event)}
             >
                 <Controller
                     control={form.control}

@@ -48,6 +48,7 @@ interface NavigationBlockerState {
     readonly isBlocked: boolean;
     readonly isLeavingSite: RefObject<boolean>;
     readonly setIsBlocked: (isBlocked: boolean) => void;
+    readonly stayOnSite: () => void;
 }
 
 export class NavigationBlockerMissingError extends Error {
@@ -97,7 +98,15 @@ export function NavigationBlockerProvider({
     const isLeavingSite = useRef(false);
     return (
         <NavigationBlockerContext
-            value={{ askToLeave, isBlocked, isLeavingSite, setIsBlocked }}
+            value={{
+                askToLeave,
+                isBlocked,
+                isLeavingSite,
+                setIsBlocked,
+                stayOnSite: () => {
+                    isLeavingSite.current = false;
+                },
+            }}
         >
             {children}
             {hasBeenBlocked ? (
@@ -124,15 +133,13 @@ export function useAskBeforeLeavingSite(): {
     readonly ask: (run: () => void) => void;
     readonly stay: () => void;
 } {
-    const { askToLeave, isBlocked, isLeavingSite } = useNavigationBlocker();
+    const { askToLeave, isBlocked, stayOnSite } = useNavigationBlocker();
     return {
         ask: (run) => {
             if (isBlocked) askToLeave({ isLeavingSite: true, run });
             else run();
         },
-        stay: () => {
-            isLeavingSite.current = false;
-        },
+        stay: stayOnSite,
     };
 }
 

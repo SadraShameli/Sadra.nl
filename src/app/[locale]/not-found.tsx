@@ -1,3 +1,4 @@
+import { PageTitle } from '~/components/PageTitle';
 import { Button } from '~/components/ui/button';
 import { Link } from '~/lib/i18n/navigation';
 import { serverText } from '~/lib/i18n/serverText';
@@ -10,9 +11,9 @@ export default async function UnknownAddress() {
     const actions = await serverText('common.actions');
     return (
         <main className="flex flex-1 flex-col items-center justify-center gap-6 px-4 text-center">
-            <h1 className="m-0 type-display-page text-ink">
+            <PageTitle className="m-0 type-display-page text-ink">
                 {t('heading.before')} <em>{t('heading.emphasis')}</em>
-            </h1>
+            </PageTitle>
             <p className="m-0 text-ink-soft">{t('lead')}</p>
             <Button asChild>
                 <Link href={routes.home}>{actions.t('backToHome')}</Link>
