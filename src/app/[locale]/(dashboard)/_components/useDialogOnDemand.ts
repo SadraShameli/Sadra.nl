@@ -5,6 +5,7 @@ import { type ComponentType, useCallback, useState } from 'react';
 import { toast } from 'sonner';
 
 import { SectionErrorScope } from '~/components/SectionError';
+import { reportError } from '~/lib/observability/browserReports';
 
 export function useDialogOnDemand<Properties>(
     load: () => Promise<ComponentType<Properties>>,
@@ -18,7 +19,8 @@ export function useDialogOnDemand<Properties>(
             const loaded = await load();
             setDialog(() => loaded);
             return true;
-        } catch {
+        } catch (error) {
+            reportError(error);
             toast.error(t('sectionLead', { scope: SectionErrorScope.Panel }));
             return false;
         }
