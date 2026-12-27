@@ -1,9 +1,8 @@
-import type { ReactNode } from 'react';
+import { act, type ReactNode, useState } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
-import { act } from 'react';
-import { createRoot } from 'react-dom/client';
-import { afterEach, beforeEach, expect, it, onTestFinished, vi } from 'vitest';
-
+import { NumberStepper } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/NumberStepper';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -14,6 +13,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
 import { keepPresses, PRESSES_READY } from '~/lib/site/keepPresses';
 
 const pressed = vi.fn<(id: string) => void>();
+let root: null | Root = null;
 
 function press(selector: string): MouseEvent {
     const event = new MouseEvent('click', { bubbles: true, cancelable: true });
@@ -35,6 +35,9 @@ beforeEach(() => {
 
 afterEach(() => {
     becomeReady();
+    act(() => root?.unmount());
+    root = null;
+    vi.unstubAllGlobals();
     document.body.replaceChildren();
 });
 
@@ -85,16 +88,12 @@ async function pressEarly(page: ReactNode, selector: string): Promise<void> {
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
     const container = document.createElement('div');
     document.body.append(container);
-    const root = createRoot(container);
-    act(() => root.render(page));
+    root = createRoot(container);
+    act(() => root?.render(page));
     press(selector);
     await act(async () => {
         becomeReady();
         await new Promise((resolve) => setTimeout(resolve, 0));
-    });
-    onTestFinished(() => {
-        act(() => root.unmount());
-        vi.unstubAllGlobals();
     });
 }
 
@@ -137,4 +136,22 @@ it('changes the tab', async () => {
     expect(
         document.querySelector('[role="tabpanel"]:not([hidden])')?.textContent,
     ).toBe('Two');
+});
+
+function ExampleStepper() {
+    const [value, setValue] = useState('10');
+    return (
+        <NumberStepper
+            id="weight"
+            label="Weight"
+            onChange={setValue}
+            step={2.5}
+            value={value}
+        />
+    );
+}
+
+it('steps a number once', async () => {
+    await pressEarly(<ExampleStepper />, '[aria-label="Increase Weight"]');
+    expect(document.querySelector('input')?.value).toBe('12.5');
 });

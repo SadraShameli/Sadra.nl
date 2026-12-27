@@ -44,7 +44,7 @@ export function keepPresses(readyEvent: string): void {
         kept.dispatchEvent(new PointerEvent('pointerup', pointer));
         kept.dispatchEvent(new MouseEvent('mouseup', press));
         window.addEventListener('submit', stayOnPage);
-        kept.click();
+        kept.dispatchEvent(new MouseEvent('click', { ...press, detail: 1 }));
         window.removeEventListener('submit', stayOnPage);
     };
     const giveUp = ({ target }: Event): void => {
