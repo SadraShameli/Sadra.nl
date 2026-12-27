@@ -1,6 +1,6 @@
 'use client';
 
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import type { Plan, RungSizing } from '~/lib/prop-calculator';
 
@@ -121,12 +121,11 @@ export function useLabSimulation(arguments_: Arguments): {
     const [localCache] = useState(() => new ComputationCache());
     const cache = sharedCache ?? localCache;
     const debouncedKey = useDebouncedValue(key, DEBOUNCE_MS);
-    const keyReference = useRef(key);
-    keyReference.current = key;
-    const runReference = useRef(run);
-    runReference.current = run;
-    const acceptedReference = useRef(sizing.accepted);
-    acceptedReference.current = sizing.accepted;
+    const readInputs = useEffectEvent(() => ({
+        accepted: sizing.accepted,
+        key,
+        run,
+    }));
     const [initialState] = useState(() =>
         initialFor(ComputationId.StrategyLab, key, cache),
     );
@@ -160,9 +159,8 @@ export function useLabSimulation(arguments_: Arguments): {
         setPending(true);
         setError(null);
         if (isHeld) return;
-        const computedKey = keyReference.current;
-        const labRun = runReference.current;
-        const queue = [...acceptedReference.current];
+        const { accepted, key: computedKey, run: labRun } = readInputs();
+        const queue = [...accepted];
         const collected = new Map<string, LabResult>();
         let inFlight: null | { requestId: number; scenarioId: string } = null;
 

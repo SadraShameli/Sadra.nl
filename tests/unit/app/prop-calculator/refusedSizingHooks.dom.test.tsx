@@ -289,6 +289,16 @@ describe('the web never runs a simulation the engine refuses (PT-11f)', () => {
             expect(latest?.result).toEqual(cells(0.6));
         });
 
+        it('shows no result from before a refusal while it computes after it', async () => {
+            const pending = Promise.withResolvers<Cell[]>();
+            await render('a', () => cells(0.5));
+            await render('b', () => cells(0.6), 'refused');
+            await render('c', () => pending.promise, null);
+            expect(latest?.pending).toBe(true);
+            expect(latest?.error).toBeNull();
+            expect(latest?.result).toBe(INITIAL);
+        });
+
         it('settles again when the inputs return from a refusal to the ones last computed', async () => {
             const compute = vi.fn(() => cells(0.5));
             await render('a', compute, null);

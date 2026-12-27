@@ -1,6 +1,13 @@
 'use client';
 
-import { useCallback, useContext, useEffect, useRef, useState } from 'react';
+import {
+    useCallback,
+    useContext,
+    useEffect,
+    useRef,
+    useState,
+    useSyncExternalStore,
+} from 'react';
 
 import type {
     ComputationId,
@@ -9,6 +16,7 @@ import type {
 
 import { ComputationCache } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/computationCache';
 import { useIsComputationHeld } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationHold';
+import { subscribeNever } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/subscribeNever';
 import {
     ComputationCacheContext,
     useDebouncedValue,
@@ -76,22 +84,19 @@ export function useCachedWorkerTask<
                   ),
         [createWorker, progressCoalescing],
     );
-    const task = useWorkerTask<TRequest, TProgress, ComputationResultMap[Id]>(
-        createCoalescedWorker,
-    );
-    const runReference = useRef(task.run);
-    runReference.current = task.run;
+    const { run, state } = useWorkerTask<
+        TRequest,
+        TProgress,
+        ComputationResultMap[Id]
+    >(createCoalescedWorker);
     const startedKeyReference = useRef<null | string>(null);
-    const runKeyReference = useRef<null | { key: string; runId: number }>(null);
+    const [stateKey, setStateKey] = useState<null | string>(null);
     const [retryTick, setRetryTick] = useState(0);
     const key = job?.key ?? null;
     const debouncedKey = useDebouncedValue(key, debounceMs);
-    const isFirstStart = startedKeyReference.current === null;
-    const startJob =
-        debounceMs === NO_DEBOUNCE_MS || isFirstStart || debouncedKey === key
-            ? job
-            : null;
-    const cached = key === null ? undefined : cache.get(id, key);
+    const isSettled = debounceMs === NO_DEBOUNCE_MS || debouncedKey === key;
+    const readCached = () => (key === null ? undefined : cache.get(id, key));
+    const cached = useSyncExternalStore(subscribeNever, readCached, readCached);
 
     const retry = useCallback(() => {
         startedKeyReference.current = null;
@@ -106,39 +111,25 @@ export function useCachedWorkerTask<
     );
 
     useEffect(() => {
+        const isFirstStart = startedKeyReference.current === null;
         if (
             isHeld ||
-            startJob === null ||
-            startedKeyReference.current === startJob.key ||
-            cache.get(id, startJob.key) !== undefined
+            job === null ||
+            !(isSettled || isFirstStart) ||
+            startedKeyReference.current === job.key ||
+            cache.get(id, job.key) !== undefined
         ) {
             return;
         }
-        startedKeyReference.current = startJob.key;
-        runReference.current(startJob.request);
-    }, [cache, id, isHeld, retryTick, startJob]);
+        startedKeyReference.current = job.key;
+        setStateKey(job.key);
+        run(job.request);
+    }, [cache, id, isHeld, isSettled, job, retryTick, run]);
 
-    useEffect(() => {
-        if (
-            startedKeyReference.current !== null &&
-            task.state.phase === WorkerTaskPhase.Running &&
-            runKeyReference.current?.runId !== task.state.runId
-        ) {
-            runKeyReference.current = {
-                key: startedKeyReference.current,
-                runId: task.state.runId,
-            };
-        }
-    }, [task.state]);
-
-    const isStateForKey =
-        task.state.phase !== WorkerTaskPhase.Idle &&
-        key !== null &&
-        runKeyReference.current?.runId === task.state.runId &&
-        runKeyReference.current.key === key;
+    const isStateForKey = key !== null && stateKey === key;
     const finishedResult =
-        isStateForKey && task.state.phase === WorkerTaskPhase.Done
-            ? task.state.result
+        isStateForKey && state.phase === WorkerTaskPhase.Done
+            ? state.result
             : undefined;
 
     useEffect(() => {
@@ -149,7 +140,7 @@ export function useCachedWorkerTask<
 
     return {
         retry,
-        state: stateFor(task.state, key, cached, isStateForKey),
+        state: stateFor(state, key, cached, isStateForKey),
     };
 }
 

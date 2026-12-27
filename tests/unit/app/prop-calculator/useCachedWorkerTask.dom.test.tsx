@@ -223,6 +223,24 @@ describe('useCachedWorkerTask', () => {
         });
     });
 
+    it('shows a result another reader cached while this one waited for the debounce', () => {
+        render(job('a'), DEBOUNCE_MS);
+        finish(result('a'));
+        render(job('b'), DEBOUNCE_MS);
+        expect(phase()).toBe(WorkerTaskPhase.Running);
+
+        cache.set(ComputationId.PayoutSweep, 'key-b', result('elsewhere'));
+        act(() => {
+            vi.advanceTimersByTime(DEBOUNCE_MS);
+        });
+
+        expect(fakeWorker.runSpy).toHaveBeenCalledTimes(1);
+        expect(latest.current?.state).toMatchObject({
+            phase: WorkerTaskPhase.Done,
+            result: result('elsewhere'),
+        });
+    });
+
     it('never caches the previous run result under the new key and shows the new key as running', () => {
         render(job('a'));
         render(job('b'));
