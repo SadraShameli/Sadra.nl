@@ -71,7 +71,7 @@ Install the Playwright browser with `bunx playwright install chromium` before th
 
 The site and its PostgreSQL database run as one Compose service in Dokploy, defined in [docker-compose.production.yml](docker-compose.production.yml). Every push to `release`, so every merged pull request, makes GitHub call the Dokploy webhook of that service. Dokploy builds the image, `migrate` applies the pending migrations, and only then the new site takes the place of the old one. The build needs no database. When the build or a migration fails, the old site keeps running; the deployment log in Dokploy says why.
 
-Until the new site starts, the old one works on the new tables. So a migration only adds: what is no longer used goes in a later release. A migration that builds an index on a large table or changes its columns holds up the running site until it is done, and a change to the `database` service restarts PostgreSQL under it. A new site that builds but does not start leaves the site offline, because the old container is gone by then; the next release repairs it.
+Until the new site starts, the old one works on the new tables. So a migration only adds: what is no longer used goes in a later release. A migration that builds an index on a large table or changes its columns holds up the running site until it is done. A new site that builds but does not start leaves the site offline, because the old container is gone by then; the next release repairs it.
 
 The site logs in to PostgreSQL as `site`, a role that reads and writes rows and nothing else. `migrate` works as the owner `sadra`. It makes the role, sets its password and grants it every table, at every deploy. A restored dump has no such rights, so deploy after each restore.
 
@@ -81,7 +81,7 @@ To set it up on another server:
 
 1. Point the A record of the host name at the server, and its `www` name too. Add no AAAA record: Docker often hides the address of IPv6 visitors, and the request limits then count them all as one visitor.
 2. In Dokploy, create a **Compose** service of type **Docker Compose**, connect this repository and set **Compose Path** to `./docker-compose.dokploy.yml`. Leave the **Domains** tab empty, because the production file holds the routes, and leave **Isolated Deployments** off. Traefik also packs the pages, in Brotli with gzip for old browsers; the labels are meant for Traefik 3.8.3, so look at the version of an older server first.
-3. On the server, make the network that the site shares with Traefik alone, and the volume of the database. `<app>` is the application name Dokploy shows. Nothing Dokploy does with the service removes this volume; only **Clean unused volumes** does, while no container uses it.
+3. On the server, make the network that the site shares with Traefik alone, and the volume of the database. `<app>` is the application name Dokploy shows. Nothing Dokploy does with the service removes this volume. Its **Clean unused volumes** does: it runs `docker volume prune --all`, which deletes every volume without a container, so never use it while the database is away.
 
     ```sh
     docker network create --attachable <app>
@@ -92,8 +92,10 @@ To set it up on another server:
 4. Set the command under **Advanced**. Dokploy keeps it in its own database, and puts `docker` in front of it:
 
     ```
-    compose -p <app> -f docker-compose.dokploy.yml build && docker compose -p <app> -f docker-compose.dokploy.yml run --rm migrate && docker compose -p <app> -f docker-compose.dokploy.yml up -d --wait --wait-timeout 600 --remove-orphans
+    compose -p <app> -f docker-compose.dokploy.yml build migrate && docker compose -p <app> -f docker-compose.dokploy.yml run --rm migrate && docker compose -p <app> -f docker-compose.dokploy.yml up -d --wait --wait-timeout 600 --remove-orphans
     ```
+
+    `migrate` and the site share one image, so one build is enough. A release that changes the `database` service needs `run --rm --no-deps migrate` for that one deploy: otherwise Compose replaces PostgreSQL under the running site before the migration has proven itself.
 
 5. Fill in the **Environment** tab: `SITE_HOST` (the host name without `https://`), `POSTGRES_PASSWORD` and `SITE_DATABASE_PASSWORD` (each its own `openssl rand -hex 32`), `AUTH_SECRET`, `LETTERMINT_PROJECT_TOKEN` and `RESEND_API_KEY`. The sign-in providers, `EMAIL_FROM`, `LOG_LEVEL` and `SENTRY_DSN` are optional. With `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` the build uploads source maps, so error reports show the original code; the token is a build secret and stays out of the image. The login page is built with the sign-in providers, so deploy again after changing them. Set `TRAEFIK_ENABLE` to `false` until the DNS records point at the server: Let's Encrypt blocks a host name for an hour after five failed attempts at a certificate. `AUTH_SECRET` also encrypts the stored accounting credentials, so a new value makes them unreadable.
 6. Deploy once. `migrate` fails on the empty database, because the first tables predate the migrations. Restore a full dump, the `drizzle` schema included, and deploy again:
