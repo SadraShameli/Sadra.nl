@@ -4,7 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SectionError, SectionErrorScope } from '~/components/SectionError';
 
-const sentry = vi.hoisted(() => ({ captureException: vi.fn() }));
+import { lazyPartsLoaded } from '../../stubs/lazyParts';
+
+const sentry = vi.hoisted(() => ({ captureException: vi.fn(), init: vi.fn() }));
 
 vi.mock('@sentry/nextjs', () => sentry);
 
@@ -15,6 +17,7 @@ describe('SectionError', () => {
     let root: Root;
 
     beforeEach(() => {
+        vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', 'https://key@o1.example.test/1');
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         sentry.captureException.mockClear();
         container = document.createElement('div');
@@ -27,10 +30,14 @@ describe('SectionError', () => {
             root.unmount();
         });
         container.remove();
+        vi.unstubAllEnvs();
         vi.unstubAllGlobals();
     });
 
-    function render(scope: SectionErrorScope, retry = vi.fn<() => void>()) {
+    async function render(
+        scope: SectionErrorScope,
+        retry = vi.fn<() => void>(),
+    ) {
         act(() => {
             root.render(
                 <SectionError
@@ -41,6 +48,7 @@ describe('SectionError', () => {
                 />,
             );
         });
+        await lazyPartsLoaded();
     }
 
     function pressTryAgain() {
@@ -60,9 +68,9 @@ describe('SectionError', () => {
         { headings: 0, mains: 0, scope: SectionErrorScope.Panel },
     ])(
         'names the broken part, reports it and retries in the $scope scope',
-        ({ headings, mains, scope }) => {
+        async ({ headings, mains, scope }) => {
             const retry = vi.fn<() => void>();
-            render(scope, retry);
+            await render(scope, retry);
 
             expect(container.textContent).toContain(
                 'The resume could not load',
@@ -81,9 +89,9 @@ describe('SectionError', () => {
         },
     );
 
-    it('throws the switch on for a retry and lets it trip again', () => {
+    it('throws the switch on for a retry and lets it trip again', async () => {
+        await render(SectionErrorScope.Page);
         vi.useFakeTimers();
-        render(SectionErrorScope.Page);
         expect(isPowered()).toBe('false');
 
         pressTryAgain();

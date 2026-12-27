@@ -19,21 +19,12 @@ const sendMessage = vi.hoisted(() =>
 );
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
-vi.mock('~/trpc/react', () => ({
-    useTRPC: () => ({
-        contact: {
-            send: {
-                mutationOptions: (options: object) => ({
-                    ...options,
-                    mutationFn: sendMessage,
-                }),
-            },
-        },
+vi.mock('~/trpc/browserClient', () => ({
+    createBrowserClient: () => ({
+        contact: { send: { mutate: sendMessage } },
     }),
 }));
 
-const { QueryClient, QueryClientProvider } =
-    await import('@tanstack/react-query');
 const { default: ContactPage } =
     await import('~/app/[locale]/(app)/contact/page');
 const { NavigationBlockerProvider } =
@@ -97,10 +88,9 @@ async function sendValidMessage(): Promise<void> {
 }
 
 function Site({ children }: { readonly children: ReactNode }) {
-    const [client] = useState(() => new QueryClient());
     const [isAway, setIsAway] = useState(false);
     return (
-        <QueryClientProvider client={client}>
+        <>
             <button onClick={() => setIsAway(!isAway)} type="button">
                 Travel
             </button>
@@ -109,7 +99,7 @@ function Site({ children }: { readonly children: ReactNode }) {
                     {children}
                 </Activity>
             </NavigationBlockerProvider>
-        </QueryClientProvider>
+        </>
     );
 }
 

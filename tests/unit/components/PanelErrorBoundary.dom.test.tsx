@@ -4,7 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { PanelErrorBoundary } from '~/components/PanelErrorBoundary';
 
-const sentry = vi.hoisted(() => ({ captureException: vi.fn() }));
+import { lazyPartsLoaded } from '../../stubs/lazyParts';
+
+const sentry = vi.hoisted(() => ({ captureException: vi.fn(), init: vi.fn() }));
 
 vi.mock('@sentry/nextjs', () => sentry);
 
@@ -23,6 +25,7 @@ describe('PanelErrorBoundary', () => {
     let root: Root;
 
     beforeEach(() => {
+        vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', 'https://key@o1.example.test/1');
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         vi.spyOn(console, 'error').mockImplementation(doNothing);
         sentry.captureException.mockClear();
@@ -37,10 +40,11 @@ describe('PanelErrorBoundary', () => {
         });
         container.remove();
         vi.restoreAllMocks();
+        vi.unstubAllEnvs();
         vi.unstubAllGlobals();
     });
 
-    it('replaces only the failing panel with the section error and keeps its siblings', () => {
+    it('replaces only the failing panel with the section error and keeps its siblings', async () => {
         act(() => {
             root.render(
                 <>
@@ -53,6 +57,7 @@ describe('PanelErrorBoundary', () => {
                 </>,
             );
         });
+        await lazyPartsLoaded();
 
         expect(container.textContent).toContain('Charts could not load');
         expect(container.textContent).toContain('Total 1,234');

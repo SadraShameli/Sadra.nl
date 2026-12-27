@@ -1,0 +1,101 @@
+import { useTranslations } from 'next-intl';
+import { type ReactNode, type RefObject, useRef } from 'react';
+
+import {
+    Accordion,
+    AccordionItem,
+    AccordionTrigger,
+} from '~/components/ui/accordion';
+import {
+    Popover,
+    PopoverAnchor,
+    PopoverContent,
+} from '~/components/ui/popover';
+import { cn } from '~/lib/utilities';
+
+import type { NavMenuId } from './navMenus';
+
+import { PhoneMenuPanel } from './NavMenuPanels';
+import { NAV_MENU_SCROLL_CLASS } from './navMenuStyle';
+import { clickedLink, returnToSection } from './sectionClick';
+import { NAV_MENUS } from './siteNavigation';
+
+const PHONE_MENU_ROW_CLASS = 'px-4 py-3 text-base font-medium text-ink';
+
+export interface PhoneMenuProperties {
+    readonly bar: RefObject<HTMLElement | null>;
+    readonly extras: Readonly<Partial<Record<NavMenuId, ReactNode>>>;
+    readonly id: string;
+    readonly isOpen: boolean;
+    readonly onOpenChange: (isOpen: boolean) => void;
+    readonly toggle: RefObject<HTMLElement | null>;
+}
+
+export function PhoneMenu({
+    bar,
+    extras,
+    id,
+    isOpen,
+    onOpenChange,
+    toggle,
+}: PhoneMenuProperties) {
+    const t = useTranslations('navigation');
+    const isLeftBehind = useRef(false);
+    return (
+        <Popover onOpenChange={onOpenChange} open={isOpen}>
+            <PopoverAnchor virtualRef={bar} />
+            <PopoverContent
+                className={cn(
+                    'w-(--radix-popper-anchor-width) rounded-4xl border bg-ground p-2',
+                    NAV_MENU_SCROLL_CLASS,
+                )}
+                id={id}
+                onClick={(event) => {
+                    const link = clickedLink(event);
+                    if (link === null) return;
+                    returnToSection(link);
+                    onOpenChange(false);
+                }}
+                onCloseAutoFocus={(event) => {
+                    event.preventDefault();
+                    if (!isLeftBehind.current) toggle.current?.focus();
+                    isLeftBehind.current = false;
+                }}
+                onInteractOutside={(event) => {
+                    const { target } = event;
+                    if (
+                        target instanceof Node &&
+                        toggle.current?.contains(target)
+                    )
+                        event.preventDefault();
+                    else isLeftBehind.current = true;
+                }}
+                onOpenAutoFocus={(event) => event.preventDefault()}
+                sideOffset={12}
+            >
+                <Accordion collapsible type="single">
+                    {NAV_MENUS.map((item) => (
+                        <AccordionItem
+                            className="border-line"
+                            key={item.id}
+                            value={item.id}
+                        >
+                            <AccordionTrigger
+                                className={cn(
+                                    PHONE_MENU_ROW_CLASS,
+                                    'hover:no-underline',
+                                )}
+                            >
+                                {t(item.labelKey)}
+                            </AccordionTrigger>
+                            <PhoneMenuPanel
+                                extra={extras[item.id]}
+                                menu={item}
+                            />
+                        </AccordionItem>
+                    ))}
+                </Accordion>
+            </PopoverContent>
+        </Popover>
+    );
+}

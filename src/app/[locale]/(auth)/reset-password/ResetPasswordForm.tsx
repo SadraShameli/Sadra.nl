@@ -1,8 +1,9 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { useForm, useWatch } from 'react-hook-form';
+
+import type { ResetPasswordInput } from '~/lib/schemas/auth';
 
 import { AuthCard } from '~/app/[locale]/(auth)/_components/AuthCard';
 import { BackToLogin } from '~/app/[locale]/(auth)/_components/BackToLogin';
@@ -11,24 +12,26 @@ import { PasswordRules } from '~/app/[locale]/(auth)/_components/PasswordRules';
 import { SubmitButton } from '~/app/[locale]/(auth)/_components/SubmitButton';
 import { useAuthAttempt } from '~/app/[locale]/(auth)/_components/useAuthAttempt';
 import { useConfirmRecheck } from '~/app/[locale]/(auth)/_components/useConfirmRecheck';
-import { FormPasswordField } from '~/components/FormFields';
+import { FormPasswordField } from '~/components/FormTextFields';
 import { ObjectCardNotice } from '~/components/ObjectCardNotice';
 import { CutKey } from '~/components/objects';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
-import { authClient } from '~/lib/auth/client';
+import { askAuth } from '~/lib/auth/askAuth';
 import { PASSWORD_LENGTH } from '~/lib/auth/passwordLength';
+import { isListedPasswordError } from '~/lib/auth/passwordRules';
 import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
 import { useRouter } from '~/lib/i18n/navigation';
-import {
-    isListedPasswordError,
-    type ResetPasswordInput,
-    resetPasswordInputSchema,
-} from '~/lib/schemas/auth';
+import { lazyResolver } from '~/lib/lazyResolver';
 import { routes } from '~/lib/site/routes';
 
 const INVALID_TOKEN_CODE = 'INVALID_TOKEN';
 const READY_CUTS = 4;
+
+const resetPasswordResolver = lazyResolver<ResetPasswordInput>(async () => {
+    const resolvers = await import('~/lib/schemas/visitorFormResolvers');
+    return resolvers.resetPasswordResolver;
+});
 
 export function ResetPasswordForm({
     onExpired,
@@ -44,7 +47,7 @@ export function ResetPasswordForm({
     const form = useForm<ResetPasswordInput>({
         defaultValues: { confirm: '', password: '', token: '' },
         resetOptions: { keepDirtyValues: true },
-        resolver: zodResolver(resetPasswordInputSchema),
+        resolver: resetPasswordResolver,
         values:
             token === undefined
                 ? undefined
@@ -63,10 +66,12 @@ export function ResetPasswordForm({
 
     const reset = (data: ResetPasswordInput) =>
         attempt.run(async () => {
-            const { error } = await authClient.resetPassword({
-                newPassword: data.password,
-                token: data.token,
-            });
+            const { error } = await askAuth((client) =>
+                client.resetPassword({
+                    newPassword: data.password,
+                    token: data.token,
+                }),
+            );
             if (error?.code === INVALID_TOKEN_CODE) {
                 onExpired();
                 return null;

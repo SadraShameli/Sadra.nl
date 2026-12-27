@@ -1,12 +1,17 @@
 'use client';
 
-import type { MotionValue } from 'framer-motion';
+import {
+    type RefObject,
+    useEffect,
+    useState,
+    useSyncExternalStore,
+} from 'react';
 
-import { type RefObject, useEffect, useState } from 'react';
-
+import type { LiveValue } from '~/lib/site/scroll/LiveValue';
 import type { StageRecipe } from '~/lib/site/stage/StageRecipe';
 
 import { useIsReducedMotion } from '~/components/useIsReducedMotion';
+import { isSavingData } from '~/lib/site/dataSaving';
 import { hasFinePointer } from '~/lib/site/finePointer';
 import { openStage } from '~/lib/site/stage/openStage';
 import { PreparationLine } from '~/lib/site/stage/PreparationLine';
@@ -61,15 +66,16 @@ export function drawnInBackground(
 export function useStage(
     canvasReference: RefObject<HTMLCanvasElement | null>,
     load: StageLoader,
-    progress: MotionValue<number>,
+    progress: LiveValue<number>,
 ): StageView {
     const isReducedMotion = useIsReducedMotion();
+    const isSaving = useSyncExternalStore(neverChanges, isSavingData, isUnknown);
     const [status, setStatus] = useState(StageStatus.Loading);
     const [canvasKey, setCanvasKey] = useState(0);
 
     useEffect(() => {
         const canvas = canvasReference.current;
-        if (canvas === null) return;
+        if (canvas === null || isSaving) return;
         const cleanups: (() => void)[] = [];
         const lifetime = new AbortController();
         const { signal } = lifetime;
@@ -152,15 +158,15 @@ export function useStage(
             setStatus(StageStatus.Loading);
             setCanvasKey((key) => key + 1);
         };
-    }, [canvasKey, canvasReference, isReducedMotion, load, progress]);
+    }, [canvasKey, canvasReference, isReducedMotion, isSaving, load, progress]);
 
-    return { canvasKey, status };
+    return { canvasKey, status: isSaving ? StageStatus.Unavailable : status };
 }
 
 function connect(
     canvas: HTMLCanvasElement,
     stage: Stage,
-    progress: MotionValue<number>,
+    progress: LiveValue<number>,
     paintedMode: ColorMode,
 ): (() => void)[] {
     let isInView = false;
@@ -207,7 +213,7 @@ function connect(
     theme.observe(document.documentElement, { attributeFilter: ['class'] });
 
     stage.setProgress(progress.get());
-    const stopProgress = progress.on('change', (value) =>
+    const stopProgress = progress.subscribe((value) =>
         stage.setProgress(value),
     );
 
@@ -241,6 +247,10 @@ function isDarkPage(): boolean {
     return document.documentElement.classList.contains(ColorMode.Dark);
 }
 
+function isUnknown(): false {
+    return false;
+}
+
 async function loadInTime(
     load: StageLoader,
     options: StageOptions<HTMLCanvasElement>,
@@ -253,6 +263,10 @@ async function loadInTime(
         void disposeLate(loading);
         throw error;
     }
+}
+
+function neverChanges(): () => void {
+    return () => undefined;
 }
 
 function readOverhang(canvas: HTMLCanvasElement): number {

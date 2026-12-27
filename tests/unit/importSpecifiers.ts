@@ -11,6 +11,7 @@ export interface ModuleGraph {
 
 interface ImportSpecifier {
     readonly clause: string;
+    readonly isLate: boolean;
     readonly isTypeOnly: boolean;
     readonly specifier: string;
 }
@@ -41,6 +42,7 @@ export function importSpecifiersOf(
                 clause: ts.isImportDeclaration(parent)
                     ? (parent.importClause?.getText(parsed) ?? '')
                     : '',
+                isLate: ts.isCallExpression(parent),
                 isTypeOnly: isTypeOnlyReference(parent),
                 specifier: reference.text,
             };

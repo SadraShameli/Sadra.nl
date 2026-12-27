@@ -10,6 +10,7 @@ import { PrepView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_co
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { DEFAULT_PLAN, DEFAULT_WINDOWS } from '~/lib/trading/defaults';
 
+import { lazyPartsLoaded } from '../../../stubs/lazyParts';
 import { typeInto } from '../../components/formDialog';
 import { assessment } from './assessmentFixture';
 
@@ -154,7 +155,7 @@ describe('switching what a changed checklist form belongs to', () => {
         vi.useRealTimers();
     });
 
-    it('asks before another prep day drops the notes of today', () => {
+    it('asks before another prep day drops the notes of today', async () => {
         render(
             <PrepView
                 activePlanId="one"
@@ -166,6 +167,7 @@ describe('switching what a changed checklist form belongs to', () => {
         const notes = container.querySelector('textarea');
         if (notes === null) throw new Error('no notes');
         typeInto(notes, 'Watch the open');
+        await lazyPartsLoaded();
         const otherDay =
             '.app-trade-checklist__prep-history-day[data-state="idle"]';
         click(otherDay);
@@ -200,7 +202,7 @@ describe('switching what a changed checklist form belongs to', () => {
         expect(container.textContent).toContain('0 of 7 done');
     });
 
-    it('keeps typed notes on their own day until the user starts today', () => {
+    it('keeps typed notes on their own day until the user starts today', async () => {
         const prepOf = (today: string) => (
             <PrepView
                 activePlanId="one"
@@ -218,6 +220,7 @@ describe('switching what a changed checklist form belongs to', () => {
         const field = container.querySelector('textarea');
         if (field === null) throw new Error('no notes');
         typeInto(field, 'Typed before midnight');
+        await lazyPartsLoaded();
         render(prepOf(TODAY));
         expect(notes()).toBe('Typed before midnight');
         expect(container.textContent).toContain('Preparation for 14 Oct 2026');
@@ -234,9 +237,10 @@ describe('switching what a changed checklist form belongs to', () => {
         expect(container.textContent).not.toContain('A new day has started');
     });
 
-    it('asks before another plan restarts a started checklist', () => {
+    it('asks before another plan restarts a started checklist', async () => {
         renderChecklist();
         click('[role="switch"]');
+        await lazyPartsLoaded();
         chooseOtherPlan();
         expect(isAsking()).toBe(true);
         answer('Cancel');

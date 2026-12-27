@@ -1,5 +1,7 @@
 import type { MouseEvent } from 'react';
 
+import { visibleElement } from '~/lib/site/visibleElement';
+
 export function clickedLink(
     event: MouseEvent<HTMLElement>,
 ): HTMLAnchorElement | null {
@@ -11,5 +13,5 @@ export function clickedLink(
 
 export function returnToSection({ hash, href }: HTMLAnchorElement): void {
     if (hash === '' || href !== window.location.href) return;
-    document.querySelector(hash)?.scrollIntoView();
+    visibleElement(hash)?.scrollIntoView();
 }

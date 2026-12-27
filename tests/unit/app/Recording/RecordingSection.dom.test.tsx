@@ -1,5 +1,9 @@
+import { act, type ReactNode } from 'react';
+import { createRoot } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it, vi } from 'vitest';
+
+import { lazyPartsLoaded } from '../../../stubs/lazyParts';
 
 vi.mock('~/trpc/react', async () => {
     const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
@@ -16,6 +20,7 @@ vi.mock('~/trpc/react', async () => {
                 },
             },
         },
+        TRPCReactProvider: ({ children }: { children: ReactNode }) => children,
     });
 });
 
@@ -48,7 +53,14 @@ it('shows a visitor one line with a login link and no player', async () => {
 
 it('shows the player to someone who is logged in', async () => {
     session.current = { user: { id: 'u1' } };
-    const html = renderToStaticMarkup(await SessionRecordings());
-    expect(html).toContain('app-recording__playback-controls');
-    expect(html).not.toContain('Log in to listen');
+    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+    const container = document.createElement('div');
+    const root = createRoot(container);
+    const player = await SessionRecordings();
+    act(() => root.render(player));
+    await lazyPartsLoaded();
+    expect(container.getHTML()).toContain('app-recording__playback-controls');
+    expect(container.getHTML()).not.toContain('Log in to listen');
+    act(() => root.unmount());
+    vi.unstubAllGlobals();
 });

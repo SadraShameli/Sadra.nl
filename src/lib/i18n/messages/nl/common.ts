@@ -1,6 +1,8 @@
 import type { commonMessages } from '~/lib/i18n/messages/en/common';
 import type { Translated } from '~/lib/i18n/messages/Translated';
 
+import { dutchLastErrorText } from '~/lib/i18n/messages/nl/lastError';
+
 export const dutchCommonMessages: Translated<typeof commonMessages> = {
     actions: {
         backToHome: 'Naar de homepage',
@@ -11,7 +13,7 @@ export const dutchCommonMessages: Translated<typeof commonMessages> = {
         next: 'Volgende',
         previous: 'Vorige',
         saving: 'Opslaan…',
-        tryAgain: 'Opnieuw proberen',
+        tryAgain: dutchLastErrorText.tryAgain,
     },
     breadcrumb: {
         label: 'Kruimelpad',
@@ -109,10 +111,11 @@ export const dutchCommonMessages: Translated<typeof commonMessages> = {
     },
     error: {
         code: 'Fout {code}',
-        globalHeading: { before: 'Er ging iets', emphasis: 'mis.' },
+        globalHeading: dutchLastErrorText.heading,
         globalLead:
             'De site liep tegen een onverwachte fout aan. Je gegevens zijn veilig. Probeer het opnieuw en kom over een paar minuten terug als het blijft gebeuren.',
         globalTitle: 'Er ging iets mis',
+        page: 'Deze pagina',
         panelTitle: '{section}: laden mislukt',
         propAccounts: 'Prop-accounts',
         propCalculator: 'Prop-calculator',

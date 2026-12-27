@@ -11,7 +11,7 @@ import {
 } from 'vitest';
 
 import { AutoplayVideo } from '~/components/AutoplayVideo';
-import { homepageContent } from '~/lib/site/content';
+import { homepageContent } from '~/lib/site/homepageContent';
 
 type IntersectionCallback = (entries: { isIntersecting: boolean }[]) => void;
 

@@ -1,8 +1,8 @@
-import { motionValue } from 'framer-motion';
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { HeroWatchFallback } from '~/app/[locale]/(app)/_components/home/hero/HeroWatchFallback';
+import HeroWatchFallback from '~/app/[locale]/(app)/_components/home/hero/HeroWatchFallback';
+import { LiveValue } from '~/lib/site/scroll/LiveValue';
 
 class CurrentTimeReadDuringPrerenderError extends Error {
     constructor() {
@@ -33,7 +33,7 @@ describe('HeroWatchFallback', () => {
         vi.stubGlobal('Date', PrerenderDate);
 
         const html = renderToString(
-            <HeroWatchFallback progress={motionValue(0)} />,
+            <HeroWatchFallback progress={new LiveValue(0)} />,
         );
 
         expect(html).toMatch(/NYSE (<!-- -->)?CLOSED/);

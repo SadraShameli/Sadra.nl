@@ -1,3 +1,5 @@
+import { lastErrorText } from '~/lib/i18n/messages/en/lastError';
+
 export const commonMessages = {
     actions: {
         backToHome: 'Go to the homepage',
@@ -8,7 +10,7 @@ export const commonMessages = {
         next: 'Next',
         previous: 'Previous',
         saving: 'Saving…',
-        tryAgain: 'Try again',
+        tryAgain: lastErrorText.tryAgain,
     },
     breadcrumb: {
         label: 'Breadcrumb',
@@ -105,10 +107,11 @@ export const commonMessages = {
     },
     error: {
         code: 'Error {code}',
-        globalHeading: { before: 'Something went', emphasis: 'wrong.' },
+        globalHeading: lastErrorText.heading,
         globalLead:
             'The site hit an unexpected error. Your data is safe. Try again, and if it keeps happening, come back in a few minutes.',
         globalTitle: 'Something went wrong',
+        page: 'This page',
         panelTitle: '{section} could not load',
         propAccounts: 'Prop accounts',
         propCalculator: 'Prop calculator',

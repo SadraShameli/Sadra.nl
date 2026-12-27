@@ -7,7 +7,7 @@ import { type UseFormReturn, useFormState } from 'react-hook-form';
 
 import type { ContactInput } from '~/lib/schemas/contact';
 
-import { FormControlField, FormTextField } from '~/components/FormFields';
+import { FormControlField, FormTextField } from '~/components/FormTextFields';
 import { useBlockNavigationWhile } from '~/components/NavigationBlocker';
 import { ObjectCardNotice } from '~/components/ObjectCardNotice';
 import { Button } from '~/components/ui/button';
@@ -16,6 +16,8 @@ import { Label } from '~/components/ui/label';
 import { Spinner } from '~/components/ui/spinner';
 import { Textarea } from '~/components/ui/textarea';
 import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
+
+import { preloadMessageForm } from './useSendMessage';
 
 export function ContactForm({
     failure,
@@ -51,6 +53,7 @@ export function ContactForm({
             className="contact-form"
             method="post"
             noValidate
+            onFocus={() => void preloadMessageForm()}
             onSubmit={submit}
             {...typedFieldChecks}
         >

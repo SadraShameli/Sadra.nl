@@ -15,6 +15,7 @@ import { displayUrl } from '~/lib/displayUrl';
 import { HOME_SECTIONS, HomeSectionId } from '~/lib/site/homeSections';
 import { routes } from '~/lib/site/routes';
 
+import { lazyPartsLoaded } from '../../stubs/lazyParts';
 import { navigationLabel } from './navigationLabel';
 
 const navigation = vi.hoisted(() => ({ pathname: '/' }));
@@ -222,6 +223,7 @@ describe('Navbar', () => {
             desktopTrigger('Sensor Hub').click();
             await nextFrame();
         });
+        await lazyPartsLoaded();
         expect(
             document.querySelector(`a[href="${CSS.escape(SENSOR_HUB_HREF)}"]`),
         ).not.toBeNull();
@@ -233,6 +235,7 @@ describe('Navbar', () => {
             desktopTrigger(label).click();
             await nextFrame();
         });
+        await lazyPartsLoaded();
         return entriesIn(document.body);
     }
 
@@ -460,6 +463,7 @@ describe('Navbar', () => {
             toggle.click();
             await nextFrame();
         });
+        await lazyPartsLoaded();
         expect(
             [
                 ...phoneMenu().querySelectorAll(

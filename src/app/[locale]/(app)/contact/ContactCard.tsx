@@ -1,20 +1,19 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
+
+import type { ContactInput } from '~/lib/schemas/contact';
 
 import { ObjectCard, ObjectCardSize } from '~/components/ObjectCard';
 import { Letter, LetterState } from '~/components/objects';
 import { Button } from '~/components/ui/button';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useText } from '~/lib/i18n/useText';
-import { type ContactInput, contactInputSchema } from '~/lib/schemas/contact';
-import { useTRPC } from '~/trpc/react';
+import { lazyResolver } from '~/lib/lazyResolver';
 
 import { ContactForm } from './ContactForm';
-import { sendFailure } from './sendFailure';
+import { useSendMessage } from './useSendMessage';
 
 enum ContactStep {
     Rewriting = 'rewriting',
@@ -22,26 +21,26 @@ enum ContactStep {
     Writing = 'writing',
 }
 
+const contactResolver = lazyResolver<ContactInput>(async () => {
+    const resolvers = await import('~/lib/schemas/visitorFormResolvers');
+    return resolvers.contactResolver;
+});
+
 export function ContactCard() {
     const { t, writeError } = useText('site.contact');
-    const api = useTRPC();
     const title = useRef<HTMLHeadingElement>(null);
     const [step, setStep] = useState(ContactStep.Writing);
     const [refusals, setRefusals] = useState(0);
     const form = useForm<ContactInput>({
         defaultValues: { email: '', honeypot: '', message: '', name: '' },
-        resolver: zodResolver(contactInputSchema),
+        resolver: contactResolver,
     });
     const message = useWatch({ control: form.control, name: 'message' });
     const refuse = () => setRefusals((count) => count + 1);
-    const send = useMutation(
-        api.contact.send.mutationOptions({
-            networkMode: 'always',
-            onError: refuse,
-            onSuccess: () => setStep(ContactStep.Sent),
-        }),
-    );
-    const failure = sendFailure(send.error);
+    const { failure, forgetFailure, isPending, send } = useSendMessage({
+        onRefused: refuse,
+        onSent: () => setStep(ContactStep.Sent),
+    });
     const isSent = step === ContactStep.Sent;
     const heading = isSent ? 'sentHeading' : 'heading';
 
@@ -51,12 +50,12 @@ export function ContactCard() {
 
     const startOver = (next: ContactStep) => {
         form.reset({ ...form.getValues(), message: '' });
-        send.reset();
+        forgetFailure();
         setStep(next);
     };
     useOnLeave(() => {
         if (isSent) startOver(ContactStep.Writing);
-        else if (send.isError) send.reset();
+        else forgetFailure();
     });
 
     return (
@@ -89,9 +88,9 @@ export function ContactCard() {
                 <ContactForm
                     failure={failure === null ? null : writeError(failure)}
                     form={form}
-                    isPending={send.isPending}
+                    isPending={isPending}
                     onRefuse={refuse}
-                    onSend={send.mutate}
+                    onSend={send}
                     startsAtMessage={step === ContactStep.Rewriting}
                 />
             )}

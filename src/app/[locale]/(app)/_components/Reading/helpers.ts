@@ -2,29 +2,17 @@ import type { DateRange } from 'react-day-picker';
 
 import { addDays, endOfDay, startOfDay } from 'date-fns';
 
-import type { TextContext } from '~/lib/i18n/Translator';
-
 import {
     type Granularity,
     READINGS_SERIES_LONGEST_SPAN_MS,
-    type ReadingsPeriod,
 } from '~/lib/schemas/sensor';
 
 export const DEFAULT_GRANULARITY: Granularity = 'hour';
-
-export const DEFAULT_PERIOD: ReadingsPeriod = { count: 24, unit: 'hour' };
 
 export function earliestReadingDay(now: Date): Date {
     return startOfDay(
         addDays(now.getTime() - READINGS_SERIES_LONGEST_SPAN_MS, 2),
     );
-}
-
-export function readingsPeriodText(
-    { t }: Pick<TextContext<'sensorHub.series'>, 't'>,
-    { count, unit }: ReadingsPeriod,
-): string {
-    return t(`periods.${unit}`, { count });
 }
 
 export function readingsWindowOf(range: DateRange | undefined): {

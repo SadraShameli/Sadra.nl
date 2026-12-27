@@ -5,8 +5,8 @@ import type { LoopingVideo } from '~/lib/site/content';
 import { getServerSession } from '~/lib/auth/server';
 
 import { HeadphoneStage } from './HeadphoneStage';
+import { LoadedRecordingPlayer } from './LoadedRecordingPlayer';
 import { RecordingLogin } from './RecordingLogin';
-import { RecordingPlayer } from './RecordingPlayer';
 
 export function RecordingSection({
     decorVideo,
@@ -24,5 +24,5 @@ export function RecordingSection({
 
 export async function SessionRecordings() {
     const session = await getServerSession();
-    return session === null ? <RecordingLogin /> : <RecordingPlayer />;
+    return session === null ? <RecordingLogin /> : <LoadedRecordingPlayer />;
 }

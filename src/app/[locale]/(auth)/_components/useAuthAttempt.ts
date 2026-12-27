@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 
 export interface AuthAttempt {
     readonly failure: null | string;
@@ -15,6 +15,7 @@ export function useAuthAttempt(): AuthAttempt {
     const [isPending, startTransition] = useTransition();
     const [failure, setFailure] = useState<null | string>(null);
     const [refusals, setRefusals] = useState(0);
+    const isRunning = useRef(false);
 
     const refuse = (message: null | string) => {
         setFailure(message);
@@ -27,10 +28,16 @@ export function useAuthAttempt(): AuthAttempt {
         refuse,
         reset: () => setFailure(null),
         run: (action) => {
+            if (isRunning.current) return;
+            isRunning.current = true;
             setFailure(null);
             startTransition(async () => {
-                const message = await action();
-                if (message !== null) refuse(message);
+                try {
+                    const message = await action();
+                    if (message !== null) refuse(message);
+                } finally {
+                    isRunning.current = false;
+                }
             });
         },
     };

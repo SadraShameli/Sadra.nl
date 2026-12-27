@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
@@ -8,6 +7,7 @@ import { Compass } from '~/components/objects';
 import { SectionError, SectionErrorScope } from '~/components/SectionError';
 import { Locale } from '~/lib/i18n/Locale';
 
+import { lazyPartsLoaded } from '../../stubs/lazyParts';
 import { withPageMessages } from '../../stubs/withMessages';
 import { clickButton, render, submitForm, unmountAll } from './auth/authScreen';
 
@@ -22,11 +22,6 @@ vi.mock('next-intl/server', async () => {
 });
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('@sentry/nextjs', () => ({ captureException: vi.fn() }));
-vi.mock('~/trpc/react', () => ({
-    useTRPC: () => ({
-        contact: { send: { mutationOptions: (options: object) => options } },
-    }),
-}));
 
 const { default: ContactPage } =
     await import('~/app/[locale]/(app)/contact/page');
@@ -44,9 +39,7 @@ function renderDutch(page: ReactNode): Promise<void> {
         withPageMessages(
             Locale.Dutch,
             ['site'],
-            <QueryClientProvider client={new QueryClient()}>
-                <NavigationBlockerProvider>{page}</NavigationBlockerProvider>
-            </QueryClientProvider>,
+            <NavigationBlockerProvider>{page}</NavigationBlockerProvider>,
         ),
     );
 }
@@ -108,6 +101,7 @@ it.each([
             section="Je profiel"
         />,
     );
+    await lazyPartsLoaded();
     expect(pageText()).toContain(heading);
     expect(pageText()).toContain(`bij het laden van ${part}.`);
     await clickButton(/Opnieuw proberen/);

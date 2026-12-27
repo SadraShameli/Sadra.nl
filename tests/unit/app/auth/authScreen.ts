@@ -1,10 +1,13 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import { vi } from 'vitest';
 
 interface Mounted {
     readonly container: HTMLDivElement;
     readonly root: Root;
 }
+
+const LATE_PARTS = 3;
 
 const mounted: Mounted[] = [];
 
@@ -47,7 +50,10 @@ export async function render(element: ReactNode): Promise<void> {
 }
 
 export async function settle(): Promise<void> {
-    await new Promise((resolve) => setTimeout(resolve, 0));
+    for (let round = 0; round < LATE_PARTS; round += 1) {
+        await vi.dynamicImportSettled();
+        await new Promise((resolve) => setTimeout(resolve, 0));
+    }
 }
 
 export async function submitForm(): Promise<void> {

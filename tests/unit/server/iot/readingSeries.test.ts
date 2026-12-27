@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import type { Granularity, ReadingsPeriod } from '~/lib/schemas/sensor';
 
-import { readingsPeriodText } from '~/app/[locale]/(app)/_components/Reading/helpers';
+import { readingsPeriodText } from '~/app/[locale]/(app)/_components/Reading/readingsPeriod';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { readingRouter } from '~/server/api/routers/iot/reading';

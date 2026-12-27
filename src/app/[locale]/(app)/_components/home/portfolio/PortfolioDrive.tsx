@@ -1,7 +1,9 @@
 'use client';
 
-import { motion, useTransform } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 import { type CSSProperties, useRef, useState } from 'react';
+
+import type { EmphasisHeading } from '~/lib/site/content';
 
 import { ChapterHeading } from '~/app/[locale]/(app)/_components/home/chapter/ChapterHeading';
 import {
@@ -11,11 +13,7 @@ import {
     useStage,
 } from '~/app/[locale]/(app)/_components/home/stage/useStage';
 import { useStageProgress } from '~/app/[locale]/(app)/_components/home/stage/useStageProgress';
-import { useText } from '~/lib/i18n/useText';
-import {
-    type EmphasisHeading,
-    featuredPortfolioProjects,
-} from '~/lib/site/content';
+import { useLiveValue } from '~/app/[locale]/(app)/_components/home/useLiveValue';
 import {
     DriveTimeline,
     INTRO_HEIGHT,
@@ -23,6 +21,7 @@ import {
     STOP_HEIGHT,
 } from '~/lib/site/drive/driveTimeline';
 import { emphasisHeading } from '~/lib/site/emphasisHeading';
+import { featuredPortfolioProjects } from '~/lib/site/homepageContent';
 import { StageKind } from '~/lib/site/stage/StageRecipe';
 import { cn } from '~/lib/utilities';
 
@@ -41,14 +40,20 @@ const TRACK_HEIGHTS = {
 export function PortfolioDrive() {
     const track = useRef<HTMLDivElement>(null);
     const canvas = useRef<HTMLCanvasElement>(null);
-    const text = useText('site');
-    const heading = emphasisHeading(text, 'portfolio');
+    const scrim = useRef<HTMLDivElement>(null);
+    const t = useTranslations('site');
+    const heading = emphasisHeading({ t }, 'portfolio');
     const [loadDrive] = useState(() =>
-        driveLoader(heading, text.t('home.metrics.loudness')),
+        driveLoader(heading, t('home.metrics.loudness')),
     );
     const { exact, isStill } = useStageProgress(track, RESTING_AT, STARTS_AT);
     const { canvasKey, status: stage } = useStage(canvas, loadDrive, exact);
-    const scrim = useTransform(exact, (progress) => TIMELINE.scrim(progress));
+    useLiveValue(exact, (progress) => {
+        scrim.current?.style.setProperty(
+            'opacity',
+            String(TIMELINE.scrim(progress)),
+        );
+    });
 
     return (
         <div
@@ -71,9 +76,10 @@ export function PortfolioDrive() {
                             ref={canvas}
                         />
                     )}
-                    <motion.div
+                    <div
                         className="drive__scrim"
-                        style={{ opacity: scrim }}
+                        ref={scrim}
+                        style={{ opacity: TIMELINE.scrim(0) }}
                     />
                 </div>
             </div>

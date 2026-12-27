@@ -13,8 +13,8 @@ import { ACCOUNTS_NAV_ITEMS } from '~/app/[locale]/(dashboard)/profile/prop-calc
 import { TRADE_CHECKLIST_NAV } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/tradeChecklistNav';
 import {
     type ExternalUrl,
-    type FeaturedPortfolioProject,
-    featuredPortfolioProjects,
+    type PortfolioProject,
+    portfolioProjects,
     siteTool,
     ToolTicker,
 } from '~/lib/site/content';
@@ -28,6 +28,10 @@ import {
     HomeSectionId,
 } from '~/lib/site/homeSections';
 import { routes, sameOriginRoute } from '~/lib/site/routes';
+
+import { NavMenuId } from './navMenus';
+
+export { HOME_SECTION_MENU, NavMenuId, navMenuForPath } from './navMenus';
 
 export enum NavEntryId {
     AboutMe = 'about-me',
@@ -49,13 +53,6 @@ export enum NavEntryId {
     Terms = 'terms',
     TradeChecklist = 'trade-checklist',
     TradingBot = 'trading-bot',
-}
-
-export enum NavMenuId {
-    About = 'about',
-    Portfolio = 'portfolio',
-    SensorHub = 'sensor-hub',
-    Tools = 'tools',
 }
 
 export interface NavEntry {
@@ -105,6 +102,13 @@ function siteToolEntry(
         labelKey: tool.shortTitleKey,
         links,
     };
+}
+
+class UnknownNavMenuError extends Error {
+    constructor(id: NavMenuId) {
+        super(`No navigation menu is registered for "${id}"`);
+        this.name = 'UnknownNavMenuError';
+    }
 }
 
 const TOOLS_NAV_ENTRIES: NavMenu['entries'] = [
@@ -162,7 +166,7 @@ function projectEntry({
     lineKey,
     titleKey,
     url,
-}: FeaturedPortfolioProject): NavEntry {
+}: PortfolioProject): NavEntry {
     return {
         descriptionKey: lineKey,
         href: featuredProjectHref(id),
@@ -173,9 +177,15 @@ function projectEntry({
     };
 }
 
-const portfolioEntries = featuredPortfolioProjects
+const portfolioEntries = portfolioProjects
     .filter(({ id }) => id !== FeaturedProjectId.SensorHub)
     .map((project) => projectEntry(project));
+
+export function navMenuOf(id: NavMenuId): NavMenu {
+    const menu = NAV_MENUS.find((candidate) => candidate.id === id);
+    if (menu === undefined) throw new UnknownNavMenuError(id);
+    return menu;
+}
 
 export const NAV_MENUS: readonly NavMenu[] = [
     {
@@ -266,28 +276,3 @@ export const NAV_MENUS: readonly NavMenu[] = [
         labelKey: 'homeSections.about',
     },
 ];
-
-export const HOME_SECTION_MENU: Readonly<Record<HomeSectionId, NavMenuId>> = {
-    [HomeSectionId.About]: NavMenuId.About,
-    [HomeSectionId.Portfolio]: NavMenuId.Portfolio,
-    [HomeSectionId.Readings]: NavMenuId.SensorHub,
-    [HomeSectionId.Recordings]: NavMenuId.SensorHub,
-    [HomeSectionId.SensorHub]: NavMenuId.SensorHub,
-};
-
-const PATH_MENUS: readonly (readonly [string, NavMenuId])[] = [
-    [routes.propCalculator.index, NavMenuId.Tools],
-    [routes.tradeChecklist.index, NavMenuId.Tools],
-    [routes.lifting.index, NavMenuId.Tools],
-    [routes.accounting.index, NavMenuId.Tools],
-    [routes.contact, NavMenuId.About],
-    [routes.legal.privacy, NavMenuId.About],
-    [routes.legal.terms, NavMenuId.About],
-];
-
-export function navMenuForPath(pathname: string): NavMenuId | null {
-    const match = PATH_MENUS.find(
-        ([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-    );
-    return match === undefined ? null : match[1];
-}

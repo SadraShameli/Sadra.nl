@@ -1,6 +1,5 @@
 'use client';
 
-import { useMotionValueEvent, useScroll } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import {
     type PointerEvent as ReactPointerEvent,
@@ -13,7 +12,9 @@ import {
 import { useGlideTo } from '~/components/pageGlide';
 import { PageMark, usePageMark } from '~/components/usePageMark';
 import { HOME_SECTIONS, homeSection } from '~/lib/site/homeSections';
+import { PAGE_SCROLL } from '~/lib/site/scroll/PageScroll';
 import { SectionTrack } from '~/lib/site/SectionTrack';
+import { visibleElement } from '~/lib/site/visibleElement';
 
 const DRAG_FROM_PX = 4;
 const PAGE_TOP = 'top';
@@ -30,7 +31,6 @@ export function SectionRail() {
     const [current, setCurrent] = useState(0);
     const [isHeld, setIsHeld] = useState(false);
     const glideTo = useGlideTo();
-    const { scrollY } = useScroll();
 
     const fill = useCallback(() => {
         if (list.current === null || track.current === null) return;
@@ -43,7 +43,7 @@ export function SectionRail() {
         setCurrent(track.current.currentAt(scrolled));
     }, []);
 
-    useMotionValueEvent(scrollY, 'change', fill);
+    useEffect(() => PAGE_SCROLL.follow(() => fill), [fill]);
 
     useEffect(() => {
         const page = document.documentElement;
@@ -123,7 +123,7 @@ export function SectionRail() {
 }
 
 function landingOf(stop: RailStop): number {
-    const section = document.querySelector(`#${CSS.escape(stop)}`);
+    const section = visibleElement(`#${CSS.escape(stop)}`);
     if (section === null) return 0;
     const margin = Number(
         getComputedStyle(section).scrollMarginTop.replace('px', ''),

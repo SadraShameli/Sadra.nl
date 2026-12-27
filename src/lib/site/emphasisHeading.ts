@@ -6,7 +6,7 @@ import type { EmphasisHeading } from './content';
 type HeadingId = keyof Messages['site']['headings'];
 
 export function emphasisHeading(
-    { t }: TextContext<'site'>,
+    { t }: Pick<TextContext<'site'>, 't'>,
     id: HeadingId,
 ): EmphasisHeading {
     return {
