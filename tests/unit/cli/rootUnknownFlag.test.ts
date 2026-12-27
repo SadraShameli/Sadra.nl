@@ -6,6 +6,7 @@ import { findFlagFault } from '~/cli/base/flag-fault';
 import { main } from '~/cli/index';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
+vi.mock('~/server/api/root', () => ({ createCaller: vi.fn() }));
 
 interface Leaf {
     readonly flags: ArgsDef;
