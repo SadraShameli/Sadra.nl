@@ -23,8 +23,11 @@ export function useTypedFieldChecks<
     trigger,
 }: UseFormReturn<TFieldValues, unknown, TTransformedValues>): TypedFieldChecks {
     const form = useRef<HTMLFormElement>(null);
+    const hasTakenOver = useRef(false);
     const typed = useRef(new Set<FieldPath<TFieldValues>>());
     useEffect(() => {
+        if (hasTakenOver.current) return;
+        hasTakenOver.current = true;
         for (const field of form.current?.elements ?? []) {
             if (!isTextField(field) || field.value === '') continue;
             const name = nameIn(getValues(), field.name);
@@ -34,6 +37,7 @@ export function useTypedFieldChecks<
                 field.value as FieldPathValue<TFieldValues, typeof name>,
                 { shouldDirty: true },
             );
+            typed.current.add(name);
         }
     }, [getValues, setValue]);
     const fieldOf = ({ target }: SyntheticEvent<HTMLFormElement>) =>

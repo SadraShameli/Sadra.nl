@@ -1,7 +1,9 @@
-import { act } from 'react';
-import { useForm, useFormState } from 'react-hook-form';
+import { act, Activity } from 'react';
+import { createRoot } from 'react-dom/client';
+import { useController, useForm, useFormState } from 'react-hook-form';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { useOnLeave } from '~/components/useOnLeave';
 import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
 
 import {
@@ -91,4 +93,40 @@ it('takes over what was typed before the code arrived', async () => {
     await unmountAll();
     await render(<FilledForm />);
     expect(shownError()).toBe('Nora');
+});
+
+function PasswordForm() {
+    const form = useForm({ defaultValues: { name: '' } });
+    const { field } = useController({ control: form.control, name: 'name' });
+    useOnLeave(() => form.reset());
+    return (
+        <form {...useTypedFieldChecks(form)}>
+            <input {...field} />
+            <p>{field.value}</p>
+        </form>
+    );
+}
+
+it('leaves a field empty that was emptied when the page was left', async () => {
+    await unmountAll();
+    const container = document.createElement('div');
+    document.body.append(container);
+    const root = createRoot(container);
+    const show = (mode: 'hidden' | 'visible') =>
+        act(async () => {
+            root.render(
+                <Activity mode={mode}>
+                    <PasswordForm />
+                </Activity>,
+            );
+            await settle();
+        });
+    await show('visible');
+    await typeInto('name', 'secret');
+    expect(shownError()).toBe('secret');
+    await show('hidden');
+    await show('visible');
+    expect(shownError()).toBe('');
+    act(() => root.unmount());
+    container.remove();
 });
