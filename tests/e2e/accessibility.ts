@@ -95,7 +95,7 @@ function lookAtFocus(
             });
             const end = performance.now() + longest;
             let now = lookNow();
-            for (let still = 0; still < 3 && performance.now() < end; ) {
+            for (let still = 0; still < 3 && performance.now() < end;) {
                 await nextFrame();
                 const next = lookNow();
                 still =
@@ -207,7 +207,9 @@ function lookAtFocus(
                 const { outlineColor, outlineOffset, outlineWidth } =
                     ring.style;
                 const isOwn =
-                    wanted === null || opaque(wanted) === opaque(outlineColor);
+                    wanted === null ||
+                    element.matches('[aria-invalid="true"]') ||
+                    opaque(wanted) === opaque(outlineColor);
                 const grow = ring.isInside
                     ? 0
                     : Number(outlineWidth.replace('px', '')) +
@@ -243,6 +245,14 @@ function lookAtFocus(
             const { bottom, left, right, top } =
                 element.getBoundingClientRect();
             const [middleX, middleY] = [(left + right) / 2, (top + bottom) / 2];
+            let frame = element.parentElement;
+            while (frame !== null) {
+                const { overflowX, overflowY } = getComputedStyle(frame);
+                if (overflowX !== 'visible' || overflowY !== 'visible') {
+                    break;
+                }
+                frame = frame.parentElement;
+            }
             const isUncovered = [
                 [middleX, middleY],
                 [left + 2, middleY],
@@ -254,7 +264,8 @@ function lookAtFocus(
                 return (
                     hit !== null &&
                     (element.contains(hit) ||
-                        hit.contains(element) ||
+                        (hit.contains(element) &&
+                            frame?.contains(hit) !== false) ||
                         hit.closest('label')?.control === element)
                 );
             });
