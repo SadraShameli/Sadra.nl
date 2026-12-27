@@ -15,10 +15,7 @@ export function pageOwner(): PageOwner {
 
 export function sessionForPage<
     TSession extends { readonly user: { readonly id: string } },
->(
-    session: null | TSession,
-    owner: null | PageOwner,
-): null | TSession {
+>(session: null | TSession, owner: null | PageOwner): null | TSession {
     const isUnnamed = owner === null || owner === undefined;
     return isUnnamed || session?.user.id === owner ? session : null;
 }

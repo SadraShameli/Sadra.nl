@@ -89,9 +89,9 @@ describe('deleteTradingPlan', () => {
                       { id: PLAN_ID, is_active: true },
                       { id: OTHER_PLAN_ID, is_active: false },
                   ];
-        await expect(deleteTradingPlan({ planId: PLAN_ID }, USER_ID)).rejects.toThrow(
-            'NEXT_REDIRECT',
-        );
+        await expect(
+            deleteTradingPlan({ planId: PLAN_ID }, USER_ID),
+        ).rejects.toThrow('NEXT_REDIRECT');
         const writes = fake.queries.filter(
             (query) => writeTable(query) !== null,
         );
@@ -231,7 +231,10 @@ describe('mutating trading actions refresh the router', () => {
             call: () => deleteAssessment({ id: ASSESSMENT_ID }, USER_ID),
             name: 'deleteAssessment',
         },
-        { call: () => deleteAllAssessments(USER_ID), name: 'deleteAllAssessments' },
+        {
+            call: () => deleteAllAssessments(USER_ID),
+            name: 'deleteAllAssessments',
+        },
         {
             call: () => deletePrep({ date: '2026-10-15' }, USER_ID),
             name: 'deletePrep',

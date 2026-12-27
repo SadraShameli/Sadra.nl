@@ -94,7 +94,9 @@ export async function cloneTradingPlan(
     });
 }
 
-export async function createDefaultTradingPlan(owner: PageOwner): Promise<void> {
+export async function createDefaultTradingPlan(
+    owner: PageOwner,
+): Promise<void> {
     const userId = await requireUserId(owner);
     await db.transaction(async (tx) => {
         await tx.execute(

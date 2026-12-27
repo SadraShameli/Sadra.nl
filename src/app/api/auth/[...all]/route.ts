@@ -21,9 +21,7 @@ export async function POST(request: Request): Promise<Response> {
         : handlers.POST(request);
 }
 
-async function isOfSomebodyElse({
-    headers,
-}: Request): Promise<boolean> {
+async function isOfSomebodyElse({ headers }: Request): Promise<boolean> {
     const owner = headers.get(PAGE_OWNER_HEADER);
     if (owner === null) return false;
     const session = await auth.api.getSession({

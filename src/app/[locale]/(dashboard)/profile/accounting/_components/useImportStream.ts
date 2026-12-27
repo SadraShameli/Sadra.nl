@@ -60,11 +60,7 @@ export function useImportStream<TEvent extends { kind: string }>(
     }, []);
 
     const start = useCallback(
-        async ({
-            headers,
-            url,
-            ...init
-        }: RequestInit & { url: string }) => {
+        async ({ headers, url, ...init }: RequestInit & { url: string }) => {
             controllerReference.current?.abort();
             const controller = new AbortController();
             controllerReference.current = controller;
