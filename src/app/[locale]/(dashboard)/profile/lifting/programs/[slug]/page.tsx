@@ -15,6 +15,8 @@ import {
 } from '~/lib/lifting/loadExerciseNames';
 import { loadOfficialProgram } from '~/lib/lifting/OfficialCatalog';
 import { programName } from '~/lib/lifting/programs/BuiltInProgramText';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
+import { routes } from '~/lib/site/routes';
 import { HydrateClient, prefetch, trpc } from '~/trpc/server';
 
 type ProgramPageProperties =
@@ -79,13 +81,13 @@ async function LiftingProgramDetailContent({
 }
 
 async function ownProgramName(slug: string): Promise<string> {
-    await requireSessionUser();
+    await requireSessionUser(loginRedirectFor(routes.lifting.program(slug)));
     const { name } = await loadProgram(slug);
     return name;
 }
 
 async function ProgramOfUser({ slug }: { readonly slug: string }) {
-    await requireSessionUser();
+    await requireSessionUser(loginRedirectFor(routes.lifting.program(slug)));
     const [program, exerciseNames] = await Promise.all([
         loadProgram(slug),
         loadExerciseNames(),

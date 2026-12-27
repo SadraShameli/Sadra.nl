@@ -1,7 +1,7 @@
 import { desc, eq } from 'drizzle-orm';
 import { Suspense } from 'react';
 
-import type { LightAssessment } from '~/lib/trading/analytics';
+import type { CalendarAssessment } from '~/lib/trading/analytics';
 
 import {
     pageMetadata,
@@ -15,6 +15,7 @@ import { DashboardPage } from '~/components/dashboard';
 import { PageTransition } from '~/components/PageTransition';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
+import { loginRedirectForPage } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { dateKey } from '~/lib/trading/analytics';
 import { db, tradeAssessments } from '~/server/db';
@@ -52,25 +53,24 @@ async function TradeCalendarContent({
     PageProps<'/[locale]/profile/trade-checklist/calendar'>,
     'searchParams'
 >) {
-    const user = await requireSessionUser(routes.auth.login);
-    const userId = user.id;
+    const query = await searchParams;
+    const { id: userId } = await requireSessionUser(
+        loginRedirectForPage(routes.tradeChecklist.calendar, query),
+    );
 
-    const { month: requestedMonth } = await searchParams;
+    const { month: requestedMonth } = query;
     const today = dateKey(new Date());
     const month =
         typeof requestedMonth === 'string' && isValidMonth(requestedMonth)
             ? requestedMonth
             : today.slice(0, 7);
 
-    const assessments: LightAssessment[] = await db
+    const assessments: CalendarAssessment[] = await db
         .select({
             createdAt: tradeAssessments.createdAt,
             grade: tradeAssessments.grade,
-            id: tradeAssessments.id,
             outcome: tradeAssessments.outcome,
             outcomeR: tradeAssessments.outcomeR,
-            planId: tradeAssessments.planId,
-            score: tradeAssessments.score,
         })
         .from(tradeAssessments)
         .where(eq(tradeAssessments.userId, userId))

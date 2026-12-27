@@ -4,7 +4,7 @@ import 'lenis/dist/lenis.css';
 
 import type Lenis from 'lenis';
 
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 
 import { PageGlide } from '~/components/pageGlide';
 import { PageScrollbar } from '~/components/PageScrollbar';
@@ -17,7 +17,7 @@ const LOCKED_PAGE_ATTRIBUTE = 'data-scroll-locked';
 
 export function SmoothScroll({ children }: { readonly children: ReactNode }) {
     const isStill = useIsReducedMotion();
-    const [glide, setGlide] = useState<Lenis | null>(null);
+    const glide = useRef<Lenis | null>(null);
 
     useEffect(() => {
         if (isStill || !hasFinePointer()) return;
@@ -25,12 +25,12 @@ export function SmoothScroll({ children }: { readonly children: ReactNode }) {
         const { signal } = lifetime;
         const start = async () => {
             const lenis = await openGlide(signal);
-            if (!signal.aborted) setGlide(lenis);
+            if (!signal.aborted) glide.current = lenis;
         };
         void start();
         return () => {
             lifetime.abort();
-            setGlide(null);
+            glide.current = null;
         };
     }, [isStill]);
 

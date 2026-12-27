@@ -45,6 +45,24 @@ export function HydrateClient(properties: { children: ReactNode }) {
     );
 }
 
+export function load<
+    TQueryFnData,
+    TError,
+    TData,
+    TQueryData,
+    TQueryKey extends QueryKey,
+>(
+    options: QueryExecuteOptions<
+        TQueryFnData,
+        TError,
+        TData,
+        TQueryData,
+        TQueryKey
+    >,
+): Promise<TData> {
+    return getQueryClient().query(options);
+}
+
 export async function prefetch<
     TQueryFnData,
     TError,
@@ -60,5 +78,5 @@ export async function prefetch<
         TQueryKey
     >,
 ): Promise<void> {
-    await Promise.allSettled([getQueryClient().query(options)]);
+    await Promise.allSettled([load(options)]);
 }

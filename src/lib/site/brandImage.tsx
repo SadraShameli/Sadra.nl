@@ -1,4 +1,5 @@
 import 'server-only';
+import { cacheLife } from 'next/cache';
 import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -62,8 +63,30 @@ const BRAND_FONT_FILE = path.join(
 
 const ICON_GLYPH_RATIO = 0.62;
 
-export async function brandCardImage(): Promise<ImageResponse> {
-    return new ImageResponse(
+export async function brandCardImage(): Promise<Response> {
+    return imageResponse(await drawBrandCard());
+}
+
+export async function brandIconImage(spec: BrandIconSpec): Promise<Response> {
+    return imageResponse(await drawBrandIcon(spec));
+}
+
+async function brandFonts() {
+    const data = await readFile(BRAND_FONT_FILE);
+    return [
+        {
+            data,
+            name: BRAND_FONT_NAME,
+            style: 'normal' as const,
+            weight: BrandFontWeight.SemiBold,
+        },
+    ];
+}
+
+async function drawBrandCard(): Promise<ArrayBuffer> {
+    'use cache';
+    cacheLife('max');
+    const image = new ImageResponse(
         <div
             style={{
                 background: BrandColor.Background,
@@ -106,13 +129,16 @@ export async function brandCardImage(): Promise<ImageResponse> {
         </div>,
         { ...BRAND_CARD_SIZE, fonts: await brandFonts() },
     );
+    return image.arrayBuffer();
 }
 
-export async function brandIconImage({
+async function drawBrandIcon({
     cornerRatio,
     size,
-}: BrandIconSpec): Promise<ImageResponse> {
-    return new ImageResponse(
+}: BrandIconSpec): Promise<ArrayBuffer> {
+    'use cache';
+    cacheLife('max');
+    const image = new ImageResponse(
         <div
             style={{
                 alignItems: 'center',
@@ -131,16 +157,11 @@ export async function brandIconImage({
         </div>,
         { ...size, fonts: await brandFonts() },
     );
+    return image.arrayBuffer();
 }
 
-async function brandFonts() {
-    const data = await readFile(BRAND_FONT_FILE);
-    return [
-        {
-            data,
-            name: BRAND_FONT_NAME,
-            style: 'normal' as const,
-            weight: BrandFontWeight.SemiBold,
-        },
-    ];
+function imageResponse(image: ArrayBuffer): Response {
+    return new Response(image, {
+        headers: { 'Content-Type': BRAND_IMAGE_CONTENT_TYPE },
+    });
 }

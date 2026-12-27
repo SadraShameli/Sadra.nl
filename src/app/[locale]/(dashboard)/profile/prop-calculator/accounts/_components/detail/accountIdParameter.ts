@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { loadOrNotFound } from '~/trpc/loadOrNotFound';
-import { caller } from '~/trpc/server';
+import { load, trpc } from '~/trpc/server';
 
 export interface AccountPageSession {
     readonly id: string;
@@ -16,7 +16,9 @@ export interface AccountPageSession {
 const accountIdParameterSchema = z.uuid();
 
 const loadAccount = cache((id: string) =>
-    loadOrNotFound(() => caller.propAccounts.account.get({ id })),
+    loadOrNotFound(() =>
+        load(trpc.propAccounts.account.get.queryOptions({ id })),
+    ),
 );
 
 export async function accountLabelOf(

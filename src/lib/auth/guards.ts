@@ -9,22 +9,25 @@ import type { AppRoute } from '~/lib/i18n/AppRoute';
 import { isAdminOrAbove, isRoot } from '~/lib/auth/roles';
 import { readSession } from '~/lib/auth/session';
 import { redirect } from '~/lib/i18n/navigation';
-import { routes } from '~/lib/site/routes';
 
-export async function requireAdminUser(): Promise<Session['user']> {
-    const user = await requireSessionUser();
+export async function requireAdminUser(
+    loginRoute: AppRoute,
+): Promise<Session['user']> {
+    const user = await requireSessionUser(loginRoute);
     if (!isAdminOrAbove(user.role)) notFound();
     return user;
 }
 
-export async function requireRootUser(): Promise<Session['user']> {
-    const user = await requireSessionUser();
+export async function requireRootUser(
+    loginRoute: AppRoute,
+): Promise<Session['user']> {
+    const user = await requireSessionUser(loginRoute);
     if (!isRoot(user.role)) notFound();
     return user;
 }
 
 export async function requireSessionUser(
-    loginRoute: AppRoute = routes.auth.login,
+    loginRoute: AppRoute,
 ): Promise<Session['user']> {
     const session = await readSession();
     if (!session?.user.id) {

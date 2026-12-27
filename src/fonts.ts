@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Newsreader } from 'next/font/google';
+import { Geist, Geist_Mono } from 'next/font/google';
 
 const geist = Geist({
     display: 'swap',
@@ -8,16 +8,9 @@ const geist = Geist({
 
 const geistMono = Geist_Mono({
     display: 'swap',
+    preload: false,
     subsets: ['latin'],
     variable: '--font-geist-mono',
 });
 
-const newsreader = Newsreader({
-    axes: ['opsz'],
-    display: 'swap',
-    style: ['normal', 'italic'],
-    subsets: ['latin'],
-    variable: '--font-newsreader',
-});
-
-export { geist, geistMono, newsreader };
+export { geist, geistMono };

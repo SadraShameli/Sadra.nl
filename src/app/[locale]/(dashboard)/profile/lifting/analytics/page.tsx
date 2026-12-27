@@ -15,6 +15,7 @@ import { PageTransition } from '~/components/PageTransition';
 import { PendingPage } from '~/components/PendingPage';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { HydrateClient, prefetch, trpc } from '~/trpc/server';
 
@@ -48,7 +49,7 @@ export default async function LiftingAnalyticsPage() {
 }
 
 async function LiftingAnalyticsContent() {
-    await requireSessionUser();
+    await requireSessionUser(loginRedirectFor(routes.lifting.analytics));
     const now = new Date();
     const period = periodRange(DEFAULT_ANALYTICS_PERIOD, now);
     const year = yearRange(now);

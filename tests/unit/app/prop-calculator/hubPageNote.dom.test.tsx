@@ -27,6 +27,15 @@ vi.mock(
     }),
 );
 
+vi.mock('~/trpc/server', () => ({ prefetch: vi.fn(), trpc: {} }));
+
+vi.mock(
+    '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SignedInData',
+    () => ({
+        SignedInData: () => null,
+    }),
+);
+
 describe('the hub page note', () => {
     let container: HTMLDivElement;
     let root: Root;

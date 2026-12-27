@@ -63,14 +63,16 @@ describe('bookingLock', () => {
 });
 
 describe('isUnconfirmedRun', () => {
-    const refused = { error: 'x', status: 'failed' } as const;
-    const unsure = { ...refused, mayBePosted: true } as const;
-
     it.each([
-        ['every booking was refused', 'failed', { a: refused }, false],
-        ['a booking may be posted', 'failed', { a: refused, b: unsure }, true],
-        ['part of it is posted', 'partial', { b: unsure }, false],
-    ] as const)('knows when %s', (_name, status, outcomes, isUnconfirmed) => {
-        expect(isUnconfirmedRun({ outcomes, status })).toBe(isUnconfirmed);
-    });
+        ['every booking was refused', 'failed', false, false],
+        ['a booking may be posted', 'failed', true, true],
+        ['part of it is posted', 'partial', true, false],
+    ] as const)(
+        'knows when %s',
+        (_name, status, hasUncertainBooking, isUnconfirmed) => {
+            expect(isUnconfirmedRun({ hasUncertainBooking, status })).toBe(
+                isUnconfirmed,
+            );
+        },
+    );
 });

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import { SerifRomanPreload } from '~/components/SerifPreload';
 import { serverText } from '~/lib/i18n/serverText';
 import { forgotPasswordSearchSchema } from '~/lib/schemas/url';
 
@@ -12,7 +13,12 @@ interface ForgotPasswordPageProperties {
 export default function ForgotPasswordPage({
     searchParams,
 }: ForgotPasswordPageProperties) {
-    return <ForgotPasswordScreen isSent={wasLinkSent(searchParams)} />;
+    return (
+        <>
+            <SerifRomanPreload />
+            <ForgotPasswordScreen isSent={wasLinkSent(searchParams)} />
+        </>
+    );
 }
 
 export async function generateMetadata(): Promise<Metadata> {

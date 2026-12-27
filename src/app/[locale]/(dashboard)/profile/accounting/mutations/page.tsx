@@ -5,6 +5,8 @@ import { AccountingPageFrame } from '~/app/[locale]/(dashboard)/profile/accounti
 import { AccountingSection } from '~/app/[locale]/(dashboard)/profile/accounting/_components/AccountingSection';
 import { MutationsBrowser } from '~/app/[locale]/(dashboard)/profile/accounting/_components/MutationsBrowser';
 import { requireRootUser } from '~/lib/auth/guards';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
+import { routes } from '~/lib/site/routes';
 import { HydrateClient, prefetch, trpc } from '~/trpc/server';
 
 export function generateMetadata(): Promise<Metadata> {
@@ -24,7 +26,7 @@ export default function MutationsPage() {
 }
 
 async function MutationsContent() {
-    await requireRootUser();
+    await requireRootUser(loginRedirectFor(routes.accounting.mutations));
     await prefetch(trpc.accounting.credentials.list.queryOptions());
     return (
         <HydrateClient>

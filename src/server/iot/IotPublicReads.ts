@@ -1,24 +1,16 @@
 import 'server-only';
 import type { inferRouterInputs } from '@trpc/server';
 
-import { cacheLife, cacheTag, revalidateTag } from 'next/cache';
+import { cacheLife, cacheTag } from 'next/cache';
 
 import { type AppRouter, createCaller } from '~/server/api/root';
 import { db } from '~/server/db';
 
-export enum IotCacheTag {
-    Readings = 'iot-readings',
-    Registry = 'iot-registry',
-}
+import { IotCacheTag } from './iotCache';
 
 type IotInputs = inferRouterInputs<AppRouter>;
 
 const IOT_CACHE_PROFILE = 'minutes';
-const IOT_REVALIDATE_PROFILE = 'max';
-
-export function markIotReadingsStale(): void {
-    revalidateTag(IotCacheTag.Readings, IOT_REVALIDATE_PROFILE);
-}
 
 export async function readPublicDevice(
     input: IotInputs['device']['getDevice'],

@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { CapsulePage } from '~/components/CapsulePage';
 import { PageTransition } from '~/components/PageTransition';
 import { ScopedMessages } from '~/components/ScopedMessages';
+import { SerifItalicPreload } from '~/components/SerifPreload';
 import { serverText } from '~/lib/i18n/serverText';
 import { siteContent } from '~/lib/site/content';
 import { buildPublicPageMetadata } from '~/lib/site/metadata';
@@ -25,6 +26,7 @@ export const ensureStatic = 'prefetch';
 export default function ContactPage() {
     return (
         <PageTransition>
+            <SerifItalicPreload />
             <CapsulePage>
                 <ScopedMessages namespaces={['site']}>
                     <ContactCard />

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import { PageTransition } from '~/components/PageTransition';
 import { ScopedMessages } from '~/components/ScopedMessages';
+import { SerifPreload } from '~/components/SerifPreload';
 import { serverText } from '~/lib/i18n/serverText';
 import { siteContent } from '~/lib/site/content';
 import { emphasisHeading } from '~/lib/site/emphasisHeading';
@@ -39,6 +40,7 @@ export default async function HomePage() {
     const text = await serverText('site');
     return (
         <PageTransition>
+            <SerifPreload />
             <ScopedMessages namespaces={['sensorHub', 'site']}>
                 <main className="app-home overflow-x-clip">
                     <HeroStage />

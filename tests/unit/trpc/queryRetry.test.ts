@@ -1,5 +1,6 @@
 import { TRPCClientError } from '@trpc/client';
-import { describe, expect, it } from 'vitest';
+import { TRPCError } from '@trpc/server';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createQueryClient } from '~/trpc/query-client';
 
@@ -27,6 +28,14 @@ function failureOf(httpStatus: number) {
 }
 
 describe('query retries', () => {
+    beforeEach(() => {
+        vi.stubGlobal('window', {});
+    });
+
+    afterEach(() => {
+        vi.unstubAllGlobals();
+    });
+
     it.each([400, 401, 403, 404, 412])(
         'never repeats a request the server refused for good (%d)',
         async (status) => {
@@ -43,5 +52,12 @@ describe('query retries', () => {
 
     it('repeats a request that never reached the server', async () => {
         expect(await attemptsFor(new Error('offline'))).toBe(4);
+    });
+});
+
+describe('query retries on the server', () => {
+    it('never hold back a page for a read that failed', async () => {
+        const failure = new TRPCError({ code: 'INTERNAL_SERVER_ERROR' });
+        expect(await attemptsFor(failure)).toBe(1);
     });
 });

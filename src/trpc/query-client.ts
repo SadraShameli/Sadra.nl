@@ -27,7 +27,9 @@ export function createQueryClient(): QueryClient {
                 refetchOnMount: false,
                 refetchOnWindowFocus: false,
                 retry: (failureCount, error) =>
-                    failureCount < MAX_RETRIES && !isRefusedForGood(error),
+                    typeof window !== 'undefined' &&
+                    failureCount < MAX_RETRIES &&
+                    !isRefusedForGood(error),
                 staleTime: 30 * 1000,
             },
         },

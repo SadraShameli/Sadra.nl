@@ -21,7 +21,7 @@ function SkeletonText({
         <span
             aria-hidden
             className={cn(
-                'inline-block h-[0.75em] w-24 max-w-full animate-pulse rounded-sm bg-ink/10 align-middle',
+                'inline-block h-[0.75em] w-24 max-w-full animate-pulse rounded-sm bg-ink/10 align-middle opacity-100 transition-opacity delay-150 duration-500 ease-out starting:opacity-0',
                 className,
             )}
             data-slot="skeleton"

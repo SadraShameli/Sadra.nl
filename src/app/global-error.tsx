@@ -9,7 +9,7 @@ import type { SectionErrorProperties } from '~/components/SectionError';
 import { AnimatedPageTitle } from '~/components/AnimatedPageTitle';
 import { Button } from '~/components/ui/button';
 import { useReportedError } from '~/components/useReportedError';
-import { geist, geistMono, newsreader } from '~/fonts';
+import { geist, geistMono } from '~/fonts';
 import { documentLocale } from '~/lib/i18n/documentLocale';
 import { DEFAULT_LOCALE, Locale } from '~/lib/i18n/Locale';
 import { lastErrorText } from '~/lib/i18n/messages/en/lastError';
@@ -38,12 +38,7 @@ export default function GlobalError({ error, retry }: SectionErrorProperties) {
     useReportedError(error);
     return (
         <html
-            className={cn(
-                'antialiased',
-                newsreader.variable,
-                geist.variable,
-                geistMono.variable,
-            )}
+            className={cn('antialiased', geist.variable, geistMono.variable)}
             lang={locale}
             suppressHydrationWarning
         >

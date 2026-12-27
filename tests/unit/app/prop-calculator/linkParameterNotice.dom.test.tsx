@@ -31,6 +31,15 @@ vi.mock('~/lib/auth/client', () => ({
     useSession: () => ({ data: null, error: null, isPending: false }),
 }));
 
+vi.mock('~/trpc/server', () => ({ prefetch: vi.fn(), trpc: {} }));
+
+vi.mock(
+    '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SignedInData',
+    () => ({
+        SignedInData: () => null,
+    }),
+);
+
 vi.mock('~/trpc/react', async () => {
     const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
     return trpcDoubleReact({

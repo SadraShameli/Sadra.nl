@@ -61,10 +61,11 @@ import {
     adminUserCreateInputSchema,
 } from '~/lib/schemas/auth';
 
-const USERS_PAGE_SIZE = 200;
+import { type UserRow, USERS_PAGE_SIZE, USERS_QUERY_KEY } from './userList';
+
 const USERS_QUERY = {
     queryFn: loadUsers,
-    queryKey: ['admin', 'users'],
+    queryKey: USERS_QUERY_KEY,
     refetchOnMount: 'always',
 } as const;
 
@@ -73,15 +74,6 @@ const ROLE_TONE: Readonly<Record<Role, StatusBadgeTone>> = {
     root: StatusBadgeTone.Attention,
     user: StatusBadgeTone.Neutral,
 };
-
-interface UserRow {
-    createdAt: Date | string;
-    email: string;
-    id: string;
-    image?: null | string;
-    name: string;
-    role?: null | string;
-}
 
 class UserListError extends Error {
     constructor(message = 'Could not load users') {

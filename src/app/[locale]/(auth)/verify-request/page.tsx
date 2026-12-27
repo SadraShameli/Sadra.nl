@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 
+import { SerifRomanPreload } from '~/components/SerifPreload';
 import { EmailLink } from '~/lib/auth/EmailLink';
 import { serverText } from '~/lib/i18n/serverText';
 import { verifyRequestSearchSchema } from '~/lib/schemas/url';
@@ -18,7 +19,12 @@ export default function VerifyRequestPage({
 }: {
     readonly searchParams: SearchParams;
 }) {
-    return <LinkSent link={readSentLink(searchParams)} />;
+    return (
+        <>
+            <SerifRomanPreload />
+            <LinkSent link={readSentLink(searchParams)} />
+        </>
+    );
 }
 
 async function readSentLink(searchParams: SearchParams): Promise<SentLink> {

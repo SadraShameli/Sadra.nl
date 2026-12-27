@@ -2,6 +2,11 @@ import type { Grade, Outcome, WeightCategory } from '~/lib/trading/types';
 
 import { PLAN_TIMEZONE } from '~/lib/trading/defaults';
 
+export type CalendarAssessment = Pick<
+    LightAssessment,
+    'createdAt' | 'grade' | 'outcome' | 'outcomeR'
+>;
+
 export interface LightAssessment {
     actualRiskTaken?: null | number;
     componentScores?: null | Partial<
@@ -170,7 +175,7 @@ interface ImpactSummary {
 
 export function calendarWeeks(
     monthIso: string,
-    rows: LightAssessment[],
+    rows: CalendarAssessment[],
 ): CalendarWeek[] {
     return dayCellGrid(monthIso, rows)
         .map((week) => {
@@ -209,7 +214,7 @@ export function componentScoreCorrelation(
     }));
 }
 
-export function computeStreaks(rows: LightAssessment[]): StreakStats {
+export function computeStreaks(rows: CalendarAssessment[]): StreakStats {
     const sorted = rows
         .filter((r) => isCountedOutcome(r.outcome))
         .toSorted(
@@ -320,7 +325,7 @@ export function dateKey(d: Date | string, tz = PLAN_TIMEZONE): string {
 
 export function dayCellGrid(
     monthIso: string,
-    rows: LightAssessment[],
+    rows: CalendarAssessment[],
 ): DayCell[][] {
     const [yString, mString] = monthIso.split('-', 2);
     const year = Number(yString);
@@ -405,7 +410,7 @@ export function dayOfWeek(d: Date | string, tz = PLAN_TIMEZONE): number {
     return map[weekday] ?? 0;
 }
 
-export function dayOfWeekStats(rows: LightAssessment[]): {
+export function dayOfWeekStats(rows: CalendarAssessment[]): {
     avgR: number;
     count: number;
     dow: number;
@@ -654,7 +659,7 @@ export function hasOutcome(row: Pick<LightAssessment, 'outcome'>): boolean {
     return isCountedOutcome(row.outcome);
 }
 
-export function hasOutcomeR<T extends LightAssessment>(
+export function hasOutcomeR<T extends CalendarAssessment>(
     row: T,
 ): row is T & { outcomeR: number } {
     return (
@@ -821,6 +826,8 @@ function summarizeImpactBucket(b: ImpactBucket): ImpactSummary {
     };
 }
 
-function winsIn(rows: readonly LightAssessment[]): number {
+function winsIn(
+    rows: readonly Pick<LightAssessment, 'outcome'>[],
+): number {
     return rows.filter((r) => r.outcome === 'win').length;
 }

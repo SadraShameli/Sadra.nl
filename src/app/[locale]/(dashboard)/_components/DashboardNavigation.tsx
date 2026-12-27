@@ -55,6 +55,7 @@ import {
     type DashboardLocation,
     dashboardLocation,
 } from './navigationItems';
+import { SessionWatch } from './SessionWatch';
 import { DashboardUserContext, VisitorLock } from './VisitorLock';
 
 interface SignedInProperties {
@@ -77,6 +78,9 @@ export function DashboardNavigation({ user }: SignedInProperties) {
                     onPaletteOpenChange={setIsPaletteOpen}
                     user={user}
                 />
+            </Suspense>
+            <Suspense fallback={null}>
+                <SessionWatch user={user} />
             </Suspense>
             {!isMobile && (
                 <Sidebar

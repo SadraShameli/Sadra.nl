@@ -174,7 +174,11 @@ describe('POST /api/reading', () => {
         );
         expect(response.status).toBe(201);
         expect(await response.text()).toBe('');
-        expect(storedReadings(queries)).toHaveLength(2);
+        const stored = storedReadings(queries);
+        expect(stored).toHaveLength(1);
+        expect(
+            stored.flatMap((query) => insertedColumnValues(query, 'sensor_id')),
+        ).toEqual([1, 2]);
     });
 
     it('answers 401 without a token and leaves the body unread', async () => {

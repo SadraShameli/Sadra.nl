@@ -21,7 +21,7 @@ import {
     calendarWeeks,
     dateKey,
     hasOutcome,
-    type LightAssessment,
+    type CalendarAssessment,
     tradeTotals,
 } from '~/lib/trading/analytics';
 import { cn } from '~/lib/utilities';
@@ -31,7 +31,7 @@ import { DayOfWeekChart } from './calendar/DayOfWeekChart';
 import { StreaksPanel } from './calendar/StreaksPanel';
 
 interface CalendarViewProperties {
-    assessments: LightAssessment[];
+    assessments: CalendarAssessment[];
     month: string;
     today: string;
 }

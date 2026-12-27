@@ -41,16 +41,13 @@ export function interruptedOutcomes({
 }
 
 export function isUnconfirmedRun({
-    outcomes,
+    hasUncertainBooking,
     status,
 }: {
-    readonly outcomes: RunOutcomes;
+    readonly hasUncertainBooking: boolean;
     readonly status: RunStatus;
 }): boolean {
-    return (
-        status === 'failed' &&
-        Object.values(outcomes).some(({ mayBePosted }) => mayBePosted === true)
-    );
+    return status === 'failed' && hasUncertainBooking;
 }
 
 export function mergedOutcomes(

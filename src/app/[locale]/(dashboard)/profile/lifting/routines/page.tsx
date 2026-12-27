@@ -14,6 +14,7 @@ import { PendingPage } from '~/components/PendingPage';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { loadExerciseNames } from '~/lib/lifting/loadExerciseNames';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { HydrateClient, prefetch, trpc } from '~/trpc/server';
 
@@ -51,7 +52,7 @@ export default async function LiftingRoutinesPage() {
 }
 
 async function LiftingRoutinesContent() {
-    await requireSessionUser();
+    await requireSessionUser(loginRedirectFor(routes.lifting.routines));
     const [exerciseNames] = await Promise.all([
         loadExerciseNames(),
         prefetch(trpc.lifting.routine.list.queryOptions()),

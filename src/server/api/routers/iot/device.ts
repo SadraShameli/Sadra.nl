@@ -31,6 +31,7 @@ import {
 import { device, location, reading, recording } from '~/server/db/schemas/iot';
 import { generateDeviceToken } from '~/server/helpers/device-token';
 
+import { registryAdminProcedure } from './iotAdminProcedures';
 import { findPublicRecordings } from './recording';
 import { getSensor } from './sensor';
 
@@ -64,7 +65,7 @@ function storedDate(value: string): Date | null {
 }
 
 export const deviceRouter = createTRPCRouter({
-    create: adminProcedure
+    create: registryAdminProcedure
         .input(deviceCreateSchema)
         .mutation(async ({ ctx, input }) => {
             const [loc] = await ctx.db
@@ -103,7 +104,7 @@ export const deviceRouter = createTRPCRouter({
             return { id: inserted?.id };
         }),
 
-    delete: adminProcedure
+    delete: registryAdminProcedure
         .input(idInputSchema)
         .mutation(async ({ ctx, input }) => {
             await ctx.db.delete(device).where(eq(device.id, input.id));
@@ -262,7 +263,7 @@ export const deviceRouter = createTRPCRouter({
             return { ok: true };
         }),
 
-    update: adminProcedure
+    update: registryAdminProcedure
         .input(deviceUpdateSchema)
         .mutation(async ({ ctx, input }) => {
             const { id, ...rest } = input;

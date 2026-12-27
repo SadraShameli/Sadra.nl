@@ -60,7 +60,12 @@ async function cachedOfficialExercises(): Promise<OfficialExerciseCatalog> {
                     alias: liftingExerciseAlias.alias,
                     exerciseId: liftingExerciseAlias.exerciseId,
                 })
-                .from(liftingExerciseAlias),
+                .from(liftingExerciseAlias)
+                .innerJoin(
+                    liftingExercise,
+                    eq(liftingExercise.id, liftingExerciseAlias.exerciseId),
+                )
+                .where(isNull(liftingExercise.ownerId)),
         ]),
     );
     const aliases: Record<string, string[]> = {};

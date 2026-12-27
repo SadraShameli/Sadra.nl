@@ -7,6 +7,7 @@ import { AuthCard } from '~/app/[locale]/(auth)/_components/AuthCard';
 import { AuthLink } from '~/app/[locale]/(auth)/_components/AuthLink';
 import { BackToLogin } from '~/app/[locale]/(auth)/_components/BackToLogin';
 import { Letter, LetterState, PowerSwitch } from '~/components/objects';
+import { SerifRomanPreload } from '~/components/SerifPreload';
 import { Button } from '~/components/ui/button';
 import { EmailLink } from '~/lib/auth/EmailLink';
 import { Link } from '~/lib/i18n/navigation';
@@ -33,13 +34,18 @@ export default function AuthErrorPage({
 }: AuthErrorPageProperties) {
     const t = useTranslations('auth.authError');
     return (
-        <Suspense
-            fallback={
-                <LoginProblem problem={{ link: null, message: t('unknown') }} />
-            }
-        >
-            <ReadProblem problem={readProblem(searchParams)} />
-        </Suspense>
+        <>
+            <SerifRomanPreload />
+            <Suspense
+                fallback={
+                    <LoginProblem
+                        problem={{ link: null, message: t('unknown') }}
+                    />
+                }
+            >
+                <ReadProblem problem={readProblem(searchParams)} />
+            </Suspense>
+        </>
     );
 }
 
