@@ -37,9 +37,11 @@ export {
     documentedPolicySpecSchema,
 } from './DocumentedPolicySpec';
 export {
-    applicableTimelineGaps,
     DOCUMENTED_POLICY_TIMELINE_GAPS,
     DocumentedPolicyTimelineGap,
+} from './DocumentedPolicyTimelineGap';
+export {
+    applicableTimelineGaps,
     documentedPolicyTimelineInputs,
 } from './documentedPolicyTimelineInputs';
 export {

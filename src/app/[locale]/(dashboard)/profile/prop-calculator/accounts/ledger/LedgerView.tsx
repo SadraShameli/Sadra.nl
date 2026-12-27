@@ -18,11 +18,11 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/DetailParts';
 import { useRecordDialog } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/useRecordDialog';
 import { GrossOnlyPayoutsNote } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/GrossOnlyPayoutsNote';
+import { LEDGER_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import {
     feeKindLabel,
-    LEDGER_LIST_INPUT,
     payoutStatusLabel,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/recordLabels';
 import {
     ErrorNoticeTitle,
     QueryErrorNotice,

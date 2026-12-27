@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 
-import { joinedPayoutPath } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerModel';
+import { joinedPayoutPath } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutTexts';
 import { overviewOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewJobs';
 import {
     type OverviewOutcome,

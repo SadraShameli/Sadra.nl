@@ -1,4 +1,4 @@
-import type { OverviewEngine } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import type { OverviewEngine } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import type { TextContext } from '~/lib/i18n/Translator';
 import type { AccountsText } from '~/lib/prop-accounts/core';
 import type { EngineText } from '~/lib/prop-calculator/EngineText';

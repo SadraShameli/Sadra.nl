@@ -31,11 +31,8 @@ import {
     shownPayoutInputs,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerFields';
 import {
-    isTerminalPayoutGate,
-    payoutBlockReasonText,
     payoutFirmMinimumMessage,
     payoutMissingInputText,
-    payoutPathStepText,
     type PayoutPlannerAccountInput,
     type PayoutPlannerBlockedResult,
     type PayoutPlannerReadyResult,
@@ -59,6 +56,11 @@ import {
     sweepLossText,
     sweepVerdict,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutSweepVerdict';
+import {
+    isTerminalPayoutGate,
+    payoutBlockReasonText,
+    payoutPathStepText,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutTexts';
 import {
     SAMPLE_AMOUNT,
     SAMPLE_ERROR,

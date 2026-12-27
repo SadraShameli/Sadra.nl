@@ -10,11 +10,13 @@ import {
     combinedNote,
     decisionsCaveatFor,
     type OverviewAlerts,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
+import {
     portfolioLoad,
     type PortfolioLoad,
     type PortfolioQueries,
     PortfolioSource,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import {
     type AccountAlert,
     AlertKind,

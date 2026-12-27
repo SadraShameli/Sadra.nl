@@ -1,4 +1,4 @@
-import { fundedCycleSeedFromTracker } from '~/lib/prop-calculator/advisor/FundedFromStateSweep';
+import { fundedCycleSeedFromTracker } from '~/lib/prop-calculator/advisor/FundedCycleSeedFromTracker';
 import { evaluateDocumentedPayout } from '~/lib/prop-calculator/advisor/PayoutReadiness';
 import {
     type DocumentedPolicySpec,
@@ -35,18 +35,8 @@ import {
     livePlanApplicability,
 } from '~/lib/prop-calculator/firms';
 
+import { EvalMilestoneGap, MilestoneKind } from './MilestoneKind';
 import { ValueResultKind } from './ValueEstimate';
-
-export enum EvalMilestoneGap {
-    ConsistencyNotMet = 'consistency-not-met',
-    MinTradingDaysNotMet = 'min-trading-days-not-met',
-}
-
-export enum MilestoneKind {
-    Eval = 'eval',
-    Funded = 'funded',
-    Live = 'live',
-}
 
 export interface ClosedSession {
     readonly account: ReconstructedFundedOrEvalAccount;

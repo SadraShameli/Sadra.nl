@@ -62,7 +62,7 @@ import {
     type OverviewAccountRow,
     OverviewSectionStatus,
     type PortfolioLoad,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import { useOverviewWorker } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/useOverviewWorker';
 import { usePortfolioData } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/usePortfolioData';
 import { useText } from '~/lib/i18n/useText';

@@ -4,14 +4,13 @@ import { useMemo } from 'react';
 import { ACCOUNT_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import { useTRPC } from '~/trpc/react';
 
+import { EVENT_LIST_INPUT, LEDGER_LIST_INPUT } from './portfolioListInputs';
 import {
-    EVENT_LIST_INPUT,
-    LEDGER_LIST_INPUT,
     type PortfolioLoad,
     portfolioLoad,
     type PortfolioQueries,
     PortfolioSource,
-} from './overviewModel';
+} from './portfolioLoad';
 
 export function usePortfolioData(): PortfolioLoad {
     const queries = usePortfolioQueries();

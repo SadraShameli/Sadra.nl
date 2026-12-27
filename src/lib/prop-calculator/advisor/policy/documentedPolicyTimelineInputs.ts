@@ -17,6 +17,10 @@ import {
     documentedPolicySpecSchema,
 } from './DocumentedPolicySpec';
 import {
+    DOCUMENTED_POLICY_TIMELINE_GAPS,
+    DocumentedPolicyTimelineGap,
+} from './DocumentedPolicyTimelineGap';
+import {
     documentedLiveTransferHazard,
     resolveDocumentedPayoutRequestSize,
     resolveDocumentedPlan,
@@ -24,18 +28,7 @@ import {
     verifiedCumulativeTriggerOf,
 } from './documentedTerms';
 
-export enum DocumentedPolicyTimelineGap {
-    CumulativePayoutTrigger = 'cumulative-payout-trigger',
-    FundedRrDiffersFromStrategyRr = 'funded-rr-differs-from-strategy-rr',
-    IntradayPathStepsPerR = 'intraday-path-steps-per-r',
-    LiveAccountMoney = 'live-account-money',
-    RebuyLagDays = 'rebuy-lag-days',
-}
-
 const FUNDED_RR_TOLERANCE = 1e-9;
-
-export const DOCUMENTED_POLICY_TIMELINE_GAPS: readonly DocumentedPolicyTimelineGap[] =
-    Object.values(DocumentedPolicyTimelineGap);
 
 export function applicableTimelineGaps(
     spec: DocumentedPolicySpec,

@@ -14,7 +14,7 @@ import {
     type NextRoundToolsRequest,
     ToolsRequestKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
-import { DEFAULT_REALIZED_HORIZON_DAYS } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import { DEFAULT_REALIZED_HORIZON_DAYS } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import {
     accountRoundId,
     accountsPartText,

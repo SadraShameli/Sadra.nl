@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { OverviewAlert } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import type { OverviewAlert } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 
 import { AlertActionTarget } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/alertAction';
 import { groupAlertsByKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/AlertGroups';

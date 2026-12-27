@@ -4,7 +4,7 @@ import type { Messages } from '~/lib/i18n/messages';
 import {
     ledgerOrDateFailure,
     OverviewSectionStatus,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import {
     type ConsistencyStatus,
     ConsistencyStatusKind,

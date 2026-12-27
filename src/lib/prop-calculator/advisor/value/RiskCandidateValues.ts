@@ -26,7 +26,10 @@ import {
 } from '~/lib/prop-calculator/core';
 import { simulate } from '~/lib/prop-calculator/simulator';
 
-import { tradeValueSwing, type TradeValueSwingResult } from './TradeValueSwing';
+import type { TradeValueSwingResult } from './TradeValueSwingResult';
+
+import { continuationValue } from './ContinuationValue';
+import { tradeValueSwing } from './TradeValueSwing';
 import { requireValue } from './ValueChain';
 import {
     conservativeGapStandardError,
@@ -80,14 +83,6 @@ export interface RiskCandidateValuesResult {
 interface DurationCharges {
     readonly creditFree: number;
     readonly creditInclusive: number;
-}
-
-export function continuationValue(
-    p: number,
-    vWin: number,
-    vLoss: number,
-): number {
-    return p * vWin + (1 - p) * vLoss;
 }
 
 export function riskCandidateValues(

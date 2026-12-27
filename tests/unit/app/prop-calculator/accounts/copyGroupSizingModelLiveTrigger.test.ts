@@ -4,7 +4,7 @@ import type {
     OverviewAccountRow,
     OverviewPayoutRow,
     OverviewSnapshotRow,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 
 import {
     type CopyGroupAccount,

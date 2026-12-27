@@ -1,5 +1,3 @@
-import type { UncertainValue } from '~/lib/prop-calculator/stats';
-
 import {
     type DocumentedPolicySpec,
     documentedPolicySpecSchema,
@@ -11,6 +9,8 @@ import {
 } from '~/lib/prop-calculator/advisor/ReconstructedAccount';
 import { TradingPhase } from '~/lib/prop-calculator/core';
 
+import type { TradeValueSwingResult } from './TradeValueSwingResult';
+
 import { closedSessionOf } from './MilestoneState';
 import { valueAtState } from './ValueAtState';
 import { requireValue, valueAfterPass } from './ValueChain';
@@ -18,10 +18,8 @@ import {
     notModeled,
     valueGap,
     type ValueNotModeledResult,
-    type ValueResult,
     ValueResultKind,
     ValueUnavailableReason,
-    withCashAdded,
 } from './ValueEstimate';
 
 export type TradeValueSwingOutcome =
@@ -31,31 +29,6 @@ export interface TradeValueSwingRequest {
     readonly earlierRisks?: readonly number[];
     readonly risk: number;
     readonly rr: number;
-}
-
-export interface TradeValueSwingResult {
-    readonly afterLoss: ValueResult;
-    readonly afterLossBusted: boolean;
-    readonly afterLossRebuyLagDays: null | number;
-    readonly afterWin: ValueResult;
-    readonly deltaLoss: UncertainValue;
-    readonly deltaWin: UncertainValue;
-    readonly kind: ValueResultKind.Swing;
-    readonly now: ValueResult;
-    readonly winProbability: number;
-}
-
-export function netOfReplacementFee(
-    swing: TradeValueSwingResult,
-    replacementFee: number,
-): TradeValueSwingResult {
-    if (!swing.afterLossBusted) return swing;
-    const afterLoss = withCashAdded(swing.afterLoss, 0 - replacementFee);
-    return {
-        ...swing,
-        afterLoss,
-        deltaLoss: valueGap(swing.now, afterLoss),
-    };
 }
 
 export function tradeValueSwing(

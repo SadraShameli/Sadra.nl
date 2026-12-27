@@ -5,12 +5,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AccountListAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 
 import { HubBody } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/hub/HubBody';
+import { hubPortfolioOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio';
+import { portfolioAlerts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import {
     accountStatesForRows,
-    hubPortfolioOf,
     type OverviewSnapshotRow,
-    portfolioAlerts,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import {
     AccountEventKind,
     AccountStage,
@@ -112,7 +112,7 @@ const harness = vi.hoisted(() => {
 });
 
 vi.mock(
-    '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel',
+    '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio',
     { spy: true },
 );
 

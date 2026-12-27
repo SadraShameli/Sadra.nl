@@ -13,8 +13,8 @@ import {
     type ReconstructedFundedOrEvalAccount,
     ReconstructedLiveKind,
 } from '~/lib/prop-calculator/advisor';
+import { continuationValue } from '~/lib/prop-calculator/advisor/value/ContinuationValue';
 import {
-    continuationValue,
     RiskCandidateBasis,
     riskCandidateValues,
 } from '~/lib/prop-calculator/advisor/value/RiskCandidateValues';

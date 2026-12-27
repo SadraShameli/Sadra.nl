@@ -44,13 +44,14 @@ import {
     liveTransferValueAfterPayout,
 } from '~/lib/prop-calculator/simulator';
 
+import { evalStartAccount } from './EvalStartAccount';
+import { MilestoneKind } from './MilestoneKind';
 import {
     accountAfterClosedSession,
     copiedFundedTracker,
     documentedPayoutEvaluation,
     documentedRetainedCushion,
     type FundedMilestone,
-    MilestoneKind,
     milestoneState,
 } from './MilestoneState';
 import {
@@ -124,21 +125,6 @@ type PayoutBlocker = EligibilityShortfall | PayoutGate;
 
 class ChainStepFailure {
     constructor(readonly reason: string) {}
-}
-
-export function evalStartAccount(plan: Plan): ReconstructedFundedOrEvalAccount {
-    const state = plan.initialState();
-    return {
-        assumptions: [],
-        contractLimit: null,
-        cushion: state.balance - state.threshold,
-        fundedTracker: null,
-        kind: TradingPhase.Eval,
-        ...NO_PENDING_PAYOUT_COUNTS,
-        plan,
-        resolvedDailyLossLimit: null,
-        state,
-    };
 }
 
 export function firstPayoutEligibleAccount(

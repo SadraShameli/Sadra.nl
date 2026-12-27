@@ -29,6 +29,7 @@ import {
 
 import type { FundedSimStart, SimStart } from './types';
 
+import { CopyGroupSimulationRejectionKind } from './CopyGroupSimulationRejectionKind';
 import {
     assertDeclaredSizingMatchesPhase,
     SIM_INPUTS_REFUSAL_PREFIX,
@@ -43,13 +44,6 @@ import {
 } from './PhaseStats';
 import { simStartIssue } from './simStartValidation';
 import { assertPositiveSafeInteger } from './validation';
-
-export enum CopyGroupSimulationRejectionKind {
-    DuplicateMemberId = 'duplicate-member-id',
-    EvalGroupsNotSupported = 'eval-groups-not-supported',
-    MemberRefused = 'member-refused',
-    MixedStage = 'mixed-stage',
-}
 
 export enum CopyGroupSimulationResultKind {
     Rejected = 'rejected',

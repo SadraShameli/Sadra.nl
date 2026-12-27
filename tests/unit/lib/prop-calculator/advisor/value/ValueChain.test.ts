@@ -22,14 +22,14 @@ import {
     type ValueAssumption,
     valueAssumptionText,
 } from '~/lib/prop-calculator/advisor/value';
+import { evalStartAccount } from '~/lib/prop-calculator/advisor/value/EvalStartAccount';
+import { MilestoneKind } from '~/lib/prop-calculator/advisor/value/MilestoneKind';
 import {
     accountAfterClosedSession,
-    MilestoneKind,
     milestoneState,
 } from '~/lib/prop-calculator/advisor/value/MilestoneState';
 import { valueAtState } from '~/lib/prop-calculator/advisor/value/ValueAtState';
 import {
-    evalStartAccount,
     firstPayoutEligibleAccount,
     freshFundedAccount,
     fundedTrackerAfterMilestonePayout,

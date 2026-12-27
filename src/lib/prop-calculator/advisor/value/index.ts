@@ -1,17 +1,18 @@
+export { continuationValue } from './ContinuationValue';
+export { evalStartAccount } from './EvalStartAccount';
 export {
     fundedValueEstimate,
     type FundedValueEstimateResult,
     type FundedValueSampleRange,
 } from './FundedValueEstimate';
+export { EvalMilestoneGap, MilestoneKind } from './MilestoneKind';
 export {
     accountAfterClosedSession,
     type ClosedSession,
     closedSessionOf,
     type EvalMilestone,
-    EvalMilestoneGap,
     type FundedMilestone,
     type LiveMilestone,
-    MilestoneKind,
     type MilestoneNotModeled,
     type MilestoneOutcome,
     milestoneState,
@@ -33,10 +34,9 @@ export {
     RetireComparisonReason,
     type RetireComparisonRequest,
     type RetireComparisonResult,
-    RetireComparisonVerdict,
 } from './RetireComparison';
+export { RetireComparisonVerdict } from './RetireComparisonVerdict';
 export {
-    continuationValue,
     RiskCandidateBasis,
     type RiskCandidatePlacement,
     type RiskCandidateRequest,
@@ -45,13 +45,16 @@ export {
     type RiskCandidateValuesOutcome,
     type RiskCandidateValuesResult,
 } from './RiskCandidateValues';
+export { startStateOf } from './StartState';
 export {
-    netOfReplacementFee,
     tradeValueSwing,
     type TradeValueSwingOutcome,
     type TradeValueSwingRequest,
-    type TradeValueSwingResult,
 } from './TradeValueSwing';
+export {
+    netOfReplacementFee,
+    type TradeValueSwingResult,
+} from './TradeValueSwingResult';
 export {
     type SessionReason,
     SessionReasonKind,
@@ -60,9 +63,8 @@ export {
     valueAssumptionSchema,
     valueAssumptionText,
 } from './ValueAssumption';
-export { startStateOf, valueAtState } from './ValueAtState';
+export { valueAtState } from './ValueAtState';
 export {
-    evalStartAccount,
     firstPayoutEligibleAccount,
     firstPayoutEligibleAssumptions,
     type FirstPayoutEligibleBuild,

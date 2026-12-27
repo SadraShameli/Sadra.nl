@@ -3,7 +3,7 @@ import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calc
 import {
     joinedPayoutPath,
     payoutPathStepText,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutTexts';
 import { sentenceOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
 import { TradingPhase } from '~/lib/prop-calculator';
 import {

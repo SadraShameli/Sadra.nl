@@ -23,12 +23,14 @@ import { useIsClient } from '~/components/useIsClient';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { useErrorText } from '~/lib/i18n/useText';
 
+import type { OverviewEngine } from './portfolioAlerts';
+
 import {
     type GroupDelivery,
     slotEngineFromGroups,
     uniformSlotEngine,
 } from './engineSlot';
-import { NO_OVERVIEW_ENGINE, type OverviewEngine } from './overviewModel';
+import { NO_OVERVIEW_ENGINE } from './overviewModel';
 import { writtenOutcome } from './writtenOutcome';
 
 const WORKERS_UNAVAILABLE = errorText('propTools.worker.unavailable');

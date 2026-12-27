@@ -16,10 +16,12 @@ import {
     resolveDocumentedRetainedCushion,
 } from '~/lib/prop-calculator/advisor/policy';
 import {
-    accountAfterClosedSession,
-    closedSessionOf,
     EvalMilestoneGap,
     MilestoneKind,
+} from '~/lib/prop-calculator/advisor/value/MilestoneKind';
+import {
+    accountAfterClosedSession,
+    closedSessionOf,
     milestoneState,
 } from '~/lib/prop-calculator/advisor/value/MilestoneState';
 import {

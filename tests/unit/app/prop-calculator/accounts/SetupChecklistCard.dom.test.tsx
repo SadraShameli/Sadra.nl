@@ -6,7 +6,7 @@ import {
     type SetupChecklistCardModel,
     setupChecklistCardOf,
     SetupRowStatus,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio';
 import {
     SetupChecklistCard,
     SetupChecklistCompact,

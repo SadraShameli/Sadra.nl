@@ -12,11 +12,13 @@ import {
     buildOverview,
     type OverviewLedgerCards,
     type OverviewModel,
+} from './overviewModel';
+import {
     OverviewSectionStatus,
     type PortfolioLoad,
     portfolioLoad,
     PortfolioSource,
-} from './overviewModel';
+} from './portfolioLoad';
 
 const PENDING_DAY = '2000-01-01';
 

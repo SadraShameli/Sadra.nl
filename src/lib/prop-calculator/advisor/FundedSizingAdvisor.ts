@@ -44,6 +44,14 @@ import type {
     FundedSweepEngineOptimumResult,
     PayoutSizeSweepEngineOptimumResult,
 } from './EngineOptimumRunner';
+import type {
+    FundedFromStateOptimum,
+    FundedFromStateSweepRequest,
+} from './FundedFromStateSweep';
+import type {
+    PayoutSizeSweepOptimum,
+    PayoutSizeSweepRequest,
+} from './PayoutSizeSweep';
 import type { SizingPlacement } from './PlaceableMinimum';
 
 import { adviceProvenance } from './AdviceProvenance';
@@ -86,12 +94,8 @@ import {
     fundedConsistencyCeiling,
     fundedConsistencyNote,
 } from './FundedConsistencyCeiling';
-import {
-    fundedCycleSeedFromTracker,
-    type FundedFromStateOptimum,
-    FundedFromStateOptimumResultKind,
-    type FundedFromStateSweepRequest,
-} from './FundedFromStateSweep';
+import { fundedCycleSeedFromTracker } from './FundedCycleSeedFromTracker';
+import { FundedFromStateOptimumResultKind } from './FundedFromStateOptimumResultKind';
 import {
     areLiveTriggersEnginePriced,
     type LiveTriggerLimits,
@@ -106,11 +110,7 @@ import {
     type FundedPayoutRuleContext,
     fundedPayoutRuleContextOf,
 } from './PayoutRequestRule';
-import {
-    type PayoutSizeSweepOptimum,
-    type PayoutSizeSweepRequest,
-    PayoutSizeSweepResultKind,
-} from './PayoutSizeSweep';
+import { PayoutSizeSweepResultKind } from './PayoutSizeSweepResultKind';
 import { NO_PERSONAL_CAPS, type PersonalCaps } from './PersonalCaps';
 import {
     cappedRisk,
