@@ -15,7 +15,8 @@ function ReportedFailure({ error, retry }: ErrorInfo) {
         const lifetime = new AbortController();
         const { signal } = lifetime;
         const tryAgain = () => {
-            if (document.visibilityState === 'visible') retry();
+            if (document.visibilityState === 'visible' && navigator.onLine)
+                retry();
         };
         document.addEventListener('visibilitychange', tryAgain, { signal });
         window.addEventListener('online', tryAgain, { signal });

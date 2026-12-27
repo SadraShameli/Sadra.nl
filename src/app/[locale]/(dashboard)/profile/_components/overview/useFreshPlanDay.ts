@@ -15,6 +15,6 @@ export function useFreshPlanDay(
     const isStale =
         now !== null && shownDay !== undefined && shownDay !== dateKey(now);
     useEffect(() => {
-        if (isStale && !isPageCovered()) router.refresh();
+        if (isStale && navigator.onLine && !isPageCovered()) router.refresh();
     }, [isStale, minute, router]);
 }
