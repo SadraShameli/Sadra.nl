@@ -58,6 +58,7 @@ import {
     type DashboardLocation,
     dashboardLocation,
 } from './navigationItems';
+import { SessionWatch } from './SessionWatch';
 import { useDialogOnDemand } from './useDialogOnDemand';
 import { usePaletteHint, usePaletteShortcut } from './usePaletteShortcut';
 import { DashboardUserContext, VisitorLock } from './VisitorLock';
@@ -93,6 +94,9 @@ export function DashboardNavigation({ user }: SignedInProperties) {
                     Palette={palette.Dialog}
                     user={user}
                 />
+            </Suspense>
+            <Suspense fallback={null}>
+                <SessionWatch user={user} />
             </Suspense>
             {!isMobile && (
                 <Sidebar

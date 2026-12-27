@@ -20,6 +20,7 @@ const ROOT_USER: DashboardUser = {
     email: 'ada@example.test',
     name: 'Ada Lovelace',
     role: ROLE.ROOT,
+    shownSession: { refreshAt: null, userId: 'ada' },
 };
 
 const LIFTING_SETTINGS = '/profile/lifting/settings';
