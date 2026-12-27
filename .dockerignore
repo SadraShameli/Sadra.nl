@@ -6,6 +6,8 @@
 *.tsbuildinfo
 .claude
 .git
+!.git/HEAD
+!.git/refs
 .github
 .next
 .stylelintignore

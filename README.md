@@ -40,21 +40,51 @@ docker compose exec -T postgres dropdb --username=sadra trial
 
 | Purpose                       | Variables                                                                                             |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Required application settings | `DATABASE_URL`, `AUTH_SECRET`, `NEXT_PUBLIC_SERVER_URL`, `LETTERMINT_PROJECT_TOKEN`, `RESEND_API_KEY` |
+| Required application settings | `DATABASE_URL`, `AUTH_SECRET`, `NEXT_PUBLIC_SERVER_URL`                                               |
 | Optional sign-in providers    | `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`                        |
-| Email sender and logging      | `EMAIL_FROM`, `LOG_LEVEL`, `NODE_ENV`                                                                 |
+| [Email](#email)               | `LETTERMINT_PROJECT_TOKEN`, `EMAIL_FROM`, `LETTERMINT_URL`                                            |
+| Logging                       | `LOG_LEVEL`, `NODE_ENV`                                                                               |
 | Local ports and containers    | `PORT`, `DATABASE_PORT`, `PGADMIN_PORT`, `COMPOSE_PROJECT_NAME`                                       |
-| Sentry                        | `SENTRY_DSN`, `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN`           |
+| Error reports, build only     | `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN`, `SENTRY_RELEASE`       |
 
 ### Production runtime
 
 `bun run build` generates the Next.js standalone server and compiles it with Bun 1.5's experimental AOT compiler. Build on the target operating system and architecture. Run `bun run start` to try it on this machine, or copy `.next/site` and `node_modules/@img` to the same paths on the host and supply the runtime environment there. The executable reads `.env` from its launch directory. Browser code still runs as JavaScript. Development keeps Next.js hot reload.
 
-The executable embeds the site assets and server routes. The build uses Sentry's Bun plugin to instrument bundled modules before compiling them. Next.js installs its clock hook on a writable Date subclass because AOT protects built-in prototypes. The embedded filesystem is read-only, so the standalone server uses memory for revalidation and keeps optimised images in `image-cache` beside the executable. The native image library stays on disk in `node_modules/@img`: inside the executable, Bun would first unpack it to `/tmp`, and where that folder is read-only or mounted `noexec` every photo would silently go out in its original size. When the library does not load, the log and Sentry get an error tagged `images`.
+The executable embeds the site assets and server routes. With an address for [error reports](#error-reports), the build uses Sentry's Bun plugin to instrument bundled modules before compiling them. Next.js installs its clock hook on a writable Date subclass because AOT protects built-in prototypes. The embedded filesystem is read-only, so the standalone server uses memory for revalidation and keeps optimised images in `image-cache` beside the executable. The native image library stays on disk in `node_modules/@img`: inside the executable, Bun would first unpack it to `/tmp`, and where that folder is read-only or mounted `noexec` every photo would silently go out in its original size. When the library does not load, the log and Sentry get an error tagged `images`.
 
 The hosted site runs this executable: the [Dockerfile](Dockerfile) builds it for Linux.
 
 `patches/` changes one line in the types of `use-intl`: with `exactOptionalPropertyTypes`, version 4.16.2 refuses the values of every text with a `select`. It changes nothing that runs. When a newer version accepts them without it, delete the folder, `patchedDependencies` in `package.json` and `COPY patches` in the Dockerfile.
+
+### Error reports
+
+Errors go to [Sentry](https://sentry.io) when the build has an address in `NEXT_PUBLIC_SENTRY_DSN`. It is written into the site, for the server and the browser alike; without it nothing of Sentry is in the site. Leave it empty while developing, and put it in front of the command and not in `.env`: the last step of the build does not read that file. A build with `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` also sends source maps, so that a report shows the original code, and `SENTRY_RELEASE` names the version.
+
+A report holds the kind of error, its cleaned words, its place in the code, the page, the version, the account ID, the internet address and the kind of browser, and Sentry gets the times of one visit in ten. The error page shows a number, which the report has as `request`. The same fault is told once in ten minutes, with `times` saying how often it came.
+
+`src/lib/observability/` holds the files that every project of the owner shares, letter for letter: `scrub.ts`, `repeats.ts`, `browser-reports.ts`, `browser-sentry.ts`, `server-sentry.ts` and `tunnel.ts`. Change them in all projects or not at all; only `choices.ts` differs. What belongs to this site:
+
+- A caught error that nobody expected goes to `captureError` in `logger.ts`, which writes it in the log and reports it. Its `fields` stay in the log.
+- An expected answer, such as a refused key or booking, is no error. In the accounting code `tellFailure` decides that.
+- An error class whose words can hold a name, an amount or a text of a person has a field `detail`, as `ExplainedError` has. Then none of its words leave the server.
+
+### Email
+
+Every mail is a row in the table `mail_outbox` before it is sent. The site looks every five seconds, sends what is due through [Lettermint](https://lettermint.co) and deletes the row as soon as Lettermint has taken it. A mail that could not be sent is tried again, also after a restart, and never sent twice. The text of a mail with a link or a code is emptied when the link expires, any other row goes after 28 days.
+
+`EMAIL_FROM` is written as `Name <address>`. Only an address, as before, still works and gets the name of the owner; without it the site uses its own address. Without `LETTERMINT_PROJECT_TOKEN` nothing is sent: a production site then refuses every request for a mail, for a known and an unknown address alike, and reports it at its start. While developing, a password reset and a sign-up without mail settings only say so in the log. Real mail leaves only from a production site with an `https` address. Everything else sends only to `LETTERMINT_URL`, an inbox on this computer: `bun run email:inbox` shows what the local site sends on `http://127.0.0.1:3202`, and `bun run email:preview` shows every mail with invented texts on `http://localhost:3201`. Never start `email dev` itself: it sends each mail you open to an outside address.
+
+The free plan gives 300 mails a month. This site sends at most 200 in 31 days ([src/server/email/rules.ts](src/server/email/rules.ts)). Parts of that are kept for the login and password mails of members, which requests by strangers cannot use; notices of the Sensor Hub get what is left. What waits, and what failed, is shown by these commands, in the terminal of the `web` container as `bun email.js list` and so on:
+
+```sh
+bun run cli email list
+bun run cli email show <number>
+bun run cli email retry <number>
+bun run cli email remove <number> --yes
+```
+
+`src/server/email/` holds files that every project of the owner shares, letter for letter; only `theme.tsx`, `rules.ts` and `mail.ts` belong to this site, and the mails themselves stand in `src/lib/email/messages`. `src/cli/base/email-group.ts` and the files `email-inbox.ts`, `email-preview.ts` and `fake-lettermint.ts` in `tests/stubs` are shared too.
 
 ### Scripts and tests
 
@@ -71,7 +101,7 @@ The hosted site runs this executable: the [Dockerfile](Dockerfile) builds it for
 | `bun run test:integration`                   | Run the tests in [tests/integration](tests/integration).                                              |
 | `bun run test:e2e`                           | Build the site, then run the Playwright suites in [tests/e2e](tests/e2e) on that build.               |
 
-Install the browsers with `bunx playwright install chromium webkit` before the first browser test run. `bun run build:e2e` builds the site for the tests as `.next/site-e2e`; it removes `.next/site`, so run `bun run build` before the next `bun run start`. Every run stops after five minutes. Run one part with `bun run playwright test --project public`, or `private`, `homepage`, `shared-login`, `keyboard` or `keyboard-private`; the last two walk through every page with the Tab key.
+Install the browsers with `bunx playwright install chromium webkit` before the first browser test run. `bun run build:e2e` builds the site for the tests as `.next/site-e2e`; it removes `.next/site`, so run `bun run build` before the next `bun run start`. Every run stops after five minutes. Run one part with `bun run playwright test --project public`, or `private`, `homepage`, `shared-login`, `keyboard`, `keyboard-private` or `reports`. The two keyboard parts walk through every page with the Tab key. `reports` breaks a second copy of the site that has no database and reads what it reports; the build for the tests sends every report to a receiver on this machine.
 
 Some tests are skipped until you name what they need, in front of the command or in `.env`. Use local accounts and databases only:
 
@@ -81,7 +111,7 @@ Some tests are skipped until you name what they need, in front of the command or
 | `E2E_PROBE_EMAIL`, `E2E_PROBE_PASSWORD`   | What a page does when its login ends, with a second account                                       |
 | `E2E_SESSION_DATABASE_URL`                | Logging in, sessions and logging out; the database of the site under test                         |
 | `FIGURES_DATABASE_URL`                    | The figures of the imports list, in a database with the tables of the site                        |
-| `SITE_ROLE_DATABASE_URL`                  | What the role `site` may do, as the owner of a local server, in a database it makes and removes   |
+| `SITE_ROLE_DATABASE_URL`                  | What the role `site` may do, and how mail is kept and sent, as the owner of a local server, in databases the tests make and remove |
 
 ## Production deployment
 
@@ -119,7 +149,7 @@ These steps are for a server that has no database of this site yet. For the serv
 
     Without this command every deploy stops at once, before it builds anything: `docker-compose.dokploy.yml` asks for a file that does not exist, on purpose, and the name of that file says what to do. Dokploy's own command would take the old site away before the migration has run. No variable switches this off, and the missing file should stay missing. When the command changes here, change it in Dokploy too.
 
-5. Fill in the **Environment** tab: `SITE_HOST` (the host name without `https://`), `POSTGRES_PASSWORD` and `SITE_DATABASE_PASSWORD` (each its own `openssl rand -hex 32`; the database keeps the first `POSTGRES_PASSWORD` it was made with), `AUTH_SECRET`, `LETTERMINT_PROJECT_TOKEN` and `RESEND_API_KEY`. The sign-in providers, `EMAIL_FROM`, `LOG_LEVEL` and `SENTRY_DSN` are optional. With `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` the build uploads source maps, so error reports show the original code; the token is a build secret and stays out of the image. The login page is built with the sign-in providers, so deploy again after changing them. Set `TRAEFIK_ENABLE` to `false` until the DNS records point at the server: Let's Encrypt blocks a host name for an hour after five failed attempts at a certificate. `AUTH_SECRET` also encrypts the stored accounting credentials, so a new value makes them unreadable.
+5. Fill in the **Environment** tab: `SITE_HOST` (the host name without `https://`), `POSTGRES_PASSWORD` and `SITE_DATABASE_PASSWORD` (each its own `openssl rand -hex 32`; the database keeps the first `POSTGRES_PASSWORD` it was made with), `AUTH_SECRET` and `LETTERMINT_PROJECT_TOKEN`. The sign-in providers, `EMAIL_FROM` (`Name <address>`, on a domain that Lettermint has verified), `LOG_LEVEL` and `SENTRY_DSN`, where [error reports](#error-reports) go, are optional. A change of `SENTRY_DSN` counts from the next deploy, because the build writes it into the site. With `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` the build uploads source maps, so error reports show the original code; the token is a build secret and stays out of the image. The login page is built with the sign-in providers, so deploy again after changing them. Set `TRAEFIK_ENABLE` to `false` until the DNS records point at the server: Let's Encrypt blocks a host name for an hour after five failed attempts at a certificate. `AUTH_SECRET` also encrypts the stored accounting credentials, so a new value makes them unreadable.
 6. Deploy once. `migrate` fails on the empty database, because the first tables predate the migrations. Restore a full dump, the `drizzle` schema included, and deploy again:
 
     ```sh
@@ -135,13 +165,13 @@ The live database stands in a volume that Compose made, and Dokploy can delete t
 
 Until step 5 the site is online. From step 5 until step 9 it is offline, and what sensors send is lost. Do not make the volume earlier, do not press **Clean unused volumes**, and turn **Daily Docker Cleanup** off in Dokploy for the day: it deletes stopped containers, and with them the way back.
 
-1. **Rehearse it first,** steps 4 to 9 word for word, on a computer that is not the server and with invented data of the same size. Then apply the migrations to a copy of the newest backup, as under [Local development](#local-development).
+1. **Rehearse it first,** steps 4 to 9 word for word, on a computer that is not the server and with invented data of the same size. That went well on 27 December 2026, with 1.9 million invented readings and every way back; do it again when these steps, a migration or the Compose file change. Then apply the migrations to a copy of the newest backup, as under [Local development](#local-development).
 
     *Check:* every check below held, and `migrate` names `0030_reading_newest_per_sensor` and every migration after it, and ends without an error. Keep that line for step 8.
 
     *Way back:* nothing has changed.
 
-2. **Prepare Dokploy.** Turn **Auto Deploy** off. Set the command of step 4 above. Add `SITE_DATABASE_PASSWORD` (`openssl rand -hex 32`). Leave `POSTGRES_PASSWORD` as it is: a new value does not change the existing database, and `migrate` could no longer log in. Make a backup now.
+2. **Prepare Dokploy.** Turn **Auto Deploy** off. Set the command of step 4 above. Add `SITE_DATABASE_PASSWORD` (`openssl rand -hex 32`). Leave `POSTGRES_PASSWORD` as it is: a new value does not change the existing database, and `migrate` could no longer log in. Leave `RESEND_API_KEY` too: the old site needs it until it is gone. Make a backup now.
 
     *Check:* the backup is in the list, and `docker network inspect <app>` shows `dokploy-traefik`.
 
@@ -266,7 +296,7 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
 
     *Way back:* there is none without loss. The old volume holds the data of step 6 and nothing after it, so a fault from here on is repaired with a new release.
 
-10. **Finish.** Turn **Auto Deploy** and **Daily Docker Cleanup** on again, and make a backup by hand. **Isolated Deployments** can go off now; the network stays.
+10. **Finish.** Turn **Auto Deploy** and **Daily Docker Cleanup** on again, and make a backup by hand. **Isolated Deployments** can go off now; the network stays. Remove `RESEND_API_KEY`: this release sends through Lettermint alone.
 
     Then run the booking rules once, from a checkout of this release on your own computer. This release starts to remember which rules an e-Boekhouden credential was given, and this first run only lists what is missing there; it adds nothing to a credential that has rules. The database publishes no port, but the server itself reaches it. On the server, in the shell of step 4, print its address:
 

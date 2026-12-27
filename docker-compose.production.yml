@@ -69,9 +69,7 @@ services:
             KEEP_ALIVE_TIMEOUT: '95000'
             LETTERMINT_PROJECT_TOKEN: ${LETTERMINT_PROJECT_TOKEN:?set the Lettermint token}
             LOG_LEVEL: ${LOG_LEVEL:-info}
-            NEXT_PUBLIC_SENTRY_DSN: ${SENTRY_DSN:-}
             NEXT_PUBLIC_SERVER_URL: https://${SITE_HOST:?set the public host name, such as example.org}
-            SENTRY_DSN: ${SENTRY_DSN:-}
         tmpfs:
             - /tmp:size=64m
         volumes:
