@@ -20,7 +20,7 @@ import {
     type PlanId,
 } from '~/lib/prop-calculator';
 
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 const MFF_PRO_ID: PlanId = {
     accountSize: 50_000,

@@ -5,12 +5,12 @@ import { loadGradeTallies } from '~/lib/trading/loadGradeTallies';
 import {
     assertUserScopedWhere,
     type IssuedQuery,
-} from '../../server/fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 
 const fake = vi.hoisted(() => ({ queries: [] as IssuedQuery[] }));
 
 vi.mock('~/server/db', async () => {
-    const { createFakeDatabase } = await import('../../server/fakeDatabase');
+    const { createFakeDatabase } = await import('~tests/unit/server/fakeDatabase');
     const { tradeAssessments } = await import('~/server/db/schemas/trading');
     const { database, queries } = createFakeDatabase(() => [
         {

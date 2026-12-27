@@ -8,7 +8,7 @@ import { DailyPlanCardView } from '~/app/[locale]/(dashboard)/profile/prop-calcu
 import { Locale } from '~/lib/i18n/Locale';
 import { RungPlacement, SizingConstraint } from '~/lib/prop-calculator/advisor';
 
-import { withMessages } from '../../../../stubs/withMessages';
+import { withMessages } from '~tests/stubs/withMessages';
 
 const CARD: DailyPlanCardViewModel = {
     consistencyNoteText: null,

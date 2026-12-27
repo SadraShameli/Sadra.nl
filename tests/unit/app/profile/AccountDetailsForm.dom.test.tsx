@@ -8,8 +8,8 @@ import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
 
-import { withPageMessages } from '../../../stubs/withMessages';
-import { typeInto } from '../../components/formDialog';
+import { withPageMessages } from '~tests/stubs/withMessages';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 const CURRENT = { email: 'member@example.test', name: 'Mia Member' };
 const PASSWORDS = {

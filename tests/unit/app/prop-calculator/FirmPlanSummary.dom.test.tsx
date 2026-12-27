@@ -6,7 +6,7 @@ import { readablePlanName } from '~/app/[locale]/(dashboard)/profile/prop-calcul
 import { ALL_FIRMS } from '~/lib/prop-calculator';
 import { firmNotesOf } from '~/lib/prop-calculator/firms';
 
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 describe('FirmPlanSummary (27, 151)', () => {
     it.each(ALL_FIRMS)(

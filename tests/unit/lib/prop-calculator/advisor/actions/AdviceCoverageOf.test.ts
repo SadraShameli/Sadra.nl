@@ -13,7 +13,7 @@ import {
 } from '~/lib/prop-calculator/advisor/actions';
 import { findFirm } from '~/lib/prop-calculator/firms';
 
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const TODAY = '2026-01-12';
 

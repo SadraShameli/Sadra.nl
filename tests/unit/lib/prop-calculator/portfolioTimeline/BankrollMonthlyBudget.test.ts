@@ -14,7 +14,7 @@ import {
     simulateBankrollTimeline,
 } from '~/lib/prop-calculator/portfolioTimeline';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const BUDGETS = [650, 680, 900, 1250, 1360, 1700, 2000];
 const LOSS_NOISE = 0.05;

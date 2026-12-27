@@ -12,10 +12,10 @@ import { Locale } from '~/lib/i18n/Locale';
 import { ScaleAtMultipleKind } from '~/lib/prop-accounts/bankroll';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 
-import { OVERVIEW_TEXT } from '../../../../stubs/overviewText';
-import { withMessages } from '../../../../stubs/withMessages';
-import { typeInto } from '../../../components/formDialog';
-import { infoText } from '../infoPopover';
+import { OVERVIEW_TEXT } from '~tests/stubs/overviewText';
+import { withMessages } from '~tests/stubs/withMessages';
+import { typeInto } from '~tests/unit/components/formDialog';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 
 const SCALE_INPUTS: BankrollCardModel['scaleInputs'] = {
     capacityFillCents: 30_000,

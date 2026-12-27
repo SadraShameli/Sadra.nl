@@ -19,7 +19,7 @@ import {
     walkPassProbability,
 } from '~/lib/prop-calculator/economics';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const FORTY_AT_ONE_TO_TWO_EXPECTED_TRADES = 59.51084082420812;
 

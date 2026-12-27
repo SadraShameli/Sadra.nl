@@ -22,7 +22,7 @@ import {
     ledger,
     OTHER_FIRM_EVAL_PLAN,
     purchased,
-} from '../metrics/ledgerFixtures';
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 const CONSUMER_FILES = [
     path.join(process.cwd(), 'src/lib/prop-accounts/firms/FirmRoster.ts'),

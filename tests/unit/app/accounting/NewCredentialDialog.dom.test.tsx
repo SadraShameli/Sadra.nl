@@ -20,8 +20,8 @@ import {
     isDialogOpen,
     submitDialog,
     typeInto,
-} from '../../components/formDialog';
-import { confirmRowAction } from '../../components/rowActionsMenu';
+} from '~tests/unit/components/formDialog';
+import { confirmRowAction } from '~tests/unit/components/rowActionsMenu';
 
 const backend = vi.hoisted(() => ({
     create: vi.fn<(input: unknown) => Promise<unknown>>(),

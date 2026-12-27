@@ -24,7 +24,7 @@ import {
     UnknownCooldown,
 } from '~/lib/prop-calculator';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
 
 const FIRM = required(ALL_FIRMS[0], 'a registered firm');
 const OTHER_FIRM = required(

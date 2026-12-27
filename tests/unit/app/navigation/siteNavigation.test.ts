@@ -28,7 +28,7 @@ import { siteTools, ToolTicker } from '~/lib/site/content';
 import { HomeSectionId } from '~/lib/site/homeSections';
 import { routes, sameOriginRoute } from '~/lib/site/routes';
 
-import { navigationLabel } from '../navigationLabel';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 interface PathItem {
     readonly href: string;

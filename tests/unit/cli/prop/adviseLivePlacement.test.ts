@@ -15,7 +15,7 @@ import {
     NO_PENDING_PAYOUT_COUNTS,
 } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const LIVE_APEX_EOD = [
     '--firm',

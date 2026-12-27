@@ -26,7 +26,7 @@ import {
 } from '~/lib/prop-calculator/advisor/policy';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 
-import { withFreshFundedCycle } from '../freshFundedCycle';
+import { withFreshFundedCycle } from '~tests/unit/lib/prop-calculator/freshFundedCycle';
 
 const rule = new FundedFixedRiskRule(DEFAULT_RULEBOOK);
 

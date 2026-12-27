@@ -61,7 +61,7 @@ import {
     ENGINE_TEXT,
     englishOf,
     inEnglish,
-} from '../../../../../stubs/engineText';
+} from '~tests/stubs/engineText';
 
 const HARD_RULE_2_BASIS_TEXT = ENGINE_TEXT.t(
     `advisor.sizing.retainedCushionBasis.${RetainedCushionBasis.HardRule2Default}`,

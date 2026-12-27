@@ -34,7 +34,7 @@ import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFuture
 import { TopStep } from '~/lib/prop-calculator/firms/topstep/TopStep';
 import { simulate } from '~/lib/prop-calculator/simulator';
 
-import { withSeptemberRules } from '../fixtures/septemberRules';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 const TOY_REQUEST_SIZE = dollars(150);
 const RESET_FEE = 20;

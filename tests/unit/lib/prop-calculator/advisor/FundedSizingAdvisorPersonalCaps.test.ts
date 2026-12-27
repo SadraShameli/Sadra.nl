@@ -35,8 +35,8 @@ import {
 import { documentedFundedRisk } from '~/lib/prop-calculator/advisor/policy';
 import { DEFAULT_FUNDED_FLAT_CANDIDATES } from '~/lib/prop-calculator/optimize';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { labelText } from '../../../../stubs/fundedCandidateLabels';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { labelText } from '~tests/stubs/fundedCandidateLabels';
 
 const TOPSTEP_ID: PlanId = {
     accountSize: 50_000,

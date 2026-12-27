@@ -31,7 +31,7 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { LiveTransferContinuationKind } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 interface FakeQuery {
     data: unknown;
@@ -69,7 +69,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

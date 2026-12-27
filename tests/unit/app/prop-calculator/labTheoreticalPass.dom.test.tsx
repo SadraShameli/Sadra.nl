@@ -30,7 +30,7 @@ import {
     walkPassProbability,
 } from '~/lib/prop-calculator/economics';
 
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
 import { InlineToolsWorker } from './labWorkerFixtures';
 
 vi.mock(import('~/lib/prop-calculator'), async (importOriginal) => {

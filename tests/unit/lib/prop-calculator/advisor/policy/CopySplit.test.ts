@@ -41,7 +41,7 @@ import {
 import { findFirm } from '~/lib/prop-calculator/firms';
 import { resolveDayPolicy } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT, englishOf } from '../../../../../stubs/engineText';
+import { ENGINE_TEXT, englishOf } from '~tests/stubs/engineText';
 
 const SIZING_OBJECTIVE_LABEL =
     englishMessages.propEngine.advisor.objective.label;

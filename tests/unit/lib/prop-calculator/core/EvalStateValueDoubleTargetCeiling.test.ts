@@ -17,7 +17,7 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 
-import { toyPlan } from '../evalStateValueToy';
+import { toyPlan } from '~tests/unit/lib/prop-calculator/evalStateValueToy';
 
 const MAX_EVAL_DAYS = 4;
 const RISK_DOLLARS = 100;

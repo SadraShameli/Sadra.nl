@@ -18,7 +18,7 @@ import {
     liveReconstructed,
     mffProPlan,
     reconstructedEntry,
-} from '../reconstructionFixtures';
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 import { accountFor, alertsOf } from './alertFixtures';
 
 const rule = new DashboardFloorMismatchRule();

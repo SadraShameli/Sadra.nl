@@ -31,8 +31,8 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../../../../../stubs/toolPagesText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 const RETAINED_CUSHION = 2000;
 

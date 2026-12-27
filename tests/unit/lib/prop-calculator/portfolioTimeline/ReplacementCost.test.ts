@@ -18,7 +18,7 @@ import {
 } from '~/lib/prop-calculator/portfolioTimeline';
 import { mulberry32 } from '~/lib/prop-calculator/rng';
 
-import { withSeptemberRules } from '../fixtures/septemberRules';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 function apexWithFees(oneTimeEval: number, reset: number) {
     const base = findFirm(FirmId.Apex)?.findPlan({

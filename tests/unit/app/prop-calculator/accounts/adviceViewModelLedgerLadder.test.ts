@@ -28,8 +28,8 @@ import {
     NO_PENDING_PAYOUT_COUNTS,
 } from '~/lib/prop-calculator/advisor';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { ADVICE_TEXTS } from '../../../../stubs/adviceTexts';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ADVICE_TEXTS } from '~tests/stubs/adviceTexts';
 import { NO_PERSONAL_LIMITS } from './personalLimitsFixture';
 
 function apexEod(): Plan {

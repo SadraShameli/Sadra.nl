@@ -1065,6 +1065,12 @@ rules = {
 files = ["tests/**/*.{ts,tsx}"]
 rules = {
     "vitest/no-focused-tests" = "error",
+    "no-restricted-imports" = [
+        "error",
+        { patterns = [
+            { message = "Import through ~tests/ or ~/ instead of climbing folders.", regex = "^(?:\\.\\./){3}" },
+        ] },
+    ],
     "no-restricted-syntax" = [
         "error",
         { message = "A test, hook or suite timeout above 10 seconds hides a slow test: make the test faster instead of raising its timeout.", selector = ":matches(CallExpression[callee.name=/^(it|test|describe|suite|bench|beforeAll|beforeEach|afterAll|afterEach)$/], CallExpression[callee.object.name=/^(it|test|describe|suite|bench)$/]) > Literal[value>10000]" },

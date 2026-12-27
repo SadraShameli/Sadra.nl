@@ -28,9 +28,9 @@ import {
 } from '~/lib/prop-calculator/optimize';
 import { simulate } from '~/lib/prop-calculator/simulator';
 
-import { DUTCH_ENGINE_TEXT, ENGINE_TEXT } from '../../../stubs/engineText';
-import { flatLabel, labelText } from '../../../stubs/fundedCandidateLabels';
-import { withMessages } from '../../../stubs/withMessages';
+import { DUTCH_ENGINE_TEXT, ENGINE_TEXT } from '~tests/stubs/engineText';
+import { flatLabel, labelText } from '~tests/stubs/fundedCandidateLabels';
+import { withMessages } from '~tests/stubs/withMessages';
 import { infoText } from './infoPopover';
 import { clickColumnHeader } from './tableSorting';
 
@@ -43,7 +43,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

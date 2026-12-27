@@ -25,7 +25,7 @@ import {
     ledger,
     payout,
     purchased,
-} from '../metrics/ledgerFixtures';
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 const NO_THRESHOLDS: SampleThresholds = {
     minClosedRounds: null,

@@ -14,7 +14,7 @@ import {
     type LiveTransferNote,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { restoreExitCode } from './exitCode';
 
 const FLEX_NOTE = ENGINE_TEXT.t(

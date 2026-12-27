@@ -8,7 +8,7 @@ import { ACCOUNTING_NAV_ENTRY } from '~/app/[locale]/(app)/_components/navigatio
 import { NavEntryView } from '~/app/[locale]/(app)/_components/navigation/StreamedNavEntry';
 import { ROLE } from '~/lib/auth/roles';
 
-import { navigationLabel } from '../navigationLabel';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 interface SessionStub {
     current: null | { readonly user: { readonly role: string } };

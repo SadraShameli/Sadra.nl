@@ -26,7 +26,7 @@ import {
     SnapshotPlausibilityIssueKind,
 } from '~/lib/prop-calculator/advisor';
 
-import { englishErrorText } from '../../../../stubs/engineText';
+import { englishErrorText } from '~tests/stubs/engineText';
 
 const ACCOUNT_SIZE = 50_000;
 

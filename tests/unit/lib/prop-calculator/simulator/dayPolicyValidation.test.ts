@@ -19,7 +19,7 @@ import {
 } from '~/lib/prop-calculator';
 import { buildApexLivePlan, findFirm } from '~/lib/prop-calculator/firms';
 
-import { englishOf } from '../../../../stubs/engineText';
+import { englishOf } from '~tests/stubs/engineText';
 
 function apexEod50k(): Plan {
     const found = findFirm(FirmId.Apex)?.findPlan({

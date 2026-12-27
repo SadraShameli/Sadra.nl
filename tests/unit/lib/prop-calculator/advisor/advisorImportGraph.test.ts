@@ -14,7 +14,7 @@ import {
     importSpecifiersOf,
     moduleGraphFrom,
     resolveLocalSpecifier,
-} from '../../../importSpecifiers';
+} from '~tests/unit/importSpecifiers';
 
 const SOURCE_ROOT = path.join(process.cwd(), 'src');
 const ADVISOR_ROOT = path.join(

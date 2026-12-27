@@ -30,7 +30,7 @@ import {
     type ReconstructedFundedOrEvalAccount,
 } from '~/lib/prop-calculator/advisor';
 
-import { englishOf } from '../../../../stubs/engineText';
+import { englishOf } from '~tests/stubs/engineText';
 
 const MFF_PRO_ID: PlanId = {
     accountSize: 50_000,

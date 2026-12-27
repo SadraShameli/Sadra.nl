@@ -7,7 +7,7 @@ import {
 import { SidebarProvider } from '~/components/ui/sidebar';
 import { ROLE } from '~/lib/auth/roles';
 
-import { render, unmountAll } from '../auth/authScreen';
+import { render, unmountAll } from '~tests/unit/app/auth/authScreen';
 
 vi.mock('~/lib/auth/useSignOut', () => ({
     useSignOut: () => ({

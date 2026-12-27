@@ -5,8 +5,8 @@ import { NOT_APPLICABLE } from '~/lib/format';
 import { RiskDisplayUnit } from '~/lib/prop-calculator/advisor';
 import { EconomicsDisclosure } from '~/lib/prop-calculator/economics';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 const NEAR_FRESH_EVAL_TEXT = ENGINE_TEXT.t(
     `economics.disclosure.${EconomicsDisclosure.NearFreshEvalApproximation}`,

@@ -20,7 +20,7 @@ import {
     OTHER_FIRM_EVAL_PLAN,
     payout,
     SAME_FIRM_SECOND_EVAL_PLAN,
-} from '../metrics/ledgerFixtures';
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 const ASOF = '2026-09-27';
 

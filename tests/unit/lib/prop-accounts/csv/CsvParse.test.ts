@@ -18,7 +18,7 @@ import {
     parseCsvTable,
 } from '~/lib/prop-accounts/csv';
 
-import { ACCOUNTS_TEXT, englishIssues } from '../../../../stubs/accountsText';
+import { ACCOUNTS_TEXT, englishIssues } from '~tests/stubs/accountsText';
 
 enum Colour {
     DarkBlue = 'dark-blue',

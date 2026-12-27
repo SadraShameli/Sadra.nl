@@ -27,8 +27,8 @@ import {
 } from '~/lib/trading/analytics';
 import { OUTCOME_VALUES } from '~/lib/trading/types';
 
-import { englishErrorText } from '../../../../stubs/engineText';
-import { posixPath } from '../../../posixPath';
+import { englishErrorText } from '~tests/stubs/engineText';
+import { posixPath } from '~tests/unit/posixPath';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../../../../..');
 const EDGE_MODULE = /['"]~\/lib\/prop-accounts\/edge(?:\/[\w.]+)?['"]/;

@@ -24,7 +24,7 @@ import {
     createFakeDatabase,
     type FakeRow,
     insertedColumnValues,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/lib/auth/server', () => ({

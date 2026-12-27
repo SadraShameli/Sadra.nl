@@ -38,8 +38,8 @@ import {
 } from '~/lib/prop-calculator/advisor/value';
 import { LiveTransferContinuationKind } from '~/lib/prop-calculator/simulator';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../../stubs/accountDetailText';
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 function topStep(): Plan {
     const plan = findFirm(FirmId.TopStep)?.findPlan({

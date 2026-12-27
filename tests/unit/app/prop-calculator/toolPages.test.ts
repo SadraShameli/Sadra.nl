@@ -11,7 +11,7 @@ import { propToolsMessages } from '~/lib/i18n/messages/en/propTools';
 import { indexableRoutes, routes } from '~/lib/site/routes';
 import { ToolSectionId } from '~/lib/site/toolSectionIds';
 
-import { aliasPathOf } from '../../importSpecifiers';
+import { aliasPathOf } from '~tests/unit/importSpecifiers';
 import {
     collapsedSourceText,
     preloadSourceTexts,

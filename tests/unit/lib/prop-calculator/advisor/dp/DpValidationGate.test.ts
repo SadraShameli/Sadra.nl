@@ -19,7 +19,7 @@ import {
 } from '~/lib/prop-calculator/core';
 import { RateSearchStatus } from '~/lib/prop-calculator/core/AverageRewardSolver';
 
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 function writtenVerdict(verdict: ReturnType<typeof evaluateDpGateRun>) {
     if (verdict.validated) return verdict;

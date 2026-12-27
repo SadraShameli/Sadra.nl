@@ -12,7 +12,7 @@ import {
     submitForm,
     typeInto,
     unmountAll,
-} from '../auth/authScreen';
+} from '~tests/unit/app/auth/authScreen';
 
 const sendMessage = vi.hoisted(() =>
     vi.fn<(input: ContactInput) => Promise<{ ok: boolean }>>(),

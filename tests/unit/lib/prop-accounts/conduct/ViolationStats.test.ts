@@ -7,7 +7,7 @@ import {
     ViolationSource,
 } from '~/lib/prop-accounts/core';
 
-import { englishPart } from '../../../../stubs/accountsText';
+import { englishPart } from '~tests/stubs/accountsText';
 
 const ALPHA = 'account-alpha';
 const BRAVO = 'account-bravo';

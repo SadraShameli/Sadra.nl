@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-import { routes } from '../../src/lib/site/routes';
-import { ToolSectionId } from '../../src/lib/site/toolSectionIds';
+import { routes } from '~/lib/site/routes';
+import { ToolSectionId } from '~/lib/site/toolSectionIds';
 
 test('sizing renders the complete worker grid and take-profit rows within the phone width', async ({
     page,

@@ -25,7 +25,7 @@ import { fundedDpModelGaps } from '~/lib/prop-calculator/core/FundedDpModelGaps'
 import { AlphaFutures } from '~/lib/prop-calculator/firms/alphafutures/AlphaFutures';
 import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const firm = new AlphaFutures();
 

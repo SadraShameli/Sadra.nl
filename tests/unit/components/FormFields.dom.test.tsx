@@ -11,7 +11,7 @@ import { schemaResolver } from '~/lib/schemaResolver';
 import { formPositiveNumberSchema } from '~/lib/schemas/formNumber';
 import { formNameSchema } from '~/lib/schemas/formText';
 
-import { withMessages } from '../../stubs/withMessages';
+import { withMessages } from '~tests/stubs/withMessages';
 import { typeInto } from './formDialog';
 
 const schema = z.object({

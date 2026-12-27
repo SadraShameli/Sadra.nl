@@ -8,7 +8,7 @@ import {
 } from '~/lib/prop-calculator/core';
 import { TopStep } from '~/lib/prop-calculator/firms/topstep/TopStep';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const topstep = new TopStep();
 

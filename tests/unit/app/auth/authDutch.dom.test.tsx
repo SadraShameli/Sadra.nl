@@ -15,7 +15,7 @@ import { EmailLink } from '~/lib/auth/EmailLink';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
 
-import { withPageMessages } from '../../../stubs/withMessages';
+import { withPageMessages } from '~tests/stubs/withMessages';
 import { render, submitForm, typeInto, unmountAll } from './authScreen';
 
 const auth = vi.hoisted(() => ({

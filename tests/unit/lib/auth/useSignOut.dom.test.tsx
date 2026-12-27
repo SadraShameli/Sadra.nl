@@ -11,8 +11,8 @@ import { useSignOut } from '~/lib/auth/useSignOut';
 import { routes } from '~/lib/site/routes';
 import { currentQueryClient } from '~/trpc/currentQueryClient';
 
-import { lazyPartsLoaded } from '../../../stubs/lazyParts';
-import { stubLocationAssign } from '../../app/stubLocationAssign';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { stubLocationAssign } from '~tests/unit/app/stubLocationAssign';
 
 interface Mounted {
     readonly container: HTMLDivElement;

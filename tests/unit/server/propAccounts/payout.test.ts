@@ -8,7 +8,7 @@ import {
     FakeDatabaseError,
     insertedColumnValues,
     readTable,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 import {
     callerFor,
     defined,

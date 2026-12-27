@@ -37,7 +37,7 @@ import {
     type UncertainValue,
 } from '~/lib/prop-calculator/stats';
 
-import { withSeptemberRules } from '../fixtures/septemberRules';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 interface PinnedCase {
     digest: string;

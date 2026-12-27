@@ -15,7 +15,7 @@ import {
     type PlausibilityThresholds,
 } from '~/lib/prop-calculator/economics';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const plannerThresholds: PlausibilityThresholds = {
     strongMaxExpectancyR: 0.35,

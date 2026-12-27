@@ -9,7 +9,7 @@ import {
     DataTableKind,
 } from '~/components/ui/data-table';
 
-import { typeInto } from '../formDialog';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 interface Payment {
     readonly amount: null | number;

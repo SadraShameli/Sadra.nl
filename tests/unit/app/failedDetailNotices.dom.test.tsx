@@ -11,7 +11,7 @@ const AT = new Date('2026-10-01T09:00:00Z');
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const failed = {
         query: (_input: unknown, options?: { initialData?: unknown }) => ({
             data: options?.initialData,

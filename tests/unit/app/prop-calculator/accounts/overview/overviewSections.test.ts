@@ -13,7 +13,7 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewSections';
 import { routes } from '~/lib/site/routes';
 
-import { OVERVIEW_TEXT } from '../../../../../stubs/overviewText';
+import { OVERVIEW_TEXT } from '~tests/stubs/overviewText';
 
 function sorted(values: readonly string[]): string[] {
     return values.toSorted((left, right) => left.localeCompare(right));

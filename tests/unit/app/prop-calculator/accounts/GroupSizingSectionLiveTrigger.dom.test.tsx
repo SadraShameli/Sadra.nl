@@ -39,11 +39,11 @@ import {
 } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { COPY_GROUPS_TEXT } from '../../../../stubs/accountPagesText';
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { withInfoTexts } from '../infoPopover';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { COPY_GROUPS_TEXT } from '~tests/stubs/accountPagesText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 
 const USER_ID = 'user-a';
 const TODAY = '2026-09-26';

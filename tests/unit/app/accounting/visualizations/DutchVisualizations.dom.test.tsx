@@ -16,7 +16,7 @@ import {
 } from '~/lib/accounting/visualization';
 import { Locale } from '~/lib/i18n/Locale';
 
-import { withMessages } from '../../../../stubs/withMessages';
+import { withMessages } from '~tests/stubs/withMessages';
 
 const BANK = LedgerId('1');
 
@@ -65,7 +65,7 @@ function ledgerReport({
 }
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return {
         ...trpcDoubleReact({
             procedures: {

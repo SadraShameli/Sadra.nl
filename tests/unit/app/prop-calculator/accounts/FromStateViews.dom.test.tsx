@@ -49,15 +49,15 @@ import {
 } from '~/lib/prop-calculator/advisor/value';
 import { routes } from '~/lib/site/routes';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { OVERVIEW_TEXT } from '../../../../stubs/overviewText';
-import { infoText, withInfoTexts } from '../infoPopover';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { OVERVIEW_TEXT } from '~tests/stubs/overviewText';
+import { infoText, withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 import { detailListEntries } from './detailListEntries';
 import { NextPayoutSectionWithWorker } from './NextPayoutSectionWithWorker';
 
 vi.mock(
     '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
+    () => import('~tests/stubs/pendingPage'),
 );
 
 vi.mock('next/navigation', () => ({

@@ -10,7 +10,7 @@ import {
     assertUserScopedWhere,
     type FakeRow,
     type IssuedQuery,
-} from '../../server/fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 
 const ENGLISH = {
     accounts: textIn(Locale.English, 'propAccounts'),
@@ -27,7 +27,7 @@ const fake = vi.hoisted(() => ({
 }));
 
 vi.mock('~/server/db', async () => {
-    const { createFakeDatabase } = await import('../../server/fakeDatabase');
+    const { createFakeDatabase } = await import('~tests/unit/server/fakeDatabase');
     const lifting = await import('~/server/db/schemas/lifting');
     const prop = await import('~/server/db/schemas/prop');
     const trading = await import('~/server/db/schemas/trading');

@@ -52,7 +52,7 @@ import {
     firmEngagement,
     ledger,
     OTHER_FIRM_EVAL_PLAN,
-} from '../../../lib/prop-accounts/metrics/ledgerFixtures';
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 const TODAY = '2026-09-30';
 

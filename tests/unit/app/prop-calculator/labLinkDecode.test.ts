@@ -13,8 +13,8 @@ import {
 import { CorrelationMode, DayStopRuleKind } from '~/lib/prop-calculator';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 
-import { englishOf } from '../../../stubs/engineText';
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
+import { englishOf } from '~tests/stubs/engineText';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
 
 const sharedScenario: LabScenario = {
     accounts: 3,

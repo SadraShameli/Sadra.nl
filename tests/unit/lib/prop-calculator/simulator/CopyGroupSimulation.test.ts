@@ -37,8 +37,8 @@ import {
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
 
-import { englishOf } from '../../../../stubs/engineText';
-import { dayRunOptionsFor } from '../dayRunOptions';
+import { englishOf } from '~tests/stubs/engineText';
+import { dayRunOptionsFor } from '~tests/unit/lib/prop-calculator/dayRunOptions';
 import {
     fundedResetToyPlan,
     payoutCapToyPlan,

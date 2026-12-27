@@ -13,8 +13,8 @@ import { buildSimInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculat
 import { InstrumentSymbol, simulate } from '~/lib/prop-calculator';
 import { simInputsSizingIssue } from '~/lib/prop-calculator/simulator';
 
-import { englishOf } from '../../../stubs/engineText';
-import { importSpecifiersOf } from '../../importSpecifiers';
+import { englishOf } from '~tests/stubs/engineText';
+import { importSpecifiersOf } from '~tests/unit/importSpecifiers';
 
 const BASE_FAILURE_TEXT =
     'The simulation cannot run with these inputs, so there is no result. Change an input to try again.';

@@ -19,7 +19,7 @@ import {
 } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 
-import { choosePlan } from '../../../../stubs/planChoice';
+import { choosePlan } from '~tests/stubs/planChoice';
 
 interface FakeQuery {
     data: unknown;
@@ -99,12 +99,12 @@ const harness = vi.hoisted(() => {
 
 vi.mock(
     '~/components/PageTabs',
-    () => import('../../../../stubs/openPageTabs'),
+    () => import('~tests/stubs/openPageTabs'),
 );
 
 vi.mock(
     '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
+    () => import('~tests/stubs/pendingPage'),
 );
 
 vi.mock('next/navigation', () => ({
@@ -118,7 +118,7 @@ vi.mock('sonner', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

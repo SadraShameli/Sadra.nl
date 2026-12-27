@@ -13,7 +13,7 @@ import {
     parseMoneyText,
 } from '~/lib/prop-accounts';
 
-import { withMessages } from '../../stubs/withMessages';
+import { withMessages } from '~tests/stubs/withMessages';
 import { typeInto } from './formDialog';
 import { appendTo, pasteOver, typeOver } from './numberTyping';
 

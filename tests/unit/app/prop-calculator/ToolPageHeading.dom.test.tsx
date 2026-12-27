@@ -11,7 +11,7 @@ import { ToolPageHeading } from '~/app/[locale]/(dashboard)/profile/prop-calcula
 import { toolBlurbMessages } from '~/lib/i18n/messages/en/propToolPages/tools';
 import { routes } from '~/lib/site/routes';
 
-import { navigationLabel } from '../navigationLabel';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 const navigation = vi.hoisted(() => ({
     pathname: '/',
@@ -29,7 +29,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

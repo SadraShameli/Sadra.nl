@@ -17,13 +17,13 @@ import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 import {
     chooseRowAction,
     confirmButton,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 import { assessment } from './assessmentFixture';
 
 const toasts = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn() }));
 
 vi.mock('framer-motion', async () => {
-    const { motionStub } = await import('../motionStub');
+    const { motionStub } = await import('~tests/unit/app/motionStub');
     return motionStub;
 });
 vi.mock('sonner', () => ({ toast: toasts }));

@@ -6,7 +6,7 @@ import {
     retryOnUniqueViolation,
 } from '~/server/helpers/pg-errors';
 
-import { createFakeDatabase, FakeDatabaseError } from '../fakeDatabase';
+import { createFakeDatabase, FakeDatabaseError } from '~tests/unit/server/fakeDatabase';
 
 const UNIQUE_VIOLATION = '23505';
 const FOREIGN_KEY_VIOLATION = '23503';

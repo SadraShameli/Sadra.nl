@@ -10,8 +10,8 @@ import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
 
-import { lazyPartsLoaded } from '../../stubs/lazyParts';
-import { withMessages } from '../../stubs/withMessages';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { withMessages } from '~tests/stubs/withMessages';
 
 vi.mock('next/navigation', () => ({
     usePathname: () => routes.contact,

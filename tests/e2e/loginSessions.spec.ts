@@ -6,8 +6,8 @@ import { drizzle } from 'drizzle-orm/node-postgres';
 import {
     databaseConnectionString,
     databaseTls,
-} from '../../src/server/db/DatabaseConnection';
-import { account, session, user } from '../../src/server/db/schemas/auth';
+} from '~/server/db/DatabaseConnection';
+import { account, session, user } from '~/server/db/schemas/auth';
 
 test.use({ screenshot: 'off', trace: 'off', video: 'off' });
 

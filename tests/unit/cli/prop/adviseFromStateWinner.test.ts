@@ -21,7 +21,7 @@ import {
     NO_PENDING_PAYOUT_COUNTS,
 } from '~/lib/prop-calculator/advisor';
 
-import { flatLabel, percentLabel } from '../../../stubs/fundedCandidateLabels';
+import { flatLabel, percentLabel } from '~tests/stubs/fundedCandidateLabels';
 
 const FUNDED_APEX_EOD = [
     '--firm',

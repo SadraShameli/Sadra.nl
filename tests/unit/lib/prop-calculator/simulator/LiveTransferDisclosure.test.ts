@@ -28,7 +28,7 @@ import {
     simulate,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { payoutCapToyPlan } from './toyPlans';
 
 function registryPlan(id: PlanId): Plan {

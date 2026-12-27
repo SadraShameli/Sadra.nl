@@ -15,7 +15,7 @@ import {
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 describe('Addendum to PT-19 (PD-42 type declarations, PT-74b)', () => {
     it('declares every AccountAction member exactly once', () => {

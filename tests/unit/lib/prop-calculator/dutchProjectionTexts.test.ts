@@ -16,8 +16,8 @@ import {
     WaitingLimitKind,
 } from '~/lib/prop-calculator/portfolioTimeline';
 
-import { DUTCH_ACCOUNTS_TEXT } from '../../../stubs/accountsText';
-import { DUTCH_ENGINE_TEXT } from '../../../stubs/engineText';
+import { DUTCH_ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { DUTCH_ENGINE_TEXT } from '~tests/stubs/engineText';
 
 describe('the projection texts in Dutch', () => {
     it('write the assumptions of both phases with Dutch figures', () => {

@@ -9,7 +9,7 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/rulebookSource';
 import { CopySplitFundedSource } from '~/lib/prop-calculator/advisor/policy';
 
-import { TOOL_PAGES_TEXT } from '../../../../stubs/toolPagesText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 describe('rulebookSourceOf (PT-63d)', () => {
     it('is the user rulebook once a signed-in session has its rulebook, even if a refetch failed after', () => {

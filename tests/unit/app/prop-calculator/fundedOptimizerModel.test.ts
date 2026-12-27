@@ -49,9 +49,9 @@ import {
     simulate,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { flatLabel } from '../../../stubs/fundedCandidateLabels';
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { flatLabel } from '~tests/stubs/fundedCandidateLabels';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 function requireDefined<T>(value: T | undefined, message: string): T {
     if (value === undefined) throw new Error(message);

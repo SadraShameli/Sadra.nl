@@ -30,9 +30,9 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import * as advisorValue from '~/lib/prop-calculator/advisor/value';
 
-import { dialogTitled, findDialogTitled } from '../../../components/formDialog';
-import { chooseRowAction } from '../../../components/rowActionsMenu';
-import { withInfoTexts } from '../infoPopover';
+import { dialogTitled, findDialogTitled } from '~tests/unit/components/formDialog';
+import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 import { acceptButton, acceptRisk, findPanel, panelOf } from './advicePanels';
 
 const USER_ID = 'user-a';
@@ -115,7 +115,7 @@ const harness = vi.hoisted(() => {
 
 vi.mock(
     '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
+    () => import('~tests/stubs/pendingPage'),
 );
 
 vi.mock('sonner', () => ({
@@ -129,7 +129,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

@@ -6,7 +6,7 @@ import {
     createFakeDatabase,
     TransactionStep,
     transactionSteps,
-} from '../../server/fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 
 function where(field: string) {
     return [{ field, value: 'user-1' }];

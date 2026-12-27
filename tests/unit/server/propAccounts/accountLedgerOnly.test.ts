@@ -38,14 +38,14 @@ import {
     accountTagsSchema,
 } from '~/lib/schemas/propAccounts';
 
-import { ACCOUNTS_TEXT } from '../../../stubs/accountsText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 import {
     alertsOf,
     ANY_EVAL_PLAN,
     ledgerOnlyAccountFor,
     paidPayout,
     snapshotFor,
-} from '../../lib/prop-accounts/alerts/alertFixtures';
+} from '~tests/unit/lib/prop-accounts/alerts/alertFixtures';
 import {
     assertUserScopedWhere,
     createFakeDatabase,
@@ -54,7 +54,7 @@ import {
     readTable,
     TransactionStep,
     transactionSteps,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 import {
     accountCreateInput,
     accountRow,

@@ -7,7 +7,7 @@ import type { TradingPlanRow } from '~/lib/trading/types';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 
-import { typeInto } from '../../components/formDialog';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 const UNSAVED = 'Unsaved changes';
 const FAILURE = 'The plan could not be saved. Your changes are still here.';

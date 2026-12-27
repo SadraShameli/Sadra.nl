@@ -37,7 +37,7 @@ import {
     type IssuedQuery,
     readTable,
     writeTable,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 import './resetModulesAfterFile';
 import {
     bankrollTransferRow,

@@ -18,7 +18,7 @@ import {
 } from '~/lib/prop-accounts/core';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 
-import { englishPart } from '../../../../stubs/accountsText';
+import { englishPart } from '~tests/stubs/accountsText';
 import {
     account,
     EVAL_PLAN,
@@ -27,7 +27,7 @@ import {
     INSTANT_PLAN,
     ledger,
     payout,
-} from '../metrics/ledgerFixtures';
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../../../../..');
 const THREE_POINT_COST_CENTS = 25_000;

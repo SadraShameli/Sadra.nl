@@ -11,7 +11,7 @@ import {
 } from '~/lib/prop-calculator';
 import { Tradeify } from '~/lib/prop-calculator/firms/tradeify/Tradeify';
 
-import { perTrialRowsTotal } from '../perTrialRowsTotal';
+import { perTrialRowsTotal } from '~tests/unit/lib/prop-calculator/perTrialRowsTotal';
 
 const tradeify = new Tradeify();
 

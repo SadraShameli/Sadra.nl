@@ -6,7 +6,7 @@ import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
 import { EMAIL_LINK_LIFETIME_SECONDS, EmailLink } from '~/lib/auth/EmailLink';
 import { routes, withQuery } from '~/lib/site/routes';
 
-import { stubLocationAssign } from '../stubLocationAssign';
+import { stubLocationAssign } from '~tests/unit/app/stubLocationAssign';
 import {
     clickButton,
     hrefOf,

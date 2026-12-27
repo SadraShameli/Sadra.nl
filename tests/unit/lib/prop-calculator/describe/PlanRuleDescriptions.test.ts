@@ -24,7 +24,7 @@ import {
 } from '~/lib/prop-calculator/describe';
 import { findFirm } from '~/lib/prop-calculator/firms';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const CLOSED_SLOT = 'Account closed; you buy a new one';
 

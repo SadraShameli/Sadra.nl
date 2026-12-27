@@ -71,8 +71,8 @@ import {
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT, englishErrorText } from '../../../../stubs/engineText';
-import { reconstructedEntry } from '../../../lib/prop-accounts/reconstructionFixtures';
+import { ENGINE_TEXT, englishErrorText } from '~tests/stubs/engineText';
+import { reconstructedEntry } from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 const APEX_EOD_ID: PlanId = {
     accountSize: 50_000,

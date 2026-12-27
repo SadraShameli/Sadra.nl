@@ -16,14 +16,14 @@ import {
     dialogTitled,
     findDialogTitled,
     typeInto,
-} from '../../../components/formDialog';
+} from '~tests/unit/components/formDialog';
 import {
     chooseRowAction,
     confirmRowAction,
     openRowActions,
     rowActionLabels,
-} from '../../../components/rowActionsMenu';
-import { clickColumnHeader, columnTexts } from '../tableSorting';
+} from '~tests/unit/components/rowActionsMenu';
+import { clickColumnHeader, columnTexts } from '~tests/unit/app/prop-calculator/tableSorting';
 import { pickOption } from './pickOption';
 
 type ViolationRow = RouterOutputs['propAccounts']['violation']['list'][number];
@@ -108,7 +108,7 @@ vi.mock('sonner', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

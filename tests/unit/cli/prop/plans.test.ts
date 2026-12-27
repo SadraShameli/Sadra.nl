@@ -28,7 +28,7 @@ import {
 } from '~/lib/prop-calculator/describe';
 import { findFirm } from '~/lib/prop-calculator/firms';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 function linesFor(planId: PlanId): string[] {
     return planRuleLines(planFor(planId));

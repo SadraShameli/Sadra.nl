@@ -12,7 +12,7 @@ import {
 import { TopStep } from '~/lib/prop-calculator/firms/topstep/TopStep';
 import { simulateTrial } from '~/lib/prop-calculator/simulator/trial';
 
-import { scriptedRng } from '../scriptedRng';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 const firm = new TopStep();
 

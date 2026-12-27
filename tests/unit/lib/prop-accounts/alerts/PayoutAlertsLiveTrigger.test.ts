@@ -40,7 +40,7 @@ import {
     fundedReconstructed,
     mffProPlan,
     reconstructedEntry,
-} from '../reconstructionFixtures';
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 import {
     accountFor,
     alertsOf,

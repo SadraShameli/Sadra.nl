@@ -22,8 +22,8 @@ import {
     RichTextNodeType,
 } from '~/lib/schemas/richText';
 
-import { pickOption } from '../prop-calculator/accounts/pickOption';
-import { labelledSelect } from '../prop-calculator/labelledControl';
+import { pickOption } from '~tests/unit/app/prop-calculator/accounts/pickOption';
+import { labelledSelect } from '~tests/unit/app/prop-calculator/labelledControl';
 
 vi.mock('sonner', () => ({ toast: vi.fn() }));
 

@@ -42,8 +42,8 @@ import {
     type TradingFirm,
 } from '~/lib/prop-calculator';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 interface FirmPlan {
     readonly firm: TradingFirm;

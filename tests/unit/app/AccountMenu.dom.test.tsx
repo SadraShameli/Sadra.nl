@@ -10,8 +10,8 @@ import { Locale } from '~/lib/i18n/Locale';
 import { siteContent } from '~/lib/site/content';
 import { routes } from '~/lib/site/routes';
 
-import { lazyPartsLoaded } from '../../stubs/lazyParts';
-import { withMessages } from '../../stubs/withMessages';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { withMessages } from '~tests/stubs/withMessages';
 import { stubLocationAssign } from './stubLocationAssign';
 
 const auth = vi.hoisted(() => ({

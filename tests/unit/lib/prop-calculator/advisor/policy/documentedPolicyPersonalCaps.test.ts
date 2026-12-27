@@ -31,7 +31,7 @@ import {
 } from '~/lib/prop-calculator/advisor/policy';
 import { findFirm } from '~/lib/prop-calculator/firms';
 
-import { withFreshFundedCycle } from '../../freshFundedCycle';
+import { withFreshFundedCycle } from '~tests/unit/lib/prop-calculator/freshFundedCycle';
 
 function planOf(variant: ApexVariant): Plan {
     const id = { accountSize: 50_000, firm: FirmId.Apex, variant } as const;

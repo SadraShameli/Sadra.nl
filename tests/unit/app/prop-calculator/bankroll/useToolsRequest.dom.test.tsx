@@ -12,7 +12,7 @@ import {
     FakeWorker,
     projectionRequest,
     projectionResult,
-} from '../toolsWorkerFixtures';
+} from '~tests/unit/app/prop-calculator/toolsWorkerFixtures';
 
 interface Latest {
     current: null | ToolsWorker;

@@ -24,7 +24,7 @@ import {
     type IssuedQuery,
     readTable,
     writeTable,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 import {
     accountCreateInput,
     accountUpdateInput,

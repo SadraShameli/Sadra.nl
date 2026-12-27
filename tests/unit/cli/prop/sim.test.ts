@@ -80,7 +80,7 @@ import { runLiveDay } from '~/lib/prop-calculator/simulator';
 import {
     mffProLifetimeCapFixture,
     WINNING_TRADER,
-} from '../../lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
+} from '~tests/unit/lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
 import { restoreExitCode } from './exitCode';
 import { acceptedFlags, flagsNamedButNotAccepted } from './helpFlags';
 

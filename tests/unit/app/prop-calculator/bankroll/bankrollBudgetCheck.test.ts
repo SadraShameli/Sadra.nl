@@ -12,7 +12,7 @@ import {
     type Quantity,
 } from '~/lib/prop-calculator/economics';
 
-import { TOOL_PAGES_TEXT } from '../../../../stubs/toolPagesText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 function minimum(
     budget: number,

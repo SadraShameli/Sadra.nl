@@ -62,9 +62,9 @@ import {
 } from '~/lib/prop-calculator/advisor/value';
 import { findFirm } from '~/lib/prop-calculator/firms';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { payoutAdviceOf } from '../../../lib/prop-calculator/fixtures/advisorCardFixtures';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { payoutAdviceOf } from '~tests/unit/lib/prop-calculator/fixtures/advisorCardFixtures';
 
 const TODAY = '2026-09-28';
 

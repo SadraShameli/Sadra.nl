@@ -41,7 +41,7 @@ import {
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
 
-import { memoise } from '../../memoise';
+import { memoise } from '~tests/unit/memoise';
 
 function freshStats(startingBalance: number) {
     const totals = new TradeTotals();

@@ -35,7 +35,7 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { CopyGroupSimulationRejectionKind } from '~/lib/prop-calculator/simulator';
 
-import { englishOf } from '../../../../stubs/engineText';
+import { englishOf } from '~tests/stubs/engineText';
 
 const PLAN_ID: PlanId = {
     accountSize: 50_000,

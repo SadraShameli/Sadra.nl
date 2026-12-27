@@ -12,7 +12,7 @@ import { Locale } from '~/lib/i18n/Locale';
 import { SIM_INPUTS_REFUSAL_PREFIX, simulate } from '~/lib/prop-calculator';
 import { routes } from '~/lib/site/routes';
 
-import { withMessages } from '../../../stubs/withMessages';
+import { withMessages } from '~tests/stubs/withMessages';
 
 const navigation = vi.hoisted(() => ({
     pathname: '/',
@@ -73,7 +73,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

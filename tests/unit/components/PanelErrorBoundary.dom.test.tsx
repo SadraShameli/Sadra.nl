@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { PanelErrorBoundary } from '~/components/PanelErrorBoundary';
 
-import { lazyPartsLoaded } from '../../stubs/lazyParts';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 const sentry = vi.hoisted(() => ({ captureException: vi.fn(), init: vi.fn() }));
 

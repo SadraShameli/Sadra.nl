@@ -11,13 +11,13 @@ import {
     dialogTitled,
     submitDialog,
     typeInto,
-} from '../../components/formDialog';
+} from '~tests/unit/components/formDialog';
 import {
     chooseRowAction,
     clickRowAction,
     confirmRowAction,
     openRowActions,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 
 const backend = vi.hoisted(() => {
     const ledger = { id: '4000', label: '4000 Office' };
@@ -55,7 +55,7 @@ const backend = vi.hoisted(() => {
 });
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const invalidate = { invalidate: vi.fn() };
 
     return trpcDoubleReact({

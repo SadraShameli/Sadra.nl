@@ -44,8 +44,8 @@ import {
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { EM_DASH } from '../../../proseDashes';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 function accountRow(): ModeledAccountRow<SnapshotAccountRow> {
     return {

@@ -8,7 +8,7 @@ import {
     StaticDrawdown,
 } from '~/lib/prop-calculator/core';
 
-import { toyPlan } from '../evalStateValueToy';
+import { toyPlan } from '~tests/unit/lib/prop-calculator/evalStateValueToy';
 
 const TOY_DRAWDOWN = 100;
 const HALF_STEP_RISK = 50;

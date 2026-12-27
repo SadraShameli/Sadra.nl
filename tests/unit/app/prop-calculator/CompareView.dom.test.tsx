@@ -12,7 +12,7 @@ import {
     SizingObjective,
 } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import {
     chosenObjective,
     hasObjectiveSelect,
@@ -57,7 +57,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

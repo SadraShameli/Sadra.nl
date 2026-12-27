@@ -16,7 +16,7 @@ import { dollars } from '~/lib/prop-calculator';
 import { NO_PERSONAL_CAPS } from '~/lib/prop-calculator/advisor';
 import { PayoutPlannerUrlParameter } from '~/lib/schemas/payoutPlannerUrlParameter';
 
-import { withPageMessages } from '../../../stubs/withMessages';
+import { withPageMessages } from '~tests/stubs/withMessages';
 import { propCalculatorAppDir } from './appPageFiles';
 import { sourceText } from './toolPageFiles';
 
@@ -31,7 +31,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

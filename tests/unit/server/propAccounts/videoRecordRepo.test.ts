@@ -15,7 +15,7 @@ import {
     type IssuedQuery,
     readTable,
     TransactionStep,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 import { accountRow, TABLES, USER_ID } from './propRouterHarness';
 import {
     bankrollTransferRow,

@@ -20,7 +20,7 @@ import {
 } from '~/lib/prop-calculator';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 function alpha() {
     const firm = ALL_FIRMS.find(

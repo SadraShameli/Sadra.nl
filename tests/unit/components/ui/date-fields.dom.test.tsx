@@ -10,8 +10,8 @@ import { IsoDatePicker } from '~/components/ui/iso-date-picker';
 import { Locale } from '~/lib/i18n/Locale';
 import { localIsoDate } from '~/lib/localDate';
 
-import { withMessages } from '../../../stubs/withMessages';
-import { typeInto } from '../formDialog';
+import { withMessages } from '~tests/stubs/withMessages';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 const TODAY = new Date(2026, 11, 24, 12);
 

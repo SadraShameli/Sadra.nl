@@ -7,7 +7,7 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { flatRiskIgnoresStateReason } from '~/lib/prop-calculator/advisor/actions';
 
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 describe('flatRiskIgnoresStateReason (F-V15, QV-8, PT-74b step 5)', () => {
     it('returns null when the from-state optimum is within noise of the documented flat risk', () => {

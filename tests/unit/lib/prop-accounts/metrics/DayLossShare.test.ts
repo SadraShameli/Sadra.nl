@@ -28,7 +28,7 @@ import {
 } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 
-import { ACCOUNTS_TEXT, englishPart } from '../../../../stubs/accountsText';
+import { ACCOUNTS_TEXT, englishPart } from '~tests/stubs/accountsText';
 import {
     evalReconstructed,
     fundedReconstructed,
@@ -36,7 +36,7 @@ import {
     mffProPlan,
     notReconstructed,
     reconstructedEntry,
-} from '../reconstructionFixtures';
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 const AVAILABLE = usdCents(1_000_000);
 

@@ -205,17 +205,17 @@ import {
 } from '~/lib/schemas/propAccountOutputs';
 import { routes } from '~/lib/site/routes';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
 import {
     ACCOUNTS_TEXT,
     DUTCH_ACCOUNTS_TEXT,
-} from '../../../../stubs/accountsText';
-import { DUTCH_ENGINE_TEXT, ENGINE_TEXT } from '../../../../stubs/engineText';
+} from '~tests/stubs/accountsText';
+import { DUTCH_ENGINE_TEXT, ENGINE_TEXT } from '~tests/stubs/engineText';
 import {
     DUTCH_OVERVIEW_TEXT,
     OVERVIEW_TEXT,
-} from '../../../../stubs/overviewText';
-import { TOOL_PAGES_TEXT } from '../../../../stubs/toolPagesText';
+} from '~tests/stubs/overviewText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 import {
     account,
     EVAL_PLAN,
@@ -231,11 +231,11 @@ import {
     round,
     SAME_FIRM_SECOND_EVAL_PLAN,
     transfer,
-} from '../../../lib/prop-accounts/metrics/ledgerFixtures';
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 import {
     TEST_ASSUMPTIONS,
     TEST_ASSUMPTIONS_TEXT,
-} from '../../../lib/prop-calculator/fixtures/projectionAssumptions';
+} from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 const readinessOverride = vi.hoisted(() => ({
     rows: null as null | readonly unknown[],

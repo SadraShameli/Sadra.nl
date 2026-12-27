@@ -9,7 +9,7 @@ import type {
 
 import { PayoutTimingCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/PayoutTimingCard';
 
-import { infoText } from '../infoPopover';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 
 const EXPLANATION =
     'Days from funded to the first payout, against days between later payouts.';

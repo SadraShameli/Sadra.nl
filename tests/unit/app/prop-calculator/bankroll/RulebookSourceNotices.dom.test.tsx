@@ -9,7 +9,7 @@ import {
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 
-import { TOOL_PAGES_TEXT } from '../../../../stubs/toolPagesText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 interface Harness {
     data: typeof DEFAULT_RULEBOOK | undefined;
@@ -40,7 +40,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

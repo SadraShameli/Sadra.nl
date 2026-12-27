@@ -11,7 +11,7 @@ import {
 } from '~/lib/accounting/credentials/index';
 import { credentialMetaProblems } from '~/lib/schemas/accounting';
 
-import { typeInto } from '../../components/formDialog';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 const FIELD = {
     key: 'profileId',

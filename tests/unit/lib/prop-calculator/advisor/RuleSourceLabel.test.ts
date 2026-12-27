@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { RuleSource } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 describe('RULE_SOURCE_LABEL', () => {
     it.each(Object.values(RuleSource))(

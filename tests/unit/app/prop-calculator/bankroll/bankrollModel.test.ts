@@ -53,8 +53,8 @@ import {
     simulate,
 } from '~/lib/prop-calculator/simulator';
 
-import { TOOL_PAGES_TEXT } from '../../../../stubs/toolPagesText';
-import { TEST_ASSUMPTIONS } from '../../../lib/prop-calculator/fixtures/projectionAssumptions';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { TEST_ASSUMPTIONS } from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 function requirePlan(value: null | Plan | undefined): Plan {
     if (value === null || value === undefined)

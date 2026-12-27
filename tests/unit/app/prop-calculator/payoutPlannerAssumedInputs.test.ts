@@ -35,8 +35,8 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 const AS_OF = '2026-12-24';
 const CUSHION = 2000;

@@ -55,10 +55,10 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { PayoutGate } from '~/lib/prop-calculator/core';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { ADVICE_TEXTS } from '../../../../stubs/adviceTexts';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../../../../stubs/toolPagesText';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ADVICE_TEXTS } from '~tests/stubs/adviceTexts';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 import { NO_PERSONAL_LIMITS } from './personalLimitsFixture';
 
 const TOPSTEP_STANDARD_ID: PlanId = {

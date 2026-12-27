@@ -8,8 +8,8 @@ import { Locale } from '~/lib/i18n/Locale';
 import { localeFormat } from '~/lib/i18n/LocaleFormat';
 import { routes } from '~/lib/site/routes';
 
-import { typeInto } from '../../components/formDialog';
-import { pickOption } from '../prop-calculator/accounts/pickOption';
+import { typeInto } from '~tests/unit/components/formDialog';
+import { pickOption } from '~tests/unit/app/prop-calculator/accounts/pickOption';
 
 interface Harness {
     credentials: {
@@ -55,7 +55,7 @@ vi.mock('next/link', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             accounting: {

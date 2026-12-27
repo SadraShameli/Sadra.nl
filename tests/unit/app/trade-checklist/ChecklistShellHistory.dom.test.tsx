@@ -14,7 +14,7 @@ import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 import {
     chooseRowAction,
     confirmButton,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 import { assessment, ASSESSMENT_ID } from './assessmentFixture';
 
 const actions = vi.hoisted(() => ({
@@ -27,7 +27,7 @@ const actions = vi.hoisted(() => ({
 
 vi.mock('~/lib/trading/actions', () => actions);
 vi.mock('framer-motion', async () => {
-    const { motionStub } = await import('../motionStub');
+    const { motionStub } = await import('~tests/unit/app/motionStub');
     return motionStub;
 });
 vi.mock('next/link', () => ({

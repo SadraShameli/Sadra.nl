@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { HistoryPanel } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/HistoryPanel';
 import { JournalView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/JournalView';
 
-import { withEnglishMessages } from '../../../stubs/withMessages';
+import { withEnglishMessages } from '~tests/stubs/withMessages';
 import { assessment } from './assessmentFixture';
 
 vi.mock('~/lib/trading/actions', () => ({}));

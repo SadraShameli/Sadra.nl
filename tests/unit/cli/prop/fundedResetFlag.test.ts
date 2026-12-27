@@ -30,7 +30,7 @@ import {
 } from '~/lib/prop-calculator/core/FundedStateValue';
 import { AlphaFutures } from '~/lib/prop-calculator/firms/alphafutures/AlphaFutures';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const ARGS = { ...planArguments, ...tradingArguments } satisfies ArgsDef;
 

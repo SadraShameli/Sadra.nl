@@ -23,8 +23,8 @@ import {
     NO_PERSONAL_CAPS,
 } from '~/lib/prop-calculator/advisor';
 
-import { ADVICE_TEXTS } from '../../../../stubs/adviceTexts';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ADVICE_TEXTS } from '~tests/stubs/adviceTexts';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const CONSISTENCY_CEILING_NOTE_TEXT =
     englishMessages.propEngine.advisor.sizing.consistencyCeilingNote;

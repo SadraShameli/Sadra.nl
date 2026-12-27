@@ -28,8 +28,8 @@ import {
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
 
-import { freshFundedCycle } from '../../dayRunOptions';
-import { scriptedRng } from '../../scriptedRng';
+import { freshFundedCycle } from '~tests/unit/lib/prop-calculator/dayRunOptions';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 const firm = new ApexTraderFunding();
 const VARIANTS = [ApexVariant.Eod, ApexVariant.Intraday] as const;

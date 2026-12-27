@@ -39,7 +39,7 @@ import {
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
 
-import { freshFundedCycle } from '../dayRunOptions';
+import { freshFundedCycle } from '~tests/unit/lib/prop-calculator/dayRunOptions';
 
 const CROSSING: TierProfitContext = {
     peakDayCloseProfit: 3100,

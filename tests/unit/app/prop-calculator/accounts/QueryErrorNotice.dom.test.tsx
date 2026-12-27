@@ -19,7 +19,7 @@ import {
     UnlistedFirmsErrorNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 
-import { propCalculatorAppDir } from '../appPageFiles';
+import { propCalculatorAppDir } from '~tests/unit/app/prop-calculator/appPageFiles';
 
 const NOTICE_FILE = 'QueryErrorNotice.tsx';
 const UNTITLED_DESTRUCTIVE_ALERT = /<TriangleAlert \/>\s*<AlertDescription/u;

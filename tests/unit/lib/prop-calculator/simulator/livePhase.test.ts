@@ -45,8 +45,8 @@ import {
     simulateLiveAccount,
 } from '~/lib/prop-calculator/simulator';
 
-import { inEnglish } from '../../../../stubs/engineText';
-import { scriptedRng } from '../scriptedRng';
+import { inEnglish } from '~tests/stubs/engineText';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 const alwaysLoses: Rng = () => 0.999;
 const alwaysWins: Rng = () => 0;

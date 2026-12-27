@@ -2,8 +2,8 @@ import { act, type ComponentType } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { dialogButton } from '../../components/formDialog';
-import { chooseRowAction } from '../../components/rowActionsMenu';
+import { dialogButton } from '~tests/unit/components/formDialog';
+import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
 
 const AT = new Date('2026-10-01T09:00:00Z');
 
@@ -35,7 +35,7 @@ const harness = vi.hoisted(() => {
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { idle, loads } = harness;
     return trpcDoubleReact({
         procedures: {

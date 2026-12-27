@@ -22,8 +22,8 @@ import {
     violationSourceLabel,
 } from '~/lib/prop-accounts/core';
 
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { EM_DASH } from '../../../proseDashes';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 const STORED_ENUM_LENGTH = 32;
 const KEBAB_CASE = /^[a-z]+(?:-[a-z]+)*$/;

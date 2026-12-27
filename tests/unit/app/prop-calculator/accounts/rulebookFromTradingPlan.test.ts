@@ -36,9 +36,9 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 
-import { RULEBOOK_TEXT } from '../../../../stubs/accountPagesText';
-import { ENGINE_TEXT, englishErrorText } from '../../../../stubs/engineText';
-import { EM_DASH } from '../../../proseDashes';
+import { RULEBOOK_TEXT } from '~tests/stubs/accountPagesText';
+import { ENGINE_TEXT, englishErrorText } from '~tests/stubs/engineText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 function changeOf(
     changes: readonly TradingPlanImportChange[],

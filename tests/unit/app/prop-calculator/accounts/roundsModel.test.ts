@@ -38,12 +38,12 @@ import {
 import {
     DUTCH_ROUNDS_TEXT,
     ROUNDS_TEXT,
-} from '../../../../stubs/accountPagesText';
+} from '~tests/stubs/accountPagesText';
 import {
     ACCOUNTS_TEXT,
     DUTCH_ACCOUNTS_TEXT,
-} from '../../../../stubs/accountsText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+} from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import {
     account,
     EVAL_PLAN,
@@ -55,8 +55,8 @@ import {
     purchased,
     round,
     SAME_FIRM_SECOND_EVAL_PLAN,
-} from '../../../lib/prop-accounts/metrics/ledgerFixtures';
-import { TEST_ASSUMPTIONS } from '../../../lib/prop-calculator/fixtures/projectionAssumptions';
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
+import { TEST_ASSUMPTIONS } from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 const TODAY = '2026-09-26';
 

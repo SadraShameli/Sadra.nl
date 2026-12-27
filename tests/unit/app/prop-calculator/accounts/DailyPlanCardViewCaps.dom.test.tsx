@@ -29,7 +29,7 @@ import {
     SizingConstraint,
 } from '~/lib/prop-calculator/advisor';
 
-import { ADVICE_TEXTS } from '../../../../stubs/adviceTexts';
+import { ADVICE_TEXTS } from '~tests/stubs/adviceTexts';
 import { NO_PERSONAL_LIMITS } from './personalLimitsFixture';
 
 function baseAdvice() {

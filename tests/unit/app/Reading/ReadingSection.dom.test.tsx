@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import ReadingSection from '~/app/[locale]/(app)/_components/Reading/Reading';
 import { Locale } from '~/lib/i18n/Locale';
 
-import { withMessages } from '../../../stubs/withMessages';
+import { withMessages } from '~tests/stubs/withMessages';
 
 const LOCATION = {
     id: 7,
@@ -27,7 +27,7 @@ const readingsInputs = vi.hoisted((): unknown[] => []);
 const readingsState = vi.hoisted(() => ({ hasData: true }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             location: {

@@ -17,7 +17,7 @@ import {
     runFarmTrial,
 } from '~/lib/prop-calculator/farm';
 
-import { moneyPlan, replayOf, tradeOn } from '../replay/replayFixtures';
+import { moneyPlan, replayOf, tradeOn } from '~tests/unit/lib/prop-calculator/replay/replayFixtures';
 
 const FIRST_MONDAY = Date.parse('2024-01-01T00:00:00Z');
 const MS_PER_DAY = 86_400_000;

@@ -28,8 +28,8 @@ import {
     survivorCount,
 } from '~/lib/prop-calculator/optimize';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { flatLabel, labelText } from '../../../../stubs/fundedCandidateLabels';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { flatLabel, labelText } from '~tests/stubs/fundedCandidateLabels';
 
 const stopRule = { kind: DayStopRuleKind.DayGreen } as const;
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { computeEvalStateValue } from '~/lib/prop-calculator/core';
 
-import { toyDpConfig, toyPlan } from '../evalStateValueToy';
+import { toyDpConfig, toyPlan } from '~tests/unit/lib/prop-calculator/evalStateValueToy';
 
 const plan = toyPlan(250);
 const result = computeEvalStateValue(toyDpConfig(plan, 2, 100));

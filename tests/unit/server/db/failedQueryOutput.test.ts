@@ -10,7 +10,7 @@ import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 import {
     sentEnvelopes,
     stubSentryEnvironment,
-} from '../../lib/observability/sentryCapture';
+} from '~tests/unit/lib/observability/sentryCapture';
 
 const state = vi.hoisted(() => ({
     cookie: '',
@@ -20,7 +20,7 @@ const state = vi.hoisted(() => ({
 
 vi.mock('@sentry/nextjs', async () => {
     const { recordingSdk } =
-        await import('../../lib/observability/sentryCapture');
+        await import('~tests/unit/lib/observability/sentryCapture');
     return recordingSdk('server');
 });
 vi.mock('pino', async (importOriginal) => {

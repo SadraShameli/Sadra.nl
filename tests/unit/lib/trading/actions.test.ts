@@ -29,7 +29,7 @@ import {
     TransactionStep,
     transactionSteps,
     writeTable,
-} from '../../server/fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 
 const USER_ID = 'user-trading-actions';
 const PLAN_ID = '00000000-0000-4000-8000-000000000001';
@@ -63,7 +63,7 @@ vi.mock('~/lib/auth/server', () => ({
 }));
 
 vi.mock('~/server/db', async () => {
-    const { createFakeDatabase } = await import('../../server/fakeDatabase');
+    const { createFakeDatabase } = await import('~tests/unit/server/fakeDatabase');
     const tradingSchema = await import('~/server/db/schemas/trading');
     const { database, queries } = createFakeDatabase((query) =>
         fake.respond(query),

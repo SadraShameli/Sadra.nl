@@ -29,7 +29,7 @@ import {
     mffProPlan,
     notReconstructed,
     reconstructedEntry,
-} from '../reconstructionFixtures';
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 const TODAY = '2026-09-23';
 const OPTIONS = { recentDays: 30, rulebook: DEFAULT_RULEBOOK, today: TODAY };

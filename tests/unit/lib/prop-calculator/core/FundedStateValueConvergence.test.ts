@@ -21,7 +21,7 @@ import {
 } from '~/lib/prop-calculator/core/FundedStateValue';
 import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
 
-import { withSeptemberRules } from '../fixtures/septemberRules';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 const FTMO_GROWTH_COARSE_FIXED_POINT = 9708.771989763492;
 const HORIZON_DAYS = 252;

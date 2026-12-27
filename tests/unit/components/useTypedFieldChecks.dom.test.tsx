@@ -10,7 +10,7 @@ import {
     settle,
     typeInto,
     unmountAll,
-} from '../app/auth/authScreen';
+} from '~tests/unit/app/auth/authScreen';
 
 const MISSING = 'Enter your name.';
 

@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Locale } from '~/lib/i18n/Locale';
 
-import { withPageMessages } from '../../../stubs/withMessages';
+import { withPageMessages } from '~tests/stubs/withMessages';
 
 const LOUDNESS_ALERT = 'Louder than the limit';
 
@@ -15,7 +15,7 @@ const harness = vi.hoisted(() => ({
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             queryClient: () => ({}),

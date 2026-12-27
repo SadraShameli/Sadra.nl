@@ -10,7 +10,7 @@ import {
     type IssuedQuery,
     TransactionStep,
     transactionSteps,
-} from '../../server/fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 const current = vi.hoisted(() => ({ database: {} }));

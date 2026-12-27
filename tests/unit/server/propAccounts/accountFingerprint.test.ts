@@ -21,7 +21,7 @@ import {
     assertUserScopedWhere,
     insertedColumnValues,
     type IssuedQuery,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 import {
     accountCreateInput,
     accountRow,

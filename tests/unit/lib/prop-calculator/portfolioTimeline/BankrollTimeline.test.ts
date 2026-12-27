@@ -27,8 +27,8 @@ import {
     WaitingLimitKind,
 } from '~/lib/prop-calculator/portfolioTimeline';
 
-import { inEnglish } from '../../../../stubs/engineText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { inEnglish } from '~tests/stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const ATTEMPT_COST = 150;
 const PAYOUT = 300;

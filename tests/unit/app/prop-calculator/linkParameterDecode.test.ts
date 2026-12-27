@@ -28,8 +28,8 @@ import {
 } from '~/lib/prop-calculator';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 
-import { englishOf } from '../../../stubs/engineText';
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
+import { englishOf } from '~tests/stubs/engineText';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
 
 const ABSENT: LabLinkOutcome = { status: LabLinkStatus.Absent };
 const ACCEPTED: LabLinkOutcome = { status: LabLinkStatus.Accepted };

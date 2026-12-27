@@ -16,8 +16,8 @@ import {
     simulatePortfolio,
 } from '~/lib/prop-calculator';
 
-import { englishOf } from '../../../stubs/engineText';
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
+import { englishOf } from '~tests/stubs/engineText';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
 import { labResultMessage } from './labWorkerFixtures';
 import { FakeWorker } from './toolsWorkerFixtures';
 

@@ -9,7 +9,7 @@ import type { ComputationCache } from '~/app/[locale]/(dashboard)/profile/prop-c
 import { ComputationCacheContext } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useDebouncedSimulation';
 import { Locale } from '~/lib/i18n/Locale';
 
-import { resolveServerTree } from '../../resolveServerTree';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 const ACCOUNT_ID = '3f0c1a52-8b6e-4c8f-9d2a-5e1b7a9c4d10';
 
@@ -20,15 +20,15 @@ const probe = vi.hoisted(() => ({
 
 vi.mock(
     '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
+    () => import('~tests/stubs/pendingPage'),
 );
 
 vi.mock('next/cache', async (importOriginal) => {
-    const stubs = await import('../../nextRequestStubs');
+    const stubs = await import('~tests/unit/app/nextRequestStubs');
     return stubs.nextCacheWithoutCacheComponents(importOriginal);
 });
 vi.mock('next/server', async (importOriginal) => {
-    const stubs = await import('../../nextRequestStubs');
+    const stubs = await import('~tests/unit/app/nextRequestStubs');
     return stubs.nextServerWithoutConnection(importOriginal);
 });
 vi.mock('~/lib/auth/server', () => ({

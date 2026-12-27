@@ -30,8 +30,8 @@ import {
     RungSizing,
 } from '~/lib/prop-calculator';
 
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
-import { EM_DASH } from '../../proseDashes';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 interface NoticeHarness {
     setEvalDayPolicy: Mock<(policy: DayPolicy | null) => void>;

@@ -11,7 +11,7 @@ import {
 } from '~/lib/prop-calculator';
 import { dailyLossLimitText } from '~/lib/prop-calculator/describe';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 describe('web daily loss limit badge label', () => {
     it('reads the same as the plan rules text, so the two never drift apart', () => {

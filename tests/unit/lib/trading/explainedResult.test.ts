@@ -7,7 +7,7 @@ import { textIn } from '~/lib/i18n/textIn';
 import { readAssessmentText } from '~/lib/trading/AssessmentText';
 import { explainedResult } from '~/lib/trading/explainedResult';
 
-import { assessment } from '../../app/trade-checklist/assessmentFixture';
+import { assessment } from '~tests/unit/app/trade-checklist/assessmentFixture';
 
 const english = textIn(Locale.English, 'tradeChecklist');
 

@@ -27,8 +27,8 @@ import {
 import { findFirm } from '~/lib/prop-calculator/firms';
 import { type SimOutputs, simulate } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { payoutCapToyPlan } from '../simulator/toyPlans';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { payoutCapToyPlan } from '~tests/unit/lib/prop-calculator/simulator/toyPlans';
 
 const videoFiftyK = {
     attemptCost: dollars(100),

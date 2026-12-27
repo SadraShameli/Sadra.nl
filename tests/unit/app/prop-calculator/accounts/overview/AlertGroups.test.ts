@@ -8,7 +8,7 @@ import { firstGroupsOf } from '~/app/[locale]/(dashboard)/profile/prop-calculato
 import { AlertKind, alertKindLabel, AlertSeverity } from '~/lib/prop-accounts';
 import { routes } from '~/lib/site/routes';
 
-import { ACCOUNTS_TEXT } from '../../../../../stubs/accountsText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 function accountAlert(
     kind: AlertKind,

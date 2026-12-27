@@ -22,7 +22,7 @@ import { MonthlyPayoutChart } from '~/app/[locale]/(dashboard)/profile/prop-calc
 import { RepeatabilityCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/RepeatabilityCard';
 import { StatementCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/StatementCard';
 
-import { infoText } from '../infoPopover';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 
 const STATEMENT: StatementCardModel = {
     caveat: 'A month mixes accounts you bought at different times.',

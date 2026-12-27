@@ -8,7 +8,7 @@ import {
     type FakeRow,
     insertedColumnValues,
     type IssuedQuery,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 import {
     accountRow,
     accountUpdateInput,

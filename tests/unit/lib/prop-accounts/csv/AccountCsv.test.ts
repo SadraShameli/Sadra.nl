@@ -33,8 +33,8 @@ import {
     type TradingFirm,
 } from '~/lib/prop-calculator';
 
-import { ACCOUNTS_TEXT, englishIssues } from '../../../../stubs/accountsText';
-import { documentedLiveStartEntry } from '../liveStartFixtures';
+import { ACCOUNTS_TEXT, englishIssues } from '~tests/stubs/accountsText';
+import { documentedLiveStartEntry } from '~tests/unit/lib/prop-accounts/liveStartFixtures';
 
 interface RegistryEntry {
     readonly firm: TradingFirm;

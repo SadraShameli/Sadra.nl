@@ -29,11 +29,11 @@ import {
     SizingObjective,
 } from '~/lib/prop-calculator/advisor';
 
-import { NEXT_SLOT_TEXT } from '../../../../stubs/accountPagesText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { infoContent, withInfoTexts } from '../infoPopover';
-import { ariaLabelledSelect } from '../labelledControl';
-import { clickColumnHeader } from '../tableSorting';
+import { NEXT_SLOT_TEXT } from '~tests/stubs/accountPagesText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { infoContent, withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
+import { ariaLabelledSelect } from '~tests/unit/app/prop-calculator/labelledControl';
+import { clickColumnHeader } from '~tests/unit/app/prop-calculator/tableSorting';
 import { pickOption } from './pickOption';
 import { inlineWarningNotes, warningNotes } from './warningNotes';
 
@@ -74,7 +74,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

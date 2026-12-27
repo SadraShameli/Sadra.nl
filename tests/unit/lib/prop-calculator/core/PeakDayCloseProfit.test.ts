@@ -20,7 +20,7 @@ import {
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
 
-import { scriptedRng } from '../scriptedRng';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 function freshStats(startingBalance: number) {
     const totals = new TradeTotals();

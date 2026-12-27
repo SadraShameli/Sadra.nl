@@ -15,7 +15,7 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
 import { routes } from '~/lib/site/routes';
 
-import { navigationLabel } from '../navigationLabel';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 const navigation = vi.hoisted(() => ({ pathname: '/' }));
 

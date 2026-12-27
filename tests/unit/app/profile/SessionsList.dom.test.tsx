@@ -8,7 +8,7 @@ import {
     chooseRowAction,
     confirmRowAction,
     rowActionsTriggers,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 
 const SIGNED_AT = new Date('2026-10-01T09:00:00Z');
 

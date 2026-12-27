@@ -34,7 +34,7 @@ vi.mock('~/components/ui/date-picker', () => ({
     },
 }));
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const empty = {
         query: () => ({ data: [], error: null, isPending: false }),
     };

@@ -52,9 +52,9 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { weeklyReviewSnapshotEntrySchema } from '~/lib/schemas/propAccounts';
 
-import { REVIEW_TEXT } from '../../../../stubs/accountPagesText';
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { ENGINE_TEXT, englishErrorText } from '../../../../stubs/engineText';
+import { REVIEW_TEXT } from '~tests/stubs/accountPagesText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT, englishErrorText } from '~tests/stubs/engineText';
 
 const ACCOUNT_SIZE = 50_000;
 const MONDAY = '2026-09-21';

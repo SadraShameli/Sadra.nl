@@ -15,7 +15,7 @@ import {
     ledger,
     payout,
     SAME_FIRM_SECOND_EVAL_PLAN,
-} from '../metrics/ledgerFixtures';
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 function requestedThenPaid(
     owner: ReturnType<typeof account>,

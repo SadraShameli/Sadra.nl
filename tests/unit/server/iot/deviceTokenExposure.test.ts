@@ -12,7 +12,7 @@ import {
     createFakeDatabase,
     type FakeRow,
     type IssuedQuery,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', () => ({ db: {} }));

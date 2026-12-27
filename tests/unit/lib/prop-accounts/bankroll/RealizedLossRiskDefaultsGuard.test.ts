@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { posixPath } from '../../../posixPath';
+import { posixPath } from '~tests/unit/posixPath';
 
 const SOURCES = readdirSync(path.resolve('src'), {
     recursive: true,

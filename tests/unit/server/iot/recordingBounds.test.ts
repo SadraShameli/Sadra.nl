@@ -15,7 +15,7 @@ import {
     createFakeDatabase,
     type FakeRow,
     type IssuedQuery,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 
 type TestCaller = ReturnType<typeof createTestCaller>;
 

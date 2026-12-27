@@ -44,7 +44,7 @@ import {
     livePlanApplicability,
 } from '~/lib/prop-calculator/firms';
 
-import { inEnglish } from '../../../../../stubs/engineText';
+import { inEnglish } from '~tests/stubs/engineText';
 
 function e8SignaturePlan(): Plan {
     const plan = findFirm(FirmId.E8Futures)?.findPlan({

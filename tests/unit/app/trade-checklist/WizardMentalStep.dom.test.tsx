@@ -9,7 +9,7 @@ import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 
 vi.mock('framer-motion', async () => {
-    const { motionStub } = await import('../motionStub');
+    const { motionStub } = await import('~tests/unit/app/motionStub');
     return motionStub;
 });
 

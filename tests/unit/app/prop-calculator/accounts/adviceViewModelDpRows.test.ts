@@ -23,8 +23,8 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { DpValueStateKind } from '~/lib/schemas/propAccountOutputs';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const CONFIG_KEY = 'a1b2c3d4e5f60718293a4b5c6d7e8f90';
 

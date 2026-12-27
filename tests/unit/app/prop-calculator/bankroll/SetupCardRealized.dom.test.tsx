@@ -18,8 +18,8 @@ import {
     INSTANT_PLAN,
     OTHER_USER_ID,
     payout,
-} from '../../../lib/prop-accounts/metrics/ledgerFixtures';
-import { statStripLabels, statStripValue } from '../statStripValue';
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
+import { statStripLabels, statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
 import { CardWithFields } from './CardWithFields';
 
 interface Harness {
@@ -87,7 +87,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

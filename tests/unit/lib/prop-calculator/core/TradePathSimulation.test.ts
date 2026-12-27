@@ -7,7 +7,7 @@ import {
 } from '~/lib/prop-calculator/core/TradePathSimulation';
 import { mulberry32 } from '~/lib/prop-calculator/rng';
 
-import { scriptedRng } from '../scriptedRng';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 function alwaysStepDown() {
     return 0.99;

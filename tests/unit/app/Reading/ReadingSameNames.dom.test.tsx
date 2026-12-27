@@ -19,7 +19,7 @@ vi.mock('~/components/ui/toolbar-select', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const at = Date.parse('2026-05-15T10:00:00Z');
     const readingOf = (id: number, value: number) => ({
         highest: value,

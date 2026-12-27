@@ -39,9 +39,9 @@ import {
     CopyGroupSimulationRejectionKind,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { TOOLS_TEXT } from '../../../../stubs/toolsText';
-import { withInfoTexts } from '../infoPopover';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 
 class FakeWorker {
     static instances: FakeWorker[] = [];

@@ -6,7 +6,7 @@ import type { ViolationsCardModel } from '~/app/[locale]/(dashboard)/profile/pro
 
 import { ViolationsCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/ViolationsCard';
 
-import { infoText } from '../infoPopover';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 
 describe('ViolationsCard', () => {
     let container: HTMLDivElement;

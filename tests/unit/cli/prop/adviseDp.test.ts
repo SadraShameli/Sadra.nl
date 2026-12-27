@@ -38,7 +38,7 @@ import {
 } from '~/lib/prop-calculator/core/AverageRewardSolver';
 import { DpValueStateKind } from '~/lib/schemas/propAccountOutputs';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import {
     assertInsertedForUser,
     assertUserScopedWhere,
@@ -46,7 +46,7 @@ import {
     type FakeRow,
     type IssuedQuery,
     readTable,
-} from '../../server/fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 import {
     accountRow,
     IDS,
@@ -58,7 +58,7 @@ import {
     tableResponder,
     TABLES,
     USER_ID,
-} from '../../server/propAccounts/propRouterHarness';
+} from '~tests/unit/server/propAccounts/propRouterHarness';
 import { capturedExitCode, resetExitCode, restoreExitCode } from './exitCode';
 
 const GATE_RESULT = {

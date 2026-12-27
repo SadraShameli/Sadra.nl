@@ -18,7 +18,7 @@ import { readDpGateResult } from '~/lib/prop-calculator/advisor/DpAdviceStoredTe
 import { dpAdviceGapText } from '~/lib/prop-calculator/advisor/DpAdviceText';
 import { FundedDpModelGapKind } from '~/lib/prop-calculator/core';
 
-import { DUTCH_ENGINE_TEXT, ENGINE_TEXT } from '../../../../stubs/engineText';
+import { DUTCH_ENGINE_TEXT, ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const GATE_RESULTS: Readonly<Record<DpGateResultKind, DpGateResult>> = {
     [DpGateResultKind.BelowFlat]: {

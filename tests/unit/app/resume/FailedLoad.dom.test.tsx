@@ -25,7 +25,7 @@ const harness = vi.hoisted(() => {
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { failed, idle } = harness;
     const documents = {
         addLanguage: idle,

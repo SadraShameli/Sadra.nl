@@ -4,12 +4,12 @@ import { AccountStage, accountStageLabel } from '~/lib/prop-accounts';
 import { AdviceSource } from '~/lib/prop-calculator/advisor';
 import { PropMutationRejection } from '~/lib/schemas/propAccountOutputs';
 
-import { ACCOUNTS_TEXT } from '../../../stubs/accountsText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 import {
     assertUserScopedWhere,
     insertedColumnValues,
     readTable,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 import {
     accountRow,
     callerFor,

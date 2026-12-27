@@ -22,7 +22,7 @@ import {
     liveTransferSentLiveText,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 function planOf(
     firm: FirmId,

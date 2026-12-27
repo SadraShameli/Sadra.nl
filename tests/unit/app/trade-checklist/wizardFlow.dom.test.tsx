@@ -16,7 +16,7 @@ import { errorTextIn } from '~/lib/i18n/errorTextIn';
 import { Locale } from '~/lib/i18n/Locale';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 
-import { dialogButton, dialogTitled } from '../../components/formDialog';
+import { dialogButton, dialogTitled } from '~tests/unit/components/formDialog';
 import { ANSWERS } from './assessmentFixture';
 
 const actions = vi.hoisted(() => ({
@@ -24,7 +24,7 @@ const actions = vi.hoisted(() => ({
 }));
 
 vi.mock('framer-motion', async () => {
-    const { motionStub } = await import('../motionStub');
+    const { motionStub } = await import('~tests/unit/app/motionStub');
     return motionStub;
 });
 vi.mock('next/navigation', () => ({

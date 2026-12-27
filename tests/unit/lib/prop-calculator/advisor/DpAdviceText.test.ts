@@ -19,8 +19,8 @@ import {
     isFundedDpModelGap,
 } from '~/lib/prop-calculator/advisor/DpAdviceText';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { moduleGraphFrom } from '../../../importSpecifiers';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { moduleGraphFrom } from '~tests/unit/importSpecifiers';
 
 const DP_GATE_FAILURE_TEXT =
     englishMessages.propEngine.advisor.dpAdvice.gateFailure;

@@ -76,11 +76,11 @@ import {
 } from '~/lib/prop-calculator/economics';
 import { findFirm } from '~/lib/prop-calculator/firms';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import {
     mffProLifetimeCapFixture,
     WINNING_TRADER,
-} from '../../lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
+} from '~tests/unit/lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
 import { capturedExitCode, resetExitCode, restoreExitCode } from './exitCode';
 import { acceptedFlags, flagsNamedButNotAccepted } from './helpFlags';
 

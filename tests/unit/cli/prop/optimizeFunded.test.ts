@@ -61,8 +61,8 @@ import {
 } from '~/lib/prop-calculator/optimize';
 import { simInputsSizingIssue } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { labelText } from '../../../stubs/fundedCandidateLabels';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { labelText } from '~tests/stubs/fundedCandidateLabels';
 import { capturedExitCode, resetExitCode, restoreExitCode } from './exitCode';
 import { acceptedFlags, flagsNamedButNotAccepted } from './helpFlags';
 

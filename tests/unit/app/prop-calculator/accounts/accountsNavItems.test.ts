@@ -9,9 +9,9 @@ import { ACCOUNTS_NAV_ITEMS } from '~/app/[locale]/(dashboard)/profile/prop-calc
 import { compareText } from '~/lib/prop-accounts';
 import { routes } from '~/lib/site/routes';
 
-import { navigationLabel } from '../../navigationLabel';
-import { currentSubnavLabels, subnavPages } from '../../subnavPages';
-import { accountsPageRoutes, hasAccountsPage } from '../accountsPageFiles';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
+import { currentSubnavLabels, subnavPages } from '~tests/unit/app/subnavPages';
+import { accountsPageRoutes, hasAccountsPage } from '~tests/unit/app/prop-calculator/accountsPageFiles';
 
 const { accounts } = routes.propCalculator;
 const ACCOUNT_ID = '5b0c3f7e-8a51-4c4e-9f0a-3d0f1c2b4a61';

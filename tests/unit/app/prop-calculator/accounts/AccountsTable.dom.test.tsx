@@ -18,17 +18,17 @@ import { ALL_FIRMS, serializePlanId } from '~/lib/prop-calculator';
 import { ReconstructionErrorReason } from '~/lib/prop-calculator/advisor';
 import { routes } from '~/lib/site/routes';
 
-import { typeInto } from '../../../components/formDialog';
+import { typeInto } from '~tests/unit/components/formDialog';
 import {
     chooseRowAction,
     confirmRowAction,
     openRowActions,
     rowActionItem,
     rowActionLabels,
-} from '../../../components/rowActionsMenu';
-import { withInfoTexts } from '../infoPopover';
-import { ariaLabelledSelect } from '../labelledControl';
-import { clickColumnHeader } from '../tableSorting';
+} from '~tests/unit/components/rowActionsMenu';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
+import { ariaLabelledSelect } from '~tests/unit/app/prop-calculator/labelledControl';
+import { clickColumnHeader } from '~tests/unit/app/prop-calculator/tableSorting';
 import { AccountsTable } from './AccountsTableWithData';
 import { warningNotes } from './warningNotes';
 
@@ -92,7 +92,7 @@ vi.mock(
 );
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

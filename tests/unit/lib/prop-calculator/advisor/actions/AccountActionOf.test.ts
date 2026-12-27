@@ -27,7 +27,7 @@ import { accountActionOf } from '~/lib/prop-calculator/advisor/actions';
 import { RungPlacement } from '~/lib/prop-calculator/advisor/PlaceableMinimum';
 import { RetireComparisonVerdict } from '~/lib/prop-calculator/advisor/value';
 
-import { dailyPlanCardOf } from '../../fixtures/advisorCardFixtures';
+import { dailyPlanCardOf } from '~tests/unit/lib/prop-calculator/fixtures/advisorCardFixtures';
 
 function adviceFixture(overrides: Partial<Advice> = {}): Advice {
     return {

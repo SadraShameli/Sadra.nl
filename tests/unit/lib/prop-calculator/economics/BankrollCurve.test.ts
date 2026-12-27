@@ -19,7 +19,7 @@ import {
     spendPayoutCurveOfRun,
 } from '~/lib/prop-calculator/economics';
 
-import { posixPath } from '../../../posixPath';
+import { posixPath } from '~tests/unit/posixPath';
 
 const THREE_POINT_NETS = [
     ...Array.from({ length: 80 }, () => -250),

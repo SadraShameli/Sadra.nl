@@ -28,7 +28,7 @@ import {
     type EvalWithRetriesResult,
 } from '~/lib/prop-calculator/simulator';
 
-import { scriptedRng } from '../scriptedRng';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 const EVAL_FEE = 30;
 const MONTHLY = 100;

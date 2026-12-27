@@ -16,7 +16,7 @@ import {
     validateLadderGrid,
 } from '~/lib/prop-calculator/core';
 
-import { englishOf, inEnglish } from '../../../../stubs/engineText';
+import { englishOf, inEnglish } from '~tests/stubs/engineText';
 
 const valid: LadderGridConfig = { lo: 100, max: 800, slots: 4, step: 100 };
 

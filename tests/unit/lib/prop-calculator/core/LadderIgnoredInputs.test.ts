@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { englishMessages } from '~/lib/i18n/messages/en';
 import { LadderIgnoredInput } from '~/lib/prop-calculator';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const LADDER_IGNORED_INPUT_REASONS =
     englishMessages.propEngine.core.ladderIgnoredInput;

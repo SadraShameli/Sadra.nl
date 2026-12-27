@@ -14,7 +14,7 @@ import {
     type FakeRow,
     type IssuedQuery,
     readTable,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 import { IDS, snapshotRow, TABLES, USER_ID } from './propRouterHarness';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));

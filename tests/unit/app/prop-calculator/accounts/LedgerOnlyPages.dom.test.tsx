@@ -51,10 +51,10 @@ import {
     serializePlanId,
 } from '~/lib/prop-calculator';
 
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { chooseStage } from '../../../../stubs/planChoice';
-import { typeInto } from '../../../components/formDialog';
-import { dialogTitled } from '../../../components/formDialog';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { chooseStage } from '~tests/stubs/planChoice';
+import { typeInto } from '~tests/unit/components/formDialog';
+import { dialogTitled } from '~tests/unit/components/formDialog';
 import { AccountsTable } from './AccountsTableWithData';
 import { overviewNavigation } from './overviewTabs';
 import { pickOption } from './pickOption';
@@ -150,12 +150,12 @@ const harness = vi.hoisted(() => {
 
 vi.mock(
     '~/components/PageTabs',
-    () => import('../../../../stubs/openPageTabs'),
+    () => import('~tests/stubs/openPageTabs'),
 );
 
 vi.mock(
     '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
+    () => import('~tests/stubs/pendingPage'),
 );
 
 vi.mock('next/navigation', async () => {
@@ -181,7 +181,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: harness.api,
     });

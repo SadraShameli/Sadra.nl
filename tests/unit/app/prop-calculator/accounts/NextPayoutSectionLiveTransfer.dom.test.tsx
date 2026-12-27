@@ -23,12 +23,12 @@ import {
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
 
-import { infoText } from '../infoPopover';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 import { NextPayoutSectionWithWorker } from './NextPayoutSectionWithWorker';
 
 vi.mock(
     '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
+    () => import('~tests/stubs/pendingPage'),
 );
 
 vi.mock('next/navigation', () => ({

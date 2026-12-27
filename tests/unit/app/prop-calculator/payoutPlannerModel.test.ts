@@ -59,8 +59,8 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 
-import { ENGINE_TEXT, englishOf } from '../../../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
+import { ENGINE_TEXT, englishOf } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 const UNPLANNED_KINDS: ReadonlySet<PayoutPlannerResultKind> = new Set([
     PayoutPlannerResultKind.Implausible,

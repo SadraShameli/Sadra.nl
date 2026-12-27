@@ -31,7 +31,7 @@ import { MAX_ACCEPTED_RUNGS } from '~/lib/schemas/propAccounts';
 import { user } from '~/server/db/schemas/auth';
 import * as propSchema from '~/server/db/schemas/prop';
 
-import { createFakeDatabase } from '../fakeDatabase';
+import { createFakeDatabase } from '~tests/unit/server/fakeDatabase';
 
 type TableConfig = ReturnType<typeof getTableConfig>;
 

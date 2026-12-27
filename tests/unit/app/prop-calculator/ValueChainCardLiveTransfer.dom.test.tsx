@@ -30,7 +30,7 @@ import {
     LiveTransferNoteKind,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { infoContent } from './infoPopover';
 
 const toolsWorkerBox = vi.hoisted(() => ({

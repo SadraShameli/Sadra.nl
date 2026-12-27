@@ -20,7 +20,7 @@ import { findFirm } from '~/lib/prop-calculator/firms';
 import {
     mffProLifetimeCapFixture,
     WINNING_TRADER_BASE,
-} from '../../lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
+} from '~tests/unit/lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
 import { statStripValue } from './statStripValue';
 
 const NO_OPT_INS: PlanOptIns = {

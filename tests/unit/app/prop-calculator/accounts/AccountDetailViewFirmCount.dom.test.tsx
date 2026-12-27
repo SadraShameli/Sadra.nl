@@ -110,12 +110,12 @@ const harness = vi.hoisted(() => {
 
 vi.mock(
     '~/components/PageTabs',
-    () => import('../../../../stubs/openPageTabs'),
+    () => import('~tests/stubs/openPageTabs'),
 );
 
 vi.mock(
     '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
+    () => import('~tests/stubs/pendingPage'),
 );
 
 vi.mock('next/navigation', () => ({
@@ -129,7 +129,7 @@ vi.mock('sonner', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

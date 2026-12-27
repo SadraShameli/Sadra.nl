@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { SignedInData } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SignedInData';
 
-import { resolveServerTree } from '../resolveServerTree';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 const TOKEN = 'secret-session-token';
 

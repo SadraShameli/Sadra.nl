@@ -30,8 +30,8 @@ import {
     liveTransferContinuationText,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { EM_DASH } from '../../../proseDashes';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 const SOURCE_ROOT = path.join(process.cwd(), 'src');
 const TEXT_FILES = ['en', 'nl'].map((locale) =>

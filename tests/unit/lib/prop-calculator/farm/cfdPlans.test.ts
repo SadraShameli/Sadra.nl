@@ -22,7 +22,7 @@ import {
 } from '~/lib/prop-calculator/farm';
 import { CFD_FIRMS } from '~/lib/prop-calculator/firms';
 
-import { replayOf, trade, tradeOn } from '../replay/replayFixtures';
+import { replayOf, trade, tradeOn } from '~tests/unit/lib/prop-calculator/replay/replayFixtures';
 
 const DAYS = 60;
 const FIRST_MONDAY = Date.parse('2024-01-01T00:00:00Z');

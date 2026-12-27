@@ -9,7 +9,7 @@ import { TooltipProvider } from '~/components/ui/tooltip';
 import { createQueryClient } from '~/trpc/query-client';
 import { useTRPC } from '~/trpc/react';
 
-import { AnsweringTrpc } from '../accounting/AnsweringTrpc';
+import { AnsweringTrpc } from '~tests/unit/app/accounting/AnsweringTrpc';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 

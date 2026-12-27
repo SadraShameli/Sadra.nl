@@ -1,7 +1,7 @@
 import { instant } from '@next/playwright';
 import { expect, test } from '@playwright/test';
 
-import { signInAsRoot } from '../support/rootSession';
+import { signInAsRoot } from '~tests/e2e/support/rootSession';
 
 test('accounting dashboard shell commits under instant()', async ({
     baseURL,

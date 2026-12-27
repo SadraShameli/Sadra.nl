@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { joinWithAnd } from '~/lib/prop-accounts/core';
 
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 const ROOT = path.resolve(import.meta.dirname, '../../../../..');
 

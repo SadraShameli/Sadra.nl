@@ -45,8 +45,8 @@ import {
     CopySplitRowKind,
 } from '~/lib/prop-calculator/advisor/policy';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { withMessages } from '../../../stubs/withMessages';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { withMessages } from '~tests/stubs/withMessages';
 import { hasComputingIndicator } from './computingIndicator';
 import { infoText, withInfoTexts } from './infoPopover';
 import { hasObjectiveSelect } from './objectiveSelect';

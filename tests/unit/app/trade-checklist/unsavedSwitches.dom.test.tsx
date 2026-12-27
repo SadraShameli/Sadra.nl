@@ -10,8 +10,8 @@ import { PrepView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_co
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { DEFAULT_PLAN, DEFAULT_WINDOWS } from '~/lib/trading/defaults';
 
-import { lazyPartsLoaded } from '../../../stubs/lazyParts';
-import { typeInto } from '../../components/formDialog';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { typeInto } from '~tests/unit/components/formDialog';
 import { assessment } from './assessmentFixture';
 
 const actions = vi.hoisted(() => ({
@@ -21,7 +21,7 @@ const actions = vi.hoisted(() => ({
 const router = vi.hoisted(() => ({ push: vi.fn(), refresh: vi.fn() }));
 
 vi.mock('framer-motion', async () => {
-    const { motionStub } = await import('../motionStub');
+    const { motionStub } = await import('~tests/unit/app/motionStub');
     return motionStub;
 });
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));

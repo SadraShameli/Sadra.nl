@@ -22,7 +22,7 @@ import {
     requiredR,
 } from '~/lib/prop-calculator/economics';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { statStripValue } from './statStripValue';
 
 vi.mock('~/components/ui/info-popover', async (importOriginal) => ({

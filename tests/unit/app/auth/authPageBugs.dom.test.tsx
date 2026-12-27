@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { EmailLink } from '~/lib/auth/EmailLink';
 import { routes } from '~/lib/site/routes';
 
-import { withEnglishMessages } from '../../../stubs/withMessages';
+import { withEnglishMessages } from '~tests/stubs/withMessages';
 import { render, unmountAll } from './authScreen';
 
 const navigation = vi.hoisted(() => ({

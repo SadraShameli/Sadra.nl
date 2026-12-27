@@ -16,7 +16,7 @@ import {
 import { toolBlurbMessages } from '~/lib/i18n/messages/en/propToolPages/tools';
 import { routes } from '~/lib/site/routes';
 
-import { navigationLabel } from '../navigationLabel';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 const MAX_HUB_BLURB_LENGTH = 130;
 

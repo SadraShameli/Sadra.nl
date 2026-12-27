@@ -68,8 +68,8 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { batchLossClosedForm } from '~/lib/prop-calculator/economics';
 
-import { ACCOUNTS_TEXT, englishPart } from '../../../../stubs/accountsText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ACCOUNTS_TEXT, englishPart } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import {
     account,
     EVAL_PLAN,
@@ -79,7 +79,7 @@ import {
     OTHER_FIRM_EVAL_PLAN,
     type PlanEntry,
     SAME_FIRM_SECOND_EVAL_PLAN,
-} from '../metrics/ledgerFixtures';
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 const TODAY = '2026-09-30';
 

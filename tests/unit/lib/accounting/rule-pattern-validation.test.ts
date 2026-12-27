@@ -7,7 +7,7 @@ import { ruleCreateSchema } from '~/lib/schemas/accounting';
 import { accountingRouter } from '~/server/api/routers/accounting';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
-import { createFakeDatabase, writeTable } from '../../server/fakeDatabase';
+import { createFakeDatabase, writeTable } from '~tests/unit/server/fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {

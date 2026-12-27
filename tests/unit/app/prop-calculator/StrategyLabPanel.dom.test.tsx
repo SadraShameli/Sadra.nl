@@ -43,15 +43,15 @@ import {
     liveTransferContinuationText,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 import {
     dialogField,
     isDialogOpen,
     submitDialog,
     typeInto,
-} from '../../components/formDialog';
+} from '~tests/unit/components/formDialog';
 import {
     chooseRowAction,
     confirmRowAction,
@@ -59,7 +59,7 @@ import {
     openRowActions,
     rowActionItem,
     rowActionLabels,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 import { expectDialogFieldGridsOneColumnBelowMd } from './dialogFieldGrids';
 import { InlineToolsWorker } from './labWorkerFixtures';
 import {

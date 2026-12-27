@@ -25,7 +25,7 @@ import {
     DEFAULT_COPY_SPLIT_FUNDED,
 } from '~/lib/prop-calculator/advisor/policy';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const USER_FUNDED: CopySplitFundedSizing = {
     parameters: {

@@ -12,7 +12,7 @@ import {
 } from '~/components/NavigationBlocker';
 import { routes } from '~/lib/site/routes';
 
-import { lazyPartsLoaded } from '../../stubs/lazyParts';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 interface Mounted {
     readonly container: HTMLDivElement;

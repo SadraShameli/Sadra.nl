@@ -8,7 +8,7 @@ import {
     panelDescription,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/kpiDescriptions';
 
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 const COMPONENTS_ROOT = path.join(
     process.cwd(),

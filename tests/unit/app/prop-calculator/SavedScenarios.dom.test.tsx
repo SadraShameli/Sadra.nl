@@ -18,7 +18,7 @@ import {
     openRowActions,
     rowActionItem,
     rowActionLabels,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 
 interface FakeSession {
     data: null | { user: { id: string } };
@@ -89,7 +89,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

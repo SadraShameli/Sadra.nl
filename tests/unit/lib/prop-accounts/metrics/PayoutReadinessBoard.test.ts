@@ -28,7 +28,7 @@ import {
     mffProPlan,
     reconstructedEntry,
     unavailableEntry,
-} from '../reconstructionFixtures';
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 function tradeifyLightningPlan() {
     const plan = findFirm(FirmId.Tradeify)?.findPlan({

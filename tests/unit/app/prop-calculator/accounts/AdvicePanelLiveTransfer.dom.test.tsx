@@ -26,8 +26,8 @@ import {
     liveTransferSentLiveText,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { withInfoTexts } from '../infoPopover';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 import { panelOf } from './advicePanels';
 
 const PAYOUT_STAKE_REQUEST_NOW_TRANSFER_TEXT =
@@ -113,7 +113,7 @@ const harness = vi.hoisted(() => {
 
 vi.mock(
     '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
+    () => import('~tests/stubs/pendingPage'),
 );
 
 vi.mock('sonner', () => ({
@@ -127,7 +127,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

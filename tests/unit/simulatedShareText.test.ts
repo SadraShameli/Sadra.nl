@@ -29,8 +29,8 @@ import {
 import { independentBatches } from '~/lib/prop-calculator/economics';
 import { simulateBankrollTimeline } from '~/lib/prop-calculator/portfolioTimeline';
 
-import { ENGINE_TEXT } from '../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../stubs/toolPagesText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 const SOURCE_ROOTS = [
     'src/app/[locale]/(dashboard)/profile/prop-calculator',

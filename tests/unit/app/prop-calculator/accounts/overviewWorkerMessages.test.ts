@@ -100,7 +100,7 @@ import {
 } from '~/lib/prop-calculator/simulator';
 import { standardDeviation } from '~/lib/prop-calculator/stats';
 
-import { ENGINE_TEXT, englishOf } from '../../../../stubs/engineText';
+import { ENGINE_TEXT, englishOf } from '~tests/stubs/engineText';
 
 function requirePlan(value: null | Plan | undefined, message: string): Plan {
     if (value === null || value === undefined) throw new Error(message);

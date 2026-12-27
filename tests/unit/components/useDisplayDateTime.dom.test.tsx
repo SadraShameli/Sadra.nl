@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
 
-import { withEnglishMessages } from '../../stubs/withMessages';
+import { withEnglishMessages } from '~tests/stubs/withMessages';
 
 function Started({ value }: { readonly value: string }) {
     return useDisplayDateTime()(value);

@@ -3,7 +3,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { dollars } from '~/lib/prop-calculator';
 import { computeFundedStateValue } from '~/lib/prop-calculator/core/FundedStateValue';
 
-import { memoise } from '../../../../memoise';
+import { memoise } from '~tests/unit/memoise';
 import {
     alphaToy,
     lossExemptRuleOf,

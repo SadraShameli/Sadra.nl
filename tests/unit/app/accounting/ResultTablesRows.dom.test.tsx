@@ -15,16 +15,16 @@ import {
     dialogTitled,
     submitDialog,
     typeInto,
-} from '../../components/formDialog';
+} from '~tests/unit/components/formDialog';
 import {
     chooseRowAction,
     closeRowActions,
     isRowActionDisabled,
     openRowActions,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const mutation = {
         mutation: () => ({ isPending: false, mutate: vi.fn() }),
     };

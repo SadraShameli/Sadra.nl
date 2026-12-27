@@ -14,9 +14,9 @@ import { ScreenHourInputs } from '~/app/[locale]/(dashboard)/profile/prop-calcul
 import { ALL_FIRMS, DayStopRuleKind } from '~/lib/prop-calculator';
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 vi.mock(
     '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider',
@@ -30,7 +30,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

@@ -8,7 +8,7 @@ import {
     confirmRowAction,
     openRowActions,
     rowActionLabels,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 
 const harness = vi.hoisted(() => ({
     deleted: [] as unknown[],
@@ -28,7 +28,7 @@ const harness = vi.hoisted(() => ({
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { query, recorder } = harness;
 
     return trpcDoubleReact({

@@ -11,7 +11,7 @@ import { readStoredAssessment } from '~/lib/trading/readStoredRecords';
 import { hasUnreadableDetails } from '~/lib/trading/storedAssessment';
 import { storedAssessmentResult } from '~/lib/trading/writeStoredAssessment';
 
-import { assessment } from '../../app/trade-checklist/assessmentFixture';
+import { assessment } from '~tests/unit/app/trade-checklist/assessmentFixture';
 
 const RR_NOTE = assessmentText('rrNote', { expected: 3 });
 const RED_FLAG = assessmentText('distracted');

@@ -11,7 +11,7 @@ import { encodeState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/
 import { initialStateFromSearch } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useCalculator';
 import { routes } from '~/lib/site/routes';
 
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
 
 const {
     analysis,

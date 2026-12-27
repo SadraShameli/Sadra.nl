@@ -19,12 +19,12 @@ import {
     dialogField,
     submitDialog,
     typeInto,
-} from '../../components/formDialog';
+} from '~tests/unit/components/formDialog';
 import {
     chooseRowAction,
     confirmButton,
     confirmRowAction,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 import { AnsweringTrpc } from './AnsweringTrpc';
 
 interface BookingUpdate {

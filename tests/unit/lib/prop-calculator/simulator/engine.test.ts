@@ -30,8 +30,8 @@ import {
 } from '~/lib/prop-calculator/simulator';
 import { simulateTrial } from '~/lib/prop-calculator/simulator/trial';
 
-import { perTrialRowsTotal } from '../perTrialRowsTotal';
-import { scriptedRng } from '../scriptedRng';
+import { perTrialRowsTotal } from '~tests/unit/lib/prop-calculator/perTrialRowsTotal';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 const APEX_EOD: PlanId = {
     accountSize: 50_000,

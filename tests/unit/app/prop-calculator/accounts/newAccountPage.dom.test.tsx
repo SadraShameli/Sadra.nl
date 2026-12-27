@@ -13,14 +13,14 @@ import {
 } from '~/lib/prop-calculator';
 import { CalculatorUrlParameter, UrlFlag } from '~/lib/schemas/url';
 
-import { resolveServerTree } from '../../resolveServerTree';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 vi.mock('next/cache', async (importOriginal) => {
-    const stubs = await import('../../nextRequestStubs');
+    const stubs = await import('~tests/unit/app/nextRequestStubs');
     return stubs.nextCacheWithoutCacheComponents(importOriginal);
 });
 vi.mock('next/server', async (importOriginal) => {
-    const stubs = await import('../../nextRequestStubs');
+    const stubs = await import('~tests/unit/app/nextRequestStubs');
     return stubs.nextServerWithoutConnection(importOriginal);
 });
 vi.mock('~/lib/auth/server', () => ({

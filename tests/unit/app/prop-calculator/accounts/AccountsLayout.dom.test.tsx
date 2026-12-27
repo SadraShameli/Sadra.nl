@@ -9,8 +9,8 @@ import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { proxyRedirect } from '~/proxy';
 
-import { resolveServerTree } from '../../resolveServerTree';
-import { propCalculatorAppDir } from '../appPageFiles';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
+import { propCalculatorAppDir } from '~tests/unit/app/prop-calculator/appPageFiles';
 
 const harness = vi.hoisted(() => ({
     redirect: vi.fn((href: string): never => {
@@ -20,11 +20,11 @@ const harness = vi.hoisted(() => ({
 }));
 
 vi.mock('next/cache', async (importOriginal) => {
-    const stubs = await import('../../nextRequestStubs');
+    const stubs = await import('~tests/unit/app/nextRequestStubs');
     return stubs.nextCacheWithoutCacheComponents(importOriginal);
 });
 vi.mock('next/server', async (importOriginal) => {
-    const stubs = await import('../../nextRequestStubs');
+    const stubs = await import('~tests/unit/app/nextRequestStubs');
     return stubs.nextServerWithoutConnection(importOriginal);
 });
 vi.mock('~/lib/auth/server', () => ({

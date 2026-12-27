@@ -23,7 +23,7 @@ import {
 } from '~/lib/prop-calculator';
 import { findFirm } from '~/lib/prop-calculator/firms';
 
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 const mffPro = findFirm(FirmId.Mffu)?.findPlan({
     accountSize: 50_000,

@@ -32,8 +32,8 @@ import {
     MAX_CONFIRMED_EXCLUSIVITY_ACCOUNTS,
 } from '~/lib/schemas/propAccounts';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../stubs/accountDetailText';
-import { documentedLiveStartEntry } from '../../lib/prop-accounts/liveStartFixtures';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { documentedLiveStartEntry } from '~tests/unit/lib/prop-accounts/liveStartFixtures';
 import {
     assertInsertedForUser,
     assertUserScopedWhere,
@@ -43,7 +43,7 @@ import {
     readTable,
     TransactionStep,
     transactionSteps,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 import {
     accountRow,
     callerFor,

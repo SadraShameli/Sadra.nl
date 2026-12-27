@@ -14,7 +14,7 @@ import {
     type RuinFirstRankable,
 } from '~/lib/prop-calculator/economics';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 interface FixtureRow extends RuinFirstRankable {
     readonly id: string;

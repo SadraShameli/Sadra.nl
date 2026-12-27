@@ -13,7 +13,7 @@ import {
     RetryKind,
 } from '~/lib/prop-calculator';
 
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 const NO_FEES: FeeSchedule = {
     activation: dollars(0),

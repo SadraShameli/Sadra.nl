@@ -15,7 +15,7 @@ import {
     usdCents,
 } from '~/lib/prop-accounts/core';
 
-import { ACCOUNTS_TEXT, englishPart } from '../../../../stubs/accountsText';
+import { ACCOUNTS_TEXT, englishPart } from '~tests/stubs/accountsText';
 
 const NO_DECISIONS: never[] = [];
 const NO_VIOLATIONS: never[] = [];

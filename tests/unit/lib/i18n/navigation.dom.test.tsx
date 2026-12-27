@@ -8,7 +8,7 @@ import { Locale } from '~/lib/i18n/Locale';
 import { homeSectionHref, HomeSectionId } from '~/lib/site/homeSections';
 import { routes, sameOriginRoute } from '~/lib/site/routes';
 
-import { withMessages } from '../../../stubs/withMessages';
+import { withMessages } from '~tests/stubs/withMessages';
 
 const nextRouter = vi.hoisted(() => ({
     prefetch: vi.fn(),

@@ -13,7 +13,7 @@ import {
     createFakeDatabase,
     type FakeRow,
     type IssuedQuery,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 
 const current = vi.hoisted(
     (): { api: Record<string, unknown>; caller: null | TestCaller } => ({

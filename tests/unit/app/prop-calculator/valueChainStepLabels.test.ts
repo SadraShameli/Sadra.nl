@@ -6,9 +6,9 @@ import { stepAssumptionsHeading } from '~/app/[locale]/(dashboard)/profile/prop-
 import { englishMessages } from '~/lib/i18n/messages/en';
 import { ValueChainStepKind } from '~/lib/prop-calculator/advisor/value';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
-import { posixPath } from '../../posixPath';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { posixPath } from '~tests/unit/posixPath';
 
 const VALUE_CHAIN_STEP_LABEL = englishMessages.propEngine.advisor.value.step;
 

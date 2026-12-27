@@ -28,7 +28,7 @@ import {
     RuleSource,
 } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 function registryPlan(id: PlanId): Plan {
     const found = findFirm(id.firm)?.findPlan(id);

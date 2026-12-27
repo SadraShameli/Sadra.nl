@@ -5,8 +5,8 @@ import { describe, expect, expectTypeOf, it } from 'vitest';
 import { tradingInputBounds } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/tradingInputBounds';
 import { CALCULATOR_SCALAR_BOUNDS } from '~/lib/schemas/url';
 
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
-import { EM_DASH } from '../../proseDashes';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 const COMPONENTS_ROOT = path.join(
     process.cwd(),

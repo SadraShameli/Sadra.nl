@@ -8,7 +8,7 @@ import { ToolId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_comp
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
 
-import { resolveServerTree } from '../resolveServerTree';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 const harness = vi.hoisted(() => ({
     pathname: '/',

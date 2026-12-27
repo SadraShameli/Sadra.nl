@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { EboekhoudenCredentialResolver } from '~/cli/commands/accounting/EboekhoudenCredentialResolver';
 
-import type { FakeRow } from '../../server/fakeDatabase';
+import type { FakeRow } from '~tests/unit/server/fakeDatabase';
 
 const fake = vi.hoisted(() => ({ rows: [] as FakeRow[] }));
 
@@ -12,7 +12,7 @@ vi.mock('~/cli/ui', () => ({
 }));
 vi.mock('~/server/db', async () => {
     const { databaseSchema } = await import('~/server/db/databaseSchema');
-    const { createFakeDatabase } = await import('../../server/fakeDatabase');
+    const { createFakeDatabase } = await import('~tests/unit/server/fakeDatabase');
     const { database } = createFakeDatabase(() => fake.rows);
     return { ...databaseSchema, db: database };
 });

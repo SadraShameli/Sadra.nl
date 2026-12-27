@@ -52,9 +52,9 @@ import {
     LiveTransferNoteKind,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT, englishOf } from '../../../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { ENGINE_TEXT, englishOf } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 function calculatorInputs(
     overrides: Partial<ValueCardsCalculatorInputs> = {},

@@ -6,7 +6,7 @@ import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { LADDER_EVAL_PASS_FLOOR } from '~/lib/prop-calculator';
 
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 describe('describeUnscorableLadderRun (Ladder Lab explains empty or thinned rankings)', () => {
     const floor = formatPercent(LADDER_EVAL_PASS_FLOOR, 0);

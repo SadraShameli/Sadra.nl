@@ -112,7 +112,7 @@ import {
     liveTransferNoteText,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { restoreExitCode } from './exitCode';
 
 const PLAN_NOTE = { kind: LiveTransferNoteKind.UnfollowedSettings } as const;

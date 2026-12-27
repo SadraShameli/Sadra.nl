@@ -54,7 +54,7 @@ vi.mock(
     }),
 );
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { volumeAnalyzer } = await import('~/lib/lifting/math/volume');
     const { lateEvening, loaded, mutation } = harness;
     const record = {

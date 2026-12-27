@@ -14,7 +14,7 @@ import {
     lockAtOneFiftyToyPlan,
     paysTheFirstWinningCloseToyPlan,
     TOY_DRAWDOWN,
-} from '../fundedStateValueToy';
+} from '~tests/unit/lib/prop-calculator/fundedStateValueToy';
 
 const COARSE_GRID = {
     actionStepMultiple: 0.5,

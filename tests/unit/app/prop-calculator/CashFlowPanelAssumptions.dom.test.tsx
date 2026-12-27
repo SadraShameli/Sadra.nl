@@ -10,7 +10,7 @@ import { simulatePortfolioTimeline } from '~/lib/prop-calculator/portfolioTimeli
 import {
     TEST_ASSUMPTIONS,
     TEST_ASSUMPTIONS_TEXT,
-} from '../../lib/prop-calculator/fixtures/projectionAssumptions';
+} from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 import { infoText } from './infoPopover';
 
 vi.mock(

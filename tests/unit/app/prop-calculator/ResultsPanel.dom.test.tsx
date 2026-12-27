@@ -32,7 +32,7 @@ import { mean } from '~/lib/prop-calculator/stats';
 import {
     mffProLifetimeCapFixture,
     WINNING_TRADER,
-} from '../../lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
+} from '~tests/unit/lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
 import { hasComputingIndicator } from './computingIndicator';
 import { missingValueText } from './missingValue';
 import {

@@ -6,7 +6,7 @@ import * as alerts from '~/lib/prop-accounts/alerts';
 import * as core from '~/lib/prop-accounts/core';
 import * as metrics from '~/lib/prop-accounts/metrics';
 
-import { ACCOUNTS_TEXT } from '../../../stubs/accountsText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 describe('the prop-accounts root barrel', () => {
     it.each([

@@ -11,8 +11,8 @@ import {
 import { useBankrollFields } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/useBankrollFields';
 import { Locale } from '~/lib/i18n/Locale';
 
-import { withMessages } from '../../../../stubs/withMessages';
-import { typeInto } from '../../../components/formDialog';
+import { withMessages } from '~tests/stubs/withMessages';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 function Harness({ id }: { readonly id: BankrollFieldId }) {
     const fields = useBankrollFields('');

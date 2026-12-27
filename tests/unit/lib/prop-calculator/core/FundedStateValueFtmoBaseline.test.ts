@@ -11,7 +11,7 @@ import {
     warmFirmsRegistryCache,
 } from '~/lib/prop-calculator/core/FundedStateValue';
 
-import { withSeptemberRules } from '../fixtures/septemberRules';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 async function ftmoGrowthCoarse(cycleBaselineFineRangeMultiple: number) {
     await warmFirmsRegistryCache();

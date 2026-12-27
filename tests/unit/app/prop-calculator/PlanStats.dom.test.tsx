@@ -19,7 +19,7 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator';
 
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 const COLOUR_CODING_CLASS =
     /(?:text|bg|border)-(?:success|warning|destructive|danger)/;

@@ -65,7 +65,7 @@ import {
 import { solveAverageRewardPolicy } from '~/lib/prop-calculator/core/AverageRewardSolver';
 import { fundedDpModelGaps } from '~/lib/prop-calculator/core/FundedDpModelGaps';
 
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { TOY_FINGERPRINT, toyDpConfig, toyDpPlan } from './dpFixtures';
 
 const RUNG_DOLLARS = 25;

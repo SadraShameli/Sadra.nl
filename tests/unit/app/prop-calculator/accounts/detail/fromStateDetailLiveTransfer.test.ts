@@ -46,9 +46,9 @@ import {
 } from '~/lib/prop-calculator/advisor/value';
 import { LiveTransferContinuationKind } from '~/lib/prop-calculator/simulator';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../../stubs/accountDetailText';
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
-import { OVERVIEW_TEXT } from '../../../../../stubs/overviewText';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { OVERVIEW_TEXT } from '~tests/stubs/overviewText';
 
 const PAYOUT_STAKE_REQUEST_NOW_TRANSFER_TEXT =
     'Asking now also counts the chance that this payout moves you to live.';

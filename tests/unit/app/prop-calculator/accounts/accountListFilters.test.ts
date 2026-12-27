@@ -68,9 +68,9 @@ import {
     ReconstructionErrorReason,
 } from '~/lib/prop-calculator/advisor';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const GROUP_A = '0f3e2d1c-0000-4000-8000-00000000000a';
 const GROUP_B = '0f3e2d1c-0000-4000-8000-00000000000b';

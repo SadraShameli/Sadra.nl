@@ -8,7 +8,7 @@ import {
     AccountingGrouping,
 } from '~/lib/accounting/visualization';
 
-import { pickOption } from '../../prop-calculator/accounts/pickOption';
+import { pickOption } from '~tests/unit/app/prop-calculator/accounts/pickOption';
 
 const BOOKS: AccountingDateRange = { from: '2025-11-01', to: '2026-12-19' };
 

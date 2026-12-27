@@ -19,7 +19,7 @@ import {
 } from '~/lib/prop-calculator/core';
 import { TopStep } from '~/lib/prop-calculator/firms/topstep/TopStep';
 
-import { baseBuilderPlan, toyDpConfig, toyPlan } from '../evalStateValueToy';
+import { baseBuilderPlan, toyDpConfig, toyPlan } from '~tests/unit/lib/prop-calculator/evalStateValueToy';
 
 interface EvalGolden {
     readonly initialValue: number;

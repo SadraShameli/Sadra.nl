@@ -8,6 +8,7 @@ const config = defineConfig({
                 import.meta.url,
             ).pathname,
             '~/': new URL('src/', import.meta.url).pathname,
+            '~tests/': new URL('tests/', import.meta.url).pathname,
         },
     },
     test: {

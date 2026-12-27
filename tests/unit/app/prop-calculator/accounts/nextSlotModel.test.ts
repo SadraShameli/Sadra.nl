@@ -52,9 +52,9 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { LiveTransferContinuationKind } from '~/lib/prop-calculator/simulator';
 
-import { NEXT_SLOT_TEXT } from '../../../../stubs/accountPagesText';
-import { ACCOUNTS_TEXT, englishPart } from '../../../../stubs/accountsText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { NEXT_SLOT_TEXT } from '~tests/stubs/accountPagesText';
+import { ACCOUNTS_TEXT, englishPart } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import {
     account,
     EVAL_PLAN,
@@ -62,7 +62,7 @@ import {
     firmEngagement,
     ledger,
     transfer,
-} from '../../../lib/prop-accounts/metrics/ledgerFixtures';
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 type Answer = (request: OverviewRequest) => OverviewOutcome | undefined;
 

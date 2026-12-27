@@ -11,7 +11,7 @@ import {
     wouldTriggerLiveBlockReason,
 } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 describe('PayoutBlockReason: every PayoutGate member maps to a Gate reason', () => {
     it.each(Object.values(PayoutGate))('wraps %s', (gate) => {

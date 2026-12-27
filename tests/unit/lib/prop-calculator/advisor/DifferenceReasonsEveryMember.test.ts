@@ -20,7 +20,7 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { FundedDpModelGapKind } from '~/lib/prop-calculator/core';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const DIFFERENCE_REASON_SOURCE = path.join(
     process.cwd(),

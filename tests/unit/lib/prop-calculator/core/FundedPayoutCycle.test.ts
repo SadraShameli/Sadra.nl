@@ -37,8 +37,8 @@ import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFuture
 import { TopStep } from '~/lib/prop-calculator/firms/topstep/TopStep';
 import { Tradeify } from '~/lib/prop-calculator/firms/tradeify/Tradeify';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { withSeptemberRules } from '../fixtures/septemberRules';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 const mffu = new MyFundedFutures();
 const apex = new ApexTraderFunding();

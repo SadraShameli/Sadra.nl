@@ -35,7 +35,7 @@ import {
     projectionMonthEnds,
 } from '~/lib/prop-calculator/economics';
 
-import { ENGINE_TEXT, englishOf } from '../../../stubs/engineText';
+import { ENGINE_TEXT, englishOf } from '~tests/stubs/engineText';
 
 const MFFU_RAPID_EOD_50K_SERIAL = serializePlanId({
     accountSize: 50_000,

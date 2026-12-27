@@ -6,7 +6,7 @@ import type { AttemptThroughputCardModel } from '~/app/[locale]/(dashboard)/prof
 
 import { AttemptThroughputCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/AttemptThroughputCard';
 
-import { infoText } from '../infoPopover';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 
 const MODEL: AttemptThroughputCardModel = {
     countingNote:

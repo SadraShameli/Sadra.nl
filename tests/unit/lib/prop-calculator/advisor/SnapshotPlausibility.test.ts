@@ -43,9 +43,9 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 
-import { englishIssues } from '../../../../stubs/accountsText';
-import { englishOf } from '../../../../stubs/engineText';
-import { EM_DASH } from '../../../proseDashes';
+import { englishIssues } from '~tests/stubs/accountsText';
+import { englishOf } from '~tests/stubs/engineText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 type InputOverrides = Partial<z.input<typeof accountSnapshotInputSchema>>;
 

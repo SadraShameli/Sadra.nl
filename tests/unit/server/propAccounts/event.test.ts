@@ -36,8 +36,8 @@ import {
     resolvedPlanOrThrow,
 } from '~/server/api/routers/propAccounts/mutationGuard';
 
-import { englishErrorText } from '../../../stubs/engineText';
-import { documentedLiveStartEntry } from '../../lib/prop-accounts/liveStartFixtures';
+import { englishErrorText } from '~tests/stubs/engineText';
+import { documentedLiveStartEntry } from '~tests/unit/lib/prop-accounts/liveStartFixtures';
 import {
     assertUserScopedWhere,
     createFakeDatabase,
@@ -46,7 +46,7 @@ import {
     readTable,
     TransactionStep,
     transactionSteps,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 import {
     accountRow,
     accountUpdateInput,

@@ -21,7 +21,7 @@ import {
     verifyRequestSearchSchema,
 } from '~/lib/schemas/url';
 
-import { englishOf } from '../../../stubs/engineText';
+import { englishOf } from '~tests/stubs/engineText';
 
 describe('loginSearchSchema', () => {
     it('accepts empty params', () => {

@@ -20,7 +20,7 @@ import {
 import { TopStepVariant } from '~/lib/prop-calculator/core';
 import { EconomicsReason } from '~/lib/prop-calculator/economics';
 
-import { withMessages } from '../../../../stubs/withMessages';
+import { withMessages } from '~tests/stubs/withMessages';
 import { CardWithFields } from './CardWithFields';
 
 const toolsWorkerBox = vi.hoisted(() => ({

@@ -55,7 +55,7 @@ import {
     runFundedCandidateSweep,
 } from '~/lib/prop-calculator/optimize';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const SCANNED_FOLDERS = [
     path.join('app', '[locale]', '(dashboard)', 'profile', 'prop-calculator'),

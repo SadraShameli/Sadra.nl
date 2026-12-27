@@ -7,7 +7,7 @@ import {
 } from '~/lib/prop-accounts/advice';
 import { AccountStage, PayoutStatus } from '~/lib/prop-accounts/core';
 
-import { account, EVAL_PLAN, ledger, payout } from '../metrics/ledgerFixtures';
+import { account, EVAL_PLAN, ledger, payout } from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 const ASOF = '2026-09-30';
 

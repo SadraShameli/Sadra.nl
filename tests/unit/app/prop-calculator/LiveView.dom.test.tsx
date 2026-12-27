@@ -24,8 +24,8 @@ import {
     livePlanApplicability,
 } from '~/lib/prop-calculator/firms';
 
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
-import { typeInto } from '../../components/formDialog';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 interface RulebookQueryResult {
     data: RulebookParameters | undefined;
@@ -47,7 +47,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

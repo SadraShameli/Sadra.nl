@@ -31,8 +31,8 @@ import {
     type TradingFirm,
 } from '~/lib/prop-calculator';
 
-import { chooseStage } from '../../../../stubs/planChoice';
-import { typeInto } from '../../../components/formDialog';
+import { chooseStage } from '~tests/stubs/planChoice';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 interface FakeQuery {
     data: unknown;
@@ -109,7 +109,7 @@ vi.mock('next/navigation', () => ({
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: harness.api,
     });

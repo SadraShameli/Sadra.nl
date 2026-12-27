@@ -26,7 +26,7 @@ import {
 } from '~/lib/prop-calculator';
 import { simInputsSizingIssue } from '~/lib/prop-calculator/simulator';
 
-import { englishOf } from '../../../stubs/engineText';
+import { englishOf } from '~tests/stubs/engineText';
 
 vi.mock(import('~/lib/prop-calculator'), async (importOriginal) => {
     const actual = await importOriginal();

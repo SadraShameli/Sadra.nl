@@ -10,7 +10,7 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { PayoutRequestPolicy } from '~/lib/prop-calculator/core';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 function entry(
     planKey: string,

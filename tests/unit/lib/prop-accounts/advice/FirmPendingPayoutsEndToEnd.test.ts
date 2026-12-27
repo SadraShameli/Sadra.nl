@@ -44,7 +44,7 @@ import {
     ReconstructedLiveKind,
 } from '~/lib/prop-calculator/advisor';
 
-import { reconstructedEntry } from '../reconstructionFixtures';
+import { reconstructedEntry } from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 const MFF_PRO_ID: PlanId = {
     accountSize: 50_000,

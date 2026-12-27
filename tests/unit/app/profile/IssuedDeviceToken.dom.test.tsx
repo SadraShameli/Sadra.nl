@@ -9,8 +9,8 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { DevicesPanel } from '~/app/[locale]/(dashboard)/profile/_components/sensor-hub/DevicesPanel';
 
-import { isDialogOpen } from '../../components/formDialog';
-import { chooseRowAction } from '../../components/rowActionsMenu';
+import { isDialogOpen } from '~tests/unit/components/formDialog';
+import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
 
 const TOKEN = 'shdev_only-shown-once';
 

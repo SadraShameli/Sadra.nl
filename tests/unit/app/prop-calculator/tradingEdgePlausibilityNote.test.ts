@@ -14,8 +14,8 @@ import {
     kellyGrowthPerTrade,
 } from '~/lib/prop-calculator/economics';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { EM_DASH } from '../../proseDashes';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 const COMPONENTS_ROOT = path.join(
     process.cwd(),

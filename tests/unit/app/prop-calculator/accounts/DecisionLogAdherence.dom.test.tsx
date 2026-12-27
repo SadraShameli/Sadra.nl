@@ -6,9 +6,9 @@ import { AcceptRiskButton } from '~/app/[locale]/(dashboard)/profile/prop-calcul
 import { AccountStage, usdCents } from '~/lib/prop-accounts';
 import { AdviceSource } from '~/lib/prop-calculator/advisor';
 
-import { dialogTitled, findDialogTitled } from '../../../components/formDialog';
-import { chooseRowAction } from '../../../components/rowActionsMenu';
-import { clickColumnHeader, columnTexts } from '../tableSorting';
+import { dialogTitled, findDialogTitled } from '~tests/unit/components/formDialog';
+import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
+import { clickColumnHeader, columnTexts } from '~tests/unit/app/prop-calculator/tableSorting';
 import { acceptRisk } from './advicePanels';
 
 vi.mock('sonner', () => ({
@@ -19,7 +19,7 @@ const mutate = vi.hoisted(() => vi.fn());
 const recordActual = vi.hoisted(() => vi.fn());
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

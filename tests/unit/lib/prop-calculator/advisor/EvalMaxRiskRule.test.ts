@@ -26,7 +26,7 @@ import {
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
 
-import { inEnglish } from '../../../../stubs/engineText';
+import { inEnglish } from '~tests/stubs/engineText';
 
 const FAR_TARGET = dollars(1_000_000);
 

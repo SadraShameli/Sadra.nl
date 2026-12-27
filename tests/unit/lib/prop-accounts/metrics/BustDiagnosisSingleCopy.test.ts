@@ -5,7 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 
 import { compareText } from '~/lib/prop-accounts/core';
 
-import { posixPath } from '../../../posixPath';
+import { posixPath } from '~tests/unit/posixPath';
 
 const SOURCE_ROOT = path.join(import.meta.dirname, '../../../../../src');
 

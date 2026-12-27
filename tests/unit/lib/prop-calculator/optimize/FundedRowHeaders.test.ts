@@ -10,7 +10,7 @@ import {
     fundedRowHeaders,
 } from '~/lib/prop-calculator/optimize';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const SOURCE_ROOT = path.join(process.cwd(), 'src');
 

@@ -39,8 +39,8 @@ import {
     ValueResultKind,
 } from '~/lib/prop-calculator/advisor/value';
 
-import { withInfoTexts } from '../infoPopover';
-import { clickColumnHeader } from '../tableSorting';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
+import { clickColumnHeader } from '~tests/unit/app/prop-calculator/tableSorting';
 import {
     AccountDetailValuesProbe,
     AccountFiguresWithData,
@@ -133,7 +133,7 @@ vi.mock(
 );
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

@@ -39,15 +39,15 @@ import {
     type TradingFirm,
 } from '~/lib/prop-calculator';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { choosePlan, chooseStage } from '../../../../stubs/planChoice';
-import { typeInto } from '../../../components/formDialog';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { choosePlan, chooseStage } from '~tests/stubs/planChoice';
+import { typeInto } from '~tests/unit/components/formDialog';
 import {
     closeRowActions,
     openRowActions,
     rowActionItem,
-} from '../../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 import { AccountsTable } from './AccountsTableWithData';
 import { detailListEntries } from './detailListEntries';
 
@@ -119,12 +119,12 @@ const harness = vi.hoisted(() => {
 
 vi.mock(
     '~/components/PageTabs',
-    () => import('../../../../stubs/openPageTabs'),
+    () => import('~tests/stubs/openPageTabs'),
 );
 
 vi.mock(
     '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
+    () => import('~tests/stubs/pendingPage'),
 );
 
 vi.mock('next/navigation', () => ({
@@ -136,7 +136,7 @@ vi.mock('next/navigation', () => ({
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: harness.api,
     });

@@ -49,8 +49,8 @@ import {
     simulate,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { labelText } from '../../../../stubs/fundedCandidateLabels';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { labelText } from '~tests/stubs/fundedCandidateLabels';
 
 const LADDER_SOURCES: readonly LadderSearchRequestSource[] = [
     AdviceSource.LadderSearchFresh,

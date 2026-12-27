@@ -20,7 +20,7 @@ import { buildSimInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculat
 import { formatPercent } from '~/lib/format';
 import { type SimOutputs, simulate } from '~/lib/prop-calculator';
 
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 import { statStripCaption } from './statStripValue';
 
 vi.mock('~/components/ui/info-popover', async (importOriginal) => ({

@@ -29,7 +29,7 @@ import {
 } from '~/lib/prop-calculator/advisor/value';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 function registryPlan(id: PlanId): Plan {
     const firm = ALL_FIRMS.find((candidate) => candidate.id === id.firm);

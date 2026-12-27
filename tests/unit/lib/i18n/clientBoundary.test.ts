@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest';
 import {
     importSpecifiersOf,
     resolveLocalSpecifier,
-} from '../../importSpecifiers';
-import { posixPath } from '../../posixPath';
+} from '~tests/unit/importSpecifiers';
+import { posixPath } from '~tests/unit/posixPath';
 
 const SOURCE_ROOT = path.join(process.cwd(), 'src');
 const CATALOGS = 'lib/i18n/messages/index.ts';

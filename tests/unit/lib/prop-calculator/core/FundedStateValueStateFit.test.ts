@@ -9,7 +9,7 @@ import {
     isBeyondFundedGrid,
 } from '~/lib/prop-calculator/core/FundedStateValue';
 
-import { lockAtOneFiftyToyPlan, TOY_DRAWDOWN } from '../fundedStateValueToy';
+import { lockAtOneFiftyToyPlan, TOY_DRAWDOWN } from '~tests/unit/lib/prop-calculator/fundedStateValueToy';
 
 const CUSHION_STEP_MULTIPLE = 0.25;
 

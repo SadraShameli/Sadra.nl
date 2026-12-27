@@ -8,7 +8,7 @@ import {
     fraction,
 } from '~/lib/prop-calculator/core';
 
-import { toyPlan } from '../evalStateValueToy';
+import { toyPlan } from '~tests/unit/lib/prop-calculator/evalStateValueToy';
 
 function dayCloseCushionConfig(
     actionAndDllDollars: number,

@@ -18,8 +18,8 @@ import {
 import {
     ACCOUNTS_TEXT,
     DUTCH_ACCOUNTS_TEXT,
-} from '../../../../stubs/accountsText';
-import { DUTCH_ENGINE_TEXT } from '../../../../stubs/engineText';
+} from '~tests/stubs/accountsText';
+import { DUTCH_ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const NBSP = /\u{A0}/gu;
 

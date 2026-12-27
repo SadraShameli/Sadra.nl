@@ -34,7 +34,7 @@ import {
     ValueResultKind,
 } from '~/lib/prop-calculator/advisor/value';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const VERIFIED_LIMIT = 100_000;
 

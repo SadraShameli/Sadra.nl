@@ -7,7 +7,7 @@ import {
 } from '~/lib/prop-calculator/advisor/actions/ObjectiveApplicability';
 import { SizingObjective } from '~/lib/prop-calculator/advisor/SizingObjective';
 
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 describe('objectiveApplicability (F-V15, Hard Rule 3, Hard Rule 5, Mistake 10)', () => {
     it('lets RuinFirst apply on NextSlot and Compare', () => {

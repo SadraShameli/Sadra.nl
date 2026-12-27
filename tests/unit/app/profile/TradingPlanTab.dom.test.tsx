@@ -11,14 +11,14 @@ import {
     dialogField,
     discardDialog,
     typeInto,
-} from '../../components/formDialog';
+} from '~tests/unit/components/formDialog';
 import {
     chooseRowAction,
     clickRowAction,
     confirmRowAction,
     openRowActions,
     rowActionLabels,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 
 const UPDATED = new Date('2026-10-01T09:00:00Z');
 

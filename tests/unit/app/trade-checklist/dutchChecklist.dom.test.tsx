@@ -8,7 +8,7 @@ import { Locale } from '~/lib/i18n/Locale';
 import { outcomeTally } from '~/lib/trading/analytics';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 
-import { withMessages } from '../../../stubs/withMessages';
+import { withMessages } from '~tests/stubs/withMessages';
 import { assessment } from './assessmentFixture';
 
 vi.mock('next/navigation', () => ({

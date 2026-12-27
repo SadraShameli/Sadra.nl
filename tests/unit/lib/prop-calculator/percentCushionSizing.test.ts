@@ -38,7 +38,7 @@ import {
     TradeTotals,
 } from '~/lib/prop-calculator/simulator/PhaseStats';
 
-import { englishOf, inEnglish } from '../../../stubs/engineText';
+import { englishOf, inEnglish } from '~tests/stubs/engineText';
 import { scriptedRng } from './scriptedRng';
 
 const MNQ_CONTRACT_RISK = 20;

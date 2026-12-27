@@ -12,7 +12,7 @@ import { isoDateSchema } from '~/lib/accounting/core/date';
 import { formatDisplayDate } from '~/lib/format';
 import { localIsoDate } from '~/lib/localDate';
 
-import { typeInto } from '../../components/formDialog';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 const harness = vi.hoisted(() => ({
     credentials: {
@@ -56,7 +56,7 @@ vi.mock('next/link', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             accounting: {

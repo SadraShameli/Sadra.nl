@@ -29,7 +29,7 @@ import {
     type SizingAdvisor,
 } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const ZERO_DAY = {
     dayPnL: dollars(0),

@@ -30,8 +30,8 @@ import {
     MAX_LAB_SCENARIOS,
 } from '~/lib/schemas/url';
 
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 import {
     cancelDialog,
     dialogControl,
@@ -39,8 +39,8 @@ import {
     isDialogOpen,
     submitDialog,
     typeInto,
-} from '../../components/formDialog';
-import { chooseRowAction } from '../../components/rowActionsMenu';
+} from '~tests/unit/components/formDialog';
+import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
 import { pickOption } from './accounts/pickOption';
 import { fieldValidation } from './labelledControl';
 import { InlineToolsWorker } from './labWorkerFixtures';

@@ -21,7 +21,7 @@ import {
 import { AssumptionBias, AssumptionKind } from '~/lib/prop-calculator/advisor';
 import { firmDataProvenance } from '~/lib/prop-calculator/describe';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const LIVE: LiveRulesCardView = {
     contractLimit: { micros: contracts(100), minis: contracts(10) },

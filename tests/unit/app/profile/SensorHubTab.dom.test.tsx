@@ -9,7 +9,7 @@ import {
     dialogField,
     discardDialog,
     typeInto,
-} from '../../components/formDialog';
+} from '~tests/unit/components/formDialog';
 
 const harness = vi.hoisted(() => ({
     query: (data: unknown) => () => ({ data, isLoading: false }),
@@ -29,7 +29,7 @@ vi.mock('next/navigation', () => ({
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { query, recorder } = harness;
     const list = { query: query([]) };
     const mutation = { mutation: recorder };

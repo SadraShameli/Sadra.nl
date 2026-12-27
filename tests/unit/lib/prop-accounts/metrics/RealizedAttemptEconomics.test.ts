@@ -14,7 +14,7 @@ import {
 } from '~/lib/prop-accounts/metrics';
 import { wilsonInterval } from '~/lib/prop-calculator/stats';
 
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 import {
     account,
     EVAL_PLAN,

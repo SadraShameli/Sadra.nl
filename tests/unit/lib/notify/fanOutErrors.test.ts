@@ -24,7 +24,7 @@ vi.mock('~/lib/email', () => ({
 }));
 vi.mock('~/server/db', async () => {
     const { databaseSchema } = await import('~/server/db/databaseSchema');
-    const { createFakeDatabase } = await import('../../server/fakeDatabase');
+    const { createFakeDatabase } = await import('~tests/unit/server/fakeDatabase');
     const { database } = createFakeDatabase(() => [
         { email: 'subscriber@x.test', id: 'user-7' },
     ]);

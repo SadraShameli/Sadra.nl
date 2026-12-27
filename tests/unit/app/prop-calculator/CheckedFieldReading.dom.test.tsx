@@ -7,9 +7,9 @@ import { RuleNumberField } from '~/app/[locale]/(dashboard)/profile/prop-calcula
 import { Locale } from '~/lib/i18n/Locale';
 import { TypedNumberShape } from '~/lib/i18n/typedNumber';
 
-import { withMessages } from '../../../stubs/withMessages';
-import { typeInto } from '../../components/formDialog';
-import { appendTo, pasteOver, typeOver } from '../../components/numberTyping';
+import { withMessages } from '~tests/stubs/withMessages';
+import { typeInto } from '~tests/unit/components/formDialog';
+import { appendTo, pasteOver, typeOver } from '~tests/unit/components/numberTyping';
 
 const { Dutch, English } = Locale;
 

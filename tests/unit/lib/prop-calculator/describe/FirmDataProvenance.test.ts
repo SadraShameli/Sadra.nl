@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { FirmId } from '~/lib/prop-calculator';
 import { firmDataProvenance } from '~/lib/prop-calculator/describe';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 

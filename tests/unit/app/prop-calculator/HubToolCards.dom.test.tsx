@@ -12,7 +12,7 @@ import {
     toolsByGroup,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
 
-import { navigationLabel } from '../navigationLabel';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 import { basePath } from './toolPageFiles';
 
 interface StorageHarness {

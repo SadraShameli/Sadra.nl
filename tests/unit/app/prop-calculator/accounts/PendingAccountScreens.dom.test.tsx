@@ -24,7 +24,7 @@ import { TRPCReactProvider } from '~/trpc/react';
 
 vi.mock(
     '~/components/PageTabs',
-    () => import('../../../../stubs/openPageTabs'),
+    () => import('~tests/stubs/openPageTabs'),
 );
 
 vi.mock('~/lib/i18n/navigation', async (importOriginal) => ({

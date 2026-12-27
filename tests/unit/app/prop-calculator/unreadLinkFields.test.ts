@@ -8,7 +8,7 @@ import {
 import { encodeState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/urlState';
 import { ALL_FIRMS } from '~/lib/prop-calculator';
 
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 function unread(query: string) {
     return unreadLinkFields(new URLSearchParams(query), ALL_FIRMS);

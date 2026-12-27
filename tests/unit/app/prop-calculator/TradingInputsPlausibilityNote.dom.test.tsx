@@ -7,7 +7,7 @@ import TradingInputs, {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/TradingInputs';
 import { Locale } from '~/lib/i18n/Locale';
 
-import { withMessages } from '../../../stubs/withMessages';
+import { withMessages } from '~tests/stubs/withMessages';
 import { tradingInputsProperties } from './tradingInputsFixture';
 
 const PLAUSIBILITY_WINRATE = 0.7;

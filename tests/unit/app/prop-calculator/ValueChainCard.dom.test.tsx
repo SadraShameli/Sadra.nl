@@ -28,7 +28,7 @@ import {
 } from '~/lib/prop-calculator/advisor/value';
 import { MffuVariant } from '~/lib/prop-calculator/core';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { hasComputingIndicator } from './computingIndicator';
 import { infoContent } from './infoPopover';
 

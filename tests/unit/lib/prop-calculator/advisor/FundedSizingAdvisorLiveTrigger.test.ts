@@ -41,7 +41,7 @@ import {
     SizingConstraint,
 } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const MFF_PRO_ID: PlanId = {
     accountSize: 50_000,

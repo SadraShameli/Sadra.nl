@@ -6,7 +6,7 @@ import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-
 import CashFlowPanel from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CashFlowPanel';
 import { buildSimInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useCalculator';
 
-import { typeInto } from '../../components/formDialog';
+import { typeInto } from '~tests/unit/components/formDialog';
 import { hasComputingIndicator } from './computingIndicator';
 
 vi.mock(

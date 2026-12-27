@@ -7,7 +7,7 @@ import { LoginForm } from '~/app/[locale]/(auth)/login/LoginForm';
 import { SignupForm } from '~/app/[locale]/(auth)/signup/SignupForm';
 import { routes, withQuery } from '~/lib/site/routes';
 
-import { stubLocationAssign } from '../stubLocationAssign';
+import { stubLocationAssign } from '~tests/unit/app/stubLocationAssign';
 import {
     clickButton,
     render,

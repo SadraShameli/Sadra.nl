@@ -43,7 +43,7 @@ import {
     fundedReconstructed,
     mffProPlan,
     reconstructedEntry,
-} from '../../../lib/prop-accounts/reconstructionFixtures';
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 const CONFIRMED_SOURCE = {
     fetchedOn: '2026-09-01',

@@ -29,7 +29,7 @@ import {
 } from '~/server/api/routers/propAccounts/mutationGuard';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
-import { englishErrorText } from '../../../stubs/engineText';
+import { englishErrorText } from '~tests/stubs/engineText';
 import {
     assertUserScopedWhere,
     createFakeDatabase,
@@ -37,7 +37,7 @@ import {
     type FakeRow,
     type IssuedQuery,
     readTable,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 import {
     accountCreateInput,
     accountRow,

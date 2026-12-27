@@ -30,7 +30,7 @@ vi.mock('~/components/ui/filter-date-range', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const at = Date.parse('2026-05-15T10:00:00Z');
     return trpcDoubleReact({
         procedures: {

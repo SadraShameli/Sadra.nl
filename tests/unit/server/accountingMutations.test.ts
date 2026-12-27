@@ -10,7 +10,7 @@ import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 import {
     FakeEBoekhoudenApi,
     type FakeMutation,
-} from '../lib/accounting/eboekhouden-fake-api';
+} from '~tests/unit/lib/accounting/eboekhouden-fake-api';
 import { assertUserScopedWhere, createFakeDatabase } from './fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));

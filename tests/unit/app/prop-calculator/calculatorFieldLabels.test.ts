@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { calculatorFieldLabelOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/value/valueCardsModel';
 import { propToolsMessages } from '~/lib/i18n/messages/en/propTools';
 
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 const SOURCE_ROOT = path.resolve(import.meta.dirname, '../../../../src');
 

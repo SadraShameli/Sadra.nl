@@ -102,8 +102,8 @@ import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFuture
 import { TopStep } from '~/lib/prop-calculator/firms/topstep/TopStep';
 import { TakeProfitTrader } from '~/lib/prop-calculator/firms/tpt/TakeProfitTrader';
 
-import { withSeptemberRules } from '../../lib/prop-calculator/fixtures/septemberRules';
-import { SPACED_DOUBLE_HYPHEN } from '../../proseDashes';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
+import { SPACED_DOUBLE_HYPHEN } from '~tests/unit/proseDashes';
 import { cheapDpSolverConfig } from './cheapDpSolverConfig';
 import { capturedExitCode, resetExitCode, restoreExitCode } from './exitCode';
 import { flagsNamedButNotAccepted } from './helpFlags';

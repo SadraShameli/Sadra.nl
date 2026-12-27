@@ -28,7 +28,7 @@ import {
     RebuyLagBasis,
 } from '~/lib/prop-calculator/advisor';
 
-import { TOOLS_TEXT } from '../../../../stubs/toolsText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 const PLAN_SERIAL = serializePlanId({
     accountSize: 50_000,

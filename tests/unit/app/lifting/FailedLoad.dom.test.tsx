@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { Locale } from '~/lib/i18n/Locale';
 
-import { withPageMessages } from '../../../stubs/withMessages';
+import { withPageMessages } from '~tests/stubs/withMessages';
 
 const harness = vi.hoisted(() => {
     const state = { refetch: vi.fn() };
@@ -35,7 +35,7 @@ vi.mock('next/navigation', () => ({
     useRouter: () => ({ push: vi.fn() }),
 }));
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { failed, idle } = harness;
     return trpcDoubleReact({
         procedures: {

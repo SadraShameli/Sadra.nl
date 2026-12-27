@@ -10,8 +10,8 @@ import {
     fundedValueToAttemptCostLabel,
 } from '~/lib/prop-calculator/economics';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 const FUNDED_TRIALS = 90;
 const TRIALS = 200;

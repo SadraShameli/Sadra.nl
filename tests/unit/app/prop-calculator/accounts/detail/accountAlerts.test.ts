@@ -35,10 +35,10 @@ import {
     type RulebookParameters,
 } from '~/lib/prop-calculator/advisor';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../../stubs/accountDetailText';
-import { ACCOUNTS_TEXT } from '../../../../../stubs/accountsText';
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
-import { OVERVIEW_TEXT } from '../../../../../stubs/overviewText';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { OVERVIEW_TEXT } from '~tests/stubs/overviewText';
 import {
     account,
     EVAL_PLAN,
@@ -47,7 +47,7 @@ import {
     type PlanEntry,
     purchased,
     transfer,
-} from '../../../../lib/prop-accounts/metrics/ledgerFixtures';
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 const TODAY = '2026-09-26';
 

@@ -53,8 +53,8 @@ import {
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
-import { dayRunOptionsFor } from '../../dayRunOptions';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { dayRunOptionsFor } from '~tests/unit/lib/prop-calculator/dayRunOptions';
 
 function registryPlan(id: PlanId): Plan {
     const firm = ALL_FIRMS.find((candidate) => candidate.id === id.firm);

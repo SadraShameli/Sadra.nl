@@ -23,10 +23,10 @@ import {
 } from '~/lib/schemas/propAccountOutputs';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 
-import { withMessages } from '../../../../stubs/withMessages';
-import { typeInto } from '../../../components/formDialog';
-import { infoText } from '../infoPopover';
-import { labelledSelect } from '../labelledControl';
+import { withMessages } from '~tests/stubs/withMessages';
+import { typeInto } from '~tests/unit/components/formDialog';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
+import { labelledSelect } from '~tests/unit/app/prop-calculator/labelledControl';
 import { pickOption } from './pickOption';
 
 interface FakeRulebookQuery {
@@ -65,7 +65,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

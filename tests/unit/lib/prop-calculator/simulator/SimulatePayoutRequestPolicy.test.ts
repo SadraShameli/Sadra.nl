@@ -29,7 +29,7 @@ import {
     simulatePortfolio,
 } from '~/lib/prop-calculator/simulator';
 
-import { withSeptemberRules } from '../fixtures/septemberRules';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 import { payoutCapToyPlan } from './toyPlans';
 
 function planFor(id: PlanId): Plan {

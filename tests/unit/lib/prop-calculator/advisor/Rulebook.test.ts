@@ -32,8 +32,8 @@ import {
     type PlausibilityThresholds,
 } from '~/lib/prop-calculator/economics';
 
-import { englishIssues } from '../../../../stubs/accountsText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { englishIssues } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const PROP_CALCULATOR_SOURCE = path.join(
     process.cwd(),

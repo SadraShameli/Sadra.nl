@@ -6,7 +6,7 @@ import type { StoredAssessment } from '~/lib/trading/storedAssessment';
 
 import { JournalView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/JournalView';
 
-import { typeInto } from '../../components/formDialog';
+import { typeInto } from '~tests/unit/components/formDialog';
 import { assessment } from './assessmentFixture';
 
 const address = vi.hoisted(() => ({

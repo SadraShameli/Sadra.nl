@@ -17,7 +17,7 @@ import {
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
 import { OBJECTIVE_URL_PARAMETER } from '~/lib/schemas/url';
 
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
 
 describe('buildShareLink', () => {
     it('adds the page inputs the page passes to the shared calculator state', () => {

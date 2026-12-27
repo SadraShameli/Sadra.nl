@@ -11,12 +11,12 @@ import { AttentionKind, type ProfileOverview } from '~/lib/dashboard';
 import { Locale } from '~/lib/i18n/Locale';
 import { usdCents } from '~/lib/prop-accounts/core';
 
-import { withPageMessages } from '../../../../stubs/withMessages';
+import { withPageMessages } from '~tests/stubs/withMessages';
 import {
     assessment,
     record,
     workout,
-} from '../../../lib/dashboard/overviewFixtures';
+} from '~tests/unit/lib/dashboard/overviewFixtures';
 
 const NOW = new Date(2026, 11, 23, 14, 0);
 
@@ -36,7 +36,7 @@ vi.mock(
 
 vi.mock(
     '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
+    () => import('~tests/stubs/pendingPage'),
 );
 
 const PREP = {

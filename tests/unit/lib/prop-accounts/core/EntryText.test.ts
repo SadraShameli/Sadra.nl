@@ -11,7 +11,7 @@ import {
     usdCentsToText,
 } from '~/lib/prop-accounts';
 
-import { englishErrorText } from '../../../../stubs/engineText';
+import { englishErrorText } from '~tests/stubs/engineText';
 
 describe('parseMoneyText', () => {
     it.each([

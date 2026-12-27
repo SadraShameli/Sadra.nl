@@ -26,7 +26,7 @@ import {
     mffProPlan,
     reconstructedEntry,
     unavailableEntry,
-} from '../reconstructionFixtures';
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 describe('cushionBoardOf', () => {
     it('reports the funded cushion ratio against the documented funded risk', () => {

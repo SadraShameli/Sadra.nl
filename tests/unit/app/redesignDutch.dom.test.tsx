@@ -7,8 +7,8 @@ import { Compass } from '~/components/objects';
 import { SectionError, SectionErrorScope } from '~/components/SectionError';
 import { Locale } from '~/lib/i18n/Locale';
 
-import { lazyPartsLoaded } from '../../stubs/lazyParts';
-import { withPageMessages } from '../../stubs/withMessages';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { withPageMessages } from '~tests/stubs/withMessages';
 import { clickButton, render, submitForm, unmountAll } from './auth/authScreen';
 
 vi.mock('next-intl/server', async () => {

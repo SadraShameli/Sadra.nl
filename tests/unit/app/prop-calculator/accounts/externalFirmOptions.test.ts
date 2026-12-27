@@ -10,8 +10,8 @@ import { firmKeyId, FirmKeyKind } from '~/lib/prop-accounts';
 import { ALL_FIRMS, FirmId } from '~/lib/prop-calculator';
 import { MAX_ACCOUNT_LABEL_LENGTH } from '~/lib/schemas/propAccounts';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { englishOf } from '../../../../stubs/engineText';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { englishOf } from '~tests/stubs/engineText';
 
 const HOLA = { id: '0b8c7f0e-6f3a-4f55-9a3e-8f4c1d2e3a4b', name: 'Hola Prime' };
 const SEAT = {

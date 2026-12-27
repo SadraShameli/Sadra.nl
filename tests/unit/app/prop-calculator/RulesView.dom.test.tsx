@@ -17,9 +17,9 @@ import {
     PlanRuleSegmentKind,
 } from '~/lib/prop-calculator/describe';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
-import { navigationLabel } from '../navigationLabel';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 import { labelledSelect, optionTexts, selectedText } from './labelledControl';
 
 const navigation = vi.hoisted(() => ({

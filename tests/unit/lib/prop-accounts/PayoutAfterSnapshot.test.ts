@@ -23,7 +23,7 @@ import {
     runNextPayoutProjection,
 } from '~/lib/prop-calculator/advisor';
 
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 import { accountFor, alertsOf } from './alerts/alertFixtures';
 import {
     fundedReconstructed,

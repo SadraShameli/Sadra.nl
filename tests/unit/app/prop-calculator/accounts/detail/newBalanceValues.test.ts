@@ -16,7 +16,7 @@ import {
 } from '~/lib/prop-accounts';
 import { FirmId } from '~/lib/prop-calculator';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../../stubs/accountDetailText';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
 
 const PREVIOUS = {
     accountId: 'account-1',

@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 const SOURCE_ROOT = path.join(process.cwd(), 'src');
 const CATALOG_FILE = path.join(

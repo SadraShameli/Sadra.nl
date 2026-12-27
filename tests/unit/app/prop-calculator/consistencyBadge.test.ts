@@ -15,8 +15,8 @@ import {
 } from '~/lib/prop-calculator';
 import { findFirm } from '~/lib/prop-calculator/firms';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 function alphaPlan(variant: AlphaFuturesVariant): Plan {
     return planFor({ accountSize: 50_000, firm: FirmId.AlphaFutures, variant });

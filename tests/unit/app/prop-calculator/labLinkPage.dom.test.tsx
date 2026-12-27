@@ -13,8 +13,8 @@ import {
     InstrumentSymbol,
 } from '~/lib/prop-calculator';
 
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
-import { submitDialog } from '../../components/formDialog';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
+import { submitDialog } from '~tests/unit/components/formDialog';
 import { FakeWorker } from './toolsWorkerFixtures';
 
 vi.mock('next/navigation', () => ({
@@ -48,7 +48,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

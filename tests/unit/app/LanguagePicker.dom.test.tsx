@@ -9,7 +9,7 @@ import {
 } from '~/components/NavigationBlocker';
 import { Locale } from '~/lib/i18n/Locale';
 
-import { withMessages } from '../../stubs/withMessages';
+import { withMessages } from '~tests/stubs/withMessages';
 import { stubLocationAssign } from './stubLocationAssign';
 
 vi.mock('next/navigation', async (original) => ({

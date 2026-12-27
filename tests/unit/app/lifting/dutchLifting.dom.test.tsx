@@ -5,7 +5,7 @@ import { SetRow } from '~/app/[locale]/(dashboard)/profile/lifting/_components/l
 import { ProgramSchedule } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/ProgramSchedule';
 import { Locale } from '~/lib/i18n/Locale';
 
-import { withMessages } from '../../../stubs/withMessages';
+import { withMessages } from '~tests/stubs/withMessages';
 
 function textOf(markup: string): string {
     const container = document.createElement('div');

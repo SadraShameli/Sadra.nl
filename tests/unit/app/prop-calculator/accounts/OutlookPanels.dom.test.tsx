@@ -18,8 +18,8 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/fromStateDetail';
 import { KeepOrStartAgain } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/ValueOutlook';
 
-import { withInfoTexts } from '../infoPopover';
-import { clickColumnHeader, columnTexts } from '../tableSorting';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
+import { clickColumnHeader, columnTexts } from '~tests/unit/app/prop-calculator/tableSorting';
 
 const TREE: OneStepTreeView = {
     continuation: { standardError: 12, value: 980 },

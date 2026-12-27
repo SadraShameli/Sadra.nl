@@ -16,9 +16,9 @@ import {
     LiveStateApproximation,
 } from '~/lib/prop-calculator/firms';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../../stubs/accountDetailText';
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
-import { EM_DASH } from '../../../../proseDashes';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 const TOPSTEP_INERT: LiveTransitionPreview = {
     approximation: LiveStateApproximation.ReserveAndLfaProgressDefaulted,

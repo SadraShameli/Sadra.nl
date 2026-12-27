@@ -31,7 +31,7 @@ const harness = vi.hoisted(() => {
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { idle, list } = harness;
     return trpcDoubleReact({
         procedures: {

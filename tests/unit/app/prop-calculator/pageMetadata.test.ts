@@ -12,7 +12,7 @@ import {
 import { ALL_FIRMS } from '~/lib/prop-calculator';
 import { routes } from '~/lib/site/routes';
 
-import { navigationLabel } from '../navigationLabel';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 describe('buildToolMetadata', () => {
     it('gives the simulator a title, a description and a query-free canonical', async () => {

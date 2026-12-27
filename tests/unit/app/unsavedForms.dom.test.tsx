@@ -18,8 +18,8 @@ import { plainRichTextDocument } from '~/lib/schemas/richText';
 import { routes } from '~/lib/site/routes';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 
-import { lazyPartsLoaded } from '../../stubs/lazyParts';
-import { typeInto } from '../components/formDialog';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 const actions = vi.hoisted(() => ({
     savePrep: vi.fn(() => Promise.resolve()),
@@ -58,7 +58,7 @@ vi.mock('next/link', () => ({
 vi.mock('~/lib/auth/client', () => ({ authClient: {} }));
 vi.mock('~/lib/trading/actions', () => actions);
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const idle = {
         mutation: () => ({ error: null, isPending: false, mutate: vi.fn() }),
     };

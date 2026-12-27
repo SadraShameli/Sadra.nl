@@ -26,7 +26,7 @@ import {
     LiveTransferNoteKind,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { infoContentOrNull } from './infoPopover';
 import { missingValueText } from './missingValue';
 

@@ -9,7 +9,7 @@ import {
     StartBasis,
 } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const RETAINED_CUSHION_BASIS_TEXT =
     englishMessages.propEngine.advisor.sizing.retainedCushionBasis;

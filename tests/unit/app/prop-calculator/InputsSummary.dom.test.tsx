@@ -30,10 +30,10 @@ import {
     RungSizing,
 } from '~/lib/prop-calculator';
 
-import { ACCOUNTS_TEXT } from '../../../stubs/accountsText';
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
-import { EM_DASH } from '../../proseDashes';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 interface SummaryHarness {
     dialogScope: EvalLadderScope | undefined;

@@ -52,9 +52,9 @@ import {
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
 
-import { freshFundedCycle } from '../dayRunOptions';
-import { dayRunOptionsFor } from '../dayRunOptions';
-import { withoutPayoutStructure } from '../withoutPayoutStructure';
+import { freshFundedCycle } from '~tests/unit/lib/prop-calculator/dayRunOptions';
+import { dayRunOptionsFor } from '~tests/unit/lib/prop-calculator/dayRunOptions';
+import { withoutPayoutStructure } from '~tests/unit/lib/prop-calculator/withoutPayoutStructure';
 
 function freshStats(startingBalance: number) {
     const totals = new TradeTotals();

@@ -16,11 +16,11 @@ import { Locale } from '~/lib/i18n/Locale';
 import {
     clickRowAction,
     openRowActions,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 import {
     labelledSelect,
     optionTexts,
-} from '../prop-calculator/labelledControl';
+} from '~tests/unit/app/prop-calculator/labelledControl';
 
 vi.mock('next/link', () => ({
     default: ({ children, ...properties }: ComponentProps<'a'>) => (

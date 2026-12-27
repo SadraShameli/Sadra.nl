@@ -55,7 +55,7 @@ import {
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
 
-import { dayRunOptionsFor } from '../../dayRunOptions';
+import { dayRunOptionsFor } from '~tests/unit/lib/prop-calculator/dayRunOptions';
 
 function registryPlan(id: PlanId): Plan {
     const firm = ALL_FIRMS.find((candidate) => candidate.id === id.firm);

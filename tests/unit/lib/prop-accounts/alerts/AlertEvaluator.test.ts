@@ -17,7 +17,7 @@ import {
 import { accountsMessage } from '~/lib/prop-accounts/core';
 import { AccountStage } from '~/lib/prop-accounts/core';
 
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 import {
     accountFor,
     alertsOf,

@@ -3,7 +3,7 @@ import { expect, it, vi } from 'vitest';
 import { liftingExerciseRouter } from '~/server/api/routers/lifting/exercise';
 import { createCallerFactory } from '~/server/api/trpc';
 
-import { createFakeDatabase, readTable, writeTable } from '../fakeDatabase';
+import { createFakeDatabase, readTable, writeTable } from '~tests/unit/server/fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {

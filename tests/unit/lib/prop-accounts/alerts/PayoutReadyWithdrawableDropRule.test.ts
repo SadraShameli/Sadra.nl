@@ -31,12 +31,12 @@ import {
     type RulebookParameters,
 } from '~/lib/prop-calculator/advisor';
 
-import { englishPart } from '../../../../stubs/accountsText';
+import { englishPart } from '~tests/stubs/accountsText';
 import {
     fundedReconstructed,
     mffProPlan,
     reconstructedEntry,
-} from '../reconstructionFixtures';
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 import {
     accountFor,
     alertsOf,

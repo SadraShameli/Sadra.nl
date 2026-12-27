@@ -14,7 +14,7 @@ import {
 } from '~/lib/prop-accounts';
 import { ALL_FIRMS } from '~/lib/prop-calculator';
 
-import { withMessages } from '../../../../stubs/withMessages';
+import { withMessages } from '~tests/stubs/withMessages';
 
 const EVAL_PLAN = ALL_FIRMS.flatMap((firm) => firm.plans).find(
     (plan) => !plan.isInstantFunded,

@@ -18,7 +18,7 @@ import type { FundedPayoutsCardModel } from '~/app/[locale]/(dashboard)/profile/
 import { PENDING_FIGURE } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/figureValues';
 import { FundedPayoutsCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/FundedPayoutsCard';
 
-import { infoText } from '../infoPopover';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 import { inlineWarningNotes, warningNotes } from './warningNotes';
 
 type Row = FundedPayoutsCardModel['rows'][number];

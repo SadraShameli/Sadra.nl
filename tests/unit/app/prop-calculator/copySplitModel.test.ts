@@ -28,9 +28,9 @@ import {
     DEFAULT_COPY_SPLIT_FUNDED,
 } from '~/lib/prop-calculator/advisor/policy';
 
-import { englishOf } from '../../../stubs/engineText';
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { englishOf } from '~tests/stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 const COPY_SPLIT_BASIS: CopySplitBasis = {
     evalStop: null,

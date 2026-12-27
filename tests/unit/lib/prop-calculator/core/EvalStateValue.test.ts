@@ -27,8 +27,8 @@ import { LucidTrading } from '~/lib/prop-calculator/firms/lucid/LucidTrading';
 import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
 import { simulate } from '~/lib/prop-calculator/simulator';
 
-import { memoise } from '../../../memoise';
-import { baseBuilderPlan, toyDpConfig, toyPlan } from '../evalStateValueToy';
+import { memoise } from '~tests/unit/memoise';
+import { baseBuilderPlan, toyDpConfig, toyPlan } from '~tests/unit/lib/prop-calculator/evalStateValueToy';
 
 function apexIntradayPlan(): Plan {
     const plan = new ApexTraderFunding().findPlan({

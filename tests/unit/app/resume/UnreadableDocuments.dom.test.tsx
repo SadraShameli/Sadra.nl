@@ -7,11 +7,11 @@ import { Locale } from '~/lib/i18n/Locale';
 import {
     openRowActions,
     rowActionLabels,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const idle = { mutation: () => ({ isPending: false, mutate: vi.fn() }) };
     const documents = {
         addLanguage: idle,

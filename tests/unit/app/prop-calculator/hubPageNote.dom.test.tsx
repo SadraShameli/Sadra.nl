@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import PropertyCalculatorPage from '~/app/[locale]/(dashboard)/profile/prop-calculator/page';
 
-import { resolveServerTree } from '../resolveServerTree';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 vi.mock(
     '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/hub/HubAccountsTeaser',

@@ -12,7 +12,7 @@ import {
     StaticDrawdown,
 } from '~/lib/prop-calculator/core';
 
-import { exactPolicyPassProbability, toyPlan } from '../evalStateValueToy';
+import { exactPolicyPassProbability, toyPlan } from '~tests/unit/lib/prop-calculator/evalStateValueToy';
 
 const ACTION_STEP = 50;
 const CUSHION_STEP = 200;

@@ -32,8 +32,8 @@ import {
     type TradingFirm,
 } from '~/lib/prop-calculator';
 
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { EM_DASH } from '../../../proseDashes';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 interface RegistryEntry {
     readonly firm: TradingFirm;

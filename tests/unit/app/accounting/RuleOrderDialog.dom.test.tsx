@@ -9,7 +9,7 @@ import { RuleOrderDialog } from '~/app/[locale]/(dashboard)/profile/accounting/_
 import { Dialog } from '~/components/ui/dialog';
 import { LedgerId } from '~/lib/accounting/core/ids';
 
-import { dialogButton } from '../../components/formDialog';
+import { dialogButton } from '~tests/unit/components/formDialog';
 
 const harness = vi.hoisted(() => ({
     move: undefined as ((rules: unknown[]) => void) | undefined,
@@ -29,7 +29,7 @@ vi.mock('~/components/ui/sortable', async () => {
     };
 });
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             accounting: {

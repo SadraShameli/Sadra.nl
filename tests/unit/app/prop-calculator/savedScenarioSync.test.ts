@@ -35,8 +35,8 @@ import {
     MAX_SCENARIO_QUERY_LENGTH,
 } from '~/lib/schemas/propAccounts';
 
-import { englishOf } from '../../../stubs/engineText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { englishOf } from '~tests/stubs/engineText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', () => ({ db: {} }));

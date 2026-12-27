@@ -14,7 +14,7 @@ import { fraction } from '~/lib/prop-calculator';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 import { CALCULATOR_SCALAR_BOUNDS } from '~/lib/schemas/url';
 
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
 
 const HAZARD_PARAMETER = 'lth';
 

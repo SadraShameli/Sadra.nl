@@ -3,7 +3,7 @@ import { vi } from 'vitest';
 
 import type { OverviewTab } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewSections';
 
-import { OVERVIEW_TEXT } from '../../../../stubs/overviewText';
+import { OVERVIEW_TEXT } from '~tests/stubs/overviewText';
 
 const PAGE_ORIGIN = 'http://localhost';
 

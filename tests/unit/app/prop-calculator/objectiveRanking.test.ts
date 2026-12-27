@@ -65,7 +65,7 @@ import {
     type RuinFirstFallback,
 } from '~/lib/prop-calculator/economics';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import {
     RUIN_FIXTURE_BANKROLL_CENTS,
     RUIN_FIXTURE_RUIN_FIRST_ORDER,

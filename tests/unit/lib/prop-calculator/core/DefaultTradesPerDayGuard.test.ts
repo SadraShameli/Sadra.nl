@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { posixPath } from '../../../posixPath';
+import { posixPath } from '~tests/unit/posixPath';
 
 describe('the DP default trades per day has one definition (WP66b)', () => {
     it('is defined only in the core constants', () => {

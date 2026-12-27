@@ -21,8 +21,8 @@ import {
 import { firmNotesOf } from '~/lib/prop-calculator/firms';
 import { simulateTrial } from '~/lib/prop-calculator/simulator/trial';
 
-import { memoise } from '../../../../memoise';
-import { scriptedRng } from '../../scriptedRng';
+import { memoise } from '~tests/unit/memoise';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 import {
     alphaFirm,
     alphaPlan,

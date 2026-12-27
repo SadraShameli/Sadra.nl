@@ -11,8 +11,8 @@ import {
     type ToolsWorkerRequest,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
 
-import { hasComputingIndicator } from '../computingIndicator';
-import { statStripValue } from '../statStripValue';
+import { hasComputingIndicator } from '~tests/unit/app/prop-calculator/computingIndicator';
+import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
 import { CardWithFields } from './CardWithFields';
 
 const harness = vi.hoisted(() => ({ requests: [] as unknown[] }));
@@ -22,7 +22,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const missing = { query: () => ({ data: undefined }) };
     return trpcDoubleReact({
         procedures: {

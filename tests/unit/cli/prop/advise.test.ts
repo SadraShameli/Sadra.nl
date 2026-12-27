@@ -72,8 +72,8 @@ import {
 } from '~/lib/prop-calculator/advisor/value';
 import { planRulesFingerprint } from '~/lib/prop-calculator/describe';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { flatLabel, percentLabel } from '../../../stubs/fundedCandidateLabels';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { flatLabel, percentLabel } from '~tests/stubs/fundedCandidateLabels';
 import { restoreExitCode } from './exitCode';
 
 function instantFundedPlan(): Plan {

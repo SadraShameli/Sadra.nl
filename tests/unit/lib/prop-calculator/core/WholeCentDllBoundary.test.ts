@@ -35,8 +35,8 @@ import {
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
 
-import { posixPath } from '../../../posixPath';
-import { scriptedRng } from '../scriptedRng';
+import { posixPath } from '~tests/unit/posixPath';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../../../../..');
 const SCANNED_ROOTS = ['src', 'tests'];

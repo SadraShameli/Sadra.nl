@@ -20,7 +20,7 @@ import {
 import { ROLE } from '~/lib/auth/roles';
 import { routes } from '~/lib/site/routes';
 
-import { basePath, hasToolPage } from '../prop-calculator/toolPageFiles';
+import { basePath, hasToolPage } from '~tests/unit/app/prop-calculator/toolPageFiles';
 
 const link = vi.hoisted(() => ({ pending: false }));
 

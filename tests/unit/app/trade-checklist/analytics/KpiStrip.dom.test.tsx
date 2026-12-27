@@ -6,11 +6,11 @@ import type { LightAssessment } from '~/lib/trading/analytics';
 
 import { KpiStrip } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/analytics/KpiStrip';
 
-import { MISSING_REASON_BUTTON_SELECTOR } from '../../prop-calculator/missingValue';
+import { MISSING_REASON_BUTTON_SELECTOR } from '~tests/unit/app/prop-calculator/missingValue';
 import {
     statStripCaption,
     statStripValue,
-} from '../../prop-calculator/statStripValue';
+} from '~tests/unit/app/prop-calculator/statStripValue';
 
 function graded(
     id: string,

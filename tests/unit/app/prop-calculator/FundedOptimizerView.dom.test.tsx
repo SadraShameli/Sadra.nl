@@ -10,7 +10,7 @@ import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-
 import { WorkerTaskPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
 
-import { flatLabel } from '../../../stubs/fundedCandidateLabels';
+import { flatLabel } from '~tests/stubs/fundedCandidateLabels';
 
 const sessionMock = vi.fn(() => ({
     data: null as null | { user: { id: string } },
@@ -23,7 +23,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

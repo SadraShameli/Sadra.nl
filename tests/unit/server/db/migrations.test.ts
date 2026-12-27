@@ -1,4 +1,6 @@
 import { DrizzleQueryError } from 'drizzle-orm/errors';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import pg from 'pg';
 import { describe, expect, it } from 'vitest';
 
@@ -8,8 +10,7 @@ import {
     pendingMigrations,
 } from '~/server/db/migrations';
 
-import manifest from '../../../../package.json';
-import { createFakeDatabase } from '../fakeDatabase';
+import { createFakeDatabase } from '~tests/unit/server/fakeDatabase';
 
 const PASSWORD = 'hunter2secret';
 const HOST = 'db.example.test';
@@ -70,7 +71,11 @@ describe('applyMigrations', () => {
     });
 
     it('is what the package command runs', () => {
-        expect(manifest.scripts['db:migrate']).toBe(
+        const manifest: unknown = JSON.parse(
+            readFileSync(path.join(process.cwd(), 'package.json'), 'utf8'),
+        );
+        expect(manifest).toHaveProperty(
+            ['scripts', 'db:migrate'],
             'bun ./src/server/db/migrate.ts',
         );
     });

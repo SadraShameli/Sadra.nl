@@ -11,7 +11,7 @@ import {
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 import { scoreAssessment } from '~/lib/trading/scoring';
 
-import { ANSWERS } from '../../app/trade-checklist/assessmentFixture';
+import { ANSWERS } from '~tests/unit/app/trade-checklist/assessmentFixture';
 
 const RULES_OFF: TradingPlanConfig = {
     ...DEFAULT_PLAN,

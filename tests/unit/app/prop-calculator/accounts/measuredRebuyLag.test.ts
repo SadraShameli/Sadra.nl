@@ -20,7 +20,7 @@ import {
     serializePlanId,
 } from '~/lib/prop-calculator';
 
-import { posixPath } from '../../../posixPath';
+import { posixPath } from '~tests/unit/posixPath';
 
 const USER_ID = 'user-a';
 const PRIOR_ID = 'prior-account';

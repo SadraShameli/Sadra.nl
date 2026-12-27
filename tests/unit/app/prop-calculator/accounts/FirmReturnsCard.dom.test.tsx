@@ -9,7 +9,7 @@ import type {
 
 import { FirmReturnsCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/FirmReturnsCard';
 
-import { infoText } from '../infoPopover';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 
 type FirmReturnRow = FirmReturnsCardModel['rows'][number];
 

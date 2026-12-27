@@ -16,7 +16,7 @@ import {
     toolNavPage,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolNavItems';
 
-import { navigationLabel } from '../navigationLabel';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 import { hasToolPage } from './toolPageFiles';
 
 const QUERY = 'firm=apex&lab=LAB&pf=PF';

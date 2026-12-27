@@ -6,7 +6,7 @@ import type { EvSourcesCardModel } from '~/app/[locale]/(dashboard)/profile/prop
 
 import { EvSourcesCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/EvSourcesCard';
 
-import { infoContent, withInfoTexts } from '../infoPopover';
+import { infoContent, withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 
 function modelOf(liveTransferNotes: readonly string[]): EvSourcesCardModel {
     return {

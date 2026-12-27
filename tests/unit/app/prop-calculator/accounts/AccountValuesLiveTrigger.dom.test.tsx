@@ -32,7 +32,7 @@ import {
 } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 
-import { withInfoTexts } from '../infoPopover';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 import {
     AccountDetailValuesProbe,
     AccountsTable,
@@ -114,7 +114,7 @@ vi.mock(
 );
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

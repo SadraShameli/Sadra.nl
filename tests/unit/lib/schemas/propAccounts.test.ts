@@ -46,7 +46,7 @@ import {
     violationListSchema,
 } from '~/lib/schemas/propAccounts';
 
-import { englishErrorText } from '../../../stubs/engineText';
+import { englishErrorText } from '~tests/stubs/engineText';
 
 function copyGroupMessages(input: unknown): readonly string[] {
     return issueMessages(copyGroupCreateSchema, input);

@@ -20,8 +20,8 @@ import {
     serializePlanId,
 } from '~/lib/prop-calculator';
 
-import { withMessages } from '../../../../stubs/withMessages';
-import { dialogTitled, typeInto } from '../../../components/formDialog';
+import { withMessages } from '~tests/stubs/withMessages';
+import { dialogTitled, typeInto } from '~tests/unit/components/formDialog';
 import {
     chooseRowAction,
     confirmRowAction,
@@ -29,8 +29,8 @@ import {
     rowActionItem,
     rowActionLabels,
     rowActionsTrigger,
-} from '../../../components/rowActionsMenu';
-import { clickColumnHeader, columnTexts } from '../tableSorting';
+} from '~tests/unit/components/rowActionsMenu';
+import { clickColumnHeader, columnTexts } from '~tests/unit/app/prop-calculator/tableSorting';
 import { detailListEntries } from './detailListEntries';
 
 interface FakeQuery {
@@ -109,7 +109,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

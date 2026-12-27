@@ -7,7 +7,7 @@ import {
 import { FirmId, RetryKind } from '~/lib/prop-calculator/core';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 const rebuyOnlyPlans = ALL_FIRMS.flatMap((firm) =>
     firm.plans

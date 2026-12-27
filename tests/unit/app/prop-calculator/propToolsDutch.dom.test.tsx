@@ -18,8 +18,8 @@ import { textIn } from '~/lib/i18n/textIn';
 import { simulate } from '~/lib/prop-calculator';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
-import { withMessages } from '../../../stubs/withMessages';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
+import { withMessages } from '~tests/stubs/withMessages';
 
 const DUTCH_TOOLS_TEXT = textIn(Locale.Dutch, 'propTools');
 

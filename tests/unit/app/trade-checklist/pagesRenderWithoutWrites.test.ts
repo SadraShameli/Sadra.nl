@@ -6,8 +6,8 @@ import { describe, expect, it } from 'vitest';
 import {
     importSpecifiersOf,
     resolveLocalSpecifier,
-} from '../../importSpecifiers';
-import { posixPath } from '../../posixPath';
+} from '~tests/unit/importSpecifiers';
+import { posixPath } from '~tests/unit/posixPath';
 
 const SOURCE_ROOT = fileURLToPath(new URL('../../../../src/', import.meta.url));
 const APP_ROOT = path.join(SOURCE_ROOT, 'app', '[locale]');

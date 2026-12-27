@@ -15,7 +15,7 @@ import { displayUrl } from '~/lib/displayUrl';
 import { HOME_SECTIONS, HomeSectionId } from '~/lib/site/homeSections';
 import { routes } from '~/lib/site/routes';
 
-import { lazyPartsLoaded } from '../../stubs/lazyParts';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 import { navigationLabel } from './navigationLabel';
 
 const navigation = vi.hoisted(() => ({ pathname: '/' }));

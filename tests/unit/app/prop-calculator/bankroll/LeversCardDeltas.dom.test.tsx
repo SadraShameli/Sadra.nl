@@ -6,8 +6,8 @@ import type { BankrollLeverRowSummary } from '~/app/[locale]/(dashboard)/profile
 
 import { BankrollLeverKind } from '~/lib/prop-calculator/economics';
 
-import { missingValueText } from '../missingValue';
-import { clickColumnHeader, columnTexts } from '../tableSorting';
+import { missingValueText } from '~tests/unit/app/prop-calculator/missingValue';
+import { clickColumnHeader, columnTexts } from '~tests/unit/app/prop-calculator/tableSorting';
 import { CardWithFields } from './CardWithFields';
 
 const harness = vi.hoisted(() => ({

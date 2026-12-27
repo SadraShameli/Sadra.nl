@@ -42,7 +42,7 @@ vi.mock('sonner', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { useState } = await vi.importActual<typeof ReactModule>('react');
 
     return trpcDoubleReact({

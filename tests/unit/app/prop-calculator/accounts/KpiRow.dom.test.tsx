@@ -11,7 +11,7 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 import { NOT_APPLICABLE } from '~/lib/format';
 
-import { infoText } from '../infoPopover';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 
 const ENGINE_FAILURE =
     'Some figures could not be calculated: Web workers are not available in this browser.';

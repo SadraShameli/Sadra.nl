@@ -24,7 +24,7 @@ import {
     type SizingAdvisorCreateOptions,
 } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import { capturedExitCode, resetExitCode, restoreExitCode } from './exitCode';
 
 const FRESH_EVAL_APEX_EOD = [

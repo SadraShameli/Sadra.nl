@@ -14,8 +14,8 @@ import { Locale } from '~/lib/i18n/Locale';
 import { localeFormat } from '~/lib/i18n/LocaleFormat';
 import { SampleLevel } from '~/lib/prop-accounts';
 
-import { DUTCH_OVERVIEW_TEXT } from '../../../../../stubs/overviewText';
-import { withMessages } from '../../../../../stubs/withMessages';
+import { DUTCH_OVERVIEW_TEXT } from '~tests/stubs/overviewText';
+import { withMessages } from '~tests/stubs/withMessages';
 
 type FirmReturnRow = FirmReturnsCardModel['rows'][number];
 

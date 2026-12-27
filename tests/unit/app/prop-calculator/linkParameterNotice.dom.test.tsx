@@ -11,7 +11,7 @@ import { Locale } from '~/lib/i18n/Locale';
 import { DayStopRuleKind, InstrumentSymbol } from '~/lib/prop-calculator';
 import { routes } from '~/lib/site/routes';
 
-import { resolveServerTree } from '../resolveServerTree';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 vi.mock('next/navigation', () => ({
     usePathname: () => routes.propCalculator.simulator,
@@ -41,7 +41,7 @@ vi.mock(
 );
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

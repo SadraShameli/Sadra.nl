@@ -12,7 +12,7 @@ import {
     isFundedDpEligible,
 } from '~/lib/prop-calculator/core/FundedStateValue';
 
-import { memoise } from '../../../../memoise';
+import { memoise } from '~tests/unit/memoise';
 import {
     alphaToy,
     lossExemptRuleOf,

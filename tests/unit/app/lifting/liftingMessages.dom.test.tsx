@@ -15,7 +15,7 @@ vi.mock('sonner', () => ({
     toast: { error: vi.fn(), info: vi.fn(), success: vi.fn() },
 }));
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const answering = (answer: () => unknown) => ({
         mutation: (options: {
             readonly onSuccess: (data: unknown, input: unknown) => unknown;

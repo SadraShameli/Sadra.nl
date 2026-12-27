@@ -14,7 +14,7 @@ import {
     WaitingLimitKind,
 } from '~/lib/prop-calculator/portfolioTimeline';
 
-import { TEST_ASSUMPTIONS } from '../../lib/prop-calculator/fixtures/projectionAssumptions';
+import { TEST_ASSUMPTIONS } from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 export class FakeWorker {
     static instances: FakeWorker[] = [];

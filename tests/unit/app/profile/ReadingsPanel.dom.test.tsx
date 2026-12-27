@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DashboardPage } from '~/components/dashboard';
 
-import { typeInto } from '../../components/formDialog';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 interface NativeSelectProperties {
     readonly control: Control<Record<string, number>>;
@@ -54,7 +54,7 @@ vi.mock('~/components/FormFields', async (importOriginal) => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const query = (data: unknown) => () => ({ data, isLoading: false });
     const mutation = () => ({ isPending: false, mutate: vi.fn() });
     return trpcDoubleReact({

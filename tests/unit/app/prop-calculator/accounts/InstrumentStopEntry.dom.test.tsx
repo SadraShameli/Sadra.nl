@@ -9,8 +9,8 @@ import {
 import { Locale } from '~/lib/i18n/Locale';
 import { InstrumentSymbol } from '~/lib/prop-calculator';
 
-import { withMessages } from '../../../../stubs/withMessages';
-import { typeInto } from '../../../components/formDialog';
+import { withMessages } from '~tests/stubs/withMessages';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 vi.mock('~/components/ui/select', () => ({
     Select: ({

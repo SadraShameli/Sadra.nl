@@ -36,8 +36,8 @@ import { evalStartAccount } from '~/lib/prop-calculator/advisor/value';
 import { CalculatorUrlParameter } from '~/lib/schemas/url';
 import { routes } from '~/lib/site/routes';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { EM_DASH } from '../../../proseDashes';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 const FRESH_START_TEXT = ACCOUNT_DETAIL_TEXT.t('state.simulate.freshStart');
 

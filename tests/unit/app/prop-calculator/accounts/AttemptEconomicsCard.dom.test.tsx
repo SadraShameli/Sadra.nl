@@ -6,7 +6,7 @@ import type { AttemptEconomicsCardModel } from '~/app/[locale]/(dashboard)/profi
 
 import { AttemptEconomicsCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/AttemptEconomicsCard';
 
-import { infoText } from '../infoPopover';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 import { calculationNotesText } from './calculationNotes';
 
 type Row = AttemptEconomicsCardModel['rows'][number];

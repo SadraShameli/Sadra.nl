@@ -23,7 +23,7 @@ import {
     SignalOutcome,
 } from '~/lib/prop-calculator/replay';
 
-import { moneyPlan, replayOf } from '../replay/replayFixtures';
+import { moneyPlan, replayOf } from '~tests/unit/lib/prop-calculator/replay/replayFixtures';
 
 const ROOM_STEP = 10;
 

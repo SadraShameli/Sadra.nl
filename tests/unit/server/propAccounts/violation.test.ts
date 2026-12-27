@@ -22,7 +22,7 @@ import {
     TransactionStep,
     transactionSteps,
     writeTable,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 import {
     accountUpdateInput,
     callerFor,

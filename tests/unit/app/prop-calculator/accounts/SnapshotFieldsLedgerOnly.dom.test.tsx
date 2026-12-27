@@ -17,7 +17,7 @@ import {
 import { snapshotFieldLabel } from '~/lib/prop-accounts/snapshots';
 import { ALL_FIRMS, type Plan } from '~/lib/prop-calculator';
 
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 const LEDGER_ONLY_SNAPSHOT_NOTICE =
     'You only keep track of the money here, so this balance is not checked against plan rules.';

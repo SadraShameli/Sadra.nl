@@ -11,7 +11,7 @@ import {
 } from '~/lib/prop-accounts/core';
 import * as stageModule from '~/lib/prop-accounts/core/AccountStage';
 
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../../../../..');
 

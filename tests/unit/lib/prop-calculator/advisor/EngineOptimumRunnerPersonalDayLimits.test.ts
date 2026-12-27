@@ -44,7 +44,7 @@ import {
     simulateFromState,
 } from '~/lib/prop-calculator/simulator';
 
-import { labelText } from '../../../../stubs/fundedCandidateLabels';
+import { labelText } from '~tests/stubs/fundedCandidateLabels';
 
 const DAY_GREEN = { kind: DayStopRuleKind.DayGreen } as const;
 const RR = 2;

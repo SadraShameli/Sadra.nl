@@ -15,7 +15,7 @@ import {
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 import { fixedWinRateTrades } from '~/lib/prop-calculator/replay';
 
-import { replayOf, simInputs } from '../replay/replayFixtures';
+import { replayOf, simInputs } from '~tests/unit/lib/prop-calculator/replay/replayFixtures';
 
 const TRIALS = 300;
 const FUNDED_DAYS = 120;

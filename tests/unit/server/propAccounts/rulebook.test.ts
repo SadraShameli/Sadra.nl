@@ -13,7 +13,7 @@ import {
     PropStoredRecordRejection,
 } from '~/lib/schemas/propAccountOutputs';
 
-import { assertUserScopedWhere, insertedColumnValues } from '../fakeDatabase';
+import { assertUserScopedWhere, insertedColumnValues } from '~tests/unit/server/fakeDatabase';
 import {
     callerFor,
     defined,

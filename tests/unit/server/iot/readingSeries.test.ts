@@ -8,7 +8,7 @@ import { textIn } from '~/lib/i18n/textIn';
 import { readingRouter } from '~/server/api/routers/iot/reading';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
-import { createFakeDatabase, type FakeRow } from '../fakeDatabase';
+import { createFakeDatabase, type FakeRow } from '~tests/unit/server/fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 const stored = vi.hoisted(() => ({ database: {} as object }));

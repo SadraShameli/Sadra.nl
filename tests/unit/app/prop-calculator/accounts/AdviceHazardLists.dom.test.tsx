@@ -12,7 +12,7 @@ import { PayoutStake } from '~/app/[locale]/(dashboard)/profile/prop-calculator/
 import { RiskCandidatesTable } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/RiskCandidatesTable';
 import { RiskCandidates } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/ValueSections';
 
-import { withInfoTexts } from '../infoPopover';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 
 const CANDIDATES_LIST = 'ul[aria-label="How this is calculated"]';
 const HAZARD_NOTE = 'Live transfer: priced at a 30% hazard, a synthetic note.';

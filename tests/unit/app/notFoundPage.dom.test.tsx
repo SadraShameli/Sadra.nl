@@ -5,7 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
 
-import { withPageMessages } from '../../stubs/withMessages';
+import { withPageMessages } from '~tests/stubs/withMessages';
 
 const visitor = vi.hoisted(() => ({ locale: 'en' }));
 

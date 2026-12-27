@@ -23,8 +23,8 @@ import {
 } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 
-import { posixPath } from '../../../posixPath';
-import { fundedReconstructed, mffProPlan } from '../reconstructionFixtures';
+import { posixPath } from '~tests/unit/posixPath';
+import { fundedReconstructed, mffProPlan } from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 const SOURCE_ROOT = path.join(import.meta.dirname, '../../../../../src');
 

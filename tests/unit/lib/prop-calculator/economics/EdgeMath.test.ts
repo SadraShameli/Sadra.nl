@@ -15,7 +15,7 @@ import {
     MAX_WALK_WORK,
 } from '~/lib/prop-calculator/economics';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 const MAX_ONE_DECIMAL_TENTHS = 100;
 const SMALLEST_LAB_RISK = dollars(50);

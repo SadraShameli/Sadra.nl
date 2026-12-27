@@ -32,9 +32,9 @@ import { MAX_IMPORT_ROWS } from '~/lib/schemas/propAccounts';
 import { deviceRouter } from '~/server/api/routers/iot/device';
 import { createCallerFactory } from '~/server/api/trpc';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../stubs/accountDetailText';
-import { ACCOUNTS_TEXT } from '../../../stubs/accountsText';
-import { documentedLiveStartEntry } from '../../lib/prop-accounts/liveStartFixtures';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { documentedLiveStartEntry } from '~tests/unit/lib/prop-accounts/liveStartFixtures';
 import {
     assertUserScopedWhere,
     createFakeDatabase,
@@ -45,7 +45,7 @@ import {
     readTable,
     TransactionStep,
     transactionSteps,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 import {
     accountCreateInput,
     accountRow,

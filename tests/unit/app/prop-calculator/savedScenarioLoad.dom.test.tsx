@@ -18,8 +18,8 @@ import {
 } from '~/lib/prop-calculator';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
-import { withMessages } from '../../../stubs/withMessages';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
+import { withMessages } from '~tests/stubs/withMessages';
 
 const harness = vi.hoisted(() => ({
     applyState: vi.fn<(state: CalculatorState) => void>(),

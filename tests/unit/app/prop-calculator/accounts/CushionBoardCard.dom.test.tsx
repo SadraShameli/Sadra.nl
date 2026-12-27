@@ -6,7 +6,7 @@ import type { CushionBoardCardModel } from '~/app/[locale]/(dashboard)/profile/p
 
 import { CushionBoardCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/CushionBoardCard';
 
-import { infoText } from '../infoPopover';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 
 type Row = CushionBoardCardModel['rows'][number];
 

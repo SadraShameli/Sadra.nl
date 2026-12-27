@@ -37,8 +37,8 @@ import {
     type RefusedFundedCandidates,
 } from '~/lib/prop-calculator/optimize';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { labelText } from '../../../../stubs/fundedCandidateLabels';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { labelText } from '~tests/stubs/fundedCandidateLabels';
 
 const stopRule = { kind: DayStopRuleKind.DayGreen } as const;
 

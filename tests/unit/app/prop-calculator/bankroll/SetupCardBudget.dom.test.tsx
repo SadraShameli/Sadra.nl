@@ -6,8 +6,8 @@ import type { SimOutputs } from '~/lib/prop-calculator/simulator';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 
-import { hasComputingIndicator } from '../computingIndicator';
-import { statStripValue } from '../statStripValue';
+import { hasComputingIndicator } from '~tests/unit/app/prop-calculator/computingIndicator';
+import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
 import { CardWithFields } from './CardWithFields';
 
 interface Harness {
@@ -40,7 +40,7 @@ vi.mock('~/lib/auth/useSession', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

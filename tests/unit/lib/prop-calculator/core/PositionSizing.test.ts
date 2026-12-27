@@ -38,8 +38,8 @@ import {
     TradeTotals,
 } from '~/lib/prop-calculator/simulator/PhaseStats';
 
-import { freshFundedCycle } from '../dayRunOptions';
-import { scriptedRng } from '../scriptedRng';
+import { freshFundedCycle } from '~tests/unit/lib/prop-calculator/dayRunOptions';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 const NQ: PositionSizingConfig = {
     instrument: INSTRUMENTS[InstrumentSymbol.NQ],

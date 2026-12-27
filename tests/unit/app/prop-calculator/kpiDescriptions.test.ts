@@ -39,9 +39,9 @@ import {
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
 
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
-import { EM_DASH } from '../../proseDashes';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 const PROP_CALCULATOR_WEB_ROOT = path.join(
     process.cwd(),

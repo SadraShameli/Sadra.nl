@@ -9,7 +9,7 @@ import {
     type FakeRow,
     type IssuedQuery,
     readTable,
-} from '../../server/fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 
 const USER_ID = 'user-plan-list';
 
@@ -19,7 +19,7 @@ const fake = vi.hoisted(() => ({
 }));
 
 vi.mock('~/server/db', async () => {
-    const { createFakeDatabase } = await import('../../server/fakeDatabase');
+    const { createFakeDatabase } = await import('~tests/unit/server/fakeDatabase');
     const { tradingPlans } = await import('~/server/db/schemas/trading');
     const { database, queries } = createFakeDatabase(() => fake.rows);
     fake.queries = queries;

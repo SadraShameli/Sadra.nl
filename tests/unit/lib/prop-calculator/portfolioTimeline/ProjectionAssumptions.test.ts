@@ -16,11 +16,11 @@ import {
     simulatePortfolioTimeline,
 } from '~/lib/prop-calculator/portfolioTimeline';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import {
     TEST_ASSUMPTIONS,
     TEST_ASSUMPTIONS_TEXT,
-} from '../fixtures/projectionAssumptions';
+} from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 function bankrollRun(overrides: Partial<BankrollTimelineInputs> = {}) {
     return simulateBankrollTimeline({

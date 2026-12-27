@@ -30,9 +30,9 @@ import {
     RungSizing,
 } from '~/lib/prop-calculator';
 
-import { ACCOUNTS_TEXT } from '../../../stubs/accountsText';
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 function valueOf(state: CalculatorState, field: InputsSummaryField): string {
     const row = inputsSummaryRows(

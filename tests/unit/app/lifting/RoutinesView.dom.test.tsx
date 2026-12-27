@@ -3,7 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { toast } from 'sonner';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { chooseRowAction } from '../../components/rowActionsMenu';
+import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
 
 const LEG_DAY_ID = '00000000-0000-4000-8000-000000000301';
 const PULL_DAY_ID = '00000000-0000-4000-8000-000000000302';
@@ -24,7 +24,7 @@ vi.mock('next/navigation', () => ({
     useRouter: () => ({ push: vi.fn() }),
 }));
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             lifting: {

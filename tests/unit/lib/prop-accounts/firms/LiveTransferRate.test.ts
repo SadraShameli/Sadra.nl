@@ -16,7 +16,7 @@ import {
     movedLiveCountOf,
 } from '~/lib/prop-accounts/firms';
 
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 import {
     account,
     EVAL_PLAN,
@@ -24,7 +24,7 @@ import {
     ledger,
     payout,
     purchased,
-} from '../metrics/ledgerFixtures';
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 const EXTERNAL_FIRM_ID = '0b8c7f0e-6f3a-4f55-9a3e-8f4c1d2e3a4b';
 

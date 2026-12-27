@@ -11,7 +11,7 @@ import {
     dialogField,
     submitDialog,
     typeInto,
-} from '../../components/formDialog';
+} from '~tests/unit/components/formDialog';
 import {
     chooseRowAction,
     clickRowAction,
@@ -19,7 +19,7 @@ import {
     openRowActions,
     rowActionLabels,
     rowActionsTriggers,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 
 const JOINED = new Date('2026-08-01T00:00:00Z');
 

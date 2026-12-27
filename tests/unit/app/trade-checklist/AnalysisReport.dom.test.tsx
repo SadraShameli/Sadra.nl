@@ -12,7 +12,7 @@ import { scoreAssessment } from '~/lib/trading/scoring';
 import {
     statStripLabels,
     statStripValue,
-} from '../prop-calculator/statStripValue';
+} from '~tests/unit/app/prop-calculator/statStripValue';
 import { assessment } from './assessmentFixture';
 
 vi.mock('~/lib/trading/actions', () => ({

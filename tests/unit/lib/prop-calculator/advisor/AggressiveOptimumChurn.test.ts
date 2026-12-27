@@ -39,11 +39,11 @@ import {
     runEngineOptimum,
 } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 import {
     flatLabel,
     percentLabel,
-} from '../../../../stubs/fundedCandidateLabels';
+} from '~tests/stubs/fundedCandidateLabels';
 
 const VERIFIED_QUOTE = 'a synthetic verified conduct quote';
 

@@ -16,7 +16,7 @@ import {
     type IssuedQuery,
     readTable,
     writeTable,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
 import {
     callerFor,
     defined,

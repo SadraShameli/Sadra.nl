@@ -12,8 +12,8 @@ import { LedgerId } from '~/lib/accounting/core/ids';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { Locale } from '~/lib/i18n/Locale';
 
-import { withMessages } from '../../../stubs/withMessages';
-import { typeInto } from '../../components/formDialog';
+import { withMessages } from '~tests/stubs/withMessages';
+import { typeInto } from '~tests/unit/components/formDialog';
 import { PostingHarness } from './PostingHarness';
 
 const harness = vi.hoisted(() => ({
@@ -23,7 +23,7 @@ const harness = vi.hoisted(() => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             accounting: {

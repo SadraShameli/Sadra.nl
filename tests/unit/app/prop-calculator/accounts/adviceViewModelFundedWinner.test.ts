@@ -30,12 +30,12 @@ import {
     NO_PENDING_PAYOUT_COUNTS,
 } from '~/lib/prop-calculator/advisor';
 
-import { ADVICE_TEXTS } from '../../../../stubs/adviceTexts';
+import { ADVICE_TEXTS } from '~tests/stubs/adviceTexts';
 import {
     flatLabel,
     ladderLabel,
     percentLabel,
-} from '../../../../stubs/fundedCandidateLabels';
+} from '~tests/stubs/fundedCandidateLabels';
 import { NO_PERSONAL_LIMITS } from './personalLimitsFixture';
 
 const CUSHION = 1700;

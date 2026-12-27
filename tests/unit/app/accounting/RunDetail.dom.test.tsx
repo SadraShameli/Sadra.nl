@@ -18,7 +18,7 @@ import { routes } from '~/lib/site/routes';
 import {
     chooseRowAction,
     confirmRowAction,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 
 type Run = NonNullable<ComponentProps<typeof RunDetail>['initial']>;
 
@@ -45,7 +45,7 @@ vi.mock(
 );
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const empty = { query: () => ({ data: [], isError: false }) };
     return trpcDoubleReact({
         procedures: {

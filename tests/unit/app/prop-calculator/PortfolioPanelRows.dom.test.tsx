@@ -22,20 +22,20 @@ import {
 } from '~/lib/prop-calculator';
 import { CALCULATOR_SCALAR_BOUNDS } from '~/lib/schemas/url';
 
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 import {
     dialogControl,
     dialogField,
     isDialogOpen,
     submitDialog,
     typeInto,
-} from '../../components/formDialog';
+} from '~tests/unit/components/formDialog';
 import {
     chooseRowAction,
     confirmRowAction,
     openRowActions,
     rowActionLabels,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 import { pickOption } from './accounts/pickOption';
 import { expectDialogFieldGridsOneColumnBelowMd } from './dialogFieldGrids';
 import { fieldValidation } from './labelledControl';

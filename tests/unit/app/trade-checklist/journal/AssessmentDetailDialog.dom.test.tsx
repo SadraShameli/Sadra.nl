@@ -7,7 +7,7 @@ import type { TradeAssessmentRow } from '~/lib/trading/types';
 import { AssessmentDetailDialog } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/journal/AssessmentDetailDialog';
 import { scoreAssessment } from '~/lib/trading/scoring';
 
-import { assessment } from '../assessmentFixture';
+import { assessment } from '~tests/unit/app/trade-checklist/assessmentFixture';
 
 function knockedOut(): TradeAssessmentRow {
     const base = assessment();
