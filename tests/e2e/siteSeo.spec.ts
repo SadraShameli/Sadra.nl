@@ -25,7 +25,7 @@ test('homepage identifies Sadra Shameli consistently for search and sharing', as
     expect(description).not.toMatch(/wordpress|front.?end|full.?stack/i);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
         'content',
-        /\/opengraph-image/,
+        /\/opengraph-image\/en$/,
     );
     const identity = identitySchema.parse(
         JSON.parse(
@@ -46,6 +46,25 @@ test('homepage identifies Sadra Shameli consistently for search and sharing', as
             }),
         ]),
     );
+});
+
+test('every language has a share picture of its own', async ({
+    page,
+    request,
+}) => {
+    await page.goto('/nl');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+        'content',
+        /\/opengraph-image\/nl$/,
+    );
+    for (const locale of ['en', 'nl']) {
+        const picture = await request.get(`/opengraph-image/${locale}`);
+        expect(picture.status()).toBe(200);
+        expect(picture.headers()['content-type']).toBe('image/png');
+    }
+    for (const missing of ['/opengraph-image', '/opengraph-image/de']) {
+        expect((await request.get(missing)).status()).toBe(404);
+    }
 });
 
 test('the sitemap excludes routes that require signing in', async ({

@@ -10,9 +10,12 @@ const isAotBuild = process.env.SITE_AOT === '1';
 const isProduction = process.env.NODE_ENV === 'production';
 const BYTES_PER_WORKER = 4 * 1024 ** 3;
 
+const SPOTIFY_PLAYER_SCRIPTS =
+    "'unsafe-eval' https://open.spotify.com https://embed-cdn.spotifycdn.com";
+
 const ContentSecurityPolicy = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://open.spotify.com https://embed-cdn.spotifycdn.com",
+    `script-src 'self' 'unsafe-inline' ${SPOTIFY_PLAYER_SCRIPTS}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://avatars.githubusercontent.com https://lh3.googleusercontent.com",
     "font-src 'self' data:",
