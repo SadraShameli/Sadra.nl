@@ -541,7 +541,7 @@ function EditorContent({
     } = useEditorContext(CONTENT_NAME);
 
     useIsoLayoutEffect(() => {
-        if (!editor) return;
+        if (!editor || editor.isDestroyed) return;
         const dom = editor.view.dom;
         const attributes: Record<string, string | undefined> = {
             'aria-describedby': ariaDescribedBy,
@@ -790,7 +790,10 @@ function EditorBubbleMenu({
     });
 
     const isOpen = editable && !!state?.visible && (state.focused || hasFocus);
-    const contentElement = editor?.view.dom.parentElement ?? null;
+    const contentElement =
+        editor === null || editor.isDestroyed
+            ? null
+            : editor.view.dom.parentElement;
     const getSelectionRect = React.useCallback(() => {
         if (!editor) return null;
         const { from, head, to } = editor.state.selection;
@@ -1347,7 +1350,7 @@ function useEditorFloating(
 ) {
     const reference = React.useMemo(
         () =>
-            isOpen && editor
+            isOpen && editor && !editor.isDestroyed
                 ? {
                       contextElement: editor.view.dom,
                       getBoundingClientRect: () =>
@@ -1732,7 +1735,7 @@ function EditorSlashMenu({
     );
 
     useIsoLayoutEffect(() => {
-        if (!editor || !state.open) return undefined;
+        if (!editor || editor.isDestroyed || !state.open) return undefined;
         const dom = editor.view.dom;
         dom.setAttribute('aria-controls', listboxId);
         dom.setAttribute('aria-autocomplete', 'list');
