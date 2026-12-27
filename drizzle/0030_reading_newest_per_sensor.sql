@@ -1,0 +1,1 @@
+CREATE INDEX "reading_location_id_sensor_id_created_at_idx" ON "sadranl_reading" USING btree ("location_id","sensor_id","created_at");

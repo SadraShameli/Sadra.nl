@@ -100,6 +100,11 @@ export const reading = createTable(
             table.location_id,
             table.created_at,
         ),
+        index('reading_location_id_sensor_id_created_at_idx').on(
+            table.location_id,
+            table.sensor_id,
+            table.created_at,
+        ),
         index('reading_created_at_idx').on(table.created_at),
         index('reading_device_id_created_at_idx').on(
             table.device_id,

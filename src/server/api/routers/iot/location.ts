@@ -7,6 +7,7 @@ import {
     getTableColumns,
     gte,
     lt,
+    max,
     sql,
 } from 'drizzle-orm';
 import { z } from 'zod';
@@ -38,7 +39,6 @@ import {
     serialIdSchema,
 } from '~/server/api/types/zod';
 import { location, reading, recording } from '~/server/db/schemas/iot';
-
 import { findPublicRecordings } from './recording';
 import { getSensor } from './sensor';
 
@@ -222,7 +222,7 @@ export const locationRouter = createTRPCRouter({
 
     listAdmin: adminProcedure.query(async ({ ctx }) => {
         const readings = ctx.db
-            .select({ id: reading.id })
+            .select({ id: max(reading.location_id) })
             .from(reading)
             .where(eq(reading.location_id, location.id));
         const recordings = ctx.db
@@ -232,7 +232,7 @@ export const locationRouter = createTRPCRouter({
         return await ctx.db
             .select({
                 ...getTableColumns(location),
-                has_data: sql`${exists(readings)} or ${exists(recordings)}`
+                has_data: sql`${readings} is not null or ${exists(recordings)}`
                     .mapWith(Boolean)
                     .as('has_data'),
             })

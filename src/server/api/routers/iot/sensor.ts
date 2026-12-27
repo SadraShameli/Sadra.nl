@@ -1,5 +1,5 @@
 import { TRPCError } from '@trpc/server';
-import { asc, eq, exists, getTableColumns } from 'drizzle-orm';
+import { asc, eq, getTableColumns, max, sql } from 'drizzle-orm';
 import { z } from 'zod';
 
 import type { Result } from '~/server/api/types/types';
@@ -106,13 +106,15 @@ export const sensorRouter = createTRPCRouter({
 
     listAdmin: adminProcedure.query(async ({ ctx }) => {
         const readings = ctx.db
-            .select({ id: reading.id })
+            .select({ id: max(reading.sensor_id) })
             .from(reading)
             .where(eq(reading.sensor_id, sensor.id));
         return await ctx.db
             .select({
                 ...getTableColumns(sensor),
-                has_data: exists(readings).mapWith(Boolean).as('has_data'),
+                has_data: sql`${readings} is not null`
+                    .mapWith(Boolean)
+                    .as('has_data'),
             })
             .from(sensor)
             .orderBy(asc(sensor.name));

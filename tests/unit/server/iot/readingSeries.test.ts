@@ -42,9 +42,6 @@ async function seriesOf(
 ) {
     const sensorIds = Object.keys(counts).map(Number);
     const { database, queries } = createFakeDatabase(({ text }) => {
-        if (/^select distinct "sensor_id"/i.test(text)) {
-            return sensorIds.map((sensor_id) => ({ sensor_id }));
-        }
         if (text.includes('row_number()')) {
             return sensorIds.flatMap((id) => pointsOf(id, counts[id] ?? 0));
         }
@@ -131,9 +128,6 @@ async function labelOf(
     range: { date_from?: Date; date_to?: Date },
 ) {
     const { database } = createFakeDatabase(({ text }) => {
-        if (/^select distinct "sensor_id"/i.test(text)) {
-            return [{ sensor_id: 1 }];
-        }
         if (text.includes('row_number()')) return pointsOf(1, 1);
         if (isNewestQuery(text)) return [{ ...NEWEST, id: 1 }];
         return text.includes('from "sadranl_sensor"')

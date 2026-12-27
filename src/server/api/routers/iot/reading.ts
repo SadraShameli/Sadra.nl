@@ -4,6 +4,7 @@ import {
     and,
     desc,
     eq,
+    exists,
     gte,
     inArray,
     lt,
@@ -214,7 +215,7 @@ async function resolveDateRange(
         .select({ created_at: reading.created_at })
         .from(reading)
         .where(eq(reading.location_id, input.location_id))
-        .orderBy(desc(reading.id))
+        .orderBy(desc(reading.created_at))
         .limit(1);
 
     const anchor = latest.at(-1)?.created_at ?? new Date();
@@ -284,6 +285,22 @@ function rankedReadings(context: ContextType, where: SQL | undefined) {
         .from(reading)
         .where(where)
         .as('ranked');
+}
+
+function reportingSensors(context: ContextType, where: SQL | undefined) {
+    return context.db.query.sensor.findMany({
+        columns: publicSensorColumns,
+        orderBy: (sensor, { asc }) => asc(sensor.id),
+        where: (sensor) => {
+            const isOfSensor = eq(reading.sensor_id, sensor.id);
+            return exists(
+                context.db
+                    .select({ id: reading.id })
+                    .from(reading)
+                    .where(and(where, isOfSensor)),
+            );
+        },
+    });
 }
 
 async function resolveDeviceFilter(
@@ -416,17 +433,14 @@ export const readingRouter = createTRPCRouter({
                 );
             }
 
-            await ctx.db.transaction(async (tx) => {
-                for (const r of resolved) {
-                    const q = tx.insert(reading).values({
-                        device_id: ctx.device.id,
-                        location_id: ctx.device.location_id,
-                        sensor_id: r.sensorId,
-                        value: r.value,
-                    });
-                    await q;
-                }
-            });
+            await ctx.db.insert(reading).values(
+                resolved.map((r) => ({
+                    device_id: ctx.device.id,
+                    location_id: ctx.device.location_id,
+                    sensor_id: r.sensorId,
+                    value: r.value,
+                })),
+            );
 
             const [loc] = await ctx.db
                 .select({ name: location.name })
@@ -541,36 +555,31 @@ export const readingRouter = createTRPCRouter({
                 lte(reading.created_at, to),
             );
 
-            const reporting = await ctx.db
-                .selectDistinct({ sensor_id: reading.sensor_id })
-                .from(reading)
-                .where(baseWhere);
-            if (reporting.length === 0) {
+            const sensors = await reportingSensors(ctx, baseWhere);
+            if (sensors.length === 0) {
                 return { error: NO_READINGS };
             }
 
-            const pointsPerSensor = seriesPointsPerSensor(reporting.length);
+            const pointsPerSensor = seriesPointsPerSensor(sensors.length);
             const ranked =
                 input.granularity === 'raw'
                     ? rankedReadings(ctx, baseWhere)
                     : rankedBuckets(ctx, baseWhere, input.granularity);
-            const rows: BucketedReading[] = await ctx.db
-                .select({
-                    avg: ranked.avg,
-                    bucket: ranked.bucket,
-                    sensor_id: ranked.sensor_id,
-                })
-                .from(ranked)
-                .where(lte(ranked.newest_rank, pointsPerSensor + 1))
-                .orderBy(ranked.bucket);
-
-            const reportingIds = reporting.map((row) => row.sensor_id);
-            const [sensors, newest] = await Promise.all([
-                ctx.db.query.sensor.findMany({
-                    columns: publicSensorColumns,
-                    where: inArray(sensor.id, reportingIds),
-                }),
-                newestReadings(ctx, sourceWhere, reportingIds),
+            const [rows, newest] = await Promise.all([
+                ctx.db
+                    .select({
+                        avg: ranked.avg,
+                        bucket: ranked.bucket,
+                        sensor_id: ranked.sensor_id,
+                    })
+                    .from(ranked)
+                    .where(lte(ranked.newest_rank, pointsPerSensor + 1))
+                    .orderBy(ranked.bucket),
+                newestReadings(
+                    ctx,
+                    sourceWhere,
+                    sensors.map(({ id }) => id),
+                ),
             ]);
             const newestBySensor = new Map(
                 newest.map((row) => [row.sensor_id, row]),
