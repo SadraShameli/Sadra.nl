@@ -2,17 +2,14 @@ export {
     COPY_SPLIT_NOISE_SIGMAS,
     type CopySplitBasis,
     copySplitBasis,
-    copySplitBasisLines,
     type CopySplitCandidate,
     copySplitCandidates,
     type CopySplitFundedSizing,
-    CopySplitFundedSource,
     type CopySplitPlacement,
     type CopySplitRefusedCandidate,
     type CopySplitRefusedRow,
     type CopySplitResult,
     type CopySplitRow,
-    CopySplitRowKind,
     type CopySplitSimulatedCandidate,
     type CopySplitSimulatedRow,
     DEFAULT_COPY_SPLIT_FUNDED,
@@ -20,6 +17,8 @@ export {
     type RankedCopySplitRows,
     runCopySplit,
 } from './CopySplit';
+export { CopySplitFundedSource, CopySplitRowKind } from './CopySplitKind';
+export { copySplitBasisLines } from './CopySplitText';
 export {
     DayLedger,
     documentedDayRisk,
@@ -27,20 +26,10 @@ export {
 } from './DocumentedDayRisk';
 export {
     buildDocumentedDayPolicies,
-    cappedFundedRisk,
-    cappedRisk,
     type DocumentedDayPolicies,
-    documentedFundedRisk,
-    documentedFundedTakeProfit,
-    documentedFundedTrades,
-    documentedLiveTransferHazard,
     documentedSizedFundedRisk,
     pricedCumulativeTriggerAssumptionOf,
-    resolveDocumentedPayoutRequestSize,
-    resolveDocumentedPlan,
-    resolveDocumentedRetainedCushion,
     toSimInputs,
-    verifiedCumulativeTriggerOf,
 } from './documentedPolicySimInputs';
 export {
     type DocumentedPolicyRun,
@@ -53,6 +42,18 @@ export {
     DocumentedPolicyTimelineGap,
     documentedPolicyTimelineInputs,
 } from './documentedPolicyTimelineInputs';
+export {
+    cappedFundedRisk,
+    cappedRisk,
+    documentedFundedRisk,
+    documentedFundedTakeProfit,
+    documentedFundedTrades,
+    documentedLiveTransferHazard,
+    resolveDocumentedPayoutRequestSize,
+    resolveDocumentedPlan,
+    resolveDocumentedRetainedCushion,
+    verifiedCumulativeTriggerOf,
+} from './documentedTerms';
 export {
     type EnginePolicy,
     enginePolicySchema,

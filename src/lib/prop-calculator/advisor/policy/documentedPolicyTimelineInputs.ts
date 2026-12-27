@@ -10,17 +10,19 @@ import { findFirm } from '~/lib/prop-calculator/firms';
 
 import {
     buildDocumentedDayPolicies,
-    documentedLiveTransferHazard,
     documentedSizedFundedRisk,
-    resolveDocumentedPayoutRequestSize,
-    resolveDocumentedPlan,
-    resolveDocumentedRetainedCushion,
-    verifiedCumulativeTriggerOf,
 } from './documentedPolicySimInputs';
 import {
     type DocumentedPolicySpec,
     documentedPolicySpecSchema,
 } from './DocumentedPolicySpec';
+import {
+    documentedLiveTransferHazard,
+    resolveDocumentedPayoutRequestSize,
+    resolveDocumentedPlan,
+    resolveDocumentedRetainedCushion,
+    verifiedCumulativeTriggerOf,
+} from './documentedTerms';
 
 export enum DocumentedPolicyTimelineGap {
     CumulativePayoutTrigger = 'cumulative-payout-trigger',

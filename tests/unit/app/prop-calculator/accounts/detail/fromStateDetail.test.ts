@@ -1,10 +1,10 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { joinedPayoutPath } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerModel';
+import { overviewOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewJobs';
 import {
     type OverviewOutcome,
     OverviewOutcomeKind,
-    overviewOutcomeOf,
     overviewRequestKey,
     OverviewRequestKind,
     overviewRequestsFor,

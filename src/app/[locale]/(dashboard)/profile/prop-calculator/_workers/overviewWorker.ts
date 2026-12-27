@@ -7,9 +7,9 @@ import {
     type WorkerTaskRequest,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
 
+import { overviewOutcomeOf } from './overviewJobs';
 import {
     type OverviewOutcome,
-    overviewOutcomeOf,
     type OverviewWorkerRequest,
     overviewWorkerRequestSchema,
     type OverviewWorkerResult,

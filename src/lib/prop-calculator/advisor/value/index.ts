@@ -73,15 +73,17 @@ export {
     requestNowValue,
     type RequestNowValue,
     requireValue,
-    VALUE_CHAIN_STEP_ORDER,
     valueAfterPass,
     valueChain,
     type ValueChainResult,
     type ValueChainStep,
     valueChainStepAccount,
     type ValueChainStepFailure,
-    ValueChainStepKind,
 } from './ValueChain';
+export {
+    VALUE_CHAIN_STEP_ORDER,
+    ValueChainStepKind,
+} from './ValueChainStepKind';
 export {
     conservativeGapStandardError,
     CreditBasis,

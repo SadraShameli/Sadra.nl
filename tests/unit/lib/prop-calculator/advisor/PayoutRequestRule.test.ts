@@ -42,7 +42,7 @@ import {
     ruleCappedWithdrawable,
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
-import { fundedRetainedCushionResolution } from '~/lib/prop-calculator/advisor/PayoutRequestRule';
+import { fundedRetainedCushionResolution } from '~/lib/prop-calculator/advisor/FundedRetainedCushion';
 
 function baseFundedContext(
     plan: Plan,

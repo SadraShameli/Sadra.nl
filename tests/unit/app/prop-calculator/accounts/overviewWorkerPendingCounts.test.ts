@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { overviewOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewJobs';
 import {
     overviewAccountRequestsFor,
     OverviewOutcomeKind,
-    overviewOutcomeOf,
     overviewPlanValueRequestsFor,
     type OverviewRequest,
     overviewRequestKey,

@@ -60,6 +60,7 @@ import {
     ValueAssumptionKind,
 } from './ValueAssumption';
 import { valueAtState } from './ValueAtState';
+import { ValueChainStepKind } from './ValueChainStepKind';
 import {
     type ValueNotModeledResult,
     type ValueOutcome,
@@ -77,20 +78,6 @@ const ELIGIBILITY_SESSION_SLACK = 2;
 const ONE_DOLLAR = 1;
 
 export const REQUEST_NOW_LIVE_TRIAL_CAP = 500;
-
-export enum ValueChainStepKind {
-    EvalStart = 'eval-start',
-    FirstPayoutEligible = 'first-payout-eligible',
-    FreshFunded = 'fresh-funded',
-    PostFirstPayout = 'post-first-payout',
-}
-
-export const VALUE_CHAIN_STEP_ORDER: readonly ValueChainStepKind[] = [
-    ValueChainStepKind.EvalStart,
-    ValueChainStepKind.FreshFunded,
-    ValueChainStepKind.FirstPayoutEligible,
-    ValueChainStepKind.PostFirstPayout,
-];
 
 enum EligibilityShortfall {
     HardBreach = 'hard-breach',

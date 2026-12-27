@@ -5,10 +5,8 @@ import { describe, expect, it } from 'vitest';
 import type { OverviewAccountRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 import type { OverviewSnapshotRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 
-import {
-    CopyGroupWorkerOutcomeKind,
-    simulateGroupOutcomeOf,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/copyGroupWorkerMessages';
+import { simulateGroupOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/copyGroupJobs';
+import { CopyGroupWorkerOutcomeKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/copyGroupWorkerMessages';
 import {
     overviewPlanOptInsOf,
     overviewRequestsFor,

@@ -11,9 +11,9 @@ import {
     PositionSizeUrlParameter,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/positionSize/positionSizeUrlState';
 import { formatRiskDisplay } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/riskDisplay';
+import { advisorValueOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/advisorJobs';
 import {
     AdvisorRequestOutcomeKind,
-    advisorValueOutcomeOf,
     type AdvisorValueRequest,
     type AdvisorValueResult,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/advisorWorkerMessages';

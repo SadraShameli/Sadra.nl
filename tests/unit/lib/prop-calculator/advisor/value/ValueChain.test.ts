@@ -35,10 +35,12 @@ import {
     fundedTrackerAfterMilestonePayout,
     postFirstPayoutAccount,
     requestNowValue,
-    VALUE_CHAIN_STEP_ORDER,
     valueChain,
-    ValueChainStepKind,
 } from '~/lib/prop-calculator/advisor/value/ValueChain';
+import {
+    VALUE_CHAIN_STEP_ORDER,
+    ValueChainStepKind,
+} from '~/lib/prop-calculator/advisor/value/ValueChainStepKind';
 import { isValueResult } from '~/lib/prop-calculator/advisor/value/ValueEstimate';
 import {
     dollars,

@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import { overviewOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewJobs';
 import {
     OverviewOutcomeKind,
-    overviewOutcomeOf,
     type OverviewRequest,
     overviewRequestKey,
     OverviewRequestKind,

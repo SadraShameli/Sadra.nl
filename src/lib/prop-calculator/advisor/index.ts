@@ -264,6 +264,7 @@ export {
     type FundedFromStateSweepResult,
     runFundedFromStateSweep,
 } from './FundedFromStateSweep';
+export { fundedRetainedCushionResolution } from './FundedRetainedCushion';
 export {
     FUNDED_SWEEP_DEFAULT_SEED,
     FUNDED_SWEEP_DEFAULT_SIMS,
@@ -374,7 +375,6 @@ export {
     fundedLiveTriggerFieldsOf,
     type FundedPayoutRuleContext,
     fundedPayoutRuleContextOf,
-    fundedRetainedCushionResolution,
     grossStateOf,
     highestPayoutNow,
     type LivePayoutRuleContext,
