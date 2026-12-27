@@ -114,7 +114,7 @@ const CommandList = React.forwardRef<
     return (
         <CommandPrimitive.List
             className={cn(
-                'max-h-75 overflow-x-hidden overflow-y-auto',
+                'max-h-75 overflow-x-hidden overflow-y-auto overscroll-contain',
                 hasMoreBelow && MORE_BELOW_CLASS,
                 className,
             )}
