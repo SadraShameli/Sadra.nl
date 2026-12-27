@@ -57,7 +57,7 @@ The hosted site runs this executable: the [Dockerfile](Dockerfile) builds it for
 | `bun run build` / `bun run start`            | Build and serve the production application.                                                           |
 | `bun run db:generate` / `bun run db:migrate` | Generate and apply Drizzle migrations.                                                                |
 | `bun run db:push`                            | Apply the schema to the local database, without a migration.                                          |
-| `bun run db:seed`                            | Run the seed command.                                                                                 |
+| `bun run db:seed`                            | Run seeds: by name or group (`iot`), from a list, or `--all`. Elsewhere only with `--remote`.         |
 | `bun lint` / `bun fmt --check`               | Check code and formatting with Bun using [bunfig.toml](bunfig.toml).                                  |
 | `bun run fix`                                | Apply lint fixes and format the project. Stylelint checks CSS and SCSS rules.                         |
 | `bun run check`                              | Run Bun type checks, lint and formatting checks, Stylelint, Knip and route tests.                     |

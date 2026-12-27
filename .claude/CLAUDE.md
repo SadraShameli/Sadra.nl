@@ -22,7 +22,9 @@ line.
   shape. Utilities, hooks, and route files use camelCase (`useCalculator.ts`,
   `rng.ts`, `stats.ts`). Exception: everything in `src/components/ui/` uses
   shadcn's kebab-case names (`button.tsx`, `alert-dialog.tsx`) so the shadcn
-  CLI can detect, diff and update them.
+  CLI can detect, diff and update them, and `src/cli/base/` with its tests is
+  the same letter for letter in every project of the owner: never change it
+  here alone.
 - **shadcn first.** Check `bunx --bun shadcn@latest search` before writing UI;
   add components with the CLI. The current registry imports `cn` from the
   `cn` package and `Slot` from `radix-ui`; rewrite those to
@@ -106,7 +108,9 @@ line.
   another user's data.
 - **Deletes and updates always carry a `where` clause** for `db`/`ctx.db`.
 - **New accounting rules/booking logic are DB-editable seed data**, added to
-  `src/server/db/seeds/accounting/rules.ts` and applied via `bun run db:seed`
+  `src/server/db/seeds/accounting/rules.ts` and applied via
+  `bun run db:seed accounting:rules`, with `--remote` when the database is not
+  on this computer
   — never a one-off raw SQL/DB script.
 - **Schema changes go through `drizzle-kit`**: `bun run db:generate` then
   `bun run db:migrate` / `db:push`, never a hand-edited migration or a direct
