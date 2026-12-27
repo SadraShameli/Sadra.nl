@@ -40,6 +40,7 @@ import type {
 
 import { clampNumber, clampStateToPlan } from './clamp';
 import { ALL_PAGE_STATE_BLOBS, LAB_URL_PARAMETER } from './pageQuery';
+import { dropScenarioClaims } from './scenarioClaim';
 import { PageStateBlob } from './toolCatalog';
 import { LabLinkStatus, LinkParameter, SizingMode } from './types';
 
@@ -707,6 +708,8 @@ export function loadScenarios(): SavedScenarioRecord[] {
 export function persistScenarios(scenarios: SavedScenarioRecord[]): void {
     if (typeof window === 'undefined') return;
     try {
+        if (scenarios.length === 0 || loadScenarios().length === 0)
+            dropScenarioClaims();
         window.localStorage.setItem(SCENARIOS_KEY, JSON.stringify(scenarios));
     } catch {
         return;

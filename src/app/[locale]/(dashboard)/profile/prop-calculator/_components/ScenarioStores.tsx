@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Bookmark, RotateCcw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import {
+    useCallback,
     useEffect,
     useEffectEvent,
     useId,
@@ -92,6 +93,7 @@ interface ScenarioPanelProperties<TRecord extends SavedScenarioRecord> {
     clearAllConfirmation: string;
     heading: string;
     loadError: null | string;
+    note: null | string;
     onClearAll: () => void;
     onDelete: (record: TRecord) => void;
     onLoad: (record: TRecord) => void;
@@ -142,6 +144,12 @@ function AccountScenarios({
         () => false,
     );
     const serverRows = listQuery.data;
+    const hasOthersScenarios = useReadOnShow(
+        useCallback(
+            () => loadScenarios().length > 0 && areScenariosOfAnother(userId),
+            [userId],
+        ),
+    );
 
     const reportImport = useEffectEvent((outcome: ScenarioImportOutcome) => {
         const notice = scenarioImportNotice(toolsText, outcome);
@@ -175,7 +183,7 @@ function AccountScenarios({
                     server,
                     userId,
                 });
-                if (wasImported) return;
+                if (wasImported && !hasNewsAfterFirstImport(outcome)) return;
                 reportImport(outcome);
                 await queryClient.invalidateQueries(
                     api.propAccounts.scenario.list.pathFilter(),
@@ -270,6 +278,7 @@ function AccountScenarios({
                       )
                     : null
             }
+            note={hasOthersScenarios ? t('savedScenarios.ofAnother') : null}
             onClearAll={() => void handleClearAll(records ?? [])}
             onDelete={(record) => void handleDelete(record)}
             onLoad={onLoad}
@@ -306,6 +315,14 @@ function ClearAllButton({
         >
             {button}
         </ConfirmDialog>
+    );
+}
+
+function hasNewsAfterFirstImport(outcome: ScenarioImportOutcome): boolean {
+    return (
+        outcome.status === ScenarioImportStatus.Failed ||
+        (outcome.status === ScenarioImportStatus.Imported &&
+            outcome.imported > 0)
     );
 }
 
@@ -373,6 +390,7 @@ function LocalScenarios({ onLoad, query, tool }: ScenarioStoreProperties) {
             clearAllConfirmation={t('clearLocalWarning')}
             heading={t('localHeading')}
             loadError={null}
+            note={null}
             onClearAll={handleClearAll}
             onDelete={handleDelete}
             onLoad={onLoad}
@@ -388,6 +406,7 @@ function ScenarioPanel<TRecord extends SavedScenarioRecord>({
     clearAllConfirmation,
     heading,
     loadError,
+    note,
     onClearAll,
     onDelete,
     onLoad,
@@ -442,6 +461,9 @@ function ScenarioPanel<TRecord extends SavedScenarioRecord>({
 
             <div className="flex flex-col gap-2 border-t border-line pt-3">
                 <PanelSubheading>{heading}</PanelSubheading>
+                {note !== null && (
+                    <p className="m-0 text-sm text-ink-muted">{note}</p>
+                )}
                 {loadError === null ? null : (
                     <Alert variant="destructive">
                         <AlertDescription>{loadError}</AlertDescription>

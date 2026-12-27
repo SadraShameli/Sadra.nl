@@ -18,10 +18,11 @@ import {
 import type { ToolsText } from './ToolsText';
 import type { SavedScenarioRecord } from './urlState';
 
+import { SCENARIO_CLAIM_PREFIX } from './scenarioClaim';
+
 export { errorMessage } from '~/lib/errorMessage';
 
 export enum ScenarioImportStatus {
-    AlreadyImported = 'already-imported',
     Anonymous = 'anonymous',
     Failed = 'failed',
     Imported = 'imported',
@@ -67,7 +68,6 @@ export type ScenarioImportOutcome =
           skipped: ScenarioImportSkip[];
           status: ScenarioImportStatus.Imported;
       }
-    | { status: ScenarioImportStatus.AlreadyImported }
     | { status: ScenarioImportStatus.Anonymous }
     | { status: ScenarioImportStatus.TakenByAnother };
 
@@ -146,8 +146,6 @@ export class ScenarioImportRuns {
     }
 }
 
-const IMPORT_FLAG_KEY_PREFIX = 'propCalc.scenarios.imported.v1:';
-
 enum ImportFlag {
     Claimed = '0',
     Done = '1',
@@ -176,7 +174,7 @@ export function areScenariosOfAnother(
 ): boolean {
     return Object.keys(storage ?? {}).some(
         (key) =>
-            key.startsWith(IMPORT_FLAG_KEY_PREFIX) &&
+            key.startsWith(SCENARIO_CLAIM_PREFIX) &&
             key !== importFlagKey(userId),
     );
 }
@@ -203,10 +201,6 @@ export async function importLocalScenarios(
     if (areScenariosOfAnother(userId, storage)) {
         return { status: ScenarioImportStatus.TakenByAnother };
     }
-    if (isScenarioImportDone(userId, storage)) {
-        forgetCopied(copiedScenarios(local, server));
-        return { status: ScenarioImportStatus.AlreadyImported };
-    }
     if (local.length > 0) writeFlag(userId, ImportFlag.Claimed, storage);
     const { imports, skipped } = planScenarioImport(local, server);
     let batch: ScenarioImportBatch;
@@ -224,6 +218,7 @@ export async function importLocalScenarios(
             status: ScenarioImportStatus.Failed,
         };
     }
+    if (local.length > 0) markScenarioImportDone(userId, storage);
     const imported = new Set(batch.imported);
     forgetCopied(
         copiedScenarios(local, [
@@ -231,7 +226,6 @@ export async function importLocalScenarios(
             ...imports.filter(({ name }) => imported.has(name)),
         ]),
     );
-    if (local.length > 0) markScenarioImportDone(userId, storage);
     return {
         imported: batch.imported.length,
         skipped: [...skipped, ...batch.skipped],
@@ -286,7 +280,6 @@ export function scenarioImportNotice(
     outcome: ScenarioImportOutcome,
 ): null | string {
     switch (outcome.status) {
-        case ScenarioImportStatus.AlreadyImported:
         case ScenarioImportStatus.Anonymous:
         case ScenarioImportStatus.TakenByAnother: {
             return null;
@@ -448,7 +441,7 @@ async function importFitting(
 }
 
 function importFlagKey(userId: string): string {
-    return `${IMPORT_FLAG_KEY_PREFIX}${userId}`;
+    return `${SCENARIO_CLAIM_PREFIX}${userId}`;
 }
 
 function importSkipReason(

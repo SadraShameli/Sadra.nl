@@ -2,6 +2,8 @@
 
 import { useEffect, useEffectEvent, useSyncExternalStore } from 'react';
 
+import { isPageCovered } from '~/lib/auth/pageCover';
+
 import { loadCommandPalette, prepareDialog } from './dashboardDialogs';
 
 const APPLE_AGENT = /Mac|iPhone|iPad/u;
@@ -24,6 +26,7 @@ export function usePaletteShortcut(togglePalette: () => void): void {
     const toggle = useEffectEvent(togglePalette);
     useEffect(() => {
         const onKeyDown = (event: KeyboardEvent) => {
+            if (isPageCovered()) return;
             if (MODIFIER_KEYS.has(event.key)) {
                 prepareDialog(loadCommandPalette);
                 return;

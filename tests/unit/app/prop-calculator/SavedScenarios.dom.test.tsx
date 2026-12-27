@@ -435,6 +435,21 @@ describe('SavedScenarios session stores', () => {
                 window.localStorage.getItem('propCalc.scenarios.v1'),
             ).not.toContain('Apex');
         });
+        expect(Object.keys(window.localStorage)).toEqual([
+            'propCalc.scenarios.v1',
+        ]);
+    });
+
+    it('drops an old claim when a visitor fills an empty browser', async () => {
+        window.localStorage.setItem(
+            'propCalc.scenarios.imported.v1:user-2',
+            '1',
+        );
+        await openPanel();
+        await saveNamed('Mine');
+        expect(Object.keys(window.localStorage)).toEqual([
+            'propCalc.scenarios.v1',
+        ]);
     });
 
     it('leaves scenarios alone that another account took over', async () => {
@@ -453,6 +468,9 @@ describe('SavedScenarios session stores', () => {
         await openPanel();
         await flush();
         expect(sectionHeadings()).toEqual([ACCOUNT_HEADING]);
+        expect(panelText()).toContain(
+            'Other scenarios in this browser belong to another account.',
+        );
         expect(scenarioApi.importMany).not.toHaveBeenCalled();
         expect(window.localStorage.getItem('propCalc.scenarios.v1')).toBe(
             stored,

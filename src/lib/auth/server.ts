@@ -1,5 +1,4 @@
 import { betterAuth } from 'better-auth';
-import { nextCookies } from 'better-auth/next-js';
 import { admin, magicLink } from 'better-auth/plugins';
 import { eq } from 'drizzle-orm';
 import { headers } from 'next/headers';
@@ -14,6 +13,7 @@ import {
     authAccountOptions,
 } from '~/lib/auth/accountOptions';
 import { authAuditHooks } from '~/lib/auth/AuditTrail';
+import { authCookies } from '~/lib/auth/authCookies';
 import { authLogger } from '~/lib/auth/authLogger';
 import { authBackgroundTasks } from '~/lib/auth/backgroundTasks';
 import { authBaseUrl } from '~/lib/auth/baseUrl';
@@ -149,7 +149,7 @@ export const auth = betterAuth({
         linkErrorRedirect(),
         admin(adminPluginOptions),
         sessionRateLimit(isWithinRateLimit),
-        nextCookies(),
+        authCookies(),
     ],
     rateLimit: authRateLimitOptions(environment.NODE_ENV === 'production'),
     secret: environment.AUTH_SECRET,

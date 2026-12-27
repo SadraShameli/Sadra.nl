@@ -354,11 +354,18 @@ describe('importLocalScenarios', () => {
         const again = await importLocalScenarios({
             importMany,
             local: records,
-            server: [],
+            server: [
+                stored('Apex', 'firm=apex'),
+                stored('Topstep', 'firm=topstep'),
+            ],
             storage,
             userId: 'user-1',
         });
-        expect(again).toEqual({ status: ScenarioImportStatus.AlreadyImported });
+        expect(again).toEqual({
+            imported: 0,
+            skipped: [],
+            status: ScenarioImportStatus.Imported,
+        });
         expect(importMany).toHaveBeenCalledTimes(1);
     });
 
@@ -402,19 +409,24 @@ describe('importLocalScenarios', () => {
         expect(forgetCopied).not.toHaveBeenCalled();
     });
 
-    it('forgets what an earlier version copied and left in the browser', async () => {
+    it('takes over what the same person saved later without a login', async () => {
         const forgetCopied = vi.fn();
+        const importMany = importAll();
         const storage = new MemoryStorage();
         markScenarioImportDone('user-1', storage);
-        await importLocalScenarios({
+        const outcome = await importLocalScenarios({
             forgetCopied,
-            importMany: importAll(),
+            importMany,
             local: records,
             server: [stored('Apex', 'firm=apex')],
             storage,
             userId: 'user-1',
         });
-        expect(forgetCopied.mock.calls).toEqual([[[records[0]]]]);
+        expect(outcome).toMatchObject({ imported: 1 });
+        expect(importMany.mock.calls).toEqual([
+            [[{ name: 'Topstep', query: 'firm=topstep' }]],
+        ]);
+        expect(forgetCopied.mock.calls).toEqual([[records]]);
     });
 
     it('never hands a browser that one account took over to another', async () => {
@@ -791,7 +803,7 @@ describe('scenarioImportNotice', () => {
         ).toBeNull();
         expect(
             scenarioImportNotice(TOOLS_TEXT, {
-                status: ScenarioImportStatus.AlreadyImported,
+                status: ScenarioImportStatus.TakenByAnother,
             }),
         ).toBeNull();
         expect(

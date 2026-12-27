@@ -10,6 +10,7 @@ import { DashboardNavigation } from '~/app/[locale]/(dashboard)/_components/Dash
 import { DashboardTopbar } from '~/app/[locale]/(dashboard)/_components/DashboardTopbar';
 import { publishCrumb } from '~/app/[locale]/(dashboard)/_components/pageCrumbStore';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
+import { coverPage, uncoverPage } from '~/lib/auth/pageCover';
 import { ROLE } from '~/lib/auth/roles';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
@@ -240,6 +241,19 @@ describe('the dashboard navigation', () => {
             await act(() => Promise.resolve());
             expect(document.querySelector('[cmdk-input]')).toBeNull();
         });
+    });
+
+    it('does not open the search on a covered page', async () => {
+        await render(Locale.English);
+        coverPage();
+        const event = new KeyboardEvent('keydown', {
+            cancelable: true,
+            ctrlKey: true,
+            key: 'k',
+        });
+        window.dispatchEvent(event);
+        uncoverPage();
+        expect(event.defaultPrevented).toBe(false);
     });
 
     it('names the keys of the computer in use', async () => {

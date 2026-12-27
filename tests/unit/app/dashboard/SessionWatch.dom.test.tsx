@@ -86,6 +86,7 @@ function textField(): HTMLTextAreaElement {
 describe('a dashboard page whose login ended', () => {
     let root: Root;
     const reload = vi.fn();
+    const replace = vi.fn();
 
     async function comeBackAs(
         answer: object,
@@ -125,7 +126,9 @@ describe('a dashboard page whose login ended', () => {
     beforeEach(() => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         vi.spyOn(window.location, 'reload').mockImplementation(reload);
+        vi.spyOn(window.location, 'replace').mockImplementation(replace);
         reload.mockReset();
+        replace.mockReset();
         const container = document.createElement('div');
         document.body.append(container);
         root = createRoot(container);
@@ -207,7 +210,9 @@ describe('a dashboard page whose login ended', () => {
         await draw(true);
         await comeBackAs(NOBODY);
         await comeBackAs(GRACE);
-        expect(reload).toHaveBeenCalledOnce();
+        expect(replace).toHaveBeenCalledExactlyOnceWith(
+            window.location.pathname,
+        );
         expect(isCovered()).toBe(true);
     });
 

@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { pageOwner } from '~/lib/auth/pageOwner';
+import { tellRefusedLogin } from '~/lib/auth/refusedLogin';
 import { useSessionCheck } from '~/lib/auth/useSessionCheck';
 
 const { getSession } = vi.hoisted(() => ({ getSession: vi.fn() }));
@@ -47,13 +48,17 @@ const isCovered = () => document.body.style.visibility === 'hidden';
 describe('the session check of a private page', () => {
     let root: Root;
     const reload = vi.fn();
+    const replace = vi.fn();
 
     beforeEach(async () => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         vi.useFakeTimers();
         vi.spyOn(window.location, 'reload').mockImplementation(reload);
+        vi.spyOn(window.location, 'replace').mockImplementation(replace);
+        window.history.replaceState(null, '', '/profile?firm=apex#top');
         getSession.mockReset();
         reload.mockReset();
+        replace.mockReset();
         await import('~/lib/auth/client');
         root = createRoot(document.createElement('div'));
         act(() => root.render(<PrivatePage />));
@@ -63,6 +68,7 @@ describe('the session check of a private page', () => {
         act(() => root.unmount());
         window.dispatchEvent(new Event('beforeunload'));
         document.body.removeAttribute('style');
+        window.history.replaceState(null, '', '/');
         localStorage.clear();
         sessionStorage.clear();
         vi.useRealTimers();
@@ -214,17 +220,17 @@ describe('the session check of a private page', () => {
     });
 
     it.each([
-        ['somebody else', 'user-2', SOMEBODY_ELSE],
-        ['nobody', '', ENDED],
+        ['somebody else', 'user-2', SOMEBODY_ELSE, replace],
+        ['nobody', '', ENDED, reload],
     ])(
         'covers at once on return when another tab last saw %s',
-        async (_name, person, answer) => {
+        async (_name, person, answer, leave) => {
             localStorage.setItem(LAST_PERSON_KEY, person);
             answerAfter(answer, SLOW_MS);
             document.dispatchEvent(new Event('visibilitychange'));
             expect(isCovered()).toBe(true);
             await pass(2 * SLOW_MS);
-            expect(reload).toHaveBeenCalledOnce();
+            expect(leave).toHaveBeenCalledOnce();
             expect(isCovered()).toBe(true);
         },
     );
@@ -247,7 +253,7 @@ describe('the session check of a private page', () => {
         );
         expect(isCovered()).toBe(true);
         await pass(2 * SLOW_MS);
-        expect(reload).toHaveBeenCalledOnce();
+        expect(replace).toHaveBeenCalledExactlyOnceWith('/profile');
     });
 
     it('covers contents of somebody else before asking anything', () => {
@@ -269,14 +275,14 @@ describe('the session check of a private page', () => {
             ),
         );
         expect(isCovered()).toBe(true);
-        expect(reload).toHaveBeenCalledOnce();
+        expect(replace).toHaveBeenCalledExactlyOnceWith('/profile');
         expect(getSession).not.toHaveBeenCalled();
     });
 
     it('keeps to the person the page was first drawn for', () => {
         act(() => root.render(<PrivatePage userId="user-2" />));
         expect(isCovered()).toBe(true);
-        expect(reload).toHaveBeenCalledOnce();
+        expect(replace).toHaveBeenCalledExactlyOnceWith('/profile');
         expect(pageOwner()).toBe('user-1');
     });
 
@@ -286,5 +292,71 @@ describe('the session check of a private page', () => {
         window.dispatchEvent(new Event('focus'));
         await pass(20);
         expect(sessionStorage.getItem(LAST_TOOL_QUERY_KEY)).toBeNull();
+    });
+
+    describe('while another tab last saw somebody else', () => {
+        beforeEach(() => localStorage.setItem(LAST_PERSON_KEY, 'user-2'));
+
+        it.each([
+            ['fails', () => Promise.resolve(UNREACHABLE)],
+            ['never comes', () => new Promise(vi.fn())],
+        ])('stays covered if the answer %s, and asks anew', async (_, ask) => {
+            getSession.mockImplementation(ask);
+            window.dispatchEvent(new Event('focus'));
+            await pass(5500);
+            expect(isCovered()).toBe(true);
+            answerAfter(OWN, 10);
+            await pass(5500);
+            expect(isCovered()).toBe(false);
+            expect(reload).not.toHaveBeenCalled();
+            expect(replace).not.toHaveBeenCalled();
+        });
+
+        it('asks at once when the connection is back', async () => {
+            getSession.mockResolvedValue(UNREACHABLE);
+            window.dispatchEvent(new Event('focus'));
+            await pass(100);
+            expect(isCovered()).toBe(true);
+            answerAfter(OWN, 10);
+            window.dispatchEvent(new Event('online'));
+            await pass(100);
+            expect(isCovered()).toBe(false);
+        });
+
+        it('covers a page again that a refusal found uncovered', async () => {
+            getSession.mockResolvedValue(UNREACHABLE);
+            tellRefusedLogin();
+            await pass(100);
+            expect(isCovered()).toBe(true);
+        });
+    });
+
+    it('checks once more after a refusal during a check', async () => {
+        answerAfter(OWN, SLOW_MS);
+        window.dispatchEvent(new Event('focus'));
+        tellRefusedLogin();
+        await pass(SLOW_MS - 10);
+        expect(getSession).toHaveBeenCalledOnce();
+        answerAfter(ENDED, SLOW_MS);
+        await pass(3 * SLOW_MS);
+        expect(getSession).toHaveBeenCalledTimes(2);
+        expect(reload).toHaveBeenCalledOnce();
+    });
+
+    it('asks a visitor who stayed again once the person changes', async () => {
+        act(() => root.render(<PublicPage key="visitor" userId={null} />));
+        const returnAs = async (answer: object) => {
+            answerAfter(answer, 10);
+            document.dispatchEvent(new Event('visibilitychange'));
+            await pass(100);
+        };
+        await returnAs(OWN);
+        await returnAs(OWN);
+        expect(reload).toHaveBeenCalledOnce();
+        await returnAs(SOMEBODY_ELSE);
+        expect(reload).toHaveBeenCalledTimes(2);
+        await returnAs(ENDED);
+        await returnAs(SOMEBODY_ELSE);
+        expect(reload).toHaveBeenCalledTimes(3);
     });
 });

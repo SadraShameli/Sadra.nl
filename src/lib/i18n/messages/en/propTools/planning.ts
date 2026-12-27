@@ -171,6 +171,8 @@ export const propToolsPlanningMessages = {
         localHeading: 'Saved',
         name: 'Name',
         nameTaken: 'Another tool already uses this name. Choose another one.',
+        ofAnother:
+            'Other scenarios in this browser belong to another account. You see them when you are logged out.',
         refreshFailed: 'Could not refresh saved scenarios: {error}',
         replace: 'Replace with the current inputs',
         replaceConfirm: 'Replace',
