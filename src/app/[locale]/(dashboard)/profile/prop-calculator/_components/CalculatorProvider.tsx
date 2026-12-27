@@ -11,6 +11,11 @@ import {
     useState,
 } from 'react';
 
+import type {
+    BankrollParameters,
+    SizingObjective,
+} from '~/lib/prop-calculator/advisor';
+
 import {
     ALL_FIRMS,
     type PlanOptIns,
@@ -99,6 +104,11 @@ export interface ObjectiveChoice {
     queryFailure: null | ObjectiveQueryFailure;
 }
 
+interface AutomaticChoice {
+    basis: AutomaticObjectiveBasis;
+    objective: SizingObjective;
+}
+
 interface CalculatorContextValues {
     actions: CalculatorProviderActions;
     availableBankroll: AvailableBankroll;
@@ -165,8 +175,6 @@ export function CalculatorProvider({ children }: CalculatorProviderProperties) {
     const { objective } = calculator.state;
     const initialObjective = useRef(objective);
     const hasChosenObjectiveReference = useRef(false);
-    const [automaticBasis, setAutomaticBasis] =
-        useState<AutomaticObjectiveBasis | null>(null);
     const {
         hasSession,
         isQueryError: isRulebookError,
@@ -188,26 +196,18 @@ export function CalculatorProvider({ children }: CalculatorProviderProperties) {
         }),
         [availableCents, hasSession, isSummaryPending],
     );
-    useEffect(() => {
-        if (!hasSession || availableCents === undefined || rulebook === null) {
-            rememberAutomaticObjective(null);
-            setAutomaticBasis(null);
-            return;
-        }
-        const automatic = signedInAutomaticObjective({
-            availableCents,
-            bankroll: rulebook.bankroll,
-        });
-        rememberAutomaticObjective(automatic);
-        setAutomaticBasis(
-            automatic === null
+    const automatic = useMemo(
+        () =>
+            !hasSession || availableCents === undefined || rulebook === null
                 ? null
-                : {
-                      availableCents,
-                      switchCents: rulebook.bankroll.objectiveSwitchCents,
-                  },
-        );
-    }, [availableCents, hasSession, rememberAutomaticObjective, rulebook]);
+                : automaticChoiceOf(availableCents, rulebook.bankroll),
+        [availableCents, hasSession, rulebook],
+    );
+    const automaticObjective = automatic?.objective ?? null;
+    const automaticBasis = automatic?.basis ?? null;
+    useEffect(() => {
+        rememberAutomaticObjective(automaticObjective);
+    }, [automaticObjective, rememberAutomaticObjective]);
     useEffect(() => {
         if (
             !hasSession ||
@@ -364,6 +364,22 @@ export function useLabSlots(): CalculatorLabSlots {
 
 export function useObjectiveChoice(): ObjectiveChoice {
     return useContext(ObjectiveChoiceContext);
+}
+
+function automaticChoiceOf(
+    availableCents: number,
+    bankroll: BankrollParameters,
+): AutomaticChoice | null {
+    const objective = signedInAutomaticObjective({ availableCents, bankroll });
+    return objective === null
+        ? null
+        : {
+              basis: {
+                  availableCents,
+                  switchCents: bankroll.objectiveSwitchCents,
+              },
+              objective,
+          };
 }
 
 function CalculatorContexts({
