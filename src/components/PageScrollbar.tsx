@@ -1,6 +1,5 @@
 'use client';
 
-import { useMotionValueEvent, useScroll } from 'framer-motion';
 import {
     type PointerEvent as ReactPointerEvent,
     useCallback,
@@ -19,15 +18,12 @@ export function PageScrollbar() {
     const thumb = useRef<HTMLDivElement>(null);
     const track = useRef<null | ScrollbarTrack>(null);
     const grip = useRef<null | number>(null);
-    const { scrollY } = useScroll();
 
     const place = useCallback(() => {
         if (thumb.current === null || track.current === null) return;
         const offset = track.current.offsetAt(window.scrollY);
         thumb.current.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
     }, []);
-
-    useMotionValueEvent(scrollY, 'change', place);
 
     useEffect(() => {
         const [rail, handle] = [bar.current, thumb.current];
@@ -47,7 +43,11 @@ export function PageScrollbar() {
         const size = new ResizeObserver(measure);
         size.observe(document.documentElement);
         size.observe(rail);
-        return () => size.disconnect();
+        window.addEventListener('scroll', place, { passive: true });
+        return () => {
+            size.disconnect();
+            window.removeEventListener('scroll', place);
+        };
     }, [place]);
 
     const scrollToPointer = (clientY: number) => {
