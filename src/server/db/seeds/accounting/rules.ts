@@ -347,7 +347,8 @@ async function seedCredential({
         );
         const newRules = RULES.filter((rule) => !known.has(ruleKey(rule)));
         const isGivenUnknown =
-            credential.seededKeys === null && storedRules.length > 0;
+            credential.seededKeys === null &&
+            (storedRules.length > 0 || storedAccounts.length > 0);
 
         if (!isGivenUnknown && newAccounts.length > 0) {
             await transaction

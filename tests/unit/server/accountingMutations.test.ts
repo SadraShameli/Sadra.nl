@@ -14,6 +14,9 @@ import {
 import {
     assertUserScopedWhere,
     createFakeDatabase,
+    type FakeRow,
+    insertedColumnValues,
+    readTable,
     writeTable,
 } from './fakeDatabase';
 
@@ -60,6 +63,8 @@ const LEDGER: FakeMutation[] = Array.from(
     }),
 );
 
+const RULE_TABLE = 'sadranl_accounting_importer_rule';
+
 const CREDENTIAL_ROW = {
     ciphertext: 'sealed',
     created_at: new Date('2026-01-01T00:00:00Z'),
@@ -72,10 +77,12 @@ const CREDENTIAL_ROW = {
     user_id: ROOT_ID,
 };
 
-function callerWithCredential() {
-    const { database, queries } = createFakeDatabase((query) =>
-        query.text.startsWith('select') ? [CREDENTIAL_ROW] : [],
-    );
+function callerWithCredential(rules: readonly FakeRow[] = []) {
+    const { database, queries } = createFakeDatabase((query) => {
+        if (writeTable(query) === RULE_TABLE) return [{ id: RULE_ID }];
+        if (readTable(query) === RULE_TABLE) return [...rules];
+        return query.text.startsWith('select') ? [CREDENTIAL_ROW] : [];
+    });
     current.database = database;
     const caller = createCallerFactory(
         createTRPCRouter({ accounting: accountingRouter }),
@@ -262,4 +269,22 @@ it('saves the order of the rules with one statement for the caller only', async 
     expect(update.text).toMatch(/ where .*"credential_id" = \$\d+/u);
     expect(update.params.slice(0, 4)).toEqual([RULE_ID, 1, OTHER_RULE_ID, 0]);
     expect(update.params.slice(-2)).toEqual([CREDENTIAL_ID, ROOT_ID]);
+});
+
+it('puts a new rule behind the last one, also after some were deleted', async () => {
+    const { caller, queries } = callerWithCredential([
+        { sort_order: 4 },
+        { sort_order: 29 },
+    ]);
+    await caller.accounting.rules.create({
+        credentialId: CREDENTIAL_ID,
+        direction: 'OUT',
+        display: 'Shop',
+        ledger: { id: '1', label: 'Costs' },
+        match: 'shop',
+        taxCode: 'GEEN',
+    });
+    const insert = queries.find((query) => writeTable(query) === RULE_TABLE);
+    if (!insert) throw new Error('no insert issued');
+    expect(insertedColumnValues(insert, 'sort_order')).toEqual([30]);
 });

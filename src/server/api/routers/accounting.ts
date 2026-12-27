@@ -43,6 +43,7 @@ import {
     type ProviderSession,
 } from '~/lib/accounting/providers/provider';
 import { loadRuleSet } from '~/lib/accounting/rules/load';
+import { RULE_ORDER } from '~/lib/accounting/rules/order';
 import { bookingLocks } from '~/lib/accounting/runs/edit-policy';
 import { failureOf } from '~/lib/accounting/runs/failureOf';
 import { isUnconfirmedRun } from '~/lib/accounting/runs/outcomes';
@@ -912,7 +913,7 @@ export const accountingRouter = createTRPCRouter({
             .mutation(async ({ ctx, input }) => {
                 await loadCredentialOrThrow(input.credentialId, ctx.userId);
                 const existing = await ctx.db
-                    .select({ id: accountingRule.id })
+                    .select({ sortOrder: accountingRule.sortOrder })
                     .from(accountingRule)
                     .where(
                         and(
@@ -920,6 +921,10 @@ export const accountingRouter = createTRPCRouter({
                             eq(accountingRule.userId, ctx.userId),
                         ),
                     );
+                const lastPlace = Math.max(
+                    -1,
+                    ...existing.map(({ sortOrder }) => sortOrder),
+                );
                 const [row] = await ctx.db
                     .insert(accountingRule)
                     .values({
@@ -935,7 +940,7 @@ export const accountingRouter = createTRPCRouter({
                         matchType: input.matchType ?? 'contains',
                         maxAmount: input.maxAmount,
                         minAmount: input.minAmount,
-                        sortOrder: existing.length,
+                        sortOrder: lastPlace + 1,
                         userId: ctx.userId,
                         vatCode: input.taxCode,
                     })
@@ -973,7 +978,7 @@ export const accountingRouter = createTRPCRouter({
                             eq(accountingRule.userId, ctx.userId),
                         ),
                     )
-                    .orderBy(asc(accountingRule.sortOrder));
+                    .orderBy(...RULE_ORDER);
                 return rows.map((r) => ({
                     currency: r.currency,
                     dateFrom: r.dateFrom,

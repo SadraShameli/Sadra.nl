@@ -182,6 +182,25 @@ describe('the seed of the booking rules', () => {
         expect(told()).not.toContain('bank account EUR');
     });
 
+    it('knows a credential from before by its bank accounts when every rule was deleted', async () => {
+        const queries = await seeded({
+            accounts: [{ currency: 'EUR' }],
+            keys: null,
+        });
+
+        expect(insertsInto(queries, RULES)).toEqual([]);
+        expect(insertsInto(queries, BANK_ACCOUNTS)).toEqual([]);
+        expect(told()).toContain('rule OUT "amazon"');
+    });
+
+    it('holds the credential, so that two runs wait for each other', async () => {
+        const queries = await seeded({ keys: [] });
+
+        expect(
+            queries.find((query) => query.text.includes('"seeded_keys"'))?.text,
+        ).toMatch(/ for update$/u);
+    });
+
     it('puts a rule that is new in the code behind the rules of the owner', async () => {
         const keys = (await allKeys()).filter((key) => key !== AMAZON);
         const queries = await seeded({ keys, rules: [OWN_RULE] });
