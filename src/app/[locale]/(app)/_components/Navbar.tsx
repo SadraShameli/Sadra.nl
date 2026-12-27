@@ -95,10 +95,10 @@ function NavbarView({
     const barReference = useRef<HTMLDivElement>(null);
     const toggleReference = useRef<HTMLButtonElement>(null);
     const phoneMenuId = useId();
-    const { loadPart: loadPanel, Part: Panel } =
-        useLoadedOnIntent(loadDesktopPanel);
-    const { loadPart: loadPhoneMenu, Part: PhoneMenu } =
-        useLoadedOnIntent(loadPhonePanel);
+    const desktop = useLoadedOnIntent(loadDesktopPanel);
+    const phone = useLoadedOnIntent(loadPhonePanel);
+    const [Panel, PhoneMenu] = [desktop.Part, phone.Part];
+    const isPhoneMenuShown = isMobileMenuOpen && PhoneMenu !== null;
     const itemReferences = useRef(new Map<NavbarHighlight, HTMLElement>());
     const highlight = navbarHighlight(pathname, activeItem);
     useSlidingIndicator(indicatorReference, itemReferences, highlight);
@@ -115,7 +115,8 @@ function NavbarView({
                 className="h-[calc(var(--bar-height)+2px)] w-full max-w-capsule [--bar-height:3.75rem]"
                 delayDuration={80}
                 onValueChange={(next) => {
-                    if (next !== CLOSED_MENU) loadPanel();
+                    if (next !== CLOSED_MENU)
+                        desktop.needPart(() => setOpenMenu(CLOSED_MENU));
                     setOpenMenu(next);
                 }}
                 value={openMenu}
@@ -161,8 +162,8 @@ function NavbarView({
                             </Button>
                             <NavigationMenuList
                                 className="hidden md:flex"
-                                onFocus={loadPanel}
-                                onPointerEnter={loadPanel}
+                                onFocus={desktop.loadPart}
+                                onPointerEnter={desktop.loadPart}
                             >
                                 {NAV_MENU_TITLES.map((item) => (
                                     <NavigationMenuItem
@@ -219,36 +220,40 @@ function NavbarView({
                         >
                             {accountMenu}
                             <Button
+                                aria-busy={isMobileMenuOpen && !isPhoneMenuShown}
                                 aria-controls={
-                                    isMobileMenuOpen
+                                    isPhoneMenuShown
                                         ? phoneMenuId
                                         : undefined
                                 }
-                                aria-expanded={isMobileMenuOpen}
+                                aria-expanded={isPhoneMenuShown}
                                 aria-haspopup="dialog"
                                 aria-label={t(
-                                    isMobileMenuOpen
+                                    isPhoneMenuShown
                                         ? 'menu.close'
                                         : 'menu.open',
                                 )}
                                 className="app-shell__menu-toggle md:hidden"
                                 data-state={
-                                    isMobileMenuOpen ? 'open' : 'closed'
+                                    isPhoneMenuShown ? 'open' : 'closed'
                                 }
                                 onClick={() => {
-                                    loadPhoneMenu();
+                                    if (!isMobileMenuOpen)
+                                        phone.needPart(() =>
+                                            setIsMobileMenuOpen(false),
+                                        );
                                     setIsMobileMenuOpen(
                                         !isMobileMenuOpen,
                                     );
                                 }}
-                                onFocus={loadPhoneMenu}
-                                onPointerDown={loadPhoneMenu}
+                                onFocus={phone.loadPart}
+                                onPointerDown={phone.loadPart}
                                 ref={toggleReference}
                                 size="icon-tap"
                                 type="button"
                                 variant="capsule"
                             >
-                                {isMobileMenuOpen ? (
+                                {isPhoneMenuShown ? (
                                     <X aria-hidden strokeWidth={1.6} />
                                 ) : (
                                     <Menu

@@ -17,12 +17,21 @@ export function AccountMenu({ signedIn }: { readonly signedIn: boolean }) {
     const place = useRef<HTMLSpanElement>(null);
     const isLeftBehind = useRef(false);
     const { content, menu, trigger } = useHoverMenu();
-    const { loadPart, Part: Panel } = useLoadedOnIntent(loadPanel);
+    const {
+        loadPart,
+        needPart,
+        Part: Panel,
+    } = useLoadedOnIntent(loadPanel);
     const isOpen = menu.open === true;
-    const setIsOpen = (next: boolean) => menu.onOpenChange?.(next);
+    const isShown = isOpen && Panel !== null;
+    const close = () => menu.onOpenChange?.(false);
+    const setIsOpen = (next: boolean) => {
+        if (next) needPart(close);
+        menu.onOpenChange?.(next);
+    };
 
     const onPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
-        loadPart();
+        if (isOpen && !isShown) needPart(close);
         trigger.onPointerDown?.(event);
         if (event.defaultPrevented || event.button !== 0 || event.ctrlKey)
             return;
@@ -34,23 +43,21 @@ export function AccountMenu({ signedIn }: { readonly signedIn: boolean }) {
         const isToggle = TOGGLE_KEYS.has(event.key);
         if (!isToggle && event.key !== OPENING_KEY) return;
         event.preventDefault();
-        loadPart();
         setIsOpen(isToggle ? !isOpen : true);
     };
 
     return (
         <span className="relative flex" ref={place}>
             <Button
-                aria-controls={isOpen ? id : undefined}
-                aria-expanded={isOpen}
+                aria-busy={isOpen && !isShown}
+                aria-controls={isShown ? id : undefined}
+                aria-expanded={isShown}
                 aria-haspopup="menu"
                 aria-label={t('menu')}
                 className="app-shell__account-menu data-[state=open]:bg-surface-high data-[state=open]:text-ink"
-                data-state={isOpen ? 'open' : 'closed'}
+                data-state={isShown ? 'open' : 'closed'}
                 onClick={({ isTrusted }) => {
-                    if (isTrusted) return;
-                    loadPart();
-                    setIsOpen(!isOpen);
+                    if (!isTrusted) setIsOpen(!isOpen);
                 }}
                 onFocus={loadPart}
                 onKeyDown={onKeyDown}
