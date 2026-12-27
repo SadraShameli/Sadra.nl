@@ -37,9 +37,8 @@ test('sizing renders the complete worker grid and take-profit rows within the ph
             };
         };
     });
-    await page
-        .locator(`#${ToolSectionId.Sensitivity}`)
-        .scrollIntoViewIfNeeded();
+    const sensitivity = page.locator(`#${ToolSectionId.Sensitivity}`);
+    await expect(() => sensitivity.scrollIntoViewIfNeeded()).toPass();
     const grids = page.locator('.app-prop-calculator__sensitivity-table');
     await expect(grids).toHaveCount(4);
     const tables = await grids.all();

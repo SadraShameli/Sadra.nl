@@ -67,7 +67,7 @@ test('password login, aged sessions, revocation and logout share one account', a
         );
         await submit.click();
         await expect(
-            page.getByText('Could not reach the server. Please try again.'),
+            page.getByText('No connection. Check your internet and try again.'),
         ).toBeVisible();
         let navigations = 0;
         page.on('request', (request) => {
