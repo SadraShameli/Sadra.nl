@@ -4,9 +4,11 @@ import type { Metadata, Viewport } from 'next';
 
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
+import { Suspense } from 'react';
 
 import { INITIAL_HEADER_HEIGHT } from '~/app/[locale]/(app)/_components/headerHeight';
 import { EarlyPresses } from '~/components/EarlyPresses';
+import { LeavingPage } from '~/components/LeavingPage';
 import { MeshBackground } from '~/components/MeshBackground';
 import { PressesReady } from '~/components/PressesReady';
 import { SiteThemeProvider } from '~/components/SiteThemeProvider';
@@ -80,6 +82,9 @@ export default async function RootLayout({
                         locale={locale}
                         messages={sharedCatalog(await getMessages())}
                     >
+                        <Suspense fallback={null}>
+                            <LeavingPage />
+                        </Suspense>
                         {children}
                         <Toaster position="bottom-center" />
                     </NextIntlClientProvider>

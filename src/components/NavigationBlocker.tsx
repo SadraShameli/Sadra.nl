@@ -23,6 +23,8 @@ import { parseSameOriginRoute } from '~/lib/site/routes';
 
 import type { LeaveDialogProperties } from './LeaveDialog';
 
+import { pageLeave } from './pageLeave';
+
 const LeaveDialog = lazy(async (): Promise<LoadedLeaveDialog> => {
     try {
         return await import('./LeaveDialog');
@@ -76,6 +78,7 @@ export function BlockableLink({
                     return;
                 }
                 onNavigate?.(event);
+                if (isOtherPage(targetOf(href))) pageLeave.set(true);
             }}
         />
     );
@@ -203,6 +206,13 @@ function holdHistoryTraversal(askToLeave: (leave: Leave) => void): () => void {
     };
     navigation.addEventListener('navigate', hold);
     return () => navigation.removeEventListener('navigate', hold);
+}
+
+function isOtherPage({ pathname, search }: URL): boolean {
+    return (
+        pathname !== splitLocale(window.location.pathname).pathname ||
+        search !== window.location.search
+    );
 }
 
 function routeOf(href: AppHref): AppRoute {
