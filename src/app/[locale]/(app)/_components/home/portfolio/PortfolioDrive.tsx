@@ -3,6 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { type CSSProperties, useRef, useState } from 'react';
 
+import type { EmphasisHeading } from '~/lib/site/content';
+
 import { ChapterHeading } from '~/app/[locale]/(app)/_components/home/chapter/ChapterHeading';
 import {
     drawnInBackground,
@@ -13,16 +15,13 @@ import {
 import { useStageProgress } from '~/app/[locale]/(app)/_components/home/stage/useStageProgress';
 import { useLiveValue } from '~/app/[locale]/(app)/_components/home/useLiveValue';
 import {
-    type EmphasisHeading,
-    featuredPortfolioProjects,
-} from '~/lib/site/content';
-import {
     DriveTimeline,
     INTRO_HEIGHT,
     LAST_STOP_HEIGHT,
     STOP_HEIGHT,
 } from '~/lib/site/drive/driveTimeline';
 import { emphasisHeading } from '~/lib/site/emphasisHeading';
+import { featuredPortfolioProjects } from '~/lib/site/homepageContent';
 import { StageKind } from '~/lib/site/stage/StageRecipe';
 import { cn } from '~/lib/utilities';
 

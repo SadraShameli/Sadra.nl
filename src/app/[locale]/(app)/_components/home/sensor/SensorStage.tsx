@@ -20,7 +20,7 @@ import {
 import SensorHubDarkImage from '~/assets/images/sensor-hub-dark.webp';
 import SensorHubLightImage from '~/assets/images/sensor-hub-light.webp';
 import { AutoplayVideo } from '~/components/AutoplayVideo';
-import { homepageContent } from '~/lib/site/content';
+import { homepageContent } from '~/lib/site/homepageContent';
 import { StageKind } from '~/lib/site/stage/StageRecipe';
 import { cn } from '~/lib/utilities';
 

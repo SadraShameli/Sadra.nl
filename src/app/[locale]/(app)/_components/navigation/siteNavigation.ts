@@ -13,8 +13,8 @@ import { ACCOUNTS_NAV_ITEMS } from '~/app/[locale]/(dashboard)/profile/prop-calc
 import { TRADE_CHECKLIST_NAV } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/tradeChecklistNav';
 import {
     type ExternalUrl,
-    type FeaturedPortfolioProject,
-    featuredPortfolioProjects,
+    type PortfolioProject,
+    portfolioProjects,
     siteTool,
     ToolTicker,
 } from '~/lib/site/content';
@@ -162,7 +162,7 @@ function projectEntry({
     lineKey,
     titleKey,
     url,
-}: FeaturedPortfolioProject): NavEntry {
+}: PortfolioProject): NavEntry {
     return {
         descriptionKey: lineKey,
         href: featuredProjectHref(id),
@@ -173,7 +173,7 @@ function projectEntry({
     };
 }
 
-const portfolioEntries = featuredPortfolioProjects
+const portfolioEntries = portfolioProjects
     .filter(({ id }) => id !== FeaturedProjectId.SensorHub)
     .map((project) => projectEntry(project));
 

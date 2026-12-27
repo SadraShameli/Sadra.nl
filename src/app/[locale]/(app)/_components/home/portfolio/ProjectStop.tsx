@@ -4,8 +4,8 @@ import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { type CSSProperties, Fragment, useRef, useState } from 'react';
 
-import type { FeaturedPortfolioProject } from '~/lib/site/content';
 import type { DriveTimeline } from '~/lib/site/drive/driveTimeline';
+import type { FeaturedPortfolioProject } from '~/lib/site/homepageContent';
 
 import { useTitleReveal } from '~/app/[locale]/(app)/_components/home/chapter/useTitleReveal';
 import { useLiveValue } from '~/app/[locale]/(app)/_components/home/useLiveValue';

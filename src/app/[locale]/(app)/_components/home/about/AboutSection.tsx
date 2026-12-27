@@ -4,8 +4,8 @@ import {
 } from '~/app/[locale]/(app)/_components/home/chapter/Chapter';
 import { ChapterHeading } from '~/app/[locale]/(app)/_components/home/chapter/ChapterHeading';
 import { serverText } from '~/lib/i18n/serverText';
-import { homepageContent } from '~/lib/site/content';
 import { emphasisHeading } from '~/lib/site/emphasisHeading';
+import { homepageContent } from '~/lib/site/homepageContent';
 import { HomeSectionId } from '~/lib/site/homeSections';
 
 import { PhotoStrip } from './PhotoStrip';
