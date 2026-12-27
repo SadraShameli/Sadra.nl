@@ -29,7 +29,7 @@ describe('LanguagePicker', () => {
         return button;
     }
 
-    function open(locale: Locale, isUnsaved = false) {
+    async function open(locale: Locale, isUnsaved = false) {
         act(() => {
             root.render(
                 withMessages(
@@ -41,10 +41,9 @@ describe('LanguagePicker', () => {
                 ),
             );
         });
-        act(() => {
-            trigger().dispatchEvent(
-                new KeyboardEvent('keydown', { bubbles: true, key: 'Enter' }),
-            );
+        await act(async () => {
+            trigger().click();
+            await vi.dynamicImportSettled();
         });
     }
 
@@ -79,15 +78,15 @@ describe('LanguagePicker', () => {
     it.each([
         [Locale.English, 'Language: English'],
         [Locale.Dutch, 'Taal: Nederlands'],
-    ])('shows the current code %s and names it', (locale, label) => {
-        open(locale);
+    ])('shows the current code %s and names it', async (locale, label) => {
+        await open(locale);
 
         expect(trigger().textContent).toBe(locale);
         expect(trigger().getAttribute('aria-label')).toBe(label);
     });
 
-    it('lists both languages in their own name and marks the current one', () => {
-        open(Locale.Dutch);
+    it('lists both languages in their own name and marks the current one', async () => {
+        await open(Locale.Dutch);
 
         expect(
             options().map((option) => [
@@ -101,17 +100,17 @@ describe('LanguagePicker', () => {
         ]);
     });
 
-    it('stays on the page when the current language is picked', () => {
+    it('stays on the page when the current language is picked', async () => {
         const assign = stubLocationAssign();
-        open(Locale.English);
+        await open(Locale.English);
         pick(Locale.English);
 
         expect(assign).not.toHaveBeenCalled();
     });
 
-    it('opens the same page, query and hash in the other language', () => {
+    it('opens the same page, query and hash in the other language', async () => {
         const assign = stubLocationAssign();
-        open(Locale.English);
+        await open(Locale.English);
         pick(Locale.Dutch);
 
         expect(assign).toHaveBeenCalledExactlyOnceWith(
@@ -119,9 +118,9 @@ describe('LanguagePicker', () => {
         );
     });
 
-    it('asks first when the page has unsaved text', () => {
+    it('asks first when the page has unsaved text', async () => {
         const assign = stubLocationAssign();
-        open(Locale.English, true);
+        await open(Locale.English, true);
         pick(Locale.Dutch);
 
         const dialog = document.querySelector('[role="alertdialog"]');
