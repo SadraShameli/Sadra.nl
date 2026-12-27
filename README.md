@@ -34,6 +34,8 @@ docker compose exec -T postgres dropdb --username=sadra trial
 
 `bun run db:seed` fills the local database with samples and can run twice. It knows the database of the hosted site by its address or, behind a tunnel, by the login `site` that a deploy makes there. Nothing runs on that one without `--live`, and with it only the seeds that `bun run cli seed list` marks `(also live)`, so name them: `bun run db:seed lifting --live`. A dump restored here has no such login and counts as local. A migration here with `SITE_DATABASE_PASSWORD` set makes it, and then the local database counts as the hosted one until `drop owned by site; drop role site;`.
 
+`accounting:rules` only adds. Each e-Boekhouden credential remembers which rules and bank accounts it was ever given, so what somebody changed or deleted on the site stays that way, and a change in the code to a rule it already gave does not arrive. A new rule goes behind the others, because the first match wins. On a credential whose rules are older than this memory, the first run adds nothing: it lists what is not there, to be added by hand on the site. Do that run soon after the release that brings this memory, before a new rule comes into the code, and keep the output: it lists them only once.
+
 ### Environment variables
 
 | Purpose                       | Variables                                                                                             |
@@ -127,13 +129,13 @@ These steps are for a server that has no database of this site yet. For the serv
 
 ### Moving the live server
 
-The live database stands in a volume that Compose made, and Dokploy can delete that one. This moves it once into `sadra-nl-postgres19`, with the site stopped. The release that asks for it also changes the image and the settings of PostgreSQL, gives the site its own role, and holds migration `0030`, which locks the table with the readings while it runs. All of that then happens while nobody uses the site.
+The live database stands in a volume that Compose made, and Dokploy can delete that one. This moves it once into `sadra-nl-postgres19`, with the site stopped. The release that asks for it also changes the image and the settings of PostgreSQL, gives the site its own role, and holds new migrations, of which `0030` locks the table with the readings while it runs. All of that then happens while nobody uses the site.
 
 Until step 5 the site is online. From step 5 until step 9 it is offline, and what sensors send is lost. Do not make the volume earlier, do not press **Clean unused volumes**, and turn **Daily Docker Cleanup** off in Dokploy for the day: it deletes stopped containers, and with them the way back.
 
 1. **Rehearse it first,** steps 4 to 9 word for word, on a computer that is not the server and with invented data of the same size. Then apply the migrations to a copy of the newest backup, as under [Local development](#local-development).
 
-    *Check:* every check below held, and `migrate` names `0030_reading_newest_per_sensor` and ends without an error.
+    *Check:* every check below held, and `migrate` names `0030_reading_newest_per_sensor` and every migration after it, and ends without an error. Keep that line for step 8.
 
     *Way back:* nothing has changed.
 
@@ -214,7 +216,7 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
     docker inspect sadra-nl-old-database > /dev/null && docker rm "$database"
     ```
 
-    *Check:* the log says `Applied: 0030_reading_newest_per_sensor` and `The role site may read and write rows.`, and the deploy ends well.
+    *Check:* the log says `Applied:` with the same migrations as in step 1 and `The role site may read and write rows.`, and the deploy ends well.
 
     *Way back while the log has not reached the last step:* the new database runs on the copy and takes the old login, so `docker start "$web"` brings the old site back with all its data. After the last step the old site is gone: repair forward.
 
@@ -243,7 +245,7 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
     docker exec "$database" psql --username=sadra --dbname=sadra --command "select usename, count(*) from pg_stat_activity where client_addr is not null group by usename"
     ```
 
-    *Check:* the volume is `sadra-nl-postgres19`. `__drizzle_migrations` has one row more; other differences are only what the new site has written since, such as readings, sessions and request limits. **Fewer rows in `sadranl_reading` than before mean a wrong copy: stop the site at once with `docker stop "$(of web)"`,** and look before anything else is written. The site logs in as `site`. Then log in, open a photo, a CV as PDF and the accounting, and see a new reading arrive.
+    *Check:* the volume is `sadra-nl-postgres19`. `__drizzle_migrations` has one row more for each migration that step 8 named; other differences are only what the new site has written since, such as readings, sessions and request limits. **Fewer rows in `sadranl_reading` than before mean a wrong copy: stop the site at once with `docker stop "$(of web)"`,** and look before anything else is written. The site logs in as `site`. Then log in, open a photo, a CV as PDF and the accounting, and see a new reading arrive.
 
     *Way back:* there is none without loss. The old volume holds the data of step 6 and nothing after it, so a fault from here on is repaired with a new release.
 

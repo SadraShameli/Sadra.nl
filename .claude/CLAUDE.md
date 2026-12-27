@@ -110,7 +110,8 @@ line.
 - **New accounting rules/booking logic are DB-editable seed data**, added to
   `src/server/db/seeds/accounting/rules.ts` and applied via
   `bun run db:seed accounting:rules`, on the live database with `--live`, which
-  only takes seeds that say `isForLive: true`
+  only takes seeds that say `isForLive: true`. It only adds what a credential
+  was never given (`seededKeys`), so change an existing rule on the site
   — never a one-off raw SQL/DB script.
 - **Schema changes go through `drizzle-kit`**: `bun run db:generate` then
   `bun run db:migrate` / `db:push`, never a hand-edited migration or a direct

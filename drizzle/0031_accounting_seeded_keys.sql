@@ -1,0 +1,1 @@
+ALTER TABLE "sadranl_accounting_importer_credential" ADD COLUMN "seeded_keys" jsonb;

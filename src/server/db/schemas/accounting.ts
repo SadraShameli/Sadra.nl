@@ -45,6 +45,9 @@ export const accountingCredential = createTable(
             .$type<Record<string, unknown>>()
             .default({})
             .notNull(),
+        seededKeys: jsonb('seeded_keys')
+            .$type<readonly string[]>()
+            .$defaultFn(() => []),
         updatedAt: timestamp('updated_at', { withTimezone: true })
             .default(sql`CURRENT_TIMESTAMP`)
             .notNull(),
