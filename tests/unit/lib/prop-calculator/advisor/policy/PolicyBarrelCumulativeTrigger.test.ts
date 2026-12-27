@@ -30,6 +30,6 @@ describe('the cumulative trigger helpers live on the policy barrel (PT-73c adden
     it('keeps no explicit re-export from the policy internals in the advisor barrel', () => {
         const text = readFileSync(ADVISOR_BARREL, 'utf8');
 
-        expect(text).not.toContain('./policy/documentedPolicySimInputs');
+        expect(text).not.toMatch(/'\.\/policy\/[^']+'/u);
     });
 });

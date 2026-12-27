@@ -119,7 +119,7 @@ describe('the accounts area guard (F-56)', () => {
         expect(unguarded).toEqual([]);
     });
 
-    it('renders the layout shell without reading the session', async () => {
+    it('renders the layout shell without waiting for the session', async () => {
         const tree = await resolveServerTree(
             PropAccountsLayout({
                 children: null,
