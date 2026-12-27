@@ -71,7 +71,7 @@ The hosted site runs this executable: the [Dockerfile](Dockerfile) builds it for
 | `bun run test:integration`                   | Run the tests in [tests/integration](tests/integration).                                              |
 | `bun run test:e2e`                           | Build the site, then run the Playwright suites in [tests/e2e](tests/e2e) on that build.               |
 
-Install the browsers with `bunx playwright install chromium webkit` before the first browser test run. `bun run build:e2e` builds the site for the tests as `.next/site-e2e`; it removes `.next/site`, so run `bun run build` before the next `bun run start`. Every run stops after five minutes. Run one part with `bun run playwright test --project public`, or `private`, `homepage` or `shared-login`.
+Install the browsers with `bunx playwright install chromium webkit` before the first browser test run. `bun run build:e2e` builds the site for the tests as `.next/site-e2e`; it removes `.next/site`, so run `bun run build` before the next `bun run start`. Every run stops after five minutes. Run one part with `bun run playwright test --project public`, or `private`, `homepage`, `shared-login`, `keyboard` or `keyboard-private`; the last two walk through every page with the Tab key.
 
 Some tests are skipped until you name what they need, in front of the command or in `.env`. Use local accounts and databases only:
 

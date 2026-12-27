@@ -1,12 +1,13 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 
-import type { Locale } from '~/lib/i18n/Locale';
-
+import { EmailLink } from '~/lib/auth/EmailLink';
+import { DEFAULT_LOCALE, type Locale } from '~/lib/i18n/Locale';
 import { localizedPath } from '~/lib/i18n/localePath';
 import { isPrivatePath } from '~/lib/site/privateRoutes';
-import { routes } from '~/lib/site/routes';
+import { routes, withQuery } from '~/lib/site/routes';
 
 export const COMPUTER_WIDTH = 1440;
+export const MISSING_PRIVATE_PAGE = `${routes.profile.index}/unknown`;
 export const PHONE_WIDTH = 390;
 
 export enum OpenedPart {
@@ -27,6 +28,12 @@ export interface Opening {
     readonly widths: readonly number[];
 }
 
+interface RecordKind {
+    readonly list: string;
+    readonly name: string;
+    readonly parent: string;
+}
+
 const BOTH_WIDTHS = [PHONE_WIDTH, COMPUTER_WIDTH];
 const LANGUAGE_BUTTON = /^Language: /u;
 const LIVE_PAGE = ['auth', 'dashboard', 'own-scrollbar']
@@ -44,6 +51,45 @@ export const PRIVATE_ROUTES = FIXED_ROUTES.filter(isPrivatePath);
 export const PUBLIC_ROUTES = FIXED_ROUTES.filter(
     (route) => !isPrivatePath(route),
 );
+
+export const OTHER_PUBLIC_SCREENS = [
+    '/unknown',
+    withQuery(routes.auth.error, {
+        error: 'TOKEN_EXPIRED',
+        link: EmailLink.PasswordReset,
+    }),
+    withQuery(routes.auth.forgotPassword, { sent: 1 }),
+    withQuery(routes.auth.resetPassword, { token: 'unused' }),
+    withQuery(routes.auth.verifyRequest, { link: EmailLink.Verification }),
+];
+
+export const RECORDS: readonly RecordKind[] = [
+    {
+        list: routes.accounting.runs,
+        name: 'import',
+        parent: routes.accounting.run(''),
+    },
+    {
+        list: routes.lifting.exercises,
+        name: 'exercise',
+        parent: routes.lifting.exercise(''),
+    },
+    {
+        list: routes.lifting.history,
+        name: 'workout',
+        parent: routes.lifting.workout(''),
+    },
+    {
+        list: routes.lifting.programs,
+        name: 'program',
+        parent: routes.lifting.program(''),
+    },
+    {
+        list: routes.propCalculator.accounts.index,
+        name: 'prop account',
+        parent: routes.propCalculator.accounts.detail(''),
+    },
+];
 
 export const OPENINGS: readonly Opening[] = [
     {
@@ -161,6 +207,15 @@ export async function openPart(
     return opened;
 }
 
+export async function openRecord(
+    page: Page,
+    record: RecordKind,
+): Promise<boolean> {
+    const address = await firstRecordOf(page, record);
+    if (address !== null) await openRoute(page, address, DEFAULT_LOCALE);
+    return address !== null;
+}
+
 export async function openRoute(
     page: Page,
     route: string,
@@ -182,6 +237,25 @@ export async function settle(page: Page): Promise<void> {
 
 function accountButton(page: Page): Locator {
     return page.getByRole('button', { name: 'Account and settings' });
+}
+
+async function firstRecordOf(
+    page: Page,
+    { list, parent }: RecordKind,
+): Promise<null | string> {
+    await openRoute(page, list, DEFAULT_LOCALE);
+    const addresses = await page
+        .locator(`a[href^="${parent}"]`)
+        .evaluateAll((links) =>
+            links.map((link) => link.getAttribute('href') ?? ''),
+        );
+    return (
+        addresses.find(
+            (address) =>
+                !PRIVATE_ROUTES.includes(address) &&
+                /^[^/?#]+$/u.test(address.slice(parent.length)),
+        ) ?? null
+    );
 }
 
 function fixedRoutesIn(branch: unknown): readonly string[] {

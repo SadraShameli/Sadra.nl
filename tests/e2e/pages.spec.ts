@@ -1,18 +1,21 @@
 import { type Page, test } from '@playwright/test';
 
-import { EmailLink } from '~/lib/auth/EmailLink';
 import { DEFAULT_LOCALE, Locale, LOCALES } from '~/lib/i18n/Locale';
 import { localizedPath } from '~/lib/i18n/localePath';
-import { routes, withQuery } from '~/lib/site/routes';
+import { routes } from '~/lib/site/routes';
 
 import { expectAccessiblePage } from './support/pageAccess';
 import { expectFit, expectRoomForLetters } from './support/pageWidth';
 import { PRIVATE, rootTest } from './support/rootSession';
 import {
+    MISSING_PRIVATE_PAGE,
     openPage,
+    openRecord,
     openRoute,
+    OTHER_PUBLIC_SCREENS,
     PRIVATE_ROUTES,
     PUBLIC_ROUTES,
+    RECORDS,
 } from './support/sitePages';
 
 const LETTER_ROUTES: ReadonlySet<string> = new Set([
@@ -29,45 +32,6 @@ const LETTER_ROUTES: ReadonlySet<string> = new Set([
     routes.propCalculator.index,
     routes.propCalculator.simulator,
 ]);
-
-const OTHER_PUBLIC_SCREENS = [
-    '/unknown',
-    withQuery(routes.auth.error, {
-        error: 'TOKEN_EXPIRED',
-        link: EmailLink.PasswordReset,
-    }),
-    withQuery(routes.auth.forgotPassword, { sent: 1 }),
-    withQuery(routes.auth.resetPassword, { token: 'unused' }),
-    withQuery(routes.auth.verifyRequest, { link: EmailLink.Verification }),
-];
-
-const RECORDS = [
-    {
-        list: routes.accounting.runs,
-        name: 'import',
-        parent: routes.accounting.run(''),
-    },
-    {
-        list: routes.lifting.exercises,
-        name: 'exercise',
-        parent: routes.lifting.exercise(''),
-    },
-    {
-        list: routes.lifting.history,
-        name: 'workout',
-        parent: routes.lifting.workout(''),
-    },
-    {
-        list: routes.lifting.programs,
-        name: 'program',
-        parent: routes.lifting.program(''),
-    },
-    {
-        list: routes.propCalculator.accounts.index,
-        name: 'prop account',
-        parent: routes.propCalculator.accounts.detail(''),
-    },
-];
 
 test.use({ launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'] } });
 
@@ -92,25 +56,6 @@ async function expectSoundPage(
     if (locale === DEFAULT_LOCALE) await expectAccessiblePage(page);
     if (locale === Locale.Dutch && LETTER_ROUTES.has(route))
         await expectRoomForLetters(page, address);
-}
-
-async function firstRecordOf(
-    page: Page,
-    { list, parent }: (typeof RECORDS)[number],
-): Promise<null | string> {
-    await openRoute(page, list, DEFAULT_LOCALE);
-    const addresses = await page
-        .locator(`a[href^="${parent}"]`)
-        .evaluateAll((links) =>
-            links.map((link) => link.getAttribute('href') ?? ''),
-        );
-    return (
-        addresses.find(
-            (address) =>
-                !PRIVATE_ROUTES.includes(address) &&
-                /^[^/?#]+$/u.test(address.slice(parent.length)),
-        ) ?? null
-    );
 }
 
 for (const locale of LOCALES) {
@@ -141,7 +86,7 @@ rootTest(
     'a missing page of the dashboard is accessible',
     PRIVATE,
     async ({ page }) => {
-        await expectAccessibleScreen(page, `${routes.profile.index}/unknown`);
+        await expectAccessibleScreen(page, MISSING_PRIVATE_PAGE);
     },
 );
 
@@ -150,14 +95,11 @@ for (const record of RECORDS)
         `the page of one ${record.name} is accessible`,
         PRIVATE,
         async ({ page }) => {
-            const address = await firstRecordOf(page, record);
+            await page.emulateMedia({ reducedMotion: 'reduce' });
             rootTest.skip(
-                address === null,
+                !(await openRecord(page, record)),
                 `The test database holds no ${record.name}`,
             );
-            if (address === null) return;
-            await page.emulateMedia({ reducedMotion: 'reduce' });
-            await openRoute(page, address, DEFAULT_LOCALE);
             await expectAccessiblePage(page);
         },
     );

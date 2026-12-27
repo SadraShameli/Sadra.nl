@@ -4,7 +4,7 @@ import { DEFAULT_LOCALE, Locale } from '~/lib/i18n/Locale';
 import { localizedPath } from '~/lib/i18n/localePath';
 import { routes } from '~/lib/site/routes';
 
-import { expectAccessible, walkWithTab } from './accessibility';
+import { expectAccessible } from './accessibility';
 import { showTheme, THEMES } from './support/pageAccess';
 import { partsTooWide } from './support/pageWidth';
 import { PRIVATE, rootTest } from './support/rootSession';
@@ -15,7 +15,6 @@ import {
     OPENINGS,
     openPart,
     openRoute,
-    PHONE_WIDTH,
 } from './support/sitePages';
 
 const LOW_SCREEN = 600;
@@ -52,7 +51,6 @@ async function expectAccessibleOpening(
     for (const theme of THEMES) {
         await showTheme(page, theme);
         await expectAccessible(page, { within: opening.part });
-        if (opening.keepsFocus === true) await walkWithTab(page);
     }
     await closePart(page, opening);
 }
@@ -196,24 +194,6 @@ for (const opening of OPENINGS) {
             await expectGoodOpening(page, opening);
         });
 }
-
-test('the phone menu takes the keyboard in and gives it back', async ({
-    page,
-}) => {
-    await page.setViewportSize({ height: LOW_SCREEN, width: PHONE_WIDTH });
-    await openRoute(page, routes.contact, DEFAULT_LOCALE);
-    const menu = page.getByRole('dialog', { exact: true, name: 'Main' });
-    await page.getByRole('button', { name: 'Open menu' }).focus();
-    await page.keyboard.press('Enter');
-    await expect(menu.locator(':focus')).toHaveCount(1);
-    await page.keyboard.press('Tab');
-    await expect(menu.locator(':focus')).toHaveCount(1);
-    await page.keyboard.press('Escape');
-    await expect(menu).toHaveCount(0);
-    await expect(
-        page.getByRole('button', { name: 'Open menu' }),
-    ).toBeFocused();
-});
 
 test('the page keeps its width while the Dutch language menu is open', async ({
     page,

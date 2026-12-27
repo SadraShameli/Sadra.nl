@@ -30,7 +30,7 @@
         "test:watch": "vitest --project unit --project dom",
         "test:integration": "vitest run --project integration",
         "build:e2e": "NEXT_PUBLIC_SERVER_URL=$(bun -e \"import config from './playwright.config.ts'; console.log(config.use.baseURL)\") NEXT_PUBLIC_SENTRY_DSN= EXPOSE_TESTING_API=1 SITE_PROGRAM=./.next/site-e2e bun run build",
-        "test:e2e": "bun run build:e2e && (playwright test --project public --project homepage; open=$?; playwright test --project private --project shared-login && exit $open)",
+        "test:e2e": "bun run build:e2e && (failed=0; playwright test --project public --project homepage || failed=1; playwright test --project private --project shared-login || failed=1; playwright test --project keyboard || failed=1; playwright test --project keyboard-private || failed=1; exit $failed)",
         "cli": "bun --conditions react-server ./src/cli/index.ts",
         "db:bootstrap": "bun ./src/server/db/bootstrap.ts",
         "db:generate": "drizzle-kit generate",
