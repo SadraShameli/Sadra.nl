@@ -33,6 +33,13 @@
         @apply bg-background text-foreground;
     }
 
+    @media screen {
+        body[data-scroll-locked] {
+            margin-right: 0 !important;
+            overflow: visible !important;
+        }
+    }
+
     html {
         accent-color: var(--primary);
         scrollbar-color: var(--border) transparent;

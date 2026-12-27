@@ -50,8 +50,7 @@
             background: color-mix(in oklab, var(--foreground) 50%, transparent);
         }
 
-        .page-scrollbar[data-needed='false'],
-        body[data-scroll-locked] .page-scrollbar {
+        .page-scrollbar[data-needed='false'] {
             visibility: hidden;
         }
     }

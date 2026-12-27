@@ -714,8 +714,8 @@
             width: 1.25rem;
         }
 
-        body[data-scroll-locked] .section-rail {
-            visibility: hidden;
+        body[data-scroll-locked] .section-rail__list {
+            pointer-events: none;
         }
     }
 
