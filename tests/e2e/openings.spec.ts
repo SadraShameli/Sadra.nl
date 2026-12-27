@@ -244,18 +244,17 @@ async function scrollDown(page: Page): Promise<void> {
 }
 
 async function turnWheel(page: Page, pixels: number): Promise<void> {
-    const turned = page.evaluate(
-        () =>
-            new Promise<void>((resolve) => {
-                addEventListener('wheel', () => resolve(), {
-                    capture: true,
-                    once: true,
-                    passive: true,
-                });
-            }),
-    );
+    const wheel = await page.evaluateHandle(() => ({
+        turned: new Promise<void>((resolve) => {
+            addEventListener('wheel', () => resolve(), {
+                capture: true,
+                once: true,
+                passive: true,
+            });
+        }),
+    }));
     await page.mouse.wheel(0, pixels);
-    await turned;
+    await wheel.evaluate(({ turned }) => turned);
 }
 
 function watchPlaces(): MovedParts {

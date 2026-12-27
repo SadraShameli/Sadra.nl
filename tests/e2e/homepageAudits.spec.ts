@@ -246,16 +246,19 @@ test('a mouse wheel tick eases the page along instead of jumping it', async ({
     await page.goto('/');
     await expect(page.locator('html')).toHaveClass(/lenis/);
     await page.mouse.move(700, 450);
-    const steps = page.evaluate(async () => {
-        const seen: number[] = [];
-        while (seen.at(-1) !== 300) {
-            await new Promise(requestAnimationFrame);
-            seen.push(Math.round(window.scrollY));
-        }
-        return seen;
+    const way = await page.evaluateHandle(() => {
+        const watch = async () => {
+            const seen: number[] = [];
+            while (seen.at(-1) !== 300) {
+                await new Promise(requestAnimationFrame);
+                seen.push(Math.round(window.scrollY));
+            }
+            return seen;
+        };
+        return { steps: watch() };
     });
     await page.mouse.wheel(0, 300);
-    const inBetween = new Set(await steps);
+    const inBetween = new Set(await way.evaluate(({ steps }) => steps));
     expect(inBetween.size).toBeGreaterThan(10);
 });
 
