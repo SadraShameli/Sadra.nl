@@ -1,5 +1,6 @@
 import { withSentryConfig } from '@sentry/nextjs/config';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { availableParallelism, totalmem } from 'node:os';
 import { fileURLToPath } from 'node:url';
 
 import { developmentHosts } from './src/developmentHosts.js';
@@ -7,6 +8,7 @@ import './src/environment.js';
 
 const isAotBuild = process.env.SITE_AOT === '1';
 const isProduction = process.env.NODE_ENV === 'production';
+const BYTES_PER_WORKER = 8 * 1024 ** 3;
 
 const ContentSecurityPolicy = [
     "default-src 'self'",
@@ -57,7 +59,13 @@ const config = {
     allowedDevOrigins: isProduction ? undefined : developmentHosts(),
     cacheComponents: true,
     experimental: {
-        cpus: 4,
+        cpus: Math.max(
+            1,
+            Math.min(
+                availableParallelism(),
+                Math.floor(totalmem() / BYTES_PER_WORKER),
+            ),
+        ),
         devMemoryThresholdRestart: false,
         exposeTestingApiInProductionBuild:
             process.env.EXPOSE_TESTING_API === '1',
