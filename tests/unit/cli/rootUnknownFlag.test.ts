@@ -1,161 +1,141 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import type { ArgsDef, CommandDef, Resolvable } from 'citty';
 
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+
+import { findFlagFault } from '~/cli/base/flag-fault';
 import { main } from '~/cli/index';
-import { findUnknownFlag, unknownFlagMessage } from '~/cli/unknownFlagGuard';
+
+vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
+
+interface Leaf {
+    readonly flags: ArgsDef;
+    readonly words: readonly string[];
+}
 
 const COLD_IMPORT_TIMEOUT_MS = 10_000;
+const leaves: Leaf[] = [];
+
+function faultIn(line: string): Promise<null | string> {
+    return findFlagFault(line.split(' '), main, 'cli');
+}
+
+async function leavesOf(
+    { args, subCommands }: CommandDef,
+    words: readonly string[] = [],
+): Promise<Leaf[]> {
+    if (subCommands === undefined) {
+        const flags = args === undefined ? {} : await resolved(args);
+        return [{ flags, words }];
+    }
+    const children = Object.entries(await resolved(subCommands));
+    const nested = await Promise.all(
+        children.map(async ([name, child]) =>
+            leavesOf(await resolved(child), [...words, name]),
+        ),
+    );
+    return nested.flat();
+}
+
+async function resolved<T>(value: Resolvable<T>): Promise<T> {
+    return typeof value === 'function'
+        ? (value as () => Promise<T> | T)()
+        : value;
+}
 
 beforeAll(async () => {
-    await findUnknownFlag(['prop', 'sim', '--warmup'], main, 'cli');
+    leaves.push(...(await leavesOf(main)));
 }, COLD_IMPORT_TIMEOUT_MS);
 
-describe('the real root command rejects a flag typed before a subcommand (N-78 leading flags)', () => {
-    it('rejects a bogus flag before the prop group: cli --bogus prop sim', async () => {
-        const issue = await findUnknownFlag(
-            ['--bogus', 'prop', 'sim'],
-            main,
-            'cli',
-        );
-
-        expect(issue).not.toBeNull();
-        expect(issue?.flag).toBe('--bogus');
-        expect(issue?.commandPath).toBe('cli');
+describe('the commands of the site (N-78)', () => {
+    it('keep their names', () => {
+        expect(leaves.map(({ words }) => words.join(' '))).toEqual([
+            'accounting audit-mutations',
+            'accounting mutations add',
+            'accounting mutations ledgers',
+            'accounting mutations list',
+            'accounting mutations show',
+            'prop accounts add',
+            'prop advise',
+            'prop bankroll batch',
+            'prop bankroll compare',
+            'prop bankroll curve',
+            'prop bankroll export',
+            'prop bankroll farm',
+            'prop bankroll levers',
+            'prop bankroll project',
+            'prop bankroll risk',
+            'prop compare',
+            'prop ladder',
+            'prop live',
+            'prop optimize dp',
+            'prop optimize funded',
+            'prop plans',
+            'prop sim',
+            'prop trades check',
+            'prop trades follow',
+            'prop trades make',
+            'seed list',
+            'seed run',
+        ]);
     });
 
-    it('rejects a bogus flag between the prop group and its subcommand: cli prop --bogus plans', async () => {
-        const issue = await findUnknownFlag(
-            ['prop', '--bogus', 'plans'],
-            main,
-            'cli',
-        );
-
-        expect(issue).not.toBeNull();
-        expect(issue?.flag).toBe('--bogus');
-        expect(issue?.commandPath).toBe('cli prop');
+    it('take each flag of their own: below zero, twice, and with --no-', async () => {
+        for (const { flags, words } of leaves) {
+            for (const [name, { type }] of Object.entries(flags)) {
+                if (type === 'positional') continue;
+                const value = type === 'boolean' ? [] : ['-5'];
+                const line = [
+                    ...words,
+                    `--${name}`,
+                    ...value,
+                    `--${name}=1`,
+                    `--no-${name}`,
+                ];
+                await expect(
+                    findFlagFault(line, main, 'cli'),
+                    line.join(' '),
+                ).resolves.toBeNull();
+            }
+        }
     });
 
-    it('rejects a leaf flag typed one level too early: cli prop --firm topstep sim', async () => {
-        const issue = await findUnknownFlag(
-            ['prop', '--firm', 'topstep', 'sim'],
-            main,
-            'cli',
-        );
-
-        expect(issue?.flag).toBe('--firm');
-        expect(issue?.commandPath).toBe('cli prop');
-    });
-
-    it('rejects a bogus flag at the optimize group: cli prop optimize --bogus dp', async () => {
-        const issue = await findUnknownFlag(
-            ['prop', 'optimize', '--bogus', 'dp'],
-            main,
-            'cli',
-        );
-
-        expect(issue?.flag).toBe('--bogus');
-        expect(issue?.commandPath).toBe('cli prop optimize');
-    });
-
-    it('rejects a bogus flag at the bankroll group: cli prop bankroll --bogus batch', async () => {
-        const issue = await findUnknownFlag(
-            ['prop', 'bankroll', '--bogus', 'batch'],
-            main,
-            'cli',
-        );
-
-        expect(issue?.flag).toBe('--bogus');
-        expect(issue?.commandPath).toBe('cli prop bankroll');
-    });
-
-    it('rejects a bogus flag at a group that is given no subcommand: cli prop --bogus', async () => {
-        const issue = await findUnknownFlag(['prop', '--bogus'], main, 'cli');
-
-        expect(issue?.flag).toBe('--bogus');
-        expect(issue?.commandPath).toBe('cli prop');
-    });
-
-    it('rejects a bogus flag before an unknown subcommand name, so the flag is not the one silently lost', async () => {
-        const issue = await findUnknownFlag(
-            ['prop', '--bogus', 'not-a-command'],
-            main,
-            'cli',
-        );
-
-        expect(issue?.flag).toBe('--bogus');
-    });
-
-    it('rejects a --flag=value form before a subcommand', async () => {
-        const issue = await findUnknownFlag(
-            ['prop', '--firm=topstep', 'sim'],
-            main,
-            'cli',
-        );
-
-        expect(issue?.flag).toBe('--firm=topstep');
+    it('refuse a flag they do not have', async () => {
+        for (const { words } of leaves) {
+            const command = words.join(' ');
+            await expect(
+                faultIn(`${command} --totally-bogus-flag 7`),
+            ).resolves.toContain(
+                `Unknown flag --totally-bogus-flag for "cli ${command}". `,
+            );
+        }
     });
 
     it.each([
-        ['--help', 'prop'],
-        ['-h', 'prop'],
-        ['--version', 'prop'],
-    ])('lets the builtin %s pass before a subcommand', async (flag, group) => {
-        const issue = await findUnknownFlag([flag, group, 'sim'], main, 'cli');
-
-        expect(issue).toBeNull();
+        ['prop sim --trals 100', 'Unknown flag --trals '],
+        ['prop sim -trials 100', 'Unknown flag -t '],
+        ['prop sim --stop_points 4', 'Unknown flag --stop_points '],
+        ['prop sim --trials 5 --version', 'Unknown flag --version '],
+        ['prop optimize dp --no-bogus', 'Unknown flag --no-bogus '],
+        ['--bogus prop sim', 'after "cli <command>"'],
+        ['prop --bogus', 'after "cli prop <command>"'],
+        ['prop --bogus not-a-command', 'after "cli prop <command>"'],
+        ['prop --firm topstep sim', 'after "cli prop <command>"'],
+        ['prop optimize --bogus dp', 'after "cli prop optimize <command>"'],
+        ['prop bankroll --bogus risk', 'after "cli prop bankroll <command>"'],
+    ])('refuse %s', async (line, text) => {
+        await expect(faultIn(line)).resolves.toContain(text);
     });
 
-    it('still passes a clean command line through the real root', async () => {
-        const issue = await findUnknownFlag(
-            ['prop', 'sim', '--trials', '10'],
-            main,
-            'cli',
+    it('do not repeat the value of an unknown flag', async () => {
+        await expect(faultIn('prop sim --firn=topstep')).resolves.not.toContain(
+            'topstep',
         );
-
-        expect(issue).toBeNull();
     });
 
-    it('still rejects a bogus flag on the leaf through the real root', async () => {
-        const issue = await findUnknownFlag(
-            ['prop', 'sim', '--bogus'],
-            main,
-            'cli',
-        );
-
-        expect(issue?.commandPath).toBe('cli prop sim');
-    });
-});
-
-describe('closestDeclaredFlag suggests only within a similarity threshold (N-78)', () => {
-    it('suggests nothing for a flag that resembles no declared flag', async () => {
-        const issue = await findUnknownFlag(
-            ['prop', 'sim', '--totally-bogus-flag'],
-            main,
-            'cli',
-        );
-
-        if (issue === null) throw new Error('no unknown flag found');
-        expect(issue.flag).toBe('--totally-bogus-flag');
-        expect(issue.suggestion).toBeNull();
-        expect(unknownFlagMessage(issue)).not.toContain('closest');
-    });
-
-    it('still suggests a declared flag one typo away', async () => {
-        const issue = await findUnknownFlag(
-            ['prop', 'sim', '--trals', '10'],
-            main,
-            'cli',
-        );
-
-        expect(issue?.suggestion).toBe('trials');
-    });
-
-    it('suggests nothing for a one-letter flag', async () => {
-        const issue = await findUnknownFlag(
-            ['prop', 'sim', '--z'],
-            main,
-            'cli',
-        );
-
-        expect(issue?.suggestion).toBeNull();
-    });
+    it.each(['prop not-a-command --bogus', 'prop sim --bogus --help'])(
+        'leave %s to the help',
+        async (line) => {
+            await expect(faultIn(line)).resolves.toBeNull();
+        },
+    );
 });

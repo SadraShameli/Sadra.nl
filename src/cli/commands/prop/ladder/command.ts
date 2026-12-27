@@ -1,6 +1,4 @@
-import { type ArgsDef, defineCommand, parseArgs } from 'citty';
-
-import type { KnownUnsupportedFlag } from '~/cli/unknownFlagGuard';
+import { type ArgDef, type ArgsDef, defineCommand, parseArgs } from 'citty';
 
 import { startSpinner } from '~/cli/base/spinner';
 import { ui } from '~/cli/base/ui';
@@ -108,69 +106,29 @@ type UnsupportedLadderFlag = Exclude<
 
 const LADDER_WORK_WARNING = 500_000_000;
 
-interface UnsupportedLadderFlagInfo {
-    readonly reason: LadderIgnoredInput;
-    readonly takesValue: boolean;
-}
-
-const UNSUPPORTED_LADDER_FLAGS: Readonly<
-    Record<UnsupportedLadderFlag, UnsupportedLadderFlagInfo>
-> = {
-    'early-withdrawal': {
-        reason: LadderIgnoredInput.FundedPhase,
-        takesValue: false,
-    },
-    'funded-days': { reason: LadderIgnoredInput.FundedPhase, takesValue: true },
-    'funded-reset': {
-        reason: LadderIgnoredInput.FundedPhase,
-        takesValue: false,
-    },
-    'funded-risk': { reason: LadderIgnoredInput.FundedPhase, takesValue: true },
-    'funded-rr': { reason: LadderIgnoredInput.FundedPhase, takesValue: true },
-    'funded-tpd': { reason: LadderIgnoredInput.FundedPhase, takesValue: true },
-    'idle-day-probability': {
-        reason: LadderIgnoredInput.IdleDays,
-        takesValue: true,
-    },
-    ladder: { reason: LadderIgnoredInput.OwnLadder, takesValue: true },
-    'live-transfer-hazard': {
-        reason: LadderIgnoredInput.FundedPhase,
-        takesValue: true,
-    },
-    'max-attempts': {
-        reason: LadderIgnoredInput.MaxAttempts,
-        takesValue: true,
-    },
-    'max-lifetime-payouts': {
-        reason: LadderIgnoredInput.FundedPhase,
-        takesValue: true,
-    },
-    'path-granularity': {
-        reason: LadderIgnoredInput.PathGranularity,
-        takesValue: true,
-    },
-    'rebuy-lag-days': { reason: LadderIgnoredInput.RebuyLag, takesValue: true },
-    'request-size': {
-        reason: LadderIgnoredInput.FundedPhase,
-        takesValue: true,
-    },
-    'retain-cushion': {
-        reason: LadderIgnoredInput.FundedPhase,
-        takesValue: true,
-    },
-    risk: { reason: LadderIgnoredInput.OwnLadder, takesValue: true },
-    tpd: { reason: LadderIgnoredInput.OwnLadder, takesValue: true },
-};
+const unsupportedLadderArguments = {
+    'early-withdrawal': unsupportedSwitch(LadderIgnoredInput.FundedPhase),
+    'funded-days': unsupportedValue(LadderIgnoredInput.FundedPhase),
+    'funded-reset': unsupportedSwitch(LadderIgnoredInput.FundedPhase),
+    'funded-risk': unsupportedValue(LadderIgnoredInput.FundedPhase),
+    'funded-rr': unsupportedValue(LadderIgnoredInput.FundedPhase),
+    'funded-tpd': unsupportedValue(LadderIgnoredInput.FundedPhase),
+    'idle-day-probability': unsupportedValue(LadderIgnoredInput.IdleDays),
+    ladder: unsupportedValue(LadderIgnoredInput.OwnLadder),
+    'live-transfer-hazard': unsupportedValue(LadderIgnoredInput.FundedPhase),
+    'max-attempts': unsupportedValue(LadderIgnoredInput.MaxAttempts),
+    'max-lifetime-payouts': unsupportedValue(LadderIgnoredInput.FundedPhase),
+    'path-granularity': unsupportedValue(LadderIgnoredInput.PathGranularity),
+    'rebuy-lag-days': unsupportedValue(LadderIgnoredInput.RebuyLag),
+    'request-size': unsupportedValue(LadderIgnoredInput.FundedPhase),
+    'retain-cushion': unsupportedValue(LadderIgnoredInput.FundedPhase),
+    risk: unsupportedValue(LadderIgnoredInput.OwnLadder),
+    tpd: unsupportedValue(LadderIgnoredInput.OwnLadder),
+} satisfies Record<UnsupportedLadderFlag, ArgDef>;
 
 const UNSUPPORTED_LADDER_FLAG_NAMES = Object.keys(
-    UNSUPPORTED_LADDER_FLAGS,
+    unsupportedLadderArguments,
 ) as UnsupportedLadderFlag[];
-
-const UNSUPPORTED_LADDER_FLAG_SPECS: readonly KnownUnsupportedFlag[] =
-    UNSUPPORTED_LADDER_FLAG_NAMES.map((name) => ({
-        name,
-        takesValue: UNSUPPORTED_LADDER_FLAGS[name].takesValue,
-    }));
 
 const LADDER_TABLE_COLUMNS: readonly TableColumn[] = [
     { align: 'left', label: 'ladder', width: 26 },
@@ -418,18 +376,15 @@ export function readLadderGrid(
 }
 
 function unsupportedLadderFlagReason(flag: UnsupportedLadderFlag): string {
-    const reason = ENGINE_TEXT.t(
-        `core.ladderIgnoredInput.${UNSUPPORTED_LADDER_FLAGS[flag].reason}`,
-    );
+    const reason = ignoredInputText(unsupportedLadderArguments[flag].reason);
     return `--${flag} is not supported by prop ladder: the ladder search ${reason}, so drop the flag or use prop sim`;
 }
 
 const command = defineCommand({
-    args: ladderArguments,
+    args: { ...ladderArguments, ...unsupportedLadderArguments },
     meta: {
         description:
             'Grid-search the optimal within-day risk ladder for one plan (--firm, --variant).',
-        knownUnsupportedFlags: UNSUPPORTED_LADDER_FLAG_SPECS,
         name: 'ladder',
     },
     run(context) {
@@ -531,6 +486,10 @@ function assertSupportedLadderFlags(
     }
 }
 
+function ignoredInputText(reason: LadderIgnoredInput): string {
+    return ENGINE_TEXT.t(`core.ladderIgnoredInput.${reason}`);
+}
+
 function printTable(
     title: string,
     rows: readonly LadderScore[],
@@ -553,6 +512,18 @@ function proxyRanking(
     return {
         ...ranking,
         title: `${ranking.title} (eval-stage proxy for ${ENGINE_TEXT.t(`advisor.objective.label.${objective}`)})`,
+    };
+}
+
+function unsupportedSwitch(reason: LadderIgnoredInput) {
+    return { ...unsupportedValue(reason), type: 'boolean' as const };
+}
+
+function unsupportedValue(reason: LadderIgnoredInput) {
+    return {
+        description: `Not supported: ${ignoredInputText(reason)}`,
+        reason,
+        type: 'string' as const,
     };
 }
 

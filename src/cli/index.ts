@@ -1,7 +1,6 @@
-import { defineCommand, runMain } from 'citty';
+import { defineCommand } from 'citty';
 
-import { ui } from '~/cli/base/ui';
-import { findUnknownFlag, unknownFlagMessage } from '~/cli/unknownFlagGuard';
+import { runCli } from '~/cli/base/run-cli';
 
 export const main = defineCommand({
     meta: {
@@ -27,15 +26,4 @@ export const main = defineCommand({
 
 const isEntryPoint: unknown = Reflect.get(import.meta, 'main');
 
-async function run(): Promise<void> {
-    const rawArgs = process.argv.slice(2);
-    const unknownFlag = await findUnknownFlag(rawArgs, main, 'cli');
-    if (unknownFlag === null) {
-        await runMain(main);
-    } else {
-        ui.fail(unknownFlagMessage(unknownFlag));
-        process.exitCode = 1;
-    }
-}
-
-if (isEntryPoint === true) await run();
+if (isEntryPoint === true) await runCli(main, 'cli');

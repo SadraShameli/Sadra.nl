@@ -1,8 +1,10 @@
 import type { ArgsDef } from 'citty';
 
-import { parseArgs, renderUsage } from 'citty';
+import { parseArgs, renderUsage, runCommand } from 'citty';
+import { stripVTControlCharacters } from 'node:util';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 
+import { findFlagFault } from '~/cli/base/flag-fault';
 import propGroup from '~/cli/commands/prop/group';
 import ladder, {
     buildLadderSearchOptions,
@@ -31,7 +33,6 @@ import {
     unpricedTriggerLine,
     UnpricedTriggerSurface,
 } from '~/cli/commands/prop/unpricedTrigger';
-import { findUnknownFlag } from '~/cli/unknownFlagGuard';
 import { formatPercent, NOT_APPLICABLE } from '~/lib/format';
 import {
     ApexVariant,
@@ -508,7 +509,7 @@ describe('prop ladder --help agrees with the parser (WP15 handoff)', () => {
         }
     });
 
-    it.each(DROPPED_FLAGS)('rejects the undeclared --%s', (flag) => {
+    it.each(DROPPED_FLAGS)('rejects --%s', (flag) => {
         expect(() =>
             buildLadderSearchOptions(
                 apexEodPlan(),
@@ -532,44 +533,36 @@ describe('prop ladder --help agrees with the parser (WP15 handoff)', () => {
     });
 });
 
-describe('prop ladder --help lists only what works (WP46c, N-78 follow-up)', () => {
-    it('never advertises a flag it rejects as a working option', async () => {
-        const usage = await renderUsage(ladder);
-        for (const flag of DROPPED_FLAGS) {
-            expect(isAdvertised(usage, flag), flag).toBe(false);
-        }
-    });
-
+describe('prop ladder says which trading flags it does not support (WP46c, N-78 follow-up)', () => {
     it.each(DROPPED_FLAGS)(
-        'does not declare --%s as a CLI argument, so --help never lists it',
-        (flag) => {
-            expect(Object.keys(ladderArguments)).not.toContain(flag);
+        'lists --%s in --help as not supported',
+        async (flag) => {
+            const usage = stripVTControlCharacters(await renderUsage(ladder));
+            expect(usage).toMatch(
+                new RegExp(String.raw`--${flag}(?:=<\w+>)? +Not supported: `),
+            );
         },
     );
 
-    it('does not let an unsupported flag pick up a default value nobody passed', () => {
-        const parsed = parseArgs<typeof ladderArguments>([], ladderArguments);
-        expect(() =>
-            buildLadderSearchOptions(apexEodPlan(), parsed),
-        ).not.toThrow();
-    });
+    it.each([...DROPPED_FLAGS, 'live-transfer-hazard'])(
+        'answers --%s with its own reason, not as an unknown flag (PT-73)',
+        async (flag) => {
+            await expect(
+                findFlagFault(['ladder', `--${flag}`, '1'], propGroup, 'prop'),
+            ).resolves.toBeNull();
+            const { exitCode, output } = await capturedLadder([
+                ...smallRun,
+                `--${flag}`,
+                '1',
+            ]);
+            expect(exitCode).toBe(1);
+            expect(output).toContain(
+                `--${flag} is not supported by prop ladder: `,
+            );
+        },
+    );
 
-    it('lets the shared unknown-flag guard still treat --retain-cushion as known, through the command meta instead of a declared arg', async () => {
-        const issue = await findUnknownFlag(
-            ['ladder', '--retain-cushion', '2000'],
-            propGroup,
-            'cli prop',
-        );
-        expect(issue).toBeNull();
-    });
-
-    it('explains --live-transfer-hazard as a funded-phase input the ladder search never runs, not as an unknown flag (PT-73)', async () => {
-        const issue = await findUnknownFlag(
-            ['ladder', '--live-transfer-hazard', '0.3'],
-            propGroup,
-            'cli prop',
-        );
-        expect(issue).toBeNull();
+    it('explains --live-transfer-hazard as a funded-phase input the ladder search never runs (PT-73)', () => {
         expect(() =>
             buildLadderSearchOptions(
                 apexEodPlan(),
@@ -578,16 +571,6 @@ describe('prop ladder --help lists only what works (WP46c, N-78 follow-up)', () 
         ).toThrow(
             `--live-transfer-hazard is not supported by prop ladder: the ladder search ${ENGINE_TEXT.t(`core.ladderIgnoredInput.${LadderIgnoredInput.FundedPhase}`)}, so drop the flag or use prop sim`,
         );
-    });
-
-    it('still lets the shared unknown-flag guard reject a truly unknown flag on prop ladder', async () => {
-        const issue = await findUnknownFlag(
-            ['ladder', '--totally-bogus-flag'],
-            propGroup,
-            'cli prop',
-        );
-        expect(issue?.commandPath).toBe('cli prop ladder');
-        expect(issue?.flag).toBe('--totally-bogus-flag');
     });
 });
 
@@ -799,11 +782,7 @@ async function capturedLadder(argv: string[]) {
     resetExitCode();
     let exitCode: typeof process.exitCode;
     try {
-        await ladder.run?.({
-            args: parseArgs<typeof ladderArguments>(argv, ladderArguments),
-            cmd: ladder,
-            rawArgs: argv,
-        });
+        await runCommand(ladder, { rawArgs: argv });
         exitCode = capturedExitCode();
     } finally {
         for (const spy of writeSpies) spy.mockRestore();
