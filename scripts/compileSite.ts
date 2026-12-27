@@ -1,6 +1,6 @@
 import { sentryBunPlugin } from '@sentry/bun/plugin';
 import { build, type BunPlugin, Glob } from 'bun';
-import { cp, mkdtemp, rm, symlink, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const project = process.cwd();
@@ -51,25 +51,30 @@ try {
     await stage('src/assets/images/sadra-portrait.jpg');
     await stage(IMAGE_CACHE);
     await stage('scripts/prepareRuntime.ts', 'prepareRuntime.ts');
-    await symlink(
-        path.join(project, 'node_modules'),
-        path.join(staging, 'node_modules'),
-        'junction',
-    );
+    await stage('.next/standalone/node_modules', 'node_modules');
+    await stage('node_modules/@sentry');
     await writeFile(
         path.join(staging, 'launch.mjs'),
         "import './instrumentation.mjs';\nimport './prepareRuntime.ts';\nimport './server.js';\n",
     );
     process.chdir(staging);
     const chunks = new Glob('.next/server/**/*.js');
+    const siteFiles = [
+        ...new Glob('.next/**/*').scanSync({ dot: true }),
+    ].filter(
+        (file) =>
+            !file.startsWith('.next/node_modules/') &&
+            !file.startsWith('.next/server/chunks/') &&
+            !file.endsWith('.nft.json'),
+    );
     const fonts = new Glob('node_modules/pdfkit/js/standard-fonts/*.cjs');
     await build({
         compile: {
             aot: true,
             assets: [
-                '.next',
+                ...siteFiles,
                 'public',
-                'src',
+                'src/assets',
                 'node_modules/@img',
                 'node_modules/geist/dist/fonts/geist-sans',
             ],
