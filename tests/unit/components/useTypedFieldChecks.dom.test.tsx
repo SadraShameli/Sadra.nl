@@ -97,12 +97,16 @@ it('takes over what was typed before the code arrived', async () => {
 
 function PasswordForm() {
     const form = useForm({ defaultValues: { name: '' } });
-    const { field } = useController({ control: form.control, name: 'name' });
+    const { field, fieldState } = useController({
+        control: form.control,
+        name: 'name',
+        rules: { required: MISSING },
+    });
     useOnLeave(() => form.reset());
     return (
         <form {...useTypedFieldChecks(form)}>
             <input {...field} />
-            <p>{field.value}</p>
+            <p>{fieldState.error?.message ?? field.value}</p>
         </form>
     );
 }
@@ -126,6 +130,7 @@ it('leaves a field empty that was emptied when the page was left', async () => {
     expect(shownError()).toBe('secret');
     await show('hidden');
     await show('visible');
+    await leaveField();
     expect(shownError()).toBe('');
     act(() => root.unmount());
     container.remove();

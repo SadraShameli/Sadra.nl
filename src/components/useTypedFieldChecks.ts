@@ -40,6 +40,12 @@ export function useTypedFieldChecks<
             typed.current.add(name);
         }
     }, [getValues, setValue]);
+    useEffect(() => {
+        const names = typed.current;
+        return () => {
+            names.clear();
+        };
+    }, []);
     const fieldOf = ({ target }: SyntheticEvent<HTMLFormElement>) =>
         isTextField(target) ? nameIn(getValues(), target.name) : undefined;
     return {
