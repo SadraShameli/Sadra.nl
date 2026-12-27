@@ -6,7 +6,7 @@ import { latePart } from '~/components/latePart';
 
 const harness = vi.hoisted(() => ({ ask: vi.fn() }));
 
-vi.mock('@sentry/nextjs', () => ({ captureException: vi.fn() }));
+vi.mock('~/lib/observability/browserReports', () => ({ reportError: vi.fn() }));
 
 vi.mock('~/components/NavigationBlocker', () => ({
     useAskBeforeLeavingSite: () => ({ ask: harness.ask, stay: vi.fn() }),

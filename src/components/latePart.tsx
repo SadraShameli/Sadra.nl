@@ -1,6 +1,5 @@
 'use client';
 
-import * as Sentry from '@sentry/nextjs';
 import { useTranslations } from 'next-intl';
 import { type ComponentType, use, useState } from 'react';
 
@@ -8,6 +7,7 @@ import { useAskBeforeLeavingSite } from '~/components/NavigationBlocker';
 import { SectionErrorScope } from '~/components/SectionError';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { Button } from '~/components/ui/button';
+import { reportError } from '~/lib/observability/browserReports';
 
 interface LoadedPart<Properties> {
     readonly default: ComponentType<Properties>;
@@ -74,7 +74,7 @@ async function partOrNull<Properties extends object>(
     try {
         return await load();
     } catch (error) {
-        Sentry.captureException(error);
+        reportError(error);
         return null;
     }
 }
