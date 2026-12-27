@@ -19,7 +19,7 @@ import {
     hasActiveAccountFilters,
     readOnlyAccountNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
-import { portfolioAlerts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import { portfolioAlerts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import {
     type AccountReadIssue,
     AccountReadIssueKind,

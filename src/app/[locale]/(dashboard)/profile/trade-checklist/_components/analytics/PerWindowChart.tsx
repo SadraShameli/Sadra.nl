@@ -9,7 +9,8 @@ import { ChartEmpty } from '~/components/ui/chart/chart-empty';
 import { useText } from '~/lib/i18n/useText';
 import { type LightAssessment, perWindowStats } from '~/lib/trading/analytics';
 
-import { OutcomeBarChart, OutcomeMeasure } from './OutcomeBarChart';
+import { OutcomeChart } from './OutcomeChart';
+import { OutcomeMeasure } from './OutcomeMeasure';
 
 export function PerWindowChart({
     assessments,
@@ -39,7 +40,7 @@ export function PerWindowChart({
             title={t('analytics.windowsEmptyTitle')}
         />
     ) : (
-        <OutcomeBarChart
+        <OutcomeChart
             bars={bars}
             className="app-trade-checklist__per-window-chart"
             measure={OutcomeMeasure.WinRate}

@@ -14,7 +14,7 @@ import {
 import {
     EVENT_LIST_INPUT,
     LEDGER_LIST_INPUT,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import { PageTransition } from '~/components/PageTransition';
 import { ScopedMessages } from '~/components/ScopedMessages';
 import { serverText } from '~/lib/i18n/serverText';
@@ -42,7 +42,12 @@ export default function PropAccountDetailPage({
         <PageTransition>
             <div className="app-prop-accounts__detail">
                 <ScopedMessages
-                    namespaces={['propOverview', 'propToolPages', 'propTools']}
+                    namespaces={[
+                        'propEngine',
+                        'propOverview',
+                        'propToolPages',
+                        'propTools',
+                    ]}
                 >
                     <Suspense fallback={<PendingAccountPage />}>
                         <PropAccountDetailContent params={params} />

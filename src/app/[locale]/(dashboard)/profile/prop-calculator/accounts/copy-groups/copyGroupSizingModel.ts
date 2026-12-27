@@ -3,7 +3,7 @@ import type { CopyGroupRow } from '~/app/[locale]/(dashboard)/profile/prop-calcu
 import type { AccountsText } from '~/lib/prop-accounts/core';
 import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
-import { payoutBlockReasonText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerModel';
+import { payoutBlockReasonText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutTexts';
 import { exposureUnavailableText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountStateReasonText';
 import { readinessOverridesOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/personalRuleOptions';
 import {
@@ -13,7 +13,7 @@ import {
     type OverviewPayoutRow,
     OverviewSectionStatus,
     type OverviewSnapshotRow,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import {
     type AccountExposureUnavailableReason,
     AccountStateKind,

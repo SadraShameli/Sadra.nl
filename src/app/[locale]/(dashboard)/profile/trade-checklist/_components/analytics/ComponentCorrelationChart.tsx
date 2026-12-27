@@ -16,7 +16,8 @@ import {
 } from '~/lib/trading/analytics';
 import { weightCategories } from '~/lib/trading/defaults';
 
-import { OutcomeBarChart, OutcomeMeasure } from './OutcomeBarChart';
+import { OutcomeChart } from './OutcomeChart';
+import { OutcomeMeasure } from './OutcomeMeasure';
 
 const BUCKET_PERCENT = 20;
 
@@ -50,7 +51,7 @@ export function ComponentCorrelationChart({
             title={t('analytics.correlationEmptyTitle')}
         />
     ) : (
-        <OutcomeBarChart
+        <OutcomeChart
             bars={bars}
             className="app-trade-checklist__correlation-chart"
             measure={OutcomeMeasure.AverageR}

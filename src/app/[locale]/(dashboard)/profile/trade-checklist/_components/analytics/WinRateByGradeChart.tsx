@@ -7,7 +7,8 @@ import { useIsPagePending } from '~/components/PendingPage';
 import { useText } from '~/lib/i18n/useText';
 import { type LightAssessment, winRateByGrade } from '~/lib/trading/analytics';
 
-import { OutcomeBarChart, OutcomeMeasure } from './OutcomeBarChart';
+import { OutcomeChart } from './OutcomeChart';
+import { OutcomeMeasure } from './OutcomeMeasure';
 
 export function WinRateByGradeChart({
     assessments,
@@ -31,7 +32,7 @@ export function WinRateByGradeChart({
     if (isPending) return <ChartSkeleton />;
 
     return (
-        <OutcomeBarChart
+        <OutcomeChart
             bars={bars}
             className="app-trade-checklist__win-rate-chart"
             measure={OutcomeMeasure.WinRate}

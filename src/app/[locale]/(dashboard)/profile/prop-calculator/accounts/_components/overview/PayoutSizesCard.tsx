@@ -1,6 +1,7 @@
 'use client';
 
 import { HandCoins } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import { memo, useMemo } from 'react';
 
 import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
@@ -8,10 +9,10 @@ import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculat
 import { FigureText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/FigureText';
 import { hasFigure } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/figureValues';
 import { ChartSkeleton } from '~/components/ChartSkeleton';
+import { latePart } from '~/components/latePart';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { useIsPagePending } from '~/components/PendingPage';
 import { StatStrip } from '~/components/StatStrip';
-import { HistogramChart } from '~/components/ui/chart/histogram-chart';
 import { roundBins } from '~/components/ui/chart/round-bins';
 import { currencyTicks } from '~/components/ui/chart/tick-text';
 import {
@@ -31,6 +32,14 @@ import {
 } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
+
+const HistogramChart = dynamic(
+    latePart(async () => {
+        const chart = await import('~/components/ui/chart/histogram-chart');
+        return chart.HistogramChart;
+    }),
+    { loading: () => <ChartSkeleton /> },
+);
 
 const FEWEST_GROUPS = 2;
 const MAX_PAYOUT_BINS = 16;

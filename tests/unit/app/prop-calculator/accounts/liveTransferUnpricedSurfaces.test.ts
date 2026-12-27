@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
+import { simulateGroupOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/copyGroupJobs';
 import {
     type CopyGroupWorkerMember,
     CopyGroupWorkerOutcomeKind,
-    simulateGroupOutcomeOf,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/copyGroupWorkerMessages';
 import {
     type AccountState,

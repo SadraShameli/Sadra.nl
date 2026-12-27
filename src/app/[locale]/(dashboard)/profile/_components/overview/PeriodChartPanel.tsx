@@ -11,6 +11,7 @@ import type { TextContext } from '~/lib/i18n/Translator';
 import { StartWorkoutButton } from '~/app/[locale]/(dashboard)/profile/lifting/_components/StartWorkoutButton';
 import { ChartSize, ChartSkeleton } from '~/components/ChartSkeleton';
 import { SegmentedSwitch } from '~/components/dashboard';
+import { latePart } from '~/components/latePart';
 import { Button } from '~/components/ui/button';
 import { ChartEmpty } from '~/components/ui/chart/chart-empty';
 import { SkeletonText } from '~/components/ui/skeleton';
@@ -22,10 +23,10 @@ import { OverviewMeasure } from './OverviewMeasure';
 import { OverviewPanel } from './OverviewPanel';
 
 const OverviewChart = dynamic(
-    async () => {
+    latePart(async () => {
         const charts = await import('./OverviewCharts');
         return charts.OverviewChart;
-    },
+    }),
     { loading: () => <ChartSkeleton size={ChartSize.Compact} />, ssr: false },
 );
 

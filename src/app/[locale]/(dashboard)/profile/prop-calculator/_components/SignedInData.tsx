@@ -7,7 +7,7 @@ import { HydrateClient } from '~/trpc/server';
 import { SessionHydrator } from './SessionHydrator';
 
 interface SignedInDataProperties {
-    readonly load: () => Promise<unknown>;
+    readonly load?: () => Promise<unknown>;
 }
 
 export function SignedInData(properties: SignedInDataProperties) {
@@ -21,13 +21,10 @@ export function SignedInData(properties: SignedInDataProperties) {
 async function LoadedSignedInData({ load }: SignedInDataProperties) {
     const current = await getServerSession();
     if (current === null) return null;
-    await load();
-    const { session, user } = current;
-    return (
-        <HydrateClient>
-            <SessionHydrator
-                session={{ session: { ...session, token: '' }, user }}
-            />
-        </HydrateClient>
+    const hydrator = (
+        <SessionHydrator session={{ user: { id: current.user.id } }} />
     );
+    if (load === undefined) return hydrator;
+    await load();
+    return <HydrateClient>{hydrator}</HydrateClient>;
 }

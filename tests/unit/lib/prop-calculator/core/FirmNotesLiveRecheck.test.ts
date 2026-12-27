@@ -1,16 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { E8FuturesVariant, FirmId } from '~/lib/prop-calculator/core';
-import { findFirm } from '~/lib/prop-calculator/firms';
-
-function firmNotes(firmId: FirmId): readonly string[] {
-    const firm = findFirm(firmId);
-    if (firm === undefined) throw new Error(`firm ${firmId} not registered`);
-    return firm.notes;
-}
+import { findFirm, firmNotesOf } from '~/lib/prop-calculator/firms';
 
 function noteOf(firmId: FirmId, marker: string): string {
-    const note = firmNotes(firmId).find((candidate) =>
+    const note = firmNotesOf(firmId).find((candidate) =>
         candidate.includes(marker),
     );
     if (note === undefined) {
@@ -34,7 +28,7 @@ describe('WP64 E8 Signature list price (T-29, 2026-10-02: balances.50000.price 1
 
     it('no E8 note still calls $160 the current Signature price, and one states $170 as the list price', () => {
         expect(
-            firmNotes(FirmId.E8Futures).filter(
+            firmNotesOf(FirmId.E8Futures).filter(
                 (note) =>
                     note.includes("Signature's $160") ||
                     note.includes('$160 -> $120'),
@@ -75,7 +69,7 @@ describe('WP64 E8 code notes (T-30)', () => {
 });
 
 describe('WP64 FTMO Futures notes (T-1, T-4)', () => {
-    const notes = firmNotes(FirmId.FtmoFutures);
+    const notes = firmNotesOf(FirmId.FtmoFutures);
 
     it("T-1: the reset note uses the firm's 'sooner', not 'immediately'", () => {
         const note = noteOf(FirmId.FtmoFutures, 'runEvalWithRetries');
@@ -131,7 +125,7 @@ describe('WP64 Alpha Futures notes (T-10, T-14)', () => {
 describe('WP64 Take Profit Trader notes (T-23, T-25)', () => {
     it('T-23: no note asserts that no minimum payout request exists', () => {
         expect(
-            firmNotes(FirmId.Tpt).filter((note) =>
+            firmNotesOf(FirmId.Tpt).filter((note) =>
                 note.includes('No minimum payout request size exists'),
             ),
         ).toStrictEqual([]);
@@ -160,7 +154,7 @@ describe('WP64 Take Profit Trader notes (T-23, T-25)', () => {
 describe('WP64 FundedNext notes (T-33, T-35)', () => {
     it('T-33: the minimum-trading-days reason is that the firm pages state none, not that the pages could not be found', () => {
         expect(
-            firmNotes(FirmId.FundedNext).filter((note) =>
+            firmNotesOf(FirmId.FundedNext).filter((note) =>
                 note.includes('could not independently locate'),
             ),
         ).toStrictEqual([]);

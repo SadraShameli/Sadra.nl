@@ -8,7 +8,7 @@ import {
     NO_EVENT_PREVIEW,
     RECORDABLE_EVENT_KINDS,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/eventOptions';
-import { accountEventKindLabel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import { accountEventKindLabel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/recordLabels';
 import {
     AccountEventKind,
     type AccountLifecycleState,

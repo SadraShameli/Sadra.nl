@@ -10,7 +10,7 @@ import { ACCOUNT_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calc
 import {
     EVENT_LIST_INPUT,
     LEDGER_LIST_INPUT,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import { PageTransition } from '~/components/PageTransition';
 import { PendingPage } from '~/components/PendingPage';
 import { ScopedMessages } from '~/components/ScopedMessages';
@@ -32,7 +32,12 @@ export default async function PropAccountsCopyGroupsPage() {
     return (
         <PageTransition>
             <ScopedMessages
-                namespaces={['propAccountPages', 'propToolPages', 'propTools']}
+                namespaces={[
+                    'propAccountPages',
+                    'propEngine',
+                    'propToolPages',
+                    'propTools',
+                ]}
             >
                 <div className="app-prop-accounts__copy-groups">
                     <Suspense

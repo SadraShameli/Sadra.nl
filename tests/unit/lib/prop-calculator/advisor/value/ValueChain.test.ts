@@ -22,23 +22,25 @@ import {
     type ValueAssumption,
     valueAssumptionText,
 } from '~/lib/prop-calculator/advisor/value';
+import { evalStartAccount } from '~/lib/prop-calculator/advisor/value/EvalStartAccount';
+import { MilestoneKind } from '~/lib/prop-calculator/advisor/value/MilestoneKind';
 import {
     accountAfterClosedSession,
-    MilestoneKind,
     milestoneState,
 } from '~/lib/prop-calculator/advisor/value/MilestoneState';
 import { valueAtState } from '~/lib/prop-calculator/advisor/value/ValueAtState';
 import {
-    evalStartAccount,
     firstPayoutEligibleAccount,
     freshFundedAccount,
     fundedTrackerAfterMilestonePayout,
     postFirstPayoutAccount,
     requestNowValue,
-    VALUE_CHAIN_STEP_ORDER,
     valueChain,
-    ValueChainStepKind,
 } from '~/lib/prop-calculator/advisor/value/ValueChain';
+import {
+    VALUE_CHAIN_STEP_ORDER,
+    ValueChainStepKind,
+} from '~/lib/prop-calculator/advisor/value/ValueChainStepKind';
 import { isValueResult } from '~/lib/prop-calculator/advisor/value/ValueEstimate';
 import {
     dollars,

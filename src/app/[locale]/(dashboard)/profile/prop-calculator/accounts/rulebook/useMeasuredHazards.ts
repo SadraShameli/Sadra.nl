@@ -11,9 +11,9 @@ import { ACCOUNT_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calc
 import {
     EVENT_LIST_INPUT,
     LEDGER_LIST_INPUT,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import { useIsPagePending } from '~/components/PendingPage';
-import { useSession } from '~/lib/auth/client';
+import { useSession } from '~/lib/auth/useSession';
 import { useText } from '~/lib/i18n/useText';
 import { firmKeyId, PortfolioLedger } from '~/lib/prop-accounts';
 import {

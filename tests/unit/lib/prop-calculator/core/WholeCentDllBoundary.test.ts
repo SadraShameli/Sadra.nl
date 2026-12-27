@@ -25,7 +25,7 @@ import {
     RungSizing,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
-import { FtmoFutures } from '~/lib/prop-calculator/firms';
+import { firmNotesOf, FtmoFutures } from '~/lib/prop-calculator/firms';
 import { mulberry32 } from '~/lib/prop-calculator/rng';
 import {
     LossStreak,
@@ -338,7 +338,7 @@ describe('a cushion-capped loser lands on the drawdown threshold without float d
 });
 
 function ftmoDllNote(): string {
-    const note = new FtmoFutures().notes.find((text) =>
+    const note = firmNotesOf(FirmId.FtmoFutures).find((text) =>
         text.includes('DailyLossLimitBreachEffect'),
     );
     if (note === undefined) {

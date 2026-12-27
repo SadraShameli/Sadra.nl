@@ -1,10 +1,13 @@
 'use client';
 
 import { CalendarRange } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import { memo, useState } from 'react';
 
 import { FigureText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/FigureText';
+import { ChartSize, ChartSkeleton } from '~/components/ChartSkeleton';
 import { SegmentedSwitch } from '~/components/dashboard';
+import { latePart } from '~/components/latePart';
 import { PanelErrorBoundary } from '~/components/PanelErrorBoundary';
 import { useIsPagePending } from '~/components/PendingPage';
 import { DataTableAlign, DataTableKind } from '~/components/ui/data-table';
@@ -14,11 +17,18 @@ import { useText } from '~/lib/i18n/useText';
 import type { StatementCardModel } from './overviewModel';
 import type { OverviewText } from './OverviewText';
 
-import { MonthlyPayoutChart } from './MonthlyPayoutChart';
 import { OverviewEmptyPanel, OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
 import { PurchaseCohortsView } from './PurchaseCohortsView';
+
+const MonthlyPayoutChart = dynamic(
+    latePart(async () => {
+        const chart = await import('./MonthlyPayoutChart');
+        return chart.MonthlyPayoutChart;
+    }),
+    { loading: () => <ChartSkeleton size={ChartSize.Tall} /> },
+);
 
 enum StatementCardColumn {
     CumulativeNet = 'cumulative-net',
@@ -68,10 +78,14 @@ export const StatementCard = memo(function StatementCard({
             section={OverviewSectionId.Statement}
         >
             <PanelErrorBoundary section={t('statement.chart.section')}>
-                <MonthlyPayoutChart
-                    points={model.chart}
-                    targetDollars={model.targetDollars}
-                />
+                {isPending ? (
+                    <ChartSkeleton size={ChartSize.Tall} />
+                ) : (
+                    <MonthlyPayoutChart
+                        points={model.chart}
+                        targetDollars={model.targetDollars}
+                    />
+                )}
             </PanelErrorBoundary>
             <div className="flex flex-wrap items-center gap-3 border-t border-line pt-5">
                 <SegmentedSwitch

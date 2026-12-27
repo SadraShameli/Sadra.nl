@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, LazyMotion, m } from 'framer-motion';
 import {
     ArrowLeft,
     ArrowRight,
@@ -178,22 +178,32 @@ export function WizardStepper({
                             </p>
                         </div>
 
-                        <AnimatePresence initial={false} mode="wait">
-                            <motion.div
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: -24 }}
-                                initial={{ opacity: 0, x: 24 }}
-                                key={step}
-                                transition={{ duration: 0.2 }}
-                            >
-                                <StepBody config={plan.config} step={step} />
-                            </motion.div>
-                        </AnimatePresence>
+                        <LazyMotion features={loadStepAnimation} strict>
+                            <AnimatePresence initial={false} mode="wait">
+                                <m.div
+                                    animate={{ opacity: 1, x: 0 }}
+                                    exit={{ opacity: 0, x: -24 }}
+                                    initial={{ opacity: 0, x: 24 }}
+                                    key={step}
+                                    transition={{ duration: 0.2 }}
+                                >
+                                    <StepBody
+                                        config={plan.config}
+                                        step={step}
+                                    />
+                                </m.div>
+                            </AnimatePresence>
+                        </LazyMotion>
                     </CardContent>
                 </Card>
             </ChecklistFrame>
         </FormProvider>
     );
+}
+
+async function loadStepAnimation() {
+    const { domAnimation } = await import('framer-motion');
+    return domAnimation;
 }
 
 function stepFields(

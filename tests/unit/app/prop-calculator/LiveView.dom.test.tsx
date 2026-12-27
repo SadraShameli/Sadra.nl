@@ -42,7 +42,7 @@ const sessionMock = vi.fn(() => ({
     isPending: false,
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => sessionMock(),
 }));
 

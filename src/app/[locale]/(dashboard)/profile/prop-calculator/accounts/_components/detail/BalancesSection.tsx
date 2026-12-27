@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 
 import { ChartSize, ChartSkeleton } from '~/components/ChartSkeleton';
 import { SegmentedSwitch } from '~/components/dashboard';
+import { latePart } from '~/components/latePart';
 import { MissingValue } from '~/components/MissingValue';
 import { NearViewport } from '~/components/NearViewport';
 import {
@@ -39,10 +40,10 @@ import {
 } from './DetailParts';
 
 const BalanceChart = dynamic(
-    async () => {
+    latePart(async () => {
         const chart = await import('./BalanceChart');
         return chart.BalanceChart;
-    },
+    }),
     { loading: () => <ChartSkeleton size={ChartSize.Compact} /> },
 );
 

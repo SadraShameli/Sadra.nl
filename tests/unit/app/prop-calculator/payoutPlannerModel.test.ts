@@ -1,20 +1,22 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
-    joinedPayoutPath,
-    payoutBlockReasonText,
     payoutFirmMinimumMessage,
-    payoutPathStepText,
     type PayoutPlannerAccountInput,
     type PayoutPlannerImplausibleResult,
     type PayoutPlannerNeedsInputResult,
     PayoutPlannerResultKind,
     type PayoutPlannerUnreadableResult,
-    payoutWaitText,
     planPayoutOutlook,
     planPayoutReadiness,
     simStayCeilingText,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerModel';
+import {
+    joinedPayoutPath,
+    payoutBlockReasonText,
+    payoutPathStepText,
+    payoutWaitText,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutTexts';
 import {
     CumulativeAmountTrigger,
     type Dollars,

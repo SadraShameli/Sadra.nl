@@ -130,7 +130,7 @@ vi.mock('next/navigation', () => ({
     useSearchParams: () => new URLSearchParams(searchState.query),
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => sessionState.current,
 }));
 

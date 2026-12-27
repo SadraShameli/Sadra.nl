@@ -28,6 +28,7 @@ import {
     ALL_FIRMS,
     findFirm,
     findLivePlanBuilder,
+    firmNotesOf,
 } from '~/lib/prop-calculator/firms';
 import { FtmoFutures } from '~/lib/prop-calculator/firms/ftmo-futures/FtmoFutures';
 import { runDay } from '~/lib/prop-calculator/simulator/day';
@@ -572,7 +573,7 @@ describe('idle days are simulable in FTMO Futures Evaluation (no closure rule, b
 });
 
 describe('the FTMO Futures retry note matches the T29 retry loop', () => {
-    const notes = new FtmoFutures().notes;
+    const notes = firmNotesOf(FirmId.FtmoFutures);
     const retryNote = notes.find((note) => note.includes('runEvalWithRetries'));
 
     it('says every failed attempt is retried, a timeout of the modeled eval horizon as well as a bust', () => {

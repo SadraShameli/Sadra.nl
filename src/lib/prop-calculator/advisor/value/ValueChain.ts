@@ -44,13 +44,14 @@ import {
     liveTransferValueAfterPayout,
 } from '~/lib/prop-calculator/simulator';
 
+import { evalStartAccount } from './EvalStartAccount';
+import { MilestoneKind } from './MilestoneKind';
 import {
     accountAfterClosedSession,
     copiedFundedTracker,
     documentedPayoutEvaluation,
     documentedRetainedCushion,
     type FundedMilestone,
-    MilestoneKind,
     milestoneState,
 } from './MilestoneState';
 import {
@@ -60,6 +61,7 @@ import {
     ValueAssumptionKind,
 } from './ValueAssumption';
 import { valueAtState } from './ValueAtState';
+import { ValueChainStepKind } from './ValueChainStepKind';
 import {
     type ValueNotModeledResult,
     type ValueOutcome,
@@ -77,20 +79,6 @@ const ELIGIBILITY_SESSION_SLACK = 2;
 const ONE_DOLLAR = 1;
 
 export const REQUEST_NOW_LIVE_TRIAL_CAP = 500;
-
-export enum ValueChainStepKind {
-    EvalStart = 'eval-start',
-    FirstPayoutEligible = 'first-payout-eligible',
-    FreshFunded = 'fresh-funded',
-    PostFirstPayout = 'post-first-payout',
-}
-
-export const VALUE_CHAIN_STEP_ORDER: readonly ValueChainStepKind[] = [
-    ValueChainStepKind.EvalStart,
-    ValueChainStepKind.FreshFunded,
-    ValueChainStepKind.FirstPayoutEligible,
-    ValueChainStepKind.PostFirstPayout,
-];
 
 enum EligibilityShortfall {
     HardBreach = 'hard-breach',
@@ -137,21 +125,6 @@ type PayoutBlocker = EligibilityShortfall | PayoutGate;
 
 class ChainStepFailure {
     constructor(readonly reason: string) {}
-}
-
-export function evalStartAccount(plan: Plan): ReconstructedFundedOrEvalAccount {
-    const state = plan.initialState();
-    return {
-        assumptions: [],
-        contractLimit: null,
-        cushion: state.balance - state.threshold,
-        fundedTracker: null,
-        kind: TradingPhase.Eval,
-        ...NO_PENDING_PAYOUT_COUNTS,
-        plan,
-        resolvedDailyLossLimit: null,
-        state,
-    };
 }
 
 export function firstPayoutEligibleAccount(

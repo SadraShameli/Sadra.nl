@@ -13,7 +13,8 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 
-import { MilestoneKind, milestoneState } from './MilestoneState';
+import { MilestoneKind } from './MilestoneKind';
+import { milestoneState } from './MilestoneState';
 import { valueAtState } from './ValueAtState';
 import { requestNowValue, requireValue } from './ValueChain';
 import {

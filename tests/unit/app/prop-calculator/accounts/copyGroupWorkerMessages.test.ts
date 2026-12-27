@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest';
 
 import type { WorkerTaskRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
 
+import { simulateGroupOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/copyGroupJobs';
 import {
     copyGroupRequestCacheKey,
     type CopyGroupWorkerMember,
     CopyGroupWorkerOutcomeKind,
     type CopyGroupWorkerRequest,
-    simulateGroupOutcomeOf,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/copyGroupWorkerMessages';
 import {
     type AccountState,

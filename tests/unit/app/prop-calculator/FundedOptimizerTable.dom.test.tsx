@@ -34,7 +34,7 @@ import { withMessages } from '../../../stubs/withMessages';
 import { infoText } from './infoPopover';
 import { clickColumnHeader } from './tableSorting';
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({
         data: null,
         error: null,

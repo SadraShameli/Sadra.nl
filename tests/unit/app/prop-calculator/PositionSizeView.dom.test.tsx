@@ -20,7 +20,7 @@ const harness = vi.hoisted(() => ({
     session: null as null | { user: { id: string } },
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({
         data: harness.session,
         error: null,

@@ -10,30 +10,25 @@ import { findFirm } from '~/lib/prop-calculator/firms';
 
 import {
     buildDocumentedDayPolicies,
-    documentedLiveTransferHazard,
     documentedSizedFundedRisk,
-    resolveDocumentedPayoutRequestSize,
-    resolveDocumentedPlan,
-    resolveDocumentedRetainedCushion,
-    verifiedCumulativeTriggerOf,
 } from './documentedPolicySimInputs';
 import {
     type DocumentedPolicySpec,
     documentedPolicySpecSchema,
 } from './DocumentedPolicySpec';
-
-export enum DocumentedPolicyTimelineGap {
-    CumulativePayoutTrigger = 'cumulative-payout-trigger',
-    FundedRrDiffersFromStrategyRr = 'funded-rr-differs-from-strategy-rr',
-    IntradayPathStepsPerR = 'intraday-path-steps-per-r',
-    LiveAccountMoney = 'live-account-money',
-    RebuyLagDays = 'rebuy-lag-days',
-}
+import {
+    DOCUMENTED_POLICY_TIMELINE_GAPS,
+    DocumentedPolicyTimelineGap,
+} from './DocumentedPolicyTimelineGap';
+import {
+    documentedLiveTransferHazard,
+    resolveDocumentedPayoutRequestSize,
+    resolveDocumentedPlan,
+    resolveDocumentedRetainedCushion,
+    verifiedCumulativeTriggerOf,
+} from './documentedTerms';
 
 const FUNDED_RR_TOLERANCE = 1e-9;
-
-export const DOCUMENTED_POLICY_TIMELINE_GAPS: readonly DocumentedPolicyTimelineGap[] =
-    Object.values(DocumentedPolicyTimelineGap);
 
 export function applicableTimelineGaps(
     spec: DocumentedPolicySpec,

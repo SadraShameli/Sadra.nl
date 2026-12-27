@@ -3,13 +3,17 @@
 import { type ComponentProps, lazy } from 'react';
 
 import { ChartSize } from '~/components/ChartSkeleton';
+import { latePart } from '~/components/latePart';
 import { NearViewport } from '~/components/NearViewport';
 
 import { PlotPlaceholder } from './charts/PlotPlaceholder';
 import { PRINT_READY_AFTER_MS } from './printReady';
 
 const DistributionChart = lazy(
-    () => import('./AccountsPassedDistributionChart'),
+    latePart(async () => {
+        const part = await import('./AccountsPassedDistributionChart');
+        return part.default;
+    }),
 );
 
 const NEAR_PX = 240;

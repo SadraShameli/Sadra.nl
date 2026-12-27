@@ -6,6 +6,10 @@ import { type ReactNode, useCallback, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
 import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type {
+    OverviewAlert,
+    OverviewAlerts,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import { useIntentPrefetch } from '~/app/[locale]/(app)/_components/useIntentPrefetch';
@@ -43,11 +47,11 @@ import { AccountFromStateViewKind } from '~/app/[locale]/(dashboard)/profile/pro
 import {
     EVENT_LIST_INPUT,
     LEDGER_LIST_INPUT,
-    type OverviewAlert,
-    type OverviewAlerts,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
+import {
     OverviewSectionStatus,
     PortfolioSource,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import {
     ErrorNoticeTitle,
     FirmListNotice,

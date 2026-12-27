@@ -20,7 +20,7 @@ import {
     type DocumentedPolicySpec,
     runPayoutSizeSweep,
 } from '~/lib/prop-calculator/advisor';
-import { PayoutSizeSweepResultKind } from '~/lib/prop-calculator/advisor/PayoutSizeSweep';
+import { PayoutSizeSweepResultKind } from '~/lib/prop-calculator/advisor/PayoutSizeSweepResultKind';
 import {
     freshFundedAccount,
     fundedValueEstimate,

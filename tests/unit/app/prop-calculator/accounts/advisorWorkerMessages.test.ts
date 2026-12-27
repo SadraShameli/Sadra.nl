@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-    AdvisorRequestOutcomeKind,
     advisorRequestOutcomeOf,
     advisorValueOutcomeOf,
+    reconstructedAccountOf,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/advisorJobs';
+import {
+    AdvisorRequestOutcomeKind,
     type AdvisorValueRequest,
     advisorWorkerCacheKey,
     type AdvisorWorkerRequest,
-    reconstructedAccountOf,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/advisorWorkerMessages';
 import {
     type AccountState,

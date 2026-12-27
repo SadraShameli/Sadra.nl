@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 
-import { useSession } from '~/lib/auth/client';
+import { useSession } from '~/lib/auth/useSession';
 import {
     DEFAULT_RULEBOOK,
     type RulebookParameters,

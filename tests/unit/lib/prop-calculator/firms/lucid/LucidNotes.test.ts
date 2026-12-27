@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { LucidTrading } from '~/lib/prop-calculator/firms';
+import { FirmId } from '~/lib/prop-calculator/core';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 
 function liveNote(): string {
-    const note = new LucidTrading().notes.find((candidate) =>
+    const note = firmNotesOf(FirmId.Lucid).find((candidate) =>
         candidate.startsWith('LucidLive (live.md)'),
     );
     if (note === undefined) throw new Error('no LucidLive note');
@@ -37,7 +38,7 @@ describe('Lucid Live notes match the end-of-day contract tiers (N-68, N-5)', () 
     });
 
     it('no Lucid note says the LucidLive contract tiers set no tierBasis', () => {
-        const notes = new LucidTrading().notes;
+        const notes = firmNotesOf(FirmId.Lucid);
 
         expect(
             notes.some((note) =>

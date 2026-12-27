@@ -9,12 +9,12 @@ import {
 import { errorText } from '~/lib/i18n/ErrorText';
 import { findFirm, withPlanOptIns } from '~/lib/prop-calculator';
 
-import {
-    advisorRequestOutcomeOf,
-    advisorValueOutcomeOf,
-    type AdvisorWorkerRequest,
-    type AdvisorWorkerResult,
+import type {
+    AdvisorWorkerRequest,
+    AdvisorWorkerResult,
 } from './advisorWorkerMessages';
+
+import { advisorRequestOutcomeOf, advisorValueOutcomeOf } from './advisorJobs';
 
 function fail(runId: number, reason: string): void {
     const message: WorkerTaskMessage<never, never> = {

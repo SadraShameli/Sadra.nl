@@ -8,6 +8,7 @@ import { toast } from 'sonner';
 
 import { labelColumn } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/labelColumn';
 import { DATE_AFTER_NUMBER_CLASS } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/tableSpacing';
+import { TrendChart } from '~/app/[locale]/(dashboard)/profile/_components/TrendChart';
 import { ChartSkeleton } from '~/components/ChartSkeleton';
 import { LoadNotice } from '~/components/LoadedContent';
 import { MissingValue } from '~/components/MissingValue';
@@ -50,7 +51,6 @@ import {
     measurementUnitFor,
     measurementValue,
 } from './measurementText';
-import { TrendChart } from './TrendChart';
 
 const CHANGE_DAYS = 30;
 const EXPECTED_MEASUREMENTS = 6;

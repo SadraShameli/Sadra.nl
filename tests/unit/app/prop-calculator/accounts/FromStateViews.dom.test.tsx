@@ -4,11 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { NextPayoutCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 
+import { overviewOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewJobs';
 import {
     overviewAccountRequestsFor,
     type OverviewOutcome,
     OverviewOutcomeKind,
-    overviewOutcomeOf,
     type OverviewRequest,
     overviewRequestKey,
     OverviewRequestKind,

@@ -1,15 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
+import type { OverviewModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+
 import { PENDING_FIGURE } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/figureValues';
 import {
     finishedOverviewOf,
     isOverviewRunning,
     withLastOverview,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/lastOverviewFigures';
-import {
-    type OverviewModel,
-    OverviewSectionStatus,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import { OverviewSectionStatus } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 
 function overviewOf(row: {
     readonly costPerFunded: string;

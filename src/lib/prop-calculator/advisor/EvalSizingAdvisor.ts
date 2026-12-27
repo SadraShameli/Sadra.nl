@@ -33,6 +33,10 @@ import type {
     EngineOptimumRequest,
     LadderSearchRequest,
 } from './EngineOptimumRequest';
+import type {
+    EngineOptimumRunnerResult,
+    LadderScoredEngineOptimumResult,
+} from './EngineOptimumRunner';
 import type { ReconstructedFundedOrEvalAccount } from './ReconstructedAccount';
 import type { RulebookParameters } from './Rulebook';
 
@@ -60,14 +64,10 @@ import {
 } from './DifferenceReason';
 import { NO_COMMISSION } from './DocumentedSizing';
 import {
-    type EngineOptimumRunnerResult,
-    LadderEngineOptimumResultKind,
-    type LadderScoredEngineOptimumResult,
-} from './EngineOptimumRunner';
-import {
     buildEnginePolicy,
     type MeasuredRebuyLag,
 } from './EnginePolicyBuilder';
+import { LadderEngineOptimumResultKind } from './LadderEngineOptimumResultKind';
 import { NO_PERSONAL_CAPS, type PersonalCaps } from './PersonalCaps';
 import { advisorPlaceableMinimum } from './PlaceableMinimum';
 import { type EnginePolicy, personalDayLimitsOf } from './policy';

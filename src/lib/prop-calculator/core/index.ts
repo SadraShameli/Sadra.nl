@@ -209,6 +209,7 @@ export {
     Underlying,
 } from './Instruments';
 export { LadderIgnoredInput } from './LadderIgnoredInputs';
+export { LADDER_EVAL_PASS_FLOOR, MAX_LADDER_SLOTS } from './LadderLimits';
 export {
     assertLadderGridSize,
     buildLadderGrid,
@@ -218,7 +219,6 @@ export {
     defaultLadderGridMax,
     enumerateDay,
     GRID_COUNT_TOLERANCE,
-    LADDER_EVAL_PASS_FLOOR,
     type LadderAttemptStats,
     ladderFrontier,
     type LadderGridConfig,
@@ -236,7 +236,6 @@ export {
     type LadderSearchResult,
     ladderTrialStreams,
     MAX_LADDER_GRID_SIZE,
-    MAX_LADDER_SLOTS,
     rankLadderScores,
     runLadderSearch,
     scoreLadder,

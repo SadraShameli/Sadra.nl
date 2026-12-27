@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { FirmId } from '~/lib/prop-calculator/core';
-import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 import { buildAlphaFuturesLivePlan } from '~/lib/prop-calculator/firms/alphafutures/AlphaFuturesLive';
 
 function alphaLiveNote(): string {
-    const note = ALL_FIRMS.find(
-        (firm) => firm.id === FirmId.AlphaFutures,
-    )?.notes.find((candidate) => candidate.includes('AlphaFuturesLive.ts'));
+    const note = firmNotesOf(FirmId.AlphaFutures).find((candidate) =>
+        candidate.includes('AlphaFuturesLive.ts'),
+    );
     if (note === undefined) throw new Error('no Alpha Futures live note');
     return note;
 }

@@ -1,5 +1,6 @@
+import type { Plan } from '~/lib/prop-calculator/core';
+
 import { liveTransferAssumptionOf } from '~/lib/prop-calculator/advisor/Assumption';
-import { fundedCycleSeedFromTracker } from '~/lib/prop-calculator/advisor/FundedFromStateSweep';
 import {
     type DocumentedPolicySpec,
     pricedCumulativeTriggerAssumptionOf,
@@ -7,18 +8,16 @@ import {
 } from '~/lib/prop-calculator/advisor/policy';
 import {
     type ReconstructedAccount,
-    type ReconstructedFundedOrEvalAccount,
     ReconstructedLiveKind,
 } from '~/lib/prop-calculator/advisor/ReconstructedAccount';
-import { type Plan, TradingPhase } from '~/lib/prop-calculator/core';
 import {
     type FreshRun,
     freshRunOf,
     type FromStateSimInputs,
-    type SimStart,
     simulateFromState,
 } from '~/lib/prop-calculator/simulator';
 
+import { startStateOf } from './StartState';
 import {
     notModeled,
     type ValueOutcome,
@@ -27,29 +26,6 @@ import {
 } from './ValueEstimate';
 
 const FRESH_RUNS = new WeakMap<DocumentedPolicySpec, WeakMap<Plan, FreshRun>>();
-
-export function startStateOf(
-    plan: Plan,
-    account: ReconstructedFundedOrEvalAccount,
-): SimStart {
-    if (account.kind === TradingPhase.Eval) {
-        return { phase: TradingPhase.Eval, state: account.state };
-    }
-    if (account.fundedTracker === null) {
-        throw new Error(
-            'valueAtState: a funded account needs its funded cycle tracker',
-        );
-    }
-    return {
-        phase: TradingPhase.Funded,
-        seed: fundedCycleSeedFromTracker(
-            plan,
-            account.state,
-            account.fundedTracker,
-        ),
-        state: account.state,
-    };
-}
 
 export function valueAtState(
     account: ReconstructedAccount,

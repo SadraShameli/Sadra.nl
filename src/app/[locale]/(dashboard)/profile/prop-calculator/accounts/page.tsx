@@ -8,6 +8,10 @@ import {
     readPageName,
 } from '~/app/[locale]/(dashboard)/_components/readPageName';
 import { AccountsPageHeader } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountsPageHeader';
+import {
+    EVENT_LIST_INPUT,
+    LEDGER_LIST_INPUT,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import { PageTransition } from '~/components/PageTransition';
 import { ScopedMessages } from '~/components/ScopedMessages';
 import { Button } from '~/components/ui/button';
@@ -19,10 +23,6 @@ import { routes } from '~/lib/site/routes';
 import { HydrateClient, prefetch, trpc } from '~/trpc/server';
 
 import { ACCOUNT_LIST_INPUT } from './_components/accountListFilters';
-import {
-    EVENT_LIST_INPUT,
-    LEDGER_LIST_INPUT,
-} from './_components/overview/overviewModel';
 import {
     OverviewView,
     PendingOverview,
@@ -55,7 +55,12 @@ export default async function PropAccountsPage() {
                     title={title}
                 />
                 <ScopedMessages
-                    namespaces={['propOverview', 'propToolPages', 'propTools']}
+                    namespaces={[
+                        'propEngine',
+                        'propOverview',
+                        'propToolPages',
+                        'propTools',
+                    ]}
                 >
                     <Suspense fallback={<PendingOverview />}>
                         <PropAccountsContent />

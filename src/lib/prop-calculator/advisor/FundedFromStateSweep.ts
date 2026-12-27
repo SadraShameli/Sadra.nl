@@ -1,10 +1,5 @@
-import {
-    type AccountState,
-    type FundedCycleSeed,
-    type FundedCycleTracker,
-    PayoutDayGateBasis,
-    type Plan,
-} from '~/lib/prop-calculator/core';
+import type { Plan } from '~/lib/prop-calculator/core';
+
 import {
     buildFundedCandidates,
     FundedCandidateBuildKind,
@@ -36,13 +31,9 @@ import {
     type FundedWinnerPolicy,
 } from './EngineOptimum';
 import { applyEnginePolicy } from './EnginePolicyBuilder';
+import { FundedFromStateOptimumResultKind } from './FundedFromStateOptimumResultKind';
 import { fundedWinnerPolicyOf } from './FundedWinnerPolicy';
 import { applyPersonalDayLimits, type EnginePolicy } from './policy';
-
-export enum FundedFromStateOptimumResultKind {
-    NoCandidates = 'no-candidates',
-    Optimum = 'optimum',
-}
 
 export interface FundedFromStateNoCandidatesResult {
     readonly kind: FundedFromStateOptimumResultKind.NoCandidates;
@@ -85,26 +76,6 @@ export interface FundedFromStateSweepRequest {
 
 export type FundedFromStateSweepResult =
     FundedFromStateNoCandidatesResult | FundedFromStateOptimumFoundResult;
-
-export function fundedCycleSeedFromTracker(
-    plan: Plan,
-    state: AccountState,
-    tracker: FundedCycleTracker,
-): FundedCycleSeed {
-    return {
-        calendarDayGateProgress:
-            plan.payoutDayGateBasis ===
-            PayoutDayGateBasis.CalendarDaysSinceFirstTradeOrPayout
-                ? tracker.dayGateProgress(plan, state)
-                : 0,
-        cumulativePayout: tracker.cumulativePayout,
-        cycleBestDayProfit: tracker.cycleBestDayProfit,
-        fundedResetsUsed: tracker.fundedResetsUsed,
-        lastPayoutBalance: tracker.lastPayoutBalance,
-        payoutsIssued: tracker.payoutsIssued,
-        qualifyingDaysAtLastPayout: tracker.qualifyingDaysAtLastPayout,
-    };
-}
 
 export function runFundedFromStateSweep(
     plan: Plan,

@@ -17,7 +17,7 @@ import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 
-import { type SetupChecklistCardModel, SetupRowStatus } from './overviewModel';
+import { type SetupChecklistCardModel, SetupRowStatus } from './hubPortfolio';
 import { OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 

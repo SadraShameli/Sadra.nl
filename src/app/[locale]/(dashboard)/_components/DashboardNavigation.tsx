@@ -2,7 +2,15 @@
 
 import { ChevronDown, ChevronRight, Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { Suspense, use, useRef, useState } from 'react';
+import {
+    type ComponentProps,
+    type ComponentType,
+    Suspense,
+    use,
+    useEffect,
+    useRef,
+    useState,
+} from 'react';
 
 import { BlockableLink } from '~/components/NavigationBlocker';
 import { Button } from '~/components/ui/button';
@@ -33,15 +41,19 @@ import { type Role, ROLE } from '~/lib/auth/roles';
 import { usePathname } from '~/lib/i18n/navigation';
 import { cn } from '~/lib/utilities';
 
+import type { DashboardCommandPalette } from './DashboardCommandPalette';
 import type { DashboardUser } from './DashboardUser';
 
 import {
     DashboardAccountMenu,
     DashboardAccountMenuSkeleton,
 } from './DashboardAccountMenu';
-import { DashboardCommandPalette } from './DashboardCommandPalette';
+import {
+    loadCommandPalette,
+    loadMenuDialog,
+    prepareDialog,
+} from './dashboardDialogs';
 import { FOLDED_BEFORE_START_CLASS } from './DashboardFrame';
-import { DashboardMenuDialog } from './DashboardMenuDialog';
 import {
     DashboardToolPages,
     NAVIGATION_TEXT_CLASS,
@@ -56,6 +68,8 @@ import {
     dashboardLocation,
 } from './navigationItems';
 import { SessionWatch } from './SessionWatch';
+import { useDialogOnDemand } from './useDialogOnDemand';
+import { usePaletteHint, usePaletteShortcut } from './usePaletteShortcut';
 import { DashboardUserContext, VisitorLock } from './VisitorLock';
 
 interface SignedInProperties {
@@ -67,7 +81,16 @@ const EVERYONE_GROUPS = sidebarGroupsFor(ROLE.USER);
 export function DashboardNavigation({ user }: SignedInProperties) {
     const t = useTranslations('profile');
     const { isMobile } = useSidebar();
+    const palette = useDialogOnDemand(loadCommandPalette);
+    const paletteHint = usePaletteHint();
     const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+    const openPalette = async () => {
+        if (await palette.demand()) setIsPaletteOpen(true);
+    };
+    usePaletteShortcut(() => {
+        if (isPaletteOpen) setIsPaletteOpen(false);
+        else void openPalette();
+    });
     const list = useRef<HTMLDivElement>(null);
     const hasMoreBelow = useHasMoreBelow(list, !isMobile);
     return (
@@ -76,6 +99,8 @@ export function DashboardNavigation({ user }: SignedInProperties) {
                 <NavigationDialogs
                     isPaletteOpen={isPaletteOpen}
                     onPaletteOpenChange={setIsPaletteOpen}
+                    onSearch={() => void openPalette()}
+                    Palette={palette.Dialog}
                     user={user}
                 />
             </Suspense>
@@ -94,7 +119,11 @@ export function DashboardNavigation({ user }: SignedInProperties) {
                         <Button
                             aria-label={t('search.placeholder')}
                             className="mb-1 h-8.5 w-full justify-start px-3! font-normal text-ink-muted group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0! max-[1200px]:in-data-[starting=true]:justify-center max-[1200px]:in-data-[starting=true]:px-0!"
-                            onClick={() => setIsPaletteOpen(true)}
+                            onClick={() => void openPalette()}
+                            onFocus={() => prepareDialog(loadCommandPalette)}
+                            onPointerEnter={() =>
+                                prepareDialog(loadCommandPalette)
+                            }
                             type="button"
                             variant="outline"
                         >
@@ -113,7 +142,7 @@ export function DashboardNavigation({ user }: SignedInProperties) {
                                     FOLDED_BEFORE_START_CLASS,
                                 )}
                             >
-                                ⌘ K
+                                {paletteHint}
                             </Kbd>
                         </Button>
                     </SidebarHeader>
@@ -147,25 +176,44 @@ export function DashboardNavigation({ user }: SignedInProperties) {
 function NavigationDialogs({
     isPaletteOpen,
     onPaletteOpenChange,
+    onSearch,
+    Palette,
     user,
 }: SignedInProperties & {
     readonly isPaletteOpen: boolean;
     readonly onPaletteOpenChange: (isOpen: boolean) => void;
+    readonly onSearch: () => void;
+    readonly Palette: ComponentType<
+        ComponentProps<typeof DashboardCommandPalette>
+    > | null;
 }) {
     const known = use(user);
     const groups = dashboardGroupsFor(known?.role ?? ROLE.USER);
+    const { demand, Dialog: Menu } = useDialogOnDemand(loadMenuDialog);
+    const { openMobile, setOpenMobile } = useSidebar();
+    const isMenuMissing = openMobile && Menu === null;
+    useEffect(() => {
+        if (!isMenuMissing) return;
+        void (async () => {
+            if (!(await demand())) setOpenMobile(false);
+        })();
+    }, [demand, isMenuMissing, setOpenMobile]);
     return (
         <>
-            <DashboardCommandPalette
-                groups={groups}
-                isOpen={isPaletteOpen}
-                onOpenChange={onPaletteOpenChange}
-            />
-            <DashboardMenuDialog
-                groups={groups}
-                isVisitor={known === null}
-                onSearch={() => onPaletteOpenChange(true)}
-            />
+            {Palette !== null && (
+                <Palette
+                    groups={groups}
+                    isOpen={isPaletteOpen}
+                    onOpenChange={onPaletteOpenChange}
+                />
+            )}
+            {Menu !== null && (
+                <Menu
+                    groups={groups}
+                    isVisitor={known === null}
+                    onSearch={onSearch}
+                />
+            )}
         </>
     );
 }

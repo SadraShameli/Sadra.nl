@@ -33,4 +33,4 @@ export const authClient = createAuthClient({
     plugins: [magicLinkClient(), emailOTPClient(), adminClient({ ac, roles })],
 });
 
-export const { signIn, signOut, signUp, useSession } = authClient;
+export const { signIn, signOut, signUp } = authClient;

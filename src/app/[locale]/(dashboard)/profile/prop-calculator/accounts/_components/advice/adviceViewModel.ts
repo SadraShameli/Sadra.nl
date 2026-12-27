@@ -7,7 +7,7 @@ import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import type { DpValueSample } from '~/lib/schemas/propAccountOutputs';
 
 import { describeUnscorableLadderRun } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ladderUnscorable';
-import { payoutBlockReasonText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerModel';
+import { payoutBlockReasonText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutTexts';
 import { sentenceOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
 import {
     type Dollars,
@@ -87,7 +87,7 @@ import {
 
 import { accountActionFor } from './accountActionModel';
 
-export { payoutBlockReasonText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerModel';
+export { payoutBlockReasonText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutTexts';
 
 export enum AdviceDisplayKind {
     Ready = 'ready',

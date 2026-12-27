@@ -16,12 +16,10 @@ import {
     ReconstructedLiveKind,
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
+import { evalStartAccount } from '~/lib/prop-calculator/advisor/value/EvalStartAccount';
 import { tradeValueSwing } from '~/lib/prop-calculator/advisor/value/TradeValueSwing';
 import { valueAtState } from '~/lib/prop-calculator/advisor/value/ValueAtState';
-import {
-    evalStartAccount,
-    freshFundedAccount,
-} from '~/lib/prop-calculator/advisor/value/ValueChain';
+import { freshFundedAccount } from '~/lib/prop-calculator/advisor/value/ValueChain';
 import {
     isValueResult,
     type ValueResult,

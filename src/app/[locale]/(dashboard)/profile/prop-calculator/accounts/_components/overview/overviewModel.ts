@@ -4,15 +4,11 @@ import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calc
 import type { AppRoute } from '~/lib/i18n/AppRoute';
 import type { AccountsText } from '~/lib/prop-accounts/core';
 import type { EngineText } from '~/lib/prop-calculator/EngineText';
-import type {
-    PropAccountRow,
-    PropAccountSnapshotRow,
-} from '~/server/db/schemas/prop';
 
 import {
     payoutBlockReasonText,
     payoutWaitText,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutTexts';
 import {
     type AccountFromStateFigures,
     type DocumentedRunFigures,
@@ -29,15 +25,12 @@ import {
     type PayoutSizeOptimumFigures,
     type PlanValuesFigures,
     type PortfolioProjectionFigures,
-    withPreviousAccount,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
-import { alertSubjectView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import {
     accountStateUnavailableText,
     exposureUnavailableText,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountStateReasonText';
 import {
-    accountFromStateRequestOf,
     readinessBoardInputsOf,
     readinessOverridesOf,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/personalRuleOptions';
@@ -53,36 +46,19 @@ import {
     periodTerminated,
     sentenceOf,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
-import { errorMessage } from '~/lib/errorMessage';
 import {
-    type AccountAlert,
     AccountEventKind,
     type AccountExposure,
     accountsPartText,
     AccountStage,
     accountStageLabel,
-    type AccountStateAccountRow,
     type AccountStateEntry,
     AccountStateKind,
-    type AccountStateSnapshotRow,
-    accountStatesOf,
     AccountStateUnavailableKind,
     type AccountStateUnavailableReason,
-    type AlertAccountRow,
     type AlertContext,
     type AlertCopyGroupRow,
-    type AlertDecisionRow,
-    AlertEvaluator,
-    type AlertEventRow,
-    type AlertInputs,
-    AlertKind,
-    alertKindLabel,
-    alertMessage,
-    type AlertPayoutRow,
-    type AlertRoundRow,
-    type AlertSeverity,
     type AlertSnapshotRow,
-    AlertSubjectKind,
     type AttemptThroughput,
     attemptThroughput,
     AVERAGE_DAYS_PER_MONTH,
@@ -99,7 +75,6 @@ import {
     dayLossBreakdown,
     dayLossShareOfContext,
     decisionAdherenceOf,
-    DEFAULT_ALERT_RULES,
     DEFAULT_MIN_RATE_SAMPLES,
     describePlanOptIn,
     diversification,
@@ -119,16 +94,12 @@ import {
     firmKeyLabel,
     firmKeyOf,
     type FirmPayoutCount,
-    firmPayoutCountOrNull,
     firmPayoutCounts,
     type FirmProfitConcentration,
     firmProfitConcentrationOfContext,
-    firmReconciliation,
-    type FirmReconciliationEntry,
     type FirmReturn,
     firmReturns,
     type FirmShare,
-    type FirmVerificationDate,
     fundedPayoutDistribution,
     fundedSlotCountsOf,
     fundingTotals,
@@ -142,18 +113,12 @@ import {
     isActiveAccount,
     isEndedStatus,
     isHeldAccount,
-    isModeledAccount,
     IsoDateError,
     latestTwoSnapshots,
     type LedgerAccount,
     type LedgerAccountRow,
-    type LedgerEventRow,
-    type LedgerFeeRow,
-    type LedgerFirmStatementRow,
     type LedgerPayoutRow,
-    type LedgerRoundRow,
     ledgerTimeline,
-    type LedgerTransferRow,
     LiveProximityCountStatus,
     LiveProximityStatus,
     liveTransitionProximity,
@@ -165,7 +130,6 @@ import {
     type MonthlyStatement,
     monthlyStatement,
     type MonthlyStatementTargets,
-    NO_ACCOUNT_STATES,
     NO_FIRM_PAYOUT_COUNTS,
     paidAmountInterval,
     paidPayoutCash,
@@ -208,50 +172,35 @@ import {
     type RepeatabilityStats,
     replacementStats,
     roundCents,
-    type RuleViolationKind,
     ruleViolationKindLabel,
     sampleAdequacy,
     type SampledEstimate,
     SampleKind,
     type SampleLevel,
-    type SetupChecklist,
     setupChecklistOf,
-    type SetupMissingItem,
-    SetupMissingKind,
-    SetupStep,
-    type SetupStepResult,
-    SetupStepStatus,
     signedUsdCentsText,
     type SingleDayTriggerFact,
-    snapshotInputFrom,
     spendAndPayouts,
     stageFunnel,
     StaleSnapshotRule,
     type StatementMonth,
-    summarizeCash,
     type TimelineEntry,
     TimelineEntryKind,
-    trackedAccountOf,
     UNKNOWN_PERSONAL_CUSHION_NOTE,
     type UsdCents,
     usdCents,
     usdCentsFromDollars,
     usdCentsText,
     usdCentsToDollars,
-    type ViolationSource,
     violationSourceLabel,
 } from '~/lib/prop-accounts';
 import {
     bankrollOf,
     pooledAttemptCostCentsOf,
-    REALIZED_LOSS_RISK_SEED,
     type RealizedLossRisk,
-    realizedLossRisk,
-    roundBudgetStatus,
     scaleAtMeasuredMultiple,
     type ScaleAtMultiple,
     ScaleAtMultipleKind,
-    TO_FIRST_PAYOUT_FALLBACK_DAYS,
 } from '~/lib/prop-accounts/bankroll';
 import {
     type NetCashBucket,
@@ -266,7 +215,6 @@ import {
     findFirm,
     type FirmId,
     fraction,
-    type LiveCushionPercent,
     type LiveTransitionTrigger,
     LiveTriggerKind,
     PayoutCountPerAccountTrigger,
@@ -275,9 +223,7 @@ import {
     type PlanOptIns,
     type PolicyQuote,
     PolicyVerification,
-    serializePlanId,
     TRADING_DAYS_PER_MONTH,
-    TradingPhase,
 } from '~/lib/prop-calculator';
 import {
     type BankrollParameters,
@@ -292,7 +238,6 @@ import {
     payoutPolicySensitivity,
     type PayoutPolicySensitivityPlanEntry,
     type PayoutPolicySensitivityRankedEntry,
-    ReconstructedLiveKind,
     rulebookDeviation,
     type RulebookParameters,
     type SampleThresholds,
@@ -320,36 +265,68 @@ import {
     percentile,
     type UncertainValue,
 } from '~/lib/prop-calculator/stats';
-import {
-    type eventListSchema,
-    type ledgerListSchema,
-    MAX_EVENT_LIST_YEARS,
-} from '~/lib/schemas/propAccounts';
-import { routes } from '~/lib/site/routes';
+import { MAX_EVENT_LIST_YEARS } from '~/lib/schemas/propAccounts';
 
 import type { OverviewText } from './OverviewText';
 
 import {
     type AccountFromStateView,
     accountFromStateViewOf,
-    evalValueLossDollarsOf,
-    previousAccountOf,
 } from './accountFromStateModel';
-import { type AlertAction, alertActionOf } from './alertAction';
 import {
     type EngineSlot,
     EngineSlotKind,
     engineSlotOf,
     failureReasonOf,
     groupFailureOf,
-    type SlotEngine,
-    uniformSlotEngine,
 } from './engineSlot';
-import { overviewSectionHref, OverviewSectionId } from './overviewSections';
+import {
+    realizedLossRiskOf,
+    type SetupChecklistCardModel,
+    setupChecklistCardOf,
+    staleSnapshotNotesOf,
+} from './hubPortfolio';
+import { NO_OVERVIEW_ENGINE } from './overviewEngine';
 import {
     type PayoutTimingCardModel,
     payoutTimingCardOf,
 } from './payoutTimingModel';
+import {
+    accountFromStateEntriesOf,
+    type AccountFromStateEntry,
+    accountStatesFromLoad,
+    alertExtrasWith,
+    alertInputsOf,
+    alertsFor,
+    combinedNote,
+    fromStateEntriesFor,
+    type OverviewAlerts,
+    type OverviewEngine,
+    type OverviewSectionGap,
+    type PlanNames,
+    sourceList,
+    writtenPlanNames,
+} from './portfolioAlerts';
+import {
+    type AlertRows,
+    DEFAULT_REALIZED_HORIZON_DAYS,
+    type LedgerComputation,
+    ledgerOrDateFailure,
+    type LedgerRows,
+    type OverviewAccountRow,
+    OverviewSectionStatus,
+    type OverviewSnapshotRow,
+    type OverviewViolationRow,
+    type PortfolioLoad,
+    type PortfolioLoadIssue,
+    PortfolioSource,
+    type SectionLoad,
+} from './portfolioLoad';
+import {
+    accountEventKindLabel,
+    feeKindLabel,
+    payoutStatusLabel,
+} from './recordLabels';
 import {
     estimateCurrency,
     estimatePercent,
@@ -409,12 +386,6 @@ export enum OverviewNoticeKind {
     UnresolvedAccounts = 'unresolved-accounts',
 }
 
-export enum OverviewSectionStatus {
-    Failed = 'failed',
-    Pending = 'pending',
-    Ready = 'ready',
-}
-
 export enum PayoutBalanceBandKey {
     AboveCushion = 'above-cushion',
     LowBalance = 'low-balance',
@@ -425,29 +396,6 @@ export enum PooledCapScope {
     CapScopeUnverified = 'cap-scope-unverified',
     PerPlan = 'per-plan',
     SharedPool = 'shared-pool',
-}
-
-export enum PortfolioSource {
-    Accounts = 'accounts',
-    CopyGroups = 'copyGroups',
-    Decisions = 'decisions',
-    Events = 'events',
-    Fees = 'fees',
-    FirmStatements = 'firmStatements',
-    Payouts = 'payouts',
-    Rounds = 'rounds',
-    Rulebook = 'rulebook',
-    Snapshots = 'snapshots',
-    Transfers = 'transfers',
-    Violations = 'violations',
-}
-
-export enum SetupRowStatus {
-    Done = 'done',
-    Failed = 'failed',
-    Missing = 'missing',
-    NotApplicable = 'not-applicable',
-    NotChecked = 'not-checked',
 }
 
 export interface AttemptEconomicsCardModel {
@@ -556,27 +504,6 @@ export interface FunnelCardModel {
     readonly weaknesses: readonly FunnelWeaknessRow[];
 }
 
-export interface HubPortfolio {
-    readonly alertCount: number;
-    readonly setup: null | SetupChecklistCardModel;
-}
-
-export interface HubPortfolioInputs {
-    readonly accounts: readonly OverviewAccountRow[];
-    readonly copyGroups: readonly AlertCopyGroupRow[];
-    readonly decisions: readonly OverviewDecisionRow[];
-    readonly events: readonly LedgerEventRow[] | undefined;
-    readonly fees: readonly LedgerFeeRow[];
-    readonly firmStatements: readonly LedgerFirmStatementRow[];
-    readonly payouts: readonly OverviewPayoutRow[];
-    readonly rounds: readonly LedgerRoundRow[];
-    readonly rulebook: RulebookParameters;
-    readonly snapshots: readonly OverviewSnapshotRow[];
-    readonly today: string;
-    readonly transfers: readonly LedgerTransferRow[];
-    readonly userId: string;
-}
-
 export interface LiveProximityCardModel {
     readonly accounts: readonly LiveProximityAccountRow[];
     readonly disclosure: string;
@@ -605,42 +532,6 @@ export interface OutcomesCardModel {
     readonly rateNote: string;
     readonly rows: readonly OutcomesRow[];
 }
-
-export type OverviewAccountRow = AlertAccountRow &
-    LedgerAccountRow &
-    Pick<
-        PropAccountRow,
-        'dashboardConvention' | 'firstFundedTradeOn' | 'liveStartBalanceCents'
-    > & {
-        readonly hasCorruptTags?: boolean;
-        readonly personalRules?: null | PropAccountRow['personalRules'];
-    };
-
-export interface OverviewAlert {
-    readonly action: AlertAction;
-    readonly disclosures: readonly string[];
-    readonly href: null | ReturnType<
-        typeof routes.propCalculator.accounts.detail
-    >;
-    readonly key: string;
-    readonly kind: AlertKind;
-    readonly kindLabel: string;
-    readonly message: string;
-    readonly severity: AlertSeverity;
-    readonly subjectLabel: null | string;
-}
-
-export type OverviewAlerts =
-    | OverviewSectionGap
-    | {
-          readonly accountStatesCaveat: null | string;
-          readonly alerts: readonly OverviewAlert[];
-          readonly kind: OverviewSectionStatus.Ready;
-      };
-
-export type OverviewDecisionRow = AlertDecisionRow;
-
-export type OverviewEngine = SlotEngine;
 
 export type OverviewExposure =
     | OverviewSectionGap
@@ -720,8 +611,6 @@ export interface OverviewNotice {
     readonly message: string;
 }
 
-export type OverviewPayoutRow = AlertPayoutRow & LedgerPayoutRow;
-
 export type OverviewProjection =
     | OverviewSectionGap
     | {
@@ -735,30 +624,6 @@ export type OverviewSetup =
           readonly kind: OverviewSectionStatus.Ready;
           readonly model: SetupChecklistCardModel;
       };
-
-export type OverviewSnapshotRow = AlertSnapshotRow &
-    Pick<
-        PropAccountSnapshotRow,
-        | 'balanceAtLastPayoutCents'
-        | 'balanceCents'
-        | 'cycleBestDayProfitCents'
-        | 'dashboardFloorCents'
-        | 'evalBestDayProfitCents'
-        | 'floorAtLastPayoutCents'
-        | 'highestEodBalanceCents'
-        | 'highestIntradayBalanceCents'
-        | 'lastPayoutOn'
-        | 'qualifyingDaysSinceLastPayout'
-        | 'userId'
-    >;
-
-export interface OverviewViolationRow {
-    readonly accountId: string;
-    readonly costCents: null | UsdCents;
-    readonly kind: RuleViolationKind;
-    readonly occurredOn: string;
-    readonly source: ViolationSource;
-}
 
 export type OverviewViolations =
     | OverviewSectionGap
@@ -790,52 +655,6 @@ export interface PooledCapCardModel {
     readonly leftOutNote: null | string;
     readonly rows: readonly PooledCapRow[];
     readonly scopeNote: null | string;
-}
-
-export interface PortfolioLoad {
-    readonly accounts: SectionLoad<readonly OverviewAccountRow[]>;
-    readonly alerts: SectionLoad<AlertRows>;
-    readonly bankrollParameters: BankrollParameters;
-    readonly checks: SectionLoad<PortfolioCheckRows>;
-    readonly decisions: SectionLoad<readonly OverviewDecisionRow[]>;
-    readonly failures: readonly PortfolioLoadIssue[];
-    readonly ledger: SectionLoad<LedgerRows>;
-    readonly retainedCushionCents: null | UsdCents;
-    readonly rulebook: null | RulebookParameters;
-    readonly sampleThresholds: SampleThresholds;
-    readonly stale: readonly PortfolioLoadIssue[];
-    readonly statementTargets: MonthlyStatementTargets;
-    readonly violations: SectionLoad<readonly OverviewViolationRow[]>;
-}
-
-export interface PortfolioLoadIssue {
-    readonly error: string;
-    readonly source: PortfolioSource;
-}
-
-export type PortfolioQueries = {
-    readonly [Source in CheckPortfolioSource]?: PortfolioQuery<
-        PortfolioRows[Source]
-    >;
-} & {
-    readonly [Source in RequiredPortfolioSource]: PortfolioQuery<
-        PortfolioRows[Source]
-    >;
-};
-
-export interface PortfolioRows {
-    readonly [PortfolioSource.Accounts]: readonly OverviewAccountRow[];
-    readonly [PortfolioSource.CopyGroups]: readonly AlertCopyGroupRow[];
-    readonly [PortfolioSource.Decisions]: readonly OverviewDecisionRow[];
-    readonly [PortfolioSource.Events]: readonly LedgerEventRow[];
-    readonly [PortfolioSource.Fees]: readonly LedgerFeeRow[];
-    readonly [PortfolioSource.FirmStatements]: readonly LedgerFirmStatementRow[];
-    readonly [PortfolioSource.Payouts]: readonly OverviewPayoutRow[];
-    readonly [PortfolioSource.Rounds]: readonly LedgerRoundRow[];
-    readonly [PortfolioSource.Rulebook]: RulebookParameters;
-    readonly [PortfolioSource.Snapshots]: readonly OverviewSnapshotRow[];
-    readonly [PortfolioSource.Transfers]: readonly LedgerTransferRow[];
-    readonly [PortfolioSource.Violations]: readonly OverviewViolationRow[];
 }
 
 export interface ProfitConcentrationCardModel {
@@ -929,19 +748,6 @@ export type ScaleAtMultipleModel =
           readonly kind: ScaleAtMultipleKind.Unavailable;
           readonly reason: string;
       };
-
-export interface SetupChecklistCardModel {
-    readonly doneCount: number;
-    readonly isComplete: boolean;
-    readonly isCounting: boolean;
-    readonly steps: readonly SetupStepRow[];
-    readonly totalSteps: number;
-}
-
-export interface SetupEngineState {
-    readonly expectedValueFailure: null | string;
-    readonly isCounting: boolean;
-}
 
 export interface StatementCardModel {
     readonly caveat: string;
@@ -1037,9 +843,6 @@ type BankrollLossRiskModel =
           readonly kind: BankrollLossRiskKind.Unavailable;
           readonly reason: string;
       };
-
-type CheckPortfolioSource =
-    PortfolioSource.FirmStatements | PortfolioSource.Rounds;
 
 interface CushionBoardRow {
     readonly account: string;
@@ -1461,16 +1264,6 @@ interface PooledCapRow {
     readonly used: string;
 }
 
-interface PortfolioCheckRows {
-    readonly firmStatements: readonly LedgerFirmStatementRow[];
-    readonly rounds: readonly LedgerRoundRow[];
-}
-
-interface PortfolioQuery<Data> {
-    readonly data: Data | undefined;
-    readonly error: unknown;
-}
-
 interface ProfitConcentrationRow {
     readonly firm: string;
     readonly fundedAccounts: string;
@@ -1545,33 +1338,6 @@ interface ReplacementRow {
         'attempts' | 'attemptsPerFunded' | 'lag' | 'rebuyLag' | 'unmeasured'
     >;
     readonly unmeasured: string;
-}
-
-type RequiredPortfolioSource = Exclude<PortfolioSource, CheckPortfolioSource>;
-
-interface SetupAccountRow {
-    readonly href: AppRoute;
-    readonly key: string;
-    readonly label: string;
-    readonly note: null | string;
-}
-
-interface SetupItemRow {
-    readonly href: AppRoute;
-    readonly key: string;
-    readonly label: string;
-}
-
-interface SetupStepRow {
-    readonly accounts: readonly SetupAccountRow[];
-    readonly actionLabel: string;
-    readonly detail: null | string;
-    readonly href: AppRoute;
-    readonly items: readonly SetupItemRow[];
-    readonly key: SetupStep;
-    readonly label: string;
-    readonly status: SetupRowStatus;
-    readonly statusLabel: string;
 }
 
 interface SingleDayFactRow {
@@ -1660,14 +1426,6 @@ interface ViolationRow {
     readonly source: string;
 }
 
-export const NO_OVERVIEW_ENGINE: OverviewEngine = uniformSlotEngine(null);
-
-export const EVENT_LIST_INPUT: Readonly<z.input<typeof eventListSchema>> =
-    Object.freeze({});
-
-export const LEDGER_LIST_INPUT: Readonly<z.input<typeof ledgerListSchema>> =
-    Object.freeze({});
-
 export const FUNNEL_COHORT_STAGES: readonly FunnelCohortStage[] = [
     FunnelCohortStage.Purchased,
     FunnelCohortStage.Passed,
@@ -1676,92 +1434,12 @@ export const FUNNEL_COHORT_STAGES: readonly FunnelCohortStage[] = [
     FunnelCohortStage.MovedLive,
 ];
 
-export const DEFAULT_REALIZED_HORIZON_DAYS = 365;
-const REALIZED_LOSS_RISK_DRAWS = 2000;
-
-const EXPECTED_NET_SECTION_HREF = overviewSectionHref(
-    OverviewSectionId.ExpectedNet,
-);
-
-const SETUP_STEP_HREF: Readonly<Record<SetupStep, AppRoute>> = {
-    [SetupStep.BudgetSet]: routes.propCalculator.accounts.ledger,
-    [SetupStep.CostsEntered]: routes.propCalculator.accounts.ledger,
-    [SetupStep.ExpectedValueComputed]: EXPECTED_NET_SECTION_HREF,
-    [SetupStep.FirmRulesVerified]: routes.propCalculator.rules,
-    [SetupStep.StagesCaptured]: routes.propCalculator.accounts.review,
-};
-
-const SETUP_ROW_STATUS: Readonly<Record<SetupStepStatus, SetupRowStatus>> = {
-    [SetupStepStatus.Done]: SetupRowStatus.Done,
-    [SetupStepStatus.Missing]: SetupRowStatus.Missing,
-    [SetupStepStatus.NotApplicable]: SetupRowStatus.NotApplicable,
-    [SetupStepStatus.NotChecked]: SetupRowStatus.NotChecked,
-};
-
-const HUB_SETUP_ENGINE: SetupEngineState = {
-    expectedValueFailure: null,
-    isCounting: false,
-};
-
-const NO_ALERT_EXTRAS: AlertExtras = {};
-
-const NO_EVAL_LOSSES: ReadonlyMap<string, number> = new Map();
-
 const ENTERED_MONTHLY_BUDGET_SCHEMA = z
     .string()
     .trim()
     .regex(/^\d{1,9}(?:\.\d{1,2})?$/u)
     .transform((text) => Math.round(Number(text) * CENTS_PER_DOLLAR))
     .pipe(z.number().int().positive());
-
-const PORTFOLIO_EVALUATOR = new AlertEvaluator(DEFAULT_ALERT_RULES);
-
-const ALERT_SOURCES = [
-    PortfolioSource.Accounts,
-    PortfolioSource.CopyGroups,
-    PortfolioSource.Payouts,
-    PortfolioSource.Rulebook,
-    PortfolioSource.Snapshots,
-] as const;
-
-const CHECK_SOURCES = [
-    PortfolioSource.FirmStatements,
-    PortfolioSource.Rounds,
-] as const;
-
-const LEDGER_SOURCES = [
-    PortfolioSource.Accounts,
-    PortfolioSource.Events,
-    PortfolioSource.Fees,
-    PortfolioSource.Payouts,
-    PortfolioSource.Snapshots,
-    PortfolioSource.Transfers,
-] as const;
-
-export type OverviewSectionGap =
-    | { readonly kind: OverviewSectionStatus.Failed; readonly message: string }
-    | { readonly kind: OverviewSectionStatus.Pending };
-
-interface AccountFromStateEntry {
-    readonly accountId: string;
-    readonly isFunded: boolean;
-    readonly label: string;
-    readonly plan: string;
-    readonly planSerial: string;
-    readonly request: OverviewRequest;
-}
-
-interface AlertExtras {
-    readonly availableBankrollCents?: null | UsdCents;
-    readonly checksGap?: SectionLoadGap;
-    readonly decisions?: readonly OverviewDecisionRow[];
-    readonly decisionsCaveat?: null | string;
-    readonly evalValueLossDollars?: ReadonlyMap<string, number>;
-    readonly firmReconciliation?: readonly FirmReconciliationEntry[];
-    readonly rounds?: readonly AlertRoundRow[];
-}
-
-type AlertRows = Pick<PortfolioRows, (typeof ALERT_SOURCES)[number]>;
 
 interface EngineView {
     readonly failure: null | string;
@@ -1780,12 +1458,6 @@ interface HeldPolicyGroup extends PlanGroup {
     readonly policyKey: string;
 }
 
-type LedgerComputation<Result> =
-    | { readonly kind: OverviewSectionStatus.Failed; readonly message: string }
-    | { readonly kind: OverviewSectionStatus.Ready; readonly value: Result };
-
-type LedgerRows = Pick<PortfolioRows, (typeof LEDGER_SOURCES)[number]>;
-
 interface MonthlyNetFigures {
     readonly expectedMonthlyNet: UncertainValue;
     readonly expectedMonthlyRealizedNet: UncertainValue;
@@ -1800,10 +1472,6 @@ interface PlanEngine {
     readonly planSerial: string;
 }
 
-interface PlanNames {
-    of(planSerial: string): string;
-}
-
 interface PolicyNames {
     of(planSerial: string, optIns: PlanOptIns): string;
 }
@@ -1811,159 +1479,6 @@ interface PolicyNames {
 interface RulebookState {
     readonly parameters: null | RulebookParameters;
     readonly status: OverviewSectionStatus;
-}
-
-type SectionLoad<Rows> =
-    | SectionLoadGap
-    | { readonly rows: Rows; readonly status: OverviewSectionStatus.Ready };
-
-type SectionLoadGap =
-    | {
-          readonly failed: readonly PortfolioSource[];
-          readonly status: OverviewSectionStatus.Failed;
-      }
-    | { readonly status: OverviewSectionStatus.Pending };
-
-export function accountEventKindLabel(
-    { t }: AccountsText,
-    kind: AccountEventKind,
-): string {
-    return t(`accountEventKind.${kind}`);
-}
-
-export function accountStatesForRows(
-    userId: string,
-    today: string,
-    accounts: readonly OverviewAccountRow[],
-    events: readonly LedgerEventRow[],
-    payouts: readonly OverviewPayoutRow[],
-    snapshots: readonly OverviewSnapshotRow[],
-    liveCushionPercent: LiveCushionPercent,
-): readonly AccountStateEntry[] {
-    return accountStatesOf(userId, today, {
-        accounts: accounts.map(accountStateAccountRowOf),
-        events,
-        liveCushionPercent,
-        payouts,
-        snapshots: snapshots.map(accountStateSnapshotRowOf),
-    });
-}
-
-export function accountStatesFromLoad(
-    userId: string,
-    today: string,
-    load: PortfolioLoad,
-): readonly AccountStateEntry[] {
-    if (
-        load.alerts.status !== OverviewSectionStatus.Ready ||
-        load.ledger.status !== OverviewSectionStatus.Ready
-    ) {
-        return NO_ACCOUNT_STATES;
-    }
-    const { accounts, payouts, rulebook, snapshots } = load.alerts.rows;
-    return accountStatesForRows(
-        userId,
-        today,
-        accounts,
-        load.ledger.rows.events,
-        payouts,
-        snapshots,
-        rulebook.live.cushionPercent,
-    );
-}
-
-export function alertExtrasOf(
-    text: OverviewText,
-    load: PortfolioLoad,
-    today: string,
-    userId: string,
-    engine?: OverviewEngine,
-): AlertExtras {
-    return alertExtrasWith(
-        text,
-        load,
-        today,
-        userId,
-        engine,
-        fromStateEntriesFor(
-            load,
-            userId,
-            today,
-            engine === undefined
-                ? NO_ACCOUNT_STATES
-                : accountStatesFromLoad(userId, today, load),
-        ),
-    );
-}
-
-export function alertsFor(
-    text: OverviewText,
-    accountsText: AccountsText,
-    engineText: EngineText,
-    section: PortfolioLoad['alerts'],
-    today: string,
-    isIncluded: (alert: AccountAlert) => boolean,
-    accountStates: readonly AccountStateEntry[] = NO_ACCOUNT_STATES,
-    accountStatesSource: null | PortfolioLoad['ledger'] = null,
-    realizedLossRiskInput: null | RealizedLossRisk = null,
-    eventsOverride?: readonly AlertEventRow[],
-    extras: AlertExtras = NO_ALERT_EXTRAS,
-): OverviewAlerts {
-    switch (section.status) {
-        case OverviewSectionStatus.Failed: {
-            return {
-                kind: OverviewSectionStatus.Failed,
-                message: text.t('alerts.failed', {
-                    sources: sourceList(text, section.failed),
-                }),
-            };
-        }
-        case OverviewSectionStatus.Pending: {
-            return { kind: OverviewSectionStatus.Pending };
-        }
-        case OverviewSectionStatus.Ready: {
-            if (extras.checksGap !== undefined) {
-                return checksGapAlerts(text, extras.checksGap);
-            }
-            return {
-                accountStatesCaveat: combinedNote(
-                    accountStatesCaveatFor(text, accountStatesSource),
-                    extras.decisionsCaveat ?? null,
-                ),
-                alerts: portfolioAlerts(
-                    alertInputsOf(
-                        section.rows,
-                        today,
-                        accountStates,
-                        accountStatesSource,
-                        realizedLossRiskInput,
-                        eventsOverride,
-                        extras,
-                    ),
-                )
-                    .filter((alert) => isIncluded(alert))
-                    .map((alert) =>
-                        overviewAlert(text, accountsText, engineText, alert),
-                    ),
-                kind: OverviewSectionStatus.Ready,
-            };
-        }
-    }
-}
-
-export function availableBankrollCentsFor(
-    load: PortfolioLoad,
-    today: string,
-    userId: string,
-): null | UsdCents {
-    if (load.ledger.status !== OverviewSectionStatus.Ready) return null;
-    const { rows } = load.ledger;
-    const computed = ledgerOrDateFailure(() =>
-        availableCentsOf(PortfolioLedger.fromRows(userId, rows), today),
-    );
-    return computed.kind === OverviewSectionStatus.Ready
-        ? computed.value
-        : null;
 }
 
 export function buildOverview(
@@ -2120,154 +1635,15 @@ export function buildOverview(
     };
 }
 
-export function combinedNote(
-    ...notes: readonly (null | string)[]
-): null | string {
-    const present = notes.filter((note): note is string => note !== null);
-    return present.length === 0 ? null : present.join(' ');
-}
-
-export function decisionsCaveatFor(
-    text: OverviewText,
-    load: PortfolioLoad,
-): null | string {
-    const threshold =
-        load.rulebook?.alerts.payoutReadyRiskAboveRungCents ?? null;
-    if (threshold === null) return null;
-    switch (load.decisions.status) {
-        case OverviewSectionStatus.Failed: {
-            return text.t('alerts.decisionsFailed', {
-                sources: sourceList(text, load.decisions.failed),
-            });
-        }
-        case OverviewSectionStatus.Pending: {
-            return text.t('alerts.decisionsPending');
-        }
-        case OverviewSectionStatus.Ready: {
-            return null;
-        }
-    }
-}
-
 export function enteredMonthlyBudgetCentsOf(text: string): null | number {
     const parsed = ENTERED_MONTHLY_BUDGET_SCHEMA.safeParse(text);
     return parsed.success ? parsed.data : null;
-}
-
-export function feeKindLabel({ t }: AccountsText, kind: FeeKind): string {
-    return t(`feeKind.${kind}`);
-}
-
-export function hubPortfolioOf(
-    text: OverviewText,
-    accountsText: AccountsText,
-    inputs: HubPortfolioInputs,
-): HubPortfolio {
-    const { events, today, userId } = inputs;
-    const accountStates =
-        events === undefined
-            ? NO_ACCOUNT_STATES
-            : accountStatesForRows(
-                  userId,
-                  today,
-                  inputs.accounts,
-                  events,
-                  inputs.payouts,
-                  inputs.snapshots,
-                  inputs.rulebook.live.cushionPercent,
-              );
-    const computed =
-        events === undefined
-            ? null
-            : ledgerOrDateFailure(() => {
-                  const ledger = PortfolioLedger.fromRows(userId, {
-                      accounts: inputs.accounts,
-                      events,
-                      fees: inputs.fees,
-                      firmStatements: inputs.firmStatements,
-                      payouts: inputs.payouts,
-                      rounds: inputs.rounds,
-                      transfers: inputs.transfers,
-                  });
-                  const { lossRiskThreshold } = inputs.rulebook.bankroll;
-                  return {
-                      available: availableCentsOf(ledger, today),
-                      ledger,
-                      realizedLossRisk:
-                          lossRiskThreshold === null
-                              ? null
-                              : realizedLossRiskOf(
-                                    ledger,
-                                    today,
-                                    lossRiskThreshold,
-                                    inputs.rulebook.samples,
-                                ),
-                  };
-              });
-    const ledgerFigures =
-        computed?.kind === OverviewSectionStatus.Ready ? computed.value : null;
-    const alerts = portfolioAlerts(
-        alertInputsOf(
-            {
-                accounts: inputs.accounts,
-                copyGroups: inputs.copyGroups,
-                payouts: inputs.payouts,
-                rulebook: inputs.rulebook,
-                snapshots: inputs.snapshots,
-            },
-            today,
-            accountStates,
-            null,
-            ledgerFigures?.realizedLossRisk ?? null,
-            events,
-            {
-                availableBankrollCents: ledgerFigures?.available ?? null,
-                decisions: inputs.decisions,
-                ...(ledgerFigures !== null &&
-                    reconciliationExtrasOfLedger(ledgerFigures.ledger)),
-            },
-        ),
-    );
-    return {
-        alertCount: alerts.length,
-        setup:
-            ledgerFigures === null
-                ? null
-                : hubSetupCardOf(
-                      text,
-                      accountsText,
-                      setupChecklistOf({
-                          expectedValuePlanSerials: null,
-                          ledger: ledgerFigures.ledger,
-                          rulebook: inputs.rulebook,
-                          staleSnapshotNotes: staleSnapshotNotesOf(
-                              text,
-                              alerts,
-                              inputs.snapshots,
-                          ),
-                      }),
-                  ),
-    };
 }
 
 export function isAwaitingOnlySnapshots(
     unavailable: readonly UnavailableAccountRow[],
 ): boolean {
     return unavailable.every((row) => row.isAwaitingSnapshot);
-}
-
-export function ledgerOrDateFailure<Result>(
-    compute: () => Result,
-): LedgerComputation<Result> {
-    try {
-        return { kind: OverviewSectionStatus.Ready, value: compute() };
-    } catch (error) {
-        if (!(error instanceof IsoDateError)) throw error;
-        return {
-            kind: OverviewSectionStatus.Failed,
-            message: periodTerminated(error.message),
-        };
-    }
 }
 
 export function loadFailureTitle(
@@ -2350,46 +1726,6 @@ export function overviewValueRequestsOf(
     return computed.kind === OverviewSectionStatus.Ready ? computed.value : [];
 }
 
-export function payoutStatusLabel(
-    { t }: AccountsText,
-    status: PayoutStatus,
-): string {
-    return t(`payoutStatus.${status}`);
-}
-
-export function portfolioAlerts(inputs: AlertInputs): readonly AccountAlert[] {
-    return PORTFOLIO_EVALUATOR.evaluate(createAlertContext(inputs));
-}
-
-export function portfolioLoad(queries: PortfolioQueries): PortfolioLoad {
-    const supplied = suppliedQueriesOf(queries);
-    return {
-        accounts: accountsLoad(queries),
-        alerts: alertsLoad(queries),
-        bankrollParameters: bankrollParametersOf(queries),
-        checks: checksLoad(queries),
-        decisions: decisionsLoad(queries),
-        failures: supplied
-            .filter(([, query]) => isFailed(query))
-            .map(([source, query]) => ({
-                error: readableError(query.error),
-                source,
-            })),
-        ledger: ledgerLoad(queries),
-        retainedCushionCents: retainedCushionCentsOf(queries),
-        rulebook: queries[PortfolioSource.Rulebook].data ?? null,
-        sampleThresholds: sampleThresholdsOf(queries),
-        stale: supplied
-            .filter(([, query]) => isStale(query))
-            .map(([source, query]) => ({
-                error: readableError(query.error),
-                source,
-            })),
-        statementTargets: statementTargetsOf(queries),
-        violations: violationsLoad(queries),
-    };
-}
-
 export function scaleAtMultipleModel(
     text: OverviewText,
     scale: ScaleAtMultiple,
@@ -2447,52 +1783,6 @@ export function scaleModelAtBudget(
     );
 }
 
-export function setupChecklistCardOf(
-    text: OverviewText,
-    accountsText: AccountsText,
-    checklist: SetupChecklist,
-    engine: SetupEngineState,
-): SetupChecklistCardModel {
-    return {
-        doneCount: checklist.doneCount,
-        isComplete: checklist.isComplete,
-        isCounting: engine.isCounting,
-        steps: checklist.steps.map((result) => {
-            const status = setupRowStatusOf(
-                result,
-                engine.expectedValueFailure,
-            );
-            return {
-                accounts: result.missing.flatMap((item) =>
-                    setupAccountRows(accountsText, item),
-                ),
-                actionLabel: text.t(`setup.action.${result.step}`),
-                detail: setupStepDetail(
-                    text,
-                    accountsText,
-                    result,
-                    status === SetupRowStatus.Failed
-                        ? engine.expectedValueFailure
-                        : null,
-                ),
-                href: SETUP_STEP_HREF[result.step],
-                items: result.missing.flatMap((item) =>
-                    setupItemRows(text, item),
-                ),
-                key: result.step,
-                label: text.t(
-                    status === SetupRowStatus.Done
-                        ? `setup.step.${result.step}`
-                        : `setup.task.${result.step}`,
-                ),
-                status,
-                statusLabel: text.t(`setup.status.${status}`),
-            };
-        }),
-        totalSteps: checklist.steps.length,
-    };
-}
-
 export function staleLoadNoticeOf(
     text: OverviewText,
     { error, source }: PortfolioLoadIssue,
@@ -2538,206 +1828,12 @@ export function violationsFor(
     }
 }
 
-function accountFromStateEntriesOf(
-    load: PortfolioLoad,
-    userId: string,
-    today: string,
-    accountStates: readonly AccountStateEntry[],
-): readonly AccountFromStateEntry[] {
-    const { alerts, ledger: section, rulebook } = load;
-    if (
-        rulebook === null ||
-        alerts.status !== OverviewSectionStatus.Ready ||
-        section.status !== OverviewSectionStatus.Ready
-    ) {
-        return [];
-    }
-    const ledger = PortfolioLedger.fromRows(userId, section.rows);
-    const names = writtenPlanNames(ledger);
-    const stats = replacementStats(ledger);
-    const firmCounts = firmPayoutCounts(ledger, today);
-    const firmCountsByDate = new Map<string, readonly FirmPayoutCount[]>([
-        [today, firmCounts],
-    ]);
-    const firmCountsAt = (asOf: string): readonly FirmPayoutCount[] => {
-        const known = firmCountsByDate.get(asOf);
-        if (known !== undefined) return known;
-        const counts = firmPayoutCounts(ledger, asOf);
-        firmCountsByDate.set(asOf, counts);
-        return counts;
-    };
-    const { accounts, payouts, snapshots } = alerts.rows;
-    const entries: AccountFromStateEntry[] = [];
-    for (const { accountId, state } of accountStates) {
-        if (
-            state.kind !== AccountStateKind.Reconstructed ||
-            state.latest.reconstructed.kind === ReconstructedLiveKind.Live
-        ) {
-            continue;
-        }
-        const row = accounts.find((candidate) => candidate.id === accountId);
-        if (
-            row === undefined ||
-            !isActiveAccount(row) ||
-            hasUnreadablePersonalRules(row)
-        ) {
-            continue;
-        }
-        const tracked = trackedAccountOf(accountStateAccountRowOf(row));
-        if (!isModeledAccount(tracked)) continue;
-        const accountSnapshots = snapshots
-            .filter(
-                (snapshot) =>
-                    snapshot.accountId === accountId &&
-                    snapshot.userId === userId,
-            )
-            .map(accountStateSnapshotRowOf);
-        const { latest } = latestTwoSnapshots(accountSnapshots);
-        const { plan } = state;
-        const firmCount = firmPayoutCountOrNull(firmCounts, plan.id.firm);
-        if (firmCount === null) continue;
-        const accountEvents = section.rows.events.filter(
-            (event) => event.accountId === accountId && event.userId === userId,
-        );
-        const accountPayouts = payouts.filter(
-            (payout) =>
-                payout.accountId === accountId && payout.userId === userId,
-        );
-        const { input, pendingPayoutCounts, personalMaxRiskPerTrade } =
-            snapshotInputFrom(
-                plan,
-                tracked,
-                latest,
-                accountEvents,
-                accountPayouts,
-                today,
-                firmCount,
-            );
-        const planSerial = serializePlanId(plan.id);
-        const measuredRebuyLag = measuredRebuyLagFromStats(stats, planSerial);
-        const request = withPreviousAccount(
-            accountFromStateRequestOf({
-                account: input,
-                measuredRebuyLag,
-                pendingPayoutCounts,
-                personalMaxRiskPerTrade,
-                personalRules: row.personalRules,
-                plan,
-                rulebook,
-            }),
-            previousAccountOf({
-                accountId,
-                events: accountEvents,
-                firmCountAt: (asOf) =>
-                    firmPayoutCountOrNull(firmCountsAt(asOf), plan.id.firm),
-                payouts: accountPayouts,
-                plan,
-                rulebook,
-                snapshots: accountSnapshots,
-                state,
-                tracked,
-            }),
-        );
-        if (request === undefined) continue;
-        entries.push({
-            accountId,
-            isFunded: state.latest.reconstructed.kind === TradingPhase.Funded,
-            label: row.label,
-            plan: names.of(planSerial),
-            planSerial,
-            request,
-        });
-    }
-    return entries;
-}
-
 function accountLabelsOf(load: PortfolioLoad): ReadonlyMap<string, string> {
     return new Map(
         load.accounts.status === OverviewSectionStatus.Ready
             ? load.accounts.rows.map((account) => [account.id, account.label])
             : [],
     );
-}
-
-function accountsLoad(
-    queries: PortfolioQueries,
-): SectionLoad<readonly OverviewAccountRow[]> {
-    const accounts = queries[PortfolioSource.Accounts].data;
-    return accounts === undefined
-        ? loadGap(queries, [PortfolioSource.Accounts])
-        : { rows: accounts, status: OverviewSectionStatus.Ready };
-}
-
-function accountStateAccountRowOf(
-    row: OverviewAccountRow,
-): AccountStateAccountRow {
-    return {
-        accountSize: row.accountSize,
-        archivedAt: row.archivedAt,
-        dashboardConvention: row.dashboardConvention,
-        externalFirmId: row.externalFirmId,
-        firmId: row.firmId,
-        firstFundedTradeOn: row.firstFundedTradeOn,
-        fundedOn: row.fundedOn,
-        id: row.id,
-        liveStartBalanceCents: row.liveStartBalanceCents,
-        optIns: row.optIns,
-        personalRules: row.personalRules ?? undefined,
-        planLabel: row.planLabel,
-        planSerial: row.planSerial,
-        purchasedOn: row.purchasedOn,
-        readIssues: row.readIssues,
-        stage: row.stage,
-        status: row.status,
-        tracking: row.tracking,
-        userId: row.userId,
-    };
-}
-
-function accountStatesCaveatFor(
-    text: OverviewText,
-    accountStatesSource: null | PortfolioLoad['ledger'],
-): null | string {
-    if (accountStatesSource === null) return null;
-    switch (accountStatesSource.status) {
-        case OverviewSectionStatus.Failed: {
-            return text.t('alerts.historyFailed', {
-                sources: sourceList(text, accountStatesSource.failed),
-            });
-        }
-        case OverviewSectionStatus.Pending: {
-            return text.t('alerts.historyPending');
-        }
-        case OverviewSectionStatus.Ready: {
-            return null;
-        }
-    }
-}
-
-function accountStateSnapshotRowOf(
-    row: OverviewSnapshotRow,
-): AccountStateSnapshotRow {
-    return {
-        accountId: row.accountId,
-        asOf: row.asOf,
-        balanceAtLastPayoutCents: row.balanceAtLastPayoutCents,
-        balanceCents: row.balanceCents,
-        createdAt: row.createdAt,
-        cumulativePayoutCents: row.cumulativePayoutCents,
-        cycleBestDayProfitCents: row.cycleBestDayProfitCents,
-        dashboardFloorCents: row.dashboardFloorCents,
-        evalBestDayProfitCents: row.evalBestDayProfitCents,
-        floorAtLastPayoutCents: row.floorAtLastPayoutCents,
-        highestEodBalanceCents: row.highestEodBalanceCents,
-        highestIntradayBalanceCents: row.highestIntradayBalanceCents,
-        id: row.id,
-        lastPayoutOn: row.lastPayoutOn,
-        lastTradedOn: row.lastTradedOn,
-        payoutsTaken: row.payoutsTaken,
-        qualifyingDaysSinceLastPayout: row.qualifyingDaysSinceLastPayout,
-        tradingDays: row.tradingDays,
-        userId: row.userId,
-    };
 }
 
 function activePolicySlotsOf(
@@ -2749,102 +1845,6 @@ function activePolicySlotsOf(
             fundedSlotCountsOf(group).active,
         ]),
     );
-}
-
-function alertExtrasWith(
-    text: OverviewText,
-    load: PortfolioLoad,
-    today: string,
-    userId: string,
-    engine: OverviewEngine | undefined,
-    fromState: LedgerComputation<readonly AccountFromStateEntry[]>,
-): AlertExtras {
-    return {
-        availableBankrollCents: availableBankrollCentsFor(load, today, userId),
-        ...(load.checks.status !== OverviewSectionStatus.Ready && {
-            checksGap: load.checks,
-        }),
-        decisions:
-            load.decisions.status === OverviewSectionStatus.Ready
-                ? load.decisions.rows
-                : [],
-        decisionsCaveat: decisionsCaveatFor(text, load),
-        ...(engine !== undefined && {
-            evalValueLossDollars:
-                fromState.kind === OverviewSectionStatus.Ready
-                    ? evalValueLossDollarsOf(fromState.value, engine)
-                    : NO_EVAL_LOSSES,
-        }),
-        ...reconciliationExtrasFor(load, userId),
-    };
-}
-
-function alertInputsOf(
-    rows: AlertRows,
-    today: string,
-    accountStates: readonly AccountStateEntry[],
-    accountStatesSource: null | PortfolioLoad['ledger'],
-    realizedLossRiskInput: null | RealizedLossRisk,
-    eventsOverride: readonly AlertEventRow[] | undefined,
-    extras: AlertExtras,
-): AlertInputs {
-    const { accounts, copyGroups, payouts, rulebook, snapshots } = rows;
-    return {
-        accounts,
-        accountStates,
-        availableBankrollCents: extras.availableBankrollCents ?? null,
-        copyGroups,
-        decisions: extras.decisions ?? [],
-        evalValueLossDollars: extras.evalValueLossDollars ?? NO_EVAL_LOSSES,
-        events: eventsOverride ?? eventsFrom(accountStatesSource),
-        firmReconciliation: extras.firmReconciliation ?? [],
-        payouts,
-        personalPolicies: new Map(
-            readinessOverridesOf(accounts, NO_FIRM_PAYOUT_COUNTS)
-                .entries()
-                .map(([accountId, override]) => [accountId, override.policy]),
-        ),
-        realizedLossRisk: realizedLossRiskInput,
-        rounds: extras.rounds ?? [],
-        rulebook,
-        snapshots,
-        today,
-    };
-}
-
-function alertRoundOf(
-    ledger: PortfolioLedger,
-    round: LedgerRoundRow,
-): AlertRoundRow {
-    const members = ledger.membersOfRound(round.id);
-    const { spend } = summarizeCash(
-        members.flatMap((entry) => entry.fees),
-        [],
-    );
-    return {
-        budget: roundBudgetStatus(round.budgetCents, spend),
-        id: round.id,
-        label: round.label,
-        status: round.status,
-    };
-}
-
-function alertsLoad(queries: PortfolioQueries): SectionLoad<AlertRows> {
-    const accounts = queries[PortfolioSource.Accounts].data;
-    const copyGroups = queries[PortfolioSource.CopyGroups].data;
-    const payouts = queries[PortfolioSource.Payouts].data;
-    const rulebook = queries[PortfolioSource.Rulebook].data;
-    const snapshots = queries[PortfolioSource.Snapshots].data;
-    return accounts === undefined ||
-        copyGroups === undefined ||
-        payouts === undefined ||
-        rulebook === undefined ||
-        snapshots === undefined
-        ? loadGap(queries, ALERT_SOURCES)
-        : {
-              rows: { accounts, copyGroups, payouts, rulebook, snapshots },
-              status: OverviewSectionStatus.Ready,
-          };
 }
 
 function attemptEconomicsCard(
@@ -3083,10 +2083,6 @@ function attemptThroughputMonthRows(
     }));
 }
 
-function availableCentsOf(ledger: PortfolioLedger, today: string): UsdCents {
-    return roundCents(bankrollOf(ledger, today).availableCents);
-}
-
 function averagePayoutNote(
     text: OverviewText,
     { count, mean }: Pick<PayoutSizeStats, 'count' | 'mean'>,
@@ -3238,21 +2234,6 @@ function bankrollLossRiskModelOf(
             days: text.format.number(risk.toFirstPayoutDays, 1),
         }),
     };
-}
-
-function bankrollParametersOf(queries: PortfolioQueries): BankrollParameters {
-    const rulebook = queries[PortfolioSource.Rulebook].data;
-    return (
-        rulebook?.bankroll ?? {
-            accountsPerSession: null,
-            dailyAccountCapacity: null,
-            defaultRoundBudgetCents: null,
-            lossRiskThreshold: null,
-            objectiveSwitchCents: null,
-            roundGapDays: 14,
-            sessionHoursPerDay: null,
-        }
-    );
 }
 
 function biggestWeaknessLine(
@@ -3466,48 +2447,6 @@ function checkedCountOf(
     count: null | number,
 ): null | number {
     return status === LiveProximityCountStatus.NotChecked ? null : count;
-}
-
-function checksGapAlerts(
-    text: OverviewText,
-    gap: SectionLoadGap,
-): OverviewAlerts {
-    switch (gap.status) {
-        case OverviewSectionStatus.Failed: {
-            return {
-                kind: OverviewSectionStatus.Failed,
-                message: text.t('alerts.failed', {
-                    sources: sourceList(text, gap.failed),
-                }),
-            };
-        }
-        case OverviewSectionStatus.Pending: {
-            return { kind: OverviewSectionStatus.Pending };
-        }
-    }
-}
-
-function checksLoad(
-    queries: PortfolioQueries,
-): SectionLoad<PortfolioCheckRows> {
-    const statements = queries[PortfolioSource.FirmStatements];
-    const rounds = queries[PortfolioSource.Rounds];
-    const supplied = CHECK_SOURCES.filter(
-        (source) => queries[source] !== undefined,
-    );
-    if (
-        (statements !== undefined && statements.data === undefined) ||
-        (rounds !== undefined && rounds.data === undefined)
-    ) {
-        return loadGap(queries, supplied);
-    }
-    return {
-        rows: {
-            firmStatements: statements?.data ?? [],
-            rounds: rounds?.data ?? [],
-        },
-        status: OverviewSectionStatus.Ready,
-    };
 }
 
 function concentrationBasisDisclosure(
@@ -3980,15 +2919,6 @@ function dashboardCentsOf(
     return usdCents(nominal - usdCentsFromDollars(zero));
 }
 
-function decisionsLoad(
-    queries: PortfolioQueries,
-): SectionLoad<readonly OverviewDecisionRow[]> {
-    const decisions = queries[PortfolioSource.Decisions].data;
-    return decisions === undefined
-        ? loadGap(queries, [PortfolioSource.Decisions])
-        : { rows: decisions, status: OverviewSectionStatus.Ready };
-}
-
 function diversificationCard(
     text: OverviewText,
     ledger: PortfolioLedger,
@@ -4103,15 +3033,6 @@ function engineViewOf(
         ),
         values,
     };
-}
-
-function eventsFrom(
-    accountStatesSource: null | PortfolioLoad['ledger'],
-): readonly LedgerEventRow[] | undefined {
-    if (accountStatesSource === null) return undefined;
-    return accountStatesSource.status === OverviewSectionStatus.Ready
-        ? accountStatesSource.rows.events
-        : undefined;
 }
 
 function evSourcesCard(
@@ -4904,22 +3825,6 @@ function firmCoverageNoteOf(
         : text.t('firmReturns.coverage.both', { ledgerOnly, unresolved });
 }
 
-function firmDateText(
-    text: OverviewText,
-    accountsText: AccountsText,
-    entry: FirmVerificationDate,
-): string {
-    const label = firmKeyLabel(
-        accountsText,
-        { firmId: entry.firmId, kind: FirmKeyKind.Modeled },
-        [],
-    );
-    return text.t('setup.detail.firmVerifiedOn', {
-        date: text.format.date(entry.verifiedOn),
-        firm: label,
-    });
-}
-
 function firmDiscountRow(
     text: OverviewText,
     row: FirmDiscountCapture,
@@ -5219,17 +4124,6 @@ function formatShareOfMonths(
     return estimate.n < DEFAULT_MIN_RATE_SAMPLES
         ? text.format.notApplicable
         : formatSampledRateWithoutLevel(text, estimate);
-}
-
-function fromStateEntriesFor(
-    load: PortfolioLoad,
-    userId: string,
-    today: string,
-    accountStates: readonly AccountStateEntry[],
-): LedgerComputation<readonly AccountFromStateEntry[]> {
-    return ledgerOrDateFailure(() =>
-        accountFromStateEntriesOf(load, userId, today, accountStates),
-    );
 }
 
 function fundedPayoutsCard(
@@ -5714,10 +4608,6 @@ function funnelWeaknessesOf(
     };
 }
 
-function hasError(error: unknown): boolean {
-    return error !== null && error !== undefined;
-}
-
 function hasPendingExpectedValue(
     ledger: PortfolioLedger,
     view: EngineView,
@@ -5821,34 +4711,6 @@ function householdNoteOf(
     });
 }
 
-function hubSetupCardOf(
-    text: OverviewText,
-    accountsText: AccountsText,
-    checklist: SetupChecklist,
-): SetupChecklistCardModel {
-    const card = setupChecklistCardOf(
-        text,
-        accountsText,
-        checklist,
-        HUB_SETUP_ENGINE,
-    );
-    const steps = card.steps.filter(
-        (step) => step.status !== SetupRowStatus.NotChecked,
-    );
-    return {
-        ...card,
-        isComplete:
-            steps.every((step) => step.status !== SetupRowStatus.Missing) &&
-            steps.some(
-                (step) =>
-                    step.key !== SetupStep.BudgetSet &&
-                    step.status === SetupRowStatus.Done,
-            ),
-        steps,
-        totalSteps: steps.length,
-    };
-}
-
 function independentCountsText(
     text: OverviewText,
     raw: number,
@@ -5867,12 +4729,6 @@ function isAccountTriggerUnverified(group: PlanGroup): boolean {
         triggers.some(
             (trigger) => trigger instanceof PayoutCountPerAccountTrigger,
         ) || !isLiveTriggerListChecked(triggers)
-    );
-}
-
-function isFailed(query: PortfolioQuery<unknown> | undefined): boolean {
-    return (
-        query !== undefined && query.data === undefined && hasError(query.error)
     );
 }
 
@@ -5909,10 +4765,6 @@ function isRateMeasured(
     thresholds: SampleThresholds,
 ): boolean {
     return estimate !== null && estimate.n >= minRateSamples(kind, thresholds);
-}
-
-function isStale(query: PortfolioQuery<unknown> | undefined): boolean {
-    return query?.data !== undefined && hasError(query.error);
 }
 
 function knownNoiseVerdictOf(
@@ -6243,26 +5095,6 @@ function ledgerFirmCountsOf(
     return computed.kind === OverviewSectionStatus.Ready
         ? computed.value
         : NO_FIRM_PAYOUT_COUNTS;
-}
-
-function ledgerLoad(queries: PortfolioQueries): SectionLoad<LedgerRows> {
-    const accounts = queries[PortfolioSource.Accounts].data;
-    const events = queries[PortfolioSource.Events].data;
-    const fees = queries[PortfolioSource.Fees].data;
-    const payouts = queries[PortfolioSource.Payouts].data;
-    const snapshots = queries[PortfolioSource.Snapshots].data;
-    const transfers = queries[PortfolioSource.Transfers].data;
-    return accounts === undefined ||
-        events === undefined ||
-        fees === undefined ||
-        payouts === undefined ||
-        snapshots === undefined ||
-        transfers === undefined
-        ? loadGap(queries, LEDGER_SOURCES)
-        : {
-              rows: { accounts, events, fees, payouts, snapshots, transfers },
-              status: OverviewSectionStatus.Ready,
-          };
 }
 
 function ledgerNotices(
@@ -6658,16 +5490,6 @@ function liveTransferNotesOf(
 
 function liveTriggersOf(group: PlanGroup): readonly LiveTransitionTrigger[] {
     return group.firm.accountPolicy.liveTriggersFor(group.plan);
-}
-
-function loadGap(
-    queries: PortfolioQueries,
-    sources: readonly PortfolioSource[],
-): SectionLoadGap {
-    const failed = sources.filter((source) => isFailed(queries[source]));
-    return failed.length > 0
-        ? { failed, status: OverviewSectionStatus.Failed }
-        : { status: OverviewSectionStatus.Pending };
 }
 
 function marginAboveBreakevenLabel(
@@ -7135,34 +5957,6 @@ function outcomesCard(
                     : (row.sessionsToFunded?.value ?? null),
             },
         })),
-    };
-}
-
-function overviewAlert(
-    text: OverviewText,
-    accountsText: AccountsText,
-    engineText: EngineText,
-    alert: AccountAlert,
-): OverviewAlert {
-    const subject = alertSubjectView(accountsText, alert);
-    return {
-        action: alertActionOf(alert),
-        disclosures: alert.disclosures.map((disclosure) =>
-            text.t(`alerts.disclosure.${disclosure}`),
-        ),
-        href:
-            alert.subject.kind === AlertSubjectKind.Account
-                ? routes.propCalculator.accounts.detail(alert.subject.accountId)
-                : null,
-        key: subject.key,
-        kind: alert.kind,
-        kindLabel: alertKindLabel(accountsText, alert.kind),
-        message: alertMessage(accountsText, engineText, alert),
-        severity: alert.severity,
-        subjectLabel:
-            alert.subject.kind === AlertSubjectKind.Portfolio
-                ? null
-                : subject.label,
     };
 }
 
@@ -7866,10 +6660,6 @@ function rateNoteOf({ t }: OverviewText, thresholds: SampleThresholds): string {
     });
 }
 
-function readableError(error: unknown): string {
-    return periodTerminated(errorMessage(error));
-}
-
 function readinessBoardCard(
     text: OverviewText,
     accountsText: AccountsText,
@@ -8168,60 +6958,6 @@ function realizedLossRiskFor(
     }
 }
 
-function realizedLossRiskOf(
-    ledger: PortfolioLedger,
-    today: string,
-    lossRiskThreshold: null | number,
-    sampleThresholds: SampleThresholds,
-): null | RealizedLossRisk {
-    const attemptCostCents = pooledAttemptCostCentsOf(ledger);
-    if (attemptCostCents === null || attemptCostCents <= 0) return null;
-    return realizedLossRisk({
-        asOfDate: today,
-        attemptCostCents,
-        availableCents: bankrollOf(ledger, today).availableCents,
-        draws: REALIZED_LOSS_RISK_DRAWS,
-        ledger,
-        lossRiskThreshold,
-        sampleThresholds,
-        seed: REALIZED_LOSS_RISK_SEED,
-        toFirstPayoutFallbackDays: TO_FIRST_PAYOUT_FALLBACK_DAYS,
-    });
-}
-
-function reconciliationExtrasFor(
-    load: PortfolioLoad,
-    userId: string,
-): Pick<AlertExtras, 'firmReconciliation' | 'rounds'> {
-    if (
-        load.ledger.status !== OverviewSectionStatus.Ready ||
-        load.checks.status !== OverviewSectionStatus.Ready
-    ) {
-        return {};
-    }
-    const { firmStatements, rounds } = load.checks.rows;
-    const { rows } = load.ledger;
-    const computed = ledgerOrDateFailure(() =>
-        reconciliationExtrasOfLedger(
-            PortfolioLedger.fromRows(userId, {
-                ...rows,
-                firmStatements,
-                rounds,
-            }),
-        ),
-    );
-    return computed.kind === OverviewSectionStatus.Ready ? computed.value : {};
-}
-
-function reconciliationExtrasOfLedger(
-    ledger: PortfolioLedger,
-): Required<Pick<AlertExtras, 'firmReconciliation' | 'rounds'>> {
-    return {
-        firmReconciliation: firmReconciliation(ledger),
-        rounds: ledger.rounds.map((round) => alertRoundOf(ledger, round)),
-    };
-}
-
 function refusalOf<Figures>(
     text: OverviewText,
     label: string,
@@ -8326,30 +7062,6 @@ function sensitivityEntryOf(
     ];
 }
 
-function setupAccountRows(
-    accountsText: AccountsText,
-    item: SetupMissingItem,
-): readonly SetupAccountRow[] {
-    return item.kind === SetupMissingKind.Account
-        ? [
-              {
-                  href: accountTabRoute(
-                      item.accountId,
-                      item.missingFee === null
-                          ? AccountTab.Balances
-                          : AccountTab.Money,
-                  ),
-                  key: item.accountId,
-                  label: item.label,
-                  note:
-                      item.missingFee === null
-                          ? item.note
-                          : feeKindLabel(accountsText, item.missingFee),
-              },
-          ]
-        : [];
-}
-
 function setupFor(
     text: OverviewText,
     accountsText: AccountsText,
@@ -8406,98 +7118,6 @@ function setupFor(
           };
 }
 
-function setupItemRows(
-    { format }: OverviewText,
-    item: SetupMissingItem,
-): readonly SetupItemRow[] {
-    switch (item.kind) {
-        case SetupMissingKind.Account:
-        case SetupMissingKind.Bankroll: {
-            return [];
-        }
-        case SetupMissingKind.Firm: {
-            return [
-                {
-                    href: routes.propCalculator.rules,
-                    key: item.firmId,
-                    label: item.label,
-                },
-            ];
-        }
-        case SetupMissingKind.Plan: {
-            return [
-                {
-                    href: EXPECTED_NET_SECTION_HREF,
-                    key: item.planSerial,
-                    label: format.planName(item.label),
-                },
-            ];
-        }
-    }
-}
-
-function setupRowStatusOf(
-    result: SetupStepResult,
-    expectedValueFailure: null | string,
-): SetupRowStatus {
-    return expectedValueFailure !== null &&
-        result.step === SetupStep.ExpectedValueComputed &&
-        result.status === SetupStepStatus.NotChecked
-        ? SetupRowStatus.Failed
-        : SETUP_ROW_STATUS[result.status];
-}
-
-function setupStepDetail(
-    text: OverviewText,
-    accountsText: AccountsText,
-    result: SetupStepResult,
-    failure: null | string,
-): null | string {
-    const { status } = result;
-    switch (result.step) {
-        case SetupStep.BudgetSet: {
-            return status === SetupStepStatus.Missing
-                ? text.t('setup.detail.budgetMissing')
-                : null;
-        }
-        case SetupStep.CostsEntered: {
-            return status === SetupStepStatus.Missing
-                ? text.t('setup.detail.costsMissing')
-                : null;
-        }
-        case SetupStep.ExpectedValueComputed: {
-            if (status === SetupStepStatus.Missing) {
-                return text.t('setup.detail.expectedValueMissing');
-            }
-            if (failure !== null) {
-                return text.t('setup.detail.expectedValueFailed', {
-                    error: failure,
-                });
-            }
-            return status === SetupStepStatus.NotChecked
-                ? text.t('setup.detail.expectedValuePending')
-                : null;
-        }
-        case SetupStep.FirmRulesVerified: {
-            if (status === SetupStepStatus.Done) {
-                return text.t('setup.detail.firmsVerified', {
-                    firms: result.firmDates
-                        .map((entry) => firmDateText(text, accountsText, entry))
-                        .join(', '),
-                });
-            }
-            return status === SetupStepStatus.Missing
-                ? text.t('setup.detail.firmsMissing')
-                : null;
-        }
-        case SetupStep.StagesCaptured: {
-            return status === SetupStepStatus.Missing
-                ? text.t('setup.detail.stagesMissing')
-                : null;
-        }
-    }
-}
-
 function soleEngineOfPlan(
     engine: EngineView,
     planSerial: string,
@@ -8520,50 +7140,6 @@ function stageCountText(
             row[stage] === row.independent[stage]
                 ? 'same'
                 : String(row.independent[stage]),
-    });
-}
-
-function staleSnapshotNotesOf(
-    text: OverviewText,
-    alerts: readonly AccountAlert[],
-    snapshots: readonly Pick<AlertSnapshotRow, 'accountId' | 'asOf'>[],
-): ReadonlyMap<string, string> {
-    const latestOn = new Map<string, string>();
-    for (const snapshot of snapshots) {
-        const known = latestOn.get(snapshot.accountId);
-        if (known === undefined || snapshot.asOf > known) {
-            latestOn.set(snapshot.accountId, snapshot.asOf);
-        }
-    }
-    return new Map(
-        alerts.flatMap((alert): (readonly [string, string])[] => {
-            if (
-                alert.kind !== AlertKind.StaleSnapshot ||
-                alert.subject.kind !== AlertSubjectKind.Account
-            ) {
-                return [];
-            }
-            const asOf = latestOn.get(alert.subject.accountId);
-            return [
-                [
-                    alert.subject.accountId,
-                    asOf === undefined
-                        ? text.t('setup.noBalance')
-                        : text.t('setup.lastBalance', {
-                              date: text.format.date(asOf),
-                          }),
-                ],
-            ];
-        }),
-    );
-}
-
-function suppliedQueriesOf(
-    queries: PortfolioQueries,
-): readonly (readonly [PortfolioSource, PortfolioQuery<unknown>])[] {
-    return Object.values(PortfolioSource).flatMap((source) => {
-        const query: PortfolioQuery<unknown> | undefined = queries[source];
-        return query === undefined ? [] : [[source, query] as const];
     });
 }
 
@@ -8643,15 +7219,6 @@ function valueRequestsOfLedger(
     return rulebook === null
         ? []
         : overviewPlanValueRequestsFor(heldPlanInputsOf(ledger), rulebook);
-}
-
-function violationsLoad(
-    queries: PortfolioQueries,
-): SectionLoad<readonly OverviewViolationRow[]> {
-    const violations = queries[PortfolioSource.Violations].data;
-    return violations === undefined
-        ? loadGap(queries, [PortfolioSource.Violations])
-        : { rows: violations, status: OverviewSectionStatus.Ready };
 }
 
 function worstDayKpi(
@@ -8984,18 +7551,6 @@ function replacementCard(
     };
 }
 
-function retainedCushionCentsOf(queries: PortfolioQueries): null | UsdCents {
-    const rulebook = queries[PortfolioSource.Rulebook].data;
-    return rulebook === undefined
-        ? null
-        : usdCents(rulebook.payout.retainedCushionCents);
-}
-
-function sampleThresholdsOf(queries: PortfolioQueries): SampleThresholds {
-    const rulebook = queries[PortfolioSource.Rulebook].data;
-    return rulebook?.samples ?? DEFAULT_RULEBOOK.samples;
-}
-
 function shareRow(
     text: OverviewText,
     share: FirmShare,
@@ -9035,15 +7590,6 @@ function sourceFailedText(
     sources: readonly PortfolioSource[],
 ): string {
     return text.t('kpis.sourceFailed', { sources: sourceList(text, sources) });
-}
-
-function sourceList(
-    text: OverviewText,
-    sources: readonly PortfolioSource[],
-): string {
-    return text.format.conjunctionList(
-        sources.map((source) => text.t(`shared.source.${source}`)),
-    );
 }
 
 function statementCard(
@@ -9097,19 +7643,6 @@ function statementPayoutCount(
               count: month.grossOnlyPayouts,
               paid,
           });
-}
-
-function statementTargetsOf(
-    queries: PortfolioQueries,
-): MonthlyStatementTargets {
-    const rulebook = queries[PortfolioSource.Rulebook].data;
-    return rulebook === undefined
-        ? { monthlyPayoutTargetCents: null, targetMonthlyMultiple: null }
-        : {
-              monthlyPayoutTargetCents:
-                  rulebook.review.monthlyPayoutTargetCents,
-              targetMonthlyMultiple: rulebook.review.targetMonthlyMultiple,
-          };
 }
 
 function tiltVarianceCard(
@@ -9356,16 +7889,4 @@ function withLossesLeft(
             }),
         },
     };
-}
-
-function writtenPlanNames(ledger: PortfolioLedger): PlanNames {
-    const names = new Map(
-        ledger
-            .planGroups()
-            .map((group) => [
-                group.planSerial,
-                `${group.firm.displayName} ${group.plan.label}`,
-            ]),
-    );
-    return { of: (planSerial) => names.get(planSerial) ?? planSerial };
 }

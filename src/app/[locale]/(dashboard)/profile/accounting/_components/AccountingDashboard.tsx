@@ -16,6 +16,7 @@ import type { ImportEvent, Stage } from '~/lib/accounting/runner-types';
 import type { UnreadImport } from '~/lib/accounting/runs/unreadImport';
 
 import { ChartSkeleton } from '~/components/ChartSkeleton';
+import { latePart } from '~/components/latePart';
 import { LoadNotice } from '~/components/LoadedContent';
 import { PanelErrorBoundary } from '~/components/PanelErrorBoundary';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
@@ -87,10 +88,10 @@ import { useRunPosting } from './useRunPosting';
 import { useSentToast } from './useSentToast';
 
 const ResultsCharts = dynamic(
-    async () => {
+    latePart(async () => {
         const charts = await import('./ResultsCharts');
         return charts.ResultsCharts;
-    },
+    }),
     {
         loading: PendingResultsCharts,
     },

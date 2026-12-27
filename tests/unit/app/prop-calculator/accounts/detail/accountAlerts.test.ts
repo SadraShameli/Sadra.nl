@@ -2,15 +2,16 @@ import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+import type { OverviewAlerts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
+
 import { accountAlerts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/accountAlerts';
 import {
     type OverviewAccountRow,
-    type OverviewAlerts,
     OverviewSectionStatus,
     type OverviewSnapshotRow,
     type PortfolioQueries,
     PortfolioSource,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import {
     AccountEventKind,
     AccountStage,
@@ -733,14 +734,14 @@ describe('the alert-extras helpers have one copy (PT-69c, F-V29)', () => {
             .map(({ file }) => path.basename(file));
     }
 
-    it('defines each shared helper once, in the overview model', () => {
+    it('defines each shared helper once, in the portfolio alerts', () => {
         for (const name of [
             'alertExtrasOf',
             'availableBankrollCentsFor',
             'combinedNote',
             'decisionsCaveatFor',
         ]) {
-            expect(definitionsOf(name)).toEqual(['overviewModel.ts']);
+            expect(definitionsOf(name)).toEqual(['portfolioAlerts.ts']);
         }
     });
 

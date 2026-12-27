@@ -4,11 +4,13 @@ import { Banknote, ListChecks, ShieldAlert } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { lazy, Suspense } from 'react';
 
-import type { SetupChecklistCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import type { SetupChecklistCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio';
 
+import { latePart } from '~/components/latePart';
+import { ScopedMessages } from '~/components/ScopedMessages';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { Button } from '~/components/ui/button';
-import { useSession } from '~/lib/auth/client';
+import { useSession } from '~/lib/auth/useSession';
 import { Link } from '~/lib/i18n/navigation';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
@@ -22,7 +24,12 @@ const VISITOR_REASONS = [
     { icon: ListChecks, id: 'next' },
 ] as const;
 
-const SignedInTeaser = lazy(() => import('./SignedInTeaser'));
+const SignedInTeaser = lazy(
+    latePart(async () => {
+        const part = await import('./SignedInTeaser');
+        return part.default;
+    }),
+);
 
 export function HubAccountsTeaser({
     onSetupChange,
@@ -52,10 +59,18 @@ export function HubAccountsTeaser({
         <SignInCallToAction />
     ) : (
         <Suspense fallback={<PendingTeaser />}>
-            <SignedInTeaser
-                onSetupChange={onSetupChange}
-                userId={session.data.user.id}
-            />
+            <ScopedMessages
+                namespaces={[
+                    'propAccountDetail',
+                    'propAccounts',
+                    'propOverview',
+                ]}
+            >
+                <SignedInTeaser
+                    onSetupChange={onSetupChange}
+                    userId={session.data.user.id}
+                />
+            </ScopedMessages>
         </Suspense>
     );
 }

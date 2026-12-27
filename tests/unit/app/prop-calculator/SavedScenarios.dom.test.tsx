@@ -83,7 +83,7 @@ const scenarioApi = vi.hoisted(() => ({
     },
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () =>
         useSyncExternalStore(harness.subscribe, () => harness.store.session),
 }));
@@ -262,7 +262,10 @@ describe('SavedScenarios session stores', () => {
         act(() => {
             trigger.click();
         });
-        await flush();
+        await vi.waitFor(async () => {
+            await flush();
+            expect(trigger.getAttribute('aria-expanded')).toBe('true');
+        });
         await flush();
     }
 

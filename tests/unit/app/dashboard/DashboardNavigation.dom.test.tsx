@@ -79,6 +79,13 @@ function shell(locale: Locale, user: Promise<DashboardUser | null>): ReactNode {
     );
 }
 
+async function shown(selector: string): Promise<void> {
+    await vi.waitFor(async () => {
+        await act(() => Promise.resolve());
+        expect(document.querySelector(selector)).not.toBeNull();
+    });
+}
+
 describe('the dashboard navigation', () => {
     let container: HTMLDivElement;
     let root: Root;
@@ -178,6 +185,7 @@ describe('the dashboard navigation', () => {
             ':scope header [aria-label="Navigatie openen"]',
         );
         act(() => opener?.click());
+        await shown('[role="dialog"]');
         const menu = document.querySelector('[role="dialog"]');
         expect(menu?.textContent).toContain('Overzicht');
         expect(menu?.textContent).toContain('Uitloggen');
@@ -203,6 +211,7 @@ describe('the dashboard navigation', () => {
                 )
                 ?.click(),
         );
+        await shown('[role="dialog"]');
         act(() =>
             [
                 ...document.querySelectorAll<HTMLButtonElement>(
@@ -212,7 +221,32 @@ describe('the dashboard navigation', () => {
                 .find((button) => button.textContent === 'Search')
                 ?.click(),
         );
-        expect(document.querySelector('[cmdk-input]')).not.toBeNull();
+        await shown('[cmdk-input]');
+    });
+
+    it('opens the search with the keyboard and closes it again', async () => {
+        await render(Locale.English);
+        const press = () =>
+            act(() =>
+                window.dispatchEvent(
+                    new KeyboardEvent('keydown', { ctrlKey: true, key: 'k' }),
+                ),
+            );
+        press();
+        await shown('[cmdk-input]');
+        press();
+        await vi.waitFor(async () => {
+            await act(() => Promise.resolve());
+            expect(document.querySelector('[cmdk-input]')).toBeNull();
+        });
+    });
+
+    it('names the keys of the computer in use', async () => {
+        const agent = vi.spyOn(navigator, 'userAgent', 'get');
+        agent.mockReturnValue('Mozilla/5.0 (Windows NT 10.0; Win64; x64)');
+        await render(Locale.English);
+        expect(container.querySelector('kbd')?.textContent).toBe('Ctrl K');
+        agent.mockRestore();
     });
 
     it('ends the path with the item a page names', async () => {
@@ -329,6 +363,7 @@ describe('the dashboard navigation', () => {
                 )
                 ?.click(),
         );
+        await shown('[role="dialog"]');
         const menu = document.querySelector('[role="dialog"]');
         expect(
             menu?.querySelector(`a[href="${CSS.escape(routes.auth.login)}"]`)

@@ -2,11 +2,11 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 
+import { overviewOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewJobs';
 import {
     type AccountFromStateFigures,
     overviewAccountRequestsFor,
     OverviewOutcomeKind,
-    overviewOutcomeOf,
     type OverviewRequest,
     overviewRequestKey,
     OverviewRequestKind,

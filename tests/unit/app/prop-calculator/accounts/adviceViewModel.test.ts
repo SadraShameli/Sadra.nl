@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { payoutBlockReasonText as plannerPayoutBlockReasonText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerModel';
+import { payoutBlockReasonText as plannerPayoutBlockReasonText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutTexts';
 import { accountActionFor } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/accountActionModel';
 import {
     AdviceDisplayKind,

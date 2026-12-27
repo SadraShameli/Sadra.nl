@@ -26,7 +26,7 @@ import {
 } from './Assumption';
 import { AssumptionKind } from './AssumptionKind';
 import { SizingAssumption } from './DocumentedSizing';
-import { fundedRetainedCushionResolution } from './PayoutRequestRule';
+import { fundedRetainedCushionResolution } from './FundedRetainedCushion';
 import { NO_PERSONAL_CAPS, type PersonalCaps } from './PersonalCaps';
 import {
     cappedRisk,

@@ -10,7 +10,7 @@ import { AccountsPageHeader } from '~/app/[locale]/(dashboard)/profile/prop-calc
 import {
     EVENT_LIST_INPUT,
     LEDGER_LIST_INPUT,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import { PageTransition } from '~/components/PageTransition';
 import { PendingPage } from '~/components/PendingPage';
 import { ScopedMessages } from '~/components/ScopedMessages';
@@ -32,7 +32,7 @@ export default async function PropAccountsReviewPage() {
     const title = await readPageName(routes.propCalculator.accounts.review);
     return (
         <PageTransition>
-            <ScopedMessages namespaces={['propAccountPages']}>
+            <ScopedMessages namespaces={['propAccountPages', 'propEngine']}>
                 <div className="app-prop-accounts__review">
                     <AccountsPageHeader description={t('lead')} title={title} />
                     <Suspense

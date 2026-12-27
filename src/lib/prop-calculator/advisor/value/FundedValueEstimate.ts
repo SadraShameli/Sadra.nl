@@ -19,7 +19,7 @@ import {
     type UncertainValue,
 } from '~/lib/prop-calculator/stats';
 
-import { startStateOf } from './ValueAtState';
+import { startStateOf } from './StartState';
 import { freshFundedAccount } from './ValueChain';
 
 export interface FundedValueEstimateResult {

@@ -43,7 +43,7 @@ import { accountPrefillHref } from '~/app/[locale]/(dashboard)/profile/prop-calc
 import { SampledSentence } from '~/components/SampledText';
 import { Button } from '~/components/ui/button';
 import { Separator } from '~/components/ui/separator';
-import { useSession } from '~/lib/auth/client';
+import { useSession } from '~/lib/auth/useSession';
 import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { ToolSectionId } from '~/lib/site/toolSectionIds';

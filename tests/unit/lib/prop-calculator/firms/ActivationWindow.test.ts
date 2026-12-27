@@ -9,7 +9,7 @@ import {
     type Plan,
 } from '~/lib/prop-calculator/core';
 import { serializePlanRules } from '~/lib/prop-calculator/describe/PlanRulesSerialization';
-import { ALL_FIRMS, findFirm } from '~/lib/prop-calculator/firms';
+import { ALL_FIRMS, findFirm, firmNotesOf } from '~/lib/prop-calculator/firms';
 
 const WINDOWS: ReadonlyMap<FirmId, ActivationWindow> = new Map([
     [FirmId.AlphaFutures, { days: 30, kind: ActivationWindowKind.Closes }],
@@ -76,6 +76,6 @@ describe('the activation window of each plan', () => {
             'You can keep a passed eval for later, but it is not known for how long.',
         ],
     ])('%s cites its page', (firmId, page) => {
-        expect(findFirm(firmId)?.notes.join(' ')).toContain(page);
+        expect(firmNotesOf(firmId).join(' ')).toContain(page);
     });
 });

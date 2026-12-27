@@ -38,6 +38,7 @@ import { routes } from '~/lib/site/routes';
 import { useTRPC } from '~/trpc/react';
 
 import type { OverviewText } from './OverviewText';
+import type { OverviewAlerts, OverviewSectionGap } from './portfolioAlerts';
 
 import { AlertsCenter } from './AlertsCenter';
 import { AttemptEconomicsCard } from './AttemptEconomicsCard';
@@ -67,22 +68,15 @@ import {
     buildOverview,
     loadFailureTitle,
     overviewAccountRequestsOf,
-    type OverviewAlerts,
     overviewEngineRequestsOf,
     type OverviewLedgerCards,
     type OverviewModel,
     type OverviewNotice,
     OverviewNoticeKind,
     overviewProjectionRequestsOf,
-    type OverviewSectionGap,
-    OverviewSectionStatus,
     type OverviewSetup,
     overviewValueRequestsOf,
     type OverviewViolations,
-    type PortfolioLoad,
-    portfolioLoad,
-    type PortfolioLoadIssue,
-    PortfolioSource,
     staleLoadNoticeOf,
 } from './overviewModel';
 import { InfoLines, OverviewPanel } from './OverviewPanel';
@@ -99,6 +93,13 @@ import {
 import { PayoutSizesCard } from './PayoutSizesCard';
 import { PayoutTimingCard } from './PayoutTimingCard';
 import { PooledCapCard } from './PooledCapCard';
+import {
+    OverviewSectionStatus,
+    type PortfolioLoad,
+    portfolioLoad,
+    type PortfolioLoadIssue,
+    PortfolioSource,
+} from './portfolioLoad';
 import { ProfitConcentrationCard } from './ProfitConcentrationCard';
 import { ProjectionCard } from './ProjectionCard';
 import { ReadinessBoardCard } from './ReadinessBoardCard';

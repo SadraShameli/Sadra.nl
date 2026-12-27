@@ -26,6 +26,7 @@ import {
     type PairedPayoutRun,
     pairedPayoutRunOf,
 } from './PairedPayoutRuns';
+import { PayoutSizeSweepResultKind } from './PayoutSizeSweepResultKind';
 import {
     type DocumentedPolicySpec,
     documentedPolicySpecSchema,
@@ -44,11 +45,6 @@ export enum PayoutSizeSweepObjective {
 
 export const PAYOUT_SIZE_SWEEP_OBJECTIVE =
     PayoutSizeSweepObjective.CreditInclusiveMonthlyNet;
-
-export enum PayoutSizeSweepResultKind {
-    NoOptimum = 'no-optimum',
-    Optimum = 'optimum',
-}
 
 export interface FirmMinimumAboveRequestNote {
     readonly minimum: number;

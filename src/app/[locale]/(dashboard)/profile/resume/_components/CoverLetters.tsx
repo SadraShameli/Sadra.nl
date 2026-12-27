@@ -12,6 +12,7 @@ import type { Locale } from '~/lib/i18n/Locale';
 
 import { FormDialog } from '~/components/FormDialog';
 import { FormSelectField } from '~/components/FormFields';
+import { latePart } from '~/components/latePart';
 import { LoadedContent } from '~/components/LoadedContent';
 import { editRowAction } from '~/components/RowActionsMenu';
 import { ToolPanel } from '~/components/ToolPanel';
@@ -39,10 +40,10 @@ import {
 import { useResumeEditorFormat } from './useResumeEditorFormat';
 
 const RichTextEditor = dynamic(
-    async () => {
+    latePart(async () => {
         const editor = await import('~/components/RichTextEditor');
         return editor.RichTextEditor;
-    },
+    }),
     {
         loading: () => (
             <div

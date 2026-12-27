@@ -49,7 +49,7 @@ describe('one value chain assembly in src (PT-67e, F-V18)', () => {
                 'profile',
                 'prop-calculator',
                 '_workers',
-                'overviewWorkerMessages.ts',
+                'overviewJobs.ts',
             ),
             path.join(
                 'app',

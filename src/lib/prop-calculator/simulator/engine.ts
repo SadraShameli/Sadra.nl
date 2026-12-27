@@ -46,6 +46,7 @@ import {
     type LiveTransferSetup,
     resolveLiveTransferSetup,
 } from './LiveTransfer';
+import { FUNDED_PAYOUT_COUNT_TAIL_BUCKET } from './PayoutCountBuckets';
 import { assertReplaySupported } from './replayValidation';
 import { resolveCopyAccounts, SIM_DEFAULTS } from './SimDefaults';
 import { assertPayoutRequestPolicy, simStartIssue } from './simStartValidation';
@@ -76,8 +77,6 @@ import { assertPositiveSafeInteger } from './validation';
 
 const SAMPLE_CURVE_COUNT = 50;
 const MIN_FUNDED_TRIALS_FOR_SE = 2;
-
-export const FUNDED_PAYOUT_COUNT_TAIL_BUCKET = 10;
 
 interface Moments {
     count: number;

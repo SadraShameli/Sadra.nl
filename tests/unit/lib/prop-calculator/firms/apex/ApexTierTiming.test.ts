@@ -19,6 +19,7 @@ import {
     TierBasis,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 import { ApexTraderFunding } from '~/lib/prop-calculator/firms/apex/ApexTraderFunding';
 import {
     LossStreak,
@@ -242,7 +243,7 @@ describe.each(VARIANTS)(
 );
 
 describe('Apex PA Level note', () => {
-    const levelNote = firm.notes.find((note) =>
+    const levelNote = firmNotesOf(firm.id).find((note) =>
         note.includes('TierBasis.SessionOpenProfit'),
     );
 

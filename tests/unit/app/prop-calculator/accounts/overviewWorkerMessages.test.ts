@@ -2,12 +2,12 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 
+import { overviewOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewJobs';
 import {
     type AccountFromStateFigures,
     type DocumentedRunFigures,
     overviewAccountRequestsFor,
     OverviewOutcomeKind,
-    overviewOutcomeOf,
     overviewPlanKey,
     overviewPlanValueRequestsFor,
     type OverviewPreviousAccount,
@@ -202,6 +202,21 @@ function optimumOf(requests: readonly OverviewRequest[]): OverviewRequest {
     );
     if (found === undefined) throw new Error('no payout-size-optimum request');
     return found;
+}
+
+function overviewWorkerSource(): string {
+    return ['overviewJobs.ts', 'overviewWorkerMessages.ts']
+        .map((file) =>
+            readFileSync(
+                path.join(
+                    process.cwd(),
+                    'src/app/[locale]/(dashboard)/profile/prop-calculator/_workers',
+                    file,
+                ),
+                'utf8',
+            ),
+        )
+        .join('\n');
 }
 
 function requestsFor(
@@ -1119,39 +1134,13 @@ describe('the projection timeline gaps come from the one shared rule', () => {
     });
 
     it('keeps no private timeline gap rule or tolerance of its own', () => {
-        const source = readFileSync(
-            path.join(
-                process.cwd(),
-                'src',
-                'app',
-                '[locale]',
-                '(dashboard)',
-                'profile',
-                'prop-calculator',
-                '_workers',
-                'overviewWorkerMessages.ts',
-            ),
-            'utf8',
-        );
+        const source = overviewWorkerSource();
         expect(source).not.toContain('FUNDED_RR_TOLERANCE');
         expect(source).not.toContain('timelineGapsOf');
     });
 
     it('leaves the sizing refusal to the timeline inputs, with no second check of its own (PT-68g)', () => {
-        const source = readFileSync(
-            path.join(
-                process.cwd(),
-                'src',
-                'app',
-                '[locale]',
-                '(dashboard)',
-                'profile',
-                'prop-calculator',
-                '_workers',
-                'overviewWorkerMessages.ts',
-            ),
-            'utf8',
-        );
+        const source = overviewWorkerSource();
         expect(source).not.toContain('simInputsSizingIssue');
     });
 });
@@ -2006,20 +1995,7 @@ describe('the funded milestone is the lib request-now value (PT-37b)', () => {
     });
 
     it('keeps no copy of the request-now construction or the session reset in the worker messages', () => {
-        const source = readFileSync(
-            path.join(
-                process.cwd(),
-                'src',
-                'app',
-                '[locale]',
-                '(dashboard)',
-                'profile',
-                'prop-calculator',
-                '_workers',
-                'overviewWorkerMessages.ts',
-            ),
-            'utf8',
-        );
+        const source = overviewWorkerSource();
         expect(source).toContain('requestNowValue');
         expect(source).not.toContain('fundedTrackerAfterMilestonePayout');
         expect(source).not.toContain('withCashReceived');
@@ -2165,20 +2141,7 @@ describe('the overview chain is the lib value chain (PT-67e, F-V17, F-V18)', () 
     });
 
     it('assembles no chain step of its own: the worker messages call the lib valueChain and none of the step builders', () => {
-        const source = readFileSync(
-            path.join(
-                process.cwd(),
-                'src',
-                'app',
-                '[locale]',
-                '(dashboard)',
-                'profile',
-                'prop-calculator',
-                '_workers',
-                'overviewWorkerMessages.ts',
-            ),
-            'utf8',
-        );
+        const source = overviewWorkerSource();
         expect(source).toMatch(/\bvalueChain\(/u);
         expect(source).not.toContain('firstPayoutEligibleAccount');
         expect(source).not.toContain('postFirstPayoutAccount');

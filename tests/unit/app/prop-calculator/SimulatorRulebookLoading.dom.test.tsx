@@ -64,7 +64,7 @@ vi.mock(
     },
 );
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({
         data: { user: { id: 'user-a' } },
         error: null,

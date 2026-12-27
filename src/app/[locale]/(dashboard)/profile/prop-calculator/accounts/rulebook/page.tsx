@@ -29,7 +29,9 @@ export default async function PropRulebookPage() {
     const title = await readPageName(routes.propCalculator.accounts.rulebook);
     return (
         <PageTransition>
-            <ScopedMessages namespaces={['propAccountPages', 'propTools']}>
+            <ScopedMessages
+                namespaces={['propAccountPages', 'propEngine', 'propTools']}
+            >
                 <div className="app-prop-accounts__rulebook">
                     <Suspense
                         fallback={

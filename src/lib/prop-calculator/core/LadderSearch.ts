@@ -29,6 +29,7 @@ import {
     subscriptionElapsedDaysIssue,
 } from './EvalStartState';
 import { type CouponDiscounts, monthlySubscriptionFee } from './FeeSchedule';
+import { LADDER_EVAL_PASS_FLOOR, MAX_LADDER_SLOTS } from './LadderLimits';
 import { CENTS_PER_DOLLAR, type ContractCount } from './lib/units';
 import {
     capRiskToContractLimit,
@@ -102,7 +103,6 @@ export interface LadderScoreConfig {
     winrate: number;
 }
 
-export const LADDER_EVAL_PASS_FLOOR = 0.02;
 const DEFAULT_CUSHION_BUCKET_DOLLARS = 50;
 const LADDER_TRIAL_SUBSTREAM = 0;
 
@@ -176,8 +176,6 @@ export interface LadderSearchResult extends LadderScoreRanking {
 }
 
 export const MAX_LADDER_GRID_SIZE = 1_000_000;
-
-export const MAX_LADDER_SLOTS = 20;
 
 const DEFAULT_MAX_RUNG_SHARE_OF_CUSHION = 0.4;
 const GRID_VALUE_PRECISION = 12;
