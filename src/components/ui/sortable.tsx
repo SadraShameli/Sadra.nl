@@ -90,24 +90,27 @@ interface GetItemValue<T> {
     getItemValue: (item: T) => UniqueIdentifier;
 }
 
-type SortableProps<T> = Omit<
+interface SortableFields<T> extends Omit<
     DndContextProps,
     'onDragCancel' | 'onDragEnd' | 'onDragStart'
-> &
-    (T extends object ? GetItemValue<T> : Partial<GetItemValue<T>>) & {
-        flatCursor?: boolean;
-        getItemLabel?: (item: T) => string;
-        onDragCancel?: (event: DragCancelEvent) => void;
-        onDragEnd?: (event: DragEndEvent) => void;
-        onDragStart?: (event: DragStartEvent) => void;
-        onMove?: (
-            event: DragEndEvent & { activeIndex: number; overIndex: number },
-        ) => void;
-        onValueChange?: (items: T[]) => void;
-        orientation?: 'horizontal' | 'mixed' | 'vertical';
-        strategy?: SortableContextProps['strategy'];
-        value: T[];
-    };
+> {
+    flatCursor?: boolean;
+    getItemValue?: ((item: T) => UniqueIdentifier) | undefined;
+    getItemLabel?: (item: T) => string;
+    onDragCancel?: (event: DragCancelEvent) => void;
+    onDragEnd?: (event: DragEndEvent) => void;
+    onDragStart?: (event: DragStartEvent) => void;
+    onMove?: (
+        event: DragEndEvent & { activeIndex: number; overIndex: number },
+    ) => void;
+    onValueChange?: (items: T[]) => void;
+    orientation?: 'horizontal' | 'mixed' | 'vertical';
+    strategy?: SortableContextProps['strategy'];
+    value: T[];
+}
+
+type SortableProps<T> = SortableFields<T> &
+    (T extends object ? GetItemValue<T> : unknown);
 
 function Sortable<T>(props: SortableProps<T>) {
     const {
@@ -126,11 +129,7 @@ function Sortable<T>(props: SortableProps<T>) {
         strategy,
         value,
         ...sortableProps
-    } = props;
-    const contextProps: Omit<
-        DndContextProps,
-        'collisionDetection' | 'modifiers' | 'sensors'
-    > = sortableProps;
+    }: SortableFields<T> = props;
 
     const id = React.useId();
     const [activeId, setActiveId] = React.useState<null | UniqueIdentifier>(
@@ -317,7 +316,7 @@ function Sortable<T>(props: SortableProps<T>) {
                 }
                 modifiers={modifiers ?? config.modifiers}
                 sensors={sensors}
-                {...contextProps}
+                {...sortableProps}
                 accessibility={{
                     announcements,
                     screenReaderInstructions,
