@@ -1,10 +1,11 @@
+import type { Seed } from '~/cli/base/seed-group';
+
 import { db, resumeCv } from '~/server/db';
 import { loadResumeSeedDocuments } from '~/server/db/seeds/resume/ResumeSeedDocuments';
 import { seedForRootOwners } from '~/server/db/seeds/resume/rootOwners';
-import { DatabaseSeeder } from '~/server/db/types';
 
-export class SeedResumeCvs extends DatabaseSeeder {
-    readonly name = 'resume:cvs';
+export const cvsSeed: Seed = {
+    name: 'resume:cvs',
 
     async run(): Promise<void> {
         const documents = await loadResumeSeedDocuments();
@@ -18,5 +19,5 @@ export class SeedResumeCvs extends DatabaseSeeder {
                     .values({ ...cv, translationGroupId, userId });
             },
         );
-    }
-}
+    },
+};

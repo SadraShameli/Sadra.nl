@@ -1,5 +1,6 @@
 import { eq, sql } from 'drizzle-orm';
 
+import type { Seed } from '~/cli/base/seed-group';
 import type { BookingDirection } from '~/lib/accounting/core/types';
 
 import { LedgerId } from '~/lib/accounting/core/ids';
@@ -11,7 +12,6 @@ import {
     accountingRule,
     db,
 } from '~/server/db';
-import { DatabaseSeeder } from '~/server/db/types';
 
 import { seedBankAccountsFor } from './bankAccounts';
 
@@ -257,9 +257,8 @@ const RULES: SeedRule[] = [
     },
 ];
 
-export default class SeedAccountingRules extends DatabaseSeeder {
-    readonly name = 'accounting:rules';
-    override readonly priority = 200;
+export const accountingRulesSeed: Seed = {
+    name: 'accounting:rules',
 
     async run(): Promise<void> {
         const creds = await db
@@ -330,5 +329,5 @@ export default class SeedAccountingRules extends DatabaseSeeder {
                 await ruleUpsert;
             }
         }
-    }
-}
+    },
+};

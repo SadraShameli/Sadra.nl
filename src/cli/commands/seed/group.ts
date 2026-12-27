@@ -1,19 +1,20 @@
-import { defineCommand } from 'citty';
+import { seedGroup } from '~/cli/base/seed-group';
 
-const group = defineCommand({
-    meta: {
-        description: 'Database seeding commands',
-        name: 'seed',
+const group = seedGroup({
+    close: async () => {
+        const { endDb } = await import('~/server/db');
+        await endDb();
     },
-    subCommands: {
-        list: async () => {
-            const commandModule = await import('./list/command');
-            return commandModule.default;
-        },
-        run: async () => {
-            const commandModule = await import('./run/command');
-            return commandModule.default;
-        },
+    databaseUrl: () => {
+        const url = process.env.DATABASE_URL ?? '';
+        if (!URL.canParse(url)) {
+            throw new Error('DATABASE_URL is missing or is not an address.');
+        }
+        return url;
+    },
+    load: async () => {
+        const { SEEDS } = await import('~/server/db/seeds');
+        return SEEDS;
     },
 });
 
