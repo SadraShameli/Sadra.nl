@@ -90,7 +90,7 @@ export const ADDRESS_WORDS: Folders = {
         'trade-checklist': folder('trade-checklist', {
             analytics: folder('analyse'),
             calendar: folder('kalender'),
-            journal: folder('logboek'),
+            journal: folder('journal'),
             prep: folder('voorbereiding'),
         }),
         'trading-plans': folder('tradingplannen'),
