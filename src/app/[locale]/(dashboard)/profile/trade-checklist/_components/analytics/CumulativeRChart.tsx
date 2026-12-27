@@ -3,12 +3,12 @@
 import { ChartLine } from 'lucide-react';
 import { useMemo } from 'react';
 
+import { TrendChart } from '~/app/[locale]/(dashboard)/profile/_components/TrendChart';
 import { ChartSkeleton } from '~/components/ChartSkeleton';
 import { useIsPagePending } from '~/components/PendingPage';
 import { ChartEmpty } from '~/components/ui/chart/chart-empty';
 import { rTicks } from '~/components/ui/chart/tick-text';
 import { dayTime } from '~/components/ui/chart/time-axis';
-import TimeLineChart from '~/components/ui/chart/time-line-chart';
 import { useText } from '~/lib/i18n/useText';
 import {
     cumulativeRSeries,
@@ -41,7 +41,7 @@ export function CumulativeRChart({
             title={t('analytics.cumulativeEmptyTitle')}
         />
     ) : (
-        <TimeLineChart
+        <TrendChart
             className="app-trade-checklist__cumulative-chart"
             hasZero
             label={t('analytics.cumulativeR')}

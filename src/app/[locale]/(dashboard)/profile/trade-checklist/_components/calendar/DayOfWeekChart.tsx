@@ -3,10 +3,8 @@
 import { ChartColumn } from 'lucide-react';
 import { useMemo } from 'react';
 
-import {
-    OutcomeBarChart,
-    OutcomeMeasure,
-} from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/analytics/OutcomeBarChart';
+import { OutcomeChart } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/analytics/OutcomeChart';
+import { OutcomeMeasure } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/analytics/OutcomeMeasure';
 import { ChartSkeleton } from '~/components/ChartSkeleton';
 import { useIsPagePending } from '~/components/PendingPage';
 import { ChartEmpty } from '~/components/ui/chart/chart-empty';
@@ -33,7 +31,7 @@ export function DayOfWeekChart({
     if (isPending) return <ChartSkeleton />;
 
     return bars.some(({ count }) => count > 0) ? (
-        <OutcomeBarChart
+        <OutcomeChart
             bars={bars}
             className="app-trade-checklist__day-of-week-chart"
             measure={OutcomeMeasure.WinRate}

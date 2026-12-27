@@ -1,7 +1,7 @@
 import { TrendingUp } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import { memo, useState } from 'react';
 
-import CashFlowBandChartView from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/charts/CashFlowBandChartView';
 import { SimulationFailureNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SimulationFailureNotice';
 import { figureColumns } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/FigureText';
 import { ChartSize, ChartSkeleton } from '~/components/ChartSkeleton';
@@ -23,6 +23,12 @@ import { OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
 import { PlanSelect } from './PlanSelect';
+
+const CashFlowBandChartView = dynamic(
+    () =>
+        import('~/app/[locale]/(dashboard)/profile/prop-calculator/_components/charts/CashFlowBandChartView'),
+    { loading: () => <ChartSkeleton /> },
+);
 
 enum ProjectionCardColumn {
     Accounts = 'accounts',

@@ -40,7 +40,7 @@ vi.mock('next/navigation', () => ({
     useSearchParams: () => new URLSearchParams(),
 }));
 vi.mock(
-    '~/app/[locale]/(dashboard)/profile/lifting/_components/TrendChart',
+    '~/app/[locale]/(dashboard)/profile/_components/TrendChart',
     () => ({
         TrendChart: ({ points }: { points: { at: number }[] }) => (
             <output>

@@ -12,6 +12,7 @@ import {
     prTableColumns,
 } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/prTableColumns';
 import { EVEN_RECORDS_CLASS } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/tableSpacing';
+import { TrendChart } from '~/app/[locale]/(dashboard)/profile/_components/TrendChart';
 import { ChartSkeleton } from '~/components/ChartSkeleton';
 import { LoadedContent, LoadNotice } from '~/components/LoadedContent';
 import { Thing, THING_ICON } from '~/components/thingIcons';
@@ -39,7 +40,6 @@ import { PR_KIND_VALUES } from '~/lib/lifting/types';
 import { useTRPC } from '~/trpc/react';
 
 import { StartWorkoutButton } from './StartWorkoutButton';
-import { TrendChart } from './TrendChart';
 
 interface ExerciseProgressProperties {
     readonly initialTrend: { exerciseId: string; from: Date; to: Date };
