@@ -5,7 +5,7 @@ import { addDays } from 'date-fns';
 import { AlertCircle, ChevronDown, Download, StopCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
-import { type ReactNode, useEffect, useId, useMemo, useState } from 'react';
+import { type ReactNode, useId, useMemo, useState } from 'react';
 
 import type { RunId } from '~/lib/accounting/core/ids';
 import type {
@@ -180,12 +180,15 @@ export function AccountingDashboard() {
         startDate,
         unreadImportQuery,
     } = useRunStartDate(accountingCredentialId, isLoading);
-    const [result, setResult] = useState<ConversionResult | null>(null);
-    const [runId, setRunId] = useState<null | RunId>(null);
     const [importCount, setImportCount] = useState(0);
     const [importedFrom, setImportedFrom] = useState<string>();
 
     const stream = useImportStream<ImportEvent>();
+    const result =
+        stream.events.findLast((event) => event.kind === 'preview')?.result ??
+        null;
+    const runId =
+        stream.events.findLast((event) => event.kind === 'run')?.runId ?? null;
 
     const [chosenSourceIds, setChosenSourceIds] = useState<null | string[]>(
         null,
@@ -247,8 +250,7 @@ export function AccountingDashboard() {
 
     const logLines = useMemo<LogLine[]>(() => {
         const out: LogLine[] = [];
-        if (stream.events.length === 0) return out;
-        let ts = Date.now();
+        let ts = stream.lastEventAt;
         for (const event of stream.events) {
             ts += 1;
             if (event.kind === 'log') {
@@ -275,17 +277,7 @@ export function AccountingDashboard() {
             }
         }
         return out;
-    }, [format, stageName, stream.events, translateError]);
-
-    useEffect(() => {
-        for (const event of stream.events) {
-            if (event.kind === 'preview') {
-                setResult(event.result);
-            } else if (event.kind === 'run') {
-                setRunId(event.runId);
-            }
-        }
-    }, [stream.events]);
+    }, [format, stageName, stream.events, stream.lastEventAt, translateError]);
 
     const fileSourceIds = useMemo(
         () =>
@@ -327,8 +319,6 @@ export function AccountingDashboard() {
     const handleRun = async () => {
         setIsChecked(!isReady);
         if (!isReady) return;
-        setResult(null);
-        setRunId(null);
         setImportedFrom(startDate);
         setImportCount((count) => count + 1);
         const selectedApiIds = apiCredentialIds.filter(

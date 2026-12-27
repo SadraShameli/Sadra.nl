@@ -106,6 +106,14 @@ describe('useImportStream', () => {
         expect(currentHandle().isCutOff).toBe(false);
     });
 
+    it('tells when its last event arrived', async () => {
+        const arrival = Date.parse('2026-12-27T10:00:00Z');
+        vi.spyOn(Date, 'now').mockReturnValue(arrival);
+        await startedWith(new Response('data: {"kind":"done"}\n\n'));
+
+        expect(currentHandle().lastEventAt).toBe(arrival);
+    });
+
     it('says that the import failed when the stream ends without its last event', async () => {
         await startedWith(new Response('data: {"kind":"stage"}\n\n'));
 

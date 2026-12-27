@@ -30,6 +30,7 @@ export interface StreamHandle<TEvent> {
     error: null | string;
     events: TEvent[];
     isCutOff: boolean;
+    lastEventAt: number;
     reset: () => void;
     running: boolean;
     start: (request: RequestInit & { url: string }) => Promise<void>;
@@ -40,6 +41,7 @@ export function useImportStream<TEvent extends { kind: string }>(
 ): StreamHandle<TEvent> {
     const translateError = useErrorText();
     const [events, setEvents] = useState<TEvent[]>([]);
+    const [lastEventAt, setLastEventAt] = useState(0);
     const [running, setRunning] = useState(false);
     const [error, setError] = useState<null | string>(null);
     const [isCutOff, setIsCutOff] = useState(false);
@@ -114,6 +116,7 @@ export function useImportStream<TEvent extends { kind: string }>(
                                 found = StreamEnding.Done;
                             }
                             setEvents((previous) => [...previous, event]);
+                            setLastEventAt(Date.now());
                         } catch {}
                     }
                     return found;
@@ -160,6 +163,7 @@ export function useImportStream<TEvent extends { kind: string }>(
         error: error === null ? null : translateError(error),
         events,
         isCutOff,
+        lastEventAt,
         reset,
         running,
         start,
