@@ -17,7 +17,7 @@ import { HeroStage } from './_components/home/hero/HeroStage';
 import { PortfolioDrive } from './_components/home/portfolio/PortfolioDrive';
 import { SectionRail } from './_components/home/rail/SectionRail';
 import { SensorHubSection } from './_components/home/SensorHubSection';
-import ReadingSection from './_components/Reading/Reading';
+import { NearReading } from './_components/Reading/NearReading';
 import { RecordingSection } from './_components/Recording/RecordingSection';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -62,7 +62,7 @@ export default async function HomePage() {
                                 </p>
                             </div>
                             <ConsoleRise>
-                                <ReadingSection />
+                                <NearReading />
                             </ConsoleRise>
                         </ChapterBody>
                     </Chapter>

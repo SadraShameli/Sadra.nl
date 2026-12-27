@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 
-import { useIsPagePending } from '~/components/PendingPage';
+import { useIsPagePending } from '~/components/pagePending';
 import { TextWithInfo } from '~/components/TextWithInfo';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { cn } from '~/lib/utilities';

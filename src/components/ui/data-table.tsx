@@ -12,7 +12,7 @@ import {
 } from '@tanstack/react-table';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-import { useIsPagePending } from '~/components/PendingPage';
+import { useIsPagePending } from '~/components/pagePending';
 import { Button } from '~/components/ui/button';
 import {
     DataTableBodyRow,
