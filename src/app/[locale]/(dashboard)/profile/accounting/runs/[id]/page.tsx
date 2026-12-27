@@ -8,11 +8,15 @@ import { PageTransition } from '~/components/PageTransition';
 import { PendingPage } from '~/components/PendingPage';
 import { requireRootUser } from '~/lib/auth/guards';
 import { loadOrNotFound, routeIdOrNotFound } from '~/trpc/loadOrNotFound';
-import { caller, HydrateClient, prefetch, trpc } from '~/trpc/server';
+import { HydrateClient, load, prefetch, trpc } from '~/trpc/server';
 
 const loadRun = cache((id: string) =>
     loadOrNotFound(() =>
-        caller.accounting.runs.get({ id: routeIdOrNotFound(id) }),
+        load(
+            trpc.accounting.runs.get.queryOptions({
+                id: routeIdOrNotFound(id),
+            }),
+        ),
     ),
 );
 
@@ -52,7 +56,6 @@ async function AccountingRunDetailContent({
     const { id } = await params;
     const [run] = await Promise.all([
         loadRun(id),
-        prefetch(trpc.accounting.runs.get.queryOptions({ id })),
         prefetch(trpc.accounting.credentials.list.queryOptions()),
     ]);
     return (

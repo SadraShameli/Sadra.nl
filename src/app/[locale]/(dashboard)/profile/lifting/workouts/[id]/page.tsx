@@ -10,11 +10,15 @@ import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { workoutName } from '~/lib/lifting/workout-name';
 import { loadOrNotFound, routeIdOrNotFound } from '~/trpc/loadOrNotFound';
-import { caller, HydrateClient, prefetch, trpc } from '~/trpc/server';
+import { HydrateClient, load, prefetch, trpc } from '~/trpc/server';
 
 const loadWorkout = cache((id: string) =>
     loadOrNotFound(() =>
-        caller.lifting.workout.get({ id: routeIdOrNotFound(id) }),
+        load(
+            trpc.lifting.workout.get.queryOptions({
+                id: routeIdOrNotFound(id),
+            }),
+        ),
     ),
 );
 
@@ -55,7 +59,6 @@ async function LiftingWorkoutDetailContent({
     const { id } = await params;
     const [workout] = await Promise.all([
         loadWorkout(id),
-        prefetch(trpc.lifting.workout.get.queryOptions({ id })),
         prefetch(trpc.lifting.settings.get.queryOptions()),
     ]);
     return (
