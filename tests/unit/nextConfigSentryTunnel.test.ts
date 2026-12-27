@@ -20,7 +20,7 @@ it('serves browser events on the same origin at the configured Sentry path', asy
     vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', dsn);
     vi.stubEnv('SENTRY_DSN', dsn);
     vi.stubEnv('NEXT_RUNTIME', 'nodejs');
-    await import('~/instrumentation-client');
+    await import('~/lib/observability/browserSentry');
     const { register } = await import('~/instrumentation');
     await register();
     const tunnel = { path: '/monitoring' };

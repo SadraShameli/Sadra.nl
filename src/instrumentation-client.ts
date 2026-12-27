@@ -1,19 +1,5 @@
-import 'zod/compile';
-import * as Sentry from '@sentry/nextjs';
+import { startBrowserReports } from '~/lib/observability/browserReports';
 
-import {
-    sentryBaseOptions,
-    sentryTunnel,
-} from '~/lib/observability/SentryOptions';
+void startBrowserReports();
 
-if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
-    Sentry.init({
-        dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-        tunnel: sentryTunnel,
-        ...sentryBaseOptions({
-            nodeEnvironment: process.env.NODE_ENV,
-        }),
-    });
-}
-
-export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
+export { reportRouterTransition as onRouterTransitionStart } from '~/lib/observability/browserReports';

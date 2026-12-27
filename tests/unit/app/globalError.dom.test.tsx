@@ -28,3 +28,21 @@ it('renders the last error page without any provider around it', async () => {
     expect(page.querySelector('button')?.textContent).toBe('Try again');
     expect(page.querySelector('a')?.getAttribute('href')).toBe(routes.home);
 });
+
+it('still says what happened when the rest of the page cannot load', async () => {
+    vi.resetModules();
+    vi.doMock('~/components/GlobalErrorScreen', () => {
+        throw new Error('chunk lost');
+    });
+    const { default: LastPage } = await import('~/app/global-error');
+    const { prelude } = await prerender(
+        <LastPage error={new Error('down')} retry={vi.fn()} />,
+    );
+    const page = new DOMParser().parseFromString(
+        await new Response(prelude).text(),
+        'text/html',
+    );
+
+    expect(page.querySelector('h1')?.textContent).toBe('Something went wrong.');
+    expect(page.querySelector('button')?.textContent).toBe('Try again');
+});

@@ -10,6 +10,7 @@ import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
 
+import { lazyPartsLoaded } from '../../stubs/lazyParts';
 import { withMessages } from '../../stubs/withMessages';
 
 vi.mock('next/navigation', () => ({
@@ -88,7 +89,7 @@ describe('the shell in Dutch', () => {
         ).toBe('Inloggen');
     });
 
-    it('explains a failed page and offers a retry', () => {
+    it('explains a failed page and offers a retry', async () => {
         render(
             <SectionError
                 error={new Error('down')}
@@ -96,6 +97,7 @@ describe('the shell in Dutch', () => {
                 section="De prop-calculator"
             />,
         );
+        await lazyPartsLoaded();
 
         expect(container.querySelector('h1')?.textContent).toBe(
             'De prop-calculator kon niet laden.',
