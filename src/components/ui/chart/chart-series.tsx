@@ -54,7 +54,7 @@ export function ChartArea({
         <Area
             {...paint}
             activeDot={activeDotOf(look)}
-            baseValue={baseValue}
+            {...(baseValue !== undefined && { baseValue })}
             connectNulls={false}
             dataKey={dataKey}
             dot={hasDots ? dotOf(look) : false}
@@ -102,7 +102,7 @@ export function ChartBar({
             {...barPaint(look, patternPrefix)}
             dataKey={dataKey}
             isAnimationActive={false}
-            maxBarSize={isJoined ? undefined : MAX_BAR_PX}
+            {...(!isJoined && { maxBarSize: MAX_BAR_PX })}
             radius={
                 isStacked
                     ? 0

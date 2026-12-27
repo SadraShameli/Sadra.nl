@@ -84,7 +84,7 @@ const REPORTABLE_TRPC_CODES = new Set<TRPCError['code']>([
 
 const sentryMiddleware = t.middleware(async ({ ctx, next, path, type }) => {
     const userId = ctx.session?.user.id;
-    const sentryUser = userId ? { id: userId } : undefined;
+    const sentryUser = userId !== undefined && { user: { id: userId } };
 
     try {
         const result = await next();
@@ -93,7 +93,7 @@ const sentryMiddleware = t.middleware(async ({ ctx, next, path, type }) => {
             if (REPORTABLE_TRPC_CODES.has(error.code)) {
                 Sentry.captureException(error, {
                     tags: { trpc_path: path, trpc_type: type },
-                    user: sentryUser,
+                    ...sentryUser,
                 });
             }
         }
@@ -101,7 +101,7 @@ const sentryMiddleware = t.middleware(async ({ ctx, next, path, type }) => {
     } catch (error) {
         Sentry.captureException(error, {
             tags: { trpc_path: path, trpc_type: type },
-            user: sentryUser,
+            ...sentryUser,
         });
         throw error;
     }

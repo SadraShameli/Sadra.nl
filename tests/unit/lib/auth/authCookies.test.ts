@@ -35,7 +35,9 @@ async function insideAction(cookie: string, run: () => Promise<unknown>) {
     const cookies = MutableRequestCookiesAdapter.wrap(
         new RequestCookies(headers),
     );
-    const page = { pathWasRevalidated: undefined, route: '/profile' };
+    const page: { pathWasRevalidated?: unknown; route: string } = {
+        route: '/profile',
+    };
     const request = {
         cookies,
         headers,

@@ -103,57 +103,57 @@ const harness = await vi.hoisted(async () => {
             listeners.delete(listener);
         };
     };
+    const mutation = (name: string) => {
+        const useMutationDouble = (options: MutationCallbacks = {}) => {
+            const isPending = useSyncExternalStore(subscribe, () =>
+                pendingNames.has(name),
+            );
+            const run = (
+                input: unknown,
+                own: MutationCallbacks,
+                settle: (outcome: unknown) => void,
+            ) => {
+                calls.push([name, input]);
+                const finish = async () => {
+                    const outcome = outcomes.get(name);
+                    const key =
+                        outcome instanceof Error ? 'onError' : 'onSuccess';
+                    for (const callbacks of [options, own]) {
+                        await (key === 'onError'
+                            ? callbacks.onError?.(outcome as Error, input)
+                            : callbacks.onSuccess?.(outcome, input));
+                    }
+                    setPending(name, false);
+                    settle(outcome);
+                };
+                if (held.has(name)) {
+                    setPending(name, true);
+                    releases.push(finish);
+                } else {
+                    void finish();
+                }
+            };
+            return {
+                isPending,
+                mutate: (input: unknown, own: MutationCallbacks = {}) => {
+                    run(input, own, () => undefined);
+                },
+                mutateAsync: (input: unknown) =>
+                    new Promise((resolve, reject) => {
+                        run(input, {}, (outcome) => {
+                            if (outcome instanceof Error) reject(outcome);
+                            else resolve(outcome);
+                        });
+                    }),
+            };
+        };
+        return { mutation: useMutationDouble };
+    };
     return {
         calls,
         held,
         invalidate,
-        mutation: (name: string) => ({
-            mutation: function useMutationDouble(
-                options: MutationCallbacks = {},
-            ) {
-                const isPending = useSyncExternalStore(subscribe, () =>
-                    pendingNames.has(name),
-                );
-                const run = (
-                    input: unknown,
-                    own: MutationCallbacks,
-                    settle: (outcome: unknown) => void,
-                ) => {
-                    calls.push([name, input]);
-                    const finish = async () => {
-                        const outcome = outcomes.get(name);
-                        const key =
-                            outcome instanceof Error ? 'onError' : 'onSuccess';
-                        for (const callbacks of [options, own]) {
-                            await (key === 'onError'
-                                ? callbacks.onError?.(outcome as Error, input)
-                                : callbacks.onSuccess?.(outcome, input));
-                        }
-                        setPending(name, false);
-                        settle(outcome);
-                    };
-                    if (held.has(name)) {
-                        setPending(name, true);
-                        releases.push(finish);
-                    } else {
-                        void finish();
-                    }
-                };
-                return {
-                    isPending,
-                    mutate: (input: unknown, own: MutationCallbacks = {}) => {
-                        run(input, own, () => undefined);
-                    },
-                    mutateAsync: (input: unknown) =>
-                        new Promise((resolve, reject) => {
-                            run(input, {}, (outcome) => {
-                                if (outcome instanceof Error) reject(outcome);
-                                else resolve(outcome);
-                            });
-                        }),
-                };
-            },
-        }),
+        mutation,
         outcomes,
         pendingNames,
         queries,

@@ -3261,9 +3261,10 @@ describe('buildOverview violations (F-V20)', () => {
         const rows = pinnedRows();
         const violationCostCents = usdCents(2000);
         const busted = rows.accounts[1];
+        if (busted === undefined) throw new Error('expected a busted-account');
         const violationRows = [
             violationRow({
-                accountId: busted?.id,
+                accountId: busted.id,
                 costCents: violationCostCents,
                 kind: RuleViolationKind.Oversize,
             }),
@@ -3280,7 +3281,7 @@ describe('buildOverview violations (F-V20)', () => {
         expect(model.violations.model.netCost).toBe(cents(2000));
         expect(model.violations.model.rows).toEqual([
             expect.objectContaining({
-                account: busted?.label,
+                account: busted.label,
                 source: 'Added by you',
             }),
         ]);
@@ -4215,7 +4216,7 @@ describe('ledger labels', () => {
 
 interface PlanAnswers {
     readonly documented?: DocumentedRunFigures | string;
-    readonly optimum?: PayoutSizeOptimumFigures | string;
+    readonly optimum?: PayoutSizeOptimumFigures | string | undefined;
 }
 
 function amountOf(text: string, unit: 'attempt' | 'month'): number {

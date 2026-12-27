@@ -207,7 +207,7 @@ for (const theme of [ColorMode.Dark, ColorMode.Light]) {
 
 for (const { address, name, part, trigger, widths } of EARLY_OPENINGS) {
     test(`an early press opens ${name} once`, async ({ page }) => {
-        const code = Promise.withResolvers<void>();
+        const code = Promise.withResolvers<undefined>();
         await page.route('**/*', async (route) => {
             const { pathname } = new URL(route.request().url());
             if (pathname.endsWith('.js')) await code.promise;
@@ -229,7 +229,7 @@ for (const { address, name, part, trigger, widths } of EARLY_OPENINGS) {
         await button.click();
         await page.mouse.move(0, HEIGHT - 1);
         await expect(page.locator(part)).toHaveCount(0);
-        code.resolve();
+        code.resolve(undefined);
         await expect(page.locator(part)).toContainText(/\S/u);
         await settle(page);
         await expect(page.locator(part)).toBeVisible();

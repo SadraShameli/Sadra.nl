@@ -72,7 +72,7 @@ export interface LiveToolRefused {
 export type LiveToolRulebook = Pick<RulebookParameters, 'payout'>;
 
 export type LiveToolSimInputs = LiveSimInputs &
-    Required<Pick<LiveSimInputs, 'payoutRequestSize' | 'retainedCushion'>>;
+    Record<'payoutRequestSize' | 'retainedCushion', number>;
 
 export function buildLiveToolModel(
     inputs: LiveToolCalculatorInputs,

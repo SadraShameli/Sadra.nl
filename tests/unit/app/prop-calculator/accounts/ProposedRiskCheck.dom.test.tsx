@@ -45,30 +45,30 @@ vi.mock('~/trpc/react', async () => {
     const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { useState } = await vi.importActual<typeof ReactModule>('react');
 
+    const useMutationDouble = (options: { onSuccess?: () => void } = {}) => {
+        const [variables, setVariables] = useState<null | {
+            decisionId: null | string;
+        }>(null);
+        return {
+            isPending: false,
+            isSuccess: variables !== null,
+            mutate: (input: {
+                decisionId: null | string;
+            }) => {
+                harness.mutate(input);
+                setVariables(input);
+                options.onSuccess?.();
+            },
+            variables: variables ?? undefined,
+        };
+    };
+
     return trpcDoubleReact({
         procedures: {
             propAccounts: {
                 violation: {
                     create: {
-                        mutation: function useMutationDouble(
-                            options: { onSuccess?: () => void } = {},
-                        ) {
-                            const [variables, setVariables] = useState<null | {
-                                decisionId: null | string;
-                            }>(null);
-                            return {
-                                isPending: false,
-                                isSuccess: variables !== null,
-                                mutate: (input: {
-                                    decisionId: null | string;
-                                }) => {
-                                    harness.mutate(input);
-                                    setVariables(input);
-                                    options.onSuccess?.();
-                                },
-                                variables: variables ?? undefined,
-                            };
-                        },
+                        mutation: useMutationDouble,
                     },
                     list: {
                         query: (input: unknown) => {

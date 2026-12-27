@@ -27,22 +27,18 @@ const handler = (request: NextRequest) =>
     fetchRequestHandler({
         createContext: () => createContext(request),
         endpoint: '/api/trpc',
-        onError:
-            environment.NODE_ENV === 'development'
-                ? ({ error, path = '<no-path>' }) => {
-                      const cause = error.cause;
-                      logger.error(`tRPC failed on ${path}`, {
-                          causeMessage:
-                              cause instanceof Error
-                                  ? cause.message
-                                  : undefined,
-                          causeName:
-                              cause instanceof Error ? cause.name : undefined,
-                          code: error.code,
-                          message: error.message,
-                      });
-                  }
-                : undefined,
+        ...(environment.NODE_ENV === 'development' && {
+            onError: ({ error, path = '<no-path>' }) => {
+                const cause = error.cause;
+                logger.error(`tRPC failed on ${path}`, {
+                    causeMessage:
+                        cause instanceof Error ? cause.message : undefined,
+                    causeName: cause instanceof Error ? cause.name : undefined,
+                    code: error.code,
+                    message: error.message,
+                });
+            },
+        }),
         req: request,
         responseMeta: () => ({
             headers: new Headers({ 'Cache-Control': 'private, no-store' }),

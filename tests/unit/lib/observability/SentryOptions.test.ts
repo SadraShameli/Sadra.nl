@@ -27,7 +27,8 @@ describe('withAbsoluteFilename', () => {
         ['native', 'native'],
         [undefined, undefined],
     ])('turns %s into a path Sentry finds the source map for', (from, to) => {
-        expect(withAbsoluteFilename({ filename: from, lineno: 9 })).toEqual({
+        const frame = { ...(from !== undefined && { filename: from }), lineno: 9 };
+        expect(withAbsoluteFilename(frame)).toEqual({
             filename: to,
             lineno: 9,
         });

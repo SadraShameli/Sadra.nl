@@ -167,7 +167,7 @@ describe.each(PROCEDURES)('%s', (_name, read) => {
     });
 });
 
-function request(path: string, headers?: Record<string, string>) {
+function request(path: string, headers: Record<string, string> = {}) {
     return new NextRequest(`http://localhost${path}`, { headers });
 }
 

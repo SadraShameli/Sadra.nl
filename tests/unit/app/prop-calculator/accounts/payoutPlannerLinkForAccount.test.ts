@@ -380,6 +380,9 @@ describe('an account the planner cannot take over gets no link, with the reason'
     const withFundedReset = PLANS.find(
         (candidate) => candidate.fundedReset !== null,
     )?.withOverrides({ takesFundedReset: true });
+    if (withFundedReset === undefined) {
+        throw new Error('expected a plan with a funded reset');
+    }
 
     it.each<
         [string, Partial<PayoutPlannerLinkInput>, PayoutPlannerLinkRefusal]

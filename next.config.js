@@ -59,7 +59,10 @@ const config = {
         ),
         output: 'standalone',
     }),
-    allowedDevOrigins: isProduction ? undefined : developmentHosts(),
+    ...(!isProduction && {
+        allowedDevOrigins: developmentHosts(),
+        logging: { browserToTerminal: true },
+    }),
     cacheComponents: true,
     experimental: {
         cpus: Math.max(
@@ -98,19 +101,20 @@ const config = {
         customCacheHandler: isAotBuild,
         formats: ['image/avif', 'image/webp'],
     },
-    logging: isProduction ? undefined : { browserToTerminal: true },
     partialPrefetching: true,
     poweredByHeader: false,
     reactCompiler: true,
     typedRoutes: true,
 };
 
+const { SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT } = process.env;
+
 const withNextIntl = createNextIntlPlugin('./src/lib/i18n/request.ts');
 
 const sentryConfig = withSentryConfig(withNextIntl(config), {
-    authToken: process.env.SENTRY_AUTH_TOKEN,
-    org: process.env.SENTRY_ORG,
-    project: process.env.SENTRY_PROJECT,
+    ...(SENTRY_AUTH_TOKEN !== undefined && { authToken: SENTRY_AUTH_TOKEN }),
+    ...(SENTRY_ORG !== undefined && { org: SENTRY_ORG }),
+    ...(SENTRY_PROJECT !== undefined && { project: SENTRY_PROJECT }),
     silent: false,
     telemetry: false,
 });

@@ -20,7 +20,10 @@ import {
 
 const LOW_SCREEN = 600;
 const MOTIONS = ['no-preference', 'reduce'] as const;
-const NAMED_PARTS: readonly OpenedPart[] = [OpenedPart.Menu, OpenedPart.Window];
+const NAMED_PARTS: ReadonlySet<OpenedPart> = new Set([
+    OpenedPart.Menu,
+    OpenedPart.Window,
+]);
 
 type MovedParts = () => string[];
 
@@ -44,7 +47,7 @@ async function expectAccessibleOpening(
 ): Promise<void> {
     await page.mouse.move(0, LOW_SCREEN - 1);
     const part = await openPart(page, opening);
-    if (NAMED_PARTS.includes(opening.part))
+    if (NAMED_PARTS.has(opening.part))
         await expect(part).toHaveAccessibleName(/\S/u);
     for (const theme of THEMES) {
         await showTheme(page, theme);

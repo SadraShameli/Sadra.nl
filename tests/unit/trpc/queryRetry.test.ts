@@ -7,6 +7,7 @@ import { createQueryClient } from '~/trpc/query-client';
 async function attemptsFor(error: Error): Promise<number> {
     let attempts = 0;
     const client = createQueryClient();
+    const retry = client.getDefaultOptions().queries?.retry;
     await expect(
         client.query({
             queryFn: () => {
@@ -14,7 +15,7 @@ async function attemptsFor(error: Error): Promise<number> {
                 return Promise.reject(error);
             },
             queryKey: ['retry'],
-            retry: client.getDefaultOptions().queries?.retry,
+            ...(retry !== undefined && { retry }),
             retryDelay: 0,
         }),
     ).rejects.toBe(error);

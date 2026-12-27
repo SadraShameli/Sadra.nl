@@ -68,7 +68,7 @@ const CommandDialog = ({
                 </DialogDescription>
                 <Command
                     className="**:data-[slot=command-input-wrapper]:h-12 **:data-[slot=command-list]:max-h-[min(28.75rem,60dvh)] [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-item]_svg]:size-4 **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground **:[[cmdk-group]]:px-2 **:[[cmdk-input]]:h-12 **:[[cmdk-item]]:px-2 **:[[cmdk-item]]:py-2.5 **:[[cmdk-list]]:pb-1"
-                    filter={filter}
+                    {...(filter && { filter })}
                 >
                     {children}
                 </Command>

@@ -316,8 +316,8 @@ describe('bustSplitByFirm', () => {
 });
 
 function ledgerOf(
-    accounts: Parameters<typeof ledger>[0]['accounts'],
-    events: Parameters<typeof ledger>[0]['events'],
+    accounts: Required<Parameters<typeof ledger>[0]>['accounts'],
+    events: Required<Parameters<typeof ledger>[0]>['events'],
 ) {
     return ledger({ accounts, events });
 }

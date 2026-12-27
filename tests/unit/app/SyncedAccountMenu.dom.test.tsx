@@ -61,7 +61,7 @@ it('keeps the menu and the stored figures when the session cannot be read', asyn
     const onError = vi.spyOn(console, 'error').mockReturnValue(undefined);
     localStorage.setItem(FIGURES_KEY, '[]');
     const failure = new Error('The database is away.');
-    const session = Promise.reject<never>(failure);
+    const session = Promise.reject(failure);
     const container = document.createElement('div');
     const root = createRoot(container);
     await act(async () => {

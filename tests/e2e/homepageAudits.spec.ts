@@ -178,7 +178,7 @@ test('on a phone the browser itself ties the photos to the scroll', async ({
     browser,
 }) => {
     const page = await browser.newPage({
-        baseURL,
+        ...(baseURL !== undefined && { baseURL }),
         hasTouch: true,
         isMobile: true,
         reducedMotion: 'no-preference',
@@ -810,7 +810,7 @@ test('nothing on the page is wider than a phone screen, so the hero stays pinned
     browser,
 }) => {
     const page = await browser.newPage({
-        baseURL,
+        ...(baseURL !== undefined && { baseURL }),
         hasTouch: true,
         isMobile: true,
         viewport: { height: 847, width: 390 },

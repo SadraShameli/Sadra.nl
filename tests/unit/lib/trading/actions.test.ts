@@ -68,8 +68,8 @@ vi.mock('next/headers', () => ({
 
 vi.mock('next/cache', () => ({ refresh }));
 
-const login = vi.hoisted(() => ({
-    userId: 'user-trading-actions' as null | string,
+const login = vi.hoisted((): { userId: null | string } => ({
+    userId: 'user-trading-actions',
 }));
 
 vi.mock('~/lib/auth/server', () => ({

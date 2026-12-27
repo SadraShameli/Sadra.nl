@@ -160,7 +160,7 @@ describe('enumerateDay sizes each rung on the intraday cushion', () => {
 
 describe('scoreLadder decides a breach at trade granularity', () => {
     const base = rapidEod().withOverrides({
-        consistency: undefined,
+        consistency: null,
         evalDailyLossLimit: { kind: DailyLossLimitKind.None },
         minTradingDays: 1,
         profitTarget: dollars(3000),

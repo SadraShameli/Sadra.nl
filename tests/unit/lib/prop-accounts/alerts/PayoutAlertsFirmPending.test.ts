@@ -276,9 +276,10 @@ describe('every payout alert counts the sibling requested payouts the near-live 
             accountStates: Parameters<typeof alertsOf>[1]['accountStates'],
         ) =>
             withFirmTotal(cap, () =>
-                alertsOf(rule, { ...inputs, accountStates }).map(
-                    (alert) => alert.kind,
-                ),
+                alertsOf(rule, {
+                    ...inputs,
+                    ...(accountStates !== undefined && { accountStates }),
+                }).map((alert) => alert.kind),
             );
         const eligibleOnly = [reconstructedEntry(account.id, plan, funded)];
         const droppedSince = [

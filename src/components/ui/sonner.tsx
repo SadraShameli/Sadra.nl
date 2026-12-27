@@ -53,7 +53,9 @@ const Toaster = ({ position, style, ...properties }: ToasterProperties) => {
             }}
             mobileOffset={BELOW_TOP_BAR}
             offset={isPhone ? BELOW_TOP_BAR : ABOVE_SAVE_BAR}
-            position={isPhone ? 'top-center' : position}
+            {...(isPhone
+                ? { position: 'top-center' as const }
+                : position && { position })}
             style={{ ...toastStyle, ...style }}
             theme={theme === 'light' || theme === 'dark' ? theme : 'system'}
             toastOptions={{

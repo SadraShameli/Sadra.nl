@@ -50,6 +50,8 @@ export function withAbsoluteFilename(
 ): Sentry.StackFrame {
     return {
         ...frame,
-        filename: frame.filename?.replace(/^\.\//u, 'app:///'),
+        ...(frame.filename !== undefined && {
+            filename: frame.filename.replace(/^\.\//u, 'app:///'),
+        }),
     };
 }

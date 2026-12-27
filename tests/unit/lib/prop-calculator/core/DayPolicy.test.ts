@@ -537,7 +537,7 @@ describe('ComputeRisk takes the funded cycle as one named snapshot', () => {
             readonly payoutsIssued: number;
         }>();
         expectTypeOf<Parameters<ComputeRisk>>().toEqualTypeOf<
-            [AccountState, number, FundedCycleSnapshot?]
+            [AccountState, number, (FundedCycleSnapshot | undefined)?]
         >();
     });
 

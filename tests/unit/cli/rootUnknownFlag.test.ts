@@ -30,8 +30,7 @@ function exampleOf(name: string, def: ArgDef): string[] {
         case 'positional': {
             return ['word'];
         }
-        case 'string':
-        case undefined: {
+        default: {
             return [`--${name}`, '-5', `--${name}=1`];
         }
     }
