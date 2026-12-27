@@ -173,5 +173,8 @@
         "@esbuild-kit/esm-loader": "npm:tsx@^4.23.16",
         "postcss-selector-parser": "7.2.1"
     },
-    "packageManager": "bun@1.5.0"
+    "packageManager": "bun@1.5.0",
+    "patchedDependencies": {
+        "use-intl@4.16.2": "patches/use-intl@4.16.2.patch"
+    }
 }

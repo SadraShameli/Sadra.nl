@@ -10,6 +10,7 @@ ARG SENTRY_ORG
 ARG SENTRY_PROJECT
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json bun.lock bunfig.toml ./
+COPY patches ./patches
 RUN --mount=type=cache,target=/root/.bun/install/cache \
     bun install --frozen-lockfile
 COPY . .

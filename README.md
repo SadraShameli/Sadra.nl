@@ -54,6 +54,8 @@ The executable embeds the site assets and server routes. The build uses Sentry's
 
 The hosted site runs this executable: the [Dockerfile](Dockerfile) builds it for Linux.
 
+`patches/` changes one line in the types of `use-intl`: with `exactOptionalPropertyTypes`, version 4.16.2 refuses the values of every text with a `select`. It changes nothing that runs. When a newer version accepts them without it, delete the folder, `patchedDependencies` in `package.json` and `COPY patches` in the Dockerfile.
+
 ### Scripts and tests
 
 | Command                                      | Purpose                                                                                               |

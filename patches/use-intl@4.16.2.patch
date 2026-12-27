@@ -1,0 +1,13 @@
+diff --git a/dist/esm/production/core-7Xe1Euv5.d.ts b/dist/esm/production/core-7Xe1Euv5.d.ts
+index 7935898636dd79f51a3c8b9f6b9e94ef062924fc..d4315151625accf24f192899385ff732a545ecc6 100644
+--- a/dist/esm/production/core-7Xe1Euv5.d.ts
++++ b/dist/esm/production/core-7Xe1Euv5.d.ts
+@@ -102,7 +102,7 @@ type ICUArgsWithTags<MessageString extends string, TagsFn extends RichTagsFuncti
+   ICUNumberArgument: number | bigint;
+   ICUDateArgument: Date;
+ }> & ([TagsFn] extends [never] ? {} : ICUTags<MessageString, TagsFn>);
+-type OnlyOptional<T> = Partial<T> extends T ? true : false;
++type OnlyOptional<T> = {} extends T ? true : false;
+ type TranslateArgs<Value extends string, TagsFn extends RichTagsFunction | MarkupTagsFunction = never> = string extends Value ? [values?: Record<string, TranslationValues[string] | TagsFn>, formats?: Formats] : (Value extends any ? (key: ICUArgsWithTags<Value, TagsFn>) => void : never) extends ((key: infer Args) => void) ? OnlyOptional<Args> extends true ? [values?: undefined, formats?: Formats] : [values: Prettify<Args>, formats?: Formats] : never;
+ type IntlMessages = Record<string, any>;
+ type NamespacedMessageKeys<TranslatorMessages extends IntlMessages, Namespace extends NamespaceKeys<TranslatorMessages, NestedKeyOf<TranslatorMessages>> = never> = MessageKeys<NestedValueOf<{
