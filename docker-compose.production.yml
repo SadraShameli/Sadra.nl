@@ -87,7 +87,7 @@ services:
             - traefik.http.routers.sadra-nl.middlewares=sadra-nl-pack,sadra-nl-plain
             - traefik.http.routers.sadra-nl.service=sadra-nl
             - traefik.http.middlewares.sadra-nl-pack.compress.encodings=br,gzip
-            - traefik.http.middlewares.sadra-nl-pack.compress.excludedcontenttypes=application/pdf,audio/wav,font/woff2,image/avif,image/jpeg,image/png,image/webp,text/event-stream,video/mp4
+            - traefik.http.middlewares.sadra-nl-pack.compress.includedcontenttypes=text/html,text/css,text/javascript,application/javascript,text/x-component,application/json,application/manifest+json,application/xml,application/rss+xml,text/plain,image/svg+xml
             - traefik.http.middlewares.sadra-nl-pack.compress.minresponsebodybytes=1
             - traefik.http.middlewares.sadra-nl-plain.headers.customrequestheaders.Accept-Encoding=identity
             - traefik.http.routers.sadra-nl-www.rule=Host(`www.${SITE_HOST}`)
