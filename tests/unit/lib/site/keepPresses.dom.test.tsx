@@ -27,6 +27,10 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
 import { keepPresses, PRESSES_READY } from '~/lib/site/keepPresses';
 
+const SCRIPT = 'https://sadra.nl/_next/static/chunk.js';
+const OTHER = 'https://sadra.nl/_next/static/other.js';
+
+const fetched: string[] = [];
 const pressed = vi.fn<(id: string) => void>();
 let root: null | Root = null;
 
@@ -48,6 +52,11 @@ const becomeReady = () => document.dispatchEvent(new Event(PRESSES_READY));
 
 beforeEach(() => {
     pressed.mockReset();
+    fetched.length = 0;
+    vi.spyOn(document.head, 'append').mockImplementation((...nodes) => {
+        for (const node of nodes)
+            if (node instanceof HTMLScriptElement) fetched.push(node.src);
+    });
     document.body.innerHTML =
         '<button type="button" id="menu"></button><button type="button" id="other"></button><a href="#x">link</a>';
     for (const button of document.querySelectorAll('button'))
@@ -61,6 +70,7 @@ afterEach(() => {
     act(() => root?.unmount());
     root = null;
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
     document.body.replaceChildren();
 });
 
@@ -86,15 +96,77 @@ it('leaves links and later presses alone', () => {
     expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
 });
 
+it('fetches a lost script once more and keeps presses until then', () => {
+    failScript(SCRIPT);
+    expect(fetched).toEqual([SCRIPT]);
+    expect(document.querySelectorAll('script')).toHaveLength(0);
+    expect(press('#menu').defaultPrevented).toBe(true);
+    becomeReady();
+    expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
+});
+
+describe('a script that was asked for before anybody listened', () => {
+    function pageWith(scripts: Readonly<Record<string, object[]>>): void {
+        for (const src of Object.keys(scripts)) {
+            const script = document.createElement('script');
+            script.type = 'text/plain';
+            script.src = src;
+            document.body.append(script);
+        }
+        vi.spyOn(performance, 'getEntriesByName').mockImplementation(
+            (name) => (scripts[name] ?? []) as never,
+        );
+        keepPresses(PRESSES_READY);
+    }
+
+    const left = () =>
+        [...document.querySelectorAll('script')].map(({ src }) => src);
+
+    it.each([0, 404, 503])('is fetched again after status %s', (status) => {
+        pageWith({
+            [OTHER]: [{ responseStatus: 200 }],
+            [SCRIPT]: [{ responseStatus: status }],
+        });
+        expect(fetched).toEqual([SCRIPT]);
+        expect(left()).toEqual([OTHER]);
+    });
+
+    it('stays when a browser names no status and no size, as Safari does from its cache', () => {
+        pageWith({ [SCRIPT]: [{ decodedBodySize: 0 }] });
+        window.dispatchEvent(new Event('load'));
+        expect(fetched).toEqual([]);
+        expect(left()).toEqual([SCRIPT]);
+    });
+
+    it('is fetched again when nothing of it came until the page had loaded', () => {
+        pageWith({ [OTHER]: [{}], [SCRIPT]: [] });
+        expect(fetched).toEqual([]);
+        window.dispatchEvent(new Event('load'));
+        expect(fetched).toEqual([SCRIPT]);
+        expect(left()).toEqual([OTHER]);
+    });
+
+    it('stays when the page became ready without a record of it', () => {
+        pageWith({ [SCRIPT]: [] });
+        becomeReady();
+        window.dispatchEvent(new Event('load'));
+        expect(fetched).toEqual([]);
+        expect(left()).toEqual([SCRIPT]);
+    });
+});
+
 it('lets presses through when the code of the page cannot load', () => {
-    failScript('https://sadra.nl/_next/static/chunk.js');
+    failScript(SCRIPT);
+    failScript(SCRIPT);
+    expect(fetched).toEqual([SCRIPT]);
     press('#menu');
     expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');
 });
 
 it('gives back the press it already held when a part then fails to load', () => {
     press('#menu');
-    failScript('https://sadra.nl/_next/static/chunk.js');
+    failScript(SCRIPT);
+    failScript(SCRIPT);
     expect(pressed).not.toHaveBeenCalled();
     becomeReady();
     expect(pressed).toHaveBeenCalledExactlyOnceWith('menu');

@@ -6,9 +6,11 @@ export function keepPresses(readyEvent: string): void {
     const OPEN_MENU =
         '[aria-haspopup][aria-expanded="true"], [data-slot="navigation-menu-trigger"][aria-expanded="true"]';
     const SITE_SCRIPTS = '/_next/';
+    const FIRST_ERROR_STATUS = 400;
     const HARMLESS = 'pointercancel';
     const ASK_AGAIN_MS = 50;
     const LONGEST_WAIT_MS = 20_000;
+    const fetchedAgain = new Set<string>();
     const keeping = new AbortController();
     const { signal } = keeping;
     let kept: Element | null = null;
@@ -22,7 +24,7 @@ export function keepPresses(readyEvent: string): void {
             hasArrived = true;
         };
         control.addEventListener(HARMLESS, arrive, { capture: true });
-        control.dispatchEvent(new PointerEvent(HARMLESS));
+        control.dispatchEvent(new PointerEvent(HARMLESS, { pointerId: -1 }));
         control.removeEventListener(HARMLESS, arrive, { capture: true });
         return hasArrived;
     };
@@ -92,12 +94,39 @@ export function keepPresses(readyEvent: string): void {
         kept = null;
         if (control.isConnected && !isWaiting) pressAgain(control);
     };
-    const giveUp = ({ target }: Event): void => {
-        if (
-            target instanceof HTMLScriptElement &&
-            target.src.includes(SITE_SCRIPTS)
-        )
+    const loseScript = (script: HTMLScriptElement): void => {
+        const { src } = script;
+        if (endsAt !== null || fetchedAgain.has(src)) {
             keeping.abort();
+            return;
+        }
+        fetchedAgain.add(src);
+        const again = document.createElement('script');
+        again.async = true;
+        again.src = script.getAttribute('src') ?? src;
+        script.remove();
+        document.head.append(again);
+    };
+    const early = [
+        ...document.querySelectorAll<HTMLScriptElement>(
+            `script[src*="${SITE_SCRIPTS}"]`,
+        ),
+    ];
+    const entriesOf = ({ src }: HTMLScriptElement): PerformanceEntry[] =>
+        performance.getEntriesByName(src, 'resource');
+    const hasFailed = (script: HTMLScriptElement): boolean =>
+        entriesOf(script).some(
+            (entry) =>
+                'responseStatus' in entry &&
+                typeof entry.responseStatus === 'number' &&
+                (entry.responseStatus === 0 ||
+                    entry.responseStatus >= FIRST_ERROR_STATUS),
+        );
+    const hasNeverCome = (script: HTMLScriptElement): boolean =>
+        endsAt === null && entriesOf(script).length === 0;
+    const lookBack = (isLost: (script: HTMLScriptElement) => boolean): void => {
+        for (const script of early)
+            if (script.isConnected && isLost(script)) loseScript(script);
     };
 
     window.addEventListener('pointerdown', noteUnheard, {
@@ -105,6 +134,20 @@ export function keepPresses(readyEvent: string): void {
         signal,
     });
     window.addEventListener('click', keep, { capture: true, signal });
-    window.addEventListener('error', giveUp, { capture: true, signal });
+    window.addEventListener(
+        'error',
+        ({ target }) => {
+            if (
+                target instanceof HTMLScriptElement &&
+                target.src.includes(SITE_SCRIPTS)
+            )
+                loseScript(target);
+        },
+        { capture: true },
+    );
+    window.addEventListener('load', () => lookBack(hasNeverCome), {
+        once: true,
+    });
+    lookBack(hasFailed);
     document.addEventListener(readyEvent, release, { once: true });
 }
