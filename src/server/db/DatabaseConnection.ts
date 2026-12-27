@@ -23,15 +23,14 @@ export function databaseTls(raw: string): false | VerifiedTls {
     return requiresTls(raw) ? { rejectUnauthorized: true } : false;
 }
 
+export function isLocalDatabase(raw: string): boolean {
+    const url = URL.parse(raw);
+    return url !== null && LOCAL_HOSTS.has(url.hostname);
+}
+
 function requiresTls(raw: string): boolean {
-    let url: URL;
-    try {
-        url = new URL(raw);
-    } catch {
-        return true;
-    }
+    const url = URL.parse(raw);
     return (
-        url.searchParams.get('sslmode') !== 'disable' &&
-        !LOCAL_HOSTS.has(url.hostname)
+        url?.searchParams.get('sslmode') !== 'disable' && !isLocalDatabase(raw)
     );
 }

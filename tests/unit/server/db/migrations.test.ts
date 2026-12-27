@@ -79,6 +79,16 @@ describe('applyMigrations', () => {
             'bun ./src/server/db/migrate.ts',
         );
     });
+
+    it('is the only way to change a database that is not local', () => {
+        const manifest: unknown = JSON.parse(
+            readFileSync(path.join(process.cwd(), 'package.json'), 'utf8'),
+        );
+        expect(manifest).toHaveProperty(
+            ['scripts', 'db:push'],
+            expect.stringMatching(/^bun run db:bootstrap && /u),
+        );
+    });
 });
 
 describe('failureText', () => {
