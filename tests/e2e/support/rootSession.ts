@@ -32,10 +32,14 @@ export const rootTest = test.extend<object, RootWorker>({
             const { E2E_ROOT_EMAIL: email, E2E_ROOT_PASSWORD: password } =
                 process.env;
             const { baseURL } = project.use;
-            if (!email || !password) {
+            if (!email && !password) {
                 await use(null);
                 return;
             }
+            if (!email || !password)
+                throw new TypeError(
+                    'Expected both E2E_ROOT_EMAIL and E2E_ROOT_PASSWORD',
+                );
             if (baseURL === undefined)
                 throw new TypeError('Expected a base URL');
             const host = (workerIndex % TEST_ADDRESS_COUNT) + 1;

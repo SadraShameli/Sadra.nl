@@ -156,6 +156,8 @@ for (const record of RECORDS)
                 `The test database holds no ${record.name}`,
             );
             if (address === null) return;
-            await expectAccessibleScreen(page, address);
+            await page.emulateMedia({ reducedMotion: 'reduce' });
+            await openRoute(page, address, DEFAULT_LOCALE);
+            await expectAccessiblePage(page);
         },
     );

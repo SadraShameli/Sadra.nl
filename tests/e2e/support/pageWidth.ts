@@ -7,10 +7,12 @@ const WIDTHS = [
     320, 360, 390, 430, 560, 767, 768, 1023, 1024, 1199, 1200, 1440,
 ];
 
+const softly = expect.configure({ soft: true });
+
 export async function expectFit(page: Page, address: string): Promise<void> {
     for (const width of WIDTHS) {
         await page.setViewportSize({ height: HEIGHT, width });
-        await expect
+        await softly
             .poll(() => page.evaluate(partsTooWide), {
                 message: `${address} at ${String(width)}`,
             })
@@ -29,10 +31,10 @@ export async function expectRoomForLetters(
         for (const width of LETTER_WIDTHS) {
             const message = `${address}, ${letters} at ${String(width)}`;
             await page.setViewportSize({ height: HEIGHT, width });
-            await expect
+            await softly
                 .poll(() => page.evaluate(sidewaysPixels), { message })
                 .toBe(0);
-            await expect
+            await softly
                 .poll(() => page.evaluate(overlappingTexts), { message })
                 .toEqual([]);
         }
