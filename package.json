@@ -34,6 +34,8 @@
         "db:seed": "bun run cli seed run",
         "db:studio": "bunx --bun --no-install drizzle-kit studio",
         "ncu": "bun update --interactive --latest",
+        "weight": "bun scripts/pageWeight.ts",
+        "weight:save": "bun scripts/pageWeight.ts --save",
         "next": "BUN_OPTIONS=--import=@sentry/bun/import bunx --bun --no-install next"
     },
     "dependencies": {

@@ -63,6 +63,8 @@ Install the Playwright browser with `bunx playwright install chromium` before th
 
 The site and its PostgreSQL database run as one Compose service in Dokploy, defined in [docker-compose.production.yml](docker-compose.production.yml). Every push to `release`, so every merged pull request, makes GitHub call the Dokploy webhook of that service. Dokploy builds the image, `migrate` applies the pending migrations, and only then the new site starts. The build needs no database. When the build fails the old site keeps running; when a migration fails the site stays offline, so read the deployment log in Dokploy.
 
+After a build, `bun run weight` compares the JavaScript of every page with [scripts/pageWeight.json](scripts/pageWeight.json) and names the pages that grew by more than 5%. `bun run weight:save` stores the new sizes when the growth is meant. Nothing runs it by itself.
+
 To set it up on another server:
 
 1. Point the A record of the host name at the server, and its `www` name too. Add no AAAA record: Docker often hides the address of IPv6 visitors, and the request limits then count them all as one visitor.
