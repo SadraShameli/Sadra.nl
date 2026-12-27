@@ -16,6 +16,7 @@ import {
 import {
     type CodeEmailLink,
     isReplacedLink,
+    mailedCode,
     retireCodes,
     retireSignInLinks,
 } from '~/lib/auth/mailProofs';
@@ -178,6 +179,7 @@ function emailCodePlugin(secret: string) {
     return emailOTP({
         allowedAttempts: EMAIL_CODE_ATTEMPTS,
         expiresIn: EMAIL_CODE_LIFETIME_SECONDS,
+        generateOTP: () => mailedCode.getStore(),
         otpLength: EMAIL_CODE_LENGTH,
         rateLimit: { max: 5, window: 60 },
         sendVerificationOTP: () =>

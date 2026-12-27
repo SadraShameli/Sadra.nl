@@ -2,20 +2,23 @@ import type { BetterAuthPlugin } from 'better-auth';
 
 import { createAuthMiddleware } from 'better-auth/api';
 import { parseCookies } from 'better-auth/cookies';
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
 const COOKIE = 'known-browser';
 const KEPT_SECONDS = 365 * 24 * 60 * 60;
 
-export function isKnownBrowser(
-    headers: Headers,
+export function knownBrowserOf(
+    cookies: null | string,
     address: string,
     secret: string,
-): boolean {
-    const given = parseCookies(headers.get('cookie') ?? '').get(COOKIE) ?? '';
+): null | string {
+    const given = parseCookies(cookies ?? '').get(COOKIE) ?? '';
+    const [browser = ''] = given.split('.', 1);
     const shown = Buffer.from(given);
-    const expected = Buffer.from(markOf(address, secret));
-    return shown.length === expected.length && timingSafeEqual(shown, expected);
+    const expected = Buffer.from(markOf(browser, address, secret));
+    return shown.length === expected.length && timingSafeEqual(shown, expected)
+        ? browser
+        : null;
 }
 
 export function rememberBrowser(secret: string) {
@@ -29,9 +32,16 @@ export function rememberBrowser(secret: string) {
                             next?.user.emailVerified &&
                             !next.session.impersonatedBy
                         ) {
+                            const { email } = next.user;
+                            const browser =
+                                knownBrowserOf(
+                                    context.headers?.get('cookie') ?? null,
+                                    email,
+                                    secret,
+                                ) ?? randomBytes(16).toString('base64url');
                             context.setCookie(
                                 COOKIE,
-                                markOf(next.user.email, secret),
+                                markOf(browser, email, secret),
                                 {
                                     httpOnly: true,
                                     maxAge: KEPT_SECONDS,
@@ -53,8 +63,9 @@ export function rememberBrowser(secret: string) {
     } satisfies BetterAuthPlugin;
 }
 
-function markOf(address: string, secret: string): string {
-    return createHmac('sha256', secret)
-        .update(`${COOKIE} ${address.toLowerCase()}`)
+function markOf(browser: string, address: string, secret: string): string {
+    const signature = createHmac('sha256', secret)
+        .update(`${COOKIE} ${browser} ${address.toLowerCase()}`)
         .digest('base64url');
+    return `${browser}.${signature}`;
 }

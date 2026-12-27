@@ -18,9 +18,7 @@ import { authLogger, logApiError } from '~/lib/auth/authLogger';
 import {
     forgetMailTo,
     keepAuthMail,
-    keepLinkMail,
-    keepOwnMail,
-    mayMailNewAddress,
+    keepChosenMail,
 } from '~/lib/auth/authMail';
 import { authBackgroundTasks } from '~/lib/auth/backgroundTasks';
 import { authBaseUrl } from '~/lib/auth/baseUrl';
@@ -35,6 +33,7 @@ import {
 } from '~/lib/auth/emailLinkOptions';
 import { rememberBrowser } from '~/lib/auth/knownBrowser';
 import { linkErrorRedirect } from '~/lib/auth/linkErrorRedirect';
+import { FOR_NEWCOMERS } from '~/lib/auth/mailDoor';
 import { type CodeEmailLink, withMailProof } from '~/lib/auth/mailProofs';
 import { mailRequestLimit } from '~/lib/auth/mailRequestLimit';
 import { mailText } from '~/lib/auth/mailText';
@@ -133,29 +132,27 @@ export const auth = betterAuth({
     },
     disabledPaths: emailCode.disabledPaths,
     emailAndPassword: authEmailAndPasswordOptions(async (to, url, request) => {
-        await keepLinkMail(
-            EmailLink.PasswordReset,
-            to,
-            request,
+        await keepChosenMail(
+            FOR_NEWCOMERS[EmailLink.PasswordReset],
             (kind) => new PasswordResetEmail(mailText(request), to, url, kind),
         );
     }),
     emailVerification: authEmailVerificationOptions(
         proveInBackground,
-        (to, url, signUp, request) => {
-            const write = (kind: EmailKind) =>
-                new EmailVerificationEmail(
-                    mailText(request, url),
-                    to,
-                    url,
-                    signUp,
-                    kind,
-                );
-            return signUp === null
-                ? keepOwnMail(EmailKind.EmailChange, to, write)
-                : keepLinkMail(EmailLink.Verification, to, request, write);
-        },
-        mayMailNewAddress,
+        (to, url, signUp, request) =>
+            keepChosenMail(
+                signUp === null
+                    ? EmailKind.EmailChange
+                    : FOR_NEWCOMERS[EmailLink.Verification],
+                (kind) =>
+                    new EmailVerificationEmail(
+                        mailText(request, url),
+                        to,
+                        url,
+                        signUp,
+                        kind,
+                    ),
+            ),
     ),
     hooks: { after: retireReplacedSession, before: enforceRoleHierarchy },
     logger: authLogger,
@@ -163,10 +160,8 @@ export const auth = betterAuth({
     plugins: [
         magicLink(
             authMagicLinkOptions(proveInBackground, (to, url, code, request) =>
-                keepLinkMail(
-                    EmailLink.SignIn,
-                    to,
-                    request,
+                keepChosenMail(
+                    FOR_NEWCOMERS[EmailLink.SignIn],
                     (kind) =>
                         new MagicLinkEmail(
                             mailText(request),
@@ -218,17 +213,15 @@ export const auth = betterAuth({
     trustedOrigins: [getPublicSiteOrigin()],
     user: authUserOptions({
         confirmAccountDeletion: async (to, url, request) => {
-            await keepOwnMail(
+            await keepChosenMail(
                 EmailKind.AccountDeletion,
-                to,
                 (kind) =>
                     new AccountDeletionEmail(mailText(request), to, url, kind),
             );
         },
         confirmEmailChange: async (to, newEmail, url, request) => {
-            await keepOwnMail(
+            await keepChosenMail(
                 EmailKind.EmailChange,
-                to,
                 (kind) =>
                     new EmailChangeConfirmationEmail(
                         mailText(request),

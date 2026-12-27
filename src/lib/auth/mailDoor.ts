@@ -1,12 +1,12 @@
-import { getIP } from 'better-auth/api';
-
 import type { RequestLimit } from '~/lib/observability/requestCounts';
 
 import { EmailLink } from '~/lib/auth/EmailLink';
-import { isKnownBrowser } from '~/lib/auth/knownBrowser';
-import { authIpAddressOptions } from '~/lib/auth/rateLimitOptions';
 import { hashOf } from '~/lib/crypto/hashOf';
 import { EmailKind } from '~/lib/email/EmailKind';
+
+export type Admission =
+    | { readonly kind: EmailKind }
+    | { readonly kind: null; readonly limit: null | RequestLimit };
 
 export type AskedLink =
     | EmailLink.PasswordReset
@@ -15,8 +15,8 @@ export type AskedLink =
 
 export interface MailAsker {
     readonly address: string;
+    readonly browser: null | string;
     readonly ip: null | string;
-    readonly isKnown: boolean;
     readonly link: AskedLink;
 }
 
@@ -32,123 +32,80 @@ const FOR_KNOWN = {
     [EmailLink.PasswordReset]: EmailKind.PasswordReset,
     [EmailLink.SignIn]: EmailKind.MagicLink,
 } as const;
-const FOR_NEWCOMERS = {
+export const FOR_NEWCOMERS = {
     [EmailLink.PasswordReset]: EmailKind.NewcomerPasswordReset,
     [EmailLink.SignIn]: EmailKind.NewcomerMagicLink,
     [EmailLink.Verification]: EmailKind.EmailVerification,
 } as const;
-export const SPARE = {
+const SPARE = {
     [EmailLink.PasswordReset]: EmailKind.SpareLink,
     [EmailLink.SignIn]: EmailKind.SpareLoginLink,
     [EmailLink.Verification]: EmailKind.SpareLink,
 } as const;
 
-export function askerOf(
-    request: Request | undefined,
-    link: AskedLink,
-    email: string,
-    secret: string,
-): MailAsker {
-    const address = email.toLowerCase();
-    return {
-        address,
-        ip:
-            request === undefined
-                ? null
-                : getIP(request, {
-                      advanced: { ipAddress: authIpAddressOptions },
-                  }),
-        isKnown:
-            link !== EmailLink.Verification &&
-            request !== undefined &&
-            isKnownBrowser(request.headers, address, secret),
-        link,
-    };
-}
-
-export function doorLimits({
-    address,
-    ip,
-    isKnown,
-    link,
-}: MailAsker): readonly RequestLimit[] {
-    const one = `${link} ${address}`;
-    if (isKnown) {
-        return [
-            limit('known-hour', one, 5, HOUR_MS),
-            limit('known-day', one, 10, DAY_MS),
-        ];
-    }
-    return [
-        ...(ip === null
-            ? []
-            : [
-                  limit('one-day', `${ip} ${one}`, 5, DAY_MS),
-                  limit('visitor-hour', ip, 15, HOUR_MS),
-                  limit('visitor-day', ip, 30, DAY_MS),
-              ]),
-        limit('address-day', one, 10, DAY_MS),
-    ];
-}
-
-export function newAddressLimits(address: string): readonly RequestLimit[] {
-    return [
-        limit('new-address-hour', address.toLowerCase(), 3, HOUR_MS),
-        limit('new-address-day', address.toLowerCase(), 5, DAY_MS),
-    ];
-}
-
-export function ownLimits(session: string): readonly RequestLimit[] {
-    return [
-        limit('own-hour', session, 5, HOUR_MS),
-        limit('own-day', session, 10, DAY_MS),
-    ];
-}
-
-export async function isWithinAll(
-    limits: readonly RequestLimit[],
-    isWithin: Counter,
-): Promise<boolean> {
-    for (const one of limits) {
-        if (!(await isWithin(one))) return false;
-    }
-    return true;
-}
-
-export async function mailKindOf(
-    { address, ip, isKnown, link }: MailAsker,
+export async function admitLink(
+    { address, browser, ip, link }: MailAsker,
     full: readonly string[],
     isWithin: Counter,
-): Promise<EmailKind | null> {
-    const perVisitor = (name: string, max: number) =>
-        ip === null ? [] : [limit(name, ip, max, MONTH_MS)];
-    if (isKnown && link !== EmailLink.Verification) {
+): Promise<Admission> {
+    const one = `${link} ${address}`;
+    if (browser !== null && link !== EmailLink.Verification) {
         const kind = FOR_KNOWN[link];
-        const limits = [
-            limit('known-month', `${link} ${address}`, 15, MONTH_MS),
-            ...perVisitor('known-visitor-month', 20),
-        ];
-        if (!full.includes(kind) && (await isWithinAll(limits, isWithin))) {
-            return kind;
+        const over = await firstOver(
+            [
+                limit('browser-month', `${browser} ${one}`, 15, MONTH_MS),
+                limit('member-month', one, 20, MONTH_MS),
+                ...(ip === null
+                    ? []
+                    : [limit('member-visitor-month', ip, 20, MONTH_MS)]),
+            ],
+            isWithin,
+        );
+        if (over === null && !full.includes(kind)) return { kind };
+    }
+    if (ip !== null) {
+        const over = await firstOver(
+            [
+                limit('one-day', `${ip} ${one}`, 5, DAY_MS),
+                limit('visitor-hour', ip, 15, HOUR_MS),
+                limit('visitor-day', ip, 30, DAY_MS),
+            ],
+            isWithin,
+        );
+        if (over !== null) return { kind: null, limit: over };
+        if (await isWithin(limit('newcomer-month', ip, 8, MONTH_MS))) {
+            const kind = FOR_NEWCOMERS[link];
+            return full.includes(kind) ? spare(SPARE[link], full) : { kind };
         }
     }
-    const kind = FOR_NEWCOMERS[link];
-    if (
-        !full.includes(kind) &&
-        (await isWithinAll(perVisitor('newcomer-month', 8), isWithin))
-    ) {
-        return kind;
-    }
-    return full.includes(SPARE[link]) ? null : SPARE[link];
+    const addressDay = limit('address-day', one, 10, DAY_MS);
+    return (await isWithin(addressDay))
+        ? spare(SPARE[link], full)
+        : { kind: null, limit: addressDay };
 }
 
-export async function ownMailKindOf(
+export async function admitOwn(
     kind: OwnMailKind,
-    address: string,
+    userId: string,
+    full: readonly string[],
     isWithin: Counter,
-): Promise<EmailKind> {
-    const own = limit(`${kind}-month`, address.toLowerCase(), 5, MONTH_MS);
-    return (await isWithin(own)) ? kind : EmailKind.SpareLink;
+): Promise<Admission> {
+    const day = limit('own-day', userId, 6, DAY_MS);
+    if (!(await isWithin(day))) return { kind: null, limit: day };
+    const isFirst = await isWithin(limit(`${kind}-month`, userId, 4, MONTH_MS));
+    return isFirst && !full.includes(kind)
+        ? { kind }
+        : spare(EmailKind.SpareLink, full);
+}
+
+async function firstOver(
+    limits: readonly RequestLimit[],
+    isWithin: Counter,
+): Promise<null | RequestLimit> {
+    for (const one of limits) {
+        if (!(await isWithin(one))) return one;
+    }
+    return null;
 }
 
 function limit(
@@ -158,4 +115,8 @@ function limit(
     windowMs: number,
 ): RequestLimit {
     return { bucket: `auth-mail-${name}`, key: hashOf(of), max, windowMs };
+}
+
+function spare(kind: EmailKind, full: readonly string[]): Admission {
+    return full.includes(kind) ? { kind: null, limit: null } : { kind };
 }

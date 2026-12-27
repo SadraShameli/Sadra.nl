@@ -81,7 +81,7 @@ Every mail is a row in the table `mail_outbox` before it is sent. The site looks
 The free plan gives 300 mails a month to a whole Lettermint team, so all sites in one team share them. This site sends at most 200 in 31 days ([src/server/email/rules.ts](src/server/email/rules.ts)), divided in parts:
 
 - 40% for login, password and account mails of somebody whose browser logged in before. A cookie proves that. A stranger without an account cannot use this part, also not with the address of a member; with accounts of his own he can.
-- 25% for people the site does not know yet, 5% for login links of visitors who asked often, 15% for the contact form and 5% for loudness alerts.
+- 25% for people the site does not know yet, 5% for login links of visitors who asked often, 15% for the contact form and 5% for loudness alerts. A member on a new device counts as unknown, so when strangers use up this part, that member gets no login mail there either.
 - The other notices take only what is left.
 
 [src/lib/auth/mailDoor.ts](src/lib/auth/mailDoor.ts) holds the limits for each visitor and address. They end within a day. What counts for 31 days only decides from which part a mail comes. When no part has room, the person reads that no mail can be sent.

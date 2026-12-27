@@ -24,9 +24,6 @@ export class RequestCounter {
         return Promise.resolve(count <= limit.max);
     };
 
-    readonly isStillWithin = (limit: RequestLimit): Promise<boolean> =>
-        Promise.resolve((this.#running(limit)?.count ?? 0) <= limit.max);
-
     readonly secondsUntilReset = (limit: RequestLimit): Promise<number> =>
         Promise.resolve(
             Math.ceil(

@@ -9,7 +9,7 @@ import { EmailKind } from '~/lib/email/EmailKind';
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
 
-const LINK = { mostADay: 100, mostToOneAnHour: 25 };
+const LINK = { mostADay: 100, mostToOneAnHour: 100 };
 const LOGIN_LINK = { ...LINK, usefulForMs: lifetimeOf(EmailLink.SignIn) };
 const ACCOUNT_LINK = {
     ...LINK,

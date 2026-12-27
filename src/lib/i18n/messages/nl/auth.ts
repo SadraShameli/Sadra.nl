@@ -34,6 +34,8 @@ export const dutchAuthMessages: Translated<typeof authMessages> = {
         interrupted:
             'Het inloggen duurde te lang of werd onderbroken. Begin opnieuw.',
         invalidCredentials: 'Ongeldig e-mailadres of wachtwoord.',
+        newAddressNotMailed:
+            'De e-mail naar je nieuwe adres kon niet worden verstuurd. Probeer je adres later opnieuw te wijzigen.',
         notLinked:
             'Dit e-mailadres wordt al gebruikt met een andere manier van inloggen. Log in zoals je eerder deed, bijvoorbeeld met je wachtwoord.',
         otherAccount:

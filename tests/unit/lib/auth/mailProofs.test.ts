@@ -1,13 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { isWithinAll, newAddressLimits } from '~/lib/auth/mailDoor';
-
-import { RequestCounter } from '~tests/stubs/RequestCounter';
-
 import { buildHarness, sessionCookie } from './emailCodeHarness';
 
 const EMAIL = 'member@example.test';
-const NEW_EMAIL = 'new@example.test';
 
 vi.mock('server-only', () => ({}));
 
@@ -20,17 +15,13 @@ describe('a new login link', () => {
         const { get, lastSent, post, requestSignIn, sent } = buildHarness({
             keep,
         });
-        const code = await requestSignIn(EMAIL);
+        await requestSignIn(EMAIL);
         const { url } = lastSent();
 
         keep.mockImplementationOnce(fail);
         await post('/sign-in/magic-link', { email: EMAIL });
         expect(sent).toHaveLength(1);
-
-        const byLink = await get(url);
-        expect(sessionCookie(byLink)).not.toBe('');
-        const again = await requestSignIn(EMAIL);
-        expect(again).not.toBe(code);
+        expect(sessionCookie(await get(url))).not.toBe('');
     });
 
     it('leaves the last code working too', async () => {
@@ -47,7 +38,7 @@ describe('a new login link', () => {
         expect(sessionCookie(response)).not.toBe('');
     });
 
-    it('keeps nothing of a first link that was not mailed', async () => {
+    it('stores no proof of a mail that was not kept', async () => {
         const { post, tables } = buildHarness({
             keep: () => Promise.resolve(false),
         });
@@ -60,22 +51,43 @@ describe('a new login link', () => {
     });
 });
 
-describe('the link that approves a new address', () => {
-    it('sends no mail each time it is opened', async () => {
-        const counter = new RequestCounter();
-        const { get, lastSent, post, sent, signUp } = buildHarness({
-            mayMailNewAddress: (address) =>
-                isWithinAll(newAddressLimits(address), counter.consume),
+describe('two requests for one address at the same time', () => {
+    it('leave the link of the last mail working', async () => {
+        const first = Promise.withResolvers<boolean>();
+        const keep = vi.fn(() => Promise.resolve(true));
+        keep.mockImplementationOnce(() => first.promise);
+        const { get, post, sent } = buildHarness({ keep });
+        const ask = () => post('/sign-in/magic-link', { email: EMAIL });
+        const both = [ask(), ask()];
+        await vi.waitFor(() => {
+            expect(keep).toHaveBeenCalledOnce();
         });
-        const { url } = await signUp(EMAIL);
-        const cookie = sessionCookie(await get(url));
-        await post('/change-email', { newEmail: NEW_EMAIL }, cookie);
-        const approval = lastSent();
-        expect(approval.to).toBe(EMAIL);
+        first.resolve(true);
+        await Promise.all(both);
 
-        for (let time = 0; time < 6; time += 1) {
-            await get(approval.url, cookie);
-        }
-        expect(sent.filter(({ to }) => to === NEW_EMAIL)).toHaveLength(3);
+        expect(sent).toHaveLength(2);
+        const [older, newer] = sent;
+        expect(sessionCookie(await get(older?.url ?? ''))).toBe('');
+        expect(sessionCookie(await get(newer?.url ?? ''))).not.toBe('');
+    });
+
+    it('bring no used code back when the later one fails', async () => {
+        const second = Promise.withResolvers<boolean>();
+        const keep = vi.fn(() => Promise.resolve(true));
+        const { post, requestSignIn } = buildHarness({ keep });
+        const otp = await requestSignIn(EMAIL);
+        keep.mockImplementationOnce(() => second.promise);
+        const later = post('/sign-in/magic-link', { email: EMAIL });
+        await vi.waitFor(() => {
+            expect(keep).toHaveBeenCalledTimes(2);
+        });
+        const logIn = async () =>
+            sessionCookie(
+                await post('/sign-in/email-otp', { email: EMAIL, otp }),
+            );
+        expect(await logIn()).not.toBe('');
+        second.resolve(false);
+        await later;
+        expect(await logIn()).toBe('');
     });
 });

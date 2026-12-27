@@ -27,7 +27,7 @@ export const authErrorMessages = {
         TOKEN_EXPIRED: 'This link has expired. Ask for a new one.',
         TOO_MANY_CODES: 'Too many codes tried. Use the link in the email.',
         TOO_MANY_MAILS:
-            'Too many emails were requested. Try again tomorrow. To log in you can also use your password, Google or GitHub.',
+            'Too many emails were requested. Try again later; within a day it works again. To log in you can also use your password, Google or GitHub.',
         USER_ALREADY_EXISTS:
             'There is already an account with this email address.',
         USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL:

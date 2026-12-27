@@ -3,10 +3,9 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
     forgetMailTo,
     keepAuthMail,
-    keepLinkMail,
-    keepOwnMail,
+    keepChosenMail,
 } from '~/lib/auth/authMail';
-import { EmailLink } from '~/lib/auth/EmailLink';
+import { chooseMailKind, withMailChoice } from '~/lib/auth/mailChoice';
 import { EmailKind } from '~/lib/email/EmailKind';
 import { MagicLinkEmail } from '~/lib/email/messages/magic-link';
 import { signUpNoticeId } from '~/lib/email/messages/signup-notification';
@@ -22,28 +21,16 @@ import {
 const state = vi.hoisted(() => ({
     captureError: vi.fn(),
     database: {},
-    fullMailKinds: vi.fn<() => Promise<readonly string[]>>(),
-    isWithin: vi.fn<() => Promise<boolean>>(),
     keepMail:
         vi.fn<(db: unknown, message: { kind: string }) => Promise<boolean>>(),
 }));
 
-vi.mock('~/environment', () => ({
-    environment: { AUTH_SECRET: 'auth-mail-test-secret-0123456789' },
-}));
 vi.mock('~/lib/email', async () => ({
     ...(await import('~/lib/email/messages/signup-notification')),
-    fullMailKinds: state.fullMailKinds,
     keepMail: state.keepMail,
 }));
 vi.mock('~/lib/observability/logger', () => ({
     captureError: state.captureError,
-}));
-vi.mock('~/lib/observability/rate-limit', () => ({
-    isWithinRateLimit: state.isWithin,
-}));
-vi.mock('~/lib/observability/requestCounts', () => ({
-    isStillWithin: state.isWithin,
 }));
 vi.mock('~/server/db', () => ({
     db: new Proxy(
@@ -53,9 +40,6 @@ vi.mock('~/server/db', () => ({
 }));
 
 const EMAIL = 'Member@x.test';
-const REQUEST = new Request('https://sadra.nl/api/auth/sign-in/magic-link', {
-    headers: { 'x-real-ip': '198.51.100.4' },
-});
 
 function linkOf(kind?: EmailKind): MagicLinkEmail {
     return new MagicLinkEmail(
@@ -79,8 +63,6 @@ function keptKinds(): string[] {
 
 beforeEach(() => {
     vi.resetAllMocks();
-    state.fullMailKinds.mockResolvedValue([]);
-    state.isWithin.mockResolvedValue(true);
     state.keepMail.mockResolvedValue(true);
 });
 
@@ -97,27 +79,25 @@ describe('mail about an account', () => {
         expect(state.keepMail).toHaveBeenCalledTimes(3);
     });
 
-    it('takes the spare kind when a visitor asked often or no room is left', async () => {
-        const keep = () => keepLinkMail(EmailLink.SignIn, EMAIL, REQUEST, linkOf);
-        await keep();
-        state.isWithin.mockResolvedValueOnce(false);
-        await keep();
-        state.fullMailKinds.mockResolvedValue([EmailKind.NewcomerMagicLink]);
-        await keep();
-        expect(keptKinds()).toEqual([
-            EmailKind.NewcomerMagicLink,
-            EmailKind.SpareLoginLink,
-            EmailKind.SpareLoginLink,
-        ]);
+    it('takes the kind the door chose, also after a pause', async () => {
+        await withMailChoice(async () => {
+            chooseMailKind(EmailKind.MagicLink);
+            await new Promise((resolve) => {
+                setTimeout(resolve, 1);
+            });
+            await keepChosenMail(EmailKind.NewcomerMagicLink, linkOf);
+        });
+        expect(keptKinds()).toEqual([EmailKind.MagicLink]);
     });
 
-    it('keeps its part for the first mails of a month to one account', async () => {
-        await keepOwnMail(EmailKind.AccountDeletion, EMAIL, linkOf);
-        state.isWithin.mockResolvedValueOnce(false);
-        await keepOwnMail(EmailKind.AccountDeletion, EMAIL, linkOf);
+    it('takes the ordinary kind when no door was passed', async () => {
+        await keepChosenMail(EmailKind.NewcomerMagicLink, linkOf);
+        await withMailChoice(() =>
+            keepChosenMail(EmailKind.NewcomerMagicLink, linkOf),
+        );
         expect(keptKinds()).toEqual([
-            EmailKind.AccountDeletion,
-            EmailKind.SpareLink,
+            EmailKind.NewcomerMagicLink,
+            EmailKind.NewcomerMagicLink,
         ]);
     });
 

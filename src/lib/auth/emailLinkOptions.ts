@@ -35,7 +35,6 @@ type VerificationEmailSender = (
 export function authEmailVerificationOptions(
     withProof: ProofKeeper,
     send: VerificationEmailSender,
-    mayMailNewAddress: (address: string) => Promise<boolean>,
 ) {
     return {
         autoSignInAfterVerification: true,
@@ -44,9 +43,7 @@ export function authEmailVerificationOptions(
         sendVerificationEmail: async ({ token, url, user }, request) => {
             const { createdAt: at, email } = user;
             if (isEmailChangeToken(token)) {
-                if (await mayMailNewAddress(email)) {
-                    await send(email, url, null, request);
-                }
+                await send(email, url, null, request);
                 return;
             }
             await withProof(EmailLink.Verification, email, token, (code) =>

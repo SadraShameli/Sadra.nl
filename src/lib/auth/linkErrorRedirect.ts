@@ -59,6 +59,21 @@ export function linkErrorRedirect() {
     } satisfies BetterAuthPlugin;
 }
 
+export function failedLinkPage(
+    path: string | undefined,
+    rawQuery: unknown,
+    error: string,
+): string {
+    const query = linkQuerySchema.parse(rawQuery);
+    const { callbackUrl, locale } = splitCallbackUrl(query.callbackURL);
+    return withQuery(
+        locale === null
+            ? routes.auth.error
+            : explicitLocalePath(routes.auth.error, locale),
+        { callbackUrl, error, link: linkKind(path, query) },
+    );
+}
+
 function failureCode(
     returned: unknown,
     callbackURL: string | undefined,
@@ -79,16 +94,8 @@ function failureLocation(
 ): null | string {
     const query = linkQuerySchema.safeParse(rawQuery);
     if (!query.success) return null;
-    const { callbackURL } = query.data;
-    const error = failureCode(returned, callbackURL);
-    if (error === null) return null;
-    const { callbackUrl, locale } = splitCallbackUrl(callbackURL);
-    return withQuery(
-        locale === null
-            ? routes.auth.error
-            : explicitLocalePath(routes.auth.error, locale),
-        { callbackUrl, error, link: linkKind(path, query.data) },
-    );
+    const error = failureCode(returned, query.data.callbackURL);
+    return error === null ? null : failedLinkPage(path, query.data, error);
 }
 
 function linkKind(path: string | undefined, { token }: LinkQuery): EmailLink {

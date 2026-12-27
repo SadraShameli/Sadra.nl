@@ -34,7 +34,7 @@ export const dutchAuthErrorMessages: Translated<typeof authErrorMessages> = {
         TOO_MANY_CODES:
             'Te veel codes geprobeerd. Gebruik de link in de e-mail.',
         TOO_MANY_MAILS:
-            'Er zijn te veel e-mails aangevraagd. Probeer het morgen opnieuw. Inloggen kan ook met je wachtwoord, Google of GitHub.',
+            'Er zijn te veel e-mails aangevraagd. Probeer het later opnieuw; binnen een dag kan het weer. Inloggen kan ook met je wachtwoord, Google of GitHub.',
         USER_ALREADY_EXISTS: 'Er is al een account met dit e-mailadres.',
         USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL:
             'Er is al een account met dit e-mailadres. Gebruik een ander adres.',

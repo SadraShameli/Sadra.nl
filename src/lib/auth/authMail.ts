@@ -3,26 +3,9 @@ import { eq } from 'drizzle-orm';
 
 import type { EmailKind } from '~/lib/email/EmailKind';
 
-import { environment } from '~/environment';
-import {
-    type AskedLink,
-    askerOf,
-    isWithinAll,
-    mailKindOf,
-    newAddressLimits,
-    type OwnMailKind,
-    ownMailKindOf,
-    SPARE,
-} from '~/lib/auth/mailDoor';
-import {
-    type EmailMessage,
-    fullMailKinds,
-    keepMail,
-    signUpNoticeId,
-} from '~/lib/email';
+import { chosenMailKind } from '~/lib/auth/mailChoice';
+import { type EmailMessage, keepMail, signUpNoticeId } from '~/lib/email';
 import { captureError } from '~/lib/observability/logger';
-import { isWithinRateLimit } from '~/lib/observability/rate-limit';
-import { isStillWithin } from '~/lib/observability/requestCounts';
 import { db } from '~/server/db';
 import { retryOnPoolConnectionTimeout } from '~/server/db/retryOnPoolConnectionTimeout';
 import { mails } from '~/server/db/schemas/mail';
@@ -47,31 +30,9 @@ export function keepAuthMail(message: EmailMessage): Promise<boolean> {
     return retryOnPoolConnectionTimeout(() => keepMail(db, message));
 }
 
-export async function keepLinkMail(
-    link: AskedLink,
-    to: string,
-    request: Request | undefined,
+export function keepChosenMail(
+    ordinary: EmailKind,
     write: (kind: EmailKind) => EmailMessage,
 ): Promise<boolean> {
-    const asker = askerOf(request, link, to, environment.AUTH_SECRET);
-    const kind = await mailKindOf(
-        asker,
-        await fullMailKinds(db),
-        isStillWithin,
-    );
-    return keepAuthMail(write(kind ?? SPARE[link]));
-}
-
-export async function keepOwnMail(
-    kind: OwnMailKind,
-    to: string,
-    write: (kind: EmailKind) => EmailMessage,
-): Promise<boolean> {
-    return keepAuthMail(
-        write(await ownMailKindOf(kind, to, isWithinRateLimit)),
-    );
-}
-
-export function mayMailNewAddress(address: string): Promise<boolean> {
-    return isWithinAll(newAddressLimits(address), isWithinRateLimit);
+    return keepAuthMail(write(chosenMailKind() ?? ordinary));
 }

@@ -13,6 +13,7 @@ import {
     authEmailVerificationOptions,
     authMagicLinkOptions,
 } from '~/lib/auth/emailLinkOptions';
+import { rememberBrowser } from '~/lib/auth/knownBrowser';
 import { linkErrorRedirect } from '~/lib/auth/linkErrorRedirect';
 import { type CodeEmailLink, withMailProof } from '~/lib/auth/mailProofs';
 import { mailText } from '~/lib/auth/mailText';
@@ -40,7 +41,6 @@ interface HarnessOptions {
     readonly isRateLimited?: boolean;
     readonly keep?: () => Promise<boolean>;
     readonly log?: (...parts: unknown[]) => void;
-    readonly mayMailNewAddress?: (address: string) => Promise<boolean>;
 }
 
 const errorBodySchema = z.object({ code: z.string() });
@@ -51,7 +51,6 @@ export function buildHarness({
     isRateLimited = false,
     keep = () => Promise.resolve(true),
     log = vi.fn(),
-    mayMailNewAddress = () => Promise.resolve(true),
 }: HarnessOptions = {}) {
     const sent: SentEmail[] = [];
     const record = async (
@@ -93,7 +92,6 @@ export function buildHarness({
             withProof,
             (to, url, signUp, request) =>
                 record(to, url, signUp?.code ?? null, request),
-            mayMailNewAddress,
         ),
         hooks: { after: retireReplacedSession },
         logger: { level: 'debug', log },
@@ -103,6 +101,7 @@ export function buildHarness({
             emailCode.plugin,
             emailCode.guard,
             linkErrorRedirect(),
+            rememberBrowser(secret),
             admin(adminPluginOptions),
         ],
         rateLimit: authRateLimitOptions(isRateLimited),

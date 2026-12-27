@@ -1,12 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { EmailLink } from '~/lib/auth/EmailLink';
-import {
-    doorLimits,
-    isWithinAll,
-    type MailAsker,
-    mailKindOf,
-} from '~/lib/auth/mailDoor';
+import { type Admission, admitLink, admitOwn, type MailAsker } from '~/lib/auth/mailDoor';
 import { EmailKind } from '~/lib/email/EmailKind';
 import { kindsWithoutRoom } from '~/server/email/mail-budget';
 import { MAIL_RULES } from '~/server/email/rules';
@@ -18,6 +13,7 @@ const DAY_MS = 24 * HOUR_MS;
 const DAYS = 31;
 const NO_ROOM = 'no-room';
 const TOO_MANY = 'too-many';
+const OWN_BROWSER = 'own-browser';
 const OWNER = 'owner@x.test';
 
 class Site {
@@ -42,18 +38,34 @@ class Site {
         return kindsWithoutRoom(db as never, MAIL_RULES, new Date());
     }
 
+    #answer(admission: Admission): string {
+        if (admission.kind === null) {
+            return admission.limit === null ? NO_ROOM : TOO_MANY;
+        }
+        this.#send(admission.kind);
+        return admission.kind;
+    }
+
     #send(kind: string): void {
         const name = `${new Date().toISOString().slice(0, 10)} ${kind}`;
         this.#sent.set(name, (this.#sent.get(name) ?? 0) + 1);
     }
 
     async ask(asker: MailAsker): Promise<string> {
-        const { consume } = this.#counter;
-        if (!(await isWithinAll(doorLimits(asker), consume))) return TOO_MANY;
-        const kind = await mailKindOf(asker, await this.#full(), consume);
-        if (kind === null) return NO_ROOM;
-        this.#send(kind);
-        return kind;
+        return this.#answer(
+            await admitLink(asker, await this.#full(), this.#counter.consume),
+        );
+    }
+
+    async askAsMember(userId: string): Promise<string> {
+        return this.#answer(
+            await admitOwn(
+                EmailKind.EmailChange,
+                userId,
+                await this.#full(),
+                this.#counter.consume,
+            ),
+        );
     }
 
     async notify(): Promise<void> {
@@ -72,7 +84,7 @@ function asker(given: Partial<MailAsker>): MailAsker {
     return {
         address: OWNER,
         ip: '198.51.100.1',
-        isKnown: false,
+        browser: null,
         link: EmailLink.SignIn,
         ...given,
     };
@@ -104,7 +116,7 @@ describe('a month of requests for mail', () => {
         const answers: string[] = [];
         for (let day = 0; day < DAYS; day += 1) {
             await site.notify();
-            answers.push(await site.ask(asker({ isKnown: true })));
+            answers.push(await site.ask(asker({ browser: OWN_BROWSER })));
             vi.advanceTimersByTime(DAY_MS);
         }
         expect(answers).not.toContain(TOO_MANY);
@@ -118,7 +130,7 @@ describe('a month of requests for mail', () => {
             await attack(site, 8);
             await site.notify();
             if (day % 4 === 0) {
-                answers.push(await site.ask(asker({ isKnown: true })));
+                answers.push(await site.ask(asker({ browser: OWN_BROWSER })));
             }
             vi.advanceTimersByTime(DAY_MS);
         }
@@ -168,13 +180,79 @@ describe('a month of requests for mail', () => {
         );
     });
 
-    it('opens an address again within a day', async () => {
+    it('never lets strangers keep an address shut for a new device', async () => {
         const site = new Site();
-        await attack(site, 3);
-        const elsewhere = asker({ ip: '192.0.2.1' });
-        await expect(site.ask(elsewhere)).resolves.toBe(TOO_MANY);
+        const answers: string[] = [];
+        for (let day = 0; day < DAYS; day += 1) {
+            await attack(site, 2);
+            if (day % 5 === 0) {
+                answers.push(await site.ask(asker({ ip: '192.0.2.1' })));
+            }
+            vi.advanceTimersByTime(DAY_MS);
+        }
+        expect(answers).toHaveLength(7);
+        expect(answers).not.toContain(TOO_MANY);
+    });
 
-        vi.advanceTimersByTime(DAY_MS);
-        await expect(site.ask(elsewhere)).resolves.not.toBe(TOO_MANY);
+    it('stops a visitor past his first mails by the total of the address', async () => {
+        const site = new Site();
+        const often = asker({ ip: '192.0.2.1' });
+        for (let day = 0; day < 4; day += 1) {
+            await attack(site, 4);
+            await site.ask(often);
+            await site.ask(often);
+            await site.ask(often);
+            vi.advanceTimersByTime(DAY_MS);
+        }
+        await attack(site, 4);
+        await expect(site.ask(often)).resolves.toBe(TOO_MANY);
+    });
+
+    it('gives a browser on a shared computer its own count', async () => {
+        const site = new Site();
+        for (let time = 0; time < 20; time += 1) {
+            await site.ask(asker({ browser: 'shared', ip: '192.0.2.1' }));
+        }
+        await expect(
+            site.ask(asker({ browser: OWN_BROWSER })),
+        ).resolves.toBe(EmailKind.MagicLink);
+    });
+
+    it('takes a known browser past its count the ordinary way', async () => {
+        const site = new Site();
+        const answers: string[] = [];
+        for (let time = 0; time < 17; time += 1) {
+            answers.push(await site.ask(asker({ browser: OWN_BROWSER })));
+        }
+        expect(answers.slice(0, 15)).toEqual(
+            Array.from({ length: 15 }, () => EmailKind.MagicLink),
+        );
+        expect(answers.slice(15)).toEqual([
+            EmailKind.NewcomerMagicLink,
+            EmailKind.NewcomerMagicLink,
+        ]);
+    });
+
+    it('lets one account of an attacker use up no part for members', async () => {
+        const site = new Site();
+        for (let day = 0; day < DAYS; day += 1) {
+            for (let time = 0; time < 12; time += 1) {
+                await site.askAsMember('attacker');
+                await site.ask(
+                    asker({
+                        address: 'attacker@x.test',
+                        browser: `browser-${String(day)}-${String(time)}`,
+                        ip: '203.0.113.1',
+                    }),
+                );
+            }
+            vi.advanceTimersByTime(DAY_MS / 2);
+        }
+        await expect(site.askAsMember('member')).resolves.toBe(
+            EmailKind.EmailChange,
+        );
+        await expect(
+            site.ask(asker({ browser: OWN_BROWSER })),
+        ).resolves.toBe(EmailKind.MagicLink);
     });
 });

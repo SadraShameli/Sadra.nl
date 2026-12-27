@@ -31,6 +31,8 @@ export const authMessages = {
         interrupted:
             'The login took too long or was interrupted. Please start again.',
         invalidCredentials: 'Invalid email or password.',
+        newAddressNotMailed:
+            'The email to your new address could not be sent. Try changing your address again later.',
         notLinked:
             'This email is already used with a different login method. Log in the way you did before, for example with your password.',
         otherAccount:

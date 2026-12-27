@@ -168,7 +168,7 @@ export const siteMessages = {
             },
             requestLimits: {
                 name: 'Request limits',
-                text: 'To stop abuse, I count requests per IP address, account, session or email address. Sessions and email addresses are stored as a hash. A count is deleted once its period is over: mostly after minutes, an hour or a day, and after 31 days for emails you ask for and messages you send.',
+                text: 'To stop abuse, I count requests per IP address, account, session or email address. Sessions and email addresses are stored as a hash. A count is deleted at most an hour after its period is over. That period is mostly minutes, an hour or a day, and 31 days for emails you ask for and messages you send.',
             },
             sensorHub: {
                 name: 'Sensor Hub',
@@ -218,7 +218,7 @@ export const siteMessages = {
             title: 'Your rights (GDPR)',
         },
         storage: {
-            body: 'Logging in sets cookies that keep you logged in and protect the login itself. A cookie remembers your language for a year. Another one remembers for a year that you logged in with this browser, so that you still get a login email when others ask for many. Your browser also remembers your color theme, menu layout, recent tools, saved scenarios and the ID of the account that was last used in it. While you are logged in, it also keeps the last calculated figures of your prop accounts, such as risk and expected payout. They are removed when you log out or your account is deleted. It keeps your last calculation until you log out or close the tab, and the email address you asked a link for until you close the tab.',
+            body: 'Logging in sets cookies that keep you logged in and protect the login itself. A cookie remembers your language for a year. Another one remembers for a year that you logged in with this browser, so that you still get a login email when others ask for many. It holds a random number, not your address, and stays when you log out or delete your account; you can remove it in your browser. Your browser also remembers your color theme, menu layout, recent tools, saved scenarios and the ID of the account that was last used in it. While you are logged in, it also keeps the last calculated figures of your prop accounts, such as risk and expected payout. They are removed when you log out or your account is deleted. It keeps your last calculation until you log out or close the tab, and the email address you asked a link for until you close the tab.',
             title: 'Cookies and browser storage',
         },
         title: 'Privacy policy',

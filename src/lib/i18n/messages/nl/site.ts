@@ -172,7 +172,7 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
             },
             requestLimits: {
                 name: 'Limieten op verzoeken',
-                text: 'Om misbruik tegen te gaan tel ik verzoeken per IP-adres, account, sessie of e-mailadres. Sessies en e-mailadressen worden als hash opgeslagen. Een telling wordt verwijderd zodra de periode voorbij is: meestal na minuten, een uur of een dag, en na 31 dagen bij e-mails die je aanvraagt en berichten die je verstuurt.',
+                text: 'Om misbruik tegen te gaan tel ik verzoeken per IP-adres, account, sessie of e-mailadres. Sessies en e-mailadressen worden als hash opgeslagen. Een telling wordt hooguit een uur na afloop van de periode verwijderd. Die periode is meestal minuten, een uur of een dag, en 31 dagen bij e-mails die je aanvraagt en berichten die je verstuurt.',
             },
             sensorHub: {
                 name: 'Sensor Hub',
@@ -222,7 +222,7 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
             title: 'Je rechten (AVG)',
         },
         storage: {
-            body: 'Als je inlogt, worden cookies geplaatst die je ingelogd houden en het inloggen zelf beveiligen. Een cookie onthoudt een jaar lang je taal. Een andere onthoudt een jaar lang dat je met deze browser hebt ingelogd, zodat je ook een inlogmail krijgt als anderen er veel aanvragen. Je browser onthoudt ook je kleurthema, menu-indeling, recente tools, opgeslagen scenario’s en de ID van het account dat er het laatst in is gebruikt. Zolang je bent ingelogd, bewaart hij ook de laatst berekende cijfers van je prop-accounts, zoals risico en verwachte uitbetaling. Die worden verwijderd als je uitlogt of als je account wordt verwijderd. Je laatste berekening bewaart hij tot je uitlogt of het tabblad sluit, en het e-mailadres waarvoor je een link hebt aangevraagd tot je het tabblad sluit.',
+            body: 'Als je inlogt, worden cookies geplaatst die je ingelogd houden en het inloggen zelf beveiligen. Een cookie onthoudt een jaar lang je taal. Een andere onthoudt een jaar lang dat je met deze browser hebt ingelogd, zodat je ook een inlogmail krijgt als anderen er veel aanvragen. Daarin staat een willekeurig getal en niet je adres. Hij blijft staan als je uitlogt of je account verwijdert; je kunt hem in je browser verwijderen. Je browser onthoudt ook je kleurthema, menu-indeling, recente tools, opgeslagen scenario’s en de ID van het account dat er het laatst in is gebruikt. Zolang je bent ingelogd, bewaart hij ook de laatst berekende cijfers van je prop-accounts, zoals risico en verwachte uitbetaling. Die worden verwijderd als je uitlogt of als je account wordt verwijderd. Je laatste berekening bewaart hij tot je uitlogt of het tabblad sluit, en het e-mailadres waarvoor je een link hebt aangevraagd tot je het tabblad sluit.',
             title: 'Cookies en browseropslag',
         },
         title: 'Privacybeleid',
