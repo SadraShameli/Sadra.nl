@@ -2,7 +2,7 @@
 
 import { Minus, Plus } from 'lucide-react';
 import { useLocale } from 'next-intl';
-import { type FocusEvent, useEffect, useRef } from 'react';
+import { type ComponentProps, type FocusEvent, useEffect, useRef } from 'react';
 
 import type { Locale } from '~/lib/i18n/Locale';
 
@@ -20,6 +20,15 @@ interface NumberStepperProperties {
     readonly onChange: (next: string) => void;
     readonly step: number;
     readonly value: string;
+}
+
+interface StepButtonProperties extends Pick<
+    ComponentProps<typeof Button>,
+    'aria-label' | 'children' | 'disabled'
+> {
+    readonly onHold: () => void;
+    readonly onRelease: () => void;
+    readonly onStep: () => void;
 }
 
 const HOLD_DELAY_MS = 400;
@@ -69,31 +78,21 @@ export function NumberStepper({
         };
         hold.current = setTimeout(repeat, HOLD_DELAY_MS);
     };
-    const holdProperties = (change: number) => ({
-        className: STEP_BUTTON_CLASS,
-        onClick: (event: React.MouseEvent) => {
-            if (event.detail === 0) apply(change);
-        },
-        onPointerCancel: release,
-        onPointerDown: () => startHold(change),
-        onPointerLeave: release,
-        onPointerUp: release,
-        type: 'button' as const,
-        variant: 'ghost' as const,
-    });
 
     return (
         <div
             className="flex h-10 items-stretch overflow-hidden rounded-md border border-line-hover md:h-9"
             data-slot="number-stepper"
         >
-            <Button
+            <StepButton
                 aria-label={t('log.decrease', { label })}
                 disabled={!isPending && numberOf(locale, value) <= 0}
-                {...holdProperties(-step)}
+                onHold={() => startHold(-step)}
+                onRelease={release}
+                onStep={() => apply(-step)}
             >
                 <Minus />
-            </Button>
+            </StepButton>
             <TypedNumberInput
                 aria-describedby={describedBy}
                 aria-invalid={isInvalid || undefined}
@@ -105,12 +104,14 @@ export function NumberStepper({
                 onFocus={selectAll}
                 value={isPending ? '' : value}
             />
-            <Button
+            <StepButton
                 aria-label={t('log.increase', { label })}
-                {...holdProperties(step)}
+                onHold={() => startHold(step)}
+                onRelease={release}
+                onStep={() => apply(step)}
             >
                 <Plus />
-            </Button>
+            </StepButton>
         </div>
     );
 }
@@ -122,6 +123,29 @@ function numberOf(locale: Locale, value: string): number {
 
 function selectAll({ currentTarget }: FocusEvent<HTMLInputElement>): void {
     currentTarget.select();
+}
+
+function StepButton({
+    onHold,
+    onRelease,
+    onStep,
+    ...properties
+}: StepButtonProperties) {
+    return (
+        <Button
+            className={STEP_BUTTON_CLASS}
+            onClick={(event) => {
+                if (event.detail === 0) onStep();
+            }}
+            onPointerCancel={onRelease}
+            onPointerDown={onHold}
+            onPointerLeave={onRelease}
+            onPointerUp={onRelease}
+            type="button"
+            variant="ghost"
+            {...properties}
+        />
+    );
 }
 
 function stepped(locale: Locale, value: string, change: number): string {

@@ -233,6 +233,25 @@ describe('the workout log', () => {
         );
     });
 
+    it('counts the seconds since the workout started', () => {
+        vi.useFakeTimers({
+            toFake: ['Date', 'clearInterval', 'setInterval'],
+        });
+        try {
+            harness.active = openWorkout([loggedSet(null)]);
+            render();
+            act(() => {
+                vi.advanceTimersByTime(5000);
+            });
+            expect(
+                document.querySelector('[data-slot="workout-bar"]')
+                    ?.textContent,
+            ).toContain('5 s');
+        } finally {
+            vi.useRealTimers();
+        }
+    });
+
     it('says how long a forgotten workout without finished sets will count', async () => {
         const HOURS = 72;
         harness.active = openWorkout(
