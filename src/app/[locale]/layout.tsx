@@ -10,6 +10,7 @@ import { EarlyPresses } from '~/components/EarlyPresses';
 import { LeavingPage } from '~/components/LeavingPage';
 import { MeshBackground } from '~/components/MeshBackground';
 import { MissingPartNotice } from '~/components/MissingPartNotice';
+import { PhotoFades } from '~/components/PhotoFades';
 import { PressesReady } from '~/components/PressesReady';
 import { SiteThemeProvider } from '~/components/SiteThemeProvider';
 import { Toaster } from '~/components/ui/sonner';
@@ -77,6 +78,7 @@ export default async function RootLayout({
             <body className={cn('app-shell', 'flex min-h-screen flex-col')}>
                 <MissingPartNotice />
                 <EarlyPresses />
+                <PhotoFades />
                 <SiteThemeProvider>
                     <MeshBackground />
                     <NextIntlClientProvider
