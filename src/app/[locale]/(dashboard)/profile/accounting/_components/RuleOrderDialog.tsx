@@ -1,6 +1,5 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { GripVertical } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -22,43 +21,26 @@ import {
     SortableItem,
     SortableItemHandle,
 } from '~/components/ui/sortable';
-import { useTRPC } from '~/trpc/react';
-
 import type { RuleView } from './RuleFormDialog';
 import { RuleSearchText, useRuleSearchText } from './RuleSearchText';
-import { toastError } from './toastError';
 
 export function RuleOrderDialog({
-    credentialId,
     onClose,
+    onSave,
     rules,
 }: {
-    readonly credentialId: string;
     readonly onClose: () => void;
+    readonly onSave: (orderedIds: string[]) => void;
     readonly rules: RuleView[];
 }) {
     const t = useTranslations('accounting.rules.order');
-    const actions = useTranslations('common.actions');
-    const api = useTRPC();
-    const queryClient = useQueryClient();
     const searchTextOf = useRuleSearchText();
     const [ordered, setOrdered] = useState(rules);
-    const reorder = useMutation(
-        api.accounting.rules.reorder.mutationOptions({
-            onError: toastError,
-            onSuccess: async () => {
-                await queryClient.invalidateQueries(
-                    api.accounting.rules.list.queryFilter({ credentialId }),
-                );
-                onClose();
-            },
-        }),
-    );
     const isDirty = ordered.some(({ id }, index) => id !== rules[index]?.id);
     return (
         <EditDialogContent
             isDirty={isDirty}
-            isSaving={reorder.isPending}
+            isSaving={false}
             onDiscard={onClose}
         >
             <DialogHeader>
@@ -106,16 +88,14 @@ export function RuleOrderDialog({
             <DialogFooter>
                 <EditDialogCancel />
                 <Button
-                    disabled={reorder.isPending || !isDirty}
-                    onClick={() =>
-                        reorder.mutate({
-                            credentialId,
-                            orderedIds: ordered.map(({ id }) => id),
-                        })
-                    }
+                    disabled={!isDirty}
+                    onClick={() => {
+                        onSave(ordered.map(({ id }) => id));
+                        onClose();
+                    }}
                     type="button"
                 >
-                    {reorder.isPending ? actions('saving') : t('save')}
+                    {t('save')}
                 </Button>
             </DialogFooter>
         </EditDialogContent>

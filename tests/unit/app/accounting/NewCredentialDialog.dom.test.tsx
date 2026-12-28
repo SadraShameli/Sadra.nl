@@ -28,12 +28,6 @@ const backend = vi.hoisted(() => ({
 }));
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
-vi.mock(
-    '~/app/[locale]/(dashboard)/profile/accounting/_components/useRefreshCredentials',
-    () => ({
-        useRefreshCredentials: () => () => Promise.resolve(),
-    }),
-);
 vi.mock('~/trpc/react', () => {
     const mutation = (mutationFn: (input: unknown) => Promise<unknown>) => ({
         mutationOptions: (options: object = {}) => ({ ...options, mutationFn }),
@@ -42,7 +36,12 @@ vi.mock('~/trpc/react', () => {
     return {
         useTRPC: () => ({
             accounting: {
-                credentials: { create: mutation(backend.create) },
+                credentials: {
+                    create: mutation(backend.create),
+                    list: {
+                        pathFilter: () => ({ queryKey: ['credentials'] }),
+                    },
+                },
                 fieldOptions: { load: idle, loadForCredential: idle },
             },
         }),

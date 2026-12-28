@@ -11,7 +11,6 @@ import { LedgerId } from '~/lib/accounting/core/ids';
 
 const harness = vi.hoisted(() => ({
     move: undefined as ((rules: unknown[]) => void) | undefined,
-    reorder: vi.fn(),
 }));
 
 vi.mock('~/components/ui/sortable', async () => {
@@ -25,24 +24,6 @@ vi.mock('~/components/ui/sortable', async () => {
             return <real.Sortable {...properties} />;
         },
     };
-});
-vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
-    return trpcDoubleReact({
-        procedures: {
-            accounting: {
-                rules: {
-                    list: { query: () => ({ data: [] }) },
-                    reorder: {
-                        mutation: () => ({
-                            isPending: false,
-                            mutate: harness.reorder,
-                        }),
-                    },
-                },
-            },
-        },
-    });
 });
 
 function rule(id: string, sortOrder: number): RuleView {
@@ -80,14 +61,16 @@ describe('the order of the booking rules', () => {
         vi.unstubAllGlobals();
     });
 
-    it('saves every rule in the order it was dragged into', () => {
+    it('saves every rule in the order it was dragged into and closes at once', () => {
+        const onClose = vi.fn();
+        const onSave = vi.fn();
         const rules = [rule('amazon', 0), rule('bol', 1), rule('coolblue', 2)];
         act(() => {
             root.render(
                 <Dialog open>
                     <RuleOrderDialog
-                        credentialId="books"
-                        onClose={vi.fn()}
+                        onClose={onClose}
+                        onSave={onSave}
                         rules={rules}
                     />
                 </Dialog>,
@@ -96,9 +79,11 @@ describe('the order of the booking rules', () => {
         expect(dialogButton('Save').disabled).toBe(true);
         act(() => harness.move?.([rules[2], rules[0], rules[1]]));
         act(() => dialogButton('Save').click());
-        expect(harness.reorder).toHaveBeenCalledExactlyOnceWith({
-            credentialId: 'books',
-            orderedIds: ['coolblue', 'amazon', 'bol'],
-        });
+        expect(onSave).toHaveBeenCalledExactlyOnceWith([
+            'coolblue',
+            'amazon',
+            'bol',
+        ]);
+        expect(onClose).toHaveBeenCalledOnce();
     });
 });

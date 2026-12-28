@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -257,13 +258,18 @@ function pushPanel(): ReactNode {
 }
 
 describe('an accounting view that could not load what it needs', () => {
+    const client = new QueryClient();
     let container: HTMLDivElement;
     let root: Root;
 
     function render(view: ReactNode, failing: readonly string[]) {
         harness.state.failing = new Set(failing);
         act(() => {
-            root.render(view);
+            root.render(
+                <QueryClientProvider client={client}>
+                    {view}
+                </QueryClientProvider>,
+            );
         });
     }
 
