@@ -56,7 +56,6 @@ export function RecordingPlayer() {
         isPlaying,
         isRepeat,
         isShuffle,
-        playAudio,
         playbackRate,
         setDuration,
         setTime,
@@ -169,11 +168,6 @@ export function RecordingPlayer() {
                     aria-label={t('playback')}
                     className={'app-recording__audio'}
                     loop={isRepeat}
-                    onCanPlay={() => {
-                        if (isPlaying && audioRef.current?.paused) {
-                            void playAudio();
-                        }
-                    }}
                     onEnded={handleAudioEnded}
                     onError={(event) => {
                         console.error('Audio error:', event);

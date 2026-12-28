@@ -7,6 +7,8 @@ import {
     useState,
 } from 'react';
 
+import { isAbortError } from '~/lib/abort';
+
 import { GetRandom, GetRecordingURL } from './helpers';
 import type { PlaybackSpeed, RecordingSummary } from './types';
 
@@ -47,6 +49,7 @@ export function useAudioPlayer({
             await audio.current.play();
             setIsPlaying(true);
         } catch (error) {
+            if (isAbortError(error)) return;
             console.error('Failed to play audio:', error);
             setIsPlaying(false);
         }
@@ -166,6 +169,10 @@ export function useAudioPlayer({
         });
     };
 
+    const keepPlaying = useEffectEvent(() => {
+        if (isPlaying) void playAudio();
+    });
+
     useEffect(() => {
         if (!recordings?.length || !audio.current) return;
         const recording = recordings[safeCurrentIndex];
@@ -176,6 +183,7 @@ export function useAudioPlayer({
             audio.current.load();
             setTime(0);
             setDuration(0);
+            keepPlaying();
         }
         audio.current.volume = volume;
         audio.current.playbackRate = playbackRate;
@@ -268,7 +276,6 @@ export function useAudioPlayer({
         isPlaying,
         isRepeat,
         isShuffle,
-        playAudio,
         playbackRate,
         setDuration,
         setTime,

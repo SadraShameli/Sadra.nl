@@ -742,6 +742,32 @@ test('recording controls expose distinct accessible slider names', async ({
     ).toBeVisible();
 });
 
+test('a visitor hears a recording, and the next one follows without a login', async ({
+    page,
+}) => {
+    await page.goto('/#recordings');
+    const recorder = page.locator('.app-recording');
+    const audio = recorder.locator('.app-recording__audio');
+    const heard = () =>
+        audio.evaluate((element: HTMLAudioElement) => ({
+            isPlaying: !element.paused && element.currentTime > 0,
+            source: element.currentSrc,
+        }));
+    await recorder.getByRole('button', { exact: true, name: 'Play' }).click();
+    await expect.poll(heard).toMatchObject({ isPlaying: true });
+    const first = await heard();
+    await recorder.getByRole('button', { exact: true, name: 'Next' }).click();
+    await expect
+        .poll(async () => {
+            const { isPlaying, source } = await heard();
+            return isPlaying && source !== first.source;
+        })
+        .toBe(true);
+    await expect(
+        recorder.getByRole('button', { exact: true, name: 'Pause' }),
+    ).toBeVisible();
+});
+
 test('video posters stay within the homepage image delivery budget', async ({
     page,
     request,

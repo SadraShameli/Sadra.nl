@@ -71,7 +71,8 @@ describe('GET /api/recording/[id] ranges', () => {
     });
 
     it('reads only the asked bytes from the database', async () => {
-        await requestRange('bytes=10-19');
+        const response = await requestRange('bytes=10-19');
+        await response.arrayBuffer();
         expect(mocks.readRecordingBytes).toHaveBeenCalledExactlyOnceWith(7, {
             end: 19,
             start: 10,
@@ -99,6 +100,12 @@ describe('GET /api/recording/[id] ranges', () => {
             [7, { end: 2 * PART_BYTES - 1, start: PART_BYTES }],
             [7, { end: size - 1, start: 2 * PART_BYTES }],
         ]);
+    });
+
+    it('reads nothing before somebody asks for it', async () => {
+        await requestWith({});
+        await Promise.resolve();
+        expect(mocks.readRecordingBytes).not.toHaveBeenCalled();
     });
 
     it('breaks off when the recording is deleted while it is sent', async () => {

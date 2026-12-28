@@ -22,6 +22,14 @@ const RECORDINGS: RecordingSummary[] = [
         id: 7,
         location_id: 1,
     },
+    {
+        created_at: new Date('2026-01-02T00:00:00Z'),
+        device_id: 1,
+        duration_seconds: 60,
+        file_name: 'second.wav',
+        id: 8,
+        location_id: 1,
+    },
 ];
 
 function doNothing(): void {
@@ -38,6 +46,7 @@ describe('useAudioPlayer', () => {
     let root: Root;
     let latest: null | Player;
     let pause: MockInstance<() => void>;
+    let play: MockInstance<() => Promise<void>>;
 
     function Harness() {
         const controls = useRef<HTMLDivElement>(null);
@@ -92,14 +101,21 @@ describe('useAudioPlayer', () => {
         return event.defaultPrevented;
     }
 
+    async function pressPlay(): Promise<void> {
+        await act(async () => {
+            player().togglePlayPause();
+            await Promise.resolve();
+        });
+    }
+
     beforeEach(() => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(
             doNothing,
         );
-        vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(
-            playNothing,
-        );
+        play = vi
+            .spyOn(HTMLMediaElement.prototype, 'play')
+            .mockImplementation(playNothing);
         pause = vi
             .spyOn(HTMLMediaElement.prototype, 'pause')
             .mockImplementation(doNothing);
@@ -122,9 +138,7 @@ describe('useAudioPlayer', () => {
         renderIn('visible');
         const source = audio().src;
         expect(source).toContain('/api/recording/7');
-        await act(async () => {
-            await player().playAudio();
-        });
+        await pressPlay();
         expect(player().isPlaying).toBe(true);
         pause.mockClear();
 
@@ -134,6 +148,33 @@ describe('useAudioPlayer', () => {
         renderIn('visible');
         expect(player().isPlaying).toBe(false);
         expect(audio().src).toBe(source);
+    });
+
+    it('starts the next recording at once when one is playing', async () => {
+        renderIn('visible');
+        await pressPlay();
+        play.mockClear();
+        act(() => player().handleNext());
+        expect(audio().src).toContain('/api/recording/8');
+        expect(play).toHaveBeenCalledOnce();
+    });
+
+    it('stays silent on the next recording when none is playing', () => {
+        renderIn('visible');
+        act(() => player().handleNext());
+        expect(audio().src).toContain('/api/recording/8');
+        expect(play).not.toHaveBeenCalled();
+    });
+
+    it('keeps playing when a new recording breaks off the start of the last one', async () => {
+        renderIn('visible');
+        await pressPlay();
+        play.mockRejectedValueOnce(new DOMException('new load', 'AbortError'));
+        await act(async () => {
+            player().handleNext();
+            await Promise.resolve();
+        });
+        expect(player().isPlaying).toBe(true);
     });
 
     it.each(['ArrowDown', 'ArrowUp', 'Space'])(
