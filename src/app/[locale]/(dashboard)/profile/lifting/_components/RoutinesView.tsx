@@ -18,6 +18,7 @@ import { Button } from '~/components/ui/button';
 import { Card, CardContent } from '~/components/ui/card';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
+import { useLateWindow } from '~/components/useLateWindow';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useText } from '~/lib/i18n/useText';
 import {
@@ -26,8 +27,9 @@ import {
 } from '~/lib/lifting/exerciseNames';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
+import { loadRoutineDialog } from './loadRoutineDialog';
 import { PENDING_ROUTINES } from './pendingRecords';
-import { type EditedRoutine, RoutineDialog } from './RoutineDialog';
+import type { EditedRoutine } from './RoutineDialog';
 import { StartWorkoutButton } from './StartWorkoutButton';
 
 type Routine = RouterOutputs['lifting']['routine']['list'][number];
@@ -43,6 +45,11 @@ export function RoutinesView({
     const api = useTRPC();
     const [editing, setEditing] = useState<EditedRoutine | null>(null);
     useOnLeave(() => setEditing(null));
+    const RoutineDialog = useLateWindow(
+        loadRoutineDialog,
+        editing !== null,
+        () => setEditing(null),
+    );
     const routines = useQuery(api.lifting.routine.list.queryOptions());
     if (routines.isError && routines.data === undefined) {
         return <LoadNotice noun={t('nouns.routines')} query={routines} />;
@@ -74,7 +81,7 @@ export function RoutinesView({
                     </CardContent>
                 </Card>
             )}
-            {editing !== null && (
+            {editing !== null && RoutineDialog !== null && (
                 <RoutineDialog
                     names={exerciseNames}
                     onClose={() => setEditing(null)}

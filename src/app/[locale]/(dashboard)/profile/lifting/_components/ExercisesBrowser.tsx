@@ -32,12 +32,13 @@ import {
 } from '~/components/ui/empty-state';
 import { FilterToggle } from '~/components/ui/filter-toggle';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useLateWindow } from '~/components/useLateWindow';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
-import { ExerciseDialog } from './ExerciseDialog';
+import { loadExerciseDialog } from './loadExerciseDialog';
 import { INITIAL_EXERCISES } from './initialQueries';
 
 const SEARCH_DELAY_MS = 250;
@@ -56,6 +57,11 @@ export function ExercisesBrowser() {
     const queryClient = useQueryClient();
     const [editing, setEditing] = useState<Exercise | null>(null);
     useOnLeave(() => setEditing(null));
+    const ExerciseDialog = useLateWindow(
+        loadExerciseDialog,
+        editing !== null,
+        () => setEditing(null),
+    );
     const [isOnlyOwn, setIsOnlyOwn] = useState(false);
     const [search, setSearch] = useState('');
     const [debouncedSearch, setDebouncedSearch] = useState('');
@@ -252,7 +258,7 @@ export function ExercisesBrowser() {
                 limit={INITIAL_EXERCISES.limit}
                 noun="exercises"
             />
-            {editing !== null && (
+            {editing !== null && ExerciseDialog !== null && (
                 <ExerciseDialog
                     exercise={editing}
                     onClose={() => setEditing(null)}

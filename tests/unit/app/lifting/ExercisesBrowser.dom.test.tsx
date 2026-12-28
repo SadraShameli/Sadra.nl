@@ -79,7 +79,7 @@ vi.mock('~/trpc/react', async () => {
 });
 
 const { AddExerciseButton } =
-    await import('~/app/[locale]/(dashboard)/profile/lifting/_components/ExerciseDialog');
+    await import('~/app/[locale]/(dashboard)/profile/lifting/_components/AddExerciseButton');
 const { ExercisesBrowser } =
     await import('~/app/[locale]/(dashboard)/profile/lifting/_components/ExercisesBrowser');
 
