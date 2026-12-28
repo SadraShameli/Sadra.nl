@@ -10,10 +10,10 @@ export const programsSeed: Seed = {
     name: 'lifting:programs',
 
     async run(): Promise<void> {
-        for (const program of OFFICIAL_PROGRAMS) {
-            await db
-                .insert(liftingProgram)
-                .values({
+        await db
+            .insert(liftingProgram)
+            .values(
+                OFFICIAL_PROGRAMS.map((program) => ({
                     category: program.category,
                     daysPerWeek: program.daysPerWeek,
                     description: program.description,
@@ -24,16 +24,16 @@ export const programsSeed: Seed = {
                     ownerId: null,
                     schedule: program.schedule,
                     slug: program.slug,
-                })
-                .onConflictDoUpdate({
-                    set: {
-                        description: program.description,
-                        name: program.name,
-                        schedule: program.schedule,
-                    },
-                    target: liftingProgram.slug,
-                    targetWhere: sql`${liftingProgram.ownerId} IS NULL`,
-                });
-        }
+                })),
+            )
+            .onConflictDoUpdate({
+                set: {
+                    description: sql`excluded.description`,
+                    name: sql`excluded.name`,
+                    schedule: sql`excluded.schedule`,
+                },
+                target: liftingProgram.slug,
+                targetWhere: sql`${liftingProgram.ownerId} IS NULL`,
+            });
     },
 };

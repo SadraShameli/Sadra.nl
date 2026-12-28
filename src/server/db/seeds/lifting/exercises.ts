@@ -598,10 +598,10 @@ export const exercisesSeed: Seed = {
     name: 'lifting:exercises',
 
     async run(): Promise<void> {
-        for (const ex of EXERCISES) {
-            const [row] = await db
-                .insert(liftingExercise)
-                .values({
+        const stored = await db
+            .insert(liftingExercise)
+            .values(
+                EXERCISES.map((ex) => ({
                     defaultRestSeconds: ex.defaultRestSeconds ?? null,
                     equipment: ex.equipment,
                     force: ex.force,
@@ -613,25 +613,27 @@ export const exercisesSeed: Seed = {
                     secondaryMuscles: ex.secondaryMuscles,
                     slug: ex.slug,
                     tags: ex.tags ?? [],
-                })
-                .onConflictDoUpdate({
-                    set: { name: ex.name },
-                    target: liftingExercise.slug,
-                    targetWhere: sql`${liftingExercise.ownerId} IS NULL`,
-                })
-                .returning({ id: liftingExercise.id });
-
-            if (row && ex.aliases.length > 0) {
-                await db
-                    .insert(liftingExerciseAlias)
-                    .values(
-                        ex.aliases.map((alias) => ({
-                            alias,
-                            exerciseId: row.id,
-                        })),
-                    )
-                    .onConflictDoNothing();
-            }
-        }
+                })),
+            )
+            .onConflictDoUpdate({
+                set: { name: sql`excluded.name` },
+                target: liftingExercise.slug,
+                targetWhere: sql`${liftingExercise.ownerId} IS NULL`,
+            })
+            .returning({
+                id: liftingExercise.id,
+                slug: liftingExercise.slug,
+            });
+        const idBySlug = new Map(stored.map(({ id, slug }) => [slug, id]));
+        const aliases = EXERCISES.flatMap(({ aliases: names, slug }) => {
+            const exerciseId = idBySlug.get(slug);
+            return exerciseId === undefined
+                ? []
+                : names.map((alias) => ({ alias, exerciseId }));
+        });
+        await db
+            .insert(liftingExerciseAlias)
+            .values(aliases)
+            .onConflictDoNothing();
     },
 };
