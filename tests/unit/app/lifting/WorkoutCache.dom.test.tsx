@@ -11,6 +11,7 @@ import { TooltipProvider } from '~/components/ui/tooltip';
 const harness = vi.hoisted(() => ({
     getOptions: [] as unknown[],
     invalidated: [] as string[],
+    workout: undefined as unknown,
 }));
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
@@ -34,7 +35,7 @@ vi.mock('~/trpc/react', async () => {
                     get: {
                         query: (_input: unknown, options: unknown) => {
                             harness.getOptions.push(options);
-                            return { data: undefined, isError: false };
+                            return { data: harness.workout, isError: false };
                         },
                     },
                     update: {
@@ -61,6 +62,7 @@ vi.mock('~/trpc/react', async () => {
 
 it('reads a workout from what the server sent and forgets it after an edit', async () => {
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+    harness.workout = PENDING_WORKOUT;
     const container = document.createElement('div');
     document.body.append(container);
     const root = createRoot(container);
@@ -68,7 +70,7 @@ it('reads a workout from what the server sent and forgets it after an edit', asy
         root.render(
             <QueryClientProvider client={new QueryClient()}>
                 <TooltipProvider>
-                    <WorkoutDetailView initial={PENDING_WORKOUT} />
+                    <WorkoutDetailView id="workout" />
                     <WorkoutEditDialog
                         onClose={vi.fn()}
                         unitWeight="kg"
@@ -78,7 +80,7 @@ it('reads a workout from what the server sent and forgets it after an edit', asy
             </QueryClientProvider>,
         );
     });
-    expect(harness.getOptions).toEqual([undefined]);
+    expect(harness.getOptions).toEqual([{ enabled: true }]);
     await act(async () => {
         document.querySelector('form')?.requestSubmit();
         await Promise.resolve();

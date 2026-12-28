@@ -12,10 +12,10 @@ import { RoutineDraft } from '~/app/[locale]/(dashboard)/profile/lifting/_compon
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { FormDialog } from '~/components/FormDialog';
 import { FormTextField } from '~/components/FormFields';
-import { LoadNotice } from '~/components/LoadedContent';
+import { type LoadedQuery, LoadNotice } from '~/components/LoadedContent';
 import { MissingValue } from '~/components/MissingValue';
 import { PageHeader } from '~/components/PageHeader';
-import { useIsPagePending } from '~/components/PendingPage';
+import { PendingPage, useIsPagePending } from '~/components/PendingPage';
 import { StatStrip } from '~/components/StatStrip';
 import { Thing, THING_ICON } from '~/components/thingIcons';
 import { ToolPanel } from '~/components/ToolPanel';
@@ -45,6 +45,7 @@ import { routes } from '~/lib/site/routes';
 import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
+import { PENDING_WORKOUT } from './pendingRecords';
 import { setResultText, setTypeText, type SetUnits } from './setText';
 import { UnbrokenFacts } from './shared/UnbrokenFacts';
 import { useTrainingRefresh } from './useTrainingRefresh';
@@ -64,130 +65,25 @@ const PENDING_SETS = 5;
 
 const routineNameSchema = routineInputSchema.pick({ name: true });
 
-export function WorkoutDetailView({
-    initial,
-}: {
-    readonly initial: WorkoutDetail;
-}) {
-    const { format, t } = useText('lifting');
+export function WorkoutDetailView({ id }: { readonly id: string | undefined }) {
+    const { t } = useText('lifting');
     const isPending = useIsPagePending();
     const api = useTRPC();
-    const workoutQuery = useQuery(
-        api.lifting.workout.get.queryOptions({ id: initial.id }),
+    const query = useQuery(
+        api.lifting.workout.get.queryOptions(
+            { id: id ?? '' },
+            { enabled: id !== undefined },
+        ),
     );
-    const settings = useQuery(api.lifting.settings.get.queryOptions());
-    const unitWeight = settings.data?.unitWeight ?? 'kg';
-    const workout = workoutQuery.data ?? initial;
-    const name = workoutName({ t }, workout);
-    const totals = useMemo(
-        () => totalsOf(workout.exercises),
-        [workout.exercises],
-    );
-
-    return (
-        <>
-            {!isPending && <PageCrumb name={name} />}
-            <PageHeader
-                actions={<WorkoutActions workout={workout} />}
-                backLink={{
-                    href: routes.lifting.history,
-                    label: t('pages.history.title'),
-                }}
-                lead={
-                    isPending ? (
-                        <SkeletonText className="w-64" />
-                    ) : (
-                        <WorkoutFacts
-                            unitWeight={unitWeight}
-                            workout={workout}
-                        />
-                    )
-                }
-                title={
-                    isPending ? (
-                        <SkeletonText className="w-40" />
-                    ) : (
-                        <span className="inline-flex flex-wrap items-center gap-x-3">
-                            <bdi>{name}</bdi>
-                            {workout.endedAt === null && (
-                                <StatusBadge tone={StatusBadgeTone.Attention}>
-                                    {t('history.inProgress')}
-                                </StatusBadge>
-                            )}
-                        </span>
-                    )
-                }
-            />
-            <div className="flex flex-col gap-6">
-                <LoadNotice noun={t('nouns.unitSettings')} query={settings} />
-                <LoadNotice
-                    noun={t('nouns.workout')}
-                    query={{ ...workoutQuery, data: workout }}
-                />
-                <StatStrip
-                    isLoading={settings.isPending}
-                    items={[
-                        {
-                            id: 'exercises',
-                            label: t('shared.exercises'),
-                            value: format.count(workout.exercises.length),
-                        },
-                        {
-                            id: 'sets',
-                            label: t('workout.sets'),
-                            value: format.count(totals.sets),
-                        },
-                        {
-                            id: 'volume',
-                            label: t('shared.volume'),
-                            value:
-                                totals.volumeKg > 0 ? (
-                                    WeightUnit.format(
-                                        format,
-                                        totals.volumeKg,
-                                        unitWeight,
-                                    )
-                                ) : (
-                                    <MissingValue
-                                        reason={t('workout.volumeMissing')}
-                                    />
-                                ),
-                        },
-                        {
-                            id: 'records',
-                            label: t('shared.prs'),
-                            value: format.count(totals.records),
-                        },
-                    ]}
-                />
-                {workout.exercises.length === 0 ? (
-                    <EmptyStatePanel
-                        description={t('workout.exercisesEmptyDescription')}
-                        icon={THING_ICON[Thing.Exercise]}
-                        title={t('workout.exercisesEmptyTitle')}
-                    />
-                ) : (
-                    <ToolPanel title={t('shared.exercises')}>
-                        <WorkoutSets
-                            exercises={workout.exercises}
-                            isLoading={settings.isPending}
-                            unitDistance={settings.data?.unitDistance ?? 'm'}
-                            unitWeight={unitWeight}
-                        />
-                    </ToolPanel>
-                )}
-                {workout.notes && (
-                    <ToolPanel title={t('history.edit.notes')}>
-                        <p
-                            className="m-0 max-w-prose text-sm whitespace-pre-line"
-                            dir="auto"
-                        >
-                            {workout.notes}
-                        </p>
-                    </ToolPanel>
-                )}
-            </div>
-        </>
+    const workout = isPending ? PENDING_WORKOUT : query.data;
+    if (workout !== undefined)
+        return <ShownWorkout query={query} workout={workout} />;
+    return query.isError ? (
+        <LoadNotice noun={t('nouns.workout')} query={query} />
+    ) : (
+        <PendingPage>
+            <WorkoutDetailView id={undefined} />
+        </PendingPage>
     );
 }
 
@@ -256,6 +152,128 @@ function SaveAsRoutineButton({ workout }: { readonly workout: WorkoutDetail }) {
                 />
             </FormDialog>
         </Dialog>
+    );
+}
+
+function ShownWorkout({
+    query,
+    workout,
+}: {
+    readonly query: LoadedQuery;
+    readonly workout: WorkoutDetail;
+}) {
+    const { format, t } = useText('lifting');
+    const isPending = useIsPagePending();
+    const api = useTRPC();
+    const settings = useQuery(api.lifting.settings.get.queryOptions());
+    const unitWeight = settings.data?.unitWeight ?? 'kg';
+    const name = workoutName({ t }, workout);
+    const totals = useMemo(
+        () => totalsOf(workout.exercises),
+        [workout.exercises],
+    );
+
+    return (
+        <>
+            {!isPending && <PageCrumb name={name} />}
+            <PageHeader
+                actions={<WorkoutActions workout={workout} />}
+                backLink={{
+                    href: routes.lifting.history,
+                    label: t('pages.history.title'),
+                }}
+                lead={
+                    isPending ? (
+                        <SkeletonText className="w-64" />
+                    ) : (
+                        <WorkoutFacts
+                            unitWeight={unitWeight}
+                            workout={workout}
+                        />
+                    )
+                }
+                title={
+                    isPending ? (
+                        <SkeletonText className="w-40" />
+                    ) : (
+                        <span className="inline-flex flex-wrap items-center gap-x-3">
+                            <bdi>{name}</bdi>
+                            {workout.endedAt === null && (
+                                <StatusBadge tone={StatusBadgeTone.Attention}>
+                                    {t('history.inProgress')}
+                                </StatusBadge>
+                            )}
+                        </span>
+                    )
+                }
+            />
+            <div className="flex flex-col gap-6">
+                <LoadNotice noun={t('nouns.unitSettings')} query={settings} />
+                <LoadNotice noun={t('nouns.workout')} query={query} />
+                <StatStrip
+                    isLoading={settings.isPending}
+                    items={[
+                        {
+                            id: 'exercises',
+                            label: t('shared.exercises'),
+                            value: format.count(workout.exercises.length),
+                        },
+                        {
+                            id: 'sets',
+                            label: t('workout.sets'),
+                            value: format.count(totals.sets),
+                        },
+                        {
+                            id: 'volume',
+                            label: t('shared.volume'),
+                            value:
+                                totals.volumeKg > 0 ? (
+                                    WeightUnit.format(
+                                        format,
+                                        totals.volumeKg,
+                                        unitWeight,
+                                    )
+                                ) : (
+                                    <MissingValue
+                                        reason={t('workout.volumeMissing')}
+                                    />
+                                ),
+                        },
+                        {
+                            id: 'records',
+                            label: t('shared.prs'),
+                            value: format.count(totals.records),
+                        },
+                    ]}
+                />
+                {workout.exercises.length === 0 ? (
+                    <EmptyStatePanel
+                        description={t('workout.exercisesEmptyDescription')}
+                        icon={THING_ICON[Thing.Exercise]}
+                        title={t('workout.exercisesEmptyTitle')}
+                    />
+                ) : (
+                    <ToolPanel title={t('shared.exercises')}>
+                        <WorkoutSets
+                            exercises={workout.exercises}
+                            isLoading={settings.isPending}
+                            unitDistance={settings.data?.unitDistance ?? 'm'}
+                            unitWeight={unitWeight}
+                        />
+                    </ToolPanel>
+                )}
+                {workout.notes && (
+                    <ToolPanel title={t('history.edit.notes')}>
+                        <p
+                            className="m-0 max-w-prose text-sm whitespace-pre-line"
+                            dir="auto"
+                        >
+                            {workout.notes}
+                        </p>
+                    </ToolPanel>
+                )}
+            </div>
+        </>
     );
 }
 

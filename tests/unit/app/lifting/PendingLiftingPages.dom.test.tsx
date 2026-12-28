@@ -14,7 +14,6 @@ import { HistoryView } from '~/app/[locale]/(dashboard)/profile/lifting/_compone
 import { LogShell } from '~/app/[locale]/(dashboard)/profile/lifting/_components/log/LogShell';
 import {
     PENDING_SETTINGS,
-    PENDING_WORKOUT,
 } from '~/app/[locale]/(dashboard)/profile/lifting/_components/pendingRecords';
 import { PendingProgram } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/PendingProgram';
 import { ProgramDetail } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/ProgramDetail';
@@ -192,7 +191,7 @@ const SCREENS: readonly {
     },
     {
         name: 'a workout',
-        screen: <WorkoutDetailView initial={PENDING_WORKOUT} />,
+        screen: <WorkoutDetailView id={undefined} />,
         texts: ['History', 'Save as routine', 'Weight lifted', 'Result'],
     },
     {
