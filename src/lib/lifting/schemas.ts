@@ -339,14 +339,8 @@ export type CreateSetInput = z.infer<typeof workoutSetInputSchema>;
 
 export const updateSetInputSchema = workoutSetInputSchema
     .omit({ workoutExerciseId: true })
-    .extend({ id: z.uuid() });
+    .extend({ id: z.uuid(), isCompleted: z.boolean().default(false) });
 export type UpdateSetInput = z.infer<typeof updateSetInputSchema>;
-
-export const completeSetInputSchema = z.object({
-    completedAt: z.date().optional(),
-    id: z.uuid(),
-});
-export type CompleteSetInput = z.infer<typeof completeSetInputSchema>;
 
 export const oneRmKgSchema = z.number().positive().max(1500);
 export const enrollProgramInputSchema = z.object({

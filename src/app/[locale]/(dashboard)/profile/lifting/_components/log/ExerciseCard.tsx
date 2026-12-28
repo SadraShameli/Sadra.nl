@@ -67,9 +67,6 @@ export function ExerciseCard({
     const updateSet = useMutation(
         api.lifting.set.update.mutationOptions(settled),
     );
-    const completeSet = useMutation(
-        api.lifting.set.complete.mutationOptions(settled),
-    );
     const deleteSet = useMutation(
         api.lifting.set.delete.mutationOptions(settled),
     );
@@ -92,15 +89,16 @@ export function ExerciseCard({
         set: LoggedSet,
         values: SetValues,
     ): Promise<boolean> => {
+        const isFirstTime = set.completedAt === null;
         try {
             await updateSet.mutateAsync({
                 ...values,
                 id: set.id,
+                isCompleted: isFirstTime,
                 notes: set.notes,
                 type: set.type,
             });
-            if (set.completedAt === null) {
-                await completeSet.mutateAsync({ id: set.id });
+            if (isFirstTime) {
                 onRequestRest(
                     exercise.defaultRestSeconds ?? defaultRestSeconds,
                 );
@@ -223,10 +221,7 @@ export function ExerciseCard({
                             <li key={set.id}>
                                 <SetRow
                                     exerciseName={exercise.name}
-                                    isBusy={
-                                        updateSet.isPending ||
-                                        completeSet.isPending
-                                    }
+                                    isBusy={updateSet.isPending}
                                     isCardio={isCardio}
                                     key={`${unitDistance}-${unitWeight}`}
                                     onDelete={() =>
