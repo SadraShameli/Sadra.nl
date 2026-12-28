@@ -277,19 +277,13 @@ function WorkoutActions({ workout }: { readonly workout: WorkoutDetail }) {
     const { format, t } = useText('lifting');
     const api = useTRPC();
     const router = useRouter();
-    const queryClient = useQueryClient();
-    const refreshTraining = useTrainingRefresh();
+    const { refreshWorkouts } = useTrainingRefresh();
     const remove = useMutation(
         api.lifting.workout.delete.mutationOptions({
             onError: (error) => toast.error(error.message),
             onSuccess: () => {
                 toast.success(t('shared.workoutDeleted'));
-                return Promise.all([
-                    refreshTraining(),
-                    queryClient.invalidateQueries(
-                        api.lifting.routine.list.pathFilter(),
-                    ),
-                ]);
+                return refreshWorkouts();
             },
         }),
     );

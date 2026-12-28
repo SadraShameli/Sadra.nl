@@ -102,30 +102,30 @@ export function ActiveProgram({
                     />
                 ) : (
                     schedule && (
-                    <>
-                        <ProgramProgressBar
-                            position={{ day: currentDay, week: currentWeek }}
-                            schedule={schedule}
-                        />
-                        <Button
-                            className="w-fit"
-                            onClick={() =>
-                                actions.advance.mutate({
-                                    ...positionAfter(schedule, {
-                                        day: currentDay,
-                                        week: currentWeek,
-                                    }),
-                                    id: enrollment.id,
-                                })
-                            }
-                            size="sm"
-                            type="button"
-                            variant="outline"
-                        >
-                            <Check />
-                            {t('programs.markDayDone')}
-                        </Button>
-                    </>
+                        <>
+                            <ProgramProgressBar
+                                position={{ day: currentDay, week: currentWeek }}
+                                schedule={schedule}
+                            />
+                            <Button
+                                className="w-fit"
+                                onClick={() =>
+                                    actions.advance.mutate({
+                                        ...positionAfter(schedule, {
+                                            day: currentDay,
+                                            week: currentWeek,
+                                        }),
+                                        id: enrollment.id,
+                                    })
+                                }
+                                size="sm"
+                                type="button"
+                                variant="outline"
+                            >
+                                <Check />
+                                {t('programs.markDayDone')}
+                            </Button>
+                        </>
                     )
                 )}
             </div>

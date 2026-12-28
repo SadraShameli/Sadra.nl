@@ -1,6 +1,8 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { addPendingMutation } from '~tests/stubs/pendingMutation';
 import {
     chooseRowAction,
     clickRowAction,
@@ -245,6 +247,27 @@ describe('ProgramsLibrary active enrollment', () => {
         );
         confirmRowAction('Unenroll');
         expect(harness.unenrolled).toEqual([{ id: ENROLLMENT_ID }]);
+    });
+
+    it('shows a resumed program as active and pauses the other one before the server answers', () => {
+        harness.enrollments = [
+            ACTIVE,
+            { ...ACTIVE, id: 'other', programId: 'other', status: 'paused' },
+        ];
+        const client = new QueryClient();
+        addPendingMutation(client, ['lifting', 'program', 'updateEnrollment'], {
+            id: 'other',
+            status: 'active',
+        });
+        act(() => {
+            root.render(
+                <QueryClientProvider client={client}>
+                    <ProgramsLibrary exerciseNames={{}} officialPrograms={[]} />
+                </QueryClientProvider>,
+            );
+        });
+        expect(container.textContent).toContain('Paused');
+        expect(container.textContent).not.toContain('Mark day done');
     });
 
     it.each(['Europe/Amsterdam', 'America/New_York'])(

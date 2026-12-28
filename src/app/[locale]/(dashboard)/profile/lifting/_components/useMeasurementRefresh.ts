@@ -1,13 +1,9 @@
-import { useQueryClient } from '@tanstack/react-query';
-
 import { useTRPC } from '~/trpc/react';
+import { useInvalidate } from '~/trpc/useInvalidate';
 
-export function useMeasurementRefresh(): () => Promise<unknown> {
-    const { lifting } = useTRPC();
-    const queryClient = useQueryClient();
+export function useMeasurementRefresh() {
+    const { goal, measurement } = useTRPC().lifting;
+    const invalidate = useInvalidate();
     return () =>
-        Promise.all([
-            queryClient.invalidateQueries(lifting.measurement.pathFilter()),
-            queryClient.invalidateQueries(lifting.goal.progress.pathFilter()),
-        ]);
+        invalidate(measurement.pathFilter(), goal.progress.pathFilter());
 }

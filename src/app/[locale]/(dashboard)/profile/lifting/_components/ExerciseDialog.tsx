@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { type Control, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
@@ -27,6 +27,7 @@ import {
 import { formNameSchema, tooLongText } from '~/lib/schemas/formText';
 import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
+import { useInvalidate } from '~/trpc/useInvalidate';
 
 export type EditedExercise = Omit<ListedExercise, 'own'> & {
     readonly own: NonNullable<ListedExercise['own']>;
@@ -215,7 +216,7 @@ function useSaveExercise(
 } {
     const { t } = useText('lifting');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const invalidate = useInvalidate();
     const options = {
         onError: (error: { readonly message: string }) => {
             toast.error(error.message);
@@ -230,18 +231,16 @@ function useSaveExercise(
             );
             onSaved();
             const { analytics, exercise: exercises, goal, workout } = api.lifting;
-            return Promise.all(
-                [
-                    exercises.list.pathFilter(),
-                    ...(exercise === undefined
-                        ? []
-                        : [
-                              analytics.summaryHero.pathFilter(),
-                              goal.list.pathFilter(),
-                              workout.get.pathFilter(),
-                              workout.getActive.pathFilter(),
-                          ]),
-                ].map((filter) => queryClient.invalidateQueries(filter)),
+            return invalidate(
+                exercises.list.pathFilter(),
+                ...(exercise === undefined
+                    ? []
+                    : [
+                          analytics.summaryHero.pathFilter(),
+                          goal.list.pathFilter(),
+                          workout.get.pathFilter(),
+                          workout.getActive.pathFilter(),
+                      ]),
             );
         },
     };

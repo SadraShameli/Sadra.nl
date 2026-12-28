@@ -4,7 +4,6 @@ import {
     useMutation,
     useMutationState,
     useQuery,
-    useQueryClient,
 } from '@tanstack/react-query';
 import { endOfDay, startOfDay } from 'date-fns';
 import { useMemo, useState } from 'react';
@@ -65,8 +64,7 @@ export function HistoryView() {
     const { format, t } = useText('lifting');
     const today = useToday();
     const api = useTRPC();
-    const queryClient = useQueryClient();
-    const refreshTraining = useTrainingRefresh();
+    const { refreshWorkouts } = useTrainingRefresh();
     const [dateRange, setDateRange] = useState<DateRange | undefined>();
     const [editing, setEditing] = useState<null | WorkoutRow>(null);
     useOnLeave(() => setEditing(null));
@@ -90,12 +88,7 @@ export function HistoryView() {
             onError: (error) => toast.error(error.message),
             onSuccess: () => {
                 toast.success(t('shared.workoutDeleted'));
-                return Promise.all([
-                    refreshTraining(),
-                    queryClient.invalidateQueries(
-                        api.lifting.routine.list.pathFilter(),
-                    ),
-                ]);
+                return refreshWorkouts();
             },
         }),
     );

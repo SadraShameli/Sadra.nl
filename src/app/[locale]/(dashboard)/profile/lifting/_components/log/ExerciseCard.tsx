@@ -52,13 +52,13 @@ export function ExerciseCard({
     const { t } = text;
     const isPending = useIsPagePending();
     const api = useTRPC();
-    const refreshTraining = useTrainingRefresh();
+    const { refreshSets } = useTrainingRefresh();
     const [arePlatesOpen, setArePlatesOpen] = useState(false);
     const [isFolded, setIsFolded] = useState(false);
     const settled = {
         onError: (error: { readonly message: string }) =>
             toast.error(error.message),
-        onSuccess: refreshTraining,
+        onSuccess: refreshSets,
         scope: WORKOUT_LOG_SCOPE,
     };
     const addSet = useMutation(api.lifting.set.create.mutationOptions(settled));

@@ -1,22 +1,23 @@
-import { useQueryClient } from '@tanstack/react-query';
-
 import { useTRPC } from '~/trpc/react';
+import { useInvalidate } from '~/trpc/useInvalidate';
 
-export function useTrainingRefresh(): () => Promise<unknown> {
-    const { lifting } = useTRPC();
-    const queryClient = useQueryClient();
-    return () =>
-        Promise.all([
-            queryClient.invalidateQueries({
-                ...lifting.workout.getActive.pathFilter(),
-                refetchType: 'all',
-            }),
-            queryClient.invalidateQueries({
-                ...lifting.workout.get.pathFilter(),
-                refetchType: 'none',
-            }),
-            queryClient.invalidateQueries(lifting.workout.list.pathFilter()),
-            queryClient.invalidateQueries(lifting.analytics.pathFilter()),
-            queryClient.invalidateQueries(lifting.goal.progress.pathFilter()),
-        ]);
+export function useTrainingRefresh() {
+    const { analytics, goal, routine, workout } = useTRPC().lifting;
+    const invalidate = useInvalidate();
+    const refreshSets = () =>
+        invalidate(
+            { ...workout.getActive.pathFilter(), refetchType: 'all' },
+            { ...workout.get.pathFilter(), refetchType: 'none' },
+            workout.list.pathFilter(),
+            analytics.pathFilter(),
+            goal.progress.pathFilter(),
+        );
+    return {
+        refreshSets,
+        refreshWorkouts: () =>
+            Promise.all([
+                refreshSets(),
+                invalidate(routine.list.pathFilter()),
+            ]),
+    };
 }

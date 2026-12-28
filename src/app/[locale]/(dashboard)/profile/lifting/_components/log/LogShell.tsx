@@ -189,12 +189,12 @@ function FinishButton({
     const api = useTRPC();
     const router = useRouter();
     const queryClient = useQueryClient();
-    const refreshTraining = useTrainingRefresh();
+    const { refreshSets, refreshWorkouts } = useTrainingRefresh();
     const [isAsking, setIsAsking] = useState(false);
     const finish = useMutation(
         api.lifting.workout.end.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: refreshTraining,
+            onSuccess: refreshSets,
             scope: WORKOUT_LOG_SCOPE,
         }),
     );
@@ -208,12 +208,7 @@ function FinishButton({
             },
             onSuccess: () => {
                 toast.success(t('shared.workoutDeleted'));
-                return Promise.all([
-                    refreshTraining(),
-                    queryClient.invalidateQueries(
-                        api.lifting.routine.list.pathFilter(),
-                    ),
-                ]);
+                return refreshWorkouts();
             },
             scope: WORKOUT_LOG_SCOPE,
         }),

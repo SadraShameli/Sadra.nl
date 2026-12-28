@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
@@ -37,6 +37,7 @@ import { useOnLeave } from '~/components/useOnLeave';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
+import { useInvalidate } from '~/trpc/useInvalidate';
 import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import type { EditedExercise } from './ExerciseDialog';
@@ -56,7 +57,7 @@ export function ExercisesBrowser() {
     const { format, t } = useText('lifting');
     const waitText = useTranslations('common.status');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const invalidate = useInvalidate();
     const [editing, setEditing] = useState<EditedExercise | null>(null);
     useOnLeave(() => setEditing(null));
     const ExerciseDialog = useLateWindow(
@@ -90,14 +91,10 @@ export function ExercisesBrowser() {
             onError: (error) => toast.error(error.message),
             onSuccess: () => {
                 toast.success(t('exercises.deleted'));
-                return Promise.all([
-                    queryClient.invalidateQueries(
-                        api.lifting.exercise.list.pathFilter(),
-                    ),
-                    queryClient.invalidateQueries(
-                        api.lifting.goal.list.pathFilter(),
-                    ),
-                ]);
+                return invalidate(
+                    api.lifting.exercise.list.pathFilter(),
+                    api.lifting.goal.list.pathFilter(),
+                );
             },
         }),
     );
