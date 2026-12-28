@@ -25,6 +25,7 @@ import { EmptyState, NoMatchesState } from '~/components/ui/empty-state';
 import { FilterSelect } from '~/components/ui/filter-select';
 import { useLocaleFormat } from '~/lib/i18n/useText';
 import { useTRPC } from '~/trpc/react';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 const SESSION_REFRESH_MS = 60_000;
 const SKELETON_ROWS = 3;
@@ -43,7 +44,6 @@ export function SessionsList({ userId }: { readonly userId: string }) {
             {
                 gcTime: 0,
                 refetchInterval: SESSION_REFRESH_MS,
-                refetchOnMount: true,
                 refetchOnWindowFocus: 'always',
                 retry: false,
                 staleTime: 5000,
@@ -51,7 +51,9 @@ export function SessionsList({ userId }: { readonly userId: string }) {
         ),
     );
     const { data, isPending: loading, refetch } = sessions;
-    const { isPending: pending, mutate } = useMutation(
+    const revoking = usePendingInputs(api.user.sessions.revoke);
+    const isRevokingOthers = revoking.some(({ targetId }) => targetId === null);
+    const { mutate } = useMutation(
         api.user.sessions.revoke.mutationOptions({
             onError: (_, { targetId }) =>
                 toast.error(
@@ -163,11 +165,13 @@ export function SessionsList({ userId }: { readonly userId: string }) {
                                   onSelect: () => revoke(session.id),
                               },
                           ],
-                isPendingOf: () => pending,
+                isPendingOf: ({ id }) =>
+                    isRevokingOthers ||
+                    revoking.some(({ targetId }) => targetId === id),
                 labelOf: sessionLabel,
             }),
         ],
-        [format, pending, revoke, t],
+        [format, isRevokingOthers, revoke, revoking, t],
     );
 
     return (
@@ -180,7 +184,11 @@ export function SessionsList({ userId }: { readonly userId: string }) {
                         onConfirm={() => revoke(null)}
                         title={t('signOutOthersTitle')}
                     >
-                        <Button disabled={pending} size="sm" variant="outline">
+                        <Button
+                            disabled={isRevokingOthers}
+                            size="sm"
+                            variant="outline"
+                        >
                             <LogOut />
                             {t('signOutOthers')}
                         </Button>

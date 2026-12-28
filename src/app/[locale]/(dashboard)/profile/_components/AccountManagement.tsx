@@ -67,14 +67,25 @@ import { type UserRow, USERS_PAGE_SIZE, USERS_QUERY_KEY } from './userList';
 const USERS_QUERY = {
     queryFn: loadUsers,
     queryKey: USERS_QUERY_KEY,
-    refetchOnMount: 'always',
 } as const;
+
+const NOBODY: ReadonlySet<string> = new Set();
 
 const ROLE_TONE: Readonly<Record<Role, StatusBadgeTone>> = {
     admin: StatusBadgeTone.Quiet,
     root: StatusBadgeTone.Attention,
     user: StatusBadgeTone.Neutral,
 };
+
+interface AccountChange {
+    readonly done: string;
+    readonly failed: string;
+    readonly run: () => Promise<{
+        readonly error: null | Parameters<
+            ReturnType<typeof useAuthErrorText>
+        >[0];
+    }>;
+}
 
 class UserListError extends Error {
     constructor(message = 'Could not load users') {
@@ -90,65 +101,52 @@ export function AccountManagement({ callerRole }: { callerRole: Role }) {
     const users = useQuery(USERS_QUERY);
     const { refetch } = users;
     const rows = useMemo(() => users.data ?? [], [users.data]);
-    const [pending, setPending] = useState(false);
+    const [changing, setChanging] = useState(NOBODY);
+    const [isCreating, setIsCreating] = useState(false);
     const [isCreateOpen, setIsCreateOpen] = useState(false);
     useOnLeave(() => setIsCreateOpen(false));
 
-    const onSetRole = useCallback(
-        async (userId: string, role: 'admin' | 'user') => {
-            setPending(true);
+    const change = useCallback(
+        async (
+            userId: string,
+            { done, failed, run }: AccountChange,
+        ): Promise<void> => {
+            const changed = new Set([userId]);
+            setChanging((current) => current.union(changed));
             try {
-                const result = await authClient.admin.setRole({ role, userId });
-                if (result.error) {
-                    toast.error(authErrorText(result.error, t('roleFailed')));
+                const { error } = await run();
+                if (error) {
+                    toast.error(authErrorText(error, failed));
                     return;
                 }
-                toast.success(t('roleUpdated'));
+                toast.success(done);
                 await refetch();
             } finally {
-                setPending(false);
+                setChanging((current) => current.difference(changed));
             }
         },
-        [authErrorText, refetch, t],
-    );
-
-    const onDelete = useCallback(
-        async (userId: string) => {
-            setPending(true);
-            try {
-                const result = await authClient.admin.removeUser({ userId });
-                if (result.error) {
-                    toast.error(authErrorText(result.error, t('deleteFailed')));
-                    return;
-                }
-                toast.success(t('deleted'));
-                await refetch();
-            } finally {
-                setPending(false);
-            }
-        },
-        [authErrorText, refetch, t],
+        [authErrorText, refetch],
     );
 
     const onCreate = async (values: AdminUserCreateInput) => {
-        setPending(true);
+        setIsCreating(true);
         try {
-            const result = await authClient.admin.createUser({
+            const { error } = await authClient.admin.createUser({
                 email: values.email,
                 name: values.name,
                 password: values.password,
                 role: values.role,
             });
-            if (result.error) {
-                toast.error(authErrorText(result.error, t('createFailed')));
+            if (error) {
+                toast.error(authErrorText(error, t('createFailed')));
                 return;
             }
-            toast.success(t('created'));
-            setIsCreateOpen(false);
-            await refetch();
         } finally {
-            setPending(false);
+            setIsCreating(false);
         }
+        toast.success(t('created'));
+        setIsCreateOpen(false);
+        await refetch();
     };
 
     const columns = useMemo<DataTableColumn<UserRow>[]>(
@@ -231,7 +229,15 @@ export function AccountManagement({ callerRole }: { callerRole: Role }) {
                                           role: t(`roles.${nextRole}`),
                                       }),
                                       onSelect: () =>
-                                          void onSetRole(user.id, nextRole),
+                                          void change(user.id, {
+                                              done: t('roleUpdated'),
+                                              failed: t('roleFailed'),
+                                              run: () =>
+                                                  authClient.admin.setRole({
+                                                      role: nextRole,
+                                                      userId: user.id,
+                                                  }),
+                                          }),
                                   } satisfies RowAction,
                               ]
                             : []),
@@ -239,7 +245,15 @@ export function AccountManagement({ callerRole }: { callerRole: Role }) {
                             ? [
                                   deleteRowAction({
                                       description: t('deleteDescription'),
-                                      onDelete: () => void onDelete(user.id),
+                                      onDelete: () =>
+                                          void change(user.id, {
+                                              done: t('deleted'),
+                                              failed: t('deleteFailed'),
+                                              run: () =>
+                                                  authClient.admin.removeUser({
+                                                      userId: user.id,
+                                                  }),
+                                          }),
                                       title: t('deleteTitle', {
                                           name: accountLabel(user),
                                       }),
@@ -248,11 +262,11 @@ export function AccountManagement({ callerRole }: { callerRole: Role }) {
                             : []),
                     ];
                 },
-                isPendingOf: () => pending,
+                isPendingOf: ({ id }) => changing.has(id),
                 labelOf: accountLabel,
             }),
         ],
-        [format, isRoot, onDelete, onSetRole, pending, t],
+        [change, changing, format, isRoot, t],
     );
 
     return (
@@ -303,7 +317,7 @@ export function AccountManagement({ callerRole }: { callerRole: Role }) {
                     onClose={() => setIsCreateOpen(false)}
                     onSubmit={onCreate}
                     open={isCreateOpen}
-                    pending={pending}
+                    pending={isCreating}
                 />
             )}
         </>
