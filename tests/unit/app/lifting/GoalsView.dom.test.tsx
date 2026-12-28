@@ -1,6 +1,8 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { addPendingMutation } from '~tests/stubs/pendingMutation';
 import {
     chooseRowAction,
     clickRowAction,
@@ -24,7 +26,6 @@ const harness = vi.hoisted(() => ({
         status,
         targetDate: null,
         targetValue,
-        userId: 'lifter',
     }),
     recorder: (sink: unknown[]) => () => ({
         error: null,
@@ -117,6 +118,7 @@ const { GoalsView } =
     await import('~/app/[locale]/(dashboard)/profile/lifting/_components/GoalsView');
 
 describe('GoalsView', () => {
+    let client: QueryClient;
     let container: HTMLDivElement;
     let root: Root;
 
@@ -128,9 +130,8 @@ describe('GoalsView', () => {
         container = document.createElement('div');
         document.body.append(container);
         root = createRoot(container);
-        act(() => {
-            root.render(<GoalsView />);
-        });
+        client = new QueryClient();
+        renderGoals();
     });
 
     afterEach(() => {
@@ -139,6 +140,34 @@ describe('GoalsView', () => {
         });
         document.body.replaceChildren();
         vi.unstubAllGlobals();
+    });
+
+    function renderGoals() {
+        act(() => {
+            root.render(
+                <QueryClientProvider client={client}>
+                    <GoalsView />
+                </QueryClientProvider>,
+            );
+        });
+    }
+
+    it('shows a deleted and a paused goal while the server still has to answer', () => {
+        act(() => root.unmount());
+        root = createRoot(container);
+        addPendingMutation(client, ['lifting', 'goal', 'delete'], {
+            id: 'goal-failed',
+        });
+        addPendingMutation(client, ['lifting', 'goal', 'update'], {
+            id: 'goal-active',
+            status: 'paused',
+        });
+        renderGoals();
+        const rows = [...container.querySelectorAll(':scope tbody tr')].map(
+            ({ textContent }) => textContent,
+        );
+        expect(rows.some((row) => row.includes('76 kg'))).toBe(false);
+        expect(rows.find((row) => row.includes('80 kg'))).toContain('Paused');
     });
 
     it('offers the status changes that fit each goal', () => {

@@ -47,6 +47,7 @@ import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import { setResultText, setTypeText, type SetUnits } from './setText';
 import { UnbrokenFacts } from './shared/UnbrokenFacts';
+import { useTrainingRefresh } from './useTrainingRefresh';
 
 type LoggedSet = WorkoutExercise['sets'][number];
 type WorkoutDetail = RouterOutputs['lifting']['workout']['get'];
@@ -209,10 +210,10 @@ function SaveAsRoutineButton({ workout }: { readonly workout: WorkoutDetail }) {
     const create = useMutation(
         api.lifting.routine.create.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('workout.routineSaved'));
                 setIsOpen(false);
-                await queryClient.invalidateQueries(
+                return queryClient.invalidateQueries(
                     api.lifting.routine.list.pathFilter(),
                 );
             },
@@ -277,16 +278,18 @@ function WorkoutActions({ workout }: { readonly workout: WorkoutDetail }) {
     const api = useTRPC();
     const router = useRouter();
     const queryClient = useQueryClient();
+    const refreshTraining = useTrainingRefresh();
     const remove = useMutation(
         api.lifting.workout.delete.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('shared.workoutDeleted'));
-                await queryClient.invalidateQueries({
-                    ...api.lifting.pathFilter(),
-                    refetchType: 'none',
-                });
-                router.push(routes.lifting.history);
+                return Promise.all([
+                    refreshTraining(),
+                    queryClient.invalidateQueries(
+                        api.lifting.routine.list.pathFilter(),
+                    ),
+                ]);
             },
         }),
     );
@@ -297,7 +300,10 @@ function WorkoutActions({ workout }: { readonly workout: WorkoutDetail }) {
                 confirmLabel={t('shared.delete')}
                 description={t('shared.deleteWorkoutDescription')}
                 isPending={remove.isPending}
-                onConfirm={() => remove.mutate({ id: workout.id })}
+                onConfirm={() => {
+                    remove.mutate({ id: workout.id });
+                    router.push(routes.lifting.history);
+                }}
                 title={t('shared.deleteWorkoutTitle', {
                     date: format.date(workout.startedAt),
                     name: workoutName({ t }, workout),

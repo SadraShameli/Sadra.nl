@@ -45,6 +45,7 @@ export const liftingSetRouter = createTRPCRouter({
                     .values({
                         distanceM: input.distanceM ?? null,
                         durationS: input.durationS ?? null,
+                        id: input.id,
                         notes: input.notes ?? null,
                         order: next + 1,
                         reps: input.reps ?? null,
@@ -73,9 +74,13 @@ export const liftingSetRouter = createTRPCRouter({
         .mutation(async ({ ctx, input }) => {
             const sync = new PrSyncService(ctx.db);
             const set = await ctx.db.query.liftingSet.findFirst({
+                columns: { id: true },
                 where: (s, { eq: equals }) => equals(s.id, input.id),
                 with: {
-                    workoutExercise: { with: { workout: true } },
+                    workoutExercise: {
+                        columns: { exerciseId: true },
+                        with: { workout: { columns: { userId: true } } },
+                    },
                 },
             });
             if (!set) return { ok: true };
@@ -116,9 +121,13 @@ export const liftingSetRouter = createTRPCRouter({
         .mutation(async ({ ctx, input }) => {
             const sync = new PrSyncService(ctx.db);
             const set = await ctx.db.query.liftingSet.findFirst({
+                columns: { id: true },
                 where: (s, { eq: equals }) => equals(s.id, input.id),
                 with: {
-                    workoutExercise: { with: { workout: true } },
+                    workoutExercise: {
+                        columns: { exerciseId: true },
+                        with: { workout: { columns: { userId: true } } },
+                    },
                 },
             });
             if (!set) {

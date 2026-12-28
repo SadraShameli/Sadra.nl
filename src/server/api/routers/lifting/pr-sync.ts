@@ -23,8 +23,9 @@ export class PrSyncService {
         workoutExerciseId: string,
     ): Promise<null | string> {
         const row = await this.database.query.liftingWorkoutExercise.findFirst({
+            columns: { exerciseId: true },
             where: (w, { eq: equals }) => equals(w.id, workoutExerciseId),
-            with: { workout: true },
+            with: { workout: { columns: { userId: true } } },
         });
         return row?.workout.userId === userId ? row.exerciseId : null;
     }

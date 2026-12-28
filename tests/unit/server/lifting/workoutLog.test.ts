@@ -145,7 +145,8 @@ describe('discarding an empty workout', () => {
     });
 });
 
-it('adds a set that still has to be done', async () => {
+it('adds a set that still has to be done, under the id the browser chose', async () => {
+    const id = crypto.randomUUID();
     vi.spyOn(PrSyncService.prototype, 'resolveExerciseId').mockResolvedValue(
         EXERCISE_ID,
     );
@@ -153,6 +154,7 @@ it('adds a set that still has to be done', async () => {
         writeTable(query) === 'sadranl_lifting_set' ? [{ id: WORKOUT_ID }] : [],
     );
     await caller.set.create({
+        id,
         reps: 5,
         type: 'working',
         weightKg: 100,
@@ -163,6 +165,7 @@ it('adds a set that still has to be done', async () => {
     );
     if (insert === undefined) throw new Error('no set was added');
     expect(insertedColumnValues(insert, 'completed_at')).toEqual(['default']);
+    expect(insert.params).toContain(id);
 });
 
 it('gives no record to a set that is not done', async () => {

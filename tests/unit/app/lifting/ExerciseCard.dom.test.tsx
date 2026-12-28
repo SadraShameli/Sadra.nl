@@ -17,9 +17,12 @@ const harness = vi.hoisted(() => ({
         },
         mutateAsync: (input: unknown) => {
             sink.push(input);
-            return Promise.resolve({ ok: true });
+            return harness.refusal === null
+                ? Promise.resolve({ ok: true })
+                : Promise.reject(harness.refusal);
         },
     }),
+    refusal: null as Error | null,
     removed: [] as unknown[],
     updated: [] as unknown[],
 }));
@@ -98,6 +101,7 @@ describe('ExerciseCard', () => {
     beforeEach(() => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         harness.deleted.length = 0;
+        harness.refusal = null;
         harness.removed.length = 0;
         harness.updated.length = 0;
         container = document.createElement('div');
@@ -114,7 +118,7 @@ describe('ExerciseCard', () => {
     });
 
     function renderCard(
-        onRequestRest: (seconds: number) => void,
+        onRequestRest: (seconds: number) => () => void,
         completedAt: Date | null = null,
         unitWeight: UnitWeight = 'kg',
     ) {
@@ -139,8 +143,8 @@ describe('ExerciseCard', () => {
     }
 
     it('shows and stores the same weight after a change from kg to lb', async () => {
-        renderCard(vi.fn());
-        renderCard(vi.fn(), null, 'lb');
+        renderCard(vi.fn(() => vi.fn()));
+        renderCard(vi.fn(() => vi.fn()), null, 'lb');
         const [weight] = container.querySelectorAll('input');
         expect(weight?.value).toBe('220.46');
         await act(async () => {
@@ -153,7 +157,7 @@ describe('ExerciseCard', () => {
     });
 
     it('persists completion when a pending copied set is completed', async () => {
-        const onRequestRest = vi.fn();
+        const onRequestRest = vi.fn(() => vi.fn());
         renderCard(onRequestRest);
         const complete = container.querySelector('[aria-label="Complete set"]');
         if (!(complete instanceof HTMLElement)) {
@@ -175,8 +179,19 @@ describe('ExerciseCard', () => {
         expect(onRequestRest).toHaveBeenCalledWith(120);
     });
 
+    it('stops the rest again when the set is refused', async () => {
+        const stopRest = vi.fn();
+        harness.refusal = new Error('Refused.');
+        renderCard(() => stopRest);
+        await act(async () => {
+            container.querySelector('form')?.requestSubmit();
+            await Promise.resolve();
+        });
+        await vi.waitFor(() => expect(stopRest).toHaveBeenCalledOnce());
+    });
+
     it('draws the plates for the next open set', () => {
-        renderCard(vi.fn());
+        renderCard(vi.fn(() => vi.fn()));
         act(() => {
             container
                 .querySelector<HTMLElement>(
@@ -190,14 +205,14 @@ describe('ExerciseCard', () => {
     });
 
     it('says how many sets are done and what the last one was', () => {
-        renderCard(vi.fn(), new Date('2026-10-18T09:00:00Z'));
+        renderCard(vi.fn(() => vi.fn()), new Date('2026-10-18T09:00:00Z'));
         expect(container.textContent).toContain(
             '1 of 1 set done · Last set: 100 kg × 5',
         );
     });
 
     it('starts no rest when a finished set is only corrected', async () => {
-        const onRequestRest = vi.fn();
+        const onRequestRest = vi.fn(() => vi.fn());
         renderCard(onRequestRest, new Date('2026-10-18T09:00:00Z'));
         await act(async () => {
             container.querySelector('form')?.requestSubmit();
@@ -210,7 +225,7 @@ describe('ExerciseCard', () => {
     });
 
     it('deletes a set from its row menu only after the delete is confirmed', () => {
-        renderCard(vi.fn());
+        renderCard(vi.fn(() => vi.fn()));
         chooseRowAction('Set 1, Warm-up', 'Delete');
         expect(harness.deleted).toEqual([]);
         expect(document.body.textContent).toContain(
@@ -221,7 +236,7 @@ describe('ExerciseCard', () => {
     });
 
     it('removes the exercise from its menu only after the removal is confirmed', () => {
-        renderCard(vi.fn());
+        renderCard(vi.fn(() => vi.fn()));
         chooseRowAction('Back squat', 'Remove exercise');
         expect(harness.removed).toEqual([]);
         confirmRowAction('Remove');

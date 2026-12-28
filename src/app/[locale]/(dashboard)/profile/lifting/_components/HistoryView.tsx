@@ -1,6 +1,11 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+    useMutation,
+    useMutationState,
+    useQuery,
+    useQueryClient,
+} from '@tanstack/react-query';
 import { endOfDay, startOfDay } from 'date-fns';
 import { useMemo, useState } from 'react';
 import type { DateRange } from 'react-day-picker';
@@ -39,10 +44,12 @@ import { calendarWeekStart } from '~/lib/lifting/localWeek';
 import { WorkoutDuration } from '~/lib/lifting/workout-duration';
 import { workoutName } from '~/lib/lifting/workout-name';
 import { routes } from '~/lib/site/routes';
-import { type RouterOutputs, useTRPC } from '~/trpc/react';
+import { type RouterInputs, type RouterOutputs, useTRPC } from '~/trpc/react';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import { HISTORY_LIMIT } from './initialQueries';
 import { StartWorkoutButton } from './StartWorkoutButton';
+import { useTrainingRefresh } from './useTrainingRefresh';
 
 const COLUMN_WIDTHS_CLASS =
     'md:min-w-200 md:table-fixed md:[&_th:nth-child(1)]:w-[23%] md:[&_th:nth-child(2)]:w-[19%] md:[&_th:nth-child(3)]:w-[14%] md:[&_th:nth-child(4)]:w-[9%] md:[&_th:nth-child(5)]:w-[17%] md:[&_th:nth-child(6)]:w-[11%] md:[&_th:nth-child(7)]:w-[7%]';
@@ -59,6 +66,7 @@ export function HistoryView() {
     const today = useToday();
     const api = useTRPC();
     const queryClient = useQueryClient();
+    const refreshTraining = useTrainingRefresh();
     const [dateRange, setDateRange] = useState<DateRange | undefined>();
     const [editing, setEditing] = useState<null | WorkoutRow>(null);
     useOnLeave(() => setEditing(null));
@@ -80,13 +88,32 @@ export function HistoryView() {
     const remove = useMutation(
         api.lifting.workout.delete.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('shared.workoutDeleted'));
-                await queryClient.invalidateQueries(api.lifting.pathFilter());
+                return Promise.all([
+                    refreshTraining(),
+                    queryClient.invalidateQueries(
+                        api.lifting.routine.list.pathFilter(),
+                    ),
+                ]);
             },
         }),
     );
-    const rows = useMemo(() => workouts.data ?? [], [workouts.data]);
+    const ended = useEndingWorkouts();
+    const removed = usePendingInputs(api.lifting.workout.delete);
+    const rows = useMemo(
+        () =>
+            (workouts.data ?? [])
+                .filter((workout) => !removed.some(({ id }) => id === workout.id))
+                .map((workout) => ({
+                    ...workout,
+                    endedAt:
+                        workout.endedAt ??
+                        ended.find(({ id }) => id === workout.id)?.endedAt ??
+                        null,
+                })),
+        [ended, removed, workouts.data],
+    );
 
     const columns = useMemo<DataTableColumn<WorkoutRow>[]>(
         () => [
@@ -182,8 +209,6 @@ export function HistoryView() {
                         }),
                     }),
                 ],
-                isPendingOf: ({ id }) =>
-                    remove.isPending && remove.variables.id === id,
                 labelOf: (workout) => workoutName({ t }, workout),
             }),
         ],
@@ -275,4 +300,19 @@ export function HistoryView() {
             )}
         </Card>
     );
+}
+
+function useEndingWorkouts() {
+    const api = useTRPC();
+    return useMutationState({
+        filters: {
+            mutationKey: api.lifting.workout.end.mutationKey(),
+            status: 'pending',
+        },
+        select: ({ state }) => {
+            const { endedAt, id } =
+                state.variables as RouterInputs['lifting']['workout']['end'];
+            return { endedAt: endedAt ?? new Date(state.submittedAt), id };
+        },
+    });
 }
