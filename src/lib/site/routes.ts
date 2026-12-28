@@ -2,6 +2,8 @@ import type { AppRoute } from '~/lib/i18n/AppRoute';
 
 const SAME_ORIGIN_PATH = /^\/(?![/\\])[^\\\p{Cc}]*$/u;
 
+const PROBE_ORIGIN = 'https://origin.invalid';
+
 const EMPTY_QUERY_VALUES: ReadonlySet<unknown> = new Set(['', null, undefined]);
 
 export const SAME_ORIGIN_MESSAGE = 'Must be a same-origin path';
@@ -157,7 +159,10 @@ export const disallowedCrawlPaths: readonly string[] = [
 export type PathWithQuery<P extends string> = `${P}?${string}` | P;
 
 export function isSameOriginRoute(value: unknown): value is AppRoute {
-    return typeof value === 'string' && SAME_ORIGIN_PATH.test(value);
+    if (typeof value !== 'string' || !SAME_ORIGIN_PATH.test(value))
+        return false;
+    const { origin, pathname } = new URL(value, PROBE_ORIGIN);
+    return origin === PROBE_ORIGIN && !pathname.startsWith('//');
 }
 
 export function parseSameOriginRoute(path: string): AppRoute {
