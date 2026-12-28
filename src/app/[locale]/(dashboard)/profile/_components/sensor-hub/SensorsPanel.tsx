@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { Pencil, Plus, Radio, Ruler } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useId, useMemo, useState } from 'react';
@@ -71,6 +71,8 @@ import {
 import { useSensorText } from '~/lib/sensors/useSensorText';
 import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
+import { useInvalidate } from '~/trpc/useInvalidate';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import { NewItemAction } from './NewItemAction';
 import { SensorHubScopeFilters, useSensorHubScope } from './SensorHubScope';
@@ -87,30 +89,33 @@ export function SensorsPanel() {
     const format = useLocaleFormat();
     const sensorText = useSensorText();
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const invalidate = useInvalidate();
     const sensors = useQuery(api.sensor.listAdmin.queryOptions());
     const units = useQuery(api.sensorUnit.list.queryOptions());
     const locations = useQuery(api.location.listAdmin.queryOptions());
     const devices = useQuery(api.device.listAdmin.queryOptions());
     const mappings = useQuery(api.sensor.listDeviceMappings.queryOptions());
+    const [newOpen, setNewOpen] = useState(false);
+    const [editing, setEditing] = useState<null | SensorRow>(null);
     const create = useMutation(
         api.sensor.create.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('created'));
-                await queryClient.invalidateQueries(
-                    api.sensor.listAdmin.pathFilter(),
-                );
+                setNewOpen(false);
+                return invalidate(api.sensor.pathFilter());
             },
         }),
     );
     const update = useMutation(
         api.sensor.update.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('updated'));
-                await queryClient.invalidateQueries(
-                    api.sensor.listAdmin.pathFilter(),
+                setEditing(null);
+                return invalidate(
+                    api.sensor.pathFilter(),
+                    api.reading.getReadingsInput.pathFilter(),
                 );
             },
         }),
@@ -118,17 +123,17 @@ export function SensorsPanel() {
     const del = useMutation(
         api.sensor.delete.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('deleted'));
-                await queryClient.invalidateQueries(
-                    api.sensor.listAdmin.pathFilter(),
+                return invalidate(
+                    api.device.getDevice.pathFilter(),
+                    api.sensor.pathFilter(),
                 );
             },
         }),
     );
 
-    const [newOpen, setNewOpen] = useState(false);
-    const [editing, setEditing] = useState<null | SensorRow>(null);
+    const removed = usePendingInputs(api.sensor.delete);
     const [unitsOpen, setUnitsOpen] = useState(false);
     useOnLeave(() => {
         setNewOpen(false);
@@ -160,7 +165,9 @@ export function SensorsPanel() {
     }, [deviceRows, mappings.data]);
 
     const rows = useMemo(() => {
-        const all = sensors.data ?? [];
+        const all = (sensors.data ?? []).filter(
+            (sensor) => !removed.some(({ id }) => id === sensor.id),
+        );
         if (deviceId === undefined && locationId === undefined) return all;
         const inScope = new Set(
             sensorLinks
@@ -174,7 +181,7 @@ export function SensorsPanel() {
                 .map((link) => link.sensorId),
         );
         return all.filter((sensor) => inScope.has(sensor.id));
-    }, [deviceId, locationId, sensorLinks, sensors.data]);
+    }, [deviceId, locationId, removed, sensorLinks, sensors.data]);
 
     const columns = useMemo<DataTableColumn<SensorRow>[]>(
         () => [
@@ -224,8 +231,6 @@ export function SensorsPanel() {
                         }),
                     }),
                 ],
-                isPendingOf: (sensor) =>
-                    del.isPending && del.variables.id === sensor.id,
                 labelOf: (sensor) => sensorText.nameOf(sensor.name),
             }),
         ],
@@ -296,9 +301,7 @@ export function SensorsPanel() {
                         initial={null}
                         onClose={() => setNewOpen(false)}
                         onSubmit={(v) =>
-                            create.mutate(v, {
-                                onSuccess: () => setNewOpen(false),
-                            })
+                            create.mutate(v)
                         }
                         pending={create.isPending}
                         units={unitOptions}
@@ -327,10 +330,7 @@ export function SensorsPanel() {
                         initial={editing}
                         onClose={() => setEditing(null)}
                         onSubmit={(v) =>
-                            update.mutate(
-                                { ...v, id: editing.id },
-                                { onSuccess: () => setEditing(null) },
-                            )
+                            update.mutate({ ...v, id: editing.id })
                         }
                         pending={update.isPending}
                         units={unitOptions}
@@ -473,37 +473,46 @@ function UnitsManagerDialog({
     const sensorText = useSensorText();
     const api = useTRPC();
     const formId = useId();
-    const queryClient = useQueryClient();
-    const invalidate = async () => {
-        await Promise.all([
-            queryClient.invalidateQueries(api.sensorUnit.list.pathFilter()),
-            queryClient.invalidateQueries(api.sensor.listAdmin.pathFilter()),
-        ]);
-    };
+    const invalidate = useInvalidate();
+    const [renaming, setRenaming] = useState<null | UnitRow>(null);
+    const unitCreateForm = useForm<SensorUnitCreateInput>({
+        defaultValues: { value: '' },
+        resolver: zodResolver(sensorUnitCreateSchema),
+    });
+    const removed = usePendingInputs(api.sensorUnit.delete);
+    const shownUnits = units.filter(
+        (unit) => !removed.some(({ id }) => id === unit.id),
+    );
     const create = useMutation(
         api.sensorUnit.create.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('added'));
-                await invalidate();
+                unitCreateForm.reset({ value: '' });
+                return invalidate(api.sensorUnit.list.pathFilter());
             },
         }),
     );
     const del = useMutation(
         api.sensorUnit.delete.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('deleted'));
-                await invalidate();
+                return invalidate(api.sensorUnit.list.pathFilter());
             },
         }),
     );
     const rename = useMutation(
         api.sensorUnit.update.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('renamed'));
-                await invalidate();
+                setRenaming(null);
+                return invalidate(
+                    api.sensorUnit.list.pathFilter(),
+                    api.sensor.pathFilter(),
+                    api.reading.getReadingsInput.pathFilter(),
+                );
             },
         }),
     );
@@ -513,18 +522,11 @@ function UnitsManagerDialog({
             ? { description: t('deleteDescription') }
             : { description: t('deleteBlocked', { count }), isBlocked: true };
     };
-    const [renaming, setRenaming] = useState<null | UnitRow>(null);
-    const unitCreateForm = useForm<SensorUnitCreateInput>({
-        defaultValues: { value: '' },
-        resolver: zodResolver(sensorUnitCreateSchema),
-    });
     const { isDirty: isUnitTyped } = useFormState({
         control: unitCreateForm.control,
     });
     const onAdd = unitCreateForm.handleSubmit((values) => {
-        create.mutate(values, {
-            onSuccess: () => unitCreateForm.reset({ value: '' }),
-        });
+        create.mutate(values);
     });
 
     return (
@@ -568,7 +570,7 @@ function UnitsManagerDialog({
 
             <div className="divide-y divide-line border-t border-line">
                 <LoadNotice noun={t('noun')} query={unitsQuery} />
-                {unitsQuery.data !== undefined && units.length === 0 && (
+                {unitsQuery.data !== undefined && shownUnits.length === 0 && (
                     <EmptyState
                         description={t('emptyDescription')}
                         icon={Ruler}
@@ -576,7 +578,7 @@ function UnitsManagerDialog({
                         title={t('emptyTitle')}
                     />
                 )}
-                {units.map((u) => (
+                {shownUnits.map((u) => (
                     <div
                         className="flex min-h-11 items-center justify-between gap-2"
                         key={u.id}
@@ -600,9 +602,6 @@ function UnitsManagerDialog({
                                     }),
                                 }),
                             ]}
-                            isPending={
-                                del.isPending && del.variables.id === u.id
-                            }
                             label={sensorText.unitOf(u.value)}
                         />
                     </div>
@@ -617,9 +616,7 @@ function UnitsManagerDialog({
                     <RenameUnitDialog
                         onClose={() => setRenaming(null)}
                         onSubmit={(values) =>
-                            rename.mutate(values, {
-                                onSuccess: () => setRenaming(null),
-                            })
+                            rename.mutate(values)
                         }
                         pending={rename.isPending}
                         unit={renaming}

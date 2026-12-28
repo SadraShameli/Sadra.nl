@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { Activity, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
@@ -50,15 +50,16 @@ import { useSensorText } from '~/lib/sensors/useSensorText';
 import { cn } from '~/lib/utilities';
 import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
+import { useInvalidate } from '~/trpc/useInvalidate';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
+import { READING_LIMIT } from './hubLimits';
 import { NewItemAction } from './NewItemAction';
 import { SensorHubScopeFilters, useSensorHubScope } from './SensorHubScope';
 import { useDeviceNames } from './useHubNames';
 
 type SensorMapping = { device_id: number; sensor_id: number };
 type SensorOption = { id: number; name: string; unit: null | string };
-
-const READING_LIMIT = 500;
 
 export function ReadingsPanel() {
     type ReadingRow = {
@@ -71,7 +72,7 @@ export function ReadingsPanel() {
     const { format, t } = useText('sensorHub');
     const sensorText = useSensorText();
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const invalidate = useInvalidate();
     const locations = useQuery(api.location.listAdmin.queryOptions());
     const devices = useQuery(api.device.listAdmin.queryOptions());
     const sensors = useQuery(api.sensor.listAdmin.queryOptions());
@@ -89,46 +90,55 @@ export function ReadingsPanel() {
         }),
     );
 
+    const [newOpen, setNewOpen] = useState(false);
+    const refreshReadings = () =>
+        invalidate(
+            api.reading.pathFilter(),
+            api.device.listAdmin.pathFilter(),
+            api.location.listAdmin.pathFilter(),
+            api.sensor.listAdmin.pathFilter(),
+        );
+    const removed = usePendingInputs(api.reading.delete);
+    const removedTogether = usePendingInputs(api.reading.deleteBulk);
     const del = useMutation(
         api.reading.delete.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('readings.deleted'));
-                await queryClient.invalidateQueries(
-                    api.reading.listAdmin.pathFilter(),
-                );
+                return refreshReadings();
             },
         }),
     );
     const delBulk = useMutation(
         api.reading.deleteBulk.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async (r) => {
+            onSuccess: (r) => {
                 toast.success(t('readings.deletedMany', { count: r.deleted }));
-                setSelected([]);
-                await queryClient.invalidateQueries(
-                    api.reading.listAdmin.pathFilter(),
-                );
+                return refreshReadings();
             },
         }),
     );
     const readingCreateMutation = useMutation(
         api.reading.createAdmin.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('readings.created'));
-                await queryClient.invalidateQueries(
-                    api.reading.listAdmin.pathFilter(),
-                );
+                setNewOpen(false);
+                return refreshReadings();
             },
         }),
     );
     const deleteSelected = () =>
         delBulk.mutate({ ids: selected.map(({ id }) => id) });
-    const [newOpen, setNewOpen] = useState(false);
     useOnLeave(() => setNewOpen(false));
 
-    const rows = readings.data ?? [];
+    const rows = useMemo(() => {
+        const gone = new Set([
+            ...removed.map(({ id }) => id),
+            ...removedTogether.flatMap(({ ids }) => ids),
+        ]);
+        return (readings.data ?? []).filter(({ id }) => !gone.has(id));
+    }, [readings.data, removed, removedTogether]);
     const sensorMap = useMemo(
         () => new Map(sensors.data?.map((s) => [s.id, s])),
         [sensors.data],
@@ -242,8 +252,6 @@ export function ReadingsPanel() {
                         }),
                     }),
                 ],
-                isPendingOf: (reading) =>
-                    del.isPending && del.variables.id === reading.id,
                 labelOf: describeReading,
             }),
         ];
@@ -331,11 +339,7 @@ export function ReadingsPanel() {
                     mappings={mappings.data}
                     mappingsQuery={mappings}
                     onClose={() => setNewOpen(false)}
-                    onSubmit={(v) =>
-                        readingCreateMutation.mutate(v, {
-                            onSuccess: () => setNewOpen(false),
-                        })
-                    }
+                    onSubmit={(v) => readingCreateMutation.mutate(v)}
                     pending={readingCreateMutation.isPending}
                     sensors={(sensors.data ?? []).map((s) => ({
                         id: s.id,

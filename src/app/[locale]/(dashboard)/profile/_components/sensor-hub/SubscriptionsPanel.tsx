@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import {
     Activity,
     AlertTriangle,
@@ -28,6 +28,8 @@ import { Switch } from '~/components/ui/switch';
 import { useLocaleFormat } from '~/lib/i18n/useText';
 import { EVENT_TYPES, type EventType } from '~/lib/notify/types';
 import { useTRPC } from '~/trpc/react';
+import { useInvalidate } from '~/trpc/useInvalidate';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import { NoItemAction } from './NewItemAction';
 
@@ -40,42 +42,48 @@ const ICONS: Record<EventType, LucideIcon> = {
 };
 
 export function SubscriptionsPanel() {
-    type SubscriptionRow = { enabled: boolean; eventType: EventType };
+    type SubscriptionRow = {
+        enabled: boolean;
+        eventType: EventType;
+        isSaving: boolean;
+    };
     const t = useTranslations('sensorHub.subscriptions');
     const format = useLocaleFormat();
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const invalidate = useInvalidate();
     const prefs = useQuery(api.user.notification.getMyPrefs.queryOptions());
     const notificationPrefMutation = useMutation(
         api.user.notification.setPref.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async (_data, variables) => {
+            onSuccess: (_data, variables) => {
                 const event = t(`events.${variables.eventType}`);
                 toast.success(
                     t(variables.enabled ? 'subscribed' : 'unsubscribed', {
                         event,
                     }),
                 );
-                await queryClient.invalidateQueries(
+                return invalidate(
                     api.user.notification.getMyPrefs.pathFilter(),
                 );
             },
         }),
     );
 
-    const saving = notificationPrefMutation.isPending
-        ? notificationPrefMutation.variables
-        : undefined;
+    const saving = usePendingInputs(api.user.notification.setPref);
 
     const rows = useMemo<SubscriptionRow[]>(
         () =>
-            EVENT_TYPES.map((eventType) => ({
-                enabled:
-                    (saving?.eventType === eventType
-                        ? saving.enabled
-                        : prefs.data?.[eventType]) ?? false,
-                eventType,
-            })),
+            EVENT_TYPES.map((eventType) => {
+                const change = saving.find(
+                    (pending) => pending.eventType === eventType,
+                );
+                return {
+                    enabled:
+                        change?.enabled ?? prefs.data?.[eventType] ?? false,
+                    eventType,
+                    isSaving: change !== undefined,
+                };
+            }),
         [prefs.data, saving],
     );
 
@@ -108,7 +116,7 @@ export function SubscriptionsPanel() {
                         })}
                         checked={row.original.enabled}
                         className="relative before:absolute before:-inset-x-1 before:-inset-y-2.5 max-md:my-0.5"
-                        disabled={notificationPrefMutation.isPending}
+                        disabled={row.original.isSaving}
                         onCheckedChange={(enabled) =>
                             notificationPrefMutation.mutate({
                                 enabled,

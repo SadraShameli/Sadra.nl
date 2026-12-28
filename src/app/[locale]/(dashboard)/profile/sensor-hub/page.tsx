@@ -7,6 +7,10 @@ import {
 } from '~/app/[locale]/(dashboard)/_components/readPageName';
 import { ActionPlaceholder } from '~/app/[locale]/(dashboard)/profile/_components/ActionPlaceholder';
 import {
+    READING_LIMIT,
+    RECORDING_LIMIT,
+} from '~/app/[locale]/(dashboard)/profile/_components/sensor-hub/hubLimits';
+import {
     PendingSensorHub,
     SensorHubTab,
 } from '~/app/[locale]/(dashboard)/profile/_components/SensorHubTab';
@@ -58,16 +62,18 @@ export default async function SensorHubPage({
 async function OpenTabActionPlaceholder({
     searchParams,
 }: Pick<PageProps<'/[locale]/profile/sensor-hub'>, 'searchParams'>) {
-    const query = await searchParams;
+    return <TabActionPlaceholder tab={openTabOf(await searchParams)} />;
+}
+
+function openTabOf(
+    query: Awaited<
+        PageProps<'/[locale]/profile/sensor-hub'>['searchParams']
+    >,
+): SensorHubTabId {
     const requested = query[SENSOR_HUB_TAB_PARAMETER];
     return (
-        <TabActionPlaceholder
-            tab={
-                Object.values(SensorHubTabId).find(
-                    (tab) => tab === requested,
-                ) ?? DEFAULT_SENSOR_HUB_TAB
-            }
-        />
+        Object.values(SensorHubTabId).find((tab) => tab === requested) ??
+        DEFAULT_SENSOR_HUB_TAB
     );
 }
 
@@ -75,11 +81,44 @@ function PendingTabAction({ label }: { readonly label: string }) {
     return <ActionPlaceholder isOfDefaultTab label={label} />;
 }
 
+async function prefetchTab(tab: SensorHubTabId): Promise<void> {
+    switch (tab) {
+        case SensorHubTabId.Devices:
+        case SensorHubTabId.Locations:
+        case SensorHubTabId.Subscriptions: {
+            return;
+        }
+        case SensorHubTabId.Readings: {
+            await Promise.all([
+                prefetch(trpc.sensor.listDeviceMappings.queryOptions()),
+                prefetch(
+                    trpc.reading.listAdmin.queryOptions({
+                        limit: READING_LIMIT,
+                    }),
+                ),
+            ]);
+            return;
+        }
+        case SensorHubTabId.Recordings: {
+            await prefetch(
+                trpc.recording.listAdmin.queryOptions({
+                    limit: RECORDING_LIMIT,
+                }),
+            );
+            return;
+        }
+        case SensorHubTabId.Sensors: {
+            await prefetch(trpc.sensor.listDeviceMappings.queryOptions());
+        }
+    }
+}
+
 async function SensorHubContent({
     searchParams,
 }: Pick<PageProps<'/[locale]/profile/sensor-hub'>, 'searchParams'>) {
+    const query = await searchParams;
     await requireAdminUser(
-        loginRedirectForPage(routes.profile.sensorHub, await searchParams),
+        loginRedirectForPage(routes.profile.sensorHub, query),
     );
     await Promise.all([
         prefetch(trpc.device.listAdmin.queryOptions()),
@@ -87,6 +126,7 @@ async function SensorHubContent({
         prefetch(trpc.sensor.listAdmin.queryOptions()),
         prefetch(trpc.sensorUnit.list.queryOptions()),
         prefetch(trpc.user.notification.getMyPrefs.queryOptions()),
+        prefetchTab(openTabOf(query)),
     ]);
     return (
         <HydrateClient>
