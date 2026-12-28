@@ -10,7 +10,7 @@ import {
     tradingPlanConfigSchema,
 } from '~/lib/schemas/trading';
 import {
-    type DailyPreparationRow,
+    type DailyPreparation,
     tradeAssessmentRowSchema,
 } from '~/lib/schemas/tradingRows';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
@@ -104,8 +104,8 @@ export function readStoredPlan(
 }
 
 export function readStoredPreparation(
-    row: Unparsed<DailyPreparationRow, 'checks'>,
-): DailyPreparationRow {
+    row: Unparsed<DailyPreparation, 'checks'>,
+): DailyPreparation {
     const parsed = prepChecksSchema.safeParse(row.checks);
     return parsed.success
         ? { ...row, checks: parsed.data }

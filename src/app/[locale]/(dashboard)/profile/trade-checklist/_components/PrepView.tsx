@@ -1,7 +1,7 @@
 'use client';
 
 import { CalendarOff, Undo2 } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useOptimistic, useRef, useState } from 'react';
 
 import { useFreshPlanDay } from '~/app/[locale]/(dashboard)/profile/_components/overview/useFreshPlanDay';
 import { useAskBeforeLosingChanges } from '~/components/NavigationBlocker';
@@ -12,9 +12,9 @@ import { Button } from '~/components/ui/button';
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { useNow } from '~/components/useNow';
 import { useText } from '~/lib/i18n/useText';
-import type { DailyPreparationRow } from '~/lib/schemas/tradingRows';
+import type { DailyPreparation } from '~/lib/schemas/tradingRows';
 import { DEFAULT_WINDOWS } from '~/lib/trading/defaults';
-import type { PrepChecks, TimeWindow } from '~/lib/trading/types';
+import type { TimeWindow } from '~/lib/trading/types';
 
 import { PastPrep } from './prep/PastPrep';
 import { PrepChecklist } from './prep/PrepChecklist';
@@ -22,22 +22,17 @@ import { PrepHistoryStrip } from './prep/PrepHistoryStrip';
 import { scrollToStart } from './scrollToStart';
 import { TradingHoursNow } from './TradingHoursNow';
 
+interface PrepChange {
+    readonly date: string;
+    readonly row: DailyPreparation | null;
+}
+
 interface PrepViewProperties {
     readonly activePlanId: null | string;
-    readonly history: readonly DailyPreparationRow[];
+    readonly history: readonly DailyPreparation[];
     readonly today: string;
     readonly windows: readonly TimeWindow[];
 }
-
-const EMPTY_CHECKS: PrepChecks = {
-    accountRiskReset: false,
-    economicEventsChecked: false,
-    htfBiasConfirmed: false,
-    journalReviewed: false,
-    keyLevelsMarked: false,
-    mentalCheckIn: false,
-    setupPlanWritten: false,
-};
 
 export function PendingPrep() {
     return (
@@ -69,6 +64,13 @@ export function PrepView({
     const titleReference = useRef<HTMLHeadingElement>(null);
     const panel = useRef<HTMLDivElement>(null);
     const askBeforeLosing = useAskBeforeLosingChanges();
+    const [shownHistory, showChange] = useOptimistic(
+        history,
+        (rows, { date, row }: PrepChange) => [
+            ...rows.filter((shown) => shown.date !== date),
+            ...(row === null ? [] : [row]),
+        ],
+    );
     const row = history.find(({ date }) => date === selectedDate) ?? null;
     const isToday = selectedDate === today;
     const isDayOver = pastDate === null && day !== today;
@@ -144,13 +146,14 @@ export function PrepView({
                 {(isToday || isDayOver) && (
                     <PrepChecklist
                         date={selectedDate}
-                        initialChecks={row?.checks ?? EMPTY_CHECKS}
-                        initialNotes={row?.notes ?? ''}
                         isDayOver={isDayOver}
-                        isSaved={row !== null}
                         key={`${selectedDate}-${row === null ? 'new' : 'saved'}`}
+                        onChange={(changed) =>
+                            showChange({ date: selectedDate, row: changed })
+                        }
                         onUnsavedChange={setIsUnsaved}
                         planId={activePlanId}
+                        saved={row}
                     />
                 )}
                 {!isToday && !isDayOver && row !== null && (
@@ -167,13 +170,13 @@ export function PrepView({
                 )}
             </ToolPanel>
 
-            {(isPending || history.length > 0) && (
+            {(isPending || shownHistory.length > 0) && (
                 <ToolPanel
                     description={t('prep.historyHint')}
                     title={t('prep.last30Days')}
                 >
                     <PrepHistoryStrip
-                        history={history}
+                        history={shownHistory}
                         onSelect={select}
                         selectedDate={selectedDate}
                         today={today}

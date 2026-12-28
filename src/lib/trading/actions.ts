@@ -37,7 +37,7 @@ import {
     storedPlanConfig,
     storedPlanName,
 } from '~/lib/trading/planText';
-import { PREP_CHECK_KEYS } from '~/lib/trading/types';
+import { prepScore } from '~/lib/trading/prepScore';
 import { storedAssessmentResult } from '~/lib/trading/writeStoredAssessment';
 import {
     dailyPreparations,
@@ -339,8 +339,7 @@ export async function savePrep(
         throw new Error('Only the preparation of today can be saved');
     const userId = await readUserId(owner);
     if (userId === null) return ActionRefusal.LoginEnded;
-    const completed = PREP_CHECK_KEYS.filter((k) => data.checks[k]).length;
-    const score = (completed / PREP_CHECK_KEYS.length) * 100;
+    const score = prepScore(data.checks);
     await db
         .insert(dailyPreparations)
         .values({

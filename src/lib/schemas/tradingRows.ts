@@ -45,6 +45,11 @@ export const dailyPreparationRowSchema = createSelectSchema(dailyPreparations, {
     checks: prepChecksSchema,
 });
 
+export type DailyPreparation = Pick<
+    DailyPreparationRow,
+    'checks' | 'date' | 'hasUnreadableChecks' | 'notes' | 'score'
+>;
+
 export type DailyPreparationRow = z.infer<typeof dailyPreparationRowSchema> & {
     readonly hasUnreadableChecks?: true;
 };

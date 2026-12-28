@@ -3,10 +3,10 @@
 import { Check, Minus } from 'lucide-react';
 
 import { useText } from '~/lib/i18n/useText';
-import type { DailyPreparationRow } from '~/lib/schemas/tradingRows';
+import type { DailyPreparation } from '~/lib/schemas/tradingRows';
 import { PREP_CHECK_KEYS } from '~/lib/trading/types';
 
-export function PastPrep({ row }: { readonly row: DailyPreparationRow }) {
+export function PastPrep({ row }: { readonly row: DailyPreparation }) {
     const { t } = useText('tradeChecklist');
     const done = new Set(PREP_CHECK_KEYS.filter((key) => row.checks[key]));
     return (
