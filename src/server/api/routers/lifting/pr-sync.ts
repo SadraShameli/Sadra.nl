@@ -135,14 +135,13 @@ export class PrSyncService {
             if (allIds.length > 0) {
                 await transaction
                     .update(liftingSet)
-                    .set({ isPr: false })
+                    .set({
+                        isPr:
+                            prSetIds.size === 0
+                                ? false
+                                : inArray(liftingSet.id, [...prSetIds]),
+                    })
                     .where(inArray(liftingSet.id, allIds));
-            }
-            if (prSetIds.size > 0) {
-                await transaction
-                    .update(liftingSet)
-                    .set({ isPr: true })
-                    .where(inArray(liftingSet.id, [...prSetIds]));
             }
         });
     }

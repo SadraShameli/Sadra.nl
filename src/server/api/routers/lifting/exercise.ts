@@ -142,14 +142,16 @@ export const liftingExerciseRouter = createTRPCRouter({
     list: protectedProcedure
         .input(listExercisesInputSchema)
         .query(async ({ ctx, input }) => {
-            const { aliases, rows: officialRows } =
-                await loadOfficialExercises();
-            const customRows: ExerciseRow[] = input.includeCustom
-                ? await ctx.db
-                      .select()
-                      .from(liftingExercise)
-                      .where(eq(liftingExercise.ownerId, ctx.userId))
-                : [];
+            const [{ aliases, rows: officialRows }, customRows] =
+                await Promise.all([
+                    loadOfficialExercises(),
+                    input.includeCustom
+                        ? ctx.db
+                              .select()
+                              .from(liftingExercise)
+                              .where(eq(liftingExercise.ownerId, ctx.userId))
+                        : [],
+                ]);
 
             const merged: ExerciseRow[] = [...officialRows, ...customRows];
             const term = input.search?.trim().toLowerCase();

@@ -246,15 +246,17 @@ export const liftingProgramRouter = createTRPCRouter({
         }),
 
     listMine: protectedProcedure.query(async ({ ctx }) => {
-        const owned = await ctx.db
-            .select()
-            .from(liftingProgram)
-            .where(eq(liftingProgram.ownerId, ctx.userId))
-            .orderBy(asc(liftingProgram.name));
-        const enrollments = await ctx.db
-            .select()
-            .from(liftingUserProgram)
-            .where(eq(liftingUserProgram.userId, ctx.userId));
+        const [owned, enrollments] = await Promise.all([
+            ctx.db
+                .select()
+                .from(liftingProgram)
+                .where(eq(liftingProgram.ownerId, ctx.userId))
+                .orderBy(asc(liftingProgram.name)),
+            ctx.db
+                .select()
+                .from(liftingUserProgram)
+                .where(eq(liftingUserProgram.userId, ctx.userId)),
+        ]);
         return { enrollments, owned };
     }),
 
