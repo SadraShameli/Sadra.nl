@@ -6,7 +6,6 @@ import { allInOrder } from '~/lib/allInOrder';
 import { PropAccountRepo, PropQuotaGuard } from '~/lib/prop-accounts/server';
 import { PropQuota, PropRecord } from '~/lib/schemas/propAccountOutputs';
 import {
-    accountIdSchema,
     decisionCreateSchema,
     decisionRecordActualSchema,
     ledgerListSchema,
@@ -71,13 +70,6 @@ export const propDecisionRouter = createTRPCRouter({
             new PropAccountRepo(ctx.db, ctx.userId).listDecisions(
                 input.accountId,
             ),
-        ),
-
-    listForAccount: propProcedure
-        .input(accountIdSchema)
-        .output(z.array(propSizingDecisionOutputSchema))
-        .query(({ ctx, input }) =>
-            new PropAccountRepo(ctx.db, ctx.userId).listDecisions(input.id),
         ),
 
     recordActual: mutation

@@ -1,6 +1,11 @@
 'use client';
 
-import { matchQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import {
+    matchQuery,
+    type QueryKey,
+    useMutation,
+    useQueryClient,
+} from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 import { useText } from '~/lib/i18n/useText';
@@ -90,23 +95,23 @@ export function useAccountRemoval(
                     }),
                 );
                 onDeleted?.();
-                const ofDeletedAccount = [
-                    api.propAccounts.account.get.queryFilter({ id }),
-                    api.propAccounts.decision.listForAccount.queryFilter({ id }),
-                    api.propAccounts.dpAdvice.listForAccount.queryFilter({ id }),
-                    api.propAccounts.event.listForAccount.queryFilter({ id }),
-                    api.propAccounts.snapshot.listForAccount.queryFilter({ id }),
+                const { account, dpAdvice, event, snapshot } = api.propAccounts;
+                const ofDeletedAccount: readonly QueryKey[] = [
+                    account.get.queryKey({ id }),
+                    dpAdvice.listForAccount.queryKey({ id }),
+                    event.listForAccount.queryKey({ id }),
+                    snapshot.listForAccount.queryKey({ id }),
                 ];
                 await Promise.all(
-                    ofDeletedAccount.map((filter) =>
-                        queryClient.cancelQueries(filter),
+                    ofDeletedAccount.map((queryKey) =>
+                        queryClient.cancelQueries({ queryKey }),
                     ),
                 );
                 await queryClient.invalidateQueries(
                     api.propAccounts.pathFilter({
                         predicate: (query) =>
-                            !ofDeletedAccount.some((filter) =>
-                                matchQuery(filter, query),
+                            !ofDeletedAccount.some((queryKey) =>
+                                matchQuery({ queryKey }, query),
                             ),
                     }),
                 );

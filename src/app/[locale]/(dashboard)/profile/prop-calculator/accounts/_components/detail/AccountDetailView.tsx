@@ -58,6 +58,7 @@ import {
 import { shownAccountTags } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/shownAccountTags';
 import { useArchivedAccounts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useAccountLifecycle';
 import { useAccountDetailValues } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useAccountValues';
+import { useRowsOfAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRowsOfAccount';
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { DetailList } from '~/components/DetailList';
 import { InfoNote } from '~/components/InfoNote';
@@ -194,7 +195,7 @@ const ALERTS_IN_NEXT_ACTION: Partial<
 type AccountEventRow = RouterOutputs['propAccounts']['event']['list'][number];
 
 type DecisionRow =
-    RouterOutputs['propAccounts']['decision']['listForAccount'][number];
+    RouterOutputs['propAccounts']['decision']['list'][number];
 
 type ReadyState = Extract<
     StateCardView,
@@ -252,21 +253,11 @@ export function AccountDetailView({
             accountId: id,
         }),
     );
-    const feesQuery = useQuery(
-        api.propAccounts.fee.list.queryOptions({ accountId: id }),
-    );
     const eventsQuery = useQuery(
         api.propAccounts.event.listForAccount.queryOptions({ id }),
     );
-    const violationsQuery = useQuery(
-        api.propAccounts.violation.list.queryOptions({
-            accountId: id,
-        }),
-    );
-    const decisionsQuery = useQuery(
-        api.propAccounts.decision.listForAccount.queryOptions({
-            id,
-        }),
+    const ledgerViolationsQuery = useQuery(
+        api.propAccounts.violation.list.queryOptions(LEDGER_LIST_INPUT),
     );
     const allEventsQuery = useQuery(
         api.propAccounts.event.list.queryOptions(EVENT_LIST_INPUT),
@@ -295,6 +286,18 @@ export function AccountDetailView({
     const externalFirmsQuery = useQuery(
         api.propAccounts.externalFirm.list.queryOptions(),
     );
+    const feesQuery = {
+        data: useRowsOfAccount(ledgerFeesQuery.data, id),
+        error: ledgerFeesQuery.error,
+    };
+    const violationsQuery = {
+        data: useRowsOfAccount(ledgerViolationsQuery.data, id),
+        error: ledgerViolationsQuery.error,
+    };
+    const decisionsQuery = {
+        data: useRowsOfAccount(ledgerDecisionsQuery.data, id),
+        error: ledgerDecisionsQuery.error,
+    };
     const [storedIssue, setStoredIssue] = useState<null | StoredRecordIssue>(
         null,
     );

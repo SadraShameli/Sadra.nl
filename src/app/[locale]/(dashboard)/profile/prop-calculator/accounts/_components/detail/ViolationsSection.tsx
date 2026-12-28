@@ -12,11 +12,13 @@ import {
     useTodayIsoDate,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
 import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import { LEDGER_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import { usePendingIds } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/usePendingIds';
 import {
     PropChange,
     useRefreshAfter,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
+import { useRowsOfAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRowsOfAccount';
 import { FormDialog } from '~/components/FormDialog';
 import { LoadNotice } from '~/components/LoadedContent';
 import { MissingValue } from '~/components/MissingValue';
@@ -93,7 +95,7 @@ const NEWEST_FIRST = [{ desc: true, id: ViolationsSectionColumn.Date }];
 export type ViolationDecisionOption = Pick<DecisionRow, 'decidedOn' | 'id'>;
 
 type DecisionRow =
-    RouterOutputs['propAccounts']['decision']['listForAccount'][number];
+    RouterOutputs['propAccounts']['decision']['list'][number];
 
 type ViolationRow = RouterOutputs['propAccounts']['violation']['list'][number];
 
@@ -378,11 +380,9 @@ export function ViolationsSection({
     const dialog = useRecordDialog<ViolationRow>();
     const refreshAfter = useRefreshAfter();
     const decisionsQuery = useQuery(
-        api.propAccounts.decision.listForAccount.queryOptions({
-            id: accountId,
-        }),
+        api.propAccounts.decision.list.queryOptions(LEDGER_LIST_INPUT),
     );
-    const decisions = decisionsQuery.data ?? [];
+    const decisions = useRowsOfAccount(decisionsQuery.data, accountId) ?? [];
     const decisionsById = new Map(
         decisions.map((decision) => [decision.id, decision]),
     );

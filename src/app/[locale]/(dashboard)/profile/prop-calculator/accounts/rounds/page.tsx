@@ -15,6 +15,7 @@ import { PendingPage } from '~/components/PendingPage';
 import { ScopedMessages } from '~/components/ScopedMessages';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
+import { ALL_JOURNAL_DAYS } from '~/lib/prop-accounts/edge';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { HydrateClient, prefetch, trpc } from '~/trpc/server';
@@ -65,6 +66,8 @@ async function PropAccountsRoundsContent({
         prefetch(trpc.propAccounts.round.list.queryOptions()),
         prefetch(trpc.propAccounts.externalFirm.list.queryOptions()),
         prefetch(trpc.propAccounts.rulebook.get.queryOptions()),
+        prefetch(trpc.propAccounts.bankroll.summary.queryOptions()),
+        prefetch(trpc.propAccounts.edge.summary.queryOptions(ALL_JOURNAL_DAYS)),
     ]);
     return (
         <HydrateClient>

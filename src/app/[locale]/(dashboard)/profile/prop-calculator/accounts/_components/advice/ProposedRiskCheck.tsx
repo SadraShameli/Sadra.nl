@@ -4,6 +4,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import { LEDGER_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import {
     PropChange,
     useRefreshAfter,
@@ -85,7 +86,7 @@ export function ProposedRiskCheck({
         }),
     );
     const violations = useQuery(
-        api.propAccounts.violation.list.queryOptions({ accountId }),
+        api.propAccounts.violation.list.queryOptions(LEDGER_LIST_INPUT),
     );
     const logged = usePendingInputs(api.propAccounts.violation.create);
     const logViolation = (decisionId: string) => {

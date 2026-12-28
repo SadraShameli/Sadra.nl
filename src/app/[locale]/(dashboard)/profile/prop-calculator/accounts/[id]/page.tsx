@@ -72,15 +72,11 @@ async function PropAccountDetailContent({
         prefetch(
             trpc.propAccounts.dpAdvice.listForAccount.queryOptions({ id }),
         ),
-        prefetch(
-            trpc.propAccounts.violation.list.queryOptions({ accountId: id }),
-        ),
         prefetch(trpc.propAccounts.externalFirm.list.queryOptions()),
         prefetch(
             trpc.propAccounts.snapshot.listForAccount.queryOptions({ id }),
         ),
         prefetch(trpc.propAccounts.payout.list.queryOptions({ accountId: id })),
-        prefetch(trpc.propAccounts.fee.list.queryOptions({ accountId: id })),
         prefetch(trpc.propAccounts.event.listForAccount.queryOptions({ id })),
         prefetch(trpc.propAccounts.event.list.queryOptions(EVENT_LIST_INPUT)),
         prefetch(trpc.propAccounts.payout.list.queryOptions(LEDGER_LIST_INPUT)),
@@ -98,9 +94,6 @@ async function PropAccountDetailContent({
         prefetch(trpc.propAccounts.fee.list.queryOptions(LEDGER_LIST_INPUT)),
         prefetch(trpc.propAccounts.bankroll.list.queryOptions()),
         prefetch(trpc.propAccounts.rulebook.get.queryOptions()),
-        prefetch(
-            trpc.propAccounts.decision.listForAccount.queryOptions({ id }),
-        ),
     ]);
     return (
         <HydrateClient>

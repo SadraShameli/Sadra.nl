@@ -76,7 +76,7 @@ const actualRiskSchema = actualRiskFormShape.transform((values, context) => {
 });
 
 export type DecisionRow =
-    RouterOutputs['propAccounts']['decision']['listForAccount'][number];
+    RouterOutputs['propAccounts']['decision']['list'][number];
 
 export interface DecisionSuggestion {
     readonly acceptedRiskCents: number;
