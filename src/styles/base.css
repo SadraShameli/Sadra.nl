@@ -86,6 +86,10 @@
         width: 1rem;
     }
 
+    input[type='search']:placeholder-shown::-webkit-search-cancel-button {
+        display: none;
+    }
+
     .skip-link {
         background: var(--foreground);
         border-radius: 0.375rem;
