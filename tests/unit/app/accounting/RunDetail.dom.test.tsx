@@ -6,6 +6,7 @@ import {
     chooseRowAction,
     confirmRowAction,
 } from '~tests/unit/components/rowActionsMenu';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import { RunDetail } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RunDetail';
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
@@ -174,7 +175,7 @@ describe('the run page', () => {
         vi.unstubAllGlobals();
     });
 
-    function render(run: Run) {
+    async function render(run: Run) {
         harness.page.run = run;
         act(() => {
             root.render(
@@ -183,6 +184,7 @@ describe('the run page', () => {
                 </QueryClientProvider>,
             );
         });
+        await lateWindows();
     }
 
     function button(label: string): HTMLButtonElement | undefined {
@@ -191,8 +193,8 @@ describe('the run page', () => {
         );
     }
 
-    it('asks before it continues an interrupted run', () => {
-        render(runOf({ isInterrupted: true, status: 'posting' }));
+    it('asks before it continues an interrupted run', async () => {
+        await render(runOf({ isInterrupted: true, status: 'posting' }));
         expect(container.textContent).toContain('Interrupted, check it');
 
         act(() => {
@@ -211,7 +213,7 @@ describe('the run page', () => {
         expect(harness.start).toHaveBeenCalledTimes(1);
     });
 
-    it('offers the currency filter only for a run in several currencies', () => {
+    it('offers the currency filter only for a run in several currencies', async () => {
         const run = runOf({});
         const [booking] = run.bookings;
         if (booking === undefined) throw new Error('no booking');
@@ -219,11 +221,11 @@ describe('the run page', () => {
             ...booking,
             txnId: `card-${String(index)}`,
         }));
-        render({ ...run, bookings });
+        await render({ ...run, bookings });
         expect(container.textContent).toContain('All VAT codes');
         expect(container.textContent).not.toContain('All currencies');
         const dollars = currencyCodeSchema.parse('USD');
-        render({
+        await render({
             ...run,
             bookings: [
                 ...bookings,
@@ -233,17 +235,17 @@ describe('the run page', () => {
         expect(container.textContent).toContain('All currencies');
     });
 
-    it('says only that an empty import has no bookings, and offers no posting', () => {
-        render(runOf({ bookings: [] }));
+    it('says only that an empty import has no bookings, and offers no posting', async () => {
+        await render(runOf({ bookings: [] }));
         expect(container.textContent).toContain('This import has no bookings');
         expect(button('Post to Main')).toBeUndefined();
     });
 
-    it('shows money in, money out and the result apart, never their sum', () => {
+    it('shows money in, money out and the result apart, never their sum', async () => {
         const run = runOf({});
         const [booking] = run.bookings;
         if (booking === undefined) throw new Error('no booking');
-        render({
+        await render({
             ...run,
             bookings: [
                 { ...booking, amountEur: 100.1, direction: 'IN' },
@@ -258,11 +260,11 @@ describe('the run page', () => {
         expect(container.textContent).not.toContain('140.30');
     });
 
-    it('says what is posted and what is left of a partly posted run', () => {
+    it('says what is posted and what is left of a partly posted run', async () => {
         const run = runOf({ status: 'partial' });
         const [booking] = run.bookings;
         if (booking === undefined) throw new Error('no booking');
-        render({
+        await render({
             ...run,
             bookings: ['card-1', 'card-2', 'card-3'].map((txnId) => ({
                 ...booking,
@@ -286,8 +288,8 @@ describe('the run page', () => {
         );
     });
 
-    it('offers no posting while the run is being posted', () => {
-        render(runOf({ status: 'posting' }));
+    it('offers no posting while the run is being posted', async () => {
+        await render(runOf({ status: 'posting' }));
         expect(button('Continue posting')).toBeUndefined();
         expect(button('Post to Main')).toBeUndefined();
     });
@@ -302,8 +304,8 @@ describe('the run page', () => {
         expect(harness.start).not.toHaveBeenCalled();
     }
 
-    it('asks before it posts a planned run, and sends nothing when that is cancelled', () => {
-        render(runOf({}));
+    it('asks before it posts a planned run, and sends nothing when that is cancelled', async () => {
+        await render(runOf({}));
         askToPost();
         confirmRowAction('Cancel');
         expect(harness.start).not.toHaveBeenCalled();
@@ -312,11 +314,11 @@ describe('the run page', () => {
         expect(harness.start).toHaveBeenCalledTimes(1);
     });
 
-    it('says how far a run is that is being posted elsewhere', () => {
+    it('says how far a run is that is being posted elsewhere', async () => {
         const run = runOf({ status: 'posting' });
         const [booking] = run.bookings;
         if (booking === undefined) throw new Error('no booking');
-        render({
+        await render({
             ...run,
             bookings: [booking, { ...booking, txnId: 'card-2' }],
             outcomes: {
@@ -327,19 +329,19 @@ describe('the run page', () => {
         expect(container.textContent).not.toContain('left to post');
     });
 
-    it('writes the amount in the edit window with the sign of the table', () => {
-        render(runOf({}));
+    it('writes the amount in the edit window with the sign of the table', async () => {
+        await render(runOf({}));
         chooseRowAction('Topstep, 1 Oct 2026', 'Edit');
         expect(
             document.querySelector('[role="dialog"]')?.textContent,
         ).toContain('1 Oct 2026 · -€12 · Topstep');
     });
 
-    it('says the reference of a booking once', () => {
+    it('says the reference of a booking once', async () => {
         const run = runOf({});
         const [booking] = run.bookings;
         if (booking === undefined) throw new Error('no booking');
-        render({
+        await render({
             ...run,
             bookings: Array.from({ length: 10 }, (_, index) => ({
                 ...booking,
@@ -360,8 +362,8 @@ describe('the run page', () => {
 
     it.each(['failed', 'partial'] as const)(
         'can post a %s run again, for what is still open',
-        (status) => {
-            render(
+        async (status) => {
+            await render(
                 runOf({
                     outcomes: { 'card-1': { error: 'x', status: 'failed' } },
                     status,
@@ -373,25 +375,25 @@ describe('the run page', () => {
         },
     );
 
-    it('offers no posting for a posted run or a run without its connection', () => {
-        render(runOf({ status: 'posted' }));
+    it('offers no posting for a posted run or a run without its connection', async () => {
+        await render(runOf({ status: 'posted' }));
         expect(button('Post to Main')).toBeUndefined();
         expect(container.textContent).toContain('The booking is posted.');
-        render(runOf({ accountingCredentialId: null }));
+        await render(runOf({ accountingCredentialId: null }));
         expect(container.textContent).not.toContain('Post to');
     });
 
-    it('warns that bookings of an interrupted run may already be posted', () => {
-        render(runOf({ isInterrupted: true, status: 'posting' }));
+    it('warns that bookings of an interrupted run may already be posted', async () => {
+        await render(runOf({ isInterrupted: true, status: 'posting' }));
         expect(container.textContent).toContain(
             'Some bookings may already be posted.',
         );
         expect(container.textContent).toContain('Not confirmed');
     });
 
-    it('keeps the reason and the lock of a booking that may already be posted', () => {
+    it('keeps the reason and the lock of a booking that may already be posted', async () => {
         const lock = 'This booking may already be posted.';
-        render(
+        await render(
             runOf({
                 bookingLocks: { 'card-1': lock },
                 outcomes: {
@@ -420,8 +422,8 @@ describe('the run page', () => {
         ['was refused', undefined, 'Failed', 'Not confirmed'],
     ] as const)(
         'says the same in the title as in the row of a booking that %s',
-        (_name, mayBePosted, shown, hidden) => {
-            render(
+        async (_name, mayBePosted, shown, hidden) => {
+            await render(
                 runOf({
                     outcomes: {
                         'card-1': { error: 'x', mayBePosted, status: 'failed' },
@@ -436,9 +438,9 @@ describe('the run page', () => {
         },
     );
 
-    it('counts what was skipped for its currency and for a missing bank account', () => {
+    it('counts what was skipped for its currency and for a missing bank account', async () => {
         const run = runOf({});
-        render({
+        await render({
             ...run,
             summary: run.summary && {
                 ...run.summary,
@@ -451,8 +453,8 @@ describe('the run page', () => {
         ).toContain('Skipped5');
     });
 
-    it('shows why a run failed and links to the connections', () => {
-        render(
+    it('shows why a run failed and links to the connections', async () => {
+        await render(
             runOf({ errorMessage: 'The token was refused', status: 'failed' }),
         );
         const alert = container.querySelector('[role="alert"]');
@@ -462,9 +464,9 @@ describe('the run page', () => {
         );
     });
 
-    it('is titled with its date and links back to the imports', () => {
+    it('is titled with its date and links back to the imports', async () => {
         const run = runOf({});
-        render(run);
+        await render(run);
         expect(container.querySelector('h1')?.textContent).toBe(
             formatDisplayDateTime(run.createdAt),
         );

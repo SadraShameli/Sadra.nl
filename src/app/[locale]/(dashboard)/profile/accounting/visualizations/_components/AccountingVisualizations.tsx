@@ -17,7 +17,7 @@ import { TabsStrip } from '~/components/TabsStrip';
 import { ToolPanel } from '~/components/ToolPanel';
 import { EmptyState } from '~/components/ui/empty-state';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
-import { CredentialRole } from '~/lib/accounting/credentials/index';
+import { CredentialRole } from '~/lib/accounting/credentials/CredentialKind';
 import { MutationHistoryCoverage } from '~/lib/accounting/providers/provider';
 import {
     accountingChartPeriods,

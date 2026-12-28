@@ -1,17 +1,9 @@
-import { z } from 'zod';
-
 import {
     CredentialKind,
-    CredentialRegistry,
     CredentialRole,
     MetaFieldType,
-} from '~/lib/accounting/credentials/registry';
-
-const metaSchema = z
-    .object({
-        source: z.string().min(1).max(32).optional(),
-    })
-    .strict();
+} from '~/lib/accounting/credentials/CredentialKind';
+import { CredentialRegistry } from '~/lib/accounting/credentials/registry';
 
 CredentialRegistry.instance.register({
     accountingProviderId: 'eboekhouden',
@@ -27,7 +19,6 @@ CredentialRegistry.instance.register({
             type: MetaFieldType.Text,
         },
     ],
-    metaSchema,
     role: CredentialRole.Accounting,
     secret: {
         labelKey: 'eboekhoudenSecret',

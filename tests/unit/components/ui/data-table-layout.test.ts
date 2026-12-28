@@ -9,8 +9,8 @@ import {
     isLongInCards,
     isNumberColumn,
 } from '~/components/ui/data-table-layout';
+import { DataTableAlign } from '~/components/ui/data-table-align';
 import {
-    DataTableAlign,
     DataTableCardPriority,
     type DataTableColumn,
     DataTableColumnKind,

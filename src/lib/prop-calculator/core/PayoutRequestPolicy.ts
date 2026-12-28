@@ -1,4 +1,5 @@
-import { type Dollars, dollars, payoutRequestSizeSchema } from './lib/units';
+import { type Dollars, dollars } from './lib/units';
+import { payoutRequestSizeSchema } from './lib/unitSchemas';
 import type { PayoutLadder } from './PayoutTiers';
 
 export enum PayoutRequestPolicy {

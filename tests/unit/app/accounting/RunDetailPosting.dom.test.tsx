@@ -15,6 +15,7 @@ import {
     confirmButton,
     confirmRowAction,
 } from '~tests/unit/components/rowActionsMenu';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import { RunDetail } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RunDetail';
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
@@ -219,6 +220,7 @@ describe('posting from the run page', () => {
                 </AnsweringTrpc>,
             );
         });
+        await lateWindows();
         await settle();
     }
 

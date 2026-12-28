@@ -1,8 +1,6 @@
 'use client';
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Plus } from 'lucide-react';
-import { useState } from 'react';
 import { type Control, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
@@ -14,11 +12,9 @@ import {
     type FormSelectOption,
     FormTextField,
 } from '~/components/FormFields';
-import { Button } from '~/components/ui/button';
 import { Dialog } from '~/components/ui/dialog';
 import { FieldRow } from '~/components/ui/field';
 import { Textarea } from '~/components/ui/textarea';
-import { useOnLeave } from '~/components/useOnLeave';
 import { errorText } from '~/lib/i18n/ErrorText';
 import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
@@ -61,21 +57,6 @@ type ChoiceName = 'equipment' | 'force' | 'mechanic' | 'primaryMuscle';
 type ExerciseInput = Record<'instructions' | 'name' | ChoiceName, string>;
 
 type ExerciseValues = z.output<typeof exerciseFormSchema>;
-
-export function AddExerciseButton() {
-    const { t } = useText('lifting');
-    const [isOpen, setIsOpen] = useState(false);
-    useOnLeave(() => setIsOpen(false));
-    return (
-        <>
-            <Button onClick={() => setIsOpen(true)} type="button">
-                <Plus />
-                {t('exercises.add')}
-            </Button>
-            {isOpen && <ExerciseDialog onClose={() => setIsOpen(false)} />}
-        </>
-    );
-}
 
 export function ExerciseDialog({
     exercise,

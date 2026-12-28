@@ -5,7 +5,7 @@ import {
     pageMetadata,
     readPageName,
 } from '~/app/[locale]/(dashboard)/_components/readPageName';
-import { AddRoutineButton } from '~/app/[locale]/(dashboard)/profile/lifting/_components/RoutineDialog';
+import { AddRoutineButton } from '~/app/[locale]/(dashboard)/profile/lifting/_components/AddRoutineButton';
 import { RoutinesView } from '~/app/[locale]/(dashboard)/profile/lifting/_components/RoutinesView';
 import { DashboardPage } from '~/components/dashboard';
 import { PageTransition } from '~/components/PageTransition';

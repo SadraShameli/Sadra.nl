@@ -6,6 +6,7 @@ import {
     confirmRowAction,
     rowActionsTriggers,
 } from '~tests/unit/components/rowActionsMenu';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 const harness = vi.hoisted(() => ({
     created: [] as unknown[],
@@ -79,7 +80,7 @@ vi.mock('~/trpc/react', async () => {
 });
 
 const { AddExerciseButton } =
-    await import('~/app/[locale]/(dashboard)/profile/lifting/_components/ExerciseDialog');
+    await import('~/app/[locale]/(dashboard)/profile/lifting/_components/AddExerciseButton');
 const { ExercisesBrowser } =
     await import('~/app/[locale]/(dashboard)/profile/lifting/_components/ExercisesBrowser');
 
@@ -113,8 +114,9 @@ describe('the exercise library', () => {
         vi.unstubAllGlobals();
     });
 
-    it('sorts by name and offers a menu for own exercises only', () => {
+    it('sorts by name and offers a menu for own exercises only', async () => {
         act(() => root.render(<ExercisesBrowser />));
+        await lateWindows();
         const names = [
             ...container.querySelectorAll(':scope tbody a[href]'),
         ].map((link) => link.textContent);
@@ -123,9 +125,10 @@ describe('the exercise library', () => {
         expect(rowActionsTriggers('Barbell Bench Press')).toHaveLength(0);
     });
 
-    it('says once that there are no own exercises', () => {
+    it('says once that there are no own exercises', async () => {
         harness.hasOwn = false;
         act(() => root.render(<ExercisesBrowser />));
+        await lateWindows();
         act(() =>
             [...container.querySelectorAll('button')]
                 .find((button) => button.textContent.includes('Only my own'))
@@ -137,8 +140,9 @@ describe('the exercise library', () => {
         expect(container.textContent).not.toContain('No matching exercises');
     });
 
-    it('deletes an own exercise after the question', () => {
+    it('deletes an own exercise after the question', async () => {
         act(() => root.render(<ExercisesBrowser />));
+        await lateWindows();
         chooseRowAction('Garage press', 'Delete');
         expect(document.body.textContent).toContain('Delete “Garage press”?');
         confirmRowAction('Delete');
@@ -147,6 +151,7 @@ describe('the exercise library', () => {
 
     it('keeps the description and the hidden details when an exercise is saved', async () => {
         act(() => root.render(<ExercisesBrowser />));
+        await lateWindows();
         chooseRowAction('Garage press', 'Edit');
         await submitDialog();
         await vi.waitFor(() =>
@@ -168,6 +173,7 @@ describe('the exercise library', () => {
 
     it('chooses nothing for a new exercise and marks every empty field', async () => {
         act(() => root.render(<AddExerciseButton />));
+        await lateWindows();
         act(() => container.querySelector('button')?.click());
         await submitDialog();
         await vi.waitFor(() =>

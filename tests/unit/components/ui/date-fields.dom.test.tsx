@@ -4,6 +4,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { withMessages } from '~tests/stubs/withMessages';
 import { typeInto } from '~tests/unit/components/formDialog';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import { DatePicker } from '~/components/ui/date-picker';
 import { FilterDateRange } from '~/components/ui/filter-date-range';
@@ -77,10 +78,11 @@ describe('the date fields', () => {
         vi.unstubAllGlobals();
     });
 
-    function render(content: ReactNode, locale = Locale.English) {
+    async function render(content: ReactNode, locale = Locale.English) {
         act(() => {
             root.render(withMessages(locale, content));
         });
+        await lateWindows();
     }
 
     function input(): HTMLInputElement {
@@ -97,9 +99,9 @@ describe('the date fields', () => {
         });
     }
 
-    function openFilter() {
+    async function openFilter() {
         const onChange = vi.fn<(range: DateRange | undefined) => void>();
-        render(
+        await render(
             <FilterDateRange
                 label="Date"
                 onChange={onChange}
@@ -116,14 +118,14 @@ describe('the date fields', () => {
     it.each([
         [Locale.English, '24 Dec 2026'],
         [Locale.Dutch, '24 dec 2026'],
-    ])('shows the normal date in %s', (locale, text) => {
-        render(<IsoHarness onValue={vi.fn()} />, locale);
+    ])('shows the normal date in %s', async (locale, text) => {
+        await render(<IsoHarness onValue={vi.fn()} />, locale);
         expect(input().value).toBe(text);
     });
 
-    it('accepts a typed date and passes unreadable text on instead of dropping it', () => {
+    it('accepts a typed date and passes unreadable text on instead of dropping it', async () => {
         const onValue = vi.fn();
-        render(<IsoHarness onValue={onValue} />);
+        await render(<IsoHarness onValue={onValue} />);
         typeInto(input(), '3-11-2026');
         expect(onValue).toHaveBeenLastCalledWith('2026-11-03');
         expect(input().value).toBe('3-11-2026');
@@ -135,9 +137,9 @@ describe('the date fields', () => {
         expect(input().value).toBe('soon');
     });
 
-    it('goes back to the last date when a field of whole dates cannot take the text', () => {
+    it('goes back to the last date when a field of whole dates cannot take the text', async () => {
         const onValue = vi.fn();
-        render(<DateHarness onValue={onValue} />);
+        await render(<DateHarness onValue={onValue} />);
         for (const text of ['soon', '1-1-2020']) {
             typeInto(input(), text);
             expect(input().value).toBe(text);
@@ -149,9 +151,9 @@ describe('the date fields', () => {
         expect(onValue).toHaveBeenLastCalledWith(undefined);
     });
 
-    it('shows last month and this month, Monday first, without days of other months or days to come', () => {
+    it('shows last month and this month, Monday first, without days of other months or days to come', async () => {
         showWide(true);
-        openFilter();
+        await openFilter();
         expect(monthNames()).toEqual(['November 2026', 'December 2026']);
         expect(
             document.querySelector('thead th')?.getAttribute('aria-label'),
@@ -169,15 +171,15 @@ describe('the date fields', () => {
         ).toBe(true);
     });
 
-    it('shows this month alone on the phone', () => {
+    it('shows this month alone on the phone', async () => {
         showWide(false);
-        openFilter();
+        await openFilter();
         expect(monthNames()).toEqual(['December 2026']);
     });
 
-    it('offers quick choices', () => {
+    it('offers quick choices', async () => {
         showWide(true);
-        const onChange = openFilter();
+        const onChange = await openFilter();
         const choice = [...document.querySelectorAll('button')].find(
             ({ textContent }) => textContent === 'Last 30 days',
         );

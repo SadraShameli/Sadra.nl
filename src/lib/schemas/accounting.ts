@@ -9,6 +9,7 @@ import {
 } from '~/lib/accounting/core/rules/matcher';
 import { BOOKING_DIRECTIONS } from '~/lib/accounting/core/types';
 import { CredentialRegistry } from '~/lib/accounting/credentials/index';
+import { CREDENTIAL_META_SCHEMAS } from '~/lib/accounting/credentials/metaSchemas';
 import { CredentialKind } from '~/lib/accounting/credentials/registry';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { formNameSchema } from '~/lib/schemas/formText';
@@ -55,8 +56,9 @@ export function credentialMetaProblems(
     meta: Record<string, unknown>,
 ): CredentialMetaProblem[] {
     const descriptor = CredentialRegistry.instance.get(kind);
-    const parsed = descriptor?.metaSchema.safeParse(meta);
-    if (descriptor === undefined || parsed?.error === undefined) return [];
+    if (descriptor === undefined) return [];
+    const parsed = CREDENTIAL_META_SCHEMAS[descriptor.id].safeParse(meta);
+    if (parsed.error === undefined) return [];
     return parsed.error.issues.map(({ message, path }) => {
         const field = descriptor.metaFields.find(({ key }) => key === path[0]);
         const isMissing = field !== undefined && meta[field.key] === undefined;

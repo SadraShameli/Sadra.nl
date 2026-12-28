@@ -31,7 +31,7 @@ import {
     eboekhoudenTaxCodes,
     LedgerCategory,
     MUTATION_TYPE_LABEL,
-    mutationTypeSchema,
+    MutationType,
 } from '~/lib/accounting/providers/eboekhouden/enums';
 import { isKnownPaymentReference } from '~/lib/accounting/providers/eboekhouden/errors';
 import {
@@ -64,6 +64,7 @@ import {
     ProviderSessionBase,
 } from '~/lib/accounting/providers/provider';
 import { errorText } from '~/lib/i18n/ErrorText';
+import { parseEnum } from '~/lib/utilities';
 
 const MUTATION_PAGE_SIZE = 2000;
 const DETAIL_BATCH_SIZE = 6;
@@ -241,12 +242,13 @@ class EBoekhoudenSession extends ProviderSessionBase {
         return {
             coverage: MutationHistoryCoverage.AllMutations,
             mutations: mutations.map((mutation) => {
-                const type = mutationTypeSchema.safeParse(mutation.type);
+                const type = parseEnum(MutationType, mutation.type);
                 return {
                     ...mutationHeader(mutation),
-                    kind: type.success
-                        ? MUTATION_TYPE_LABEL[type.data]
-                        : MutationKind.Other,
+                    kind:
+                        type === null
+                            ? MutationKind.Other
+                            : MUTATION_TYPE_LABEL[type],
                 };
             }),
         };

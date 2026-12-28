@@ -296,17 +296,19 @@ export {
     formatUsdCents,
     INT4_MAX,
     INT4_MIN,
-    nonNegativeUsdCentsSchema,
     parseUsdCents,
-    positiveUsdCentsSchema,
     signedUsdCentsText,
     sumUsdCents,
     usdCents,
     type UsdCents,
     usdCentsFromDollars,
-    usdCentsSchema,
     usdCentsText,
     usdCentsToDollars,
     usdCentsToText,
 } from './UsdCents';
+export {
+    nonNegativeUsdCentsSchema,
+    positiveUsdCentsSchema,
+    usdCentsSchema,
+} from './UsdCentsSchemas';
 export { ViolationSource, violationSourceLabel } from './ViolationSource';

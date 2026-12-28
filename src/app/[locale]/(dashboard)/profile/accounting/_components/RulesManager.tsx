@@ -4,15 +4,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowUpDown, Filter, Landmark, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
 
-import {
-    LedgerLoadNotice,
-    TaxCodeLoadNotice,
-} from '~/app/[locale]/(dashboard)/profile/accounting/_components/AccountingLoadNotices';
-import { FormDialog } from '~/components/FormDialog';
-import { FormControlField } from '~/components/FormFields';
+import { TaxCodeLoadNotice } from '~/app/[locale]/(dashboard)/profile/accounting/_components/AccountingLoadNotices';
 import { LoadedContent, LoadNotice } from '~/components/LoadedContent';
 import {
     deleteRowAction,
@@ -30,23 +23,18 @@ import {
 import { DataTableFacetSelect } from '~/components/ui/data-table-facet-select';
 import { Dialog } from '~/components/ui/dialog';
 import { EmptyState, NoMatchesState } from '~/components/ui/empty-state';
+import { useLateWindow } from '~/components/useLateWindow';
 import { useOnLeave } from '~/components/useOnLeave';
-import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import type { LedgerReference } from '~/lib/accounting/core/types';
-import { CredentialRole } from '~/lib/accounting/credentials/index';
-import { errorText } from '~/lib/i18n/ErrorText';
+import { CredentialRole } from '~/lib/accounting/credentials/CredentialKind';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
 import { useErrorText, useText } from '~/lib/i18n/useText';
-import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
-import { CurrencyCombobox } from './CurrencyCombobox';
-import { dialogModeOf, useDialogSubmitLabels } from './dialogSubmitLabels';
+import type { BankAccountView } from './BankAccountFormDialog';
 import { useDirectionLabel } from './DirectionBadge';
-import { LedgerCombobox } from './LedgerCombobox';
 import { NoConnectionPanel } from './NoConnectionPanel';
-import { RuleFormDialog, type RuleView } from './RuleFormDialog';
-import { RuleOrderDialog } from './RuleOrderDialog';
+import type { RuleView } from './RuleFormDialog';
 import { RuleSearchText, useRuleSearchText } from './RuleSearchText';
 import { labelledColumn } from './tableColumns';
 import { toastError } from './toastError';
@@ -55,28 +43,20 @@ import { useTaxCodes } from './useTaxCodes';
 
 const PLACEHOLDER_BANK_ACCOUNTS = 3;
 
-interface BankAccountFormValues {
-    currency: string;
-    ledger: LedgerReference | null;
+async function loadBankAccountFormDialog() {
+    const dialog = await import('./BankAccountFormDialog');
+    return dialog.BankAccountFormDialog;
 }
 
-interface BankAccountView {
-    currency: string;
-    id: string;
-    ledger: LedgerReference;
+async function loadRuleFormDialog() {
+    const dialog = await import('./RuleFormDialog');
+    return dialog.RuleFormDialog;
 }
 
-const bankAccountFormSchema: z.ZodType<
-    BankAccountFormValues,
-    BankAccountFormValues
-> = z.object({
-    currency: z.string().min(1, errorText('accounting.choose.currency')),
-    ledger: z
-        .custom<LedgerReference | null>()
-        .refine((ledger) => ledger !== null, {
-            error: errorText('accounting.choose.ledger'),
-        }),
-});
+async function loadRuleOrderDialog() {
+    const dialog = await import('./RuleOrderDialog');
+    return dialog.RuleOrderDialog;
+}
 
 export function RulesManager() {
     const loads = useTranslations('accounting.labels.loads');
@@ -124,107 +104,6 @@ export function RulesManager() {
     );
 }
 
-function BankAccountFormDialog({
-    credentialId,
-    ledgerOptions,
-    mode,
-    onClose,
-}: {
-    credentialId: string;
-    ledgerOptions: LedgerReference[];
-    mode: 'new' | BankAccountView;
-    onClose: () => void;
-}) {
-    const t = useTranslations('accounting.rules.banks');
-    const api = useTRPC();
-    const isEdit = mode !== 'new';
-    const submitLabels = useDialogSubmitLabels(dialogModeOf(isEdit));
-    const queryClient = useQueryClient();
-    const invalidate = () =>
-        void queryClient.invalidateQueries(
-            api.accounting.bankAccounts.list.queryFilter({
-                credentialId,
-            }),
-        );
-    const upsert = useMutation(
-        api.accounting.bankAccounts.upsert.mutationOptions({
-            onError: toastError,
-            onSuccess: () => {
-                invalidate();
-                onClose();
-            },
-        }),
-    );
-    const form = useForm<BankAccountFormValues>({
-        defaultValues: {
-            currency: isEdit ? mode.currency : '',
-            ledger: isEdit ? mode.ledger : null,
-        },
-        resolver: zodResolver(bankAccountFormSchema),
-    });
-
-    const submit = (values: BankAccountFormValues) => {
-        const nextCurrency = currencyCodeSchema.safeParse(values.currency);
-        if (values.ledger === null || !nextCurrency.success) return;
-        upsert.mutate({
-            credentialId,
-            currency: nextCurrency.data,
-            ledger: values.ledger,
-            replacesId:
-                isEdit && mode.currency !== nextCurrency.data
-                    ? mode.id
-                    : undefined,
-        });
-    };
-
-    return (
-        <FormDialog
-            form={form}
-            onCancel={onClose}
-            onSubmit={submit}
-            pending={upsert.isPending}
-            title={t(isEdit ? 'editTitle' : 'newTitle')}
-            {...submitLabels}
-            {...(!isEdit && { submitLabel: t('newTitle') })}
-        >
-            <LedgerLoadNotice credentialId={credentialId} />
-            <FormControlField
-                control={form.control}
-                label={t('currency')}
-                name="currency"
-            >
-                {({ describedBy, field, id, isInvalid }) => (
-                    <CurrencyCombobox
-                        describedBy={describedBy}
-                        id={id}
-                        isInvalid={isInvalid}
-                        onChange={field.onChange}
-                        ref={field.ref}
-                        value={field.value}
-                    />
-                )}
-            </FormControlField>
-            <FormControlField
-                control={form.control}
-                label={t('ledger')}
-                name="ledger"
-            >
-                {({ describedBy, field, id, isInvalid }) => (
-                    <LedgerCombobox
-                        describedBy={describedBy}
-                        id={id}
-                        isInvalid={isInvalid}
-                        onChange={field.onChange}
-                        options={ledgerOptions}
-                        ref={field.ref}
-                        value={field.value}
-                    />
-                )}
-            </FormControlField>
-        </FormDialog>
-    );
-}
-
 function BankAccountsCard({
     credentialId,
     ledgerOptions,
@@ -256,6 +135,11 @@ function BankAccountsCard({
 
     const [form, setForm] = useState<'new' | BankAccountView | null>(null);
     useOnLeave(() => setForm(null));
+    const BankAccountFormDialog = useLateWindow(
+        loadBankAccountFormDialog,
+        form !== null,
+        () => setForm(null),
+    );
 
     const allAccounts = useMemo(
         () => (banksQ.data ?? []) as BankAccountView[],
@@ -344,7 +228,7 @@ function BankAccountsCard({
                 }}
                 open={form !== null}
             >
-                {form !== null && (
+                {form !== null && BankAccountFormDialog !== null && (
                     <BankAccountFormDialog
                         credentialId={credentialId}
                         ledgerOptions={ledgerOptions}
@@ -395,6 +279,16 @@ function RulesCard({
         setForm(null);
         setIsOrdering(false);
     });
+    const RuleFormDialog = useLateWindow(
+        loadRuleFormDialog,
+        form !== null,
+        () => setForm(null),
+    );
+    const RuleOrderDialog = useLateWindow(
+        loadRuleOrderDialog,
+        isOrdering,
+        setIsOrdering,
+    );
 
     const allRules = useMemo(
         () => (rulesQ.data ?? []) as RuleView[],
@@ -545,7 +439,7 @@ function RulesCard({
                 }}
                 open={form !== null}
             >
-                {form !== null && (
+                {form !== null && RuleFormDialog !== null && (
                     <RuleFormDialog
                         credentialId={credentialId}
                         ledgerOptions={ledgerOptions}
@@ -556,7 +450,7 @@ function RulesCard({
                 )}
             </Dialog>
             <Dialog onOpenChange={setIsOrdering} open={isOrdering}>
-                {isOrdering && (
+                {isOrdering && RuleOrderDialog !== null && (
                     <RuleOrderDialog
                         credentialId={credentialId}
                         onClose={() => setIsOrdering(false)}

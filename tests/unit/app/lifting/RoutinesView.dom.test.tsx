@@ -3,6 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { toast } from 'sonner';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 const LEG_DAY_ID = '00000000-0000-4000-8000-000000000301';
 const PULL_DAY_ID = '00000000-0000-4000-8000-000000000302';
@@ -119,7 +120,7 @@ describe('RoutinesView start buttons', () => {
         vi.unstubAllGlobals();
     });
 
-    function render(): void {
+    async function render(): Promise<void> {
         act(() => {
             root.render(
                 <RoutinesView
@@ -127,6 +128,7 @@ describe('RoutinesView start buttons', () => {
                 />,
             );
         });
+        await lateWindows();
     }
 
     function startButtons(): HTMLButtonElement[] {
@@ -135,14 +137,14 @@ describe('RoutinesView start buttons', () => {
         );
     }
 
-    it('names the exercises of a routine', () => {
-        render();
+    it('names the exercises of a routine', async () => {
+        await render();
         expect(container.textContent).toContain('Barbell Squat');
         expect(container.textContent).toContain('Not done yet');
     });
 
     it('saves a changed routine and keeps its rest time', async () => {
-        render();
+        await render();
         chooseRowAction('Leg day', 'Edit');
         const sets = [
             ...document.querySelectorAll<HTMLInputElement>(
@@ -181,25 +183,25 @@ describe('RoutinesView start buttons', () => {
         );
     });
 
-    it('starts the chosen routine', () => {
-        render();
+    it('starts the chosen routine', async () => {
+        await render();
         act(() => {
             startButtons()[1]?.click();
         });
         expect(harness.started).toEqual([{ routineId: PULL_DAY_ID }]);
     });
 
-    it('cannot start twice while a workout is starting', () => {
+    it('cannot start twice while a workout is starting', async () => {
         harness.isStartPending = true;
-        render();
+        await render();
         const starting = [...container.querySelectorAll('button')].filter(
             (button) => button.textContent.trim() === 'Starting…',
         );
         expect(starting.map(({ disabled }) => disabled)).toEqual([true, true]);
     });
 
-    it('shows a toast when the workout could not be started', () => {
-        render();
+    it('shows a toast when the workout could not be started', async () => {
+        await render();
         act(() => {
             harness.startOptions?.onError?.({ message: 'Could not start' });
         });

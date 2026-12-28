@@ -41,27 +41,6 @@ const COUPON_PERCENTS: readonly CouponPercentName[] = [
 const DIRTY = { shouldDirty: true } as const;
 const wireEntry = portfolioEntrySchema.shape;
 
-export function hasCouponDiscount(
-    entry: Pick<
-        PortfolioEntry,
-        | 'activationDiscountPercent'
-        | 'evalDiscountPercent'
-        | 'linkActivationDiscount'
-        | 'monthlySubscriptionDiscountPercent'
-        | 'resetDiscountPercent'
-    >,
-): boolean {
-    const activationDiscount = entry.linkActivationDiscount
-        ? entry.evalDiscountPercent
-        : entry.activationDiscountPercent;
-    return (
-        entry.evalDiscountPercent > 0 ||
-        activationDiscount > 0 ||
-        entry.monthlySubscriptionDiscountPercent > 0 ||
-        entry.resetDiscountPercent > 0
-    );
-}
-
 export function PortfolioEntryDialog({
     firms,
     globalStopPoints,

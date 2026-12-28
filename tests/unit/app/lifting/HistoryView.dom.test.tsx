@@ -5,6 +5,7 @@ import {
     chooseRowAction,
     confirmRowAction,
 } from '~tests/unit/components/rowActionsMenu';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 const WORKOUT_ID = '00000000-0000-4000-8000-000000000061';
 
@@ -107,7 +108,7 @@ describe('HistoryView row menu', () => {
     let container: HTMLDivElement;
     let root: Root;
 
-    beforeEach(() => {
+    beforeEach(async () => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         harness.deleted.length = 0;
         harness.updated.length = 0;
@@ -117,6 +118,7 @@ describe('HistoryView row menu', () => {
         act(() => {
             root.render(<HistoryView />);
         });
+        await lateWindows();
     });
 
     afterEach(() => {

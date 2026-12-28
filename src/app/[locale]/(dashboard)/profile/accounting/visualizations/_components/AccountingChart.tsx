@@ -1,42 +1,23 @@
 'use client';
 
 import { ChartNoAxesColumn, ChevronDown } from 'lucide-react';
-import { useId, useState } from 'react';
-import { ComposedChart } from 'recharts';
+import { Suspense, useId, useState } from 'react';
 
 import { ChartSize, ChartSkeleton } from '~/components/ChartSkeleton';
 import { SegmentedSwitch } from '~/components/dashboard';
+import { keptPart } from '~/components/keptPart';
 import { useIsPagePending } from '~/components/PendingPage';
 import { ToolPanel } from '~/components/ToolPanel';
 import { Button } from '~/components/ui/button';
-import { type ChartConfig, ChartContainer } from '~/components/ui/chart';
-import {
-    CHART_MARGIN,
-    ChartPeriodAxis,
-    ChartValueAxis,
-} from '~/components/ui/chart/chart-axes';
+import type { ChartConfig } from '~/components/ui/chart';
 import { ChartEmpty } from '~/components/ui/chart/chart-empty';
-import {
-    ChartBar,
-    ChartLine,
-    isDotted,
-} from '~/components/ui/chart/chart-series';
-import { ChartTooltip } from '~/components/ui/chart/chart-tooltip';
 import {
     type SeriesLook,
     SeriesPatterns,
     SeriesShape,
     SeriesSwatch,
 } from '~/components/ui/chart/series-look';
-import {
-    euroTicks,
-    percentTicks,
-    type TickText,
-} from '~/components/ui/chart/tick-text';
-import {
-    type ValueScale,
-    valueScaleOf,
-} from '~/components/ui/chart/value-scale';
+import { valueScaleOf } from '~/components/ui/chart/value-scale';
 import {
     DataTable,
     type DataTableColumn,
@@ -45,34 +26,19 @@ import {
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
 import { useDoesMediaMatch } from '~/components/useDoesMediaMatch';
 import type { AccountingChartPeriod } from '~/lib/accounting/visualization';
-import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
 
-import { formatMetric, MetricUnit, MetricValue } from './MetricValue';
+import type { ChartRow } from './AccountingPlot';
+import { MetricKey, MetricStyle } from './MetricKey';
+import { MetricUnit, MetricValue } from './MetricValue';
 
-export enum MetricKey {
-    Cash = 'cash',
-    Count = 'count',
-    CumulativeIncome = 'cumulativeIncome',
-    CumulativeNet = 'cumulativeNet',
-    CumulativeReturn = 'cumulativeReturn',
-    CumulativeSpending = 'cumulativeSpending',
-    Income = 'income',
-    Net = 'net',
-    ProfitLoss = 'profitLoss',
-    Purchases = 'purchases',
-    Received = 'received',
-    Return = 'returnOnSpend',
-    Sales = 'sales',
-    Sent = 'sent',
-    Spending = 'spending',
-}
+export { MetricKey, MetricStyle } from './MetricKey';
 
-export enum MetricStyle {
-    Bar = 'bar',
-    Line = 'line',
-}
+const useAccountingPlot = keptPart(async () => {
+    const plot = await import('./AccountingPlot');
+    return plot.AccountingPlot;
+});
 
 export interface AccountingMetric<T extends AccountingChartPeriod> {
     readonly key: MetricKey;
@@ -83,18 +49,12 @@ export interface AccountingMetric<T extends AccountingChartPeriod> {
     readonly value: (point: T) => null | number;
 }
 
-type ChartRow = AccountingChartPeriod &
-    Partial<Record<`${MetricKey}`, null | number>>;
-
 type MetricColumn = Pick<
     AccountingMetric<AccountingChartPeriod>,
     'key' | 'label' | 'unit'
 >;
 
 const WIDE_SCREEN = '(width >= 768px)';
-const BAR_GAP = 4;
-const NARROW_BAR_GAP = 1;
-const PERIOD_LABEL: keyof AccountingChartPeriod = 'label';
 const PERIOD_START: keyof AccountingChartPeriod = 'from';
 const SERIES_SHAPE: Readonly<Record<MetricStyle, SeriesShape>> = {
     [MetricStyle.Bar]: SeriesShape.Bar,
@@ -121,8 +81,9 @@ export function AccountingChart<T extends AccountingChartPeriod>({
     >[];
     readonly title: string;
 }) {
-    const { format, t } = useText('accounting.visualizations.chart');
+    const { t } = useText('accounting.visualizations.chart');
     const isPending = useIsPagePending();
+    const AccountingPlot = useAccountingPlot();
     const headingId = useId();
     const descriptionId = useId();
     const patternPrefix = useId();
@@ -217,54 +178,25 @@ export function AccountingChart<T extends AccountingChartPeriod>({
                     ))}
                 </ToggleGroup>
             )}
-            {isPending ? (
+            {isPending || AccountingPlot === null ? (
                 <ChartSkeleton size={size} />
             ) : (
-                <ChartContainer
-                    aria-describedby={descriptionId}
-                    config={config}
-                    data-chart-type={style}
-                    hasLegend={false}
-                    size={size}
-                >
-                    <ComposedChart
-                        barGap={isWide ? BAR_GAP : NARROW_BAR_GAP}
-                        data={chartRows}
-                        key={visible.map(({ key }) => key).join('-')}
-                        margin={CHART_MARGIN}
-                    >
-                        <ChartValueAxis
-                            scale={scale}
-                            text={tickTextOf(format, unit, scale)}
-                        />
-                        <ChartPeriodAxis
-                            dataKey={PERIOD_LABEL}
-                            names={points.map(({ label }) => label)}
-                        />
-                        <ChartTooltip<ChartRow>
-                            labelOf={({ from, to }) =>
-                                format.dateRange(from, to)
-                            }
-                            valueText={(value) =>
-                                formatMetric(format, unit, value)
-                            }
-                        />
-                        {visible.map((metric) =>
-                            styleOf(metric) === MetricStyle.Bar ? (
-                                <ChartBar
-                                    dataKey={metric.key}
-                                    key={metric.key}
-                                />
-                            ) : (
-                                <ChartLine
-                                    dataKey={metric.key}
-                                    hasDots={isDotted(points.length)}
-                                    key={metric.key}
-                                />
-                            ),
-                        )}
-                    </ComposedChart>
-                </ChartContainer>
+                <Suspense fallback={<ChartSkeleton size={size} />}>
+                    <AccountingPlot
+                        config={config}
+                        descriptionId={descriptionId}
+                        isWide={isWide}
+                        rows={chartRows}
+                        scale={scale}
+                        series={visible.map((metric) => ({
+                            key: metric.key,
+                            style: styleOf(metric),
+                        }))}
+                        size={size}
+                        style={style}
+                        unit={unit}
+                    />
+                </Suspense>
             )}
             <ChartData metrics={columns} rows={chartRows} title={title} />
         </ToolPanel>
@@ -351,22 +283,4 @@ function ChartData({
             )}
         </>
     );
-}
-
-function tickTextOf(
-    format: LocaleFormat,
-    unit: MetricUnit,
-    scale: ValueScale,
-): TickText {
-    switch (unit) {
-        case MetricUnit.Count: {
-            return format.count;
-        }
-        case MetricUnit.Euros: {
-            return euroTicks(format, scale);
-        }
-        case MetricUnit.Percent: {
-            return percentTicks(format, scale);
-        }
-    }
 }

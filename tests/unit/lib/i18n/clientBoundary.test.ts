@@ -17,6 +17,9 @@ const REPORT_LIBRARY = '@sentry/nextjs';
 const REPORT_LOADER = 'lib/observability/browser-sentry.ts';
 const VISITOR_PAGES =
     /^(?:app\/global-error|app\/\[locale\]\/(?!\(dashboard\))(?:.*\/)?(?:error|layout|not-found|page)|instrumentation-client)\.tsx?$/u;
+const DASHBOARD_PAGES =
+    /^app\/\[locale\]\/\(dashboard\)\/(?:.*\/)?(?:error|layout|not-found|page)\.tsx?$/u;
+const CHART_LIBRARY = /^recharts(?:\/|$)/u;
 const LATE_LIBRARIES =
     /^(?:@hookform\/resolvers|@sentry\/|@tanstack\/react-query|@trpc\/client|better-auth|framer-motion|lenis|react-day-picker|recharts|superjson|three|zod|zxcvbn)(?!.*\.css$)(?:\/|$)/u;
 const CLIENT_DIRECTIVE = /^\s*['"]use client['"]/u;
@@ -118,10 +121,12 @@ function chainsTo(
     return chains;
 }
 
-function filesVisitorsLoadAtOnce(): ReadonlyMap<string, null | string> {
+function filesLoadedAtOnce(
+    pagesAt: RegExp,
+): ReadonlyMap<string, null | string> {
     const pages = importsOf
         .keys()
-        .filter((file) => VISITOR_PAGES.test(sourcePath(file)))
+        .filter((file) => pagesAt.test(sourcePath(file)))
         .toArray();
     const entries = new Set(pages.filter((file) => isClient(file)));
     const onServer = pages.filter((file) => !isClient(file));
@@ -262,14 +267,17 @@ describe('the client boundary', () => {
         ).toEqual([REPORT_LOADER]);
     });
 
-    it('keeps heavy libraries out of the first load of a visitor page', () => {
-        const files = filesVisitorsLoadAtOnce();
+    it.each([
+        ['heavy libraries', 'a visitor page', VISITOR_PAGES, LATE_LIBRARIES],
+        ['the chart library', 'the dashboard', DASHBOARD_PAGES, CHART_LIBRARY],
+    ])('keeps %s out of the first load of %s', (_what, _where, pages, late) => {
+        const files = filesLoadedAtOnce(pages);
         expect(files.size).toBeGreaterThan(100);
         const loaded = files
             .entries()
             .flatMap(([file, from]) =>
                 (packagesOf.get(file) ?? [])
-                    .filter((name) => LATE_LIBRARIES.test(name))
+                    .filter((name) => late.test(name))
                     .map(
                         (name) =>
                             `${from === null ? '' : `${sourcePath(from)} > `}${sourcePath(file)} > ${name}`,

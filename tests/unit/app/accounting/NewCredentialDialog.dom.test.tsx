@@ -21,6 +21,7 @@ import {
     CredentialKind,
     CredentialRegistry,
 } from '~/lib/accounting/credentials/index';
+import { CREDENTIAL_META_SCHEMAS } from '~/lib/accounting/credentials/metaSchemas';
 
 const backend = vi.hoisted(() => ({
     create: vi.fn<(input: unknown) => Promise<unknown>>(),
@@ -141,9 +142,10 @@ describe('the new credential dialog', () => {
     });
 
     it('leaves no copy of the token behind after a refused save', async () => {
-        const [wise] = CredentialRegistry.instance.list();
-        if (wise === undefined) throw new Error('Wise is not registered');
-        vi.spyOn(wise.metaSchema, 'safeParse').mockReturnValue({
+        vi.spyOn(
+            CREDENTIAL_META_SCHEMAS[CredentialKind.Wise],
+            'safeParse',
+        ).mockReturnValue({
             data: {},
             success: true,
         });

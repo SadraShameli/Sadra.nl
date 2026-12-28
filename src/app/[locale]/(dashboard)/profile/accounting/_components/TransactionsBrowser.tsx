@@ -28,7 +28,7 @@ import type {
     RawTransaction,
     TransactionMatch,
 } from '~/lib/accounting/core/types';
-import { CredentialRole } from '~/lib/accounting/credentials/index';
+import { CredentialRole } from '~/lib/accounting/credentials/CredentialKind';
 import { useText } from '~/lib/i18n/useText';
 import { localIsoDate } from '~/lib/localDate';
 import { cn } from '~/lib/utilities';

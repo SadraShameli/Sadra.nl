@@ -31,13 +31,14 @@ import {
     TooltipTrigger,
 } from '~/components/ui/tooltip';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
+import { useLateWindow } from '~/components/useLateWindow';
 import { useOnLeave } from '~/components/useOnLeave';
 import type { Booking, LedgerReference } from '~/lib/accounting/core/types';
 import type { EarlierPosting } from '~/lib/accounting/runs/postedEarlier';
 import { useErrorText, useText } from '~/lib/i18n/useText';
 import { isIsoDateInRange } from '~/lib/localDate';
 
-import { BookingEditDialog, type PurchaseRule } from './BookingEditDialog';
+import type { PurchaseRule } from './BookingEditDialog';
 import { ConversionNotes } from './ConversionNotes';
 import { directedAmount, useDirectionLabel } from './DirectionBadge';
 import { DirectionFacet } from './DirectionFacet';
@@ -84,6 +85,11 @@ const STATE_TONE: Readonly<Record<BookingPostingState, StatusBadgeTone>> = {
     [BookingPostingState.Waiting]: StatusBadgeTone.Quiet,
 };
 
+async function loadBookingEditDialog() {
+    const dialog = await import('./BookingEditDialog');
+    return dialog.BookingEditDialog;
+}
+
 export function BookingsTable({
     bookingLocks = NO_LOCKS,
     bookings,
@@ -110,6 +116,11 @@ export function BookingsTable({
     const [dateRange, setDateRange] = useState<DateRange | undefined>();
     const [editing, setEditing] = useState<Booking | null>(null);
     useOnLeave(() => setEditing(null));
+    const BookingEditDialog = useLateWindow(
+        loadBookingEditDialog,
+        editing !== null,
+        () => setEditing(null),
+    );
     const isPending = useIsPagePending();
     const hasSeveralCurrencies =
         new Set(bookings.map(({ sourceCurrency }) => sourceCurrency)).size > 1;
@@ -329,7 +340,7 @@ export function BookingsTable({
                 }}
                 open={editing !== null}
             >
-                {editing && (
+                {editing && BookingEditDialog !== null && (
                     <BookingEditDialog
                         booking={editing}
                         credentialId={credentialId}

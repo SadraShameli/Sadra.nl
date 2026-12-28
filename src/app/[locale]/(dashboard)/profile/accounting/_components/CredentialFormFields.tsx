@@ -24,7 +24,7 @@ import type { CredentialDescriptor } from '~/lib/accounting/credentials/index';
 import {
     CredentialKind,
     CredentialRole,
-} from '~/lib/accounting/credentials/registry';
+} from '~/lib/accounting/credentials/CredentialKind';
 
 import { MetaFieldInput } from './MetaFieldInput';
 

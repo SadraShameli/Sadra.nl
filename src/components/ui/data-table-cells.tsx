@@ -19,10 +19,10 @@ import {
     isLongInCards,
     isNumberColumn,
 } from '~/components/ui/data-table-layout';
+import { DataTableAlign } from '~/components/ui/data-table-align';
 import {
     columnNameOf,
     DATA_TABLE_ALIGN_CLASS_NAME,
-    DataTableAlign,
     type DataTableColumn,
     type DataTableColumnMeta,
     type dataTableFeatures,

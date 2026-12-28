@@ -35,6 +35,7 @@ import {
     CredentialRole,
     MetaFieldType,
 } from '~/lib/accounting/credentials/index';
+import { CREDENTIAL_META_SCHEMAS } from '~/lib/accounting/credentials/metaSchemas';
 import {
     getCredentialTest,
     getFieldOptionsLoader,
@@ -531,7 +532,9 @@ export const accountingRouter = createTRPCRouter({
                         }),
                     });
                 }
-                const meta = descriptor.metaSchema.parse(input.meta);
+                const meta = CREDENTIAL_META_SCHEMAS[descriptor.id].parse(
+                    input.meta,
+                );
                 const ciphertext = input.secret
                     ? await sealSecret(input.secret)
                     : null;
@@ -727,7 +730,9 @@ export const accountingRouter = createTRPCRouter({
                         });
                     }
                     patch.meta = descriptor
-                        ? descriptor.metaSchema.parse(input.meta)
+                        ? CREDENTIAL_META_SCHEMAS[descriptor.id].parse(
+                              input.meta,
+                          )
                         : input.meta;
                 }
                 if (input.secret !== undefined) {
