@@ -38,7 +38,7 @@ vi.mock('~/trpc/react', async () => {
                 workout: { delete: idle, get: failed },
             },
             propAccounts: {
-                decision: { listForAccount: failed },
+                decision: { list: failed },
                 violation: { create: idle, remove: idle, update: idle },
             },
             queryClient: () => ({}),

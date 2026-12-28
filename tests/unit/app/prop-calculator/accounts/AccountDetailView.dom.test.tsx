@@ -194,7 +194,6 @@ vi.mock('~/trpc/react', async () => {
                 decision: {
                     latestForAll: harness.query('decision.latestForAll'),
                     list: harness.query('decision.list'),
-                    listForAccount: harness.query('decision.listForAccount'),
                 },
                 event: {
                     list: harness.query('event.list'),
@@ -350,7 +349,6 @@ function answerEverything(overrides: Record<string, FakeQuery> = {}) {
     harness.queries.set('payout.list', answer([payout()]));
     harness.queries.set('fee.list', answer([]));
     harness.queries.set('violation.list', answer([]));
-    harness.queries.set('decision.listForAccount', answer([]));
     harness.queries.set(
         'event.listForAccount',
         answer(ALL_EVENTS.filter((row) => row.accountId === BRAVO_ID)),
@@ -1234,7 +1232,7 @@ describe('AccountDetailView', () => {
         harness.queries.set('account.get', answer(ALPHA));
         harness.queries.set('violation.list', answer([]));
         harness.queries.set(
-            'decision.listForAccount',
+            'decision.list',
             answer([
                 {
                     acceptedRiskCents: 25_000,

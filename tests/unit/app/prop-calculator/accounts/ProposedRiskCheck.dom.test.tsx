@@ -44,18 +44,13 @@ vi.mock('~/trpc/react', async () => {
     const { useState } = await vi.importActual<typeof ReactModule>('react');
 
     const useMutationDouble = (options: { onSuccess?: () => void } = {}) => {
-        const [variables, setVariables] = useState<null | {
-            decisionId: null | string;
-        }>(null);
+        const [, setRuns] = useState(0);
         return {
-            isPending: false,
-            isSuccess: variables !== null,
-            mutate: (input: { decisionId: null | string }) => {
+            mutate: (input: unknown) => {
                 harness.mutate(input);
-                setVariables(input);
                 options.onSuccess?.();
+                setRuns((runs) => runs + 1);
             },
-            variables: variables ?? undefined,
         };
     };
 
@@ -331,6 +326,14 @@ describe('ProposedRiskCheck and PayoutStake (PT-67)', () => {
         });
 
         it('replaces the Log violation button with a recorded state after it is logged, so it cannot be logged twice', () => {
+            harness.mutate.mockImplementationOnce(() => {
+                harness.violations.rows = [
+                    {
+                        decisionId: 'decision-7',
+                        kind: RuleViolationKind.ForcedRecovery,
+                    },
+                ];
+            });
             renderCheck({
                 recorded: recordedOf(ABOVE_AFTER_LOSS),
             });
@@ -344,12 +347,10 @@ describe('ProposedRiskCheck and PayoutStake (PT-67)', () => {
             expect(harness.mutate).toHaveBeenCalledTimes(1);
         });
 
-        it('reads the violations of the account', () => {
+        it('reads the violations the account page has already', () => {
             renderCheck({ recorded: recordedOf(ABOVE_AFTER_LOSS) });
 
-            expect(harness.listInputs).toContainEqual({
-                accountId: 'account-a',
-            });
+            expect(harness.listInputs).toContainEqual({});
         });
 
         it('shows Violation recorded, never the button, for a decision that already has a violation of that kind, as after a remount', () => {

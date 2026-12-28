@@ -37,7 +37,6 @@ const PREVIOUS = {
     qualifyingDaysSinceLastPayout: 3,
     source: SnapshotSource.Manual,
     tradingDays: 41,
-    updatedAt: new Date('2026-12-23T12:00:00Z'),
     userId: 'user-1',
 } satisfies NewBalanceContext['previous'];
 

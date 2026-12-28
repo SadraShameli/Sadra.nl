@@ -142,7 +142,6 @@ vi.mock('~/trpc/react', async () => {
                 decision: {
                     latestForAll: harness.query('decision.latestForAll'),
                     list: harness.query('decision.list'),
-                    listForAccount: harness.query('decision.listForAccount'),
                 },
                 event: {
                     list: harness.query('event.list'),
@@ -271,7 +270,6 @@ function answerEverything(
     harness.queries.set('payout.list.ledger', ledgerPayouts);
     harness.queries.set('fee.list', answer([]));
     harness.queries.set('violation.list', answer([]));
-    harness.queries.set('decision.listForAccount', answer([]));
     harness.queries.set('event.listForAccount', answer([purchased(OWN_ID)]));
     harness.queries.set(
         'event.list',

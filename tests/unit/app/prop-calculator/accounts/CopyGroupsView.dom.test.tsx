@@ -933,7 +933,7 @@ describe('CopyGroupsView', () => {
         expect(document.activeElement).toBe(container.querySelector('h1'));
     });
 
-    it('keeps the delete dialog open until the server answers, then focuses the h1', async () => {
+    it('closes the delete dialog at once and focuses the h1 while the server is still busy', async () => {
         answerWith([MAIN, SPARE], []);
         harness.held.add('copyGroup.remove');
         render();
@@ -945,79 +945,17 @@ describe('CopyGroupsView', () => {
             ),
         );
         await settle();
-        expect(document.querySelector('[role="alertdialog"]')).not.toBeNull();
         expect(callsTo('copyGroup.remove')).toEqual([{ id: MAIN.id }]);
-
-        releaseHeld();
-        await flush();
-        answerWith([SPARE], []);
-        render();
-        await settle();
         expect(document.querySelector('[role="alertdialog"]')).toBeNull();
         expect(document.activeElement).toBe(container.querySelector('h1'));
-    });
-
-    it('keeps the delete dialog open on Escape and disables Cancel and Delete while the delete is pending', async () => {
-        answerWith([MAIN], []);
-        harness.held.add('copyGroup.remove');
-        render();
-        click(button('Delete Main copy'));
-        click(
-            button(
-                'Delete',
-                document.querySelector('[role="alertdialog"]') ?? document,
-            ),
-        );
-        await settle();
-        act(() => {
-            (document.activeElement ?? document.body).dispatchEvent(
-                new KeyboardEvent('keydown', { bubbles: true, key: 'Escape' }),
-            );
-        });
-        await settle();
-        const dialog = document.querySelector('[role="alertdialog"]');
-        expect(dialog).not.toBeNull();
-        expect(button('Cancel', dialog ?? document).disabled).toBe(true);
-        expect(button('Delete', dialog ?? document).disabled).toBe(true);
-        expect(callsTo('copyGroup.remove')).toEqual([{ id: MAIN.id }]);
+        expect(harness.toastSuccess).not.toHaveBeenCalled();
 
         releaseHeld();
         await flush();
-        expect(button('Delete Main copy').disabled).toBe(false);
+        expect(harness.toastSuccess).toHaveBeenCalledWith('Main copy deleted.');
     });
 
-    it('returns focus to the delete trigger when a pending delete fails while the mutation still reports pending', async () => {
-        answerWith([MAIN], []);
-        harness.held.add('copyGroup.remove');
-        harness.outcomes.set('copyGroup.remove', new Error('Failed to fetch'));
-        render();
-        click(button('Delete Main copy'));
-        click(
-            button(
-                'Delete',
-                document.querySelector('[role="alertdialog"]') ?? document,
-            ),
-        );
-        await settle();
-        expect(button('Delete Main copy').disabled).toBe(true);
-        const pendingDuringError: boolean[] = [];
-        harness.toastError.mockImplementationOnce(() => {
-            pendingDuringError.push(
-                harness.pendingNames.has('copyGroup.remove'),
-            );
-        });
-
-        releaseHeld();
-        await flush();
-        await settle();
-        expect(pendingDuringError).toEqual([true]);
-        expect(harness.toastError).toHaveBeenCalledWith('Failed to fetch');
-        expect(document.querySelector('[role="alertdialog"]')).toBeNull();
-        expect(button('Delete Main copy').disabled).toBe(false);
-        expect(document.activeElement).toBe(button('Delete Main copy'));
-    });
-
-    it('closes the delete dialog, keeps the group and returns focus to its trigger when deleting fails', async () => {
+    it('keeps the group and says why when deleting fails', async () => {
         answerWith([MAIN], []);
         harness.outcomes.set('copyGroup.remove', new Error('Failed to fetch'));
         render();
@@ -1031,7 +969,7 @@ describe('CopyGroupsView', () => {
         await settle();
         expect(harness.toastError).toHaveBeenCalledWith('Failed to fetch');
         expect(document.querySelector('[role="alertdialog"]')).toBeNull();
-        expect(document.activeElement).toBe(button('Delete Main copy'));
+        expect(button('Delete Main copy').disabled).toBe(false);
         expect(harness.invalidate).not.toHaveBeenCalled();
     });
 
@@ -1054,7 +992,7 @@ describe('CopyGroupsView', () => {
             { accountId: 'funded-b', copyGroupId: MAIN.id },
             { accountId: 'funded-a', copyGroupId: null },
         ]);
-        expect(harness.invalidate).toHaveBeenCalledTimes(2);
+        expect(harness.invalidate).toHaveBeenCalled();
     });
 
     it('moves focus to the group heading after a member is removed', async () => {
@@ -1117,7 +1055,7 @@ describe('CopyGroupsView', () => {
         ]);
     });
 
-    it('keeps one window while it adds a group with an account, and says when only the group was made', async () => {
+    it('closes the window once the group is made, and says when only the group was made', async () => {
         answerWith([], [account('funded-b')]);
         harness.outcomes.set('copyGroup.create', MAIN);
         harness.outcomes.set('copyGroup.assign', new Error('Failed to fetch'));
@@ -1125,22 +1063,16 @@ describe('CopyGroupsView', () => {
         render();
         chooseRowAction('funded-b', 'Add copy group with this account');
         typeInto(nameField(), 'Main copy');
-        harness.invalidate.mockImplementationOnce(() => {
-            answerWith([MAIN], [account('funded-b')]);
-            return Promise.resolve();
-        });
         await submitWindow('Add copy group');
-        render();
+        await settle();
         expect(callsTo('copyGroup.assign')).toEqual([
             { accountId: 'funded-b', copyGroupId: MAIN.id },
         ]);
-        expect(document.querySelectorAll('[role="dialog"]')).toHaveLength(1);
-        expect(nameField().value).toBe('Main copy');
+        expect(document.querySelector('[role="dialog"]')).toBeNull();
 
         releaseHeld();
         await settle();
         expect(harness.toastError).toHaveBeenCalledWith('Failed to fetch');
-        expect(document.querySelector('[role="dialog"]')).toBeNull();
     });
 
     it('reports any other assign failure as a toast', async () => {

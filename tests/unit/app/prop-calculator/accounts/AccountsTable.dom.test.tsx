@@ -427,10 +427,9 @@ describe('AccountsTable', () => {
                 document.querySelector('[role="alertdialog"]')?.textContent,
             ).toContain('Archive “Alpha”?');
             confirmRowAction('Archive');
-            expect(harness.mutateOf('account.archive')).toHaveBeenCalledWith(
-                { id: ALPHA_ID },
-                expect.any(Object),
-            );
+            expect(harness.mutateOf('account.archive')).toHaveBeenCalledWith({
+                id: ALPHA_ID,
+            });
         });
 
         it('restores an archived account at once', () => {
@@ -458,10 +457,9 @@ describe('AccountsTable', () => {
                 rowActionItem('Restore').click();
             });
             expect(document.querySelector('[role="alertdialog"]')).toBeNull();
-            expect(harness.mutateOf('account.unarchive')).toHaveBeenCalledWith(
-                { id: ALPHA_ID },
-                expect.any(Object),
-            );
+            expect(harness.mutateOf('account.unarchive')).toHaveBeenCalledWith({
+                id: ALPHA_ID,
+            });
         });
 
         it('deletes an account only after it is confirmed', () => {
@@ -476,10 +474,9 @@ describe('AccountsTable', () => {
                 document.querySelector('[role="alertdialog"]')?.textContent,
             ).toContain('Delete “Alpha”?');
             confirmRowAction('Delete');
-            expect(harness.mutateOf('account.remove')).toHaveBeenCalledWith(
-                { id: ALPHA_ID },
-                expect.any(Object),
-            );
+            expect(harness.mutateOf('account.remove')).toHaveBeenCalledWith({
+                id: ALPHA_ID,
+            });
         });
     });
 

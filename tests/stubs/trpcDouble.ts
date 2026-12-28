@@ -45,7 +45,7 @@ const FILTER_OPTION_METHODS = new Set([
 
 const QUERY_OPTION_METHODS = new Set(['infiniteQueryOptions', 'queryOptions']);
 
-const KEY_METHODS = new Set(['pathKey', 'queryKey']);
+const KEY_METHODS = new Set(['mutationKey', 'pathKey', 'queryKey']);
 
 const MISSING_QUERY_CLIENT_MESSAGE = 'No QueryClient set';
 
@@ -85,6 +85,10 @@ export function trpcDoubleQuery<TModule extends object>(
                           )
                         : original(...args);
                 };
+            }
+            if (key === 'useMutationState' && isCallable(original)) {
+                return (...args: unknown[]) =>
+                    withQueryClient(() => original(...args)) ?? [];
             }
             if (key === 'useQueryClient' && isCallable(original)) {
                 return (...args: unknown[]) =>
@@ -157,7 +161,7 @@ function doubleQueryClient(real: unknown): unknown {
                     const rest = restArguments(operation, args);
                     return callMethod(
                         utils,
-                        operation.path,
+                        nearestPath(utils, operation.path, utilsMethod),
                         utilsMethod,
                         input,
                         ...rest,
@@ -177,6 +181,17 @@ function isRecord(value: unknown): value is Record<string, unknown> {
         (typeof value === 'object' && value !== null) ||
         typeof value === 'function'
     );
+}
+
+function nearestPath(
+    utils: unknown,
+    path: readonly string[],
+    method: string,
+): readonly string[] {
+    const node = descend(utils, path);
+    return path.length === 0 || (isRecord(node) && isCallable(node[method]))
+        ? path
+        : nearestPath(utils, path.slice(0, -1), method);
 }
 
 function operationOf(value: unknown): DoubleOperation | undefined {
@@ -236,17 +251,7 @@ function proxyTarget(): void {
 }
 
 function realQueryClient(readClient: Callable, args: unknown[]): unknown {
-    try {
-        return readClient(...args);
-    } catch (error) {
-        if (
-            error instanceof Error &&
-            error.message.startsWith(MISSING_QUERY_CLIENT_MESSAGE)
-        ) {
-            return undefined;
-        }
-        throw error;
-    }
+    return withQueryClient(() => readClient(...args));
 }
 
 function restArguments(
@@ -275,4 +280,18 @@ function tag<TTarget extends object>(
 ): TTarget {
     operationsByTarget.set(target, operation);
     return target;
+}
+
+function withQueryClient(read: () => unknown): unknown {
+    try {
+        return read();
+    } catch (error) {
+        if (
+            error instanceof Error &&
+            error.message.startsWith(MISSING_QUERY_CLIENT_MESSAGE)
+        ) {
+            return undefined;
+        }
+        throw error;
+    }
 }

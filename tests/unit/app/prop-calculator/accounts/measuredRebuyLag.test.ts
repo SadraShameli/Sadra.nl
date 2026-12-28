@@ -43,7 +43,6 @@ function account(overrides: Record<string, unknown> = {}) {
         accountSize: 50_000,
         archivedAt: null,
         copyGroupId: null,
-        createdAt: new Date('2026-08-01T12:00:00Z'),
         currentPlanRulesFingerprint: null,
         dashboardConvention: DashboardBalanceConvention.Nominal,
         externalAlias: null,
@@ -69,7 +68,6 @@ function account(overrides: Record<string, unknown> = {}) {
         status: AccountStatus.Active,
         tags: [],
         tracking: AccountTracking.Modeled,
-        updatedAt: new Date('2026-08-01T12:00:00Z'),
         userId: USER_ID,
         ...overrides,
     };
@@ -79,11 +77,10 @@ function event(id: string, kind: AccountEventKind, occurredOn: string) {
     return {
         accountId: PRIOR_ID,
         createdAt: new Date(`${occurredOn}T12:00:00Z`),
-        detail: { changes: [], note: null },
+        detail: {},
         id,
         kind,
         occurredOn,
-        updatedAt: new Date(`${occurredOn}T12:00:00Z`),
         userId: USER_ID,
     };
 }

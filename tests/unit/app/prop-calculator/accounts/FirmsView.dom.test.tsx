@@ -125,7 +125,7 @@ vi.mock('~/trpc/react', async () => {
                     set: {
                         mutation: () => ({
                             isPending: false,
-                            mutateAsync: harness.set,
+                            mutate: harness.set,
                         }),
                     },
                 },

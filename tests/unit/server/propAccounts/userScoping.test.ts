@@ -102,7 +102,6 @@ const VALID_INPUTS: Readonly<Record<string, unknown>> = {
     },
     'decision.latestForAll': undefined,
     'decision.list': { accountId: IDS.account },
-    'decision.listForAccount': { id: IDS.account },
     'decision.recordActual': { actualRiskCents: 30_000, id: IDS.decision },
     'dpAdvice.latestForAll': undefined,
     'dpAdvice.listForAccount': { id: IDS.account },
