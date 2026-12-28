@@ -1,7 +1,7 @@
 'use client';
 
 import { ChartNoAxesColumn, ChevronDown } from 'lucide-react';
-import { useId, useState } from 'react';
+import { Suspense, useId, useState } from 'react';
 
 import { ChartSize, ChartSkeleton } from '~/components/ChartSkeleton';
 import { SegmentedSwitch } from '~/components/dashboard';
@@ -181,20 +181,22 @@ export function AccountingChart<T extends AccountingChartPeriod>({
             {isPending || AccountingPlot === null ? (
                 <ChartSkeleton size={size} />
             ) : (
-                <AccountingPlot
-                    config={config}
-                    descriptionId={descriptionId}
-                    isWide={isWide}
-                    rows={chartRows}
-                    scale={scale}
-                    series={visible.map((metric) => ({
-                        key: metric.key,
-                        style: styleOf(metric),
-                    }))}
-                    size={size}
-                    style={style}
-                    unit={unit}
-                />
+                <Suspense fallback={<ChartSkeleton size={size} />}>
+                    <AccountingPlot
+                        config={config}
+                        descriptionId={descriptionId}
+                        isWide={isWide}
+                        rows={chartRows}
+                        scale={scale}
+                        series={visible.map((metric) => ({
+                            key: metric.key,
+                            style: styleOf(metric),
+                        }))}
+                        size={size}
+                        style={style}
+                        unit={unit}
+                    />
+                </Suspense>
             )}
             <ChartData metrics={columns} rows={chartRows} title={title} />
         </ToolPanel>

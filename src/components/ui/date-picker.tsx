@@ -5,6 +5,7 @@ import * as React from 'react';
 
 import { Button } from '~/components/ui/button';
 import type { CalendarWeekStart } from '~/components/ui/calendar';
+import { loadRangeCalendar, warmUp } from '~/components/ui/calendarParts';
 import { FIELD_SURFACE_CLASS } from '~/components/ui/field-surface';
 import { IsoDatePicker } from '~/components/ui/iso-date-picker';
 import {
@@ -56,10 +57,7 @@ interface DateRangePickerProperties extends RangeCalendarProperties {
 
 const WIDE_SCREEN = '(width >= 768px)';
 
-async function loadCalendar() {
-    const calendar = await import('~/components/ui/range-calendar');
-    return calendar.RangeCalendar;
-}
+void warmUp(loadRangeCalendar);
 
 export { DateSpan } from '~/components/ui/date-span';
 
@@ -116,7 +114,11 @@ export function DateRangePicker({
     const isWide = useDoesMediaMatch(WIDE_SCREEN);
     const [isOpen, setIsOpen] = React.useState(false);
     useOnLeave(() => setIsOpen(false));
-    const RangeCalendar = useLateWindow(loadCalendar, isOpen, setIsOpen);
+    const RangeCalendar = useLateWindow(
+        loadRangeCalendar,
+        isOpen,
+        setIsOpen,
+    );
     const isShown = isOpen && RangeCalendar !== null;
     const chosen =
         value?.from && isClient

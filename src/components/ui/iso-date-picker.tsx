@@ -6,6 +6,7 @@ import * as React from 'react';
 
 import { Button } from '~/components/ui/button';
 import type { CalendarWeekStart } from '~/components/ui/calendar';
+import { loadCalendar, warmUp } from '~/components/ui/calendarParts';
 import { Input } from '~/components/ui/input';
 import {
     CALENDAR_POPOVER_CLASS,
@@ -23,10 +24,7 @@ import { cn } from '~/lib/utilities';
 
 const ISO_DATE_FORMAT = 'yyyy-MM-dd';
 
-async function loadCalendar() {
-    const calendar = await import('~/components/ui/calendar');
-    return calendar.Calendar;
-}
+void warmUp(loadCalendar);
 
 export function IsoDatePicker({
     'aria-describedby': ariaDescribedBy,
