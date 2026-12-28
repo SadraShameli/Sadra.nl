@@ -1,4 +1,4 @@
-import { type AccountsText } from './AccountsMessage';
+import type { AccountsText } from './AccountsMessage';
 
 export enum RuleViolationKind {
     BrokeDailyStop = 'broke-daily-stop',

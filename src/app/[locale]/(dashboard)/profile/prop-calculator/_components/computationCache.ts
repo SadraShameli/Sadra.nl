@@ -1,4 +1,4 @@
-import { type ComputationId, type ComputationResultMap } from './ComputationId';
+import type { ComputationId, ComputationResultMap } from './ComputationId';
 
 export type ComputationInitial<Id extends ComputationId> =
     | {

@@ -3,6 +3,8 @@
 import { useCallback, useRef, useState } from 'react';
 import { z } from 'zod';
 
+import { namePageOwner } from '~/lib/auth/pageOwner';
+import { tellRefusedLogin } from '~/lib/auth/refusedLogin';
 import { errorText, isErrorText } from '~/lib/i18n/ErrorText';
 import { useErrorText } from '~/lib/i18n/useText';
 
@@ -30,6 +32,7 @@ export interface StreamHandle<TEvent> {
     error: null | string;
     events: TEvent[];
     isCutOff: boolean;
+    lastEventAt: number;
     reset: () => void;
     running: boolean;
     start: (request: RequestInit & { url: string }) => Promise<void>;
@@ -40,6 +43,7 @@ export function useImportStream<TEvent extends { kind: string }>(
 ): StreamHandle<TEvent> {
     const translateError = useErrorText();
     const [events, setEvents] = useState<TEvent[]>([]);
+    const [lastEventAt, setLastEventAt] = useState(0);
     const [running, setRunning] = useState(false);
     const [error, setError] = useState<null | string>(null);
     const [isCutOff, setIsCutOff] = useState(false);
@@ -57,7 +61,7 @@ export function useImportStream<TEvent extends { kind: string }>(
     }, []);
 
     const start = useCallback(
-        async ({ url, ...init }: RequestInit & { url: string }) => {
+        async ({ headers, url, ...init }: RequestInit & { url: string }) => {
             controllerReference.current?.abort();
             const controller = new AbortController();
             controllerReference.current = controller;
@@ -71,9 +75,11 @@ export function useImportStream<TEvent extends { kind: string }>(
             try {
                 const response = await fetch(url, {
                     ...init,
+                    headers: namePageOwner(new Headers(headers)),
                     signal: controller.signal,
                 });
                 if (!response.ok || !response.body) {
+                    if (response.status === FORBIDDEN) tellRefusedLogin();
                     isRefused = response.status <= INTERNAL_SERVER_ERROR;
                     throw new Error(
                         isRefused || connectionLost === undefined
@@ -114,6 +120,7 @@ export function useImportStream<TEvent extends { kind: string }>(
                                 found = StreamEnding.Done;
                             }
                             setEvents((previous) => [...previous, event]);
+                            setLastEventAt(Date.now());
                         } catch {}
                     }
                     return found;
@@ -160,6 +167,7 @@ export function useImportStream<TEvent extends { kind: string }>(
         error: error === null ? null : translateError(error),
         events,
         isCutOff,
+        lastEventAt,
         reset,
         running,
         start,

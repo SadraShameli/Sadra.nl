@@ -1,4 +1,4 @@
-import { type Instant } from 'next';
+import type { Instant } from 'next';
 import { notFound } from 'next/navigation';
 
 export { notFoundMetadata as generateMetadata } from '~/lib/site/notFoundMetadata';

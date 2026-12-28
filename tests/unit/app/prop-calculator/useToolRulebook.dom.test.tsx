@@ -27,12 +27,12 @@ interface SessionResult {
 const queryMock = vi.hoisted(() => vi.fn());
 const sessionMock = vi.hoisted(() => vi.fn());
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => sessionMock() as SessionResult,
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

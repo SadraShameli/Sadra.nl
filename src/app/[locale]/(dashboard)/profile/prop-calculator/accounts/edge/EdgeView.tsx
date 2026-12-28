@@ -1,5 +1,7 @@
 'use client';
 
+import '~/lib/plainZodWords';
+
 import { useQuery } from '@tanstack/react-query';
 import { ListChecks } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
@@ -26,9 +28,9 @@ import { FieldError } from '~/components/ui/field';
 import { FilterIsoDateRange } from '~/components/ui/filter-iso-date-range';
 import InfoPopover from '~/components/ui/info-popover';
 import { SkeletonText } from '~/components/ui/skeleton';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { Link } from '~/lib/i18n/navigation';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     MAX_ACCOUNT_DATE_YEAR,

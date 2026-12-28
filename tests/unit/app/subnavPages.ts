@@ -1,6 +1,6 @@
-import {
-    type RouteSubnavItem,
-    type SubnavPage,
+import type {
+    RouteSubnavItem,
+    SubnavPage,
 } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import { dashboardLocation } from '~/app/[locale]/(dashboard)/_components/navigationItems';
 

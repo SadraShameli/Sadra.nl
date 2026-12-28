@@ -15,10 +15,10 @@ import { useText } from '~/lib/i18n/useText';
 import { OverviewEmptyPanel, OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
-import { type OverviewText } from './OverviewText';
-import {
-    type PayoutTimingCardModel,
-    type PayoutTimingFigure,
+import type { OverviewText } from './OverviewText';
+import type {
+    PayoutTimingCardModel,
+    PayoutTimingFigure,
 } from './payoutTimingModel';
 
 enum PayoutTimingColumn {

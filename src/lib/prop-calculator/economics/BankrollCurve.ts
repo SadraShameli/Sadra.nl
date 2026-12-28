@@ -1,13 +1,13 @@
 import {
     CENTS_PER_DOLLAR,
-    dollars,
     type Dollars,
+    dollars,
     fraction,
     type Fraction0to1,
     TRADING_DAYS_PER_MONTH,
 } from '~/lib/prop-calculator/core';
 import { mulberry32 } from '~/lib/prop-calculator/rng';
-import { type SimOutputs } from '~/lib/prop-calculator/simulator';
+import type { SimOutputs } from '~/lib/prop-calculator/simulator';
 import { mean } from '~/lib/prop-calculator/stats';
 
 import { bankrollAttemptsAt, bankrollCohortRisk } from './BankrollRiskFigures';

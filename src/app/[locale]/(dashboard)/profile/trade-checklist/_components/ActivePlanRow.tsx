@@ -3,8 +3,6 @@
 import { ChevronDown, ListChecks, Pencil } from 'lucide-react';
 import { useTransition } from 'react';
 
-import type { TradingPlanRow } from '~/lib/trading/types';
-
 import {
     BlockableLink,
     useAskBeforeLosingChanges,
@@ -22,10 +20,13 @@ import {
     DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { pageOwner } from '~/lib/auth/pageOwner';
+import { answerOf } from '~/lib/auth/refusedLogin';
 import { useText } from '~/lib/i18n/useText';
 import { routes, withQuery } from '~/lib/site/routes';
 import { setActiveTradingPlan } from '~/lib/trading/actions';
 import { isStarterPlan } from '~/lib/trading/planText';
+import type { TradingPlanRow } from '~/lib/trading/types';
 
 export function ActivePlanRow({
     activePlan,
@@ -44,7 +45,9 @@ export function ActivePlanRow({
         askBeforeLosing(() =>
             startSwitch(async () => {
                 try {
-                    await setActiveTradingPlan({ planId });
+                    await answerOf(
+                        setActiveTradingPlan({ planId }, pageOwner()),
+                    );
                 } catch (error) {
                     reportActionFailure(error, t('history.switchPlanFailed'));
                 }
@@ -66,7 +69,7 @@ export function ActivePlanRow({
                     {isPagePending ? (
                         <SkeletonText className="w-40" />
                     ) : (
-                        activePlan.name
+                        <bdi>{activePlan.name}</bdi>
                     )}
                 </p>
             </div>
@@ -102,7 +105,7 @@ export function ActivePlanRow({
                                     key={plan.id}
                                     value={plan.id}
                                 >
-                                    {plan.name}
+                                    <bdi>{plan.name}</bdi>
                                 </DropdownMenuRadioItem>
                             ))}
                         </DropdownMenuRadioGroup>

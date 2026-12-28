@@ -10,9 +10,9 @@ import {
     YAxis,
 } from 'recharts';
 
-import { type TickText } from './tick-text';
-import { type TimeAxis } from './time-axis';
-import { type ValueScale } from './value-scale';
+import type { TickText } from './tick-text';
+import type { TimeAxis } from './time-axis';
+import type { ValueScale } from './value-scale';
 
 export const CHART_MARGIN = { bottom: 0, left: 0, right: 0, top: 8 } as const;
 
@@ -161,7 +161,7 @@ export function ChartPeriodAxis({
                 dataKey={dataKey}
                 interval={0}
                 tick={edgeTick}
-                tickFormatter={text}
+                {...(text && { tickFormatter: text })}
                 ticks={periodTicksOf(names, plot?.width, text)}
             />
         );
@@ -171,7 +171,7 @@ export function ChartPeriodAxis({
             dataKey={dataKey}
             interval="equidistantPreserveStart"
             minTickGap={16}
-            tickFormatter={text}
+            {...(text && { tickFormatter: text })}
         />
     );
 }
@@ -234,17 +234,15 @@ export function ChartValueAxis({
             />
             {hasGrid && low < 0 && high > 0 && (
                 <ReferenceLine
-                    label={
-                        zeroLabel === undefined
-                            ? undefined
-                            : {
-                                  ...CHART_REFERENCE_LABEL_PROPS,
-                                  position: isZeroLabelAtEnd
-                                      ? 'insideBottomRight'
-                                      : 'insideBottomLeft',
-                                  value: zeroLabel,
-                              }
-                    }
+                    {...(zeroLabel !== undefined && {
+                        label: {
+                            ...CHART_REFERENCE_LABEL_PROPS,
+                            position: isZeroLabelAtEnd
+                                ? 'insideBottomRight'
+                                : 'insideBottomLeft',
+                            value: zeroLabel,
+                        },
+                    })}
                     stroke="var(--ink-muted)"
                     y={0}
                     yAxisId={axisId}

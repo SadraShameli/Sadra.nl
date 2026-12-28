@@ -2,6 +2,14 @@ import {
     getErrorShape,
     getTRPCErrorFromUnknown,
 } from '@trpc/server/unstable-core-do-not-import';
+import {
+    createFakeDatabase,
+    type FakeDatabaseError,
+    type FakeRow,
+    type IssuedQuery,
+    readTable,
+    writeTable,
+} from '~tests/unit/server/fakeDatabase';
 
 import {
     AccountEventKind,
@@ -25,18 +33,9 @@ import {
     DEFAULT_RULEBOOK,
     DP_ADVICE_SOLVER_VERSION,
 } from '~/lib/prop-calculator/advisor';
-import { type PropMutationRejection } from '~/lib/schemas/propAccountOutputs';
+import type { PropMutationRejection } from '~/lib/schemas/propAccountOutputs';
 import { propAccountsRouter } from '~/server/api/routers/propAccounts';
 import { createCallerFactory } from '~/server/api/trpc';
-
-import {
-    createFakeDatabase,
-    type FakeDatabaseError,
-    type FakeRow,
-    type IssuedQuery,
-    readTable,
-    writeTable,
-} from '../fakeDatabase';
 import './resetModulesAfterFile';
 import {
     bankrollTransferRow,

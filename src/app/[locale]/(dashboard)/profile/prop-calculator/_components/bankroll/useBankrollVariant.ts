@@ -4,11 +4,11 @@ import { useMemo } from 'react';
 
 import { useCalculatorInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
 import { useToolRulebook } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolRulebook';
-import { type BankrollPlanVariantInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
-import { type RulebookParameters } from '~/lib/prop-calculator/advisor';
+import type { BankrollPlanVariantInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
+import type { RulebookParameters } from '~/lib/prop-calculator/advisor';
 
 import { bankrollVariantFor } from './bankrollModel';
-import { type RulebookSource } from './rulebookSource';
+import type { RulebookSource } from './rulebookSource';
 
 export interface BankrollVariant {
     readonly rulebook: RulebookParameters;

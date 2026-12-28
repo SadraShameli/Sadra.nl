@@ -8,7 +8,6 @@ import {
     runLadderSearch,
     scoreLadder,
 } from '~/lib/prop-calculator/core';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     buildFundedCandidates,
     FundedCandidateBuildKind,
@@ -33,11 +32,11 @@ import {
     type FundedSweepOptimumResult,
     FundedSweepOptimumResultKind,
 } from './EngineOptimum';
-import {
-    type EngineOptimumRequest,
-    type FundedSweepFreshRequest,
-    type LadderSearchRequest,
-    type LadderSearchRequestSource,
+import type {
+    EngineOptimumRequest,
+    FundedSweepFreshRequest,
+    LadderSearchRequest,
+    LadderSearchRequestSource,
 } from './EngineOptimumRequest';
 import { applyEnginePolicy } from './EnginePolicyBuilder';
 import {
@@ -45,6 +44,8 @@ import {
     runFundedFromStateSweep,
 } from './FundedFromStateSweep';
 import { fundedWinnerPolicyOf } from './FundedWinnerPolicy';
+import { LadderEngineOptimumResultKind } from './LadderEngineOptimumResultKind';
+import { type LadderGridRefusal, LadderRefusalKind } from './LadderRefusal';
 import {
     type NextPayoutProjection,
     runNextPayoutProjection,
@@ -56,15 +57,6 @@ import {
 import { applyPersonalDayLimits, ladderUnderPersonalDayLimits } from './policy';
 
 const DOCUMENTED_LADDER_SEED_OFFSET = 1;
-
-export enum LadderEngineOptimumResultKind {
-    Refused = 'refused',
-    Scored = 'scored',
-}
-
-export enum LadderRefusalKind {
-    GridTooLarge = 'grid-too-large',
-}
 
 export type EngineOptimumRunnerResult =
     | FundedFromStateEngineOptimumResult
@@ -87,12 +79,6 @@ export interface FundedSweepEngineOptimumResult {
 export type LadderEngineOptimumResult =
     LadderRefusedEngineOptimumResult | LadderScoredEngineOptimumResult;
 
-export interface LadderGridRefusal {
-    readonly kind: LadderRefusalKind.GridTooLarge;
-    readonly limit: number;
-    readonly size: number;
-}
-
 export interface LadderRefusedEngineOptimumResult {
     readonly kind: LadderEngineOptimumResultKind.Refused;
     readonly refusal: LadderGridRefusal;
@@ -100,7 +86,7 @@ export interface LadderRefusedEngineOptimumResult {
 }
 
 export interface LadderScoredEngineOptimumResult {
-    readonly documentedScore?: LadderScore;
+    readonly documentedScore?: LadderScore | undefined;
     readonly kind: LadderEngineOptimumResultKind.Scored;
     readonly ladder: LadderSearchResult;
     readonly source: LadderSearchRequestSource;
@@ -114,16 +100,6 @@ export interface NextPayoutProjectionEngineOptimumResult {
 export interface PayoutSizeSweepEngineOptimumResult {
     readonly source: AdviceSource.PayoutSizeSweep;
     readonly sweep: PayoutSizeSweepResult;
-}
-
-export function ladderRefusalText(
-    { format, t }: EngineText,
-    refusal: LadderGridRefusal,
-): string {
-    return t('advisor.engine.ladderRefused', {
-        limit: format.count(refusal.limit),
-        size: format.count(refusal.size),
-    });
 }
 
 export function runEngineOptimum(

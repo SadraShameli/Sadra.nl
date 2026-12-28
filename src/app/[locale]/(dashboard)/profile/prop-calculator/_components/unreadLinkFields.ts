@@ -5,7 +5,7 @@ import {
     CalculatorUrlParameter,
 } from '~/lib/schemas/url';
 
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 
 export type UnreadLinkField = keyof CalculatorScalarFields | LinkOwnField;
 

@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ADVICE_TEXTS } from '~tests/stubs/adviceTexts';
 
 import {
     AdviceDisplayKind,
@@ -31,7 +33,6 @@ import {
     runEngineOptimum,
 } from '~/lib/prop-calculator/advisor';
 
-import { ADVICE_TEXTS } from '../../../../stubs/adviceTexts';
 import { NO_PERSONAL_LIMITS } from './personalLimitsFixture';
 
 const APEX_EOD_ID = {

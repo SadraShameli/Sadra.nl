@@ -5,14 +5,16 @@ import {
     type PointerEvent,
     useEffect,
     useRef,
-    useState,
 } from 'react';
 
-import {
-    type DropdownMenu,
-    type DropdownMenuContent,
-    type DropdownMenuTrigger,
+import { isWriting } from '~/components/isWriting';
+import { type OpenedPart, useOpenedPart } from '~/components/openedPart';
+import type {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
+import { isFocusElsewhere } from '~/components/ui/use-return-focus';
 
 const OPEN_DELAY_MS = 80;
 const CLOSE_DELAY_MS = 180;
@@ -29,6 +31,7 @@ interface HoverMenu {
         ComponentProps<typeof DropdownMenu>,
         'modal' | 'onOpenChange' | 'open'
     >;
+    readonly opened: OpenedPart;
     readonly trigger: Pick<
         ComponentProps<typeof DropdownMenuTrigger>,
         'onPointerDown' | 'onPointerEnter' | 'onPointerLeave' | 'ref'
@@ -36,7 +39,9 @@ interface HoverMenu {
 }
 
 export function useHoverMenu(): HoverMenu {
-    const [isOpen, setIsOpen] = useState(false);
+    const opened = useOpenedPart();
+    const { openedAt, setIsOpen } = opened;
+    const isOpen = openedAt !== null;
     const button = useRef<HTMLButtonElement>(null);
     const isHovering = useRef(false);
     const hasLeft = useRef(false);
@@ -53,6 +58,7 @@ export function useHoverMenu(): HoverMenu {
         clearTimeout(timer.current);
         if (isOpen) return;
         wait(() => {
+            if (isWriting()) return;
             focusedBefore.current = document.activeElement;
             isHovering.current = true;
             hasLeft.current = false;
@@ -75,6 +81,7 @@ export function useHoverMenu(): HoverMenu {
             onCloseAutoFocus: (event) => {
                 if (!hasLeft.current) return;
                 event.preventDefault();
+                if (isFocusElsewhere(event)) return;
                 if (focusedBefore.current instanceof HTMLElement)
                     focusedBefore.current.focus({ preventScroll: true });
             },
@@ -98,9 +105,10 @@ export function useHoverMenu(): HoverMenu {
             },
             open: isOpen,
         },
+        opened,
         trigger: {
             onPointerDown: (event) => {
-                if (isHovering.current) event.preventDefault();
+                if (isHovering.current && isOpen) event.preventDefault();
             },
             onPointerEnter: enter,
             onPointerLeave: leave,

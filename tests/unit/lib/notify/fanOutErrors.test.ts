@@ -1,35 +1,32 @@
 import { createElement, type ReactElement } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { createFakeDatabase } from '~tests/unit/server/fakeDatabase';
 
 import { EmailKind } from '~/lib/email/EmailKind';
 import { EmailMessage } from '~/lib/email/message';
-import { EVENT_TYPES } from '~/lib/notify/types';
+import { scheduleFanOut } from '~/lib/notify';
 
 const state = vi.hoisted(() => ({
     captureError: vi.fn(),
-    tasks: [] as (() => Promise<void>)[],
+    keepMail:
+        vi.fn<(db: unknown, message: { to: string }) => Promise<boolean>>(),
 }));
 
-vi.mock('server-only', () => ({}));
-vi.mock('next/server', () => ({
-    after: (task: () => Promise<void>) => {
-        state.tasks.push(task);
-    },
-}));
 vi.mock('~/lib/observability/logger', () => ({
     captureError: state.captureError,
 }));
-vi.mock('~/lib/email', () => ({
-    mailer: { send: () => Promise.reject(new Error('provider down')) },
-}));
+vi.mock('~/lib/email', () => ({ keepMail: state.keepMail }));
 vi.mock('~/server/db', async () => {
     const { databaseSchema } = await import('~/server/db/databaseSchema');
-    const { createFakeDatabase } = await import('../../server/fakeDatabase');
-    const { database } = createFakeDatabase(() => [
-        { email: 'subscriber@x.test', id: 'user-7' },
-    ]);
-    return { ...databaseSchema, db: database };
+    return databaseSchema;
 });
+
+const SUBSCRIBERS = [
+    { email: 'first@x.test', id: 'user-1' },
+    { email: 'second@x.test', id: 'user-2' },
+];
+const KEPT = ['savepoint sp1', 'release savepoint sp1'];
+const UNDONE = ['savepoint sp1', 'rollback to savepoint sp1'];
 
 class AlertEmail extends EmailMessage {
     readonly kind = EmailKind.LoudnessAlert;
@@ -39,23 +36,63 @@ class AlertEmail extends EmailMessage {
         super();
     }
 
-    protected content(): ReactElement {
+    content(): ReactElement {
         return createElement('p', null, 'Alert');
     }
 }
 
+async function fanOut(): Promise<string[]> {
+    const { database, queries } = createFakeDatabase(({ text }) =>
+        text.startsWith('select') ? SUBSCRIBERS : [],
+    );
+    await database.transaction((transaction) =>
+        scheduleFanOut(
+            transaction,
+            'loudness_alert',
+            (_, to) => new AlertEmail(to),
+            'notify.test',
+        ),
+    );
+    return queries
+        .map(({ text }) => text)
+        .filter((text) => !text.startsWith('select'));
+}
+
+beforeEach(() => {
+    vi.resetAllMocks();
+    state.keepMail.mockResolvedValue(true);
+});
+
 describe('scheduleFanOut', () => {
-    it('reports a failed delivery by user id, never by address', async () => {
-        const { scheduleFanOut } = await import('~/lib/notify');
+    it('keeps one mail for everybody who wants it, in the same transaction', async () => {
+        await expect(fanOut()).resolves.toEqual([
+            'begin',
+            ...KEPT,
+            ...KEPT,
+            ...KEPT,
+            'commit',
+        ]);
+        expect(state.keepMail.mock.calls.map(([, { to }]) => to)).toEqual([
+            'first@x.test',
+            'second@x.test',
+        ]);
+        expect(state.captureError).not.toHaveBeenCalled();
+    });
 
-        const [eventType] = EVENT_TYPES;
-        if (eventType === undefined) throw new TypeError('no event types');
-        scheduleFanOut(eventType, (_, to) => new AlertEmail(to), 'notify.test');
-        await Promise.all(state.tasks.map((task) => task()));
+    it('leaves out only who it failed for, and reports no address', async () => {
+        state.keepMail.mockRejectedValueOnce(new Error('no room'));
 
+        await expect(fanOut()).resolves.toEqual([
+            'begin',
+            ...KEPT,
+            ...UNDONE,
+            ...KEPT,
+            'commit',
+        ]);
         expect(state.captureError).toHaveBeenCalledOnce();
         const reported = JSON.stringify(state.captureError.mock.calls);
-        expect(reported).toContain('user-7');
-        expect(reported).not.toContain('subscriber@x.test');
+        expect(reported).toContain('loudness_alert');
+        expect(reported).toContain('user-1');
+        expect(reported).not.toContain('@x.test');
     });
 });

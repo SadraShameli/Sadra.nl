@@ -1,5 +1,5 @@
-import { type propOverviewFunnelMessages } from '~/lib/i18n/messages/en/propOverview/funnel';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewFunnelMessages } from '~/lib/i18n/messages/en/propOverview/funnel';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewFunnelMessages: Translated<
     typeof propOverviewFunnelMessages

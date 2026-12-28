@@ -4,7 +4,7 @@ import { Copy } from 'lucide-react';
 import { useMemo } from 'react';
 import { toast } from 'sonner';
 
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import {
     accountOptInOptions,
     accountPlanOptions,
@@ -20,10 +20,10 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '~/components/ui/dialog';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
 import { compareText, planNameOf } from '~/lib/prop-accounts';
-import { type AccountsText } from '~/lib/prop-accounts/core';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import { ALL_FIRMS } from '~/lib/prop-calculator';
 
 enum PlanCodeColumn {
@@ -68,7 +68,7 @@ export function PlanCodesDialog() {
                     <DialogTitle>{t('plans.title')}</DialogTitle>
                 </DialogHeader>
                 <DataTable
-                    className="*:data-[slot=data-table-toolbar]:sticky *:data-[slot=data-table-toolbar]:top-8 *:data-[slot=data-table-toolbar]:z-9 *:data-[slot=data-table-toolbar]:-my-2 *:data-[slot=data-table-toolbar]:bg-card *:data-[slot=data-table-toolbar]:py-2"
+                    className="*:data-[slot=data-table-toolbar]:sticky *:data-[slot=data-table-toolbar]:top-8 *:data-[slot=data-table-toolbar]:z-9 *:data-[slot=data-table-toolbar]:-my-2 *:data-[slot=data-table-toolbar]:bg-card *:data-[slot=data-table-toolbar]:py-2 *:data-[slot=data-table-toolbar]:[--bars-above:0px]"
                     columns={[
                         {
                             accessorFn: (row) => row.firm,

@@ -1,6 +1,6 @@
 import { TRADING_DAYS_PER_MONTH } from './constants';
-import { type DatedCharge } from './DatedCharge';
-import { type Dollars, type Percent0to100 } from './lib/units';
+import type { DatedCharge } from './DatedCharge';
+import type { Dollars, Percent0to100 } from './lib/units';
 
 export enum RetryKind {
     Rebuy = 'rebuy',
@@ -9,10 +9,10 @@ export enum RetryKind {
 
 export interface CouponDiscounts {
     activationPercent: Percent0to100;
-    bundlePercent?: Percent0to100;
+    bundlePercent?: Percent0to100 | undefined;
     evalPercent: Percent0to100;
-    monthlySubscriptionPercent?: Percent0to100;
-    resetPercent?: Percent0to100;
+    monthlySubscriptionPercent?: Percent0to100 | undefined;
+    resetPercent?: Percent0to100 | undefined;
 }
 
 export interface EvalPhaseBilling {
@@ -33,9 +33,9 @@ export interface FeeSchedule {
     monthlySubscription: Dollars;
     oneTimeEval: Dollars;
     reset: Dollars;
-    retry?: RetryKind;
-    undiscountableEval?: Dollars;
-    undiscountableReset?: Dollars;
+    retry?: RetryKind | undefined;
+    undiscountableEval?: Dollars | undefined;
+    undiscountableReset?: Dollars | undefined;
 }
 
 export function activationFee(

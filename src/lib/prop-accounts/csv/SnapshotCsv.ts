@@ -1,9 +1,4 @@
-import { type z } from 'zod';
-
-import type {
-    PropAccountRow,
-    PropAccountSnapshotRow,
-} from '~/server/db/schemas/prop';
+import type { z } from 'zod';
 
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';
 import {
@@ -30,6 +25,10 @@ import {
     snapshotBulkCreateSchema,
     snapshotCreateSchema,
 } from '~/lib/schemas/propAccounts';
+import type {
+    PropAccountRow,
+    PropAccountSnapshotRow,
+} from '~/server/db/schemas/prop';
 
 import {
     appendCsvIssues,

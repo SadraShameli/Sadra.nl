@@ -1,5 +1,5 @@
-import { type propEnginePortfolioMessages } from '~/lib/i18n/messages/en/propEngine/portfolio';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propEnginePortfolioMessages } from '~/lib/i18n/messages/en/propEngine/portfolio';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropEnginePortfolioMessages: Translated<
     typeof propEnginePortfolioMessages

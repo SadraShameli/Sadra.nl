@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 import { ALL_FIRMS } from '~/lib/prop-calculator';
 import {
@@ -10,8 +11,6 @@ import {
     computeFundedStateValue,
     warmFirmsRegistryCache,
 } from '~/lib/prop-calculator/core/FundedStateValue';
-
-import { withSeptemberRules } from '../fixtures/septemberRules';
 
 async function ftmoGrowthCoarse(cycleBaselineFineRangeMultiple: number) {
     await warmFirmsRegistryCache();

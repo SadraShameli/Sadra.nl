@@ -6,11 +6,11 @@ import {
     Shape,
 } from 'three';
 
-import { type OutlinePoint } from '~/lib/site/stage/GearTrain';
+import type { OutlinePoint } from '~/lib/site/stage/GearTrain';
 import { circlePath, extrude, lathe } from '~/lib/site/stage/StageGeometry';
 
 import { block } from './Block';
-import { type SensorMaterials } from './SensorMaterials';
+import type { SensorMaterials } from './SensorMaterials';
 
 const THREAD_RADIUS = 0.088;
 const THREAD_BASE = 0.045;

@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 
 import { tabTitle } from '~/lib/site/tabTitle';
 
-import { type AuthHeadingId } from './AuthCard';
+import type { AuthHeadingId } from './AuthCard';
 
 export function TabTitle({ heading }: { readonly heading: AuthHeadingId }) {
     const t = useTranslations('auth.headings');

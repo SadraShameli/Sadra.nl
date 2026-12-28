@@ -1,5 +1,5 @@
 import { ChevronRight, type LucideIcon } from 'lucide-react';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import {
     Item,
@@ -9,7 +9,7 @@ import {
     ItemMedia,
     ItemTitle,
 } from '~/components/ui/item';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import { Link } from '~/lib/i18n/navigation';
 import { cn } from '~/lib/utilities';
 

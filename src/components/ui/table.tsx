@@ -1,5 +1,7 @@
+import { useTranslations } from 'next-intl';
 import type * as React from 'react';
 
+import { SCROLLED_BY_KEYS } from '~/components/ui/scrolledByKeys';
 import { cn } from '~/lib/utilities';
 
 type TableContainerProperties = Pick<
@@ -15,16 +17,26 @@ function Table({
     containerClassName,
     containerProps,
     isFirstColumnFixed = false,
+    isScrolledByKeys = false,
     ...properties
 }: React.ComponentProps<'table'> & {
-    readonly containerClassName?: string;
+    readonly containerClassName?: string | undefined;
     readonly containerProps?: TableContainerProperties;
     readonly isFirstColumnFixed?: boolean;
+    readonly isScrolledByKeys?: boolean;
 }) {
+    const t = useTranslations('common.table');
     return (
         <div
-            className={cn('relative w-full overflow-auto', containerClassName)}
+            className={cn(
+                'relative w-full overflow-auto focus-visible:-outline-offset-2!',
+                containerClassName,
+            )}
             data-slot="table-container"
+            {...(isScrolledByKeys && {
+                ...SCROLLED_BY_KEYS,
+                'aria-label': t('name'),
+            })}
             {...containerProps}
         >
             <table

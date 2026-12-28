@@ -1,5 +1,5 @@
-import { type Dollars } from './lib/units';
-import { type PayoutLadder } from './PayoutTiers';
+import type { Dollars } from './lib/units';
+import type { PayoutLadder } from './PayoutTiers';
 
 export enum PayoutGate {
     AccountConcluded = 'account-concluded',

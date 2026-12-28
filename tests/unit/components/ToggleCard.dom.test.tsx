@@ -58,6 +58,14 @@ describe('the checkbox card', () => {
         );
     });
 
+    it('holds no group inside its label, which would leave the control without a name', () => {
+        const container = render();
+        expect(container.querySelector('label')?.textContent).toContain(
+            'Behind a clear high or low',
+        );
+        expect(container.querySelector('label [role="group"]')).toBeNull();
+    });
+
     it('unchecks on a second click', () => {
         const container = render();
         act(() => checkboxIn(container)?.click());

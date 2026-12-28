@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import {
@@ -7,8 +8,6 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/unreadLinkFields';
 import { encodeState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/urlState';
 import { ALL_FIRMS } from '~/lib/prop-calculator';
-
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
 
 function unread(query: string) {
     return unreadLinkFields(new URLSearchParams(query), ALL_FIRMS);

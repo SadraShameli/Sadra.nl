@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { type UseFormReturn, useFormState } from 'react-hook-form';
 
-import { FormControlField, FormTextField } from '~/components/FormFields';
+import { FormControlField, FormTextField } from '~/components/FormTextFields';
 import { useBlockNavigationWhile } from '~/components/NavigationBlocker';
 import { ObjectCardNotice } from '~/components/ObjectCardNotice';
 import { Button } from '~/components/ui/button';
@@ -13,8 +13,11 @@ import { Input } from '~/components/ui/input';
 import { Label } from '~/components/ui/label';
 import { Spinner } from '~/components/ui/spinner';
 import { Textarea } from '~/components/ui/textarea';
+import { useOnDiscard } from '~/components/useOnDiscard';
 import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
-import { type ContactInput } from '~/lib/schemas/contact';
+import type { ContactInput } from '~/lib/schemas/contact';
+
+import { preloadMessageForm } from './useSendMessage';
 
 export function ContactForm({
     failure,
@@ -32,9 +35,10 @@ export function ContactForm({
     readonly startsAtMessage: boolean;
 }) {
     const t = useTranslations('site.contact');
-    const { control, handleSubmit, register, setFocus } = form;
+    const { control, handleSubmit, register, reset, setFocus } = form;
     const { isDirty } = useFormState({ control });
     useBlockNavigationWhile(isDirty);
+    useOnDiscard(() => reset());
     const typedFieldChecks = useTypedFieldChecks(form);
 
     useEffect(() => {
@@ -50,6 +54,7 @@ export function ContactForm({
             className="contact-form"
             method="post"
             noValidate
+            onFocus={() => void preloadMessageForm()}
             onSubmit={submit}
             {...typedFieldChecks}
         >

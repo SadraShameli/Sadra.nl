@@ -1,13 +1,13 @@
-import { type z } from 'zod';
+import type { z } from 'zod';
 
-import { accountEventKindLabel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import { accountEventKindLabel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/recordLabels';
 import {
     type AccountLifecycleState,
     applyLifecycleEvent,
     LifecycleOutcomeKind,
     type PlanLifecycleFacts,
 } from '~/lib/prop-accounts';
-import { type AccountsText } from '~/lib/prop-accounts/core';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import {
     eventRecordSchema,
     requiresEventNote,

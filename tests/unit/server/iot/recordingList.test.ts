@@ -1,9 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
+import { createFakeDatabase } from '~tests/unit/server/fakeDatabase';
 
 import { recordingsRouter } from '~/server/api/routers/iot/recording';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
-import { createFakeDatabase } from '../fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {
@@ -32,9 +31,7 @@ describe('recording.getRecordings', () => {
         )({
             db: database,
             headers: new Headers(),
-            session: {
-                user: { email: 'someone@example.com', id: 'u1', role: 'user' },
-            } as never,
+            session: null,
         });
 
         const result = await caller.recording.getRecordings();

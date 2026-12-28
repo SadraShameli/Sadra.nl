@@ -1,18 +1,13 @@
-import type { TimeWindow } from './types';
+import { wallClockIn } from '~/lib/wallClock';
 
 import { dateKey, dayOfWeek } from './analytics';
 import { PLAN_TIMEZONE } from './defaults';
+import type { TimeWindow } from './types';
 
 const MS_PER_DAY = 86_400_000;
 const DAYS_AHEAD = 7;
 const SUNDAY = 0;
 const SATURDAY = 6;
-
-const PLAN_WALL_CLOCK = new Intl.DateTimeFormat('sv-SE', {
-    dateStyle: 'short',
-    timeStyle: 'medium',
-    timeZone: PLAN_TIMEZONE,
-});
 
 export interface WindowTimes {
     readonly end: Date;
@@ -25,7 +20,7 @@ interface WindowMoment extends WindowTimes {
 }
 
 export function planClock(moment: Date): string {
-    return PLAN_WALL_CLOCK.format(moment).slice(11, 16);
+    return wallClockIn(PLAN_TIMEZONE, moment).time;
 }
 
 export function windowAt(
@@ -74,6 +69,6 @@ function planInstant(day: string, clock: string): Date {
 }
 
 function planOffset(instant: number): number {
-    const wall = PLAN_WALL_CLOCK.format(new Date(instant)).replace(' ', 'T');
-    return Date.parse(`${wall}Z`) - instant;
+    const { date, time } = wallClockIn(PLAN_TIMEZONE, new Date(instant));
+    return Date.parse(`${date}T${time}Z`) - instant;
 }

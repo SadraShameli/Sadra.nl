@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { portfolioCacheKey } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/portfolioCacheKey';
 import { simInputsCacheKey } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/simInputsCacheKey';
-import { type PortfolioEntry } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import type { PortfolioEntry } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import {
     type CashFlowSimulationArguments,
     cashFlowSimulationCacheKey,

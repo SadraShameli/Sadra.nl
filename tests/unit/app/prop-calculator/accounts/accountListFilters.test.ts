@@ -1,6 +1,10 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import * as accountListFilters from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import {
@@ -19,7 +23,7 @@ import {
     hasActiveAccountFilters,
     readOnlyAccountNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
-import { portfolioAlerts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import { portfolioAlerts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import {
     type AccountReadIssue,
     AccountReadIssueKind,
@@ -67,10 +71,6 @@ import {
     PayoutWaitBasis,
     ReconstructionErrorReason,
 } from '~/lib/prop-calculator/advisor';
-
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 const GROUP_A = '0f3e2d1c-0000-4000-8000-00000000000a';
 const GROUP_B = '0f3e2d1c-0000-4000-8000-00000000000b';

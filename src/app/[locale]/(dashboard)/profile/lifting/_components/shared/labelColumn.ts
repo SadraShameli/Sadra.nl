@@ -1,4 +1,4 @@
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 
 interface LabelledRow<Row> {
     readonly original: Row;

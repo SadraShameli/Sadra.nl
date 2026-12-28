@@ -1,7 +1,8 @@
 import type { ArgsDef } from 'citty';
-
 import { parseArgs } from 'citty';
 import { describe, expect, it, vi } from 'vitest';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
+import { SPACED_DOUBLE_HYPHEN } from '~tests/unit/proseDashes';
 
 import optimizeDp, {
     bundleRenewalNote,
@@ -102,10 +103,8 @@ import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFuture
 import { TopStep } from '~/lib/prop-calculator/firms/topstep/TopStep';
 import { TakeProfitTrader } from '~/lib/prop-calculator/firms/tpt/TakeProfitTrader';
 
-import { withSeptemberRules } from '../../lib/prop-calculator/fixtures/septemberRules';
-import { SPACED_DOUBLE_HYPHEN } from '../../proseDashes';
 import { cheapDpSolverConfig } from './cheapDpSolverConfig';
-import { capturedExitCode, resetExitCode, restoreExitCode } from './exitCode';
+import { capturedExitCode, resetExitCode } from './exitCode';
 import { flagsNamedButNotAccepted } from './helpFlags';
 
 vi.mock(
@@ -1014,7 +1013,7 @@ describe('optimize dp --funded-reset names the plan reset terms (N-34)', () => {
         vi.mocked(solveAverageRewardPolicy).mockImplementationOnce(() => {
             throw new Error('stop after the preamble');
         });
-        const exitCode = process.exitCode;
+        resetExitCode();
         try {
             await optimizeDp.run?.({
                 args: parseArgs<typeof dpArguments>(argv, dpArguments),
@@ -1023,7 +1022,7 @@ describe('optimize dp --funded-reset names the plan reset terms (N-34)', () => {
             });
         } finally {
             for (const spy of writeSpies) spy.mockRestore();
-            restoreExitCode(exitCode);
+            resetExitCode();
         }
 
         const note = fundedResetModelNote(resolvedDpPlan(argv));
@@ -2103,7 +2102,7 @@ describe('optimize dp run() says it does not price a confirmed cumulative trigge
 });
 
 async function capturedRun(argv: string[]): Promise<{
-    exitCode: typeof process.exitCode;
+    exitCode: number | string;
     stderr: string;
     stdout: string;
 }> {
@@ -2123,8 +2122,7 @@ async function capturedRun(argv: string[]): Promise<{
                 return true;
             }),
     ];
-    const exitCode = process.exitCode;
-    let runExitCode: typeof process.exitCode;
+    let runExitCode: number | string;
     resetExitCode();
     try {
         await optimizeDp.run?.({
@@ -2135,7 +2133,7 @@ async function capturedRun(argv: string[]): Promise<{
     } finally {
         runExitCode = capturedExitCode();
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(exitCode);
+        resetExitCode();
     }
     return {
         exitCode: runExitCode,
@@ -2184,7 +2182,7 @@ describe('optimize dp run() exits 1 with the existing warning when the rate sear
 
         const { exitCode, stdout } = await capturedRun(smallArgv);
 
-        expect(exitCode).toBeUndefined();
+        expect(exitCode).toBe(0);
         expect(stdout).not.toContain('rate search did not converge');
     });
 });
@@ -2501,7 +2499,7 @@ describe('optimize dp --objective (PT-63, F-V15)', () => {
             '--objective',
             'cycle',
         ]);
-        expect(exitCode).toBeUndefined();
+        expect(exitCode).toBe(0);
         expect(stdout).toContain('objective: Net per cycle');
         expect(stdout).toContain(
             'cycle value at a rate of $0/day (no time cost)',
@@ -2625,7 +2623,7 @@ async function capturedDpPreamble(argv: string[]): Promise<string> {
     vi.mocked(solveAverageRewardPolicy).mockImplementationOnce(() => {
         throw new Error('stop after the preamble');
     });
-    const exitCode = process.exitCode;
+    resetExitCode();
     try {
         await optimizeDp.run?.({
             args: parseArgs<typeof dpArguments>(argv, dpArguments),
@@ -2634,7 +2632,7 @@ async function capturedDpPreamble(argv: string[]): Promise<string> {
         });
     } finally {
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(exitCode);
+        resetExitCode();
     }
     return written.join('');
 }

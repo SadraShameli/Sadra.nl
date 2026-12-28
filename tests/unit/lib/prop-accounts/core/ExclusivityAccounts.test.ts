@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -16,7 +17,7 @@ import {
     suspendedAccountIdsOf,
     trackedAccountOf,
 } from '~/lib/prop-accounts/core';
-import { type ExclusivitySiblingRow } from '~/lib/prop-accounts/core/ExclusivityAccounts';
+import type { ExclusivitySiblingRow } from '~/lib/prop-accounts/core/ExclusivityAccounts';
 import {
     ALL_FIRMS,
     EvalPurchaseEffect,

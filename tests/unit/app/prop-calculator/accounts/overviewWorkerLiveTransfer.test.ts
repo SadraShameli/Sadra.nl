@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
+import { overviewOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewJobs';
 import {
     type DocumentedRunFigures,
     OverviewOutcomeKind,
-    overviewOutcomeOf,
     overviewPlanValueRequestsFor,
     type OverviewRequest,
     overviewRequestKey,
@@ -25,8 +26,6 @@ import {
     DEFAULT_RULEBOOK,
     type RulebookParameters,
 } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 function topStep50k(): Plan {
     const plan = findFirm(FirmId.TopStep)?.findPlan({

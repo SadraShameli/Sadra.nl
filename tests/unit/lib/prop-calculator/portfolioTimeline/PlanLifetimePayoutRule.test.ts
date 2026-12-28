@@ -20,7 +20,7 @@ import {
     runAccountTimeline,
     runEvalToFundedCycle,
 } from '~/lib/prop-calculator/portfolioTimeline';
-import { type Rng } from '~/lib/prop-calculator/rng';
+import type { Rng } from '~/lib/prop-calculator/rng';
 
 const alwaysWinRng: Rng = () => 0;
 const FUNDED_HORIZON_DAYS = 252;

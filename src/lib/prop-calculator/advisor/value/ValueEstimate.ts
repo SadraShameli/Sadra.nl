@@ -1,9 +1,9 @@
-import {
-    type CumulativePayoutTriggerAssumption,
-    type LiveTransferHazardAssumption,
+import type {
+    CumulativePayoutTriggerAssumption,
+    LiveTransferHazardAssumption,
 } from '~/lib/prop-calculator/advisor/Assumption';
-import { type FromStateSharedError } from '~/lib/prop-calculator/simulator';
-import { type UncertainValue } from '~/lib/prop-calculator/stats';
+import type { FromStateSharedError } from '~/lib/prop-calculator/simulator';
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
 
 export enum CreditBasis {
     CreditFree = 'credit-free',
@@ -35,11 +35,12 @@ export interface ValueNotModeledResult {
 export type ValueOutcome = ValueNotModeledResult | ValueResult;
 
 export interface ValueResult extends DualValueEstimate {
-    readonly cumulativePayoutTrigger?: CumulativePayoutTriggerAssumption;
+    readonly cumulativePayoutTrigger?:
+        CumulativePayoutTriggerAssumption | undefined;
     readonly kind: ValueResultKind.Value;
-    readonly liveTransfer?: LiveTransferHazardAssumption;
+    readonly liveTransfer?: LiveTransferHazardAssumption | undefined;
     readonly seed: number;
-    readonly sharedError?: FromStateSharedError;
+    readonly sharedError?: FromStateSharedError | undefined;
     readonly trials: number;
 }
 

@@ -1,16 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
-
-import { bankAccountUpsertSchema } from '~/lib/schemas/accounting';
-import { accountingRouter } from '~/server/api/routers/accounting';
-import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
 import {
     createFakeDatabase,
     FakeDatabaseError,
     type IssuedQuery,
     TransactionStep,
     transactionSteps,
-} from '../../server/fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
+
+import { bankAccountUpsertSchema } from '~/lib/schemas/accounting';
+import { accountingRouter } from '~/server/api/routers/accounting';
+import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 const current = vi.hoisted(() => ({ database: {} }));

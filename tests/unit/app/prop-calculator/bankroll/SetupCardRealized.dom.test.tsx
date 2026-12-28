@@ -1,15 +1,10 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
-import { AccountEventKind, FeeKind } from '~/lib/prop-accounts/core';
 import {
-    DEFAULT_RULEBOOK,
-    type RulebookParameters,
-} from '~/lib/prop-calculator/advisor';
-import { type SimOutputs } from '~/lib/prop-calculator/simulator';
-
+    statStripLabels,
+    statStripValue,
+} from '~tests/unit/app/prop-calculator/statStripValue';
 import {
     account,
     event,
@@ -17,8 +12,16 @@ import {
     INSTANT_PLAN,
     OTHER_USER_ID,
     payout,
-} from '../../../lib/prop-accounts/metrics/ledgerFixtures';
-import { statStripLabels, statStripValue } from '../statStripValue';
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
+
+import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
+import { AccountEventKind, FeeKind } from '~/lib/prop-accounts/core';
+import {
+    DEFAULT_RULEBOOK,
+    type RulebookParameters,
+} from '~/lib/prop-calculator/advisor';
+import type { SimOutputs } from '~/lib/prop-calculator/simulator';
+
 import { CardWithFields } from './CardWithFields';
 
 interface Harness {
@@ -77,7 +80,7 @@ vi.mock('next/navigation', () => ({
     useSearchParams: () => new URLSearchParams(),
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({
         data: harness.userId === null ? null : { user: { id: harness.userId } },
         error: null,
@@ -86,7 +89,7 @@ vi.mock('~/lib/auth/client', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

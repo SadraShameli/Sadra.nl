@@ -1,10 +1,11 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import {
     pageMetadata,
     readPageName,
 } from '~/app/[locale]/(dashboard)/_components/readPageName';
+import { FreshVisit } from '~/components/FreshVisit';
 import { PageTransition } from '~/components/PageTransition';
 import { PendingPage } from '~/components/PendingPage';
 import { ScopedMessages } from '~/components/ScopedMessages';
@@ -28,7 +29,9 @@ export default async function PropRulebookPage() {
     const title = await readPageName(routes.propCalculator.accounts.rulebook);
     return (
         <PageTransition>
-            <ScopedMessages namespaces={['propAccountPages', 'propTools']}>
+            <ScopedMessages
+                namespaces={['propAccountPages', 'propEngine', 'propTools']}
+            >
                 <div className="app-prop-accounts__rulebook">
                     <Suspense
                         fallback={
@@ -52,10 +55,10 @@ async function PropRulebookContent({ title }: { readonly title: string }) {
     const user = await requireSessionUser(
         loginRedirectFor(routes.propCalculator.accounts.rulebook),
     );
-    await prefetch(trpc.propAccounts.rulebook.get.queryOptions());
     const [stored, checklistText] = await Promise.all([
         loadActiveTradingPlan(user.id),
         serverText('tradeChecklist'),
+        prefetch(trpc.propAccounts.rulebook.get.queryOptions()),
     ]);
     const tradingPlan = tradingPlanSourceFrom(
         stored && {
@@ -65,7 +68,9 @@ async function PropRulebookContent({ title }: { readonly title: string }) {
     );
     return (
         <HydrateClient>
-            <RulebookView title={title} tradingPlan={tradingPlan} />
+            <FreshVisit>
+                <RulebookView title={title} tradingPlan={tradingPlan} />
+            </FreshVisit>
         </HydrateClient>
     );
 }

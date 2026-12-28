@@ -11,7 +11,7 @@ import {
     serializePlanId,
     TRADING_DAYS_PER_YEAR,
 } from '~/lib/prop-calculator';
-import { type RulebookParameters } from '~/lib/prop-calculator/advisor';
+import type { RulebookParameters } from '~/lib/prop-calculator/advisor';
 import {
     isLiveModelApproximation,
     LiveApplicabilityKind,
@@ -71,7 +71,7 @@ export interface LiveToolRefused {
 export type LiveToolRulebook = Pick<RulebookParameters, 'payout'>;
 
 export type LiveToolSimInputs = LiveSimInputs &
-    Required<Pick<LiveSimInputs, 'payoutRequestSize' | 'retainedCushion'>>;
+    Record<'payoutRequestSize' | 'retainedCushion', number>;
 
 export function buildLiveToolModel(
     inputs: LiveToolCalculatorInputs,

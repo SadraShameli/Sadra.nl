@@ -1,5 +1,5 @@
-import { type nextSlotMessages } from '~/lib/i18n/messages/en/propAccounts/planning';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { nextSlotMessages } from '~/lib/i18n/messages/en/propAccounts/planning';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchNextSlotMessages: Translated<typeof nextSlotMessages> = {
     capScopeUnverified:

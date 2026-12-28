@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { type RouterOutputs } from '~/trpc/react';
+import type { RouterOutputs } from '~/trpc/react';
 
 import { distinctNames } from './distinctNames';
 

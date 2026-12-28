@@ -1,8 +1,10 @@
-import { act, type ReactNode } from 'react';
+import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { TradeAssessmentRow, TradingPlanRow } from '~/lib/trading/types';
+import {
+    chooseRowAction,
+    confirmButton,
+} from '~tests/unit/components/rowActionsMenu';
 
 import { assessmentLabel } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/AssessmentBadges';
 import { ChecklistShell } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/ChecklistShell';
@@ -10,11 +12,8 @@ import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
+import type { TradeAssessmentRow, TradingPlanRow } from '~/lib/trading/types';
 
-import {
-    chooseRowAction,
-    confirmButton,
-} from '../../components/rowActionsMenu';
 import { assessment, ASSESSMENT_ID } from './assessmentFixture';
 
 const actions = vi.hoisted(() => ({
@@ -26,18 +25,10 @@ const actions = vi.hoisted(() => ({
 }));
 
 vi.mock('~/lib/trading/actions', () => actions);
-vi.mock('framer-motion', () => ({
-    AnimatePresence: ({ children }: { children: ReactNode }) => children,
-    motion: {
-        div: ({
-            children,
-            className,
-        }: {
-            children?: ReactNode;
-            className?: string;
-        }) => <div className={className}>{children}</div>,
-    },
-}));
+vi.mock('framer-motion', async () => {
+    const { motionStub } = await import('~tests/unit/app/motionStub');
+    return motionStub;
+});
 vi.mock('next/link', () => ({
     default: ({ children }: { children: unknown }) => children,
 }));
@@ -170,6 +161,7 @@ describe('ChecklistShell history', () => {
                 outcome: 'loss',
                 outcomeR: -1,
             }),
+            undefined,
         );
     });
 
@@ -192,8 +184,9 @@ describe('ChecklistShell history', () => {
             confirmButton('Delete').click();
             await new Promise((resolve) => setTimeout(resolve, 0));
         });
-        expect(actions.deleteAssessment).toHaveBeenCalledWith({
-            id: ASSESSMENT_ID,
-        });
+        expect(actions.deleteAssessment).toHaveBeenCalledWith(
+            { id: ASSESSMENT_ID },
+            undefined,
+        );
     });
 });

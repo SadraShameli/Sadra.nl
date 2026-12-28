@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { posixPath } from '~tests/unit/posixPath';
 
 import {
     measuredRebuyLagOf,
@@ -19,8 +21,6 @@ import {
     FirmId,
     serializePlanId,
 } from '~/lib/prop-calculator';
-
-import { posixPath } from '../../../posixPath';
 
 const USER_ID = 'user-a';
 const PRIOR_ID = 'prior-account';

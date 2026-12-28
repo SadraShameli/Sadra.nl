@@ -1,9 +1,6 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { RulesManager } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RulesManager';
-
 import {
     cancelDialog,
     dialogButton,
@@ -11,13 +8,16 @@ import {
     dialogTitled,
     submitDialog,
     typeInto,
-} from '../../components/formDialog';
+} from '~tests/unit/components/formDialog';
 import {
     chooseRowAction,
     clickRowAction,
     confirmRowAction,
     openRowActions,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
+
+import { RulesManager } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RulesManager';
+import { waits } from '~/components/waits';
 
 const backend = vi.hoisted(() => {
     const ledger = { id: '4000', label: '4000 Office' };
@@ -55,7 +55,7 @@ const backend = vi.hoisted(() => {
 });
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const invalidate = { invalidate: vi.fn() };
 
     return trpcDoubleReact({
@@ -439,12 +439,9 @@ describe('the rules manager rows', () => {
             root.render(<RulesManager />);
         });
         chooseRowAction('amazon', 'Edit');
-        const status = dialogTitled('Edit rule').querySelector(
-            ':scope [role="status"][aria-busy="true"]',
-        );
-        expect(status?.getAttribute('aria-label')).toBe(
-            'Checking the last 90 days',
-        );
+        expect(waits.get()).toContainEqual({
+            said: 'Checking the last 90 days',
+        });
     });
 
     it('asks before deleting a bank account', () => {

@@ -6,9 +6,9 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState, useTransition } from 'react';
 
 import { Button } from '~/components/ui/button';
-import { type MessageKey } from '~/lib/i18n/Translator';
+import type { MessageKey } from '~/lib/i18n/Translator';
 
-import { type PendingEmail } from './pendingEmail';
+import type { PendingEmail } from './pendingEmail';
 import { useSendEmailLink } from './useSendEmailLink';
 
 const RESEND_PAUSE_MS = secondsToMilliseconds(10);
@@ -28,7 +28,7 @@ export function ResendButton({
     const [isPaused, setIsPaused] = useState(false);
 
     useEffect(() => {
-        if (!isPaused) return;
+        if (!isPaused) return undefined;
         const timer = setTimeout(() => setIsPaused(false), RESEND_PAUSE_MS);
         return () => clearTimeout(timer);
     }, [isPaused]);

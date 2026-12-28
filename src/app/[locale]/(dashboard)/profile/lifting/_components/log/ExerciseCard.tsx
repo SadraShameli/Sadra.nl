@@ -24,7 +24,7 @@ import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
-import { type LoggedSet, type SetValues } from './setForm';
+import type { LoggedSet, SetValues } from './setForm';
 import { SET_GRID_CLASS, SetRow } from './SetRow';
 
 type WorkoutExercise = NonNullable<
@@ -183,7 +183,11 @@ export function ExerciseCard({
                 )
             }
             title={
-                isPending ? <SkeletonText className="w-40" /> : exercise.name
+                isPending ? (
+                    <SkeletonText className="w-40" />
+                ) : (
+                    <bdi>{exercise.name}</bdi>
+                )
             }
         >
             {arePlatesOpen && (

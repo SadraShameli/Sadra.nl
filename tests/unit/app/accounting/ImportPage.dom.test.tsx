@@ -1,21 +1,20 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { ConversionResult } from '~/lib/accounting/core/types';
-
-import { AccountingDashboard } from '~/app/[locale]/(dashboard)/profile/accounting/_components/AccountingDashboard';
-import { createQueryClient } from '~/trpc/query-client';
-
 import {
     dialogField,
     submitDialog,
     typeInto,
-} from '../../components/formDialog';
+} from '~tests/unit/components/formDialog';
 import {
     chooseRowAction,
     confirmRowAction,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
+
+import { AccountingDashboard } from '~/app/[locale]/(dashboard)/profile/accounting/_components/AccountingDashboard';
+import type { ConversionResult } from '~/lib/accounting/core/types';
+import { createQueryClient } from '~/trpc/query-client';
+
 import { AnsweringTrpc } from './AnsweringTrpc';
 
 interface BookingUpdate {

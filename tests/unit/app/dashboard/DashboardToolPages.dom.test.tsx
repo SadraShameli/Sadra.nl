@@ -1,8 +1,10 @@
-import type * as NextLink from 'next/link';
-
-import { act } from 'react';
+import { act, type ComponentProps } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    basePath,
+    hasToolPage,
+} from '~tests/unit/app/prop-calculator/toolPageFiles';
 
 import {
     forgetCalculatorQuery,
@@ -20,13 +22,20 @@ import {
 import { ROLE } from '~/lib/auth/roles';
 import { routes } from '~/lib/site/routes';
 
-import { basePath, hasToolPage } from '../prop-calculator/toolPageFiles';
-
-const link = vi.hoisted(() => ({ pending: false }));
-
-vi.mock('next/link', async (importOriginal) => ({
-    ...(await importOriginal<typeof NextLink>()),
-    useLinkStatus: () => link,
+vi.mock('next/link', () => ({
+    default: ({
+        children,
+        onNavigate: _onNavigate,
+        prefetch,
+        ...properties
+    }: ComponentProps<'a'> & {
+        onNavigate?: () => void;
+        prefetch: boolean;
+    }) => (
+        <a data-ahead={prefetch} {...properties}>
+            {children}
+        </a>
+    ),
 }));
 
 function tool(href: string): DashboardItem {
@@ -65,7 +74,6 @@ describe('the pages of a tool in the sidebar', () => {
 
     beforeEach(() => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-        link.pending = false;
         container = document.createElement('div');
         document.body.append(container);
         root = createRoot(container);
@@ -132,15 +140,34 @@ describe('the pages of a tool in the sidebar', () => {
         );
     });
 
-    it.each([true, false])(
-        'shows on the link that its page is loading: %s',
-        (pending) => {
-            link.pending = pending;
-            render(routes.accounting.index);
-            expect(
-                container.querySelector<HTMLElement>(':scope a > span')?.dataset
-                    .pending,
-            ).toBe(String(pending));
-        },
-    );
+    it.each([
+        routes.accounting.index,
+        routes.lifting.index,
+        routes.propCalculator.index,
+        routes.tradeChecklist.index,
+    ])('loads a page of %s ahead only once somebody reaches it', (href) => {
+        render(href);
+        expect(links().length).toBeGreaterThan(1);
+        expect(links().map(({ dataset }) => dataset.ahead)).toEqual(
+            links().map(() => 'false'),
+        );
+        for (const anchor of links()) {
+            act(() => anchor.focus());
+            expect(anchor.dataset.ahead).toBe('true');
+        }
+    });
+
+    it('asks for no new page ahead while the values in its address change', () => {
+        render(routes.propCalculator.index);
+        act(() => publishCalculatorQuery('firm=apex'));
+        for (const anchor of links()) act(() => anchor.focus());
+        act(() => publishCalculatorQuery('firm=topstep'));
+        const changed = links().filter((anchor) =>
+            anchor.getAttribute('href')?.includes('firm=topstep'),
+        );
+        expect(changed.length).toBeGreaterThan(0);
+        expect(changed.map(({ dataset }) => dataset.ahead)).toEqual(
+            changed.map(() => 'false'),
+        );
+    });
 });

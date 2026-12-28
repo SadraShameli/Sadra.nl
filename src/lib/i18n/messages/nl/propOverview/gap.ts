@@ -1,5 +1,5 @@
-import { type propOverviewGapMessages } from '~/lib/i18n/messages/en/propOverview/gap';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewGapMessages } from '~/lib/i18n/messages/en/propOverview/gap';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewGapMessages: Translated<
     typeof propOverviewGapMessages

@@ -9,10 +9,27 @@ import {
     it,
     vi,
 } from 'vitest';
-
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 import {
-    type ComputationId,
-    type ComputationResultMap,
+    dialogField,
+    isDialogOpen,
+    submitDialog,
+    typeInto,
+} from '~tests/unit/components/formDialog';
+import {
+    chooseRowAction,
+    confirmRowAction,
+    isRowActionDisabled,
+    openRowActions,
+    rowActionItem,
+    rowActionLabels,
+} from '~tests/unit/components/rowActionsMenu';
+
+import type {
+    ComputationId,
+    ComputationResultMap,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationId';
 import { LabScenarioDialog } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/LabScenarioDialog';
 import StrategyLabPanel from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/StrategyLabPanel';
@@ -20,7 +37,7 @@ import {
     LabLinkStatus,
     type LabScenario,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
-import { type LabResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useLabSimulation';
+import type { LabResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useLabSimulation';
 import { Dialog } from '~/components/ui/dialog';
 import {
     CorrelationMode,
@@ -42,23 +59,6 @@ import {
     liveTransferContinuationText,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
-import {
-    dialogField,
-    isDialogOpen,
-    submitDialog,
-    typeInto,
-} from '../../components/formDialog';
-import {
-    chooseRowAction,
-    confirmRowAction,
-    isRowActionDisabled,
-    openRowActions,
-    rowActionItem,
-    rowActionLabels,
-} from '../../components/rowActionsMenu';
 import { expectDialogFieldGridsOneColumnBelowMd } from './dialogFieldGrids';
 import { InlineToolsWorker } from './labWorkerFixtures';
 import {
@@ -120,7 +120,7 @@ function LabHarness({
 }: {
     fundedHorizonDays?: number;
     initial: LabScenario[];
-    liveTransferHazard?: number;
+    liveTransferHazard?: number | undefined;
     plan?: Plan;
 }) {
     const [current, setCurrent] = useState(initial);

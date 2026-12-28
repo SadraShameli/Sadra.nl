@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -33,6 +32,7 @@ import {
     usdCentsToText,
 } from '~/lib/prop-accounts';
 import { firmStatementCreateSchema } from '~/lib/schemas/propAccounts';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 export type StatementRow =

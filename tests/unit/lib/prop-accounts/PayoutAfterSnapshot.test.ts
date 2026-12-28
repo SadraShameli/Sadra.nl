@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import { accountActionFor } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/accountActionModel';
 import { payoutPathItemsOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/payoutPathItems';
@@ -23,7 +24,6 @@ import {
     runNextPayoutProjection,
 } from '~/lib/prop-calculator/advisor';
 
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
 import { accountFor, alertsOf } from './alerts/alertFixtures';
 import {
     fundedReconstructed,

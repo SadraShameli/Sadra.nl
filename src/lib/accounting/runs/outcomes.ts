@@ -1,12 +1,11 @@
 import type { Booking } from '~/lib/accounting/core/types';
-import type { RunOutcome, RunStatus } from '~/lib/accounting/runs/types';
-
 import { POSTED_OUTCOME } from '~/lib/accounting/runs/edit-policy';
 import { failureOf } from '~/lib/accounting/runs/failureOf';
 import {
     INTERRUPTED_RUN,
     minutesUntilSettled,
 } from '~/lib/accounting/runs/PostingLease';
+import type { RunOutcome, RunStatus } from '~/lib/accounting/runs/types';
 import { errorText } from '~/lib/i18n/ErrorText';
 
 export type RunOutcomes = Readonly<Record<string, RunOutcome>>;
@@ -41,16 +40,13 @@ export function interruptedOutcomes({
 }
 
 export function isUnconfirmedRun({
-    outcomes,
+    hasUncertainBooking,
     status,
 }: {
-    readonly outcomes: RunOutcomes;
+    readonly hasUncertainBooking: boolean;
     readonly status: RunStatus;
 }): boolean {
-    return (
-        status === 'failed' &&
-        Object.values(outcomes).some(({ mayBePosted }) => mayBePosted === true)
-    );
+    return status === 'failed' && hasUncertainBooking;
 }
 
 export function mergedOutcomes(

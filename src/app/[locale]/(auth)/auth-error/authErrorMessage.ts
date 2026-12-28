@@ -1,4 +1,5 @@
-import { type MessageKey, type TextContext } from '~/lib/i18n/Translator';
+import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
+import type { MessageKey, TextContext } from '~/lib/i18n/Translator';
 
 type AuthErrorKey = MessageKey<'auth.authError'>;
 
@@ -77,6 +78,10 @@ const AUTH_ERROR_TEXTS: readonly AuthErrorText[] = [
     {
         codes: ['FAILED_TO_GET_USER_INFO'],
         message: 'signInFirst',
+    },
+    {
+        codes: [AuthErrorCode.MailUnavailable, AuthErrorCode.TooManyMails],
+        message: 'newAddressNotMailed',
     },
     {
         codes: ['INVALID_USER'],

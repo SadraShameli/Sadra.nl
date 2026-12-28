@@ -1,4 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { englishPart } from '~tests/stubs/accountsText';
+import {
+    evalReconstructed,
+    fundedReconstructed,
+    mffProPlan,
+    reconstructedEntry,
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     AlertKind,
@@ -15,19 +22,12 @@ import {
     usdCents,
 } from '~/lib/prop-accounts/core';
 import { DayLossBasis } from '~/lib/prop-accounts/metrics';
-import { addIsoDays, dollars, type Dollars } from '~/lib/prop-calculator';
+import { addIsoDays, type Dollars, dollars } from '~/lib/prop-calculator';
 import {
     DEFAULT_RULEBOOK,
     type RulebookParameters,
 } from '~/lib/prop-calculator/advisor';
 
-import { englishPart } from '../../../../stubs/accountsText';
-import {
-    evalReconstructed,
-    fundedReconstructed,
-    mffProPlan,
-    reconstructedEntry,
-} from '../reconstructionFixtures';
 import {
     accountFor,
     alertsOf,

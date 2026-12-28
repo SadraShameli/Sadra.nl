@@ -1,5 +1,5 @@
-import { type propOverviewTiltMessages } from '~/lib/i18n/messages/en/propOverview/tilt';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewTiltMessages } from '~/lib/i18n/messages/en/propOverview/tilt';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewTiltMessages: Translated<
     typeof propOverviewTiltMessages

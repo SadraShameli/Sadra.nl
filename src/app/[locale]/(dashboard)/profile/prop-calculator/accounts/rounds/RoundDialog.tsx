@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useId } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
@@ -46,6 +45,7 @@ import {
     MAX_ACCOUNT_LABEL_LENGTH,
     roundCreateSchema,
 } from '~/lib/schemas/propAccounts';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import {
@@ -266,7 +266,7 @@ function AccountChoices({
                     {t('form.noAccounts')}
                 </p>
             ) : (
-                <ul className="flex max-h-56 flex-col divide-y divide-line overflow-y-auto rounded-md border border-line">
+                <ul className="flex max-h-56 flex-col divide-y divide-line overflow-y-auto rounded-md border border-line [--bars-above:0px] [--bars-below:0px]">
                     {choices.map((account) => (
                         <li key={account.id}>
                             <Label
@@ -289,7 +289,7 @@ function AccountChoices({
                                 />
                                 <span className="flex min-w-0 flex-1 flex-wrap justify-between gap-x-4">
                                     <span className="min-w-0 wrap-anywhere">
-                                        {account.label}
+                                        <bdi>{account.label}</bdi>
                                     </span>
                                     <span className="text-muted-foreground tabular-nums">
                                         {t('form.purchasedOn', {

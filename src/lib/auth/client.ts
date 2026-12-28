@@ -6,17 +6,23 @@ import {
 import { createAuthClient } from 'better-auth/react';
 
 import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
+import { namePageOwner } from '~/lib/auth/pageOwner';
 import { ac, roles } from '~/lib/auth/permissions';
+import { tellRefusedLogin } from '~/lib/auth/refusedLogin';
 import { documentLocale } from '~/lib/i18n/documentLocale';
 import { LOCALE_HEADER } from '~/lib/i18n/localeHeader';
+
+const UNAUTHORIZED = 401;
 
 export const authClient = createAuthClient({
     fetchOptions: {
         customFetchImpl: async (input, init) => {
             try {
-                const headers = new Headers(init?.headers);
+                const headers = namePageOwner(new Headers(init?.headers));
                 headers.set(LOCALE_HEADER, documentLocale());
-                return await fetch(input, { ...init, headers });
+                const response = await fetch(input, { ...init, headers });
+                if (response.status === UNAUTHORIZED) tellRefusedLogin();
+                return response;
             } catch (error) {
                 if (!(error instanceof TypeError)) throw error;
                 return Response.json(
@@ -33,4 +39,4 @@ export const authClient = createAuthClient({
     plugins: [magicLinkClient(), emailOTPClient(), adminClient({ ac, roles })],
 });
 
-export const { signIn, signOut, signUp, useSession } = authClient;
+export const { signIn, signOut, signUp } = authClient;

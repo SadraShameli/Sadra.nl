@@ -1,15 +1,20 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { COPY_GROUPS_TEXT } from '~tests/stubs/accountPagesText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 
 import {
     type CopyGroupAccount,
     copyGroupRows,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/copyGroups/copyGroupRows';
-import {
-    type OverviewAccountRow,
-    type OverviewSnapshotRow,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import type {
+    OverviewAccountRow,
+    OverviewSnapshotRow,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import { copyGroupSizingSectionsOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/copy-groups/copyGroupSizingModel';
 import {
     GroupSizingSection,
@@ -37,12 +42,6 @@ import {
     SingleDayProfitTrigger,
 } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
-
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { COPY_GROUPS_TEXT } from '../../../../stubs/accountPagesText';
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { withInfoTexts } from '../infoPopover';
 
 const USER_ID = 'user-a';
 const TODAY = '2026-09-26';

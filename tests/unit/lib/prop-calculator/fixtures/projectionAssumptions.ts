@@ -1,4 +1,4 @@
-import { type ProjectionAssumptions } from '~/lib/prop-calculator/portfolioTimeline';
+import type { ProjectionAssumptions } from '~/lib/prop-calculator/portfolioTimeline';
 
 export const TEST_ASSUMPTIONS: ProjectionAssumptions = {
     evaluation: { rewardRisk: 2, risks: [400], tradesPerDay: 3 },

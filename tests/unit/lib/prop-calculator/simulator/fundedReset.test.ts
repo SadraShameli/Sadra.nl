@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 import {
     AlphaFuturesVariant,
@@ -24,8 +25,6 @@ import {
     runEvalToFundedCycle,
 } from '~/lib/prop-calculator/portfolioTimeline';
 import { simulateTrial } from '~/lib/prop-calculator/simulator/trial';
-
-import { scriptedRng } from '../scriptedRng';
 
 const W = 0.1;
 const L = 0.9;

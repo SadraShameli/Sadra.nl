@@ -14,10 +14,10 @@ import {
     type StageCanvas,
     type StageContext,
 } from '~/lib/site/stage/StageCanvas';
-import { type StagePalette } from '~/lib/site/stage/StagePalette';
+import type { StagePalette } from '~/lib/site/stage/StagePalette';
 import { ColorMode } from '~/lib/theme';
 
-import { type GroundSpot } from './ConeCourse';
+import type { GroundSpot } from './ConeCourse';
 
 const SIZE = 512;
 const HALF = SIZE / 2;

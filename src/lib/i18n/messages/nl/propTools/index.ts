@@ -1,5 +1,5 @@
-import { type propToolsMessages } from '~/lib/i18n/messages/en/propTools';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propToolsMessages } from '~/lib/i18n/messages/en/propTools';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 import { dutchPropToolsAnalysisMessages } from './analysis';
 import { dutchPropToolsInputsMessages } from './inputs';

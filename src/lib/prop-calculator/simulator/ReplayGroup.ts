@@ -7,7 +7,7 @@ import {
 } from '~/lib/prop-calculator/stats';
 
 import { simulate } from './engine';
-import { type ReplaySimInputs, type SimOutputs } from './types';
+import type { ReplaySimInputs, SimOutputs } from './types';
 
 export interface ReplayGroupMember {
     readonly out: SimOutputs;

@@ -25,7 +25,7 @@ import {
 import {
     EVENT_LIST_INPUT,
     LEDGER_LIST_INPUT,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import { LoadFailuresNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { useIsPagePending } from '~/components/PendingPage';
@@ -43,18 +43,19 @@ import { Button } from '~/components/ui/button';
 import { ConfirmDialog } from '~/components/ui/confirm-dialog';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useOnLeave } from '~/components/useOnLeave';
 import { WarningNote } from '~/components/WarningNote';
 import { errorMessage } from '~/lib/errorMessage';
 import { Link } from '~/lib/i18n/navigation';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
 import { useText } from '~/lib/i18n/useText';
-import { type AccountsText } from '~/lib/prop-accounts/core';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import { routes } from '~/lib/site/routes';
 import { cn } from '~/lib/utilities';
 import { useTRPC } from '~/trpc/react';
 
 import { AssignAccountDialog } from './AssignAccountDialog';
-import { type CopyGroupsText } from './copyGroupSimulationModel';
+import type { CopyGroupsText } from './copyGroupSimulationModel';
 import {
     type CopyGroupSizingSection,
     copyGroupSizingSectionsOf,
@@ -119,6 +120,7 @@ export function CopyGroupsView({
     const isOutdated = groupsQuery.isError || accountsQuery.isError;
     const queryClient = useQueryClient();
     const [isAdding, setIsAdding] = useState(false);
+    useOnLeave(() => setIsAdding(false));
     const create = useMutation(
         api.propAccounts.copyGroup.create.mutationOptions({
             onSuccess: (_group, variables) => {
@@ -321,28 +323,20 @@ function DeleteGroupDialog({
     readonly row: CopyGroupRow;
 }) {
     const { t } = useText('propAccountPages.copyGroups');
-    const api = useTRPC();
-    const queryClient = useQueryClient();
     const isDeletedReference = useRef(false);
     const [isOpen, setIsOpen] = useState(false);
     const { group } = row;
     const memberCount = row.members.length + row.otherMembers.length;
-    const remove = useMutation(
-        api.propAccounts.copyGroup.remove.mutationOptions({
-            onError: (error) => {
-                setIsOpen(false);
-                toast.error(error.message);
-            },
-            onSuccess: () => {
-                isDeletedReference.current = true;
-                setIsOpen(false);
-                toast.success(t('delete.deleted', { name: group.name }));
-                return queryClient.invalidateQueries(
-                    api.propAccounts.pathFilter(),
-                );
-            },
-        }),
-    );
+    const remove = useRemoveGroup({
+        onFailed: () => {
+            setIsOpen(false);
+        },
+        onRemoved: () => {
+            isDeletedReference.current = true;
+            setIsOpen(false);
+            toast.success(t('delete.deleted', { name: group.name }));
+        },
+    });
 
     return (
         <ConfirmDialog
@@ -418,6 +412,10 @@ function GroupSection({
     const headingReference = useRef<HTMLHeadingElement>(null);
     const [isRenaming, setIsRenaming] = useState(false);
     const [isAdding, setIsAdding] = useState(false);
+    useOnLeave(() => {
+        setIsRenaming(false);
+        setIsAdding(false);
+    });
     const { group } = row;
     const assign = useAssignAccount();
     const update = useMutation(
@@ -444,27 +442,6 @@ function GroupSection({
         sizing.kind === GroupSizingViewKind.Ready
             ? memberNotesOf(text, accountsText, sizing.section)
             : NO_MEMBER_NOTES;
-    const memberList = (members: readonly CopyGroupMember[]) => (
-        <MemberList>
-            {members.map((member) => (
-                <MemberItem
-                    action={{
-                        icon: UserMinus,
-                        kind: RowActionKind.Select,
-                        label: t('members.removeFrom', { group: group.name }),
-                        onSelect: () => {
-                            removeMember(member);
-                        },
-                    }}
-                    isPending={assign.isPending || isOutdated}
-                    isStageShown={row.isMixedStage}
-                    key={member.id}
-                    member={member}
-                    note={notes.get(member.id)}
-                />
-            ))}
-        </MemberList>
-    );
 
     return (
         <section aria-labelledby={headingId}>
@@ -514,7 +491,7 @@ function GroupSection({
                 className={CARD_HEAD_CLASS}
                 contentClassName="gap-4"
                 description={groupSummary(text, row)}
-                title={group.name}
+                title={<bdi>{group.name}</bdi>}
                 titleId={headingId}
                 titleReference={headingReference}
             >
@@ -562,7 +539,15 @@ function GroupSection({
                         tone={StatusTone.Warn}
                     />
                 )}
-                {row.members.length > 0 && memberList(row.members)}
+                {row.members.length > 0 && (
+                    <RemovableMembers
+                        isPending={assign.isPending || isOutdated}
+                        members={row.members}
+                        notes={notes}
+                        onRemove={removeMember}
+                        row={row}
+                    />
+                )}
                 {row.members.length === 0 && <GroupNote note={group.notes} />}
                 {row.members.length > 0 && (
                     <GroupSizingSection row={row} sizing={sizing} />
@@ -572,7 +557,13 @@ function GroupSection({
                         <PanelSubheading info={t('members.inactiveInfo')}>
                             {t('members.inactive')}
                         </PanelSubheading>
-                        {memberList(row.otherMembers)}
+                        <RemovableMembers
+                            isPending={assign.isPending || isOutdated}
+                            members={row.otherMembers}
+                            notes={notes}
+                            onRemove={removeMember}
+                            row={row}
+                        />
                     </div>
                 )}
             </ToolPanel>
@@ -597,7 +588,7 @@ function MemberItem({
     readonly isPending: boolean;
     readonly isStageShown: boolean;
     readonly member: CopyGroupMember;
-    readonly note?: MemberNote;
+    readonly note?: MemberNote | undefined;
 }) {
     const { t } = useText('propAccountPages.copyGroups');
     return (
@@ -608,13 +599,13 @@ function MemberItem({
                     href={routes.propCalculator.accounts.detail(member.id)}
                     title={member.label}
                 >
-                    {member.label}
+                    <bdi>{member.label}</bdi>
                 </Link>
                 <span className="flex min-w-0 flex-wrap items-center gap-x-2 md:flex-nowrap">
                     {isStageShown && <Badge>{member.stageLabel}</Badge>}
                     {member.isArchived && <Badge>{t('archived')}</Badge>}
                     <span className="shrink-0 text-ink-muted">
-                        {member.firmName}
+                        <bdi>{member.firmName}</bdi>
                     </span>
                     {note?.phoneText !== undefined && (
                         <WarningNote className="md:hidden">
@@ -771,6 +762,45 @@ function PendingMembers({ rows }: { readonly rows: number }) {
     );
 }
 
+function RemovableMembers({
+    isPending,
+    members,
+    notes,
+    onRemove,
+    row,
+}: {
+    readonly isPending: boolean;
+    readonly members: readonly CopyGroupMember[];
+    readonly notes: ReadonlyMap<string, MemberNote>;
+    readonly onRemove: (member: CopyGroupMember) => void;
+    readonly row: CopyGroupRow;
+}) {
+    const { t } = useText('propAccountPages.copyGroups');
+    return (
+        <MemberList>
+            {members.map((member) => (
+                <MemberItem
+                    action={{
+                        icon: UserMinus,
+                        kind: RowActionKind.Select,
+                        label: t('members.removeFrom', {
+                            group: row.group.name,
+                        }),
+                        onSelect: () => {
+                            onRemove(member);
+                        },
+                    }}
+                    isPending={isPending}
+                    isStageShown={row.isMixedStage}
+                    key={member.id}
+                    member={member}
+                    note={notes.get(member.id)}
+                />
+            ))}
+        </MemberList>
+    );
+}
+
 function UnassignedSection({
     groups,
     isOutdated,
@@ -789,6 +819,7 @@ function UnassignedSection({
         readonly hasGroups: boolean;
         readonly memberId: string;
     }>(null);
+    useOnLeave(() => setOpened(null));
     const closeUnless = (isOpen: boolean) => {
         if (!isOpen) setOpened(null);
     };
@@ -880,6 +911,31 @@ function useAssignAccount() {
         api.propAccounts.copyGroup.assign.mutationOptions({
             onSuccess: () =>
                 queryClient.invalidateQueries(api.propAccounts.pathFilter()),
+        }),
+    );
+}
+
+function useRemoveGroup({
+    onFailed,
+    onRemoved,
+}: {
+    readonly onFailed: () => void;
+    readonly onRemoved: () => void;
+}) {
+    const api = useTRPC();
+    const queryClient = useQueryClient();
+    return useMutation(
+        api.propAccounts.copyGroup.remove.mutationOptions({
+            onError: (error) => {
+                onFailed();
+                toast.error(error.message);
+            },
+            onSuccess: () => {
+                onRemoved();
+                return queryClient.invalidateQueries(
+                    api.propAccounts.pathFilter(),
+                );
+            },
         }),
     );
 }

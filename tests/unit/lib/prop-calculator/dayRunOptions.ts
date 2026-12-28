@@ -5,7 +5,7 @@ import {
     type Plan,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
-import { type DayRunOptions } from '~/lib/prop-calculator/simulator';
+import type { DayRunOptions } from '~/lib/prop-calculator/simulator';
 
 export function dayRunOptionsFor(
     phase: TradingPhase,

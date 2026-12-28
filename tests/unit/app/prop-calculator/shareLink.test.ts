@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
 
 import {
     CalculatorActionType,
@@ -16,8 +17,6 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/urlState';
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
 import { OBJECTIVE_URL_PARAMETER } from '~/lib/schemas/url';
-
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
 
 describe('buildShareLink', () => {
     it('adds the page inputs the page passes to the shared calculator state', () => {

@@ -1,10 +1,11 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import {
     type AuthSearchParams,
     RedirectWhenSignedIn,
 } from '~/app/[locale]/(auth)/_components/RedirectWhenSignedIn';
+import { SerifRomanPreload } from '~/components/SerifPreload';
 import { serverText } from '~/lib/i18n/serverText';
 
 import { CodeForm } from './CodeForm';
@@ -16,6 +17,7 @@ export default function CodePage({
 }) {
     return (
         <>
+            <SerifRomanPreload />
             <Suspense fallback={null}>
                 <RedirectWhenSignedIn searchParams={searchParams} />
             </Suspense>

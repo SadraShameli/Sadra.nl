@@ -1,5 +1,6 @@
 import { parseArgs, runCommand } from 'citty';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import advise, {
     adviceJson,
@@ -24,8 +25,7 @@ import {
     type SizingAdvisorCreateOptions,
 } from '~/lib/prop-calculator/advisor';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { capturedExitCode, resetExitCode, restoreExitCode } from './exitCode';
+import { capturedExitCode, resetExitCode } from './exitCode';
 
 const FRESH_EVAL_APEX_EOD = [
     '--firm',
@@ -92,7 +92,7 @@ const RISK_CHECK_FLAGS = [
 ];
 
 interface CapturedRun {
-    readonly exitCode: number | string | undefined;
+    readonly exitCode: number | string;
     readonly stderr: string;
     readonly stdout: string;
 }
@@ -120,7 +120,6 @@ function parseAdvise(argv: string[]): AdviseArguments {
 async function runAdvise(argv: string[]): Promise<CapturedRun> {
     const stdout: string[] = [];
     const stderr: string[] = [];
-    const previousExitCode = process.exitCode;
     resetExitCode();
     vi.spyOn(process.stdout, 'write').mockImplementation((chunk) => {
         stdout.push(String(chunk));
@@ -138,7 +137,7 @@ async function runAdvise(argv: string[]): Promise<CapturedRun> {
             stdout: stdout.join(''),
         };
     } finally {
-        restoreExitCode(previousExitCode);
+        resetExitCode();
     }
 }
 
@@ -160,7 +159,7 @@ describe('prop advise on a fresh 50K eval (PT-24c step 1)', () => {
             const run = await runAdvise([...base, ...RISK_CHECK_FLAGS]);
 
             expect(run.stderr).toBe('');
-            expect(run.exitCode).toBeUndefined();
+            expect(run.exitCode).toBe(0);
             expect(run.stdout).toContain('Your rule');
             expect(run.stdout).toMatch(
                 /ladder-search-fresh: \d+ ladders scored/,
@@ -243,7 +242,7 @@ describe('the next-trade risk check says when it was not run (PT-24c step 2)', (
             ...RISK_CHECK_FLAGS,
         ]);
 
-        expect(run.exitCode).toBeUndefined();
+        expect(run.exitCode).toBe(0);
         expect(run.stdout).toContain('next-trade risk check: not run');
     });
 
@@ -307,7 +306,7 @@ describe('--json carries the risk check result (PT-24c step 3)', () => {
         ]);
 
         const parsed = JSON.parse(run.stdout) as Record<string, unknown>;
-        expect(run.exitCode).toBeUndefined();
+        expect(run.exitCode).toBe(0);
         expect(parsed.headline).toBeDefined();
         expect(parsed.nextTradeRiskCheck).toMatchObject({
             day: { losses: 1, wins: 0 },
@@ -423,7 +422,7 @@ describe('no flag is silently dropped (PT-24c leftovers)', () => {
     it('--matrix alone still prints the coverage matrix', async () => {
         const run = await runAdvise(['--matrix', '--firm', 'apex']);
 
-        expect(run.exitCode).toBeUndefined();
+        expect(run.exitCode).toBe(0);
         expect(run.stdout).toContain('-- apex --');
     });
 

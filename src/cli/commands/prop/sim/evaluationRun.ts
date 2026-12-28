@@ -15,7 +15,7 @@ import {
     simulateFromState,
     TradingPhase,
 } from '~/lib/prop-calculator';
-import { type SignalShares } from '~/lib/prop-calculator/replay';
+import type { SignalShares } from '~/lib/prop-calculator/replay';
 import { shareOfTrialsText } from '~/lib/prop-calculator/simulator';
 import { binomialStandardError } from '~/lib/prop-calculator/stats';
 

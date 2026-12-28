@@ -1,4 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     type AccountState,
@@ -30,8 +31,6 @@ import { RenewalCycleObjective } from '~/lib/prop-calculator/core/RenewalCycleOb
 import { AlphaFutures } from '~/lib/prop-calculator/firms/alphafutures/AlphaFutures';
 import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
 import { simulate } from '~/lib/prop-calculator/simulator';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 const RESET_FEE = 20;
 const BUST_TERMINAL_VALUE = -40;

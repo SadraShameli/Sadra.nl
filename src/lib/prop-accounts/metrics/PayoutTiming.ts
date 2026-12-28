@@ -4,7 +4,7 @@ import {
     isoDaysBetween,
     paidPayoutCash,
 } from '~/lib/prop-accounts/core';
-import { type FirmId } from '~/lib/prop-calculator';
+import type { FirmId } from '~/lib/prop-calculator';
 
 import {
     copyKeyOf,

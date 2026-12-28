@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { ComputingIndicator } from '~/components/ComputingIndicator';
 import { NotPrintedYet } from '~/components/NotPrintedYet';
@@ -23,7 +23,6 @@ export function ValueBlock({
     const headingId = `${id}-heading`;
     return (
         <section
-            aria-busy={isComputing || undefined}
             aria-labelledby={headingId}
             className="flex min-w-0 flex-col gap-4"
         >

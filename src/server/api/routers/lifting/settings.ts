@@ -24,6 +24,10 @@ export const liftingSettingsRouter = createTRPCRouter({
         const [created] = await ctx.db
             .insert(liftingSettings)
             .values({ userId: ctx.userId })
+            .onConflictDoUpdate({
+                set: { userId: ctx.userId },
+                target: liftingSettings.userId,
+            })
             .returning();
         if (!created) {
             throw new Error('Failed to initialize lifting settings');

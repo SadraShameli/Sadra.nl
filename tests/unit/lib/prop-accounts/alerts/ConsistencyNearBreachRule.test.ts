@@ -1,4 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import {
+    evalReconstructed,
+    fundedReconstructed,
+    reconstructedEntry,
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     AlertKind,
@@ -21,12 +27,6 @@ import {
     type RulebookParameters,
 } from '~/lib/prop-calculator/advisor';
 
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import {
-    evalReconstructed,
-    fundedReconstructed,
-    reconstructedEntry,
-} from '../reconstructionFixtures';
 import { accountFor, alertsOf } from './alertFixtures';
 
 const RULES = [new ConsistencyBrokenRule(), new ConsistencyNearBreachRule()];

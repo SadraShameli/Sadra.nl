@@ -27,8 +27,8 @@ import { clampUnit, damp, mix } from './MotionTrack';
 import { SensorDisplay } from './sensor/SensorDisplay';
 import { SensorUnit, SensorUnitBuild } from './sensor/SensorUnit';
 import { StageMotion, type StageOptions, StageQuality } from './StageOptions';
-import { type StagePalette } from './StagePalette';
-import { type DriveContent } from './StageRecipe';
+import type { StagePalette } from './StagePalette';
+import type { DriveContent } from './StageRecipe';
 import { isTallStage, type StageFrame, StageScene } from './StageScene';
 
 const FIELD_OF_VIEW = 26;

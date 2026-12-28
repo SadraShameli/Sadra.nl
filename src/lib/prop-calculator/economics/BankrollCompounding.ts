@@ -1,4 +1,4 @@
-import { dollars, type Dollars } from '~/lib/prop-calculator/core';
+import { type Dollars, dollars } from '~/lib/prop-calculator/core';
 
 import {
     EconomicsDisclosure,

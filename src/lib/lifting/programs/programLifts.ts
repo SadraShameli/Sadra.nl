@@ -1,5 +1,5 @@
-import { type TextContext, type Translator } from '~/lib/i18n/Translator';
-import { type ProgramBlock, type ProgramDay } from '~/lib/lifting/types';
+import type { TextContext, Translator } from '~/lib/i18n/Translator';
+import type { ProgramBlock, ProgramDay } from '~/lib/lifting/types';
 
 import { programDayName } from './BuiltInProgramText';
 
@@ -14,8 +14,8 @@ export interface PlannedLift {
 }
 
 export interface PlannedSets {
-    readonly effort?: number;
-    readonly percent?: number;
+    readonly effort?: number | undefined;
+    readonly percent?: number | undefined;
     readonly text: string;
 }
 

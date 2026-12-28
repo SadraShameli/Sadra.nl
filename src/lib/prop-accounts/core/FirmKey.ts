@@ -1,4 +1,4 @@
-import { type AccountsText } from './AccountsMessage';
+import type { AccountsText } from './AccountsMessage';
 import { compareText } from './IsoDate';
 import { findStoredFirm, type StoredFirmId } from './PlanKey';
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { useIsPagePending } from '~/components/PendingPage';
 

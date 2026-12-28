@@ -1,7 +1,6 @@
-import type * as Recharts from 'recharts';
-
 import { act, cloneElement, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import type * as Recharts from 'recharts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('recharts', async (importOriginal) => {
@@ -13,10 +12,8 @@ vi.mock('recharts', async (importOriginal) => {
     };
 });
 
-import {
-    OutcomeBarChart,
-    OutcomeMeasure,
-} from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/analytics/OutcomeBarChart';
+import { OutcomeBarChart } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/analytics/OutcomeBarChart';
+import { OutcomeMeasure } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/analytics/OutcomeMeasure';
 
 const WINDOWS = [
     'First of the morning',

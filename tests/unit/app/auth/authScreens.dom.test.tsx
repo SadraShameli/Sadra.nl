@@ -1,12 +1,12 @@
 import { secondsToMilliseconds } from 'date-fns';
 import { act, type ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { stubLocationAssign } from '~tests/unit/app/stubLocationAssign';
 
 import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
 import { EMAIL_LINK_LIFETIME_SECONDS, EmailLink } from '~/lib/auth/EmailLink';
 import { routes, withQuery } from '~/lib/site/routes';
 
-import { stubLocationAssign } from '../stubLocationAssign';
 import {
     clickButton,
     hrefOf,
@@ -20,7 +20,7 @@ import {
 
 interface AuthResult {
     readonly error: null | {
-        readonly code?: string;
+        readonly code?: string | undefined;
         readonly message?: string;
     };
 }
@@ -318,9 +318,7 @@ describe('screens whose address is still loading', () => {
             <LinkSent link={new Promise(() => undefined)} />,
         );
         expect(objectState('data-state')).toBe('sealed');
-        expect(pageText()).toContain(
-            'Open the link in your email to continue.',
-        );
+        expect(pageText()).toContain('Open the link in the email to continue.');
         expect(pageText()).toContain(EMAIL);
         expect(countOf('time')).toBe(1);
     });
@@ -460,7 +458,7 @@ describe('sent link screen', () => {
             }),
         );
         expect(objectState('data-state')).toBe('sealed');
-        await clickButton(/Sent again/u);
+        await clickButton(/Requested/u);
         expect(auth.magicLink).toHaveBeenCalledTimes(1);
     });
 

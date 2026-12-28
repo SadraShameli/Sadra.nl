@@ -13,7 +13,7 @@ import {
     usdCents,
     usdCentsFromDollars,
 } from '~/lib/prop-accounts/core';
-import { type FirmId } from '~/lib/prop-calculator';
+import type { FirmId } from '~/lib/prop-calculator';
 
 import { attemptsOf } from './Attempts';
 import {

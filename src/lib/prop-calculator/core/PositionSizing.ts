@@ -15,10 +15,10 @@ import {
     type ContractCount,
     contracts,
     floorToWholeCents,
-    points,
     type Points,
+    points,
 } from './lib/units';
-import { type TierProfitContext } from './TierBasis';
+import type { TierProfitContext } from './TierBasis';
 import { TradingPhase } from './TradingPhase';
 
 export enum MismatchSeverity {

@@ -8,7 +8,7 @@ import { useIsPagePending } from '~/components/PendingPage';
 import { TabsStrip } from '~/components/TabsStrip';
 import { ToolPanel } from '~/components/ToolPanel';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
-import { type Translator } from '~/lib/i18n/Translator';
+import type { Translator } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { programWeekName } from '~/lib/lifting/programs/BuiltInProgramText';
 import { dayTitle } from '~/lib/lifting/programs/programLifts';
@@ -20,10 +20,10 @@ import {
     isEveryWeekTheSame,
     isLightWeek,
 } from '~/lib/lifting/programs/programWeeks';
-import {
-    type ProgramDay,
-    type ProgramWeek,
-    type ProgramSchedule as Schedule,
+import type {
+    ProgramDay,
+    ProgramSchedule as Schedule,
+    ProgramWeek,
 } from '~/lib/lifting/types';
 import { cn } from '~/lib/utilities';
 
@@ -110,7 +110,7 @@ export function ProgramSchedule({
                                     key={index}
                                     value={String(index + 1)}
                                 >
-                                    {weekLabel(t, week, index + 1)}
+                                    <bdi>{weekLabel(t, week, index + 1)}</bdi>
                                     <WeekMark
                                         position={position}
                                         week={index + 1}
@@ -170,7 +170,7 @@ function DayCard({
                     )}
                 </>
             }
-            title={dayTitle(t, day, dayNumber)}
+            title={<bdi>{dayTitle(t, day, dayNumber)}</bdi>}
         >
             <LiftList
                 blocks={day.blocks}

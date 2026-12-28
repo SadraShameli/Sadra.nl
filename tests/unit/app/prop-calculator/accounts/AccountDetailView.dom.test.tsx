@@ -1,6 +1,25 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
+import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
+import {
+    clickColumnHeader,
+    columnTexts,
+} from '~tests/unit/app/prop-calculator/tableSorting';
+import {
+    dialogTitled,
+    findDialogTitled,
+    typeInto,
+} from '~tests/unit/components/formDialog';
+import {
+    chooseRowAction,
+    confirmRowAction,
+    openRowActions,
+    rowActionItem,
+    rowActionLabels,
+} from '~tests/unit/components/rowActionsMenu';
+import { transfer } from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import { usePublishedCrumb } from '~/app/[locale]/(dashboard)/_components/pageCrumbStore';
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
@@ -20,6 +39,7 @@ import {
     NO_EVENT_PREVIEW,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/eventOptions';
 import { EventsSection } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/EventsSection';
+import { waits } from '~/components/waits';
 import {
     AccountEventKind,
     AccountStage,
@@ -65,22 +85,6 @@ import {
 } from '~/lib/schemas/propAccountOutputs';
 import { routes } from '~/lib/site/routes';
 
-import {
-    dialogTitled,
-    findDialogTitled,
-    typeInto,
-} from '../../../components/formDialog';
-import {
-    chooseRowAction,
-    confirmRowAction,
-    openRowActions,
-    rowActionItem,
-    rowActionLabels,
-} from '../../../components/rowActionsMenu';
-import { transfer } from '../../../lib/prop-accounts/metrics/ledgerFixtures';
-import { withInfoTexts } from '../infoPopover';
-import { statStripValue } from '../statStripValue';
-import { clickColumnHeader, columnTexts } from '../tableSorting';
 import { pickOption } from './pickOption';
 
 interface FakeQuery {
@@ -156,15 +160,9 @@ const harness = vi.hoisted(() => {
     };
 });
 
-vi.mock(
-    '~/components/PageTabs',
-    () => import('../../../../stubs/openPageTabs'),
-);
+vi.mock('~/components/PageTabs', () => import('~tests/stubs/openPageTabs'));
 
-vi.mock(
-    '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
-);
+vi.mock('~/components/PendingPage', () => import('~tests/stubs/pendingPage'));
 
 vi.mock('next/navigation', () => ({
     usePathname: () => '/profile/prop-calculator/accounts',
@@ -177,7 +175,7 @@ vi.mock('sonner', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {
@@ -1594,11 +1592,7 @@ describe('AccountDetailView', () => {
             },
         });
         render();
-        expect(
-            [...container.querySelectorAll('[role="status"]')].map(
-                ({ textContent }) => textContent,
-            ),
-        ).toContain('Loading');
+        expect(waits.get()).toContainEqual({ said: 'Loading' });
     });
 
     it('says the rulebook could not be loaded, with the error, in the value section and the simulator link (PT-37)', () => {

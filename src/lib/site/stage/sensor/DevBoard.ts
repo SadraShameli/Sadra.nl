@@ -1,10 +1,10 @@
 import { type BufferGeometry, CylinderGeometry, Group, Mesh } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-import { type StageContext } from '~/lib/site/stage/StageCanvas';
+import type { StageContext } from '~/lib/site/stage/StageCanvas';
 
 import { block } from './Block';
-import { type SensorMaterials } from './SensorMaterials';
+import type { SensorMaterials } from './SensorMaterials';
 import {
     GOLD,
     type Silkscreen,

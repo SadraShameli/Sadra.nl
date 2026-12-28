@@ -35,7 +35,7 @@ export type RunListStatus = (typeof RUN_LIST_STATUSES)[number];
 
 export interface RunOutcome extends Partial<RunFailure> {
     externalId?: ExternalId;
-    mayBePosted?: true;
+    mayBePosted?: true | undefined;
     status: 'failed' | 'posted';
     uncertainAt?: string;
 }
@@ -46,12 +46,12 @@ export type RunStatus = (typeof RUN_STATUSES)[number];
 
 export interface RunSummary {
     bookingsCount: number;
-    errorText?: string;
-    failedSourceIds?: string[];
+    errorText?: string | undefined;
+    failedSourceIds?: string[] | undefined;
     missingBankCurrencies: CurrencyCode[];
     skippedCurrency: number;
     skippedNoBank: number;
-    sourceIds?: string[];
+    sourceIds?: string[] | undefined;
     totalEur: number;
     unknownsCount: number;
 }

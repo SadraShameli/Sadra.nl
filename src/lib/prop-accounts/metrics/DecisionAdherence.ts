@@ -1,4 +1,4 @@
-import { type UsdCents } from '~/lib/prop-accounts/core';
+import type { UsdCents } from '~/lib/prop-accounts/core';
 
 export interface AdherenceDecision {
     readonly acceptedRiskCents: UsdCents;

@@ -7,7 +7,7 @@ import { useIsPagePending } from '~/components/PendingPage';
 import { DataTableAlign } from '~/components/ui/data-table';
 import { useText } from '~/lib/i18n/useText';
 
-import { type TimelineCardModel } from './overviewModel';
+import type { TimelineCardModel } from './overviewModel';
 import {
     infoLinesOf,
     OverviewEmptyPanel,

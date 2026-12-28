@@ -1,5 +1,5 @@
 import { ThemeProvider } from 'next-themes';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { DEFAULT_COLOR_MODE } from '~/lib/theme';
 

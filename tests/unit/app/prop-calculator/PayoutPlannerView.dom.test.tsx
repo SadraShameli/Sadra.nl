@@ -1,6 +1,9 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     ComputationCache,
@@ -80,10 +83,7 @@ import {
 } from '~/lib/prop-calculator/simulator';
 import { PayoutPlannerUrlParameter } from '~/lib/schemas/payoutPlannerUrlParameter';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../stubs/accountDetailText';
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
-import { hasComputingIndicator } from './computingIndicator';
+import { hasComputingIndicator, hasSilencedVoice } from './computingIndicator';
 import { infoText, withInfoTexts } from './infoPopover';
 import { statStripValue } from './statStripValue';
 
@@ -130,12 +130,12 @@ vi.mock('next/navigation', () => ({
     useSearchParams: () => new URLSearchParams(searchState.query),
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => sessionState.current,
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {
@@ -386,7 +386,7 @@ function renderNothing(): null {
 
 function rowWith(
     row: PayoutSizeSweepRow,
-    patch: { bust?: number; requestSize?: number },
+    patch: { bust?: number | undefined; requestSize?: number },
 ): PayoutSizeSweepRow {
     return {
         ...row,
@@ -544,10 +544,9 @@ describe('PayoutPlannerView (PT-31e)', () => {
 
     function isShowingLoadingSkeleton(heading: string): boolean {
         const section = sectionOf(heading);
-        const busy = section.querySelector(':scope [aria-busy="true"]');
         return (
-            busy !== null &&
-            hasComputingIndicator(busy) &&
+            hasComputingIndicator(section) &&
+            !hasSilencedVoice(section) &&
             section.querySelector('[data-slot="skeleton"]') !== null
         );
     }

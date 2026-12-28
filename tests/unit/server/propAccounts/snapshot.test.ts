@@ -1,4 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
+import {
+    assertUserScopedWhere,
+    type FakeRow,
+    insertedColumnValues,
+    readTable,
+    TransactionStep,
+    transactionSteps,
+} from '~tests/unit/server/fakeDatabase';
 
 import {
     AccountEventKind,
@@ -25,14 +33,6 @@ import {
 } from '~/lib/prop-calculator/firms';
 import { PropMutationRejection } from '~/lib/schemas/propAccountOutputs';
 
-import {
-    assertUserScopedWhere,
-    type FakeRow,
-    insertedColumnValues,
-    readTable,
-    TransactionStep,
-    transactionSteps,
-} from '../fakeDatabase';
 import {
     accountRow,
     callerFor,

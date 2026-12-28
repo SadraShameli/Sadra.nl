@@ -6,14 +6,14 @@ import {
     SnapshotField,
     splitSnapshotEntryIssues,
 } from '~/lib/prop-accounts';
-import { type Plan } from '~/lib/prop-calculator';
+import type { Plan } from '~/lib/prop-calculator';
 import {
     SnapshotInputField,
     type SnapshotPlausibilityIssue,
     SnapshotPlausibilityIssueKind,
 } from '~/lib/prop-calculator/advisor';
 
-import { type SnapshotFieldIssue } from './snapshotFieldRules';
+import type { SnapshotFieldIssue } from './snapshotFieldRules';
 
 export interface SnapshotPlausibilityContext {
     readonly account: SnapshotEntryAccount;

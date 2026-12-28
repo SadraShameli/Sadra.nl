@@ -1,14 +1,11 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowUpDown, Filter, Landmark, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
-
-import type { LedgerReference } from '~/lib/accounting/core/types';
 
 import {
     LedgerLoadNotice,
@@ -33,11 +30,14 @@ import {
 import { DataTableFacetSelect } from '~/components/ui/data-table-facet-select';
 import { Dialog } from '~/components/ui/dialog';
 import { EmptyState, NoMatchesState } from '~/components/ui/empty-state';
+import { useOnLeave } from '~/components/useOnLeave';
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
+import type { LedgerReference } from '~/lib/accounting/core/types';
 import { CredentialRole } from '~/lib/accounting/credentials/index';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
 import { useErrorText, useText } from '~/lib/i18n/useText';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { CurrencyCombobox } from './CurrencyCombobox';
@@ -255,6 +255,7 @@ function BankAccountsCard({
     );
 
     const [form, setForm] = useState<'new' | BankAccountView | null>(null);
+    useOnLeave(() => setForm(null));
 
     const allAccounts = useMemo(
         () => (banksQ.data ?? []) as BankAccountView[],
@@ -271,6 +272,7 @@ function BankAccountsCard({
             },
             {
                 accessorFn: (r) => r.ledger.label,
+                cell: ({ row }) => <bdi>{row.original.ledger.label}</bdi>,
                 filterFn: DataTableFilterFunction.Equals,
                 header: t('ledger'),
                 id: 'ledger',
@@ -362,7 +364,7 @@ function RulesCard({
 }: {
     credentialId: string;
     ledgerOptions: LedgerReference[];
-    sourceCredentialId?: string;
+    sourceCredentialId?: string | undefined;
 }) {
     const { format, t } = useText('accounting.rules.list');
     const loads = useTranslations('accounting.labels.loads');
@@ -389,6 +391,10 @@ function RulesCard({
     );
     const [isOrdering, setIsOrdering] = useState(false);
     const [form, setForm] = useState<'new' | null | RuleView>(null);
+    useOnLeave(() => {
+        setForm(null);
+        setIsOrdering(false);
+    });
 
     const allRules = useMemo(
         () => (rulesQ.data ?? []) as RuleView[],
@@ -416,11 +422,13 @@ function RulesCard({
             },
             {
                 accessorKey: 'display',
+                cell: ({ row }) => <bdi>{row.original.display}</bdi>,
                 header: t('counterpart'),
                 meta: { cardPriority: DataTableCardPriority.Main },
             },
             {
                 accessorFn: (r) => r.ledger.label,
+                cell: ({ row }) => <bdi>{row.original.ledger.label}</bdi>,
                 filterFn: DataTableFilterFunction.Equals,
                 header: t('ledger'),
                 id: 'ledger',

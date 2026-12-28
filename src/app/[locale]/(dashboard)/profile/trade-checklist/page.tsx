@@ -1,5 +1,5 @@
 import { count, desc, eq } from 'drizzle-orm';
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import {
@@ -7,9 +7,12 @@ import {
     readPageName,
 } from '~/app/[locale]/(dashboard)/_components/readPageName';
 import { DashboardPage } from '~/components/dashboard';
+import { FreshVisit } from '~/components/FreshVisit';
 import { PageTransition } from '~/components/PageTransition';
+import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { loadGradeTallies } from '~/lib/trading/loadGradeTallies';
 import { loadTradingPlans } from '~/lib/trading/loadTradingPlans';
@@ -46,7 +49,9 @@ export default async function TradeChecklistPage() {
 }
 
 async function TradeChecklistContent() {
-    const user = await requireSessionUser(routes.auth.login);
+    const user = await requireSessionUser(
+        loginRedirectFor(routes.tradeChecklist.index),
+    );
     const userId = user.id;
 
     const text = await serverText('tradeChecklist');
@@ -73,13 +78,18 @@ async function TradeChecklistContent() {
 
     const active = plans.find((p) => p.isActive) ?? plans[0];
     return active ? (
-        <ChecklistShell
-            activePlan={active}
-            gradeTallies={gradeTallies}
-            history={history}
-            historyTotal={counted?.total ?? history.length}
-            plans={plans}
-        />
+        <>
+            <ContentOwnerMark userId={userId} />
+            <FreshVisit>
+                <ChecklistShell
+                    activePlan={active}
+                    gradeTallies={gradeTallies}
+                    history={history}
+                    historyTotal={counted?.total ?? history.length}
+                    plans={plans}
+                />
+            </FreshVisit>
+        </>
     ) : (
         <DefaultTradingPlanSetup>
             <PendingChecklist />

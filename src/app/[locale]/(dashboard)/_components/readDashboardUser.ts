@@ -1,13 +1,19 @@
 import 'server-only';
 
 import { resolveRole } from '~/lib/auth/roles';
-import { readSession } from '~/lib/auth/session';
+import { getServerSession } from '~/lib/auth/server';
+import { shownSessionOf } from '~/lib/auth/shownSession';
 
-import { type DashboardUser } from './DashboardUser';
+import type { DashboardUser } from './DashboardUser';
 
 export async function readDashboardUser(): Promise<DashboardUser | null> {
-    const session = await readSession();
+    const session = await getServerSession();
     if (session === null) return null;
     const { email, name, role } = session.user;
-    return { email, name, role: resolveRole(email, role) };
+    return {
+        email,
+        name,
+        role: resolveRole(email, role),
+        shownSession: shownSessionOf(session),
+    };
 }

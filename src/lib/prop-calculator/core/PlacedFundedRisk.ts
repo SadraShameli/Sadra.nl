@@ -1,6 +1,6 @@
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
-import { type InstrumentSymbol } from './Instruments';
+import type { InstrumentSymbol } from './Instruments';
 import {
     CENT_ROUNDING_TOLERANCE_IN_CENTS,
     CENTS_PER_DOLLAR,
@@ -8,7 +8,7 @@ import {
     contracts,
     floorToWholeCents,
 } from './lib/units';
-import { type Plan } from './Plan';
+import type { Plan } from './Plan';
 import {
     contractLimitAt,
     isBelowOneContract,

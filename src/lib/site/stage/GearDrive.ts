@@ -1,4 +1,4 @@
-import { type GearTrain } from './GearTrain';
+import type { GearTrain } from './GearTrain';
 
 const IDLE_RADIANS_PER_SECOND = 0.008;
 const RADIANS_PER_TRAVEL = 0.085;

@@ -18,7 +18,7 @@ import {
     valueScaleOf,
 } from '~/components/ui/chart/value-scale';
 import { useText } from '~/lib/i18n/useText';
-import { type PortfolioTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
+import type { PortfolioTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
 
 import { ChartEmptyState } from './ChartEmptyState';
 import { monthAxisOf, monthOfDay } from './months';

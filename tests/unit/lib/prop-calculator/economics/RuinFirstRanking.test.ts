@@ -1,7 +1,9 @@
 import { readdirSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { dollars } from '~/lib/prop-calculator/core';
 import {
@@ -13,8 +15,6 @@ import {
     RuinFirstFallback,
     type RuinFirstRankable,
 } from '~/lib/prop-calculator/economics';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 interface FixtureRow extends RuinFirstRankable {
     readonly id: string;

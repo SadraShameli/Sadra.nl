@@ -1,5 +1,5 @@
-import { type csvFailureMessages } from '~/lib/i18n/messages/en/propAccounts/csv';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { csvFailureMessages } from '~/lib/i18n/messages/en/propAccounts/csv';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchCsvFailureMessages: Translated<typeof csvFailureMessages> = {
     'duplicate-columns': 'Deze kolommen staan er dubbel in: {columns}',

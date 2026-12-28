@@ -6,9 +6,9 @@ import { Controller, type UseFormReturn } from 'react-hook-form';
 import { useIsPagePending } from '~/components/PendingPage';
 import { RichTextEditor } from '~/components/RichTextEditor';
 import { Field, FieldError, FieldLabel } from '~/components/ui/field';
-import { type CvInput } from '~/lib/schemas/resume';
+import type { CvInput } from '~/lib/schemas/resume';
 
-import { type CvRichTextPath } from './cvPaths';
+import type { CvRichTextPath } from './cvPaths';
 
 export function CvRichTextField({
     form,

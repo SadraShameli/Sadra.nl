@@ -1,4 +1,4 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import {
@@ -10,7 +10,7 @@ import { AccountsPageHeader } from '~/app/[locale]/(dashboard)/profile/prop-calc
 import {
     EVENT_LIST_INPUT,
     LEDGER_LIST_INPUT,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import { PageTransition } from '~/components/PageTransition';
 import { PendingPage } from '~/components/PendingPage';
 import { ScopedMessages } from '~/components/ScopedMessages';
@@ -32,7 +32,9 @@ export default async function PropAccountsNextSlotPage() {
     const { t } = await serverText('propAccountPages.nextSlot');
     return (
         <PageTransition>
-            <ScopedMessages namespaces={['propAccountPages', 'propTools']}>
+            <ScopedMessages
+                namespaces={['propAccountPages', 'propEngine', 'propTools']}
+            >
                 <div className="app-prop-accounts__next-slot">
                     <AccountsPageHeader
                         description={t('lead')}

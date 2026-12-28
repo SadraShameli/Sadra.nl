@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
 import { Plus, UserCog, Users } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -51,6 +50,7 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from '~/components/ui/tooltip';
+import { useOnLeave } from '~/components/useOnLeave';
 import { accountLabel } from '~/lib/auth/accountName';
 import { authClient } from '~/lib/auth/client';
 import { resolveRole, ROLE, type Role } from '~/lib/auth/roles';
@@ -60,11 +60,13 @@ import {
     type AdminUserCreateInput,
     adminUserCreateInputSchema,
 } from '~/lib/schemas/auth';
+import { zodResolver } from '~/lib/zodResolver';
 
-const USERS_PAGE_SIZE = 200;
+import { type UserRow, USERS_PAGE_SIZE, USERS_QUERY_KEY } from './userList';
+
 const USERS_QUERY = {
     queryFn: loadUsers,
-    queryKey: ['admin', 'users'],
+    queryKey: USERS_QUERY_KEY,
     refetchOnMount: 'always',
 } as const;
 
@@ -73,15 +75,6 @@ const ROLE_TONE: Readonly<Record<Role, StatusBadgeTone>> = {
     root: StatusBadgeTone.Attention,
     user: StatusBadgeTone.Neutral,
 };
-
-interface UserRow {
-    createdAt: Date | string;
-    email: string;
-    id: string;
-    image?: null | string;
-    name: string;
-    role?: null | string;
-}
 
 class UserListError extends Error {
     constructor(message = 'Could not load users') {
@@ -99,6 +92,7 @@ export function AccountManagement({ callerRole }: { callerRole: Role }) {
     const rows = useMemo(() => users.data ?? [], [users.data]);
     const [pending, setPending] = useState(false);
     const [isCreateOpen, setIsCreateOpen] = useState(false);
+    useOnLeave(() => setIsCreateOpen(false));
 
     const onSetRole = useCallback(
         async (userId: string, role: 'admin' | 'user') => {
@@ -163,7 +157,7 @@ export function AccountManagement({ callerRole }: { callerRole: Role }) {
                 accessorFn: accountLabel,
                 cell: ({ row }) => (
                     <span className="font-medium text-foreground">
-                        {accountLabel(row.original)}
+                        <bdi>{accountLabel(row.original)}</bdi>
                     </span>
                 ),
                 header: t('name'),
@@ -350,6 +344,7 @@ function CreateUserDialog({
         >
             <FormDialog
                 form={form}
+                holdsSecret
                 onCancel={onClose}
                 onSubmit={onSubmit}
                 pending={pending}

@@ -4,7 +4,7 @@ import { BlockableLink } from '~/components/NavigationBlocker';
 
 import { NAV_ENTRY_ICONS } from './navEntryIcons';
 import { ProjectSiteLink } from './ProjectSiteLink';
-import { type NavEntry } from './siteNavigation';
+import type { NavEntry } from './siteNavigation';
 
 export function NavMenuLinkRow({ entry }: { readonly entry: NavEntry }) {
     const t = useTranslations('navigation');
@@ -21,7 +21,7 @@ export function NavMenuLinkRow({ entry }: { readonly entry: NavEntry }) {
             />
             <div className="min-w-0">
                 <BlockableLink
-                    className="rounded-sm text-sm font-medium text-ink focus-camel after:absolute after:inset-0"
+                    className="rounded-sm text-sm font-medium text-ink after:absolute after:inset-0"
                     href={entry.href}
                 >
                     {t(entry.labelKey)}

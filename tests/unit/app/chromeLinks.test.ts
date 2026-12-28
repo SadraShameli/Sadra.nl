@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
 import { expect, it } from 'vitest';
 
 const SOURCE = fileURLToPath(new URL('../../../src/', import.meta.url));
@@ -11,7 +12,7 @@ const PLAIN_LINK =
 it('uses links that respect unsaved changes everywhere in the site chrome', () => {
     const files = [
         path.join(SOURCE, 'components', 'BackLink.tsx'),
-        ...['', 'brand', 'navigation'].flatMap((folder) =>
+        ...['', 'navigation'].flatMap((folder) =>
             readdirSync(path.join(CHROME, folder))
                 .filter((file) => file.endsWith('.tsx'))
                 .map((file) => path.join(CHROME, folder, file)),

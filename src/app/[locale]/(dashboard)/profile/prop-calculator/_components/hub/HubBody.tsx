@@ -3,12 +3,19 @@
 import { lazy, Suspense, useState } from 'react';
 
 import { HubToolCards } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/HubToolCards';
-import { type SetupChecklistCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import type { SetupChecklistCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio';
+import { latePart } from '~/components/latePart';
+import { ScopedMessages } from '~/components/ScopedMessages';
 
 import { HubAccountsTeaser } from './HubAccountsTeaser';
 import { HubRecentTools } from './HubRecentTools';
 
-const HubSetup = lazy(() => import('./HubSetup'));
+const HubSetup = lazy(
+    latePart(async () => {
+        const part = await import('./HubSetup');
+        return part.default;
+    }),
+);
 
 export function HubBody() {
     const [setup, setSetup] = useState<null | SetupChecklistCardModel>(null);
@@ -19,7 +26,9 @@ export function HubBody() {
             <HubRecentTools />
             {setup !== null && !setup.isComplete && (
                 <Suspense fallback={null}>
-                    <HubSetup model={setup} />
+                    <ScopedMessages namespaces={['propOverview']}>
+                        <HubSetup model={setup} />
+                    </ScopedMessages>
                 </Suspense>
             )}
         </div>

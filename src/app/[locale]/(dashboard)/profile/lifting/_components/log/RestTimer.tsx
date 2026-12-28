@@ -38,7 +38,7 @@ export function RestTimer({
     const isOver = left <= 0;
     const remaining = Math.max(0, left);
     useEffect(() => {
-        if (!isOver) return;
+        if (!isOver) return undefined;
         if ('vibrate' in navigator) navigator.vibrate(BUZZ_PATTERN);
         const close = setTimeout(onClose, CLOSE_AFTER_MS);
         return () => clearTimeout(close);
@@ -47,7 +47,7 @@ export function RestTimer({
     return (
         <section
             aria-label={t('log.rest')}
-            className="fixed inset-x-4 bottom-4 z-20 flex items-center gap-4 rounded-xl border border-line-strong bg-surface-raised px-4 py-3 shadow-float md:left-auto md:w-96 lg:right-6"
+            className="fixed inset-x-4 bottom-4 z-20 flex items-center gap-4 rounded-xl border border-line-strong bg-surface-raised px-4 py-3 shadow-float [--bars-below:0px] md:left-auto md:w-96 lg:right-6"
         >
             <div className="flex min-w-0 flex-1 flex-col gap-2">
                 <div className="flex items-baseline justify-between gap-3">

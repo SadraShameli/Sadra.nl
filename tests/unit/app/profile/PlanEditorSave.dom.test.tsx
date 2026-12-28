@@ -1,20 +1,19 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { TradingPlanRow } from '~/lib/trading/types';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
+import { ActionRefusal } from '~/lib/auth/refusedLogin';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
-
-import { typeInto } from '../../components/formDialog';
+import type { TradingPlanRow } from '~/lib/trading/types';
 
 const UNSAVED = 'Unsaved changes';
 const FAILURE = 'The plan could not be saved. Your changes are still here.';
 
 const harness = vi.hoisted(() => ({
     query: 'plan=00000000-0000-4000-8000-000000000001',
-    update: vi.fn<() => Promise<void>>(),
+    update: vi.fn<() => Promise<unknown>>(),
 }));
 const toasts = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn() }));
 
@@ -126,8 +125,14 @@ describe('saving a trading plan', () => {
         });
     });
 
-    it('keeps the edits and says so when the save fails', async () => {
-        harness.update.mockRejectedValue(new Error('down'));
+    it.each([
+        ['fails', () => Promise.reject(new Error('down'))],
+        [
+            'is refused because the login ended',
+            () => Promise.resolve(ActionRefusal.LoginEnded),
+        ],
+    ])('keeps the edits and says so if a save %s', async (_name, answer) => {
+        harness.update.mockImplementation(answer);
         await save();
         expect(toasts.error).toHaveBeenCalledWith(FAILURE);
         expect(nameField().value).toBe('Winter plan');

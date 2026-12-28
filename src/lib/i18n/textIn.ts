@@ -1,10 +1,10 @@
 import { createTranslator } from 'use-intl/core';
 
 import { errorTextTranslator } from './ErrorText';
-import { type Locale } from './Locale';
+import type { Locale } from './Locale';
 import { localeFormat } from './LocaleFormat';
 import { type Messages, messagesIn } from './messages';
-import { type FullTextContext, type MessageNamespace } from './Translator';
+import type { FullTextContext, MessageNamespace } from './Translator';
 
 export function textIn<Namespace extends MessageNamespace>(
     locale: Locale,

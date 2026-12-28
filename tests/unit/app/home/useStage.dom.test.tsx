@@ -1,5 +1,4 @@
-import { useMotionValue } from 'framer-motion';
-import { act, useRef } from 'react';
+import { act, useRef, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -7,7 +6,8 @@ import {
     type StageLoader,
     useStage,
 } from '~/app/[locale]/(app)/_components/home/stage/useStage';
-import { type Stage } from '~/lib/site/stage/StageOptions';
+import { LiveValue } from '~/lib/site/scroll/LiveValue';
+import type { Stage } from '~/lib/site/stage/StageOptions';
 import { ColorMode } from '~/lib/theme';
 
 class QuietObserver {
@@ -44,7 +44,8 @@ function createStage(): Stage {
 
 function Scene({ load }: { readonly load: StageLoader }) {
     const canvas = useRef<HTMLCanvasElement>(null);
-    const { canvasKey, status } = useStage(canvas, load, useMotionValue(0));
+    const [progress] = useState(() => new LiveValue(0));
+    const { canvasKey, status } = useStage(canvas, load, progress);
     return (
         <>
             <canvas key={canvasKey} ref={canvas} />

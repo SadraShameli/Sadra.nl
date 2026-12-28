@@ -1,8 +1,9 @@
 import { defineCommand } from 'citty';
 
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import { AccountingProviderResolver } from '~/cli/commands/accounting/AccountingProviderResolver';
 import { formatMutationSummary } from '~/cli/commands/accounting/mutations/format';
-import { ui } from '~/cli/ui';
 import { endDb } from '~/server/db';
 
 const command = defineCommand({
@@ -39,9 +40,9 @@ const command = defineCommand({
             try {
                 const limit = Number(context.args.limit) || 20;
                 const offset = Number(context.args.offset) || 0;
-                const spinner = ui
-                    .spinner(`Fetching mutations from ${label}`)
-                    .start();
+                const spinner = startSpinner(
+                    `Fetching mutations from ${label}`,
+                );
                 const mutations = await session.listMutations({
                     limit,
                     offset,

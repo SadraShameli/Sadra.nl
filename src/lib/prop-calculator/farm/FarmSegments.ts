@@ -1,6 +1,6 @@
 import { RungSizing } from '~/lib/prop-calculator/core/DayPolicy';
 import { dollars, fraction } from '~/lib/prop-calculator/core/lib/units';
-import { type Plan } from '~/lib/prop-calculator/core/Plan';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
 import { serializePlanId } from '~/lib/prop-calculator/core/PlanId';
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
 import {

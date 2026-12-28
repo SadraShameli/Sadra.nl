@@ -1,45 +1,39 @@
 import { expect, test } from '@playwright/test';
-import { hashPassword } from 'better-auth/crypto';
 import { and, eq, sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
 
-import {
-    databaseConnectionString,
-    databaseTls,
-} from '../../src/server/db/DatabaseConnection';
-import { account, session, user } from '../../src/server/db/schemas/auth';
+import { ROLE } from '~/lib/auth/roles';
+import { session, user } from '~/server/db/schemas/auth';
 
-test.use({ screenshot: 'off', trace: 'off', video: 'off' });
+import { addAccount } from './support/accounts';
+import { settle } from './support/sitePages';
+import { SITE_DATABASE_URL } from './support/testSites';
+
+test.use({
+    extraHTTPHeaders: { 'x-real-ip': '198.51.100.1' },
+    screenshot: 'off',
+    trace: 'off',
+    video: 'off',
+});
 
 test('password login, aged sessions, revocation and logout share one account', async ({
     baseURL,
     browser,
     page,
 }) => {
-    const url = process.env.E2E_SESSION_DATABASE_URL;
-    test.skip(!url, 'Requires an explicit session test database');
-    if (!url || !baseURL || new URL(baseURL).hostname !== 'localhost')
-        throw new Error('Expected a local test server and database URL');
-    const db = drizzle({
-        connection: {
-            connectionString: databaseConnectionString(url),
-            ssl: databaseTls(url),
-        },
-    });
+    if (baseURL === undefined) throw new TypeError('Expected a base URL');
+    const db = drizzle(SITE_DATABASE_URL);
     const id = crypto.randomUUID();
     const email = `${id}@example.invalid`;
     const password = crypto.randomUUID();
     const other = await browser.newContext({ baseURL });
     try {
-        await db
-            .insert(user)
-            .values({ email, emailVerified: true, id, name: 'Session test' });
-        await db.insert(account).values({
-            accountId: id,
-            id: crypto.randomUUID(),
-            password: await hashPassword(password),
-            providerId: 'credential',
-            userId: id,
+        await addAccount(db, {
+            email,
+            id,
+            name: 'Session test',
+            password,
+            role: ROLE.USER,
         });
         const signInOther = async () => {
             const result = await other.request.post('/api/auth/sign-in/email', {
@@ -74,7 +68,7 @@ test('password login, aged sessions, revocation and logout share one account', a
         );
         await submit.click();
         await expect(
-            page.getByText('Could not reach the server. Please try again.'),
+            page.getByText('No connection. Check your internet and try again.'),
         ).toBeVisible();
         let navigations = 0;
         page.on('request', (request) => {
@@ -86,7 +80,7 @@ test('password login, aged sessions, revocation and logout share one account', a
         });
         await submit.click();
         const current = page
-            .getByText('Current', { exact: true })
+            .getByText('This device', { exact: true })
             .filter({ visible: true });
         await expect(current).toHaveCount(1);
         await expect(current).toBeVisible();
@@ -106,6 +100,7 @@ test('password login, aged sessions, revocation and logout share one account', a
             .returning({ id: session.id });
         expect(aged).toHaveLength(2);
         await page.reload();
+        await settle(page);
         await expect(current).toBeVisible();
         await page.route(
             '**/api/trpc/user.sessions.list*',
@@ -135,7 +130,12 @@ test('password login, aged sessions, revocation and logout share one account', a
         await expect(revokeOthers).toHaveCount(0);
         await signInOther();
         await page.reload();
+        await settle(page);
         await revokeOthers.click();
+        await page
+            .getByRole('alertdialog')
+            .getByRole('button', { exact: true, name: 'Log out' })
+            .click();
         await expect(revokeOthers).toHaveCount(0);
         await expect(current).toBeVisible();
         const nextPassword = crypto.randomUUID() + 'aA1';

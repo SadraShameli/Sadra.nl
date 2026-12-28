@@ -4,10 +4,10 @@ import { Lock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { createContext, Suspense, use } from 'react';
 
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import { isPrivatePath } from '~/lib/site/privateRoutes';
 
-import { type DashboardUser } from './DashboardUser';
+import type { DashboardUser } from './DashboardUser';
 
 const NO_USER = Promise.resolve(null);
 
@@ -26,8 +26,11 @@ function LockForVisitor() {
     const t = useTranslations('profile.shell');
     return use(use(DashboardUserContext)) === null ? (
         <span className="ml-auto flex shrink-0 items-center text-ink-muted group-data-[collapsible=icon]:hidden">
-            <Lock aria-hidden className="size-3.5!" />
-            <span className="sr-only">{t('needsLogin')}</span>
+            <Lock
+                aria-label={t('needsLogin')}
+                className="size-3.5!"
+                role="img"
+            />
         </span>
     ) : null;
 }

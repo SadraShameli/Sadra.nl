@@ -1,8 +1,8 @@
-import { type UserRow } from '~/cli/commands/prop/userByEmail';
-import { type Session } from '~/lib/auth/server';
+import type { UserRow } from '~/cli/commands/prop/userByEmail';
+import type { Session } from '~/lib/auth/server';
 import { SITE_NAME } from '~/lib/site/siteName';
 import { createCaller } from '~/server/api/root';
-import { type ContextType } from '~/server/api/trpc';
+import type { ContextType } from '~/server/api/trpc';
 
 export type PropAccountsCaller = ReturnType<typeof propAccountsCallerFor>;
 

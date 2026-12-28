@@ -22,8 +22,8 @@ import {
 } from './Instruments';
 import {
     type ContractCount,
-    dollars,
     type Dollars,
+    dollars,
     floorToWholeCents,
     type Fraction0to1,
     isAtOrBelowWithinCentTolerance,
@@ -45,7 +45,7 @@ import {
     applyPayoutFloorEffect,
     postPayoutThreshold,
 } from './PostPayoutThreshold';
-import { type UntrackedTierProfitContext } from './TierBasis';
+import type { UntrackedTierProfitContext } from './TierBasis';
 
 export interface LiveContractCaps {
     readonly micros: ContractCount | null;
@@ -59,7 +59,7 @@ export interface LiveCushionPercent {
 
 export interface LivePlanInit {
     calendarWeekInactivity?: CalendarWeekInactivityRule;
-    contractLimits?: LiveContractLimits;
+    contractLimits?: LiveContractLimits | undefined;
     cushionPercent: LiveCushionPercent;
     label: string;
     liveDailyLossLimit: DailyLossLimitConfig | null;

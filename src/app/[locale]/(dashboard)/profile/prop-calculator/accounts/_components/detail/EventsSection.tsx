@@ -1,10 +1,15 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { History } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { type ReactNode, useId, useMemo, useState } from 'react';
+import {
+    type ComponentProps,
+    type ReactNode,
+    useId,
+    useMemo,
+    useState,
+} from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
@@ -17,11 +22,11 @@ import {
     ACCOUNT_LIST_INPUT,
     type AccountListAccount,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
-import { accountEventKindLabel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import { accountEventKindLabel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/recordLabels';
 import { QueryErrorNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import { FormDialog } from '~/components/FormDialog';
 import { InfoNote } from '~/components/InfoNote';
-import { type LoadedQuery } from '~/components/LoadedContent';
+import type { LoadedQuery } from '~/components/LoadedContent';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { CheckboxCard } from '~/components/ToggleCard';
 import { Button } from '~/components/ui/button';
@@ -43,6 +48,7 @@ import {
 } from '~/components/ui/select';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { Textarea } from '~/components/ui/textarea';
+import { useOnLeave } from '~/components/useOnLeave';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { useText } from '~/lib/i18n/useText';
 import {
@@ -59,6 +65,7 @@ import {
 } from '~/lib/prop-accounts';
 import { type FirmId, parseFirmId } from '~/lib/prop-calculator';
 import { eventRecordSchema } from '~/lib/schemas/propAccounts';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import {
@@ -139,6 +146,7 @@ export function EventsSection({
     const externalFirms = externalFirmsQuery.data ?? [];
     const [movedLiveOn, setMovedLiveOn] = useState<null | string>(null);
     const [isAdding, setIsAdding] = useState(false);
+    useOnLeave(() => setIsAdding(false));
     const stopAdding = () => {
         setIsAdding(false);
     };
@@ -167,7 +175,7 @@ export function EventsSection({
                 />
             )}
             {isListPending(query) && (
-                <EventTimeline>
+                <EventTimeline aria-busy="true">
                     {PENDING_EVENT_WIDTHS.map((width) => (
                         <EventEntry
                             date={<SkeletonText className="w-20" />}
@@ -257,6 +265,7 @@ function EventEntry({
                 {details.map((detail) => (
                     <span
                         className="whitespace-pre-line text-ink-muted"
+                        dir="auto"
                         key={detail}
                     >
                         {detail}
@@ -658,8 +667,10 @@ function eventFormSchema(accountId: string) {
     });
 }
 
-function EventTimeline({ children }: { readonly children: ReactNode }) {
-    return <ol className="flex flex-col divide-y divide-line">{children}</ol>;
+function EventTimeline(properties: ComponentProps<'ol'>) {
+    return (
+        <ol className="flex flex-col divide-y divide-line" {...properties} />
+    );
 }
 
 function firmColumnsOf(

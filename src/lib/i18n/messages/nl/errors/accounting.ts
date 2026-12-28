@@ -1,5 +1,5 @@
-import { type accountingErrorMessages } from '~/lib/i18n/messages/en/errors/accounting';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { accountingErrorMessages } from '~/lib/i18n/messages/en/errors/accounting';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchAccountingErrorMessages: Translated<
     typeof accountingErrorMessages

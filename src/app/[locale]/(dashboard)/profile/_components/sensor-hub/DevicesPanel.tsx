@@ -1,10 +1,9 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Copy, Cpu, Key, Radio, ShieldOff, Sliders } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
@@ -16,6 +15,10 @@ import {
     sortByText,
 } from '~/app/[locale]/(dashboard)/profile/_components/ProfileTable';
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
+import {
+    EditDialogCancel,
+    EditDialogContent,
+} from '~/components/EditDialogContent';
 import { FormDialog } from '~/components/FormDialog';
 import {
     FormNumberField,
@@ -28,6 +31,7 @@ import {
     LoadNotice,
 } from '~/components/LoadedContent';
 import { MissingValue } from '~/components/MissingValue';
+import { useHoldUnsaved } from '~/components/NavigationBlocker';
 import { RelativeTime } from '~/components/RelativeTime';
 import {
     deleteRowAction,
@@ -61,7 +65,9 @@ import {
 } from '~/components/ui/empty-state';
 import { FieldRow } from '~/components/ui/field';
 import { Skeleton } from '~/components/ui/skeleton';
-import { type MessageKey } from '~/lib/i18n/Translator';
+import { useOnDiscard } from '~/components/useOnDiscard';
+import { useOnLeave } from '~/components/useOnLeave';
+import type { MessageKey } from '~/lib/i18n/Translator';
 import { useLocaleFormat } from '~/lib/i18n/useText';
 import { DurationFormat } from '~/lib/lifting/format';
 import {
@@ -70,8 +76,10 @@ import {
 } from '~/lib/schemas/sensor-hub';
 import { DeviceSignal } from '~/lib/sensors/DeviceSignal';
 import { useSensorText } from '~/lib/sensors/useSensorText';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
+import { issuedDeviceToken, useIssuedDeviceToken } from './issuedDeviceToken';
 import { NewItemAction } from './NewItemAction';
 import { useDeviceNames, useLocationNames } from './useHubNames';
 
@@ -138,7 +146,8 @@ export function DevicesPanel() {
         api.device.issueToken.mutationOptions({
             gcTime: 0,
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: async ({ token }, { id }) => {
+                issuedDeviceToken.set({ deviceId: id, token });
                 await queryClient.invalidateQueries(
                     api.device.listAdmin.pathFilter(),
                 );
@@ -159,17 +168,21 @@ export function DevicesPanel() {
 
     const [newOpen, setNewOpen] = useState(false);
     const [editing, setEditing] = useState<DeviceRow | null>(null);
-    const forgetToken = () => {
-        setIssuedToken(null);
-        issue.reset();
-    };
     const [managingSensorsFor, setManagingSensorsFor] = useState<null | number>(
         null,
     );
-    const [issuedToken, setIssuedToken] = useState<null | {
-        deviceName: string;
-        token: string;
-    }>(null);
+    const issuedToken = useIssuedDeviceToken();
+    const forgetToken = () => {
+        issuedDeviceToken.set(null);
+        issue.reset();
+    };
+    useHoldUnsaved(issue.isPending || issuedToken !== null);
+    useOnDiscard(forgetToken);
+    useOnLeave(() => {
+        setNewOpen(false);
+        setEditing(null);
+        setManagingSensorsFor(null);
+    });
 
     const allRows = useMemo(() => devices.data ?? [], [devices.data]);
     const locOptions = useMemo(() => locations.data ?? [], [locations.data]);
@@ -192,7 +205,9 @@ export function DevicesPanel() {
                     locationNames.get(row.location_id) ??
                     t('scope.unknownLocation', { id: String(row.location_id) }),
                 cell: ({ getValue }) => (
-                    <MutedCell>{String(getValue())}</MutedCell>
+                    <MutedCell>
+                        <bdi>{String(getValue())}</bdi>
+                    </MutedCell>
                 ),
                 filterFn: DataTableFilterFunction.Equals,
                 header: t('devices.location'),
@@ -281,25 +296,14 @@ export function DevicesPanel() {
                               }
                             : undefined,
                         icon: Key,
-                        isDisabled:
-                            issue.isPending && issue.variables.id === device.id,
+                        isDisabled: issue.isPending,
                         kind: RowActionKind.Select,
                         label: t(
                             device.has_token
                                 ? 'devices.rotateToken'
                                 : 'devices.issueToken',
                         ),
-                        onSelect: () =>
-                            issue.mutate(
-                                { id: device.id },
-                                {
-                                    onSuccess: ({ token }) =>
-                                        setIssuedToken({
-                                            deviceName: device.name,
-                                            token,
-                                        }),
-                                },
-                            ),
+                        onSelect: () => issue.mutate({ id: device.id }),
                     },
                     ...(device.has_token && !device.token_revoked_at
                         ? [
@@ -449,13 +453,17 @@ export function DevicesPanel() {
                 )}
             </Dialog>
 
-            <Dialog
-                onOpenChange={(o) => !o && forgetToken()}
-                open={issuedToken !== null}
-            >
+            <Dialog open={issuedToken !== null}>
                 {issuedToken && (
                     <IssuedTokenDialog
-                        deviceName={issuedToken.deviceName}
+                        deviceName={
+                            allRows.find(
+                                ({ id }) => id === issuedToken.deviceId,
+                            )?.name ??
+                            t('devices.unknown', {
+                                id: String(issuedToken.deviceId),
+                            })
+                        }
                         onClose={forgetToken}
                         token={issuedToken.token}
                     />
@@ -573,7 +581,7 @@ function IssuedTokenDialog({
         }
     };
     return (
-        <DialogContent>
+        <DialogContent showCloseButton={false}>
             <DialogHeader>
                 <DialogTitle>
                     {t('tokenTitle', { name: deviceName })}
@@ -621,16 +629,13 @@ function ManageSensorsDialog({
         ),
     );
 
-    const [selected, setSelected] = useState<null | Set<number>>(null);
-    useEffect(() => {
-        if (
-            deviceQuery.data &&
-            'data' in deviceQuery.data &&
-            deviceQuery.data.data
-        ) {
-            setSelected(new Set(deviceQuery.data.data.sensors));
-        }
-    }, [deviceQuery.data]);
+    const loaded = deviceQuery.data;
+    const stored =
+        loaded && 'data' in loaded ? loaded.data?.sensors : undefined;
+    const [ticked, setTicked] = useState<null | ReadonlySet<number>>(null);
+    const selected = ticked ?? (stored ? new Set(stored) : null);
+    const isDirty =
+        ticked !== null && ticked.symmetricDifference(new Set(stored)).size > 0;
 
     const save = useMutation(
         api.sensor.setDeviceSensors.mutationOptions({
@@ -651,9 +656,8 @@ function ManageSensorsDialog({
     );
 
     const toggle = (id: number) => {
-        setSelected((previous) => {
-            if (previous === null) return null;
-            const next = new Set(previous);
+        setTicked((previous) => {
+            const next = new Set(previous ?? stored);
             if (next.has(id)) next.delete(id);
             else next.add(id);
             return next;
@@ -661,7 +665,11 @@ function ManageSensorsDialog({
     };
 
     return (
-        <DialogContent>
+        <EditDialogContent
+            isDirty={isDirty}
+            isSaving={save.isPending}
+            onDiscard={onClose}
+        >
             <DialogHeader>
                 <DialogTitle>
                     {t('sensorsFor', {
@@ -674,7 +682,10 @@ function ManageSensorsDialog({
             <LoadNotice noun={hub('sensors.noun')} query={allSensors} />
             <LoadNotice noun={t('noun')} query={devices} />
             <LoadNotice noun={t('ownSensorsNoun')} query={deviceQuery} />
-            <div className="grid gap-2 md:grid-cols-2">
+            <div
+                aria-busy={allSensors.isPending || undefined}
+                className="grid gap-2 md:grid-cols-2"
+            >
                 {(allSensors.data ?? []).map((s) => (
                     <CheckboxCard
                         checked={selected?.has(s.id) ?? false}
@@ -707,9 +718,7 @@ function ManageSensorsDialog({
                 )}
             </div>
             <DialogFooter>
-                <Button onClick={onClose} type="button" variant="outline">
-                    {t('cancel')}
-                </Button>
+                <EditDialogCancel>{t('cancel')}</EditDialogCancel>
                 <Button
                     disabled={save.isPending || selected === null}
                     onClick={() =>
@@ -723,7 +732,7 @@ function ManageSensorsDialog({
                     {t('save')}
                 </Button>
             </DialogFooter>
-        </DialogContent>
+        </EditDialogContent>
     );
 }
 

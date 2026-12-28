@@ -5,8 +5,8 @@ import {
     MIN_ACCOUNT_DATE_YEAR,
 } from '~/lib/prop-accounts/core';
 
-import { type AccountAlert } from './AccountAlert';
-import { type MonitoredAccount } from './AlertContext';
+import type { AccountAlert } from './AccountAlert';
+import type { MonitoredAccount } from './AlertContext';
 import { AlertKind } from './AlertKind';
 import { AccountAlertRule } from './AlertRule';
 import { AlertSeverity } from './AlertSeverity';
@@ -14,7 +14,7 @@ import { AlertSeverity } from './AlertSeverity';
 export class InvalidStoredDateRule extends AccountAlertRule {
     readonly kind = AlertKind.InvalidStoredDate;
 
-    protected checksAccount(monitored: MonitoredAccount): boolean {
+    protected override checksAccount(monitored: MonitoredAccount): boolean {
         return monitored.invalidDates.length > 0;
     }
 

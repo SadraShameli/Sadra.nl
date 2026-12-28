@@ -1,12 +1,11 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { JournalView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/JournalView';
+import type { StoredAssessment } from '~/lib/trading/storedAssessment';
 
-import { typeInto } from '../../components/formDialog';
 import { assessment } from './assessmentFixture';
 
 const address = vi.hoisted(() => ({
@@ -234,6 +233,7 @@ describe('the journal assessments table', () => {
         });
         expect(actions.recordAssessmentOutcome).toHaveBeenCalledWith(
             expect.objectContaining({ id: row.id, outcome: 'win' }),
+            undefined,
         );
     });
 
@@ -268,7 +268,8 @@ describe('the journal assessments table', () => {
         address.query = 'date=2026-09-03';
         render([]);
         expect(
-            container.querySelector('button[aria-label="Date"]')?.textContent,
+            container.querySelector('button[aria-label="Date: 3 Sep 2026"]')
+                ?.textContent,
         ).toBe('3 Sep 2026');
         expect(buttonNamed('Clear filters')).toBeDefined();
         expect(container.querySelectorAll(':scope tbody tr')).toHaveLength(1);

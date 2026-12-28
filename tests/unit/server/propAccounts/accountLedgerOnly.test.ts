@@ -1,4 +1,21 @@
 import { describe, expect, it, vi } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import {
+    alertsOf,
+    ANY_EVAL_PLAN,
+    ledgerOnlyAccountFor,
+    paidPayout,
+    snapshotFor,
+} from '~tests/unit/lib/prop-accounts/alerts/alertFixtures';
+import {
+    assertUserScopedWhere,
+    createFakeDatabase,
+    type FakeRow,
+    insertedColumnValues,
+    readTable,
+    TransactionStep,
+    transactionSteps,
+} from '~tests/unit/server/fakeDatabase';
 
 import { ledgerOnlySnapshotRules } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/snapshotFieldRules';
 import {
@@ -38,23 +55,6 @@ import {
     accountTagsSchema,
 } from '~/lib/schemas/propAccounts';
 
-import { ACCOUNTS_TEXT } from '../../../stubs/accountsText';
-import {
-    alertsOf,
-    ANY_EVAL_PLAN,
-    ledgerOnlyAccountFor,
-    paidPayout,
-    snapshotFor,
-} from '../../lib/prop-accounts/alerts/alertFixtures';
-import {
-    assertUserScopedWhere,
-    createFakeDatabase,
-    type FakeRow,
-    insertedColumnValues,
-    readTable,
-    TransactionStep,
-    transactionSteps,
-} from '../fakeDatabase';
 import {
     accountCreateInput,
     accountRow,

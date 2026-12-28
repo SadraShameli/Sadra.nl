@@ -1,5 +1,5 @@
 import { uncertainCurrencyText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/value/valueCardsModel';
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import { EstimateText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/EstimateText';
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { MissingValue } from '~/components/MissingValue';
@@ -11,9 +11,9 @@ import {
 } from '~/components/ui/data-table';
 import { useText } from '~/lib/i18n/useText';
 
-import {
-    type RiskCandidateRowView,
-    type RiskCandidatesView,
+import type {
+    RiskCandidateRowView,
+    RiskCandidatesView,
 } from './adviceValueModel';
 import { LiveTransferNotesList } from './LiveTransferNotesList';
 

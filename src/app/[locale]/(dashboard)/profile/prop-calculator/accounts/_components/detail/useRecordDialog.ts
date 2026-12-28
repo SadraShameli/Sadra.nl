@@ -1,5 +1,7 @@
 import { useCallback, useState } from 'react';
 
+import { useOnLeave } from '~/components/useOnLeave';
+
 interface OpenRecordDialog<Row> {
     readonly editing: null | Row;
 }
@@ -19,6 +21,8 @@ export function useRecordDialog<Row>(): RecordDialog<Row> {
     const close = useCallback(() => {
         setOpen(null);
     }, []);
+
+    useOnLeave(close);
 
     const onOpenChange = useCallback((isOpen: boolean) => {
         if (!isOpen) setOpen(null);

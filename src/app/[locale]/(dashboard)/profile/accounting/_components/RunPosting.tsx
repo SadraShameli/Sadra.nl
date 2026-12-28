@@ -15,8 +15,8 @@ import { useErrorText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 
 import { useFailureText } from './useFailureText';
-import { type NewestEntry } from './useNewestEntry';
-import { type RunPosting } from './useRunPosting';
+import type { NewestEntry } from './useNewestEntry';
+import type { RunPosting } from './useRunPosting';
 
 export enum PostingQuestion {
     Continue = 'continue',
@@ -30,6 +30,7 @@ export function PostingReport({
 }) {
     const t = useTranslations('accounting.runs.push');
     const loads = useTranslations('accounting.labels.loads');
+    const stages = useTranslations('accounting.runs.progress.stages');
     const translateError = useErrorText();
     return (
         <>
@@ -52,6 +53,7 @@ export function PostingReport({
                         </span>
                     </div>
                     <Progress
+                        aria-label={stages('post')}
                         value={
                             (progress.current / Math.max(progress.total, 1)) *
                             100
@@ -153,7 +155,7 @@ export function RunFailureAlert({
 }: {
     readonly run: {
         readonly errorMessage: null | string;
-        readonly summary: null | { readonly errorText?: string };
+        readonly summary: null | { readonly errorText?: string | undefined };
     };
 }) {
     const t = useTranslations('accounting.runs.detail');

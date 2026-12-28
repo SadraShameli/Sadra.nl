@@ -1,6 +1,8 @@
 import { type ArgsDef, defineCommand } from 'citty';
 import { z } from 'zod';
 
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import { ACCOUNTS_TEXT } from '~/cli/commands/prop/accountsText';
 import {
     ENGINE_TEXT,
@@ -22,7 +24,6 @@ import {
     readPositiveInteger,
     readPositiveNumber,
 } from '~/cli/commands/prop/shared';
-import { ui } from '~/cli/ui';
 import {
     formatCurrency,
     formatExactPercent,
@@ -50,8 +51,8 @@ import {
 import {
     ALL_FIRMS,
     CENTS_PER_DOLLAR,
-    dollars,
     type Dollars,
+    dollars,
     findFirm,
     type FirmId,
     type InstrumentSymbol,
@@ -128,7 +129,6 @@ import {
     PayoutWaitBasis,
     type PersonalPayoutOverrideResult,
     personalPayoutOverrideWarningText,
-    type ReconstructedAccount,
     type RulebookParameters,
     rulebookSchema,
     RuleSource,
@@ -177,7 +177,7 @@ import {
     liveTransferNoteSchema,
     liveTransferNoteText,
 } from '~/lib/prop-calculator/simulator';
-import { type UncertainValue } from '~/lib/prop-calculator/stats';
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
 
 import {
     type AdviseDpArguments,
@@ -196,51 +196,51 @@ export enum NextTradeRiskReportKind {
 
 export interface AdviseArguments extends AdviseDpArguments {
     'allow-below-hard-rule-2'?: boolean;
-    balance?: string;
+    balance?: string | undefined;
     commission: string;
-    'cumulative-payout'?: string;
-    'cycle-best-day'?: string;
+    'cumulative-payout'?: string | undefined;
+    'cycle-best-day'?: string | undefined;
     'dashboard-convention': string;
-    'dashboard-floor'?: string;
+    'dashboard-floor'?: string | undefined;
     'early-withdrawal'?: boolean;
-    'eval-best-day'?: string;
+    'eval-best-day'?: string | undefined;
     'eval-mode': string;
-    firm?: FirmId;
-    'firm-payouts-since-live'?: string;
-    'first-funded-trade-date'?: string;
-    'floor-at-last-payout'?: string;
+    firm?: FirmId | undefined;
+    'firm-payouts-since-live'?: string | undefined;
+    'first-funded-trade-date'?: string | undefined;
+    'floor-at-last-payout'?: string | undefined;
     'funded-reset'?: boolean;
-    'funded-resets-used'?: string;
-    'highest-eod'?: string;
-    'highest-intraday'?: string;
+    'funded-resets-used'?: string | undefined;
+    'highest-eod'?: string | undefined;
+    'highest-intraday'?: string | undefined;
     instrument: InstrumentSymbol;
     json?: boolean;
     'ladder-fractions': string;
-    'last-payout-balance'?: string;
-    'last-payout-date'?: string;
-    'last-traded-date'?: string;
-    'live-start-balance'?: string;
-    'losses-today'?: string;
+    'last-payout-balance'?: string | undefined;
+    'last-payout-date'?: string | undefined;
+    'last-traded-date'?: string | undefined;
+    'live-start-balance'?: string | undefined;
+    'losses-today'?: string | undefined;
     matrix?: boolean;
-    payouts?: string;
-    'proposed-risk'?: string;
-    'qualifying-days'?: string;
-    'rebuy-lag-days'?: string;
-    'request-size'?: string;
-    'retain-cushion'?: string;
-    risk?: string;
+    payouts?: string | undefined;
+    'proposed-risk'?: string | undefined;
+    'qualifying-days'?: string | undefined;
+    'rebuy-lag-days'?: string | undefined;
+    'request-size'?: string | undefined;
+    'retain-cushion'?: string | undefined;
+    risk?: string | undefined;
     rr: string;
     seed: string;
-    'snapshot-date'?: string;
-    stage?: string;
-    'stop-points'?: string;
+    'snapshot-date'?: string | undefined;
+    stage?: string | undefined;
+    'stop-points'?: string | undefined;
     suspended?: boolean;
     tpd: string;
-    'trading-days'?: string;
+    'trading-days'?: string | undefined;
     trials: string;
-    variant?: string;
+    variant?: string | undefined;
     winrate: string;
-    'wins-today'?: string;
+    'wins-today'?: string | undefined;
 }
 
 export interface AdviseInputs {
@@ -663,7 +663,7 @@ const command = defineCommand({
         name: 'advise',
     },
     async run(context) {
-        let spinner: ReturnType<typeof ui.spinner> | undefined;
+        let spinner: ReturnType<typeof startSpinner> | undefined;
         try {
             const dpRequest = readDpRequest(context.args, context.rawArgs);
             if (dpRequest !== null && dpRequest.mode !== DpRunMode.Snapshot) {
@@ -689,7 +689,7 @@ const command = defineCommand({
                 context.args,
             );
             if (!isJson) {
-                spinner = ui.spinner(`${plan.label}: advise`).start();
+                spinner = startSpinner(`${plan.label}: advise`);
             }
             const account = AccountReconstruction.rebuild(
                 snapshot,
@@ -746,7 +746,7 @@ const command = defineCommand({
             if (riskRaw !== undefined) {
                 const risk = readPositiveNumber(riskRaw, 'risk');
                 const rr = readPositiveNumber(context.args.rr, 'rr');
-                const spec = documentedPolicySpecFor(account, plan, options);
+                const spec = documentedPolicySpecFor(plan, options);
                 const outcome = tradeValueSwing(account, spec, { risk, rr });
                 const documentedRewardMultiple =
                     advice.documented?.rewardMultiple ?? null;
@@ -1211,7 +1211,6 @@ function dailyPlanCardLines(card: DailyPlanCard): string[] {
 }
 
 function documentedPolicySpecFor(
-    account: ReconstructedAccount,
     plan: Plan,
     options: SizingAdvisorCreateOptions,
 ): DocumentedPolicySpec {

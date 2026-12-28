@@ -1,6 +1,6 @@
-import { type ZodError } from 'zod';
+import type { ZodError } from 'zod';
 
-import { type TranslateErrorText } from './ErrorText';
+import type { TranslateErrorText } from './ErrorText';
 
 const JSON_INDENT = 2;
 

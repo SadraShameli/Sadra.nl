@@ -1,16 +1,18 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClient } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { stubLocationAssign } from '~tests/unit/app/stubLocationAssign';
 
 import {
     NavigationBlockerProvider,
     useBlockNavigationWhile,
 } from '~/components/NavigationBlocker';
+import { pageLeave } from '~/components/pageLeave';
 import { useSignOut } from '~/lib/auth/useSignOut';
 import { routes } from '~/lib/site/routes';
-
-import { stubLocationAssign } from '../../app/stubLocationAssign';
+import { currentQueryClient } from '~/trpc/currentQueryClient';
 
 interface Mounted {
     readonly container: HTMLDivElement;
@@ -85,21 +87,21 @@ async function renderWith(
     client: QueryClient,
     isUnsaved = false,
 ): Promise<void> {
+    currentQueryClient.current = client;
     const container = document.createElement('div');
     document.body.append(container);
     const root = createRoot(container);
     mounted.push({ container, root });
     await act(async () => {
         root.render(
-            <QueryClientProvider client={client}>
-                <NavigationBlockerProvider>
-                    <SignOutButton />
-                    <Editor isUnsaved={isUnsaved} />
-                </NavigationBlockerProvider>
-            </QueryClientProvider>,
+            <NavigationBlockerProvider>
+                <SignOutButton />
+                <Editor isUnsaved={isUnsaved} />
+            </NavigationBlockerProvider>,
         );
         await settle();
     });
+    await lazyPartsLoaded();
 }
 
 function seededClient(): QueryClient {
@@ -137,6 +139,7 @@ afterEach(async () => {
         });
         container.remove();
     }
+    pageLeave.set(false);
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
 });
@@ -147,6 +150,7 @@ describe('useSignOut', () => {
         await renderWith(seededClient(), true);
         await clickSignOut();
         expect(auth.signOut).not.toHaveBeenCalled();
+        expect(pageLeave.get()).toBe(false);
         await answerLeaveDialog('Keep editing');
         expect(auth.signOut).not.toHaveBeenCalled();
         expect(isUnloadPrevented()).toBe(true);
@@ -185,6 +189,37 @@ describe('useSignOut', () => {
             expected,
         );
         localStorage.clear();
+    });
+
+    it.each([
+        ['forgets the last calculator input', true, null],
+        ['keeps it when signing out fails', false, 'firm=apex'],
+    ])('%s', async (_name, success, expected) => {
+        stubLocationAssign();
+        sessionStorage.setItem('propCalc.lastToolQuery.v1', 'firm=apex');
+        auth.signOut.mockResolvedValueOnce({ data: { success } });
+        await renderWith(seededClient());
+        await clickSignOut();
+        expect(sessionStorage.getItem('propCalc.lastToolQuery.v1')).toBe(
+            expected,
+        );
+        sessionStorage.clear();
+    });
+
+    it.each([
+        ['fades the page until the next one is here', true],
+        ['takes the fade back when signing out fails', false],
+    ])('%s', async (_name, success) => {
+        stubLocationAssign();
+        const fadedWhileAsking: boolean[] = [];
+        auth.signOut.mockImplementationOnce(() => {
+            fadedWhileAsking.push(pageLeave.get());
+            return Promise.resolve({ data: { success } });
+        });
+        await renderWith(seededClient());
+        await clickSignOut();
+        expect(fadedWhileAsking).toEqual([true]);
+        expect(pageLeave.get()).toBe(success);
     });
 
     it('does not pretend a rejected sign out succeeded', async () => {

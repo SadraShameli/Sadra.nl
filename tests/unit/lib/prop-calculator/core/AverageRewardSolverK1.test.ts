@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { memoise } from '~tests/unit/memoise';
 
 import {
     FirmId,
@@ -17,8 +18,6 @@ import {
 import { RenewalCycleObjective } from '~/lib/prop-calculator/core/RenewalCycleObjective';
 import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
 import { simulate } from '~/lib/prop-calculator/simulator';
-
-import { memoise } from '../../../memoise';
 
 const K1_INSTRUMENT = InstrumentSymbol.MNQ;
 const K1_STOP_POINTS = 12.5;

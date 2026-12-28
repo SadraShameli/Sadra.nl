@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { PencilLine } from 'lucide-react';
 import { useId, useState } from 'react';
@@ -8,7 +7,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
 
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import { SaveFailureNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/SaveFailureNotice';
 import { FormDialog } from '~/components/FormDialog';
 import { MissingValue } from '~/components/MissingValue';
@@ -22,6 +21,7 @@ import {
 } from '~/components/ui/data-table';
 import { Dialog } from '~/components/ui/dialog';
 import { Field, FieldError, FieldLabel } from '~/components/ui/field';
+import { useOnLeave } from '~/components/useOnLeave';
 import { errorMessage } from '~/lib/errorMessage';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { TypedNumberUnit } from '~/lib/i18n/typedNumber';
@@ -36,7 +36,8 @@ import {
     decisionAdherenceOf,
     isDecisionFollowed,
 } from '~/lib/prop-accounts/metrics';
-import { type AdviceSource } from '~/lib/prop-calculator/advisor';
+import type { AdviceSource } from '~/lib/prop-calculator/advisor';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 enum DecisionColumn {
@@ -94,6 +95,7 @@ export function DecisionLog({
     const api = useTRPC();
     const queryClient = useQueryClient();
     const [recording, setRecording] = useState<DecisionRow | null>(null);
+    useOnLeave(() => setRecording(null));
     const [failure, setFailure] = useState<null | string>(null);
     const recordActual = useMutation(
         api.propAccounts.decision.recordActual.mutationOptions({

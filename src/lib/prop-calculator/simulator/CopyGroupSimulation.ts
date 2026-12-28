@@ -1,22 +1,22 @@
 import { errorText } from '~/lib/i18n/ErrorText';
-import { type AccountState } from '~/lib/prop-calculator/core/AccountState';
-import {
-    type DayPolicy,
-    type RungSizing,
+import type { AccountState } from '~/lib/prop-calculator/core/AccountState';
+import type {
+    DayPolicy,
+    RungSizing,
 } from '~/lib/prop-calculator/core/DayPolicy';
-import { type CouponDiscounts } from '~/lib/prop-calculator/core/FeeSchedule';
+import type { CouponDiscounts } from '~/lib/prop-calculator/core/FeeSchedule';
 import {
     type FundedCycleTracker,
     type FundedPayoutResult,
     restoreFundedCycleTracker,
 } from '~/lib/prop-calculator/core/FundedPayoutCycle';
-import {
-    type Dollars,
-    type Fraction0to1,
+import type {
+    Dollars,
+    Fraction0to1,
 } from '~/lib/prop-calculator/core/lib/units';
-import { type PayoutRequestPolicy } from '~/lib/prop-calculator/core/PayoutRequestPolicy';
-import { type Plan } from '~/lib/prop-calculator/core/Plan';
-import { type PositionSizingConfig } from '~/lib/prop-calculator/core/PositionSizing';
+import type { PayoutRequestPolicy } from '~/lib/prop-calculator/core/PayoutRequestPolicy';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
+import type { PositionSizingConfig } from '~/lib/prop-calculator/core/PositionSizing';
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
 import { deriveSubSeed, mulberry32, type Rng } from '~/lib/prop-calculator/rng';
 import {
@@ -26,6 +26,7 @@ import {
     type UncertainValue,
 } from '~/lib/prop-calculator/stats';
 
+import { CopyGroupSimulationRejectionKind } from './CopyGroupSimulationRejectionKind';
 import {
     assertDeclaredSizingMatchesPhase,
     SIM_INPUTS_REFUSAL_PREFIX,
@@ -39,15 +40,8 @@ import {
     TradeTotals,
 } from './PhaseStats';
 import { simStartIssue } from './simStartValidation';
-import { type FundedSimStart, type SimStart } from './types';
+import type { FundedSimStart, SimStart } from './types';
 import { assertPositiveSafeInteger } from './validation';
-
-export enum CopyGroupSimulationRejectionKind {
-    DuplicateMemberId = 'duplicate-member-id',
-    EvalGroupsNotSupported = 'eval-groups-not-supported',
-    MemberRefused = 'member-refused',
-    MixedStage = 'mixed-stage',
-}
 
 export enum CopyGroupSimulationResultKind {
     Rejected = 'rejected',
@@ -58,7 +52,7 @@ export interface CopyGroupSimulationInputs {
     readonly commission: Dollars;
     readonly fundedHorizonDays: number;
     readonly idleDayProbability?: number;
-    readonly intradayPathStepsPerR?: number;
+    readonly intradayPathStepsPerR?: number | undefined;
     readonly members: readonly CopyGroupSimulationMember[];
     readonly rrRatio: number;
     readonly seed: number;
@@ -68,10 +62,10 @@ export interface CopyGroupSimulationInputs {
 
 export interface CopyGroupSimulationMember {
     readonly dayPolicy: DayPolicy;
-    readonly discounts?: CouponDiscounts;
+    readonly discounts?: CouponDiscounts | undefined;
     readonly id: string;
     readonly minRetainedCushion: Dollars;
-    readonly payoutRequestPolicy?: PayoutRequestPolicy;
+    readonly payoutRequestPolicy?: PayoutRequestPolicy | undefined;
     readonly payoutRequestSize: Dollars | undefined;
     readonly plan: Plan;
     readonly positionSizing: null | PositionSizingConfig;

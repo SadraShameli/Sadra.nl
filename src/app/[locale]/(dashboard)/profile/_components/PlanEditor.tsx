@@ -1,18 +1,10 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { GripVertical, Plus, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
-
-import type {
-    ConfluenceKey,
-    TimeWindow,
-    TradingPlanConfig,
-    TradingPlanRow,
-} from '~/lib/trading/types';
 
 import { ProfileFormFooter } from '~/app/[locale]/(dashboard)/profile/_components/ProfileFormFooter';
 import { DefaultedPlanNotice } from '~/components/DefaultedPlanNotice';
@@ -36,6 +28,8 @@ import {
     SortableItemHandle,
 } from '~/components/ui/sortable';
 import { TimeInput } from '~/components/ui/time-input';
+import { pageOwner } from '~/lib/auth/pageOwner';
+import { answerOf } from '~/lib/auth/refusedLogin';
 import { useText } from '~/lib/i18n/useText';
 import {
     planEditorSchema,
@@ -48,7 +42,14 @@ import {
     weightCategories,
 } from '~/lib/trading/defaults';
 import { liquidityHint, liquidityLabel } from '~/lib/trading/labels';
+import type {
+    ConfluenceKey,
+    TimeWindow,
+    TradingPlanConfig,
+    TradingPlanRow,
+} from '~/lib/trading/types';
 import { cn } from '~/lib/utilities';
+import { zodResolver } from '~/lib/zodResolver';
 
 export function PlanEditor({ plan }: { plan: TradingPlanRow }) {
     const { format, t } = useText('profile.planEditor');
@@ -116,7 +117,7 @@ export function PlanEditor({ plan }: { plan: TradingPlanRow }) {
         const saved = { ...values, name: values.name.trim() };
         startTransition(async () => {
             try {
-                await updateTradingPlan(saved);
+                await answerOf(updateTradingPlan(saved, pageOwner()));
             } catch (error) {
                 reportActionFailure(error, t('saveFailed'));
             }
@@ -376,6 +377,7 @@ export function PlanEditor({ plan }: { plan: TradingPlanRow }) {
                                         </span>
                                     </div>
                                     <Slider
+                                        aria-label={label}
                                         max={40}
                                         min={0}
                                         onValueChange={([v = 0]) =>

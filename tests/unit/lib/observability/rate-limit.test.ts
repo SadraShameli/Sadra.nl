@@ -1,12 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { isWithinRateLimit } from '~/lib/observability/rate-limit';
-
 import {
     type FakeRow,
     insertedColumnValues,
     type IssuedQuery,
-} from '../../server/fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
+
+import { isWithinRateLimit } from '~/lib/observability/rate-limit';
 
 type SqlValue = boolean | Date | number | string;
 
@@ -20,7 +19,8 @@ const buckets = vi.hoisted(() => new Map<string, StoredBucket>());
 vi.mock('~/server/db', async () => {
     const { rateLimitBucket } =
         await import('~/server/db/schemas/observability');
-    const { createFakeDatabase } = await import('../../server/fakeDatabase');
+    const { createFakeDatabase } =
+        await import('~tests/unit/server/fakeDatabase');
     return { db: createFakeDatabase(respond).database, rateLimitBucket };
 });
 

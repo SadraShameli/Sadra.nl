@@ -3,6 +3,10 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { toast } from 'sonner';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { englishErrorText } from '~tests/stubs/engineText';
+import { withMessages } from '~tests/stubs/withMessages';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { WeeklyReviewView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/review/WeeklyReviewView';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
@@ -25,11 +29,6 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
-
-import { englishErrorText } from '../../../../stubs/engineText';
-import { withMessages } from '../../../../stubs/withMessages';
-import { typeInto } from '../../../components/formDialog';
-import { infoText } from '../infoPopover';
 
 const FIRST_ID = 'a1111111-1111-4111-8111-111111111111';
 const SECOND_ID = 'a2222222-2222-4222-8222-222222222222';
@@ -95,10 +94,7 @@ const harness = vi.hoisted(() => {
     };
 });
 
-vi.mock(
-    '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
-);
+vi.mock('~/components/PendingPage', () => import('~tests/stubs/pendingPage'));
 
 vi.mock('sonner', () => ({
     toast: { error: vi.fn(), success: vi.fn() },
@@ -111,7 +107,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

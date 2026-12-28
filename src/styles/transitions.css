@@ -7,6 +7,16 @@
     pointer-events: none;
 }
 
+#main-content,
+.app-shell__footer {
+    transition: opacity 150ms ease-out;
+
+    [data-leaving] & {
+        opacity: 0.6;
+        transition-delay: 50ms;
+    }
+}
+
 ::view-transition-old(.page-fade) {
     animation: var(--page-transition-exit) ease-out both page-fade-out;
 }

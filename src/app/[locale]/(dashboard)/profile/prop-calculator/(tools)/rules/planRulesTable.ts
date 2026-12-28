@@ -1,5 +1,5 @@
 import { vestPlanName } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/readablePlanName';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
 import {
     ContractLimitKind,
     FirmId,
@@ -12,7 +12,7 @@ import {
     describePlanRules,
     PlanRuleSegmentKind,
 } from '~/lib/prop-calculator/describe';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 enum RuleGroupId {
     Eval = 'eval',

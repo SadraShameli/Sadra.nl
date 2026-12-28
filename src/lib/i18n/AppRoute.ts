@@ -1,4 +1,4 @@
-import { type UrlObject } from 'node:url';
+import type { UrlObject } from 'node:url';
 
 export type AppHref =
     | __next_route_internal_types__.WithProtocol

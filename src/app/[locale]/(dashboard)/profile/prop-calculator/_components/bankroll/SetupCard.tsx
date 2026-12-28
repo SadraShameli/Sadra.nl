@@ -5,8 +5,8 @@ import { type ReactNode, useCallback, useMemo } from 'react';
 
 import { useCalculatorInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
 import { SAMPLE_COUNT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/pendingSamples';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import { type ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
 import { ToolsWorkerPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
 import { ValueOrMissing } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ValueOrMissing';
 import { ToolsResponseKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
@@ -21,7 +21,7 @@ import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { Button } from '~/components/ui/button';
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { FieldDescription, FieldRow } from '~/components/ui/field';
-import { useSession } from '~/lib/auth/client';
+import { useSession } from '~/lib/auth/useSession';
 import { useText } from '~/lib/i18n/useText';
 import {
     type RealizedLossRisk,
@@ -34,7 +34,7 @@ import {
     fraction,
     type Fraction0to1,
 } from '~/lib/prop-calculator';
-import { type SampleThresholds } from '~/lib/prop-calculator/advisor';
+import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
 import {
     bankrollAttempts,
     EconomicsReason,
@@ -43,7 +43,7 @@ import {
     LOSS_RISK_DRAWS,
     type Quantity,
 } from '~/lib/prop-calculator/economics';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import { stableJson } from '~/lib/stableJson';
 import { useTRPC } from '~/trpc/react';
 
@@ -72,7 +72,7 @@ import { readyValue } from './bankrollStatItems';
 import { FoldedFields } from './FoldedFields';
 import { isRulebookLoading, rulebookOwnerOf } from './rulebookSource';
 import { useBankrollAttempts } from './useBankrollAttempts';
-import { type BankrollFields } from './useBankrollFields';
+import type { BankrollFields } from './useBankrollFields';
 import { useBankrollVariant } from './useBankrollVariant';
 import {
     type RealizedBankrollRiskState,
@@ -297,6 +297,7 @@ export function SetupCard({
                                 {t('noPositiveEdgeDetail')}
                             </SampledText>
                         }
+                        isPending
                         title={<SampledText>{t('noPositiveEdge')}</SampledText>}
                         tone={StatusTone.Neutral}
                     />
@@ -503,6 +504,7 @@ function PendingRealizedRisk({
         <div className="flex flex-col gap-3">
             <PanelSubheading>{t('heading')}</PanelSubheading>
             <StatusRow
+                isPending
                 title={
                     <SampledText>
                         {t('tooFew', {

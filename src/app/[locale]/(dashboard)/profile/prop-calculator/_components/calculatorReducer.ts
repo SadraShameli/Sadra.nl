@@ -17,7 +17,7 @@ import { CALCULATOR_SCALAR_BOUNDS, MAX_LAB_SCENARIOS } from '~/lib/schemas/url';
 
 import { clampInt, clampNumber, clampStateToPlan } from './clamp';
 import { labScenarioLabel, LabScenarioName } from './labScenarioLabel';
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 import {
     type CalculatorState,
     type LabLinkOutcome,

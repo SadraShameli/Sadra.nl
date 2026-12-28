@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 
 import { HeadingWords } from '~/components/HeadingWords';
-import { type EmphasisHeading } from '~/lib/site/content';
+import type { EmphasisHeading } from '~/lib/site/content';
 import { cn } from '~/lib/utilities';
 
 import { useTitleReveal } from './useTitleReveal';

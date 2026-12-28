@@ -6,8 +6,8 @@ import {
     simulateFromState,
 } from '~/lib/prop-calculator/simulator';
 import {
-    noiseVerdict,
     NoiseVerdict,
+    noiseVerdict,
     pairedDifferenceStandardError,
     ratioInfluences,
 } from '~/lib/prop-calculator/stats';

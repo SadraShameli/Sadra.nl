@@ -1,16 +1,12 @@
-import type pg from 'pg';
-import type pino from 'pino';
-
-import * as Sentry from '@sentry/nextjs';
-import { makeSignature } from 'better-auth/crypto';
 import { Writable } from 'node:stream';
 import { format } from 'node:util';
-import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest';
 
-import {
-    sentEnvelopes,
-    stubSentryEnvironment,
-} from '../../lib/observability/sentryCapture';
+import { flush, getCurrentScope } from '@sentry/nextjs';
+import { makeSignature } from 'better-auth/crypto';
+import type pg from 'pg';
+import type pino from 'pino';
+import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest';
+import { ReportReceiver } from '~tests/stubs/ReportReceiver';
 
 const state = vi.hoisted(() => ({
     cookie: '',
@@ -18,11 +14,6 @@ const state = vi.hoisted(() => ({
     output: [] as string[],
 }));
 
-vi.mock('@sentry/nextjs', async () => {
-    const { recordingSdk } =
-        await import('../../lib/observability/sentryCapture');
-    return recordingSdk('server');
-});
 vi.mock('pino', async (importOriginal) => {
     const original = await importOriginal<{ default: typeof pino }>();
     const sink = new Writable({
@@ -42,7 +33,7 @@ vi.mock('next/server', () => ({
     after: vi.fn(),
     connection: () => Promise.resolve(),
 }));
-vi.mock('~/lib/email', () => ({ mailer: { send: vi.fn() } }));
+vi.mock('~/lib/email', () => ({ keepMail: vi.fn() }));
 vi.mock('~/environment', () => ({
     environment: {
         AUTH_GITHUB_ID: 'github-id',
@@ -86,6 +77,7 @@ const EMAIL = 'owner@example.test';
 const PASSWORD = 'Quartz-Lantern-Harbor-97';
 const SESSION_TOKEN = 'sessiontoken4f9c2e7b8d1a6c3e';
 const LINK_TOKEN = 'linktoken5b7e0f2d9a4c1b8e';
+const MOMENT = /^\d{4}-\d\d-\d\dT[\d:.]+Z$/u;
 
 const POSTS: readonly (readonly [string, object])[] = [
     ['/sign-in/email', { email: EMAIL, password: PASSWORD }],
@@ -109,14 +101,18 @@ const GETS = [
     `/delete-user/callback?token=${LINK_TOKEN}`,
 ];
 
+let receiver: ReportReceiver;
+
 function everythingWritten(): string {
-    return [...state.output, sentEnvelopes()].join('\n');
+    return [...state.output, ...receiver.reports.map(({ text }) => text)].join(
+        '\n',
+    );
 }
 
 function expectCleanOutput(): void {
     const values = state.failed
         .filter((value) => typeof value === 'string')
-        .filter((value) => value.length > 5);
+        .filter((value) => value.length > 5 && !MOMENT.test(value));
     expect(state.failed.length).toBeGreaterThan(0);
     const written = everythingWritten();
     expect(values.filter((value) => written.includes(value))).toEqual([]);
@@ -128,10 +124,12 @@ async function reportLikeNext(run: Promise<unknown>): Promise<unknown> {
     const error: unknown =
         settled.status === 'rejected' ? settled.reason : null;
     console.error(error);
-    onRequestError(
+    await onRequestError(
         error,
         { headers: {}, method: 'GET', path: '/profile' },
         {
+            renderSource: 'react-server-components',
+            revalidateReason: undefined,
             routePath: '/profile',
             routerKind: 'App Router',
             routeType: 'render',
@@ -141,7 +139,9 @@ async function reportLikeNext(run: Promise<unknown>): Promise<unknown> {
 }
 
 beforeAll(async () => {
-    stubSentryEnvironment('nodejs');
+    receiver = await ReportReceiver.start();
+    vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', receiver.dsn);
+    vi.stubEnv('NEXT_RUNTIME', 'nodejs');
     const { register } = await import('~/instrumentation');
     await register();
     const signature = await makeSignature(
@@ -164,8 +164,11 @@ beforeAll(async () => {
     }
 });
 
-afterAll(() => {
+afterAll(async () => {
     vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+    getCurrentScope().setClient(undefined);
+    await receiver.stop();
 });
 
 beforeEach(() => {
@@ -203,7 +206,8 @@ it('keeps a session read of a server component clean and useful', async () => {
     const { getServerSession } = await import('~/lib/auth/server');
     await reportLikeNext(getServerSession());
     expect(state.failed).toContain(SESSION_TOKEN);
-    await Sentry.flush(3000);
+    await flush(3000);
+    expect(await receiver.errorsUntil(1)).not.toEqual([]);
     expectCleanOutput();
     const written = everythingWritten();
     expect(written).toContain('from "sadranl_session"');
@@ -226,7 +230,7 @@ it('keeps queries outside better-auth and in transactions clean', async () => {
         ),
     );
     captureError(await reportLikeNext(nested));
-    await Sentry.flush(3000);
+    await flush(3000);
     expect(state.failed).toContain(EMAIL);
     expectCleanOutput();
 });

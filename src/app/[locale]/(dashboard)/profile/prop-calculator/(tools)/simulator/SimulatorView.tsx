@@ -40,11 +40,11 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/value/valueCardsModel';
 import { ValueChainCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/value/ValueChainCard';
 import { accountPrefillHref } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountPrefill';
+import { IntentLink } from '~/components/IntentLink';
 import { SampledSentence } from '~/components/SampledText';
 import { Button } from '~/components/ui/button';
 import { Separator } from '~/components/ui/separator';
-import { useSession } from '~/lib/auth/client';
-import { Link } from '~/lib/i18n/navigation';
+import { useSession } from '~/lib/auth/useSession';
 import { useText } from '~/lib/i18n/useText';
 import { ToolSectionId } from '~/lib/site/toolSectionIds';
 import { cn } from '~/lib/utilities';
@@ -100,17 +100,16 @@ function Simulator() {
             <ToolPageHeading
                 extraAction={
                     <Button asChild variant="outline">
-                        <Link
+                        <IntentLink
                             href={accountPrefillHref(
                                 state.firm.id,
                                 state.plan,
                                 planOptIns,
                             )}
-                            prefetch={false}
                         >
                             <Plus aria-hidden />
                             {t(isVisitor ? 'logInToSave' : 'saveAsAccount')}
-                        </Link>
+                        </IntentLink>
                     </Button>
                 }
                 toolId={ToolId.Simulator}

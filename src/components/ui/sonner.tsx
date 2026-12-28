@@ -11,7 +11,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
 import { useEffect } from 'react';
-import { Toaster as Sonner, toast, useSonner } from 'sonner';
+import { toast, Toaster as Sonner, useSonner } from 'sonner';
 
 import { useDoesMediaMatch } from '~/components/useDoesMediaMatch';
 
@@ -53,7 +53,9 @@ const Toaster = ({ position, style, ...properties }: ToasterProperties) => {
             }}
             mobileOffset={BELOW_TOP_BAR}
             offset={isPhone ? BELOW_TOP_BAR : ABOVE_SAVE_BAR}
-            position={isPhone ? 'top-center' : position}
+            {...(isPhone
+                ? { position: 'top-center' as const }
+                : position && { position })}
             style={{ ...toastStyle, ...style }}
             theme={theme === 'light' || theme === 'dark' ? theme : 'system'}
             toastOptions={{
@@ -72,7 +74,7 @@ function useDismissErrorsOnInput(): void {
     const { toasts } = useSonner();
     useEffect(() => {
         const failed = toasts.filter((shown) => shown.type === 'error');
-        if (failed.length === 0) return;
+        if (failed.length === 0) return undefined;
         const dismiss = () => {
             for (const { id } of failed) toast.dismiss(id);
         };

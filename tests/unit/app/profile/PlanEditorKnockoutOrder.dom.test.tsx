@@ -7,7 +7,7 @@ import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { DEFAULT_PLAN, knockoutRules } from '~/lib/trading/defaults';
-import { type TradingPlanRow } from '~/lib/trading/types';
+import type { TradingPlanRow } from '~/lib/trading/types';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 

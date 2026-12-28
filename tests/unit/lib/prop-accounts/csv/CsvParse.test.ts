@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT, englishIssues } from '~tests/stubs/accountsText';
 
 import {
     appendCsvIssues,
@@ -17,8 +18,6 @@ import {
     MAX_CSV_BYTES,
     parseCsvTable,
 } from '~/lib/prop-accounts/csv';
-
-import { ACCOUNTS_TEXT, englishIssues } from '../../../../stubs/accountsText';
 
 enum Colour {
     DarkBlue = 'dark-blue',

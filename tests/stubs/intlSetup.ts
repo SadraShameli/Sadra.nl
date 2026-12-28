@@ -2,7 +2,6 @@ import type { Route } from 'next';
 import type { ReactNode } from 'react';
 import type * as ReactDomClient from 'react-dom/client';
 import type * as ReactDomServer from 'react-dom/server';
-
 import { vi } from 'vitest';
 
 vi.mock('react-dom/client', async (importOriginal) => {
@@ -51,7 +50,6 @@ vi.mock('~/lib/i18n/navigation', async () => {
     const { default: Link } = await import('next/link');
     const navigation = await import('next/navigation');
     return {
-        getPathname: ({ href }: { href: string }) => href,
         Link,
         redirect: ({ href }: { href: Route }) => navigation.redirect(href),
         usePathname: () => navigation.usePathname(),

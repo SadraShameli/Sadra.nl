@@ -1,4 +1,4 @@
-import { type TradingPlanConfig, type WeightCategory } from './types';
+import type { TradingPlanConfig, WeightCategory } from './types';
 
 export enum AnswerEffect {
     CostsPoints = 'costsPoints',

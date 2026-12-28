@@ -20,7 +20,7 @@ import {
     resolvedFirmAccountsOf,
 } from './AlertContext';
 import { AlertKind } from './AlertKind';
-import { type AlertMessage } from './AlertMessage';
+import type { AlertMessage } from './AlertMessage';
 import { AlertRule } from './AlertRule';
 import { AlertSeverity } from './AlertSeverity';
 

@@ -1,9 +1,13 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    mffProLifetimeCapFixture,
+    WINNING_TRADER_BASE,
+} from '~tests/unit/lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
 
 import PortfolioPanel from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/PortfolioPanel';
-import { type PortfolioEntry } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import type { PortfolioEntry } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import { formatCurrency } from '~/lib/format';
 import {
     ALL_FIRMS,
@@ -16,10 +20,6 @@ import {
 } from '~/lib/prop-calculator';
 import { findFirm } from '~/lib/prop-calculator/firms';
 
-import {
-    mffProLifetimeCapFixture,
-    WINNING_TRADER_BASE,
-} from '../../lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
 import { statStripValue } from './statStripValue';
 
 const NO_OPT_INS: PlanOptIns = {

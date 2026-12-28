@@ -1,4 +1,4 @@
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import { DisclosureTrigger } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/DisclosureTrigger';
 import { DetailList, type DetailListItem } from '~/components/DetailList';
 import { PanelSubheading } from '~/components/PanelSubheading';
@@ -16,7 +16,7 @@ import {
     type ConsistencyStatus,
     ConsistencyStatusKind,
 } from '~/lib/prop-accounts/metrics';
-import { type Plan, type PlanOptIns } from '~/lib/prop-calculator';
+import type { Plan, PlanOptIns } from '~/lib/prop-calculator';
 import {
     describePlanRules,
     firmDataProvenance,

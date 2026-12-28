@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+
 import { describe, expect, it } from 'vitest';
 
 import { DayStopRuleKind, fraction } from '~/lib/prop-calculator';

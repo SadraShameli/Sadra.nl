@@ -1,5 +1,6 @@
 import { parseArgs } from 'citty';
 import { describe, expect, it } from 'vitest';
+import { flatLabel, percentLabel } from '~tests/stubs/fundedCandidateLabels';
 
 import {
     adviceReportLines,
@@ -18,9 +19,7 @@ import {
     FundedWinnerPolicyKind,
     NO_PENDING_PAYOUT_COUNTS,
 } from '~/lib/prop-calculator/advisor';
-import { type FundedCandidateLabel } from '~/lib/prop-calculator/optimize';
-
-import { flatLabel, percentLabel } from '../../../stubs/fundedCandidateLabels';
+import type { FundedCandidateLabel } from '~/lib/prop-calculator/optimize';
 
 const FUNDED_APEX_EOD = [
     '--firm',

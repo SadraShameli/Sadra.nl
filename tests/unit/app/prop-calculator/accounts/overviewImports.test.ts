@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 const SRC_ROOT = path.resolve(import.meta.dirname, '../../../../../src');
@@ -47,9 +48,10 @@ describe('the accounts overview imports', () => {
     });
 
     it('never casts an account or snapshot row through `as unknown as`', () => {
-        const modelFile = path.join(OVERVIEW_ROOT, 'overviewModel.ts');
-        const source = readFileSync(modelFile, 'utf8');
-        expect(source).not.toContain('as unknown as');
+        for (const file of sourceFiles())
+            expect(readFileSync(file, 'utf8'), file).not.toContain(
+                'as unknown as',
+            );
     });
 
     it('never import from the rulebook route', () => {

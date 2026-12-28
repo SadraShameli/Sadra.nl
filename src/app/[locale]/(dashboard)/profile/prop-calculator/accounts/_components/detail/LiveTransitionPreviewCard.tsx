@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import { useText } from '~/lib/i18n/useText';
-import { type Plan } from '~/lib/prop-calculator';
+import type { Plan } from '~/lib/prop-calculator';
 import {
     liveTransitionPreview,
     LiveTransitionPreviewGap,

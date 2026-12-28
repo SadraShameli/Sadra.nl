@@ -1,4 +1,13 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    ledger,
+    OTHER_FIRM_EVAL_PLAN,
+    purchased,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import {
     AccountEventKind,
@@ -11,16 +20,6 @@ import {
     liveTransferRate,
     recordedAtLiveText,
 } from '~/lib/prop-accounts/firms';
-
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    ledger,
-    OTHER_FIRM_EVAL_PLAN,
-    purchased,
-} from '../metrics/ledgerFixtures';
 
 const EXTERNAL_FIRM_ID = '0b8c7f0e-6f3a-4f55-9a3e-8f4c1d2e3a4b';
 

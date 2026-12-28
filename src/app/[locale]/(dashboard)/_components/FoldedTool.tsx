@@ -2,10 +2,10 @@
 
 import { useTranslations } from 'next-intl';
 
-import { PendingLinkLabel } from '~/app/[locale]/(app)/_components/PendingLinkLabel';
 import { subnavHref } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import { useIntentPrefetch } from '~/app/[locale]/(app)/_components/useIntentPrefetch';
 import { BlockableLink } from '~/components/NavigationBlocker';
+import { useIsOpenHere } from '~/components/openedPart';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -15,11 +15,12 @@ import {
 } from '~/components/ui/dropdown-menu';
 import { SidebarMenuButton, SidebarMenuItem } from '~/components/ui/sidebar';
 import { useHoverMenu } from '~/components/useHoverMenu';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+import { usePathname } from '~/lib/i18n/navigation';
 
 import { useCalculatorQuery } from './calculatorQuery';
 import { NAVIGATION_TEXT_CLASS } from './DashboardToolPages';
-import { type DashboardItem } from './navigationItems';
+import type { DashboardItem } from './navigationItems';
 
 export function FoldedTool({
     activePage,
@@ -33,11 +34,12 @@ export function FoldedTool({
     const label = useTranslations('profile.navigation.items')(entry.label);
     const navigation = useTranslations('navigation');
     const hover = useHoverMenu();
+    const isOpen = useIsOpenHere(hover.opened, usePathname());
     const pages = entry.pages(useCalculatorQuery());
     const hasIndexPage = pages.some((page) => page.href === entry.href);
     return (
         <SidebarMenuItem>
-            <DropdownMenu {...hover.menu}>
+            <DropdownMenu {...hover.menu} open={isOpen}>
                 <DropdownMenuTrigger asChild {...hover.trigger}>
                     <SidebarMenuButton
                         aria-label={label}
@@ -86,7 +88,7 @@ function FoldedPage({
     readonly isActive: boolean;
     readonly label: string;
 }) {
-    const intent = useIntentPrefetch();
+    const intent = useIntentPrefetch(href);
     return (
         <DropdownMenuItem
             asChild
@@ -97,7 +99,7 @@ function FoldedPage({
                 href={href}
                 {...intent}
             >
-                <PendingLinkLabel>{label}</PendingLinkLabel>
+                {label}
             </BlockableLink>
         </DropdownMenuItem>
     );

@@ -6,5 +6,7 @@ export async function GET() {
     await connection();
     const result = await readPublicSensors();
 
-    return NextResponse.json(result.data ?? result, { status: result.status });
+    return NextResponse.json(result.data ?? result, {
+        status: result.status ?? 200,
+    });
 }

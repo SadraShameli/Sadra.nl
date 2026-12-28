@@ -1,11 +1,10 @@
-import type * as Recharts from 'recharts';
-
 import { act, cloneElement, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import type * as Recharts from 'recharts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import type * as UseToolsWorkerModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
-
 import {
     type BankrollPlanVariantInputs,
     ToolsRequestKind,
@@ -20,7 +19,6 @@ import {
 import { TopStepVariant } from '~/lib/prop-calculator/core';
 import { EconomicsReason } from '~/lib/prop-calculator/economics';
 
-import { withMessages } from '../../../../stubs/withMessages';
 import { CardWithFields } from './CardWithFields';
 
 const toolsWorkerBox = vi.hoisted(() => ({

@@ -25,7 +25,7 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { dayProgressFromCounts } from '~/lib/prop-calculator/advisor/actions';
 
-import { type AccountAlert } from './AccountAlert';
+import type { AccountAlert } from './AccountAlert';
 import {
     type AccountPersonalPolicy,
     type AlertContext,

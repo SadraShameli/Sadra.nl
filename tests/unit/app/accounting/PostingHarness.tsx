@@ -1,5 +1,3 @@
-import type { Booking } from '~/lib/accounting/core/types';
-
 import { BookingsTable } from '~/app/[locale]/(dashboard)/profile/accounting/_components/BookingsTable';
 import {
     PostingQuestion,
@@ -11,6 +9,7 @@ import {
     useRunPosting,
 } from '~/app/[locale]/(dashboard)/profile/accounting/_components/useRunPosting';
 import { RunId } from '~/lib/accounting/core/ids';
+import type { Booking } from '~/lib/accounting/core/types';
 
 const NEWEST_ENTRY = {
     isReading: false,

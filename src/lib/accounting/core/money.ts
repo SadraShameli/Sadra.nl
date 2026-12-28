@@ -1,11 +1,10 @@
-import { add, dinero, type Dinero, subtract, toDecimal } from 'dinero.js';
+import { add, type Dinero, dinero, subtract, toDecimal } from 'dinero.js';
 import { EUR } from 'dinero.js/currencies';
 
+import { currencyCodeSchema, EUR_CODE } from '~/lib/accounting/core/currency';
 import type { CurrencyCode, RawTransaction } from '~/lib/accounting/core/types';
 import type { RateProvider } from '~/lib/accounting/rates/provider';
 import type { TextContext } from '~/lib/i18n/Translator';
-
-import { currencyCodeSchema, EUR_CODE } from '~/lib/accounting/core/currency';
 
 const CENTS_PER_UNIT = 100;
 

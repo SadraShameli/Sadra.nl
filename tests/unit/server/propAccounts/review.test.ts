@@ -1,6 +1,14 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it, vi } from 'vitest';
+import {
+    assertUserScopedWhere,
+    insertedColumnValues,
+    readTable,
+    TransactionStep,
+    transactionSteps,
+} from '~tests/unit/server/fakeDatabase';
 
 import {
     AccountEventKind,
@@ -18,13 +26,6 @@ import {
 import { AdviceSource } from '~/lib/prop-calculator/advisor';
 import { PropMutationRejection } from '~/lib/schemas/propAccountOutputs';
 
-import {
-    assertUserScopedWhere,
-    insertedColumnValues,
-    readTable,
-    TransactionStep,
-    transactionSteps,
-} from '../fakeDatabase';
 import {
     accountRow,
     callerFor,

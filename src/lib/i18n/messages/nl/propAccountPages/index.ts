@@ -1,5 +1,5 @@
-import { type propAccountPagesMessages } from '~/lib/i18n/messages/en/propAccountPages';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propAccountPagesMessages } from '~/lib/i18n/messages/en/propAccountPages';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 import { dutchCopyGroupsPageMessages } from './copyGroups';
 import { dutchEdgePageMessages } from './edge';

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ADVICE_TEXTS } from '~tests/stubs/adviceTexts';
 
 import {
     AdviceDisplayKind,
@@ -24,7 +25,6 @@ import {
     RungPlacement,
 } from '~/lib/prop-calculator/advisor';
 
-import { ADVICE_TEXTS } from '../../../../stubs/adviceTexts';
 import { NO_PERSONAL_LIMITS } from './personalLimitsFixture';
 
 const MFF_PRO_ID: PlanId = {

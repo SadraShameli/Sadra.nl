@@ -1,6 +1,12 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import {
+    fundedReconstructed,
+    mffProPlan,
+    reconstructedEntry,
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     AlertKind,
@@ -37,11 +43,6 @@ import {
     type RulebookParameters,
 } from '~/lib/prop-calculator/advisor';
 
-import {
-    fundedReconstructed,
-    mffProPlan,
-    reconstructedEntry,
-} from '../reconstructionFixtures';
 import {
     accountFor,
     alertsOf,
@@ -276,9 +277,10 @@ describe('every payout alert counts the sibling requested payouts the near-live 
             accountStates: Parameters<typeof alertsOf>[1]['accountStates'],
         ) =>
             withFirmTotal(cap, () =>
-                alertsOf(rule, { ...inputs, accountStates }).map(
-                    (alert) => alert.kind,
-                ),
+                alertsOf(rule, {
+                    ...inputs,
+                    ...(accountStates !== undefined && { accountStates }),
+                }).map((alert) => alert.kind),
             );
         const eligibleOnly = [reconstructedEntry(account.id, plan, funded)];
         const droppedSince = [

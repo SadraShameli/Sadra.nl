@@ -1,17 +1,18 @@
 import { defineCommand } from 'citty';
 
+import { ui } from '~/cli/base/ui';
 import { ENGINE_TEXT, failureText } from '~/cli/commands/prop/engineText';
 import {
     planArguments,
     planResolver,
     planVariant,
 } from '~/cli/commands/prop/shared';
-import { ui } from '~/cli/ui';
-import { findFirm, type FirmId, type Plan } from '~/lib/prop-calculator';
+import type { FirmId, Plan } from '~/lib/prop-calculator';
 import {
     describePlanRules,
     formatPlanRuleLine,
 } from '~/lib/prop-calculator/describe';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 
 const command = defineCommand({
     args: {
@@ -45,8 +46,7 @@ const command = defineCommand({
                 if (firm !== plan.id.firm) {
                     firm = plan.id.firm;
                     ui.heading(firm);
-                    const firmNotes = findFirm(firm)?.notes ?? [];
-                    for (const note of firmNotes) {
+                    for (const note of firmNotesOf(firm)) {
                         ui.warn(note);
                     }
                 }

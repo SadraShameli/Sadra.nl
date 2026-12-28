@@ -1,16 +1,15 @@
 import { act, type ReactNode, useState } from 'react';
-import { type DateRange } from 'react-day-picker';
+import type { DateRange } from 'react-day-picker';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withMessages } from '~tests/stubs/withMessages';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { DatePicker } from '~/components/ui/date-picker';
 import { FilterDateRange } from '~/components/ui/filter-date-range';
 import { IsoDatePicker } from '~/components/ui/iso-date-picker';
 import { Locale } from '~/lib/i18n/Locale';
 import { localIsoDate } from '~/lib/localDate';
-
-import { withMessages } from '../../../stubs/withMessages';
-import { typeInto } from '../formDialog';
 
 const TODAY = new Date(2026, 11, 24, 12);
 

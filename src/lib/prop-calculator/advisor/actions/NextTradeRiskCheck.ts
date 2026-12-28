@@ -1,4 +1,4 @@
-import { type DocumentedRule } from '~/lib/prop-calculator/advisor/DocumentedRule';
+import type { DocumentedRule } from '~/lib/prop-calculator/advisor/DocumentedRule';
 import {
     type DayStopReason,
     NextTradeKind,
@@ -10,9 +10,9 @@ import {
     rungPlacementOf,
     type SizingPlacement,
 } from '~/lib/prop-calculator/advisor/PlaceableMinimum';
-import {
-    type DayProgress,
-    type RuleContext,
+import type {
+    DayProgress,
+    RuleContext,
 } from '~/lib/prop-calculator/advisor/RuleContext';
 import {
     CENTS_PER_DOLLAR,

@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import {
+    replayOf,
+    simInputs,
+} from '~tests/unit/lib/prop-calculator/replay/replayFixtures';
 
 import {
     dollars,
@@ -14,8 +18,6 @@ import {
 } from '~/lib/prop-calculator/farm';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 import { fixedWinRateTrades } from '~/lib/prop-calculator/replay';
-
-import { replayOf, simInputs } from '../replay/replayFixtures';
 
 const TRIALS = 300;
 const FUNDED_DAYS = 120;

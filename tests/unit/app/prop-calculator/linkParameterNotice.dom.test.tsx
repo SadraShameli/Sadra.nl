@@ -1,6 +1,7 @@
-import { act, type ReactNode } from 'react';
+import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 import PropCalculatorToolsLayout from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/layout';
 import { useCalculatorActions } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
@@ -11,28 +12,27 @@ import { Locale } from '~/lib/i18n/Locale';
 import { DayStopRuleKind, InstrumentSymbol } from '~/lib/prop-calculator';
 import { routes } from '~/lib/site/routes';
 
-import { resolveServerTree } from '../resolveServerTree';
-
 vi.mock('next/navigation', () => ({
     usePathname: () => routes.propCalculator.simulator,
     useRouter: () => ({ replace: vi.fn() }),
     useSearchParams: () => new URLSearchParams(window.location.search),
 }));
 
-vi.mock(
-    '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/PropCalculatorSubnav',
-    () => ({
-        PropCalculatorSubnav: ({ children }: { children: ReactNode }) =>
-            children,
-    }),
-);
-
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: false }),
 }));
 
+vi.mock('~/trpc/server', () => ({ prefetch: vi.fn(), trpc: {} }));
+
+vi.mock(
+    '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SignedInData',
+    () => ({
+        SignedInData: () => null,
+    }),
+);
+
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

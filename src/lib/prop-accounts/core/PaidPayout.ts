@@ -1,6 +1,6 @@
 import { compareText } from './IsoDate';
 import { PayoutStatus } from './PayoutStatus';
-import { type UsdCents } from './UsdCents';
+import type { UsdCents } from './UsdCents';
 
 export interface PaidPayoutCash {
     readonly cents: UsdCents;

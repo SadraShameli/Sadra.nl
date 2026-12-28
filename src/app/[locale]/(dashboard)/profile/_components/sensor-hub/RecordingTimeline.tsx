@@ -55,7 +55,7 @@ export function RecordingTimeline({
                 className="max-w-96"
                 max={duration}
                 onValueChange={([next]) => {
-                    if (next !== undefined) audio.currentTime = next;
+                    if (next !== undefined) seekTo(audio, next);
                 }}
                 step={0.1}
                 value={[time]}
@@ -63,4 +63,8 @@ export function RecordingTimeline({
             <span className="min-w-10">{length}</span>
         </div>
     );
+}
+
+function seekTo(audio: HTMLAudioElement, seconds: number): void {
+    audio.currentTime = seconds;
 }

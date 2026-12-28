@@ -1,5 +1,5 @@
-import { type liftingHistoryMessages } from '~/lib/i18n/messages/en/lifting/history';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { liftingHistoryMessages } from '~/lib/i18n/messages/en/lifting/history';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchLiftingHistoryMessages: Translated<
     typeof liftingHistoryMessages

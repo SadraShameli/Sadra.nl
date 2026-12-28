@@ -1,5 +1,5 @@
-import { type profileMessages } from '~/lib/i18n/messages/en/profile';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { profileMessages } from '~/lib/i18n/messages/en/profile';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 import { dutchProfileAccountMessages } from './account';
 import { dutchProfileFooterMessages } from './footer';

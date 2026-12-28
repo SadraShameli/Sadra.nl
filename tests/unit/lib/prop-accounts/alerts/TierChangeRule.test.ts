@@ -1,4 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import {
+    evalReconstructed,
+    fundedReconstructed,
+    liveReconstructed,
+    mffProPlan,
+    reconstructedEntry,
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     AlertKind,
@@ -16,13 +23,6 @@ import {
     StaticDrawdown,
 } from '~/lib/prop-calculator';
 
-import {
-    evalReconstructed,
-    fundedReconstructed,
-    liveReconstructed,
-    mffProPlan,
-    reconstructedEntry,
-} from '../reconstructionFixtures';
 import { accountFor, alertsOf } from './alertFixtures';
 
 const rule = new TierChangeRule();

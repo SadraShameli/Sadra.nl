@@ -1,13 +1,14 @@
 import { act, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { englishOf } from '~tests/stubs/engineText';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import { ComputationCache } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/computationCache';
 import { ComputationId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationId';
-import { type Cell } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SensitivityHeatmap';
+import type { Cell } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SensitivityHeatmap';
 import { baseSimulationFailure } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/simulationFailure';
-import { type CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import {
     type BaseSimulationGate,
     type BaseSimulationRun,
@@ -24,8 +25,6 @@ import {
     simulate,
 } from '~/lib/prop-calculator';
 import { simInputsSizingIssue } from '~/lib/prop-calculator/simulator';
-
-import { englishOf } from '../../../stubs/engineText';
 
 vi.mock(import('~/lib/prop-calculator'), async (importOriginal) => {
     const actual = await importOriginal();
@@ -186,7 +185,7 @@ describe('the web never runs a simulation the engine refuses (PT-11f)', () => {
         }: {
             computationKey: string;
             compute: (signal: AbortSignal) => Cell[] | Promise<Cell[]>;
-            refusal?: null | string;
+            refusal?: null | string | undefined;
         }) {
             latest = useDebouncedComputation(
                 ComputationId.Sensitivity,
@@ -286,6 +285,16 @@ describe('the web never runs a simulation the engine refuses (PT-11f)', () => {
             expect(compute).toHaveBeenCalledTimes(1);
             expect(latest?.error).toBeNull();
             expect(latest?.result).toEqual(cells(0.6));
+        });
+
+        it('shows no result from before a refusal while it computes after it', async () => {
+            const pending = Promise.withResolvers<Cell[]>();
+            await render('a', () => cells(0.5));
+            await render('b', () => cells(0.6), 'refused');
+            await render('c', () => pending.promise, null);
+            expect(latest?.pending).toBe(true);
+            expect(latest?.error).toBeNull();
+            expect(latest?.result).toBe(INITIAL);
         });
 
         it('settles again when the inputs return from a refusal to the ones last computed', async () => {

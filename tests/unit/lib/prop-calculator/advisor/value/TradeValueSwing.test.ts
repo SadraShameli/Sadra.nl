@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     AccountReconstruction,
@@ -11,16 +12,14 @@ import {
     ReconstructedLiveKind,
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
-import {
-    type DocumentedPolicySpec,
-    type EnginePolicy,
+import type {
+    DocumentedPolicySpec,
+    EnginePolicy,
 } from '~/lib/prop-calculator/advisor/policy';
+import { evalStartAccount } from '~/lib/prop-calculator/advisor/value/EvalStartAccount';
 import { tradeValueSwing } from '~/lib/prop-calculator/advisor/value/TradeValueSwing';
 import { valueAtState } from '~/lib/prop-calculator/advisor/value/ValueAtState';
-import {
-    evalStartAccount,
-    freshFundedAccount,
-} from '~/lib/prop-calculator/advisor/value/ValueChain';
+import { freshFundedAccount } from '~/lib/prop-calculator/advisor/value/ValueChain';
 import {
     isValueResult,
     type ValueResult,
@@ -44,8 +43,6 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 import { findFirm } from '~/lib/prop-calculator/firms';
-
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
 
 function closedSession(
     account: ReconstructedFundedOrEvalAccount,

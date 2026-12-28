@@ -3,8 +3,6 @@
 import { Check, X } from 'lucide-react';
 import { Fragment, type ReactNode, useState } from 'react';
 
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
-
 import {
     MENTAL_FLAGS,
     recommendationLabel,
@@ -32,17 +30,19 @@ import {
     DialogTitle,
 } from '~/components/ui/dialog';
 import { Separator } from '~/components/ui/separator';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useText } from '~/lib/i18n/useText';
 import { readAssessmentText } from '~/lib/trading/AssessmentText';
 import { weightCategories } from '~/lib/trading/defaults';
 import { explainedResult } from '~/lib/trading/explainedResult';
 import { planDateTime } from '~/lib/trading/planTime';
+import type { StoredAssessment } from '~/lib/trading/storedAssessment';
 import { hasUnreadableDetails } from '~/lib/trading/storedAssessment';
 import { cn } from '~/lib/utilities';
 
 interface AssessmentDetailDialogProperties {
     onClose: () => void;
-    planName?: string;
+    planName?: string | undefined;
     row: null | StoredAssessment;
 }
 
@@ -59,6 +59,7 @@ export function AssessmentDetailDialog({
 }: AssessmentDetailDialogProperties) {
     const { format, t } = useText('tradeChecklist');
     const [isOutcomeOpen, setIsOutcomeOpen] = useState(false);
+    useOnLeave(() => setIsOutcomeOpen(false));
 
     if (!row) return null;
 
@@ -95,7 +96,10 @@ export function AssessmentDetailDialog({
                             ` · ${format.r(row.outcomeR, 1)}`}
                     </p>
                     {row.outcomeNotes && (
-                        <p className="m-0 text-sm whitespace-pre-wrap text-muted-foreground">
+                        <p
+                            className="m-0 text-sm whitespace-pre-wrap text-muted-foreground"
+                            dir="auto"
+                        >
                             {row.outcomeNotes}
                         </p>
                     )}
@@ -108,7 +112,10 @@ export function AssessmentDetailDialog({
             ? [
                   {
                       content: (
-                          <p className="m-0 text-sm whitespace-pre-wrap text-muted-foreground">
+                          <p
+                              className="m-0 text-sm whitespace-pre-wrap text-muted-foreground"
+                              dir="auto"
+                          >
                               {answers.finals.notes}
                           </p>
                       ),
@@ -271,10 +278,20 @@ export function AssessmentDetailDialog({
                     </DialogTitle>
                     <DialogDescription className="text-xs">
                         {planDateTime(format, row.createdAt)}
-                        {windowLabel && ` · ${windowLabel}`}
+                        {windowLabel && (
+                            <>
+                                {' · '}
+                                <bdi>{windowLabel}</bdi>
+                            </>
+                        )}
                         {answers.context &&
                             ` · ${t(`labels.accountTypes.${answers.context.accountType}`)}`}
-                        {planName !== undefined && ` · ${planName}`}
+                        {planName !== undefined && (
+                            <>
+                                {' · '}
+                                <bdi>{planName}</bdi>
+                            </>
+                        )}
                     </DialogDescription>
                 </DialogHeader>
 

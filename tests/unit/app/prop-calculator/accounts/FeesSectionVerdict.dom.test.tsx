@@ -1,8 +1,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    clickColumnHeader,
+    columnTexts,
+} from '~tests/unit/app/prop-calculator/tableSorting';
 
 import { FeesSection } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/FeesSection';
 import {
@@ -12,8 +17,6 @@ import {
     usdCents,
 } from '~/lib/prop-accounts';
 import { ALL_FIRMS, type Plan } from '~/lib/prop-calculator';
-
-import { clickColumnHeader, columnTexts } from '../tableSorting';
 
 const ACCOUNT_ID = 'a1111111-1111-4111-8111-111111111111';
 
@@ -50,7 +53,7 @@ vi.mock('next/navigation', () => ({
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: harness.procedure(),

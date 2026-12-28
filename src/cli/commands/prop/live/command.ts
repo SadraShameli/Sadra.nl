@@ -1,8 +1,9 @@
 import type { ArgsDef } from 'citty';
-
 import { defineCommand } from 'citty';
 import { z } from 'zod';
 
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import { ENGINE_TEXT, failureText } from '~/cli/commands/prop/engineText';
 import {
     commissionArgument,
@@ -18,7 +19,6 @@ import {
     readPositiveNumber,
     TablePrinter,
 } from '~/cli/commands/prop/shared';
-import { ui } from '~/cli/ui';
 import {
     formatConjunctionList,
     formatCurrency,
@@ -52,12 +52,12 @@ export interface LiveArguments {
     'horizon-days': string;
     'idle-day-probability': string;
     instrument: InstrumentSymbol;
-    'request-size'?: string;
+    'request-size'?: string | undefined;
     rr: string;
     seed: string;
-    'stop-points'?: string;
+    'stop-points'?: string | undefined;
     tpd: string;
-    'transition-profit'?: string;
+    'transition-profit'?: string | undefined;
     trials: string;
     winrate: string;
 }
@@ -393,7 +393,7 @@ const command = defineCommand({
         name: 'live',
     },
     run(context) {
-        let spinner: ReturnType<typeof ui.spinner> | undefined;
+        let spinner: ReturnType<typeof startSpinner> | undefined;
         try {
             const buildLivePlan = resolveLivePlanBuilder(
                 context.args.firm,
@@ -403,9 +403,7 @@ const command = defineCommand({
             const inputs = parseLiveSimInputs(context.args, buildLivePlan);
             const plan = inputs.plan;
 
-            spinner = ui
-                .spinner(`${plan.label} · ${inputs.trials} trials`)
-                .start();
+            spinner = startSpinner(`${plan.label} · ${inputs.trials} trials`);
             const out = simulateLiveAccount(inputs);
             spinner.succeed(`${plan.label} · ${inputs.trials} trials`);
 

@@ -1,5 +1,5 @@
 import { TRPCError } from '@trpc/server';
-import { asc, eq, exists, getTableColumns } from 'drizzle-orm';
+import { asc, eq, getTableColumns, max, sql } from 'drizzle-orm';
 import { z } from 'zod';
 
 import { errorText } from '~/lib/i18n/ErrorText';
@@ -13,13 +13,15 @@ import {
     createTRPCRouter,
     publicProcedure,
 } from '~/server/api/trpc';
-import { type Result } from '~/server/api/types/types';
+import type { Result } from '~/server/api/types/types';
 import {
     publicSensorColumns,
     sensorProperties,
     serialIdSchema,
 } from '~/server/api/types/zod';
 import { reading, sensor, sensorsToDevices } from '~/server/db/schemas/iot';
+
+import { registryAdminProcedure } from './iotAdminProcedures';
 
 const idInputSchema = z.object({ id: serialIdSchema });
 const deviceSensorsInputSchema = z.object({
@@ -70,7 +72,7 @@ async function getSensors(
 }
 
 export const sensorRouter = createTRPCRouter({
-    create: adminProcedure
+    create: registryAdminProcedure
         .input(sensorCreateSchema)
         .mutation(async ({ ctx, input }) => {
             await assertUnitExists(ctx, input.unit);
@@ -81,7 +83,7 @@ export const sensorRouter = createTRPCRouter({
             return { id: inserted?.id };
         }),
 
-    delete: adminProcedure
+    delete: registryAdminProcedure
         .input(idInputSchema)
         .mutation(async ({ ctx, input }) => {
             await ctx.db.transaction(async (transaction) => {
@@ -105,13 +107,15 @@ export const sensorRouter = createTRPCRouter({
 
     listAdmin: adminProcedure.query(async ({ ctx }) => {
         const readings = ctx.db
-            .select({ id: reading.id })
+            .select({ at: max(reading.created_at) })
             .from(reading)
             .where(eq(reading.sensor_id, sensor.id));
         return await ctx.db
             .select({
                 ...getTableColumns(sensor),
-                has_data: exists(readings).mapWith(Boolean).as('has_data'),
+                has_data: sql`${readings} is not null`
+                    .mapWith(Boolean)
+                    .as('has_data'),
             })
             .from(sensor)
             .orderBy(asc(sensor.name));
@@ -145,7 +149,7 @@ export const sensorRouter = createTRPCRouter({
             return { ok: true };
         }),
 
-    update: adminProcedure
+    update: registryAdminProcedure
         .input(sensorUpdateSchema)
         .mutation(async ({ ctx, input }) => {
             await assertUnitExists(ctx, input.unit);

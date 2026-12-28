@@ -1,24 +1,23 @@
 import { Suspense } from 'react';
 
-import { AccountMenu } from './AccountMenu';
+import { QuietErrorBoundary } from '~/components/QuietErrorBoundary';
+
 import Navbar from './Navbar';
+import { NavMenuId } from './navigation/navMenus';
 import { RootAccountingEntry } from './navigation/RootNavigationEntries';
-import { NavMenuId } from './navigation/siteNavigation';
 import { SessionAccountMenu } from './SessionAccountMenu';
 
 export function SiteHeader() {
     return (
         <Navbar
-            accountMenu={
-                <Suspense fallback={<AccountMenu signedIn={false} />}>
-                    <SessionAccountMenu />
-                </Suspense>
-            }
+            accountMenu={<SessionAccountMenu />}
             menuExtras={{
                 [NavMenuId.Tools]: (
-                    <Suspense fallback={null}>
-                        <RootAccountingEntry />
-                    </Suspense>
+                    <QuietErrorBoundary>
+                        <Suspense fallback={null}>
+                            <RootAccountingEntry />
+                        </Suspense>
+                    </QuietErrorBoundary>
                 ),
             }}
         />

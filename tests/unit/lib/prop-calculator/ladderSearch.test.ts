@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { memoise } from '~tests/unit/memoise';
 
 import {
     createInitialState,
@@ -31,7 +32,7 @@ import {
 import { findFirm } from '~/lib/prop-calculator/firms';
 import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
 import { mulberry32 } from '~/lib/prop-calculator/rng';
-import { type SimOutputs } from '~/lib/prop-calculator/simulator';
+import type { SimOutputs } from '~/lib/prop-calculator/simulator';
 import {
     LossStreak,
     newPhaseStats,
@@ -39,8 +40,6 @@ import {
     simulate,
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
-
-import { memoise } from '../../memoise';
 
 function freshStats(startingBalance: number) {
     const totals = new TradeTotals();

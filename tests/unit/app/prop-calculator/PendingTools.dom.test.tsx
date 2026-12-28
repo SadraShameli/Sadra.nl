@@ -25,12 +25,12 @@ vi.mock('next/navigation', () => ({
     },
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: true }),
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const waiting = { data: undefined, isPending: true };
     return trpcDoubleReact({
         procedures: {

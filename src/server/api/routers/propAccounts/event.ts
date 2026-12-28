@@ -1,4 +1,4 @@
-import { and, eq } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 import 'server-only';
 import { z } from 'zod';
 
@@ -185,7 +185,7 @@ export const propEventRouter = createTRPCRouter({
                         userId: ctx.userId,
                     })
                     .returning();
-                for (const suspension of suspensions) {
+                if (suspensions.length > 0) {
                     await tx
                         .update(propAccount)
                         .set({
@@ -194,26 +194,33 @@ export const propEventRouter = createTRPCRouter({
                         })
                         .where(
                             and(
-                                eq(propAccount.id, suspension.account.id),
+                                inArray(
+                                    propAccount.id,
+                                    suspensions.map(
+                                        ({ account }) => account.id,
+                                    ),
+                                ),
                                 eq(propAccount.userId, ctx.userId),
                             ),
                         );
-                    await tx.insert(propAccountEvent).values({
-                        accountId: suspension.account.id,
-                        detail: {
-                            changes: [
-                                {
-                                    field: 'status',
-                                    from: suspension.account.status,
-                                    to: AccountStatus.Suspended,
-                                },
-                            ],
-                            note: `Suspended because "${stored.label}" moved live and the firm's verified policy takes its other accounts out of play while live`,
-                        },
-                        kind: AccountEventKind.Suspended,
-                        occurredOn: input.occurredOn,
-                        userId: ctx.userId,
-                    });
+                    await tx.insert(propAccountEvent).values(
+                        suspensions.map(({ account }) => ({
+                            accountId: account.id,
+                            detail: {
+                                changes: [
+                                    {
+                                        field: 'status',
+                                        from: account.status,
+                                        to: AccountStatus.Suspended,
+                                    },
+                                ],
+                                note: `Suspended because "${stored.label}" moved live and the firm's verified policy takes its other accounts out of play while live`,
+                            },
+                            kind: AccountEventKind.Suspended,
+                            occurredOn: input.occurredOn,
+                            userId: ctx.userId,
+                        })),
+                    );
                 }
                 return readEvent(returnedRowOrThrow(row, PropRecord.Event));
             }),

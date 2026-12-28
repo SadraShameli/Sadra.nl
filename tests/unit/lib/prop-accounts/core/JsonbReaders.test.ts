@@ -1,7 +1,8 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+
 import { describe, expect, expectTypeOf, it } from 'vitest';
-import { type z } from 'zod';
+import type { z } from 'zod';
 
 import {
     type AccountEventDetail,

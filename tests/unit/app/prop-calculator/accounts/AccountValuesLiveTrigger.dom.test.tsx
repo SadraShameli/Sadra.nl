@@ -1,14 +1,14 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type * as PropAccounts from '~/lib/prop-accounts';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 
 import {
     type OverviewRequest,
     OverviewRequestKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
 import { useAccountValuesWithEngine } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useAccountValues';
+import type * as PropAccounts from '~/lib/prop-accounts';
 import {
     AccountEventKind,
     AccountStage,
@@ -32,7 +32,6 @@ import {
 } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 
-import { withInfoTexts } from '../infoPopover';
 import {
     AccountDetailValuesProbe,
     AccountsTable,
@@ -114,7 +113,7 @@ vi.mock(
 );
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

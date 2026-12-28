@@ -3,8 +3,8 @@ import {
     type AlertSubject,
     AlertSubjectKind,
 } from './AccountAlert';
-import { type AlertContext } from './AlertContext';
-import { type AlertRule } from './AlertRule';
+import type { AlertContext } from './AlertContext';
+import type { AlertRule } from './AlertRule';
 import { alertSeverityRank } from './AlertSeverity';
 import { BankrollLossRiskAboveThresholdRule } from './BankrollLossRiskAboveThresholdRule';
 import { CalendarInactivityRule } from './CalendarInactivityRule';

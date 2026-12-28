@@ -4,12 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowLeftRight, CalendarIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
-import { type DateRange } from 'react-day-picker';
-
-import type {
-    RawTransaction,
-    TransactionMatch,
-} from '~/lib/accounting/core/types';
+import type { DateRange } from 'react-day-picker';
 
 import { LoadNotice } from '~/components/LoadedContent';
 import { StaleDataNotice } from '~/components/StaleDataNotice';
@@ -29,6 +24,10 @@ import { FilterDateRange } from '~/components/ui/filter-date-range';
 import { FilterSelect } from '~/components/ui/filter-select';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useToday } from '~/components/useToday';
+import type {
+    RawTransaction,
+    TransactionMatch,
+} from '~/lib/accounting/core/types';
 import { CredentialRole } from '~/lib/accounting/credentials/index';
 import { useText } from '~/lib/i18n/useText';
 import { localIsoDate } from '~/lib/localDate';
@@ -122,6 +121,7 @@ export function TransactionsBrowser() {
         () => [
             {
                 accessorKey: 'merchant',
+                cell: ({ row }) => <bdi>{row.original.merchant}</bdi>,
                 header: t('merchant'),
                 meta: { isRowHeader: true },
             },
@@ -304,6 +304,7 @@ export function TransactionsBrowser() {
                             />
                             {today === undefined ? (
                                 <Button
+                                    aria-busy="true"
                                     aria-label={t('dateFilter')}
                                     className={cn(
                                         FILTER_CONTROL_CLASS,
@@ -349,7 +350,7 @@ function TransactionMatchCell({
                 <Badge className="w-fit">{t('unknown')}</Badge>
             ) : (
                 <>
-                    <span>{match.display}</span>
+                    <bdi>{match.display}</bdi>
                     <TruncatedText
                         className="w-72 min-w-full table-cards:w-auto table-cards:min-w-0"
                         text={match.ledgerLabel}

@@ -1,16 +1,19 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { DUTCH_ENGINE_TEXT, ENGINE_TEXT } from '~tests/stubs/engineText';
+import { flatLabel, labelText } from '~tests/stubs/fundedCandidateLabels';
+import { withMessages } from '~tests/stubs/withMessages';
 
+import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
+import { FundedColumn } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/fundedOptimizer/FundedColumn';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import { WorkerTaskPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
 import type {
     FundedSweepProgress,
     FundedSweepResult,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/fundedSweepWorkerMessages';
-
-import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
-import { FundedColumn } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/fundedOptimizer/FundedColumn';
-import { type CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
-import { WorkerTaskPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
+import { waits } from '~/components/waits';
 import { Locale } from '~/lib/i18n/Locale';
 import { findFirm, FirmId, serializePlanId } from '~/lib/prop-calculator';
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
@@ -28,13 +31,10 @@ import {
 } from '~/lib/prop-calculator/optimize';
 import { simulate } from '~/lib/prop-calculator/simulator';
 
-import { DUTCH_ENGINE_TEXT, ENGINE_TEXT } from '../../../stubs/engineText';
-import { flatLabel, labelText } from '../../../stubs/fundedCandidateLabels';
-import { withMessages } from '../../../stubs/withMessages';
 import { infoText } from './infoPopover';
 import { clickColumnHeader } from './tableSorting';
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({
         data: null,
         error: null,
@@ -43,7 +43,7 @@ vi.mock('~/lib/auth/client', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {
@@ -427,18 +427,12 @@ describe('FundedOptimizerView renders the sweep table (F-27 (3), (5), (7), (10))
         expect(container.textContent).not.toContain('policies');
     });
 
-    it('announces the progress count politely and marks the running region busy', () => {
+    it('shows the progress count without reading each step of it aloud', () => {
         sweepBox.progress = { completed: 2, total: 6 };
         render({}, null);
-        const status = [...container.querySelectorAll('[role="status"]')].find(
-            (region) => region.textContent === '2 of 6 compared',
-        );
-        expect(status).toBeDefined();
-        expect(
-            container
-                .querySelector('[aria-busy="true"]')
-                ?.contains(status ?? null),
-        ).toBe(true);
+        expect(waits.get()[0]?.said).toBe('Computing');
+        expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
+        expect(container.querySelector('[role="status"]')).toBeNull();
     });
 
     it('leaves the busy mark and the status role off the finished table', () => {

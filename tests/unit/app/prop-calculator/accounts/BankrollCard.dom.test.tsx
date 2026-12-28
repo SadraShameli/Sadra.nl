@@ -1,6 +1,10 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { OVERVIEW_TEXT } from '~tests/stubs/overviewText';
+import { withMessages } from '~tests/stubs/withMessages';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { BankrollCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/BankrollCard';
 import {
@@ -11,11 +15,6 @@ import {
 import { Locale } from '~/lib/i18n/Locale';
 import { ScaleAtMultipleKind } from '~/lib/prop-accounts/bankroll';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
-
-import { OVERVIEW_TEXT } from '../../../../stubs/overviewText';
-import { withMessages } from '../../../../stubs/withMessages';
-import { typeInto } from '../../../components/formDialog';
-import { infoText } from '../infoPopover';
 
 const SCALE_INPUTS: BankrollCardModel['scaleInputs'] = {
     capacityFillCents: 30_000,

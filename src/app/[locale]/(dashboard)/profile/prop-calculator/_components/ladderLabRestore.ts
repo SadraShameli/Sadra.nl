@@ -28,7 +28,7 @@ import {
     type LadderSearchRun,
     type LadderSearchState,
 } from './ladderSearchTypes';
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 
 export enum LadderLabViewKind {
     Cancelled = 'cancelled',

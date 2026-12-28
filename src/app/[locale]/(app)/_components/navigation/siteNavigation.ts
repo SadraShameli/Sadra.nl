@@ -1,6 +1,6 @@
-import { type UrlObject } from 'node:url';
+import type { UrlObject } from 'node:url';
 
-import { type NavigationKey } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
+import type { NavigationKey } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import {
     ACCOUNTING_NAV,
     ACCOUNTING_TITLE_KEY,
@@ -9,11 +9,11 @@ import { LIFTING_NAV } from '~/app/[locale]/(dashboard)/profile/lifting/_compone
 import { LINKED_TOOL_CATALOG } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
 import { ACCOUNTS_NAV_ITEMS } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountsNavItems';
 import { TRADE_CHECKLIST_NAV } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/tradeChecklistNav';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import {
     type ExternalUrl,
-    type FeaturedPortfolioProject,
-    featuredPortfolioProjects,
+    type PortfolioProject,
+    portfolioProjects,
     siteTool,
     ToolTicker,
 } from '~/lib/site/content';
@@ -27,6 +27,10 @@ import {
     HomeSectionId,
 } from '~/lib/site/homeSections';
 import { routes, sameOriginRoute } from '~/lib/site/routes';
+
+import { NavMenuId } from './navMenus';
+
+export { HOME_SECTION_MENU, NavMenuId, navMenuForPath } from './navMenus';
 
 export enum NavEntryId {
     AboutMe = 'about-me',
@@ -50,20 +54,13 @@ export enum NavEntryId {
     TradingBot = 'trading-bot',
 }
 
-export enum NavMenuId {
-    About = 'about',
-    Portfolio = 'portfolio',
-    SensorHub = 'sensor-hub',
-    Tools = 'tools',
-}
-
 export interface NavEntry {
     readonly descriptionKey: NavigationKey;
     readonly href: NavHref;
     readonly id: NavEntryId;
     readonly labelKey: NavigationKey;
     readonly links: readonly NavLink[];
-    readonly site?: ExternalUrl;
+    readonly site?: ExternalUrl | undefined;
 }
 
 export interface NavLink {
@@ -104,6 +101,13 @@ function siteToolEntry(
         labelKey: tool.shortTitleKey,
         links,
     };
+}
+
+class UnknownNavMenuError extends Error {
+    constructor(id: NavMenuId) {
+        super(`No navigation menu is registered for "${id}"`);
+        this.name = 'UnknownNavMenuError';
+    }
 }
 
 const TOOLS_NAV_ENTRIES: NavMenu['entries'] = [
@@ -147,6 +151,23 @@ export const ACCOUNTING_NAV_ENTRY: NavEntry = {
     links: pathLinks(ACCOUNTING_NAV),
 };
 
+export const LEGAL_NAV_ENTRIES: readonly NavEntry[] = [
+    {
+        descriptionKey: 'menu.privacyPolicyDescription',
+        href: sameOriginRoute(routes.legal.privacy, ''),
+        id: NavEntryId.Privacy,
+        labelKey: 'menu.privacyPolicy',
+        links: [],
+    },
+    {
+        descriptionKey: 'menu.termsOfUseDescription',
+        href: sameOriginRoute(routes.legal.terms, ''),
+        id: NavEntryId.Terms,
+        labelKey: 'menu.termsOfUse',
+        links: [],
+    },
+];
+
 const PROJECT_ENTRY_IDS: Readonly<Record<FeaturedProjectId, NavEntryId>> = {
     [FeaturedProjectId.IranBook]: NavEntryId.IranBook,
     [FeaturedProjectId.MinoMarkt]: NavEntryId.MinoMarkt,
@@ -161,7 +182,7 @@ function projectEntry({
     lineKey,
     titleKey,
     url,
-}: FeaturedPortfolioProject): NavEntry {
+}: PortfolioProject): NavEntry {
     return {
         descriptionKey: lineKey,
         href: featuredProjectHref(id),
@@ -172,9 +193,15 @@ function projectEntry({
     };
 }
 
-const portfolioEntries = featuredPortfolioProjects
+const portfolioEntries = portfolioProjects
     .filter(({ id }) => id !== FeaturedProjectId.SensorHub)
     .map((project) => projectEntry(project));
+
+export function navMenuOf(id: NavMenuId): NavMenu {
+    const menu = NAV_MENUS.find((candidate) => candidate.id === id);
+    if (menu === undefined) throw new UnknownNavMenuError(id);
+    return menu;
+}
 
 export const NAV_MENUS: readonly NavMenu[] = [
     {
@@ -246,47 +273,9 @@ export const NAV_MENUS: readonly NavMenu[] = [
                 labelKey: 'menu.contact',
                 links: [],
             },
-            {
-                descriptionKey: 'menu.privacyPolicyDescription',
-                href: sameOriginRoute(routes.legal.privacy, ''),
-                id: NavEntryId.Privacy,
-                labelKey: 'menu.privacyPolicy',
-                links: [],
-            },
-            {
-                descriptionKey: 'menu.termsOfUseDescription',
-                href: sameOriginRoute(routes.legal.terms, ''),
-                id: NavEntryId.Terms,
-                labelKey: 'menu.termsOfUse',
-                links: [],
-            },
+            ...LEGAL_NAV_ENTRIES,
         ],
         id: NavMenuId.About,
         labelKey: 'homeSections.about',
     },
 ];
-
-export const HOME_SECTION_MENU: Readonly<Record<HomeSectionId, NavMenuId>> = {
-    [HomeSectionId.About]: NavMenuId.About,
-    [HomeSectionId.Portfolio]: NavMenuId.Portfolio,
-    [HomeSectionId.Readings]: NavMenuId.SensorHub,
-    [HomeSectionId.Recordings]: NavMenuId.SensorHub,
-    [HomeSectionId.SensorHub]: NavMenuId.SensorHub,
-};
-
-const PATH_MENUS: readonly (readonly [string, NavMenuId])[] = [
-    [routes.propCalculator.index, NavMenuId.Tools],
-    [routes.tradeChecklist.index, NavMenuId.Tools],
-    [routes.lifting.index, NavMenuId.Tools],
-    [routes.accounting.index, NavMenuId.Tools],
-    [routes.contact, NavMenuId.About],
-    [routes.legal.privacy, NavMenuId.About],
-    [routes.legal.terms, NavMenuId.About],
-];
-
-export function navMenuForPath(pathname: string): NavMenuId | null {
-    const match = PATH_MENUS.find(
-        ([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-    );
-    return match === undefined ? null : match[1];
-}

@@ -19,6 +19,7 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 import { newFundedCycleTracker } from '~/lib/prop-calculator/core/FundedPayoutCycle';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 import { LucidTrading } from '~/lib/prop-calculator/firms/lucid/LucidTrading';
 
 const lucid = new LucidTrading();
@@ -154,7 +155,7 @@ describe("LucidPro first-payout gate (N-83, support.lucidtrading.com 12890092 Lu
     );
 
     it("records the 2026-09-14 checkout field 'Days to Payout: 3' as superseded by article 12890092", () => {
-        const note = lucid.notes.find((candidate) =>
+        const note = firmNotesOf(lucid.id).find((candidate) =>
             candidate.startsWith("LucidPro's minDaysAfterPassForPayout"),
         );
 

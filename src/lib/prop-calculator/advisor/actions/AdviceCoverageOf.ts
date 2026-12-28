@@ -4,7 +4,7 @@ import {
     NO_PENDING_PAYOUT_COUNTS,
 } from '~/lib/prop-calculator/advisor/AccountSnapshotInput';
 import { AccountSubstate } from '~/lib/prop-calculator/advisor/AccountSubstate';
-import { type Advice } from '~/lib/prop-calculator/advisor/Advice';
+import type { Advice } from '~/lib/prop-calculator/advisor/Advice';
 import { AssumptionKind } from '~/lib/prop-calculator/advisor/AssumptionKind';
 import {
     createSizingAdvisor,

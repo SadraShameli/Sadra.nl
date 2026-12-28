@@ -1,5 +1,6 @@
-import { type commonMessages } from '~/lib/i18n/messages/en/common';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { commonMessages } from '~/lib/i18n/messages/en/common';
+import { dutchLastErrorText } from '~/lib/i18n/messages/nl/lastError';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchCommonMessages: Translated<typeof commonMessages> = {
     actions: {
@@ -11,7 +12,8 @@ export const dutchCommonMessages: Translated<typeof commonMessages> = {
         next: 'Volgende',
         previous: 'Vorige',
         saving: 'Opslaan…',
-        tryAgain: 'Opnieuw proberen',
+        tryAgain: dutchLastErrorText.tryAgain,
+        waitForConnection: dutchLastErrorText.waitForConnection,
     },
     breadcrumb: {
         label: 'Kruimelpad',
@@ -24,12 +26,6 @@ export const dutchCommonMessages: Translated<typeof commonMessages> = {
         startingStrength: 'Starting Strength',
         strongLifts: 'StrongLifts 5×5',
         upperLower: 'Boven- en onderlichaam (4 dagen)',
-    },
-    carousel: {
-        next: 'Volgende dia',
-        previous: 'Vorige dia',
-        role: 'carrousel',
-        slide: 'dia',
     },
     colorMode: {
         toggle: 'Wisselen tussen licht en donker',
@@ -109,11 +105,15 @@ export const dutchCommonMessages: Translated<typeof commonMessages> = {
     },
     error: {
         code: 'Fout {code}',
-        globalHeading: { before: 'Er ging iets', emphasis: 'mis.' },
+        globalHeading: dutchLastErrorText.heading,
         globalLead:
             'De site liep tegen een onverwachte fout aan. Je gegevens zijn veilig. Probeer het opnieuw en kom over een paar minuten terug als het blijft gebeuren.',
         globalTitle: 'Er ging iets mis',
+        number: dutchLastErrorText.number,
+        page: 'Deze pagina',
         panelTitle: '{section}: laden mislukt',
+        partMissing:
+            'Een deel van deze pagina is niet geladen, dus sommige knoppen werken nog niet.',
         propAccounts: 'Prop-accounts',
         propCalculator: 'Prop-calculator',
         sectionHeading: { before: '{section} kon', emphasis: 'niet laden.' },
@@ -137,7 +137,7 @@ export const dutchCommonMessages: Translated<typeof commonMessages> = {
             'Deze cijfers werden nog berekend toen dit werd afgedrukt.',
     },
     languagePicker: {
-        current: 'Taal: {language}',
+        current: 'Taal: {language}, {code}',
     },
     listLimit: {
         assessments:
@@ -257,6 +257,7 @@ export const dutchCommonMessages: Translated<typeof commonMessages> = {
         filters: 'Filters',
         filtersActive: 'Filters staan aan',
         hideDetails: 'Details verbergen',
+        name: 'Tabel',
         noResults: 'Geen resultaten',
         pageSize: 'Rijen per pagina',
         range: '{first}-{last}',

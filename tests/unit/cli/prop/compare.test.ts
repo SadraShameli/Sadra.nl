@@ -1,9 +1,14 @@
-import type { ArgsDef } from 'citty';
-
-import { parseArgs } from 'citty';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
+import type { ArgsDef } from 'citty';
+import { parseArgs } from 'citty';
 import { describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import {
+    mffProLifetimeCapFixture,
+    WINNING_TRADER,
+} from '~tests/unit/lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
 
 import compare, {
     bankrollFiguresOf,
@@ -76,12 +81,7 @@ import {
 } from '~/lib/prop-calculator/economics';
 import { findFirm } from '~/lib/prop-calculator/firms';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import {
-    mffProLifetimeCapFixture,
-    WINNING_TRADER,
-} from '../../lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
-import { capturedExitCode, resetExitCode, restoreExitCode } from './exitCode';
+import { capturedExitCode, resetExitCode } from './exitCode';
 import { acceptedFlags, flagsNamedButNotAccepted } from './helpFlags';
 
 const RUIN_FIRST_FALLBACK_NOTE =
@@ -760,7 +760,7 @@ describe('compare --sort hour (PT-54, F-V25)', () => {
 });
 
 interface CapturedCompare {
-    exitCode: number | string | undefined;
+    exitCode: number | string;
     output: string;
 }
 
@@ -781,7 +781,6 @@ async function capturedCompare(argv: string[]): Promise<CapturedCompare> {
                 return true;
             }),
     ];
-    const previousExitCode = process.exitCode;
     resetExitCode();
     let exitCode: CapturedCompare['exitCode'];
     try {
@@ -793,7 +792,7 @@ async function capturedCompare(argv: string[]): Promise<CapturedCompare> {
         exitCode = capturedExitCode();
     } finally {
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(previousExitCode);
+        resetExitCode();
     }
     return { exitCode, output: written.join('') };
 }

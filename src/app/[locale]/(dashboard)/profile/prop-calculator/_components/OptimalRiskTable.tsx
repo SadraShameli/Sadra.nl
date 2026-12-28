@@ -14,13 +14,13 @@ import {
 } from '~/components/ui/data-table';
 import { DataTableColumnsMenuPlace } from '~/components/ui/data-table-columns-menu';
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
-import {
-    type Dollars,
-    type Plan,
-    type SimInputs,
-    type SimOutputs,
+import type {
+    Dollars,
+    Plan,
+    SimInputs,
+    SimOutputs,
 } from '~/lib/prop-calculator';
 import {
     objectiveApplicability,
@@ -60,7 +60,7 @@ import {
 import { partitionBySizing } from './simulationFailure';
 import { SimulationFailureNotice } from './SimulationFailureNotice';
 import { ToolSection } from './ToolSection';
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 import { useDebouncedComputation } from './useDebouncedSimulation';
 import { ValueOrMissing } from './ValueOrMissing';
 

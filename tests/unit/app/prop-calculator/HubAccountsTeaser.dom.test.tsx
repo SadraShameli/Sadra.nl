@@ -1,15 +1,21 @@
 import { act, useSyncExternalStore } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    account as ledgerAccount,
+    EVAL_PLAN,
+    purchased,
+    transfer,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import { HubBody } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/hub/HubBody';
-import { type AccountListAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
+import type { AccountListAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
+import { hubPortfolioOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio';
+import { portfolioAlerts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import {
     accountStatesForRows,
-    hubPortfolioOf,
     type OverviewSnapshotRow,
-    portfolioAlerts,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import {
     AccountEventKind,
     AccountStage,
@@ -42,12 +48,6 @@ import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 
-import {
-    EVAL_PLAN,
-    account as ledgerAccount,
-    purchased,
-    transfer,
-} from '../../lib/prop-accounts/metrics/ledgerFixtures';
 import { missingValueText } from './missingValue';
 import { statStripValue } from './statStripValue';
 
@@ -111,17 +111,17 @@ const harness = vi.hoisted(() => {
 });
 
 vi.mock(
-    '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel',
+    '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio',
     { spy: true },
 );
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () =>
         useSyncExternalStore(harness.subscribe, () => harness.store.session),
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

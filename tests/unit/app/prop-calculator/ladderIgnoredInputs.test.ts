@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import { describeLadderIgnoredInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ladderIgnoredInputs';
 import { LadderIgnoredInput, SIM_DEFAULTS } from '~/lib/prop-calculator';
-
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
 
 describe('describeLadderIgnoredInputs (WP15 handoff: Ladder Lab says what it ignores)', () => {
     it('says nothing when every ignored input sits at its neutral value', () => {

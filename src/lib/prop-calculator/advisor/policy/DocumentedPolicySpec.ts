@@ -14,12 +14,12 @@ import {
     fundedCycleSeedSchema,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
-import { type SimStart } from '~/lib/prop-calculator/simulator';
+import type { SimStart } from '~/lib/prop-calculator/simulator';
 
 import { type EnginePolicy, enginePolicySchema } from './EnginePolicy';
 
 export interface DocumentedPolicyRun {
-    readonly maxAttempts?: number;
+    readonly maxAttempts?: number | undefined;
     readonly maxEvalDays: number;
     readonly seed: number;
     readonly trials: number;
@@ -27,10 +27,10 @@ export interface DocumentedPolicyRun {
 
 export interface DocumentedPolicySpec {
     readonly enginePolicy: EnginePolicy;
-    readonly planSerial?: string;
+    readonly planSerial?: string | undefined;
     readonly rulebook: RulebookParameters;
     readonly run: DocumentedPolicyRun;
-    readonly start?: SimStart;
+    readonly start?: SimStart | undefined;
 }
 
 const runSchema = z.strictObject({

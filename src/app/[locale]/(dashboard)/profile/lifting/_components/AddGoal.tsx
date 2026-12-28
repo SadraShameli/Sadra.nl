@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { addMonths, startOfDay } from 'date-fns';
 import { Plus } from 'lucide-react';
@@ -19,6 +18,7 @@ import { Button } from '~/components/ui/button';
 import { Dialog, DialogTrigger } from '~/components/ui/dialog';
 import { FieldRow } from '~/components/ui/field';
 import { IsoDatePicker } from '~/components/ui/iso-date-picker';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useToday } from '~/components/useToday';
 import { useText } from '~/lib/i18n/useText';
 import { WeightUnit } from '~/lib/lifting/format';
@@ -35,6 +35,7 @@ import {
     WEIGHT_GOAL_KINDS,
 } from '~/lib/lifting/types';
 import { localIsoDate } from '~/lib/localDate';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { INITIAL_EXERCISES } from './initialQueries';
@@ -60,6 +61,7 @@ const EMPTY_GOAL: GoalFormValues = {
 export function AddGoal() {
     const { t } = useText('lifting');
     const [isOpen, setIsOpen] = useState(false);
+    useOnLeave(() => setIsOpen(false));
     return (
         <Dialog onOpenChange={setIsOpen} open={isOpen}>
             <DialogTrigger asChild>

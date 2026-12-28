@@ -2,7 +2,7 @@ import {
     formatRiskDisplay,
     type RiskDisplayFormatted,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/riskDisplay';
-import { type ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
 import {
     AdvisorRequestOutcomeKind,
     type AdvisorValueRequest,
@@ -14,7 +14,7 @@ import {
     ACCOUNT_VALUE_RUN,
     buildDocumentedSpec,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import { errorMessage } from '~/lib/errorMessage';
 import {
     ALL_FIRMS,
@@ -75,7 +75,7 @@ import {
     bustCost,
     feeEquivalentTradeRisk,
 } from '~/lib/prop-calculator/economics';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     liveTransferHazardLines,
     liveTransferNoteText,
@@ -104,13 +104,13 @@ export enum ValueSectionKind {
 
 export interface AdviceValueRequestInput {
     readonly account: ReconstructedAccount;
-    readonly accountPolicy?: FirmAccountPolicy;
+    readonly accountPolicy?: FirmAccountPolicy | undefined;
     readonly advice: Advice;
     readonly measuredRebuyLag?: MeasuredRebuyLag | null;
     readonly personalCaps: PersonalCaps;
     readonly personalDll: Dollars | null;
-    readonly personalPayoutOverride?: Dollars | null;
-    readonly personalRetainedCushion?: Dollars | null;
+    readonly personalPayoutOverride?: Dollars | null | undefined;
+    readonly personalRetainedCushion?: Dollars | null | undefined;
     readonly plan: Plan;
     readonly positionSizing?: EnginePolicyPositionSizing | null;
     readonly rulebook: RulebookParameters;

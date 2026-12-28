@@ -1,4 +1,4 @@
-import { type Translator } from '~/lib/i18n/Translator';
+import type { Translator } from '~/lib/i18n/Translator';
 
 enum BuiltInDay {
     Legs = 'legs',

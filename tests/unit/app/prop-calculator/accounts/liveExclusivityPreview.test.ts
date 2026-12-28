@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
 
 import {
     liveExclusivityPreviewOf,
@@ -23,8 +24,6 @@ import {
     SimAccountEffect,
     UnknownCooldown,
 } from '~/lib/prop-calculator';
-
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
 
 const FIRM = required(ALL_FIRMS[0], 'a registered firm');
 const OTHER_FIRM = required(

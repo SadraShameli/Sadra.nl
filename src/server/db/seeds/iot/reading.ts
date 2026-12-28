@@ -1,12 +1,11 @@
 import { eq } from 'drizzle-orm';
 
+import type { Seed } from '~/cli/base/seed-group';
 import { db } from '~/server/db';
 import { reading } from '~/server/db/schemas/iot';
-import { DatabaseSeeder } from '~/server/db/types';
 
-export default class SeedReading extends DatabaseSeeder {
-    readonly name = 'iot:reading';
-    override readonly priority = 140;
+export const readingSeed: Seed = {
+    name: 'iot:reading',
 
     async run(): Promise<void> {
         const [existing] = await db
@@ -60,5 +59,5 @@ export default class SeedReading extends DatabaseSeeder {
             },
         ]);
         await q;
-    }
-}
+    },
+};

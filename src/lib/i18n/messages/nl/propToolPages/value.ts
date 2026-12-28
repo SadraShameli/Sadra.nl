@@ -1,9 +1,9 @@
-import {
-    type fundedValueMessages,
-    type valueChainMessages,
-    type valueMessages,
+import type {
+    fundedValueMessages,
+    valueChainMessages,
+    valueMessages,
 } from '~/lib/i18n/messages/en/propToolPages/value';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchFundedValueMessages: Translated<typeof fundedValueMessages> =
     {

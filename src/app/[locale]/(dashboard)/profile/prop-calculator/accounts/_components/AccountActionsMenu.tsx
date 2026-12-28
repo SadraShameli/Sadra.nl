@@ -11,6 +11,7 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from '~/components/ui/dropdown-menu';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useText } from '~/lib/i18n/useText';
 
 import {
@@ -36,6 +37,7 @@ export function AccountActionsMenu({
     const archiving = useAccountArchiving();
     const removal = useAccountRemoval(onDeleted);
     const [asked, setAsked] = useState<AskedAction | null>(null);
+    useOnLeave(() => setAsked(null));
     const isArchived = account.archivedAt !== null;
     const isPending =
         archiving.isPendingFor(account.id) || removal.isPendingFor(account.id);

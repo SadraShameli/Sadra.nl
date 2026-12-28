@@ -15,10 +15,10 @@ interface NiceStep {
 }
 
 interface ValueScaleOptions {
-    readonly hasZero?: boolean;
+    readonly hasZero?: boolean | undefined;
     readonly isWhole?: boolean;
     readonly maxSteps?: number;
-    readonly minStep?: number;
+    readonly minStep?: number | undefined;
 }
 
 const NICE_FACTORS = [1, 2, 2.5, 5, 10] as const;

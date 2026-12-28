@@ -1,5 +1,5 @@
-import { type siteMessages } from '~/lib/i18n/messages/en/site';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { siteMessages } from '~/lib/i18n/messages/en/site';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchSiteMessages: Translated<typeof siteMessages> = {
     contact: {
@@ -23,7 +23,7 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
         sent: 'Bedankt, ik reageer snel.',
         sentHeading: {
             before: 'Bericht',
-            emphasis: 'verstuurd',
+            emphasis: 'ontvangen',
         },
         writeAnother: 'Nog een bericht schrijven',
     },
@@ -148,15 +148,15 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
         collect: {
             account: {
                 name: 'Accountgegevens',
-                text: 'Je e-mailadres, je naam en, als je er een kiest, een wachtwoord. Daarvan wordt alleen een hash opgeslagen, waaruit het wachtwoord niet is terug te lezen.',
+                text: 'Je e-mailadres, je naam en, als je er een kiest, een wachtwoord. Daarvan wordt alleen een hash opgeslagen, waaruit het wachtwoord niet is terug te lezen. Als je je registreert, krijg ik een e-mail met je naam en adres.',
             },
             contactMessages: {
                 name: 'Contactberichten',
-                text: 'De naam, het e-mailadres en het bericht die je via het contactformulier verstuurt, samen met je IP-adres. Ze bereiken mij per e-mail en worden niet in de database opgeslagen.',
+                text: 'De naam, het e-mailadres en het bericht die je via het contactformulier verstuurt, samen met je IP-adres. Ze bereiken mij per e-mail, in mijn mailbox bij Google. De database bewaart ze tot die e-mail is verstuurd, meestal een paar seconden. Lukt dat niet, dan blijven ze hooguit drie maanden staan, opnieuw geteld als ik ze zelf nog eens verstuur.',
             },
             errorReports: {
                 name: 'Foutmeldingen en logs',
-                text: 'Als er iets misgaat, gaat er een melding naar Sentry met de fout, de pagina, je browser en mogelijk je IP-adres en account-ID. Sentry krijgt ook de laadtijden van een steekproef van bezoeken. In mijn serverlogs staan fouten, inlogmomenten en accountwijzigingen met je account-ID.',
+                text: 'Als er iets misgaat, gaat er een melding naar Sentry met de fout, de pagina, het soort browser dat je gebruikt, je IP-adres en, als je bent ingelogd, je account-ID. Van één op de tien bezoeken krijgt Sentry ook te zien hoe snel de pagina’s laadden. Je bezoek wordt nooit opgenomen. In mijn serverlogs staan fouten, inlogmomenten en accountwijzigingen met je account-ID.',
             },
             lifting: {
                 name: 'Trainingslog',
@@ -172,11 +172,11 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
             },
             requestLimits: {
                 name: 'Limieten op verzoeken',
-                text: 'Om misbruik tegen te gaan tel ik verzoeken per IP-adres, account, sessie of e-mailadres. Sessies en e-mailadressen worden als hash opgeslagen.',
+                text: 'Om misbruik tegen te gaan tel ik verzoeken per IP-adres, account, sessie of e-mailadres. Sessies en e-mailadressen worden als hash opgeslagen. Een telling wordt hooguit een uur na afloop van de periode verwijderd. Die periode is meestal minuten, een uur of een dag, en 31 dagen bij e-mails die je aanvraagt en berichten die je verstuurt.',
             },
             sensorHub: {
                 name: 'Sensor Hub',
-                text: 'IoT-apparaten sturen sensormetingen en geluidsopnames in, waarvan sommige thuis zijn gemaakt. Metingen zijn openbaar: iedereen kan ze op deze site bekijken. Alleen wie is ingelogd, kan de opnames afspelen.',
+                text: 'IoT-apparaten sturen sensormetingen en geluidsopnames in, waarvan sommige thuis zijn gemaakt. Beide zijn openbaar: iedereen kan op deze site de metingen bekijken en de opnames afspelen.',
             },
             session: {
                 name: 'Sessiegegevens',
@@ -193,7 +193,7 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
             title: 'Contact',
         },
         dataLocation: {
-            body: 'De site en de database draaien op een server in de EU die ik huur en zelf beheer. Versleutelde back-ups staan bij Backblaze in de EU.',
+            body: 'De site en de database draaien op een server in de EU die ik huur en zelf beheer. Versleutelde back-ups staan bij Backblaze in de EU, en foutmeldingen en laadtijden bij Sentry in de EU.',
             title: 'Locatie van de gegevens',
         },
         heading: {
@@ -206,13 +206,13 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
             title: 'Wat ik niet verzamel',
         },
         recipients: {
-            body: 'De site en de database staan bij het bedrijf waar ik de server huur. Sentry ontvangt foutmeldingen en Backblaze bewaart de versleutelde back-ups. Lettermint verstuurt mijn e-mails en Resend neemt het over als dat bij Lettermint mislukt. Google of GitHub is alleen betrokken als je daarmee inlogt.',
+            body: 'De site en de database staan bij het bedrijf waar ik de server huur. Sentry ontvangt foutmeldingen en laadtijden, en Backblaze bewaart de versleutelde back-ups. Lettermint verstuurt mijn e-mails vanuit de EU en bewaart ze 28 dagen. Mijn eigen mailbox staat bij Google, dus contactberichten en de melding van een nieuw account komen daar terecht. Google of GitHub is alleen betrokken als je daarmee inlogt.',
             spotify:
                 'Op de homepage staat een Spotify-speler. Die wordt bij Spotify geladen als je ernaartoe scrolt, dus Spotify ziet je IP-adres en browser, ook als je niet op afspelen drukt.',
             title: 'Wie gegevens ontvangt',
         },
         retention: {
-            body: 'Een sessie duurt 30 dagen en wordt verlengd zolang je de site gebruikt. Een inloglink werkt {signInLink}; links om je e-mailadres te bevestigen, je wachtwoord opnieuw in te stellen of je account te verwijderen werken {otherLinks}. Wat je in je account opslaat, blijft staan tot je het verwijdert.',
+            body: 'Een sessie duurt 30 dagen en wordt verlengd zolang je de site gebruikt. Een inloglink werkt {signInLink}; links om je e-mailadres te bevestigen, je wachtwoord opnieuw in te stellen of je account te verwijderen werken {otherLinks}. Wat je in je account opslaat, blijft staan tot je het verwijdert. De database bewaart een e-mail tot die is verstuurd. Lukt dat niet, dan wist hij de tekst van een e-mail met een link zodra de link verloopt, en elke andere e-mail na hooguit drie maanden, opnieuw geteld als ik die zelf nog eens verstuur. Sentry bewaart foutmeldingen en laadtijden 30 dagen.',
             title: 'Hoelang het bewaard blijft',
         },
         rights: {
@@ -222,7 +222,7 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
             title: 'Je rechten (AVG)',
         },
         storage: {
-            body: 'Als je inlogt, worden cookies geplaatst die je ingelogd houden en het inloggen zelf beveiligen. Een cookie onthoudt een jaar lang je taal. Je browser onthoudt ook je kleurthema, menu-indeling, recente tools en opgeslagen scenario’s. Zolang je bent ingelogd, bewaart hij ook de laatst berekende cijfers van je prop-accounts, zoals risico en verwachte uitbetaling. Die worden verwijderd als je uitlogt of als je account wordt verwijderd. Tot je het tabblad sluit, bewaart hij je laatste berekening en het e-mailadres waarvoor je een link hebt aangevraagd.',
+            body: 'Als je inlogt, worden cookies geplaatst die je ingelogd houden en het inloggen zelf beveiligen. Een cookie onthoudt een jaar lang je taal. Een andere onthoudt een jaar lang dat je met deze browser hebt ingelogd, zodat je ook een inlogmail krijgt als anderen er veel aanvragen. Daarin staan een willekeurig getal en een handtekening, waaruit je adres niet is af te lezen. Hij blijft staan als je uitlogt of je account verwijdert; je kunt hem in je browser verwijderen. Je browser onthoudt ook je kleurthema, menu-indeling, recente tools, opgeslagen scenario’s en de ID van het account dat er het laatst in is gebruikt. Zolang je bent ingelogd, bewaart hij ook de laatst berekende cijfers van je prop-accounts, zoals risico en verwachte uitbetaling. Die worden verwijderd als je uitlogt of als je account wordt verwijderd. Je laatste berekening bewaart hij tot je uitlogt of het tabblad sluit, en het e-mailadres waarvoor je een link hebt aangevraagd tot je het tabblad sluit.',
             title: 'Cookies en browseropslag',
         },
         title: 'Privacybeleid',

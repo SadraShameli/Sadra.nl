@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { freshFundedCycle } from '~tests/unit/lib/prop-calculator/dayRunOptions';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 import {
     type AccountState,
@@ -19,6 +21,7 @@ import {
     TierBasis,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 import { ApexTraderFunding } from '~/lib/prop-calculator/firms/apex/ApexTraderFunding';
 import {
     LossStreak,
@@ -26,9 +29,6 @@ import {
     runDay,
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
-
-import { freshFundedCycle } from '../../dayRunOptions';
-import { scriptedRng } from '../../scriptedRng';
 
 const firm = new ApexTraderFunding();
 const VARIANTS = [ApexVariant.Eod, ApexVariant.Intraday] as const;
@@ -242,7 +242,7 @@ describe.each(VARIANTS)(
 );
 
 describe('Apex PA Level note', () => {
-    const levelNote = firm.notes.find((note) =>
+    const levelNote = firmNotesOf(firm.id).find((note) =>
         note.includes('TierBasis.SessionOpenProfit'),
     );
 

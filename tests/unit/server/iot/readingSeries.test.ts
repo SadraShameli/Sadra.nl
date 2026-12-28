@@ -1,16 +1,25 @@
 import { describe, expect, it, vi } from 'vitest';
+import {
+    createFakeDatabase,
+    type FakeRow,
+} from '~tests/unit/server/fakeDatabase';
 
-import { readingsPeriodText } from '~/app/[locale]/(app)/_components/Reading/helpers';
+import { readingsPeriodText } from '~/app/[locale]/(app)/_components/Reading/readingsPeriod';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
-import { type Granularity, type ReadingsPeriod } from '~/lib/schemas/sensor';
+import type { Granularity, ReadingsPeriod } from '~/lib/schemas/sensor';
 import { readingRouter } from '~/server/api/routers/iot/reading';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
-import { createFakeDatabase, type FakeRow } from '../fakeDatabase';
-
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
-vi.mock('~/server/db', () => ({ db: {} }));
+const stored = vi.hoisted((): { database: object } => ({ database: {} }));
+
+vi.mock('next/cache', () => ({ cacheLife: vi.fn(), cacheTag: vi.fn() }));
+vi.mock('~/server/db', () => ({
+    get db() {
+        return stored.database;
+    },
+}));
 vi.mock('~/lib/auth/server', () => ({
     auth: { api: { getSession: vi.fn() } },
 }));
@@ -41,9 +50,6 @@ async function seriesOf(
 ) {
     const sensorIds = Object.keys(counts).map(Number);
     const { database, queries } = createFakeDatabase(({ text }) => {
-        if (/^select distinct "sensor_id"/i.test(text)) {
-            return sensorIds.map((sensor_id) => ({ sensor_id }));
-        }
         if (text.includes('row_number()')) {
             return sensorIds.flatMap((id) => pointsOf(id, counts[id] ?? 0));
         }
@@ -59,6 +65,7 @@ async function seriesOf(
               }))
             : [];
     });
+    stored.database = database;
     const caller = createCallerFactory(
         createTRPCRouter({ reading: readingRouter }),
     )({ db: database, headers: new Headers(), session: null });
@@ -130,15 +137,13 @@ async function labelOf(
     range: { date_from?: Date; date_to?: Date },
 ) {
     const { database } = createFakeDatabase(({ text }) => {
-        if (/^select distinct "sensor_id"/i.test(text)) {
-            return [{ sensor_id: 1 }];
-        }
         if (text.includes('row_number()')) return pointsOf(1, 1);
         if (isNewestQuery(text)) return [{ ...NEWEST, id: 1 }];
         return text.includes('from "sadranl_sensor"')
             ? [{ created_at: FROM, id: 1, name: 'Humidity', unit: '%' }]
             : [];
     });
+    stored.database = database;
     const caller = createCallerFactory(
         createTRPCRouter({ reading: readingRouter }),
     )({ db: database, headers: new Headers(), session: null });

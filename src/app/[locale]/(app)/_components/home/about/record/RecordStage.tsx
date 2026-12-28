@@ -13,7 +13,7 @@ import {
     FlatStage,
     useStageProgress,
 } from '~/app/[locale]/(app)/_components/home/stage/useStageProgress';
-import { type EmphasisHeading } from '~/lib/site/content';
+import type { EmphasisHeading } from '~/lib/site/content';
 import {
     DeckStatus,
     INITIAL_DECK,

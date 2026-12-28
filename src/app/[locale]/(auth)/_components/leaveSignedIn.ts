@@ -1,11 +1,12 @@
 import { isReducedMotionPreferred } from '~/components/useIsReducedMotion';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import { documentLocale } from '~/lib/i18n/documentLocale';
+import { localizedPath } from '~/lib/i18n/localePath';
 import { currentCallbackUrl } from '~/lib/site/privateRoutes';
 
 const LOCK_OPENING_MS = 450;
 
 export async function leaveSignedIn(): Promise<void> {
-    const destination = currentCallbackUrl();
+    const destination = localizedPath(currentCallbackUrl(), documentLocale());
     if (!isReducedMotionPreferred()) {
         loadAhead(destination);
         await new Promise((resolve) => setTimeout(resolve, LOCK_OPENING_MS));
@@ -13,7 +14,7 @@ export async function leaveSignedIn(): Promise<void> {
     window.location.assign(destination);
 }
 
-function loadAhead(destination: AppRoute): void {
+function loadAhead(destination: string): void {
     const rules = document.createElement('script');
     rules.type = 'speculationrules';
     rules.textContent = JSON.stringify({

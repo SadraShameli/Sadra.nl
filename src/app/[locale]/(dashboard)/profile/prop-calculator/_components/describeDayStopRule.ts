@@ -1,6 +1,6 @@
 import { type DayStopRule, DayStopRuleKind } from '~/lib/prop-calculator';
 
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 
 export enum DayStopRuleStyle {
     Compact = 'compact',

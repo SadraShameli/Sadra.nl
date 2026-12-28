@@ -7,13 +7,15 @@ import { useState } from 'react';
 import { StartWorkoutButton } from '~/app/[locale]/(dashboard)/profile/lifting/_components/StartWorkoutButton';
 import { ChartSize, ChartSkeleton } from '~/components/ChartSkeleton';
 import { SegmentedSwitch } from '~/components/dashboard';
+import { latePart } from '~/components/latePart';
 import { Button } from '~/components/ui/button';
 import { ChartEmpty } from '~/components/ui/chart/chart-empty';
+import { ChartsNamed } from '~/components/ui/chart/chart-name';
 import { SkeletonText } from '~/components/ui/skeleton';
-import { type PeriodSummary } from '~/lib/dashboard';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { PeriodSummary } from '~/lib/dashboard';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import { Link } from '~/lib/i18n/navigation';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 
@@ -21,10 +23,10 @@ import { OverviewMeasure } from './OverviewMeasure';
 import { OverviewPanel } from './OverviewPanel';
 
 const OverviewChart = dynamic(
-    async () => {
+    latePart(async () => {
         const charts = await import('./OverviewCharts');
         return charts.OverviewChart;
-    },
+    }),
     { loading: () => <ChartSkeleton size={ChartSize.Compact} />, ssr: false },
 );
 
@@ -83,7 +85,9 @@ export function PeriodChartPanel({
                 {isLoading ? (
                     <ChartSkeleton size={ChartSize.Compact} />
                 ) : hasData ? (
-                    <OverviewChart measure={measure} summary={summary} />
+                    <ChartsNamed aria-label={t(`measures.${measure}`)}>
+                        <OverviewChart measure={measure} summary={summary} />
+                    </ChartsNamed>
                 ) : (
                     <ChartEmpty
                         action={

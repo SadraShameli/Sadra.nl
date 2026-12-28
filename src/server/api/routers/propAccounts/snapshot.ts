@@ -15,7 +15,7 @@ import {
     type PropDatabase,
     PropQuotaGuard,
 } from '~/lib/prop-accounts/server';
-import { type Plan } from '~/lib/prop-calculator';
+import type { Plan } from '~/lib/prop-calculator';
 import {
     okOutputSchema,
     PropQuota,

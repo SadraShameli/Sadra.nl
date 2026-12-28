@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 
 import { LabelWithInfo } from '~/components/LabelWithInfo';
 import { LoadNotice } from '~/components/LoadedContent';
@@ -28,6 +28,7 @@ export function CounterpartNameSelect({
     onChange: (value?: string) => void;
     value: unknown;
 }) {
+    const id = useId();
     const t = useTranslations('accounting.connections.counterpart');
     const loads = useTranslations('accounting.labels.loads');
     const api = useTRPC();
@@ -58,7 +59,7 @@ export function CounterpartNameSelect({
 
     return (
         <div className="flex flex-col gap-2">
-            <LabelWithInfo info={t('info')} label={label} />
+            <LabelWithInfo htmlFor={id} info={t('info')} label={label} />
             <LoadNotice noun={loads('connections')} query={connections} />
             <LoadNotice noun={loads('rules')} query={rulesQ} />
             <Select
@@ -67,11 +68,15 @@ export function CounterpartNameSelect({
                 }
                 value={selectedValue}
             >
-                <SelectTrigger>
+                <SelectTrigger id={id}>
                     <SelectValue placeholder={t('none')}>
-                        {selectedValue === SENTINEL_NONE
-                            ? t('none')
-                            : choices.find((name) => name === selectedValue)}
+                        {selectedValue === SENTINEL_NONE ? (
+                            t('none')
+                        ) : (
+                            <bdi>
+                                {choices.find((name) => name === selectedValue)}
+                            </bdi>
+                        )}
                     </SelectValue>
                 </SelectTrigger>
                 <SelectContent>

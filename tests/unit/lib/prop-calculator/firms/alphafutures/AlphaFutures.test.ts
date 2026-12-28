@@ -6,6 +6,7 @@ import {
     newFundedCycleTracker,
     type Plan,
 } from '~/lib/prop-calculator/core';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 import { AlphaFutures } from '~/lib/prop-calculator/firms/alphafutures/AlphaFutures';
 
 const firm = new AlphaFutures();
@@ -303,7 +304,7 @@ describe('Alpha Futures Qualified 40% consistency is measured on net profit sinc
 
 describe('Alpha Futures Qualified-stage monthly fee conflict is disclosed, engine unchanged (N-85, U28)', () => {
     it('cites the help-center no-fee article and discloses the product-page $139/month reading', () => {
-        const note = firm.notes.find((candidate) =>
+        const note = firmNotesOf(firm.id).find((candidate) =>
             candidate.includes('Qualified-stage monthly fee'),
         );
         expect(note).toBeDefined();

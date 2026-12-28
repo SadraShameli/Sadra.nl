@@ -9,7 +9,7 @@ import {
 } from '~/components/ui/item';
 
 import { ProjectSiteLink } from './ProjectSiteLink';
-import { type NavEntry } from './siteNavigation';
+import type { NavEntry } from './siteNavigation';
 
 export function NavEntryTile({ entry }: { readonly entry: NavEntry }) {
     const t = useTranslations('navigation');
@@ -22,7 +22,7 @@ export function NavEntryTile({ entry }: { readonly entry: NavEntry }) {
             <ItemContent className="gap-1.5">
                 <ItemTitle>
                     <BlockableLink
-                        className="font-serif text-base/tight font-normal text-ink focus-camel transition-colors after:absolute after:inset-0 hover:text-camel"
+                        className="font-serif text-base/tight font-normal text-ink transition-colors after:absolute after:inset-0 hover:text-camel"
                         href={entry.href}
                     >
                         {t(entry.labelKey)}

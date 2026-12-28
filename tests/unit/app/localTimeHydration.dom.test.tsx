@@ -39,22 +39,19 @@ vi.mock('next/navigation', () => ({
     useRouter: () => ({ replace: vi.fn() }),
     useSearchParams: () => new URLSearchParams(),
 }));
-vi.mock(
-    '~/app/[locale]/(dashboard)/profile/lifting/_components/TrendChart',
-    () => ({
-        TrendChart: ({ points }: { points: { at: number }[] }) => (
-            <output>
-                {points
-                    .map(({ at }) =>
-                        localeFormat(Locale.English).date(new Date(at)),
-                    )
-                    .join(', ')}
-            </output>
-        ),
-    }),
-);
+vi.mock('~/app/[locale]/(dashboard)/profile/_components/TrendChart', () => ({
+    TrendChart: ({ points }: { points: { at: number }[] }) => (
+        <output>
+            {points
+                .map(({ at }) =>
+                    localeFormat(Locale.English).date(new Date(at)),
+                )
+                .join(', ')}
+        </output>
+    ),
+}));
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { volumeAnalyzer } = await import('~/lib/lifting/math/volume');
     const { lateEvening, loaded, mutation } = harness;
     const record = {

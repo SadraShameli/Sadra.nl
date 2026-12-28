@@ -1,8 +1,8 @@
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
 
-import { importSpecifiersOf } from '../importSpecifiers';
+import { describe, expect, it } from 'vitest';
+import { importSpecifiersOf } from '~tests/unit/importSpecifiers';
 
 const SOURCE_ROOT = path.join(process.cwd(), 'src');
 const APP_ROOT = path.join(SOURCE_ROOT, 'app');

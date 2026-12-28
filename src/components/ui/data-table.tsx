@@ -10,9 +10,11 @@ import {
     type SortingState,
     useTable,
 } from '@tanstack/react-table';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslations } from 'next-intl';
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 
-import { useIsPagePending } from '~/components/PendingPage';
+import { LoadingStatus } from '~/components/LoadingStatus';
+import { useIsPagePending } from '~/components/pagePending';
 import { Button } from '~/components/ui/button';
 import {
     DataTableBodyRow,
@@ -26,6 +28,7 @@ import {
     DATA_TABLE_CARD_CLASS,
     DATA_TABLE_EDGE_CLASS,
     DATA_TABLE_HEADER_CLASS,
+    DATA_TABLE_UNDER_HEADER_CLASS,
 } from '~/components/ui/data-table-layout';
 import {
     DataTableClientPagination,
@@ -48,6 +51,7 @@ import {
     type DataTableSubject,
 } from '~/components/ui/data-table.features';
 import { EmptyState } from '~/components/ui/empty-state';
+import { SCROLLED_BY_KEYS } from '~/components/ui/scrolledByKeys';
 import {
     Table,
     TableBody,
@@ -56,6 +60,7 @@ import {
     TableHeader,
     TableRow,
 } from '~/components/ui/table';
+import { useFixedColumnRoom } from '~/components/useFixedColumnRoom';
 import { useScrollStrip } from '~/components/useScrollStrip';
 import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
@@ -78,7 +83,7 @@ export type DataTableProperties<TData extends RowData> = {
     areFiltersPermanent?: boolean;
     'aria-label'?: string;
     caption?: string;
-    className?: string;
+    className?: string | undefined;
     columns: DataTableColumn<TData>[];
     columnsMenuPlace?: HTMLElement | null;
     data: TData[];
@@ -89,12 +94,12 @@ export type DataTableProperties<TData extends RowData> = {
     hasBar?: boolean;
     hasColumnsMenu?: boolean;
     hasExternalFilters?: boolean;
-    headerActions?: DataTableSlot<TData>;
+    headerActions?: DataTableSlot<TData> | undefined;
     initialColumnVisibility?: ColumnVisibilityState;
     initialSorting?: SortingState;
     isCurrentRow?: (row: TData) => boolean;
     isLoading?: boolean;
-    kind?: DataTableKind;
+    kind?: DataTableKind | undefined;
     labelledBy?: string;
     narrowLayout?: DataTableNarrowLayout;
     onResetFilters?: () => void;
@@ -112,10 +117,10 @@ export type DataTableProperties<TData extends RowData> = {
     search?: DataTableSearch;
     searchSubject?: DataTableSubject;
     serverPagination?: DataTableServerPagination;
-    skeletonRows?: number;
+    skeletonRows?: number | undefined;
     tableClassName?: string;
     toolbarEnd?: React.ReactNode;
-    totalRows?: number;
+    totalRows?: number | undefined;
 };
 
 export function DataTable<TData extends RowData>({
@@ -163,6 +168,7 @@ export function DataTable<TData extends RowData>({
     totalRows,
 }: DataTableProperties<TData>) {
     const { format, t } = useText('common.table');
+    const statusText = useTranslations('common.status');
     const isLoading = useIsPagePending() || isLoadingRows;
     const scrollerReference = useRef<HTMLDivElement>(null);
     const edges = useScrollStrip(scrollerReference, {
@@ -170,6 +176,7 @@ export function DataTable<TData extends RowData>({
         activeSelector: '',
     });
     const isWiderThanFrame = edges.hasMoreLeft || edges.hasMoreRight;
+    useFixedColumnRoom(scrollerReference, isWiderThanFrame);
     const firstSorting = initialSorting ?? NO_SORTING;
     const firstVisibility = initialColumnVisibility ?? ALL_VISIBLE;
     const [sorting, setSorting] = useState<SortingState>(firstSorting);
@@ -179,6 +186,7 @@ export function DataTable<TData extends RowData>({
     const [expanded, setExpanded] = useState<ExpandedState>({});
     const [globalFilter, setGlobalFilter] = useState('');
     const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
+    const [keptRows, setKeptRows] = useState<null | TData[]>(null);
     const [page, setPage] = useState({ index: 0, size: DATA_TABLE_PAGE_SIZE });
     const [loadedCount, setLoadedCount] = useState(data.length);
     const showFirstPage = () => setPage((shown) => ({ ...shown, index: 0 }));
@@ -234,7 +242,7 @@ export function DataTable<TData extends RowData>({
         enableSortingRemoval: false,
         features: dataTableFeatures,
         getColumnCanGlobalFilter: () => true,
-        getRowCanExpand,
+        ...(getRowCanExpand && { getRowCanExpand }),
         getRowId: rowId ? (row) => rowId(row) : (_row, index) => String(index),
         globalFilterFn: (row, columnId, query: string) =>
             isFoundBySearch(row.getValue(columnId), query, format.date),
@@ -286,14 +294,22 @@ export function DataTable<TData extends RowData>({
     });
 
     const foundRows = table.getFilteredRowModel().rows;
-    useEffect(() => {
-        const ticked = Object.values(rowSelection).filter(Boolean).length;
-        if (ticked === 0) return;
-        const kept = foundRows.filter(({ id }) => rowSelection[id]);
-        if (kept.length === ticked) return;
+    const ticked = Object.values(rowSelection).filter(Boolean).length;
+    const kept =
+        ticked === 0 ? [] : foundRows.filter(({ id }) => rowSelection[id]);
+    if (kept.length !== ticked) {
         setRowSelection(Object.fromEntries(kept.map(({ id }) => [id, true])));
-        onRowSelectionChange?.(kept.map(({ original }) => original));
-    }, [foundRows, onRowSelectionChange, rowSelection]);
+        setKeptRows(kept.map(({ original }) => original));
+    }
+    const tellKeptRows = useEffectEvent((rows: TData[]) =>
+        onRowSelectionChange?.(rows),
+    );
+    const toldRows = useRef(keptRows);
+    useEffect(() => {
+        if (keptRows === null || toldRows.current === keptRows) return;
+        toldRows.current = keptRows;
+        tellKeptRows(keptRows);
+    }, [keptRows]);
 
     const lastPageIndex = Math.max(0, table.getPageCount() - 1);
     if (!isServerPaged && page.index > lastPageIndex)
@@ -342,6 +358,9 @@ export function DataTable<TData extends RowData>({
                 )}
                 data-slot="data-table"
             >
+                <LoadingStatus isWaiting={isLoading}>
+                    {statusText('loading')}
+                </LoadingStatus>
                 {(hasTools ||
                     hasFilters ||
                     hasMenu ||
@@ -378,7 +397,7 @@ export function DataTable<TData extends RowData>({
                 )}
                 <div
                     className={cn(
-                        'group/table @container/table min-w-0 overflow-clip rounded-lg border border-line [--table-gutter:1rem] print:overflow-visible',
+                        'group/table @container/table min-w-0 overflow-clip rounded-lg border border-line [--bars-over-table:var(--bars-above)] [--table-gutter:1rem] print:overflow-visible',
                         !hasRowActions && DATA_TABLE_EDGE_CLASS,
                     )}
                     data-more-left={edges.hasMoreLeft ? true : undefined}
@@ -404,11 +423,13 @@ export function DataTable<TData extends RowData>({
                             ) && {
                                 'aria-label': regionLabel,
                                 'aria-labelledby': labelledBy,
-                                role: 'region',
-                                tabIndex: 0,
+                                ...SCROLLED_BY_KEYS,
                             }),
                             ref: scrollerReference,
                         }}
+                        isScrolledByKeys={
+                            isWiderThanFrame && kind === DataTableKind.Sequence
+                        }
                     >
                         {caption === undefined ? null : (
                             <TableCaption className="sr-only">
@@ -439,9 +460,11 @@ export function DataTable<TData extends RowData>({
                             ))}
                         </TableHeader>
                         <TableBody
-                            className={
-                                isCards ? DATA_TABLE_CARD_CLASS.body : undefined
-                            }
+                            className={cn(
+                                !isWiderThanFrame &&
+                                    DATA_TABLE_UNDER_HEADER_CLASS,
+                                isCards && DATA_TABLE_CARD_CLASS.body,
+                            )}
                             key={isLoading ? 'skeleton' : 'data'}
                         >
                             {isLoading ? (

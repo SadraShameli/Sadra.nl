@@ -1,27 +1,24 @@
 {
     "$schema": "https://unpkg.com/knip@latest/schema.json",
     "entry": [
-        "scripts/prepareRuntime.ts",
+        "scripts/program/prepare-runtime.ts",
+        "src/cli/base/**/*.ts",
+        "src/cli/email.ts",
         "src/components/ui/**/*.{ts,tsx}",
         "src/lib/**/*.{ts,tsx}",
         "src/trpc/**/*.{ts,tsx}",
         "src/app/\\[locale\\]/\\(dashboard\\)/profile/prop-calculator/_components/**/*.{ts,tsx}",
         "src/server/db/relations.ts",
-        "src/server/db/seeds/**/*.ts"
+        "src/server/db/seeds/**/*.ts",
+        "tests/previews/*.tsx",
+        "tests/stubs/send-mail.ts"
     ],
-    "ignore": ["src/app/[locale]/(app)/_components/brand/GlitchBrand.tsx"],
     "ignoreDependencies": [
-        "@next/eslint-plugin-next",
+        "@react-email/ui",
         "baseline-browser-mapping",
         "caniuse-lite",
         "cssnano",
-        "eslint-plugin-better-tailwindcss",
-        "eslint-plugin-drizzle",
-        "eslint-plugin-jsx-a11y",
-        "eslint-plugin-perfectionist",
-        "eslint-plugin-unicorn",
         "geist",
-        "pino-pretty",
-        "sharp"
+        "pino-pretty"
     ]
 }

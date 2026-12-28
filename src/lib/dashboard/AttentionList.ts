@@ -1,7 +1,6 @@
-import type { Grade } from '~/lib/trading/types';
-
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { workoutName } from '~/lib/lifting/workout-name';
+import type { Grade } from '~/lib/trading/types';
 
 import { type AttentionEntry, AttentionKind } from './overview';
 

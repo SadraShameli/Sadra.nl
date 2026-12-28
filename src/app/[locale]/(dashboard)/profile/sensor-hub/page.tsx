@@ -1,4 +1,4 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import {
@@ -14,6 +14,7 @@ import { DashboardPage } from '~/components/dashboard';
 import { ScopedMessages } from '~/components/ScopedMessages';
 import { requireAdminUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
+import { loginRedirectForPage } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import {
     DEFAULT_SENSOR_HUB_TAB,
@@ -47,7 +48,7 @@ export default async function SensorHubPage({
         >
             <ScopedMessages namespaces={['sensorHub']}>
                 <Suspense fallback={<PendingSensorHub />}>
-                    <SensorHubContent />
+                    <SensorHubContent searchParams={searchParams} />
                 </Suspense>
             </ScopedMessages>
         </DashboardPage>
@@ -74,8 +75,12 @@ function PendingTabAction({ label }: { readonly label: string }) {
     return <ActionPlaceholder isOfDefaultTab label={label} />;
 }
 
-async function SensorHubContent() {
-    await requireAdminUser();
+async function SensorHubContent({
+    searchParams,
+}: Pick<PageProps<'/[locale]/profile/sensor-hub'>, 'searchParams'>) {
+    await requireAdminUser(
+        loginRedirectForPage(routes.profile.sensorHub, await searchParams),
+    );
     await Promise.all([
         prefetch(trpc.device.listAdmin.queryOptions()),
         prefetch(trpc.location.listAdmin.queryOptions()),

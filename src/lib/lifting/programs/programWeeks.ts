@@ -1,8 +1,8 @@
 import { programScheduleSchema } from '~/lib/lifting/schemas';
-import {
-    type ProgramDay,
-    type ProgramSchedule,
-    type ProgramWeek,
+import type {
+    ProgramDay,
+    ProgramSchedule,
+    ProgramWeek,
 } from '~/lib/lifting/types';
 
 const STORED_WEEK_NUMBER = /^Week \d+$/u;

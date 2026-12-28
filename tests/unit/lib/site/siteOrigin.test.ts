@@ -23,4 +23,14 @@ describe('the configured public site origin', () => {
 
         expect(getPublicSiteOrigin()).toBe('http://localhost:4100');
     });
+
+    it.each(['ftp://trader.example', 'localhost:3200', 'trader.example', '/'])(
+        'refuses %s, which is no address of a site',
+        async (address) => {
+            vi.stubEnv('NEXT_PUBLIC_SERVER_URL', address);
+            const { getPublicSiteOrigin } = await import('~/lib/site/url');
+
+            expect(() => getPublicSiteOrigin()).toThrow(TypeError);
+        },
+    );
 });

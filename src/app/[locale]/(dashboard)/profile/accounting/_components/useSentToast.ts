@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useCallback } from 'react';
 import { toast } from 'sonner';
 
-import { type PostingCounts } from './useRunPosting';
+import type { PostingCounts } from './useRunPosting';
 
 export function useSentToast(): (sent: PostingCounts) => void {
     const t = useTranslations('accounting.runs.push');

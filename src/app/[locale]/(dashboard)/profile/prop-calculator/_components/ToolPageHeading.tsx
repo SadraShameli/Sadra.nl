@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { PageHeader } from '~/components/PageHeader';
 import { useText } from '~/lib/i18n/useText';

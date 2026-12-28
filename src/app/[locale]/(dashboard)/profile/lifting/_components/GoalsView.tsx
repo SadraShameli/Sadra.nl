@@ -35,7 +35,7 @@ import { Progress } from '~/components/ui/progress';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useToday } from '~/components/useToday';
 import { Link } from '~/lib/i18n/navigation';
-import { type Translator } from '~/lib/i18n/Translator';
+import type { Translator } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { calendarWeekStart } from '~/lib/lifting/localWeek';
 import { GOAL_STATUS, type GoalStatus } from '~/lib/lifting/types';
@@ -171,7 +171,7 @@ export function GoalsView() {
                                         goal.exerciseSlug,
                                     )}
                                 >
-                                    {goal.exerciseName}
+                                    <bdi>{goal.exerciseName}</bdi>
                                 </Link>
                             </>
                         )}
@@ -457,7 +457,10 @@ function AchievementRate({
     const rate = ended === 0 ? 0 : Math.round((achieved / ended) * 100);
     return (
         <ToolPanel contentClassName="gap-3" title={t('goals.achievementRate')}>
-            <span className="text-sm text-muted-foreground">
+            <span
+                aria-busy={isLoading || undefined}
+                className="text-sm text-muted-foreground"
+            >
                 {isLoading ? (
                     <SkeletonText className="w-64 max-w-full" />
                 ) : ended === 0 ? (

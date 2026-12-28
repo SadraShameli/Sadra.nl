@@ -1,9 +1,6 @@
 import type { z } from 'zod';
 
-import type { propAccountSnapshotOutputSchema } from '~/lib/schemas/propRecordOutputs';
-import type { PropAccountRow } from '~/server/db/schemas/prop';
-
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import {
     type AccountAlert,
     type AccountReadIssue,
@@ -36,10 +33,12 @@ import {
     type UsdCents,
 } from '~/lib/prop-accounts';
 import { alertMessageKey } from '~/lib/prop-accounts/alerts';
-import { type AccountsText } from '~/lib/prop-accounts/core';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import { accountsMessage, accountsPartText } from '~/lib/prop-accounts/core';
+import type { propAccountSnapshotOutputSchema } from '~/lib/schemas/propRecordOutputs';
+import type { PropAccountRow } from '~/server/db/schemas/prop';
 
-import { type AccountDetailText } from './AccountDetailText';
+import type { AccountDetailText } from './AccountDetailText';
 import {
     accountStateUnavailableText,
     missingCushionReason,
@@ -73,7 +72,7 @@ export type AccountListAccount = Pick<
     | 'tags'
     | 'tracking'
 > & {
-    readonly hasCorruptTags?: boolean;
+    readonly hasCorruptTags?: boolean | undefined;
     readonly readIssues: readonly AccountReadIssue[];
 };
 

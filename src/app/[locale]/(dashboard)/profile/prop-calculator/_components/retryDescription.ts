@@ -9,7 +9,7 @@ import {
 } from '~/lib/prop-calculator';
 
 import { describeDiscountedFee } from './feePreview';
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 
 export function describeResetFee(
     { format, t }: ToolsText,

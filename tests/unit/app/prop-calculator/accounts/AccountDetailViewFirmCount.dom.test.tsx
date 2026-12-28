@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type * as DetailStateModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/detailState';
-
 import {
     AccountEventKind,
     AccountReadIssueKind,
@@ -108,15 +108,9 @@ const harness = vi.hoisted(() => {
     };
 });
 
-vi.mock(
-    '~/components/PageTabs',
-    () => import('../../../../stubs/openPageTabs'),
-);
+vi.mock('~/components/PageTabs', () => import('~tests/stubs/openPageTabs'));
 
-vi.mock(
-    '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
-);
+vi.mock('~/components/PendingPage', () => import('~tests/stubs/pendingPage'));
 
 vi.mock('next/navigation', () => ({
     usePathname: () => '/profile/prop-calculator/accounts',
@@ -129,7 +123,7 @@ vi.mock('sonner', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

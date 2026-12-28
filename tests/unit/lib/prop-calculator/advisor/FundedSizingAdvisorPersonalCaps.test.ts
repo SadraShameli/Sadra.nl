@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { labelText } from '~tests/stubs/fundedCandidateLabels';
 
 import {
     type AccountState,
@@ -34,9 +36,6 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { documentedFundedRisk } from '~/lib/prop-calculator/advisor/policy';
 import { DEFAULT_FUNDED_FLAT_CANDIDATES } from '~/lib/prop-calculator/optimize';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { labelText } from '../../../../stubs/fundedCandidateLabels';
 
 const TOPSTEP_ID: PlanId = {
     accountSize: 50_000,

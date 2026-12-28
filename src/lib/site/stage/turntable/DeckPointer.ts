@@ -5,7 +5,7 @@ import {
     type Vector3,
 } from 'three';
 
-import { type RecordDeck } from '~/lib/site/record/RecordDeck';
+import type { RecordDeck } from '~/lib/site/record/RecordDeck';
 import {
     LABEL_RADIUS,
     RECORD_RADIUS,

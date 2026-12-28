@@ -1,6 +1,11 @@
-import type { Grade, Outcome, WeightCategory } from '~/lib/trading/types';
-
 import { PLAN_TIMEZONE } from '~/lib/trading/defaults';
+import type { Grade, Outcome, WeightCategory } from '~/lib/trading/types';
+import { wallClockIn } from '~/lib/wallClock';
+
+export type CalendarAssessment = Pick<
+    LightAssessment,
+    'createdAt' | 'grade' | 'outcome' | 'outcomeR'
+>;
 
 export interface LightAssessment {
     actualRiskTaken?: null | number;
@@ -118,7 +123,6 @@ export interface OutcomeTally {
 export interface StreakStats {
     bestLoss: number;
     bestWin: number;
-    consecutiveTradingDays: number;
     currentLoss: number;
     currentWin: number;
 }
@@ -170,7 +174,7 @@ interface ImpactSummary {
 
 export function calendarWeeks(
     monthIso: string,
-    rows: LightAssessment[],
+    rows: CalendarAssessment[],
 ): CalendarWeek[] {
     return dayCellGrid(monthIso, rows)
         .map((week) => {
@@ -209,7 +213,7 @@ export function componentScoreCorrelation(
     }));
 }
 
-export function computeStreaks(rows: LightAssessment[]): StreakStats {
+export function computeStreaks(rows: CalendarAssessment[]): StreakStats {
     const sorted = rows
         .filter((r) => isCountedOutcome(r.outcome))
         .toSorted(
@@ -250,43 +254,43 @@ export function computeStreaks(rows: LightAssessment[]): StreakStats {
         }
     }
 
+    return { bestLoss, bestWin, currentLoss, currentWin };
+}
+
+export function consecutiveTradingDays(
+    rows: readonly CalendarAssessment[],
+    now: Date,
+): number {
     const days = new Set<string>();
-    for (const r of sorted) {
+    for (const r of rows) {
+        if (!isCountedOutcome(r.outcome)) continue;
         const day = dateKey(r.createdAt);
         const dow = dayOfWeek(r.createdAt);
         if (dow === 0 || dow === 6) continue;
         days.add(day);
     }
-    let consecutiveTradingDays = 0;
-    if (days.size > 0) {
-        const cursor = new Date();
-        for (let index = 0; index < 365; index++) {
-            const k = dateKey(cursor);
-            const dow = dayOfWeek(cursor);
-            if (dow === 0 || dow === 6) {
+    if (days.size === 0) return 0;
+    let count = 0;
+    const cursor = new Date(now);
+    for (let index = 0; index < 365; index++) {
+        const k = dateKey(cursor);
+        const dow = dayOfWeek(cursor);
+        if (dow === 0 || dow === 6) {
+            cursor.setDate(cursor.getDate() - 1);
+            continue;
+        }
+        if (days.has(k)) {
+            count += 1;
+            cursor.setDate(cursor.getDate() - 1);
+        } else {
+            if (index === 0) {
                 cursor.setDate(cursor.getDate() - 1);
                 continue;
             }
-            if (days.has(k)) {
-                consecutiveTradingDays += 1;
-                cursor.setDate(cursor.getDate() - 1);
-            } else {
-                if (index === 0) {
-                    cursor.setDate(cursor.getDate() - 1);
-                    continue;
-                }
-                break;
-            }
+            break;
         }
     }
-
-    return {
-        bestLoss,
-        bestWin,
-        consecutiveTradingDays,
-        currentLoss,
-        currentWin,
-    };
+    return count;
 }
 
 export function cumulativeRSeries(
@@ -310,17 +314,12 @@ export function cumulativeRSeries(
 }
 
 export function dateKey(d: Date | string, tz = PLAN_TIMEZONE): string {
-    return new Intl.DateTimeFormat('en-CA', {
-        day: '2-digit',
-        month: '2-digit',
-        timeZone: tz,
-        year: 'numeric',
-    }).format(toDate(d));
+    return wallClockIn(tz, toDate(d)).date;
 }
 
 export function dayCellGrid(
     monthIso: string,
-    rows: LightAssessment[],
+    rows: CalendarAssessment[],
 ): DayCell[][] {
     const [yString, mString] = monthIso.split('-', 2);
     const year = Number(yString);
@@ -405,7 +404,7 @@ export function dayOfWeek(d: Date | string, tz = PLAN_TIMEZONE): number {
     return map[weekday] ?? 0;
 }
 
-export function dayOfWeekStats(rows: LightAssessment[]): {
+export function dayOfWeekStats(rows: CalendarAssessment[]): {
     avgR: number;
     count: number;
     dow: number;
@@ -654,7 +653,7 @@ export function hasOutcome(row: Pick<LightAssessment, 'outcome'>): boolean {
     return isCountedOutcome(row.outcome);
 }
 
-export function hasOutcomeR<T extends LightAssessment>(
+export function hasOutcomeR<T extends CalendarAssessment>(
     row: T,
 ): row is T & { outcomeR: number } {
     return (
@@ -821,6 +820,6 @@ function summarizeImpactBucket(b: ImpactBucket): ImpactSummary {
     };
 }
 
-function winsIn(rows: readonly LightAssessment[]): number {
+function winsIn(rows: readonly Pick<LightAssessment, 'outcome'>[]): number {
     return rows.filter((r) => r.outcome === 'win').length;
 }

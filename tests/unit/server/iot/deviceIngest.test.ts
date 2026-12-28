@@ -1,5 +1,14 @@
 import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    createFakeDatabase,
+    FakeDatabaseError,
+    type FakeRow,
+    insertedColumnValues,
+    type IssuedQuery,
+    readTable,
+    writeTable,
+} from '~tests/unit/server/fakeDatabase';
 
 import { GET as getDevicesRoute } from '~/app/(app)/api/device/route';
 import { POST as postReadingRoute } from '~/app/(app)/api/reading/route';
@@ -9,16 +18,6 @@ import { deviceRouter } from '~/server/api/routers/iot/device';
 import { readingRouter } from '~/server/api/routers/iot/reading';
 import { recordingsRouter } from '~/server/api/routers/iot/recording';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
-import {
-    createFakeDatabase,
-    FakeDatabaseError,
-    type FakeRow,
-    insertedColumnValues,
-    type IssuedQuery,
-    readTable,
-    writeTable,
-} from '../fakeDatabase';
 
 const warn = vi.hoisted(() => vi.fn());
 
@@ -174,7 +173,11 @@ describe('POST /api/reading', () => {
         );
         expect(response.status).toBe(201);
         expect(await response.text()).toBe('');
-        expect(storedReadings(queries)).toHaveLength(2);
+        const stored = storedReadings(queries);
+        expect(stored).toHaveLength(1);
+        expect(
+            stored.flatMap((query) => insertedColumnValues(query, 'sensor_id')),
+        ).toEqual([1, 2]);
     });
 
     it('answers 401 without a token and leaves the body unread', async () => {

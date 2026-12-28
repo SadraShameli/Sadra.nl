@@ -1,7 +1,6 @@
-import type * as Recharts from 'recharts';
-
 import { act, cloneElement, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import type * as Recharts from 'recharts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('recharts', async (importOriginal) => {
@@ -13,6 +12,7 @@ vi.mock('recharts', async (importOriginal) => {
     };
 });
 
+import { ToolPanel } from '~/components/ToolPanel';
 import { dayTime } from '~/components/ui/chart/time-axis';
 import TimeLineChart from '~/components/ui/chart/time-line-chart';
 
@@ -110,6 +110,29 @@ describe('the shared chart of measurements in time', () => {
             .querySelector('.recharts-area-curve')
             ?.getAttribute('d');
         expect(path).toMatch(/^M[^C]+$/u);
+    });
+
+    it('is called after the panel it stands in, unless it has its own name', () => {
+        const chart = (name?: string) => (
+            <ToolPanel title="Trend">
+                <TimeLineChart
+                    {...(name !== undefined && { 'aria-label': name })}
+                    label="Weight"
+                    points={POINTS}
+                    tickTextOf={() => kilograms}
+                    valueText={kilograms}
+                />
+            </ToolPanel>
+        );
+        const drawing = () => container.querySelector('[role="application"]');
+        act(() => root.render(chart()));
+        const titleId = drawing()?.getAttribute('aria-labelledby');
+        expect(container.querySelector('h2')?.id).toBe(titleId);
+        expect(container.querySelector('h2')?.textContent).toBe('Trend');
+
+        act(() => root.render(chart('Body weight')));
+        expect(drawing()?.getAttribute('aria-label')).toBe('Body weight');
+        expect(drawing()?.hasAttribute('aria-labelledby')).toBe(false);
     });
 
     it('draws the limit as a second line only where one is known', () => {

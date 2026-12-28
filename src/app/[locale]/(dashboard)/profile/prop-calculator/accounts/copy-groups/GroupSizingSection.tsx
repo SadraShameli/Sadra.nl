@@ -9,10 +9,11 @@ import {
     RungTable,
     type RungTableRow,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/RungTable';
-import { type CopyGroupRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/copyGroups/copyGroupRows';
+import type { CopyGroupRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/copyGroups/copyGroupRows';
 import { DisclosureTrigger } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/DisclosureTrigger';
 import { EnterBalancesButton } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/EnterBalancesButton';
 import { InfoNote } from '~/components/InfoNote';
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { MissingValue } from '~/components/MissingValue';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { knownCaption, StatStrip } from '~/components/StatStrip';
@@ -30,10 +31,10 @@ import {
     LiveTriggerCoverage,
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import { CopyGroupSimulationCard } from './CopyGroupSimulationCard';
-import { type CopyGroupsText } from './copyGroupSimulationModel';
+import type { CopyGroupsText } from './copyGroupSimulationModel';
 import {
     bindingMemberIdsOf,
     copyGroupPayoutCountBlockText,
@@ -61,7 +62,12 @@ const LAST_ROW_CLASS = 'flex min-h-10 items-center';
 export function GroupNote({ note }: { readonly note: null | string }) {
     if (note === null || note === '') return null;
     return (
-        <p className="m-0 text-sm whitespace-pre-line text-ink-muted">{note}</p>
+        <p
+            className="m-0 text-sm whitespace-pre-line text-ink-muted"
+            dir="auto"
+        >
+            {note}
+        </p>
     );
 }
 
@@ -85,35 +91,33 @@ export function GroupSizingSection({
 export function PendingGroupSizing() {
     const { t } = useText('propAccountPages.copyGroups');
     return (
-        <div
-            aria-busy="true"
-            aria-label={t('sizing.loading')}
-            className="flex flex-col gap-4"
-            role="status"
-        >
-            <StatStrip
-                isLoading
-                items={[
-                    {
-                        caption: '',
-                        id: 'size',
-                        info: '',
-                        label: t('sizing.groupSize'),
-                        value: null,
-                    },
-                    {
-                        ...knownCaption(t('sizing.allAccounts')),
-                        id: 'exposure',
-                        info: '',
-                        label: t('sizing.maxDailyLoss'),
-                        value: null,
-                    },
-                ]}
-            />
-            <div className={LAST_ROW_CLASS}>
-                <SkeletonText className="w-40" />
+        <>
+            <LoadingStatus>{t('sizing.loading')}</LoadingStatus>
+            <div aria-busy="true" className="flex flex-col gap-4">
+                <StatStrip
+                    isLoading
+                    items={[
+                        {
+                            caption: '',
+                            id: 'size',
+                            info: '',
+                            label: t('sizing.groupSize'),
+                            value: null,
+                        },
+                        {
+                            ...knownCaption(t('sizing.allAccounts')),
+                            id: 'exposure',
+                            info: '',
+                            label: t('sizing.maxDailyLoss'),
+                            value: null,
+                        },
+                    ]}
+                />
+                <div className={LAST_ROW_CLASS}>
+                    <SkeletonText className="w-40" />
+                </div>
             </div>
-        </div>
+        </>
     );
 }
 

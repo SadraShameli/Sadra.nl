@@ -3,8 +3,7 @@ import type {
     entryErrorMessages,
     recordSchemaErrorMessages,
 } from '~/lib/i18n/messages/en/errors/propAccounts/schema';
-
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchAccountSchemaErrorMessages: Translated<
     typeof accountSchemaErrorMessages

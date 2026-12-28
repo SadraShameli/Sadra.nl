@@ -8,7 +8,7 @@ import {
 import { compoundedBankroll } from './BankrollCompounding';
 import { compoundMinimumBudget } from './BankrollCurve';
 import { empiricalPayingStatsOf } from './BankrollLevers';
-import { type Quantity } from './EdgeMath';
+import type { Quantity } from './EdgeMath';
 import { batchLossClosedForm } from './LossRisk';
 
 const DEFAULT_CURVE_SEED = 1;

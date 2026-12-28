@@ -1,5 +1,5 @@
-import { type tradeChecklistCalendarMessages } from '~/lib/i18n/messages/en/tradeChecklist/calendar';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { tradeChecklistCalendarMessages } from '~/lib/i18n/messages/en/tradeChecklist/calendar';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchTradeChecklistCalendarMessages: Translated<
     typeof tradeChecklistCalendarMessages

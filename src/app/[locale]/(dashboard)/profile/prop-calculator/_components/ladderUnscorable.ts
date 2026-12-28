@@ -1,7 +1,7 @@
 import { LADDER_EVAL_PASS_FLOOR } from '~/lib/prop-calculator';
 
-import { type LadderSearchRun } from './ladderSearchTypes';
-import { type ToolsText } from './ToolsText';
+import type { LadderSearchRun } from './ladderSearchTypes';
+import type { ToolsText } from './ToolsText';
 
 export function describeUnscorableLadderRun(
     { format, t }: ToolsText,

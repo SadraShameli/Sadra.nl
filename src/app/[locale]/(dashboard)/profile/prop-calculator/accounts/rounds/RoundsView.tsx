@@ -16,7 +16,7 @@ import { hasFigure } from '~/app/[locale]/(dashboard)/profile/prop-calculator/ac
 import {
     EVENT_LIST_INPUT,
     LEDGER_LIST_INPUT,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import { PendingBadge } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/PendingBadge';
 import { PendingSentence } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/PendingSentence';
 import { PendingTwoLines } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/PendingTwoLines';
@@ -60,8 +60,9 @@ import {
 } from '~/components/ui/item';
 import { Progress } from '~/components/ui/progress';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useOnLeave } from '~/components/useOnLeave';
 import { WarningNote } from '~/components/WarningNote';
-import { useSession } from '~/lib/auth/client';
+import { useSession } from '~/lib/auth/useSession';
 import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import {
@@ -128,7 +129,7 @@ export function RoundsView({ title }: { readonly title: string }) {
     const accountsText = useText('propAccounts');
     const engineText = useText('propEngine');
     const api = useTRPC();
-    const session = useSession();
+    const userId = useSession().data?.user.id;
     const accountsQuery = useQuery(
         api.propAccounts.account.list.queryOptions(ACCOUNT_LIST_INPUT),
     );
@@ -157,6 +158,10 @@ export function RoundsView({ title }: { readonly title: string }) {
     const queryClient = useQueryClient();
     const [draft, setDraft] = useState<null | RoundDraft>(null);
     const [closing, setClosing] = useState<null | StoredRound>(null);
+    useOnLeave(() => {
+        setDraft(null);
+        setClosing(null);
+    });
     const remove = useMutation(
         api.propAccounts.round.remove.mutationOptions({
             onError: (error) => {
@@ -180,7 +185,7 @@ export function RoundsView({ title }: { readonly title: string }) {
         if (
             isHeld ||
             isRulebookLoading ||
-            session.data?.user.id === undefined ||
+            userId === undefined ||
             accountsQuery.data === undefined ||
             eventsQuery.data === undefined ||
             feesQuery.data === undefined ||
@@ -189,7 +194,7 @@ export function RoundsView({ title }: { readonly title: string }) {
         ) {
             return null;
         }
-        return PortfolioLedger.fromRows(session.data.user.id, {
+        return PortfolioLedger.fromRows(userId, {
             accounts: accountsQuery.data,
             events: eventsQuery.data,
             fees: feesQuery.data,
@@ -204,7 +209,7 @@ export function RoundsView({ title }: { readonly title: string }) {
         isRulebookLoading,
         payoutsQuery.data,
         roundsQuery.data,
-        session.data?.user.id,
+        userId,
     ]);
 
     const today = useTodayIsoDate();
@@ -871,10 +876,12 @@ function roundColumns(
             accessorFn: (row) => row.label,
             cell: ({ row: { original: row } }) => (
                 <>
-                    <div>{row.label}</div>
+                    <div>
+                        <bdi>{row.label}</bdi>
+                    </div>
                     {hasFigure(row.firm) && (
                         <div className="text-xs font-normal text-muted-foreground">
-                            {row.firm}
+                            <bdi>{row.firm}</bdi>
                         </div>
                     )}
                 </>
@@ -1035,6 +1042,7 @@ function SuggestionsCard({
                     <Item
                         className="flex-wrap rounded-lg border-line"
                         key={row.key}
+                        role="listitem"
                         size="sm"
                         variant="outline"
                     >

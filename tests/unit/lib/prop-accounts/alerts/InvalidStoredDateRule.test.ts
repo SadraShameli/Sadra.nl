@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import {
     type AccountAlert,
@@ -13,8 +15,6 @@ import {
 } from '~/lib/prop-accounts/alerts';
 import { AccountStage, IsoDateError } from '~/lib/prop-accounts/core';
 
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { EM_DASH } from '../../../proseDashes';
 import {
     accountFor,
     alertsOf,
@@ -179,7 +179,10 @@ describe('the guarded account rule fallback', () => {
     });
 
     it('blames the stored data for a date error', () => {
-        const error = new IsoDateError('Not a calendar date: "2026-02-30"');
+        const error = new IsoDateError(
+            'Not a calendar date: "2026-02-30"',
+            '2026-02-30',
+        );
         const alerts = alertsOf(new ThrowingRule(error), {
             accounts: [accountFor(ANY_EVAL_PLAN)],
         });

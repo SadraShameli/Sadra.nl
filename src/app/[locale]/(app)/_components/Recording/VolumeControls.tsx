@@ -7,7 +7,7 @@ import { cn } from '~/lib/utilities';
 
 import { SpeedControl } from './SpeedControl';
 import { RECORDER_TOGGLE_ON_CLASS } from './toggleStyles';
-import { type PlaybackSpeed } from './types';
+import type { PlaybackSpeed } from './types';
 
 interface VolumeControlsProperties {
     hasRecordings: boolean;
@@ -49,7 +49,7 @@ export function VolumeControls({
                     aria-label={t('autoPlay')}
                     aria-pressed={isAutoPlay}
                     className={cn(
-                        'app-recording__autoplay size-11 p-0 lg:size-9 text-ink-muted hover:bg-surface-high hover:text-ink',
+                        'app-recording__autoplay size-11 p-0 text-ink-muted hover:bg-surface-high hover:text-ink lg:size-9',
                         isAutoPlay && RECORDER_TOGGLE_ON_CLASS,
                     )}
                     data-state={isAutoPlay ? 'on' : 'off'}
@@ -82,7 +82,10 @@ export function VolumeControls({
                 <Slider
                     aria-label={t('volumeLevel')}
                     aria-valuetext={format.percent(volume, 0)}
-                    className={cn('app-recording__volume-slider', 'w-24')}
+                    className={cn(
+                        'app-recording__volume-slider',
+                        'max-w-24 min-w-0',
+                    )}
                     defaultValue={[1]}
                     disabled={!hasRecordings}
                     max={1}

@@ -2,18 +2,17 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { ConnectionsManager } from '~/app/[locale]/(dashboard)/profile/accounting/_components/ConnectionsManager';
-import { formatDisplayDate } from '~/lib/format';
-
-import { dialogTitled, submitDialog } from '../../components/formDialog';
+import { dialogTitled, submitDialog } from '~tests/unit/components/formDialog';
 import {
     chooseRowAction,
     clickRowAction,
     confirmRowAction,
     openRowActions,
     rowActionLabels,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
+
+import { ConnectionsManager } from '~/app/[locale]/(dashboard)/profile/accounting/_components/ConnectionsManager';
+import { formatDisplayDate } from '~/lib/format';
 
 const backend = vi.hoisted(() => ({
     activate: vi.fn(),
@@ -41,7 +40,7 @@ const toasts = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn() }));
 vi.mock('sonner', () => ({ toast: toasts }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             accounting: {

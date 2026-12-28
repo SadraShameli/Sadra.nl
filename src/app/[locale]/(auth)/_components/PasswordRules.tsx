@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 
 import { PASSWORD_LENGTH } from '~/lib/auth/passwordLength';
-import { isHardToGuess, PASSWORD_RULES } from '~/lib/schemas/auth';
+import { isHardToGuess, PASSWORD_RULES } from '~/lib/auth/passwordRules';
 
 export function PasswordRules({ password }: { readonly password: string }) {
     const t = useTranslations('auth.passwordRules');
@@ -36,7 +36,7 @@ function PasswordRule({
     return (
         <li data-met={isMet}>
             <Mark aria-hidden />
-            {label}
+            <span>{label}</span>
             <span className="sr-only"> {t(isMet ? 'met' : 'notMet')}</span>
         </li>
     );
@@ -46,7 +46,7 @@ function useIsHardToGuess(password: string): boolean {
     const [hardPassword, setHardPassword] = useState<null | string>(null);
 
     useEffect(() => {
-        if (password === '') return;
+        if (password === '') return undefined;
         let isCurrent = true;
         void isHardToGuess(password).then((isHard) => {
             if (isCurrent) setHardPassword(isHard ? password : null);

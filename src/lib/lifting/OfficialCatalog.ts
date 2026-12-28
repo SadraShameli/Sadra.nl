@@ -1,9 +1,9 @@
 import 'server-only';
 import { and, asc, eq, isNull } from 'drizzle-orm';
-import { cacheLife, cacheTag } from 'next/cache';
+import { cacheLife } from 'next/cache';
 import { connection } from 'next/server';
 
-import { LiftingCacheTag } from '~/lib/lifting/cacheTags';
+import { readForAll } from '~/server/api/readForAll';
 import {
     db,
     liftingExercise,
@@ -48,20 +48,26 @@ export async function loadOfficialPrograms(): Promise<ProgramRow[]> {
 async function cachedOfficialExercises(): Promise<OfficialExerciseCatalog> {
     'use cache';
     cacheLife('days');
-    cacheTag(LiftingCacheTag.OfficialExercises);
-    const [rows, aliasRows] = await retryOnPoolConnectionTimeout(() =>
-        Promise.all([
-            db
-                .select()
-                .from(liftingExercise)
-                .where(isNull(liftingExercise.ownerId)),
-            db
-                .select({
-                    alias: liftingExerciseAlias.alias,
-                    exerciseId: liftingExerciseAlias.exerciseId,
-                })
-                .from(liftingExerciseAlias),
-        ]),
+    const [rows, aliasRows] = await readForAll('lifting.cache', () =>
+        retryOnPoolConnectionTimeout(() =>
+            Promise.all([
+                db
+                    .select()
+                    .from(liftingExercise)
+                    .where(isNull(liftingExercise.ownerId)),
+                db
+                    .select({
+                        alias: liftingExerciseAlias.alias,
+                        exerciseId: liftingExerciseAlias.exerciseId,
+                    })
+                    .from(liftingExerciseAlias)
+                    .innerJoin(
+                        liftingExercise,
+                        eq(liftingExercise.id, liftingExerciseAlias.exerciseId),
+                    )
+                    .where(isNull(liftingExercise.ownerId)),
+            ]),
+        ),
     );
     const aliases: Record<string, string[]> = {};
     for (const a of aliasRows) {
@@ -75,17 +81,18 @@ async function cachedOfficialExercises(): Promise<OfficialExerciseCatalog> {
 async function cachedOfficialPrograms(): Promise<ProgramRow[]> {
     'use cache';
     cacheLife('days');
-    cacheTag(LiftingCacheTag.OfficialPrograms);
-    return retryOnPoolConnectionTimeout(() =>
-        db
-            .select()
-            .from(liftingProgram)
-            .where(
-                and(
-                    eq(liftingProgram.isOfficial, true),
-                    isNull(liftingProgram.ownerId),
-                ),
-            )
-            .orderBy(asc(liftingProgram.name)),
+    return readForAll('lifting.cache', () =>
+        retryOnPoolConnectionTimeout(() =>
+            db
+                .select()
+                .from(liftingProgram)
+                .where(
+                    and(
+                        eq(liftingProgram.isOfficial, true),
+                        isNull(liftingProgram.ownerId),
+                    ),
+                )
+                .orderBy(asc(liftingProgram.name)),
+        ),
     );
 }

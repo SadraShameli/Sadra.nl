@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 import Navbar from '~/app/[locale]/(app)/_components/Navbar';
 import { NavMenuEntry } from '~/app/[locale]/(app)/_components/navigation/NavMenuEntry';
@@ -17,10 +18,16 @@ import { routes } from '~/lib/site/routes';
 
 import { navigationLabel } from './navigationLabel';
 
-const navigation = vi.hoisted(() => ({ pathname: '/' }));
+const navigation = vi.hoisted(
+    (): { pathname: string; segment: null | string } => ({
+        pathname: '/',
+        segment: null,
+    }),
+);
 
 vi.mock('next/navigation', () => ({
     usePathname: () => navigation.pathname,
+    useSelectedLayoutSegment: () => navigation.segment,
 }));
 
 const SENSOR_HUB_HREF = '/#project-sensor-hub';
@@ -172,6 +179,7 @@ describe('Navbar', () => {
 
     async function render(pathname: string): Promise<void> {
         navigation.pathname = pathname;
+        window.history.replaceState(null, '', pathname);
         await act(async () => {
             root.render(
                 <Navbar
@@ -207,6 +215,7 @@ describe('Navbar', () => {
             root.unmount();
         });
         document.body.replaceChildren();
+        window.history.replaceState(null, '', routes.home);
         vi.restoreAllMocks();
         vi.unstubAllGlobals();
     });
@@ -222,6 +231,7 @@ describe('Navbar', () => {
             desktopTrigger('Sensor Hub').click();
             await nextFrame();
         });
+        await lazyPartsLoaded();
         expect(
             document.querySelector(`a[href="${CSS.escape(SENSOR_HUB_HREF)}"]`),
         ).not.toBeNull();
@@ -233,6 +243,7 @@ describe('Navbar', () => {
             desktopTrigger(label).click();
             await nextFrame();
         });
+        await lazyPartsLoaded();
         return entriesIn(document.body);
     }
 
@@ -365,6 +376,22 @@ describe('Navbar', () => {
         );
     });
 
+    it.each([
+        ['stays open under the click of a mouse', 'mouse', 'true'],
+        ['closes on a second tap', 'touch', 'false'],
+    ])('%s', async (_name, pointerType, isExpanded) => {
+        await openMenu('Tools');
+        const trigger = desktopTrigger('Tools');
+        expect(trigger.getAttribute('aria-expanded')).toBe('true');
+        await act(async () => {
+            trigger.dispatchEvent(
+                new PointerEvent('click', { bubbles: true, pointerType }),
+            );
+            await nextFrame();
+        });
+        expect(trigger.getAttribute('aria-expanded')).toBe(isExpanded);
+    });
+
     it('closes the menu when the focus moves on to the home button', async () => {
         await openMenu('Tools');
         act(() => {
@@ -450,16 +477,114 @@ describe('Navbar', () => {
         );
     });
 
-    it('shows the phone Tools menu as a two-up grid of tiles', async () => {
-        await render(routes.home);
+    it.each([
+        ['marks the menu of a page', 'legal', 'location'],
+        ['marks no menu when the page does not exist', 'missing', null],
+    ])('%s', async (_name, segment, expected) => {
+        navigation.segment = segment;
+        await render(routes.legal.terms);
+        expect(desktopTrigger('About').getAttribute('aria-current')).toBe(
+            expected,
+        );
+        navigation.segment = null;
+    });
+
+    async function openPhoneMenu(
+        pathname: string = routes.home,
+    ): Promise<void> {
+        await render(pathname);
         const toggle = document.querySelector<HTMLButtonElement>(
             'button[aria-label="Open menu"]',
         );
         if (toggle === null) throw new Error('no phone menu toggle');
         await act(async () => {
+            toggle.focus();
             toggle.click();
             await nextFrame();
         });
+        await lazyPartsLoaded();
+    }
+
+    it('names the phone menu and moves the focus into it', async () => {
+        await openPhoneMenu();
+        expect(phoneMenu().getAttribute('aria-label')).toBe('Main');
+        expect(document.activeElement).toBe(phoneTrigger('Portfolio'));
+    });
+
+    const isPhoneMenuOpen = () =>
+        document.querySelector('[data-slot="popover-content"]') !== null;
+
+    it('closes the phone menu on another page and leaves it closed on the way back', async () => {
+        await openPhoneMenu();
+        expect(isPhoneMenuOpen()).toBe(true);
+        await render(routes.contact);
+        expect(isPhoneMenuOpen()).toBe(false);
+        expect(document.querySelector('[inert]')).toBeNull();
+        await openPhoneMenu();
+        expect(isPhoneMenuOpen()).toBe(true);
+        await render(routes.contact);
+        await render(routes.home);
+        expect(isPhoneMenuOpen()).toBe(false);
+    });
+
+    it('closes the main menu on another page', async () => {
+        await openMenu('Tools');
+        expect(entriesIn(document.body).length).toBeGreaterThan(0);
+        await render(routes.contact);
+        expect(desktopTrigger('Tools').getAttribute('aria-expanded')).toBe(
+            'false',
+        );
+        await render(routes.home);
+        expect(desktopTrigger('Tools').getAttribute('aria-expanded')).toBe(
+            'false',
+        );
+    });
+
+    it('opens the phone menu on a page that does not exist', async () => {
+        navigation.segment = 'missing';
+        await render('/nowhere');
+        expect(isPhoneMenuOpen()).toBe(false);
+        await openPhoneMenu('/nowhere');
+        expect(isPhoneMenuOpen()).toBe(true);
+        navigation.segment = null;
+    });
+
+    it('leads the keyboard from the phone menu to its close button and quiets the page', async () => {
+        await openPhoneMenu();
+        const toggle = document.querySelector<HTMLButtonElement>(
+            'button[aria-label="Close menu"]',
+        );
+        if (toggle === null) throw new Error('no close button');
+        expect(toggle.closest('[inert]')).toBeNull();
+        expect(phoneMenu().closest('[inert]')).toBeNull();
+        expect(homeLink().closest('[inert]')).not.toBeNull();
+        for (const [label, shiftKey] of [
+            ['About', false],
+            ['Portfolio', true],
+        ] as const) {
+            act(() => {
+                phoneTrigger(label).focus();
+                phoneTrigger(label).dispatchEvent(
+                    new KeyboardEvent('keydown', {
+                        bubbles: true,
+                        cancelable: true,
+                        key: 'Tab',
+                        shiftKey,
+                    }),
+                );
+            });
+            expect(document.activeElement).toBe(toggle);
+        }
+        await act(async () => {
+            toggle.click();
+            await nextFrame();
+        });
+        expect(document.querySelector('[inert]')).toBeNull();
+        expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('shows the phone Tools menu as a two-up grid of tiles', async () => {
+        await openPhoneMenu();
         expect(
             [
                 ...phoneMenu().querySelectorAll(

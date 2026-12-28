@@ -9,15 +9,15 @@ import {
     type TradingInputs,
 } from '~/cli/commands/prop/shared';
 import {
-    dollars,
     type Dollars,
+    dollars,
     fraction,
     type Fraction0to1,
     type Plan,
 } from '~/lib/prop-calculator';
-import {
-    type BankrollPolicy,
-    type BankrollTimelineInputs,
+import type {
+    BankrollPolicy,
+    BankrollTimelineInputs,
 } from '~/lib/prop-calculator/portfolioTimeline';
 import { ReplayTally } from '~/lib/prop-calculator/replay';
 
@@ -30,11 +30,11 @@ export interface BankrollBatchInputs {
 }
 
 export interface BankrollCompareArguments {
-    capacity?: string;
+    capacity?: string | undefined;
     'horizon-days': string;
-    multiples?: string;
-    risks?: string;
-    'round-budget'?: string;
+    multiples?: string | undefined;
+    risks?: string | undefined;
+    'round-budget'?: string | undefined;
     start: string;
 }
 
@@ -57,9 +57,9 @@ export interface BankrollCurveInputs {
 
 export interface BankrollLeversArguments {
     bankroll: string;
-    'request-sizes'?: string;
-    risks?: string;
-    'trades-per-day'?: string;
+    'request-sizes'?: string | undefined;
+    risks?: string | undefined;
+    'trades-per-day'?: string | undefined;
 }
 
 export interface BankrollLeversInputs {
@@ -70,12 +70,12 @@ export interface BankrollLeversInputs {
 }
 
 export interface BankrollProjectArguments {
-    capacity?: string;
+    capacity?: string | undefined;
     'horizon-days': string;
-    'monthly-budget'?: string;
+    'monthly-budget'?: string | undefined;
     'payout-lag-days': string;
     reinvest: string;
-    'round-budget'?: string;
+    'round-budget'?: string | undefined;
     start: string;
     trials: string;
 }
@@ -93,9 +93,9 @@ export interface BankrollProjectInputs {
 
 export interface BankrollRiskArguments {
     budget: string;
-    'loss-threshold'?: string;
-    'pass-rate'?: string;
-    'payout-rate'?: string;
+    'loss-threshold'?: string | undefined;
+    'pass-rate'?: string | undefined;
+    'payout-rate'?: string | undefined;
 }
 
 export interface BankrollRiskInputs {

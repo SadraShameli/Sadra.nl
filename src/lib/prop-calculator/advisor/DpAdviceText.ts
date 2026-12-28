@@ -3,7 +3,7 @@ import {
     type FundedDpModelGap,
     FundedDpModelGapKind,
 } from '~/lib/prop-calculator/core';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import {
     DpAdviceGap,

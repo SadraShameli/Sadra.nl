@@ -1,5 +1,4 @@
 import type { ReactElement } from 'react';
-
 import { Heading, Hr, Text } from 'react-email';
 import { z } from 'zod';
 
@@ -7,6 +6,7 @@ import { EmailKind } from '~/lib/email/EmailKind';
 import { EmailMessage } from '~/lib/email/message';
 import { OWNER_TEXT } from '~/lib/email/ownerText';
 import { BaseEmail } from '~/lib/email/templates/base';
+import { Written } from '~/server/email/written';
 
 const replyAddressSchema = z.email().max(256);
 
@@ -15,10 +15,10 @@ interface ContactFormTemplateProperties {
     ip: string;
     message: string;
     name: string;
+    title: string;
 }
 
 export class ContactFormEmail extends EmailMessage {
-    readonly kind = EmailKind.ContactForm;
     override readonly replyTo: string;
     readonly subject: string;
     readonly to: string;
@@ -29,6 +29,7 @@ export class ContactFormEmail extends EmailMessage {
         senderEmail: string,
         private readonly ip: string,
         private readonly message: string,
+        readonly kind: EmailKind = EmailKind.ContactForm,
     ) {
         super();
         this.replyTo = replyAddressSchema.parse(senderEmail);
@@ -36,13 +37,14 @@ export class ContactFormEmail extends EmailMessage {
         this.to = to;
     }
 
-    protected content(): ReactElement {
+    content(): ReactElement {
         return (
             <ContactFormTemplate
                 email={this.replyTo}
                 ip={this.ip}
                 message={this.message}
                 name={this.name}
+                title={this.subject}
             />
         );
     }
@@ -53,9 +55,14 @@ function ContactFormTemplate({
     ip,
     message,
     name,
+    title,
 }: ContactFormTemplateProperties) {
     return (
-        <BaseEmail preview={`Contact from ${name}`} text={OWNER_TEXT}>
+        <BaseEmail
+            preview={`Contact from ${name}`}
+            text={OWNER_TEXT}
+            title={title}
+        >
             <Heading className="m-0 mb-4 font-serif text-3xl font-normal text-ink">
                 New message
             </Heading>
@@ -63,7 +70,7 @@ function ContactFormTemplate({
                 From
             </Text>
             <Text className="m-0 text-sm/snug text-ink-soft">
-                {name} &lt;{email}&gt;
+                <span dir="auto">{name}</span> &lt;{email}&gt;
             </Text>
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 IP
@@ -73,9 +80,10 @@ function ContactFormTemplate({
             <Text className="mt-0 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 Message
             </Text>
-            <Text className="m-0 text-sm/6 whitespace-pre-wrap text-ink-soft">
-                {message}
-            </Text>
+            <Written
+                className="m-0 text-sm/6 whitespace-pre-wrap text-ink-soft"
+                text={message}
+            />
         </BaseEmail>
     );
 }

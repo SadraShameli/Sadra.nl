@@ -89,10 +89,6 @@ export {
     CopyGroupSizingRejectionKind,
     type CopyGroupSizingResult,
     CopyGroupSizingResultKind,
-    type DocumentedSizingOf,
-    documentedSizingOf,
-    type DocumentedSizingOfOptions,
-    personalCapsFromAccount,
 } from './CopyGroupSizing';
 export { createDocumentedRule } from './createDocumentedRule';
 export {
@@ -151,6 +147,12 @@ export {
     SizingProvenance,
     type SizingTerms,
 } from './DocumentedSizing';
+export {
+    type DocumentedSizingOf,
+    documentedSizingOf,
+    type DocumentedSizingOfOptions,
+    personalCapsFromAccount,
+} from './DocumentedSizingOf';
 export {
     DP_ADVICE_SOLVER_VERSION,
     DpAdviceGap,
@@ -221,10 +223,6 @@ export {
     type FundedFromStateEngineOptimumResult,
     type FundedSweepEngineOptimumResult,
     type LadderEngineOptimumResult,
-    LadderEngineOptimumResultKind,
-    type LadderGridRefusal,
-    LadderRefusalKind,
-    ladderRefusalText,
     type LadderRefusedEngineOptimumResult,
     type LadderScoredEngineOptimumResult,
     type NextPayoutProjectionEngineOptimumResult,
@@ -252,24 +250,31 @@ export {
     fundedConsistencyNote,
     fundedConsistencyStatusAt,
 } from './FundedConsistencyCeiling';
+export { fundedCycleSeedFromTracker } from './FundedCycleSeedFromTracker';
 export { FundedFixedRiskRule } from './FundedFixedRiskRule';
+export { FundedFromStateOptimumResultKind } from './FundedFromStateOptimumResultKind';
 export {
-    fundedCycleSeedFromTracker,
     type FundedFromStateNoCandidatesResult,
     type FundedFromStateOptimum,
     type FundedFromStateOptimumFoundResult,
-    FundedFromStateOptimumResultKind,
     type FundedFromStatePlacedRow,
     type FundedFromStateRow,
     type FundedFromStateSweepResult,
     runFundedFromStateSweep,
 } from './FundedFromStateSweep';
+export { fundedRetainedCushionResolution } from './FundedRetainedCushion';
 export {
     FUNDED_SWEEP_DEFAULT_SEED,
     FUNDED_SWEEP_DEFAULT_SIMS,
     FundedSizingAdvisor,
     type FundedSizingAdvisorInput,
 } from './FundedSizingAdvisor';
+export { LadderEngineOptimumResultKind } from './LadderEngineOptimumResultKind';
+export {
+    type LadderGridRefusal,
+    LadderRefusalKind,
+    ladderRefusalText,
+} from './LadderRefusal';
 export {
     LEDGER_CITED_RUN,
     LEDGER_CONTENT_HASH,
@@ -374,7 +379,6 @@ export {
     fundedLiveTriggerFieldsOf,
     type FundedPayoutRuleContext,
     fundedPayoutRuleContextOf,
-    fundedRetainedCushionResolution,
     grossStateOf,
     highestPayoutNow,
     type LivePayoutRuleContext,
@@ -394,12 +398,12 @@ export {
     PayoutSizeSweepObjective,
     type PayoutSizeSweepOptimum,
     type PayoutSizeSweepResult,
-    PayoutSizeSweepResultKind,
     type PayoutSizeSweepRow,
     type PersonalPayoutOverrideResult,
     type PersonalPayoutOverrideWarning,
     runPayoutSizeSweep,
 } from './PayoutSizeSweep';
+export { PayoutSizeSweepResultKind } from './PayoutSizeSweepResultKind';
 export {
     NO_PERSONAL_CAPS,
     type PersonalCaps,

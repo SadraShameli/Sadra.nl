@@ -5,9 +5,6 @@ import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { z } from 'zod';
 
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
-import type { Outcome } from '~/lib/trading/types';
-
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { MissingValue } from '~/components/MissingValue';
 import { PendingPage, useIsPagePending } from '~/components/PendingPage';
@@ -37,6 +34,8 @@ import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 import { filterAssessments } from '~/lib/trading/analytics';
 import { planDateTime } from '~/lib/trading/planTime';
+import type { StoredAssessment } from '~/lib/trading/storedAssessment';
+import type { Outcome } from '~/lib/trading/types';
 
 import {
     assessmentLabel,
@@ -333,8 +332,10 @@ function JournalScreen({
                                     : undefined
                             }
                         >
-                            {row.original.windowLabel ??
-                                t('journal.outsideWindow')}
+                            <bdi>
+                                {row.original.windowLabel ??
+                                    t('journal.outsideWindow')}
+                            </bdi>
                         </span>
                     ) : (
                         <UnreadableDetail />
@@ -370,11 +371,11 @@ function JournalScreen({
                         <Tooltip>
                             <TooltipTrigger asChild>
                                 <span className="line-clamp-1 text-muted-foreground table-cards:line-clamp-none">
-                                    {row.original.notesSnippet}
+                                    <bdi>{row.original.notesSnippet}</bdi>
                                 </span>
                             </TooltipTrigger>
                             <TooltipContent className="max-w-96 whitespace-normal">
-                                {row.original.notesSnippet}
+                                <bdi>{row.original.notesSnippet}</bdi>
                             </TooltipContent>
                         </Tooltip>
                     ) : row.original.hasReadableNotes ? (

@@ -259,6 +259,7 @@ function StageDollars({
                 columns={[
                     {
                         accessorFn: (row) => row.firm,
+                        cell: ({ row }) => <bdi>{row.original.firm}</bdi>,
                         header: t('columns.firm'),
                         id: FunnelByFirmColumn.Firm,
                         meta: { isRowHeader: true },

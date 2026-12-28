@@ -1,4 +1,4 @@
-import { type SimOutputs } from '~/lib/prop-calculator';
+import type { SimOutputs } from '~/lib/prop-calculator';
 
 export enum RuinFixtureKey {
     Middling = 'middling',

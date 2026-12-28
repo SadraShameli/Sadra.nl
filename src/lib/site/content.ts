@@ -1,21 +1,5 @@
-import type { StaticImageData } from 'next/image';
-
-import CoastalSunsetImage from '~/assets/images/gallery/coastal-sunset.jpg';
-import EveningLoungeImage from '~/assets/images/gallery/evening-lounge.jpg';
-import PorscheImage from '~/assets/images/gallery/porsche.jpg';
-import RooftopTerraceImage from '~/assets/images/gallery/rooftop-terrace.jpg';
-import SetupImage from '~/assets/images/gallery/setup.jpg';
-import SpainChurchImage from '~/assets/images/gallery/spain-church.jpg';
-import SpainPoolImage from '~/assets/images/gallery/spain-pool.jpg';
-import SunnyBenchImage from '~/assets/images/gallery/sunny-bench.jpg';
-import IranBookPreviewImage from '~/assets/images/portfolio/iran-book.webp';
-import MinoMarktPreviewImage from '~/assets/images/portfolio/mino-markt.webp';
-import ShiftPilotPreviewImage from '~/assets/images/portfolio/shift-pilot.webp';
-import TradingBotPreviewImage from '~/assets/images/portfolio/trading-bot.webp';
-import ProjectAIImage from '~/assets/images/projectai.jpg';
-import SensorHubImage from '~/assets/images/units.jpg';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
-import { type MessageKey } from '~/lib/i18n/Translator';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+import type { MessageKey } from '~/lib/i18n/Translator';
 
 import { FeaturedProjectId } from './featuredProject';
 import { HomeSectionId } from './homeSections';
@@ -24,23 +8,6 @@ import { routes } from './routes';
 export enum HeroMode {
     Engineer = 'engineer',
     Trader = 'trader',
-}
-
-export enum PhotoId {
-    Church = 'church',
-    Coast = 'coast',
-    Desk = 'desk',
-    Evening = 'evening',
-    Garage = 'garage',
-    Outdoors = 'outdoors',
-    Pool = 'pool',
-    Rooftop = 'rooftop',
-}
-
-export enum SensorMetric {
-    Humidity = 'humidity',
-    Loudness = 'loudness',
-    Temperature = 'temperature',
 }
 
 export enum ToolTicker {
@@ -57,29 +24,17 @@ export interface EmphasisHeading {
 
 export type ExternalUrl = `https://${string}`;
 
-export interface FeaturedPortfolioProject {
+export interface PortfolioProject {
     readonly id: FeaturedProjectId;
-    readonly image: StaticImageData;
     readonly lineKey: MessageKey<'navigation'>;
     readonly section?: HomeSectionId;
     readonly titleKey: MessageKey<'navigation'>;
     readonly url?: ExternalUrl;
 }
 
-export interface GalleryPhoto {
-    readonly id: PhotoId;
-    readonly image: StaticImageData;
-    readonly placeKey?: 'places.spain';
-}
-
 export interface LoopingVideo {
     readonly poster: string;
     readonly src: string;
-}
-
-export interface SensorMetricUnit {
-    readonly metric: SensorMetric;
-    readonly unit: string;
 }
 
 export interface SiteTool {
@@ -93,20 +48,6 @@ export type SocialProfile = {
     platform: string;
     title: string;
     url: ExternalUrl;
-};
-
-type HomepageData = {
-    readonly about: {
-        readonly gallery: readonly GalleryPhoto[];
-        readonly spotifyTrackId: string;
-    };
-    readonly recordings: {
-        readonly decorVideo: LoopingVideo;
-    };
-    readonly sensorHub: {
-        readonly metrics: readonly SensorMetricUnit[];
-        readonly video: LoopingVideo;
-    };
 };
 
 type SiteData = {
@@ -123,7 +64,7 @@ type SiteManifest = {
 };
 
 export const GITHUB_PROFILE_URL = 'https://github.com/SadraShameli';
-const SITE_OWNER_NAME = 'Sadra Shameli';
+export const SITE_OWNER_NAME = 'Sadra Shameli';
 
 export const siteContent: SiteData = {
     email: 'sadra.shameli1@gmail.com',
@@ -202,89 +143,39 @@ export const siteTools: readonly SiteTool[] = [
     },
 ];
 
-export const homepageContent: HomepageData = {
-    about: {
-        gallery: [
-            { id: PhotoId.Outdoors, image: SunnyBenchImage },
-            { id: PhotoId.Rooftop, image: RooftopTerraceImage },
-            { id: PhotoId.Coast, image: CoastalSunsetImage },
-            { id: PhotoId.Evening, image: EveningLoungeImage },
-            {
-                id: PhotoId.Pool,
-                image: SpainPoolImage,
-                placeKey: 'places.spain',
-            },
-            {
-                id: PhotoId.Church,
-                image: SpainChurchImage,
-                placeKey: 'places.spain',
-            },
-            { id: PhotoId.Garage, image: PorscheImage },
-            { id: PhotoId.Desk, image: SetupImage },
-        ],
-        spotifyTrackId: '0BxE4FqsDD1Ot4YuBXwAPp',
-    },
-    recordings: {
-        decorVideo: {
-            poster: '/headphone-poster.webp',
-            src: '/headphone.mp4',
-        },
-    },
-    sensorHub: {
-        metrics: [
-            { metric: SensorMetric.Temperature, unit: '°C' },
-            { metric: SensorMetric.Humidity, unit: '%RH' },
-            { metric: SensorMetric.Loudness, unit: 'dB' },
-        ],
-        video: {
-            poster: '/sensorUnit-poster.webp',
-            src: '/sensorUnit.mp4',
-        },
-    },
-};
-
-export const featuredPortfolioProjects: readonly [
-    FeaturedPortfolioProject,
-    ...FeaturedPortfolioProject[],
-] = [
+export const portfolioProjects: readonly PortfolioProject[] = [
     {
         id: FeaturedProjectId.TradingBot,
-        image: TradingBotPreviewImage,
         lineKey: 'projectLines.tradingBot',
         titleKey: 'projects.tradingBot',
         url: 'https://tradingbot.sadra.nl',
     },
     {
         id: FeaturedProjectId.ShiftPilot,
-        image: ShiftPilotPreviewImage,
         lineKey: 'projectLines.shiftPilot',
         titleKey: 'projects.shiftPilot',
         url: 'https://shiftpilot.sadra.nl',
     },
     {
         id: FeaturedProjectId.IranBook,
-        image: IranBookPreviewImage,
         lineKey: 'projectLines.iranBook',
         titleKey: 'projects.iranBook',
         url: 'https://book.sadra.nl',
     },
     {
         id: FeaturedProjectId.MinoMarkt,
-        image: MinoMarktPreviewImage,
         lineKey: 'projectLines.minoMarkt',
         titleKey: 'projects.minoMarkt',
         url: 'https://minomarkt.nl',
     },
     {
         id: FeaturedProjectId.SensorHub,
-        image: SensorHubImage,
         lineKey: 'projectLines.sensorHub',
         section: HomeSectionId.SensorHub,
         titleKey: 'projects.sensorHub',
     },
     {
         id: FeaturedProjectId.ProjectAI,
-        image: ProjectAIImage,
         lineKey: 'projectLines.projectAi',
         titleKey: 'projects.projectAi',
     },

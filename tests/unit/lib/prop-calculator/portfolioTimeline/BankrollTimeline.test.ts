@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT, inEnglish } from '~tests/stubs/engineText';
 
 import {
     activationFee,
@@ -26,9 +27,6 @@ import {
     simulateBankrollTimeline,
     WaitingLimitKind,
 } from '~/lib/prop-calculator/portfolioTimeline';
-
-import { inEnglish } from '../../../../stubs/engineText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 const ATTEMPT_COST = 150;
 const PAYOUT = 300;

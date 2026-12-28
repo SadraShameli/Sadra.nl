@@ -8,7 +8,8 @@ const SCROLL_TIMELINE = 'animation-timeline: scroll()';
 
 export function useScrollTurn(part: RefObject<null | SVGElement>): void {
     useEffect(() => {
-        if (CSS.supports(SCROLL_TIMELINE) || isReducedMotionPreferred()) return;
+        if (CSS.supports(SCROLL_TIMELINE) || isReducedMotionPreferred())
+            return undefined;
         const turn = () => {
             part.current?.style.setProperty(
                 '--object-scroll',

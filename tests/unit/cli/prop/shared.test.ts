@@ -1,14 +1,14 @@
-import type { ArgsDef } from 'citty';
-
-import { parseArgs } from 'citty';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
+import type { ArgsDef } from 'citty';
+import { parseArgs, runCommand } from 'citty';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
-import ladderCommand, {
-    ladderArguments,
-} from '~/cli/commands/prop/ladder/command';
+import { startSpinner } from '~/cli/base/spinner';
+import ladderCommand from '~/cli/commands/prop/ladder/command';
 import optimizeDp, {
     dpArguments,
 } from '~/cli/commands/prop/optimize/dp/command';
@@ -65,7 +65,6 @@ import {
     TradingInputs,
     unrestatedLines,
 } from '~/cli/commands/prop/shared';
-import { ui } from '~/cli/ui';
 import { NOT_APPLICABLE } from '~/lib/format';
 import {
     AlphaFuturesVariant,
@@ -112,8 +111,9 @@ import {
     liveTransferNoteText,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { restoreExitCode } from './exitCode';
+import { resetExitCode } from './exitCode';
+
+vi.mock('~/cli/base/spinner', { spy: true });
 
 const PLAN_NOTE = { kind: LiveTransferNoteKind.UnfollowedSettings } as const;
 const PLAN_NOTE_TEXT = liveTransferNoteText(ENGINE_TEXT, PLAN_NOTE);
@@ -1187,12 +1187,12 @@ async function capturedStdout(run: () => Promise<unknown>): Promise<string> {
             }),
         vi.spyOn(process.stderr, 'write').mockImplementation(() => true),
     ];
-    const exitCode = process.exitCode;
+    resetExitCode();
     try {
         await run();
     } finally {
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(exitCode);
+        resetExitCode();
     }
     return written.join('');
 }
@@ -1220,11 +1220,7 @@ describe('the plausibility note on prop ladder and optimize dp (PT-54 step 4, on
             '1',
         ];
         const stdout = await capturedStdout(async () => {
-            await ladderCommand.run?.({
-                args: parseArgs<typeof ladderArguments>(argv, ladderArguments),
-                cmd: ladderCommand,
-                rawArgs: argv,
-            });
+            await runCommand(ladderCommand, { rawArgs: argv });
         });
         const ladderNote =
             edgePlausibilityNote({
@@ -1254,11 +1250,7 @@ describe('the plausibility note on prop ladder and optimize dp (PT-54 step 4, on
             '1',
         ];
         const stdout = await capturedStdout(async () => {
-            await ladderCommand.run?.({
-                args: parseArgs<typeof ladderArguments>(argv, ladderArguments),
-                cmd: ladderCommand,
-                rawArgs: argv,
-            });
+            await runCommand(ladderCommand, { rawArgs: argv });
         });
         expect(stdout).not.toMatch(
             /\b(?:implausible|no|strong|typical) edge\b/,
@@ -1276,7 +1268,7 @@ describe('the plausibility note on prop ladder and optimize dp (PT-54 step 4, on
             '--rr',
             '1',
         ];
-        vi.spyOn(ui, 'spinner').mockImplementationOnce(() => {
+        vi.mocked(startSpinner).mockImplementationOnce(() => {
             throw new Error('stop after the preamble');
         });
         const stdout = await capturedStdout(async () => {

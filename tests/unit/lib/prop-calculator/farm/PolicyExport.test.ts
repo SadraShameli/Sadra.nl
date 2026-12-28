@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import {
+    moneyPlan,
+    replayOf,
+} from '~tests/unit/lib/prop-calculator/replay/replayFixtures';
 
 import {
     DailyLossLimitKind,
@@ -22,8 +26,6 @@ import {
     fixedWinRateTrades,
     SignalOutcome,
 } from '~/lib/prop-calculator/replay';
-
-import { moneyPlan, replayOf } from '../replay/replayFixtures';
 
 const ROOM_STEP = 10;
 

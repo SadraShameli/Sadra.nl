@@ -10,6 +10,7 @@ import { toast } from 'sonner';
 
 import { FormDialog } from '~/components/FormDialog';
 import { FormSelectField } from '~/components/FormFields';
+import { latePart } from '~/components/latePart';
 import { LoadedContent } from '~/components/LoadedContent';
 import { editRowAction } from '~/components/RowActionsMenu';
 import { ToolPanel } from '~/components/ToolPanel';
@@ -17,7 +18,8 @@ import { Button } from '~/components/ui/button';
 import { Dialog } from '~/components/ui/dialog';
 import { Field, FieldError, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
-import { type Locale } from '~/lib/i18n/Locale';
+import { useOnLeave } from '~/components/useOnLeave';
+import type { Locale } from '~/lib/i18n/Locale';
 import { useText } from '~/lib/i18n/useText';
 import { ResumePdfKind } from '~/lib/resume';
 import { schemaResolver } from '~/lib/schemaResolver';
@@ -38,10 +40,10 @@ import {
 import { useResumeEditorFormat } from './useResumeEditorFormat';
 
 const RichTextEditor = dynamic(
-    async () => {
+    latePart(async () => {
         const editor = await import('~/components/RichTextEditor');
         return editor.RichTextEditor;
-    },
+    }),
     {
         loading: () => (
             <div
@@ -66,6 +68,7 @@ export function CoverLetters({ resumeName }: { resumeName: string }) {
     const queryClient = useQueryClient();
     const lettersQuery = useQuery(api.resume.coverLetters.list.queryOptions());
     const [dialog, setDialog] = useState<LetterDialogState>(null);
+    useOnLeave(() => setDialog(null));
     const locale = useLocale();
     const text = useText('resume');
     const { t } = text;
@@ -79,10 +82,7 @@ export function CoverLetters({ resumeName }: { resumeName: string }) {
     const languageAdditionMutation = useMutation(
         api.resume.coverLetters.addLanguage.mutationOptions({
             ...mutationError,
-            onSuccess: async (letter) => {
-                await refresh();
-                setDialog({ letter });
-            },
+            onSuccess: refresh,
         }),
     );
     const duplicateMutation = useMutation(
@@ -197,7 +197,10 @@ export function CoverLetters({ resumeName }: { resumeName: string }) {
                     }))}
                     locale={locale}
                     onAddLanguage={(id, locale) =>
-                        languageAdditionMutation.mutate({ id, locale })
+                        languageAdditionMutation.mutate(
+                            { id, locale },
+                            { onSuccess: (letter) => setDialog({ letter }) },
+                        )
                     }
                     parameter={ResumePdfParameter.CoverLetter}
                     resumeName={resumeName}

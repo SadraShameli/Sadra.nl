@@ -1,10 +1,9 @@
+import type { Seed } from '~/cli/base/seed-group';
 import { db } from '~/server/db';
 import { location } from '~/server/db/schemas/iot';
-import { DatabaseSeeder } from '~/server/db/types';
 
-export default class SeedLocation extends DatabaseSeeder {
-    readonly name = 'iot:location';
-    override readonly priority = 100;
+export const locationSeed: Seed = {
+    name: 'iot:location',
 
     async run(): Promise<void> {
         await db
@@ -42,5 +41,5 @@ export default class SeedLocation extends DatabaseSeeder {
                 },
             ])
             .onConflictDoNothing({ target: location.location_id });
-    }
-}
+    },
+};

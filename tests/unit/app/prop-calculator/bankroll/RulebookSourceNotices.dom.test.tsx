@@ -1,15 +1,15 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     RulebookSource,
     rulebookSourceNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/rulebookSource';
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
+import { waits } from '~/components/waits';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
-
-import { TOOL_PAGES_TEXT } from '../../../../stubs/toolPagesText';
 
 interface Harness {
     data: typeof DEFAULT_RULEBOOK | undefined;
@@ -31,7 +31,7 @@ vi.mock('next/navigation', () => ({
     useSearchParams: () => new URLSearchParams(),
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({
         data: harness.userId === null ? null : { user: { id: harness.userId } },
         error: harness.sessionError,
@@ -40,7 +40,7 @@ vi.mock('~/lib/auth/client', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {
@@ -198,13 +198,15 @@ describe('the bankroll page says which rulebook it used (PT-63e, F-V24)', () => 
                 return container.textContent;
             }
 
-            it('says the default rulebook is used because the session is still pending, as a status, once', () => {
+            it('says the default rulebook is used because the session is still pending, by the one voice of the page', () => {
                 harness.sessionPending = true;
                 const text = render();
-                expect(occurrences(text, SESSION_PENDING_TEXT ?? '')).toBe(1);
+                expect(text).not.toContain(SESSION_PENDING_TEXT);
                 expect(
-                    container.querySelector('[role="status"]')?.textContent,
-                ).toBe(SESSION_PENDING_TEXT);
+                    waits
+                        .get()
+                        .filter(({ said }) => said === SESSION_PENDING_TEXT),
+                ).toHaveLength(1);
             });
 
             it('says the default rulebook is used because the session request failed, as an alert, once', () => {
@@ -226,13 +228,13 @@ describe('the bankroll page says which rulebook it used (PT-63e, F-V24)', () => 
                 ).toBe(FAILED_TEXT);
             });
 
-            it('says the default rulebook is used until the signed-in query loads, as a status, once', () => {
+            it('says the default rulebook is used until the signed-in query loads, by the one voice of the page', () => {
                 harness.userId = 'user-1';
                 const text = render();
-                expect(occurrences(text, LOADING_TEXT ?? '')).toBe(1);
+                expect(text).not.toContain(LOADING_TEXT);
                 expect(
-                    container.querySelector('[role="status"]')?.textContent,
-                ).toBe(LOADING_TEXT);
+                    waits.get().filter(({ said }) => said === LOADING_TEXT),
+                ).toHaveLength(1);
             });
 
             it('says nothing for a signed-out visitor', () => {

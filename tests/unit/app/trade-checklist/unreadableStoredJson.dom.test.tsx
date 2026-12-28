@@ -1,12 +1,12 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
+import { type FakeRow, readTable } from '~tests/unit/server/fakeDatabase';
 
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 
-import { type FakeRow, readTable } from '../../server/fakeDatabase';
-import { resolveServerTree } from '../resolveServerTree';
 import { assessment } from './assessmentFixture';
 
 const USER_ID = 'trader';
@@ -20,7 +20,7 @@ const fake = vi.hoisted(() => ({
 }));
 
 vi.mock('framer-motion', async () => {
-    const { motionStub } = await import('../motionStub');
+    const { motionStub } = await import('~tests/unit/app/motionStub');
     return motionStub;
 });
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
@@ -38,7 +38,8 @@ vi.mock('~/lib/trading/loadGradeTallies', () => ({
 }));
 vi.mock('~/lib/trading/actions', () => ({}));
 vi.mock('~/server/db', async () => {
-    const { createFakeDatabase } = await import('../../server/fakeDatabase');
+    const { createFakeDatabase } =
+        await import('~tests/unit/server/fakeDatabase');
     const trading = await import('~/server/db/schemas/trading');
     const { database } = createFakeDatabase((query) => {
         const table = readTable(query) ?? '';
@@ -180,7 +181,7 @@ describe('trade checklist pages with one unreadable stored row', () => {
         });
 
         it('is listed in the journal and opens with a notice', async () => {
-            await render(JournalPage());
+            await render(JournalPage({ searchParams: Promise.resolve({}) }));
             const rows = container.querySelectorAll<HTMLElement>(
                 ':scope tbody [data-row-open]',
             );

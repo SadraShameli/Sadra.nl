@@ -4,20 +4,19 @@ import { keepPreviousData, skipToken, useQuery } from '@tanstack/react-query';
 import { AreaChart as ChartIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { lazy, Suspense, useMemo, useRef, useState } from 'react';
-import { type DateRange } from 'react-day-picker';
-
-import type { location } from '~/server/db/schemas/iot';
+import type { DateRange } from 'react-day-picker';
 
 import { ListLimitNote } from '~/components/ListLimitNote';
 import { LoadNotice } from '~/components/LoadedContent';
-import { knownCaption, StatStrip, StatStripSize } from '~/components/StatStrip';
+import { LoadingStatus } from '~/components/LoadingStatus';
+import { StatStrip, StatStripSize } from '~/components/StatStrip';
 import { TabsStrip } from '~/components/TabsStrip';
 import { ChartEmpty } from '~/components/ui/chart/chart-empty';
 import { unitTicks } from '~/components/ui/chart/tick-text';
 import { ClearFiltersButton } from '~/components/ui/clear-filters-button';
 import { FilterDateRange } from '~/components/ui/filter-date-range';
 import { FilterSelect } from '~/components/ui/filter-select';
-import { Skeleton, SkeletonText } from '~/components/ui/skeleton';
+import { SkeletonText } from '~/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
 import { ToolbarSelect } from '~/components/ui/toolbar-select';
 import { useIsNearViewport } from '~/components/useIsNearViewport';
@@ -32,15 +31,23 @@ import {
 } from '~/lib/schemas/sensor';
 import { useSensorText } from '~/lib/sensors/useSensorText';
 import { cn } from '~/lib/utilities';
+import type { location } from '~/server/db/schemas/iot';
 import { useTRPC } from '~/trpc/react';
 
 import {
     DEFAULT_GRANULARITY,
-    DEFAULT_PERIOD,
     earliestReadingDay,
-    readingsPeriodText,
     readingsWindowOf,
 } from './helpers';
+import { PendingReadings, ReadingPlot } from './PendingReadings';
+import {
+    CHART_CLASS,
+    FIGURES_CLASS,
+    FILTERS_CLASS,
+    READING_CLASS,
+    SENSORS_CLASS,
+} from './readingLayout';
+import { readingsPeriodText } from './readingsPeriod';
 
 const TimeLineChart = lazy(
     () => import('~/components/ui/chart/time-line-chart'),
@@ -50,15 +57,9 @@ const EARLY_PX = 6000;
 const TABS_CLASS = 'flex h-auto w-max justify-start bg-transparent p-0';
 const TAB_CLASS =
     'min-h-10 px-3.5 md:min-h-9 data-[state=active]:bg-surface-high data-[state=active]:shadow-none';
-const FILTERS_CLASS =
-    'grid grid-cols-2 items-center gap-2.5 border-b border-line-faint p-4 lg:flex max-lg:[&_button]:text-sm!';
 const FULL_ROW_CLASS =
     'max-lg:col-span-2 max-lg:[&_button]:w-full! max-lg:[&_button]:max-w-none!';
-const FIGURES_CLASS =
-    'm-4 mb-0 [--stat-gutter:0.75rem] md:m-6 md:mb-0 md:[--stat-gutter:1rem]';
-const CHART_CLASS = 'm-4 md:m-6';
 const PENDING_LOCATION = 'pending';
-const PENDING_SENSOR_WIDTHS = ['w-20', 'w-16', 'w-24'] as const;
 
 export default function ReadingSection() {
     const text = useText('sensorHub.series');
@@ -161,13 +162,7 @@ export default function ReadingSection() {
     };
 
     return (
-        <div
-            className={cn(
-                'app-reading',
-                'overflow-hidden rounded-xl border border-line bg-surface-sunken',
-            )}
-            ref={section}
-        >
+        <div className={READING_CLASS} ref={section}>
             <Tabs
                 onValueChange={(value) => setChosenSensor(Number(value))}
                 value={String(activeSensor?.id ?? '')}
@@ -285,7 +280,7 @@ export default function ReadingSection() {
                     query={currentReading}
                 />
                 {sensors && (
-                    <div className="border-b border-line-faint px-4 py-3">
+                    <div className={SENSORS_CLASS}>
                         <TabsStrip activeKey={String(activeSensor?.id ?? '')}>
                             <TabsList className={TABS_CLASS}>
                                 {sensors.map((sensor) => (
@@ -302,6 +297,9 @@ export default function ReadingSection() {
                     </div>
                 )}
 
+                <LoadingStatus isWaiting={currentReading.isPlaceholderData}>
+                    {t('loading')}
+                </LoadingStatus>
                 <div
                     className="shimmer"
                     data-loading={currentReading.isRefetching}
@@ -370,6 +368,9 @@ export default function ReadingSection() {
                             {isChartNear ? (
                                 <Suspense fallback={<ReadingPlot />}>
                                     <TimeLineChart
+                                        aria-label={sensorText.nameOf(
+                                            reading.sensor.name,
+                                        )}
                                         className={cn(
                                             'app-reading__chart w-auto',
                                             CHART_CLASS,
@@ -441,61 +442,6 @@ export default function ReadingSection() {
     );
 }
 
-function PendingReadings() {
-    const text = useText('sensorHub.series');
-    const { t } = text;
-    const period = readingsPeriodText(text, DEFAULT_PERIOD);
-    const average = knownCaption(t('averages.hour'));
-    return (
-        <div aria-busy="true" aria-label={t('loading')} role="group">
-            <div className="border-b border-line-faint px-4 py-3">
-                <Tabs value="">
-                    <TabsList
-                        className={cn(TABS_CLASS, 'max-w-full overflow-hidden')}
-                    >
-                        {PENDING_SENSOR_WIDTHS.map((width) => (
-                            <TabsTrigger
-                                className={TAB_CLASS}
-                                disabled
-                                key={width}
-                                value={width}
-                            >
-                                <SkeletonText className={width} />
-                            </TabsTrigger>
-                        ))}
-                    </TabsList>
-                </Tabs>
-            </div>
-            <StatStrip
-                className={FIGURES_CLASS}
-                isLoading
-                items={[
-                    {
-                        caption: '',
-                        id: 'latest',
-                        label: t('latest'),
-                        value: null,
-                    },
-                    {
-                        ...average,
-                        id: 'high',
-                        label: t('high', { period }),
-                        value: null,
-                    },
-                    {
-                        ...average,
-                        id: 'low',
-                        label: t('low', { period }),
-                        value: null,
-                    },
-                ]}
-                size={StatStripSize.Large}
-            />
-            <ReadingPlot />
-        </div>
-    );
-}
-
 function ReadingFigure({
     unit,
     value,
@@ -513,8 +459,4 @@ function ReadingFigure({
             </span>
         </span>
     );
-}
-
-function ReadingPlot() {
-    return <Skeleton className={cn('h-64 rounded-md lg:h-80', CHART_CLASS)} />;
 }

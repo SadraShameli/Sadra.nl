@@ -1,4 +1,5 @@
 import { availableParallelism } from 'node:os';
+
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import { dollars } from '~/lib/prop-calculator/core';
@@ -109,7 +110,7 @@ describe('the funded worker count is the fewest workers that keep the slowest wo
 });
 
 describe.skipIf(availableParallelism() < Math.max(...SOLVED_WORKER_CAPS))(
-    'the funded DP gives bit-identical results at every worker count (WP66a R4)',
+    'the funded DP gives bit-identical results at every worker count (WP66a R4, needs a core for every worker)',
     () => {
         let alone: null | ReturnType<typeof computeFundedStateValue> = null;
 

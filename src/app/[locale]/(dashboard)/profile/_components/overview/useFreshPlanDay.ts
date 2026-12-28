@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react';
 
+import { isPageCovered } from '~/lib/auth/pageCover';
 import { useRouter } from '~/lib/i18n/navigation';
 import { dateKey } from '~/lib/trading/analytics';
 
@@ -10,10 +11,10 @@ export function useFreshPlanDay(
     shownDay: string | undefined,
 ): void {
     const router = useRouter();
-    const planDay = now === null ? undefined : dateKey(now);
+    const minute = now?.getTime();
     const isStale =
-        shownDay !== undefined && planDay !== undefined && shownDay !== planDay;
+        now !== null && shownDay !== undefined && shownDay !== dateKey(now);
     useEffect(() => {
-        if (isStale) router.refresh();
-    }, [isStale, planDay, router]);
+        if (isStale && navigator.onLine && !isPageCovered()) router.refresh();
+    }, [isStale, minute, router]);
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useText } from '~/lib/i18n/useText';
-import { type SimOutputs } from '~/lib/prop-calculator';
+import type { SimOutputs } from '~/lib/prop-calculator';
 
 import HistogramChartView from './HistogramChartView';
 

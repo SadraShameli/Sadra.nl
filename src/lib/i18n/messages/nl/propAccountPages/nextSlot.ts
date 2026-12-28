@@ -1,5 +1,5 @@
-import { type nextSlotPageMessages } from '~/lib/i18n/messages/en/propAccountPages/nextSlot';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { nextSlotPageMessages } from '~/lib/i18n/messages/en/propAccountPages/nextSlot';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchNextSlotPageMessages: Translated<
     typeof nextSlotPageMessages

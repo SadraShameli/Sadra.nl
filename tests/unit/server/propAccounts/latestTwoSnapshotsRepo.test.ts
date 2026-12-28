@@ -1,4 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
+import {
+    assertUserScopedWhere,
+    createFakeDatabase,
+    type FakeRow,
+    type IssuedQuery,
+    readTable,
+} from '~tests/unit/server/fakeDatabase';
 
 import { compareText } from '~/lib/prop-accounts/core';
 import {
@@ -8,13 +15,6 @@ import {
 } from '~/lib/prop-accounts/server';
 import { PropQuota, PropRecord } from '~/lib/schemas/propAccountOutputs';
 
-import {
-    assertUserScopedWhere,
-    createFakeDatabase,
-    type FakeRow,
-    type IssuedQuery,
-    readTable,
-} from '../fakeDatabase';
 import { IDS, snapshotRow, TABLES, USER_ID } from './propRouterHarness';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));

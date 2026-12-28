@@ -1,6 +1,6 @@
 'use client';
 
-import { startOfTomorrow } from 'date-fns';
+import { addDays, startOfDay } from 'date-fns';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import { useIsPagePending } from '~/components/PendingPage';
@@ -32,9 +32,12 @@ export function useTodayIsoDate(): string {
     const isPending = useIsPagePending();
     const [nowMs, setNowMs] = useState(() => (isPending ? 0 : Date.now()));
     useEffect(() => {
-        const timer = setTimeout(() => {
-            setNowMs(Date.now());
-        }, startOfTomorrow().getTime() - Date.now());
+        const timer = setTimeout(
+            () => {
+                setNowMs(Date.now());
+            },
+            startOfDay(addDays(nowMs, 1)).getTime() - Date.now(),
+        );
         return () => {
             clearTimeout(timer);
         };

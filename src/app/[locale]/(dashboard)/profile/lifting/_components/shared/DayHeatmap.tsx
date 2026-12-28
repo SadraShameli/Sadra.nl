@@ -6,10 +6,12 @@ import { type ReactNode, useState } from 'react';
 import { HEAT_LEVEL_CLASS } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/heatLevelClass';
 import { WEEKDAY_HINTS } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/weekdayHints';
 import { HeatTip } from '~/components/ui/heat-tip';
+import { SCROLLED_BY_KEYS } from '~/components/ui/scrolledByKeys';
 import { TooltipProvider } from '~/components/ui/tooltip';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import { useIsScrollable } from '~/components/useIsScrollable';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
-import { type WeekStart } from '~/lib/lifting/types';
+import type { WeekStart } from '~/lib/lifting/types';
 import { localIsoDate } from '~/lib/localDate';
 import { cn } from '~/lib/utilities';
 
@@ -155,10 +157,12 @@ function HeatmapFrame({
 }) {
     const { format, t } = useText('lifting');
     const [isAtStart, setIsAtStart] = useState(false);
+    const [isScrollable, watch] = useIsScrollable();
     return (
         <TooltipProvider delayDuration={100}>
             <div className="@container flex flex-col gap-2">
                 <div
+                    aria-label={t('analytics.dailyVolume')}
                     className="flex flex-row-reverse overflow-x-auto"
                     onScroll={({ currentTarget }) =>
                         setIsAtStart(
@@ -166,6 +170,11 @@ function HeatmapFrame({
                                 Math.abs(currentTarget.scrollLeft) >=
                                 currentTarget.scrollWidth - 1,
                         )
+                    }
+                    ref={watch}
+                    role={SCROLLED_BY_KEYS.role}
+                    tabIndex={
+                        isScrollable ? SCROLLED_BY_KEYS.tabIndex : undefined
                     }
                 >
                     <div className="flex min-w-full shrink-0">
@@ -212,7 +221,7 @@ function MonthName({
     children,
     isLast = false,
 }: {
-    readonly children?: string;
+    readonly children?: string | undefined;
     readonly isLast?: boolean;
 }) {
     return (

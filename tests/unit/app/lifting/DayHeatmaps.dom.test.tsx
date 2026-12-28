@@ -1,11 +1,10 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withPageMessages } from '~tests/stubs/withMessages';
 
 import { AnalyticsDashboard } from '~/app/[locale]/(dashboard)/profile/lifting/_components/AnalyticsDashboard';
 import { Locale } from '~/lib/i18n/Locale';
-
-import { withPageMessages } from '../../../stubs/withMessages';
 
 const NOW = new Date('2026-12-24T12:00:00');
 
@@ -30,7 +29,7 @@ const harness = vi.hoisted(() => ({
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const loaded = (data: unknown) => ({
         query: () => ({ data, isError: false, isLoading: false }),
     });

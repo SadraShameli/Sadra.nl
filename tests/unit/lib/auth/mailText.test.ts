@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { htmlOf } from '~tests/stubs/renderedEmail';
 
 import { mailText } from '~/lib/auth/mailText';
 import { MagicLinkEmail } from '~/lib/email/messages/magic-link';
@@ -65,11 +66,11 @@ describe('the language of account mail', () => {
             'https://x.test/',
             '204815',
         );
-        const html = await mail.render();
+        const html = await htmlOf(mail);
 
         expect(mail.subject).toMatch(/^Inloggen bij /u);
         expect(html).toContain('lang="nl"');
-        expect(html).toContain('Deze link verloopt over 5 minuten.');
+        expect(html).toContain('Deze link verloopt 5 minuten na de aanvraag.');
         expect(html).toContain('Dan kun je deze e-mail gerust negeren.');
     });
 });

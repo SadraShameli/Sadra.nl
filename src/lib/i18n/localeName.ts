@@ -1,4 +1,4 @@
-import { type Locale } from './Locale';
+import type { Locale } from './Locale';
 
 export class UnnamedLocaleError extends Error {
     constructor(locale: Locale) {

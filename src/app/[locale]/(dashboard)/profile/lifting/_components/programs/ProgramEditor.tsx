@@ -1,12 +1,11 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Plus, Trash2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
-import { type z } from 'zod';
+import type { z } from 'zod';
 
 import { ExerciseListEditor } from '~/app/[locale]/(dashboard)/profile/lifting/_components/ExerciseListEditor';
 import { SaveBar } from '~/components/dashboard';
@@ -16,6 +15,7 @@ import {
     FormSelectField,
     FormTextField,
 } from '~/components/FormFields';
+import { useEndVisit } from '~/components/FreshVisit';
 import {
     useAskBeforeLosingChanges,
     useBlockNavigationWhile,
@@ -31,6 +31,7 @@ import { Label } from '~/components/ui/label';
 import { Switch } from '~/components/ui/switch';
 import { Tabs, TabsList, TabsTrigger } from '~/components/ui/tabs';
 import { Textarea } from '~/components/ui/textarea';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { programWeekName } from '~/lib/lifting/programs/BuiltInProgramText';
@@ -47,8 +48,9 @@ import {
 } from '~/lib/lifting/programs/ProgramDraft';
 import { blockSummary } from '~/lib/lifting/programs/programLifts';
 import { isLightWeek } from '~/lib/lifting/programs/programWeeks';
-import { type ProgramCategory } from '~/lib/lifting/types';
+import type { ProgramCategory } from '~/lib/lifting/types';
 import { routes } from '~/lib/site/routes';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { DayGrid } from './ProgramSchedule';
@@ -76,6 +78,8 @@ export function ProgramEditor({
     const router = useRouter();
     const [shownWeekId, setShownWeekId] = useState(values.weeks[0]?.id ?? '');
     const [isAskingFirstWeek, setIsAskingFirstWeek] = useState(false);
+    useOnLeave(() => setIsAskingFirstWeek(false));
+    const endVisit = useEndVisit();
     const form = useForm<
         z.input<typeof programDraftSchema>,
         unknown,
@@ -89,11 +93,10 @@ export function ProgramEditor({
     const isSame = useWatch({ control: form.control, name: 'isSameEveryWeek' });
     const save = useSaveProgram(program, () => {
         form.reset(form.getValues());
+        endVisit();
     });
     useBlockNavigationWhile(isDirty);
     const askBeforeLosing = useAskBeforeLosingChanges();
-    const { reset } = form;
-    useEffect(() => () => reset(values), [reset, values]);
 
     const shownWeek = weeks.find(({ id }) => id === shownWeekId) ?? weeks[0];
     const setWeeks = (next: readonly WeekDraft[]) =>
@@ -478,7 +481,7 @@ function useSaveProgram(
         onError: (error: { readonly message: string }) => {
             toast.error(error.message);
         },
-        onSuccess: async ({ slug }: { readonly slug: string }) => {
+        onSuccess: async () => {
             onSaved();
             toast.success(
                 t(
@@ -490,6 +493,11 @@ function useSaveProgram(
             await queryClient.invalidateQueries(
                 api.lifting.program.listMine.pathFilter(),
             );
+            router.refresh();
+        },
+    };
+    const openSaved = {
+        onSuccess: ({ slug }: { readonly slug: string }) => {
             router.push(routes.lifting.program(slug));
             router.refresh();
         },
@@ -503,8 +511,8 @@ function useSaveProgram(
     return {
         isPending: create.isPending || update.isPending,
         run: (input: Parameters<typeof create.mutate>[0]) => {
-            if (program === undefined) create.mutate(input);
-            else update.mutate({ ...input, id: program.id });
+            if (program === undefined) create.mutate(input, openSaved);
+            else update.mutate({ ...input, id: program.id }, openSaved);
         },
     };
 }
@@ -531,8 +539,12 @@ function WeekPicker({
                 <TabsStrip activeKey={shown.id}>
                     <TabsList className="w-max min-w-full justify-start">
                         {weeks.map(({ id, name }, index) => (
-                            <TabsTrigger key={id} value={id}>
-                                {programWeekName(t, name, index + 1)}
+                            <TabsTrigger
+                                aria-controls={undefined}
+                                key={id}
+                                value={id}
+                            >
+                                <bdi>{programWeekName(t, name, index + 1)}</bdi>
                             </TabsTrigger>
                         ))}
                     </TabsList>

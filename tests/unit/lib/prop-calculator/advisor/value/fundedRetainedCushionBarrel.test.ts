@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import * as advisor from '~/lib/prop-calculator/advisor';
-import { fundedRetainedCushionResolution } from '~/lib/prop-calculator/advisor/PayoutRequestRule';
+import { fundedRetainedCushionResolution } from '~/lib/prop-calculator/advisor/FundedRetainedCushion';
 
 const VALUE_CHAIN_SOURCE = readFileSync(
     path.join(
@@ -28,7 +29,7 @@ describe('fundedRetainedCushionResolution on the advisor barrel (PT-67e)', () =>
     it('is imported by the value chain through the barrel, not from the rule file', () => {
         expect(
             VALUE_CHAIN_SOURCE.includes(
-                "from '~/lib/prop-calculator/advisor/PayoutRequestRule'",
+                "from '~/lib/prop-calculator/advisor/FundedRetainedCushion'",
             ),
         ).toBe(false);
         expect(

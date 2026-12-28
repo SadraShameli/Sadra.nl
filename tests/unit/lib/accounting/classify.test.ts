@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import type { RawTransaction } from '~/lib/accounting/core/types';
-
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { LedgerId } from '~/lib/accounting/core/ids';
 import { Rule } from '~/lib/accounting/core/rules/rule';
 import { RuleSet } from '~/lib/accounting/core/rules/rule-set';
+import type { RawTransaction } from '~/lib/accounting/core/types';
 
 const HARDWARE = { id: LedgerId('3'), label: '0003 Trading Hardware' };
 const FUNDED = { id: LedgerId('1'), label: '0001 Funded accounts' };

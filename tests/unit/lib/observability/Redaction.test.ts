@@ -1,10 +1,8 @@
-import type { ErrorEvent } from '@sentry/nextjs';
-
 import { DrizzleQueryError } from 'drizzle-orm/errors';
 import { describe, expect, it } from 'vitest';
 
 import {
-    redacted,
+    logLine,
     redactedFields,
     serializeError,
     withoutSecrets,
@@ -32,25 +30,8 @@ describe('serializeError', () => {
     });
 });
 
-describe('redacted', () => {
-    it('removes bound parameters from a Sentry event before it is sent', () => {
-        const error = failedSessionInsert();
-        const event: ErrorEvent = {
-            breadcrumbs: [{ message: error.message }],
-            exception: {
-                values: [{ type: 'DrizzleQueryError', value: error.message }],
-            },
-            message: error.message,
-            type: undefined,
-        };
-
-        const scrubbed = JSON.stringify(redacted(event));
-
-        expect(scrubbed).not.toContain(SESSION_TOKEN);
-        expect(scrubbed).toContain('insert into');
-    });
-
-    it('removes bound parameters from console arguments and extra data', () => {
+describe('a failed query in the log', () => {
+    it('loses its bound parameters in texts and beside them', () => {
         const { message, stack } = failedSessionInsert();
         const logged = {
             message,
@@ -58,41 +39,48 @@ describe('redacted', () => {
             query: 'insert into "sadranl_session"',
             stack,
         };
-        const event: ErrorEvent = {
-            breadcrumbs: [
-                {
-                    data: { arguments: ['[db]', logged], logger: 'console' },
-                    message: `${stack}\n${stack}`,
-                },
-            ],
-            extra: { details: [message], err: { cause: logged }, retries: 2 },
-            type: undefined,
-        };
 
-        const scrubbed = redacted(event);
+        const written = JSON.stringify(
+            redactedFields({
+                details: [message, `${stack}\n${stack}`],
+                err: { cause: logged },
+                retries: 2,
+            }),
+        );
 
-        expect(JSON.stringify(scrubbed)).not.toContain(SESSION_TOKEN);
-        expect(JSON.stringify(scrubbed)).toContain('insert into');
-        expect(scrubbed.extra?.retries).toBe(2);
-        expect(scrubbed.breadcrumbs?.[0]?.data?.logger).toBe('console');
+        expect(written).not.toContain(SESSION_TOKEN);
+        expect(written).toContain('insert into');
+        expect(written).toContain('"retries":2');
     });
 
-    it('looks inside class instances but leaves SDK internals alone', () => {
+    it('loses them inside class instances too', () => {
         class FailedQuery {
             readonly params = [SESSION_TOKEN];
             readonly query = 'select 1';
         }
-        const scope = new Map([['scope', SESSION_TOKEN]]);
-        const event: ErrorEvent = {
-            extra: { failed: new FailedQuery() },
-            sdkProcessingMetadata: { scope },
-            type: undefined,
-        };
 
-        const scrubbed = redacted(event);
+        expect(redactedFields({ failed: new FailedQuery() })).toEqual({
+            failed: { query: 'select 1' },
+        });
+    });
+});
 
-        expect(scrubbed.extra).toEqual({ failed: { query: 'select 1' } });
-        expect(scrubbed.sdkProcessingMetadata?.scope).toBe(scope);
+describe('logLine', () => {
+    it.each([
+        [
+            'No postgres://site:secret@database/site here',
+            'No postgres://database/site here',
+        ],
+        [
+            'At /api/auth/reset-password/abc123?callbackURL=%2F now',
+            'At /api/auth/reset-password/[Filtered]?* now',
+        ],
+        ['{"otp":"481920"}', '{"otp":"[Filtered]"}'],
+        ['bad link eyJhbGciOiJI.eyJlbWFpbCI6.c2ln-_x', 'bad link [Filtered]'],
+        ['The disk is full', 'The disk is full'],
+    ])('turns %s into %s', (line, expected) => {
+        expect(logLine(line)).toBe(expected);
+        expect(logLine(expected)).toBe(expected);
     });
 });
 
@@ -155,12 +143,12 @@ describe('redactedFields', () => {
         ).toEqual({
             at,
             filter: { params: ['kept'] },
-            list: [{ otp: '[Filtered]' }, '/a?token=[Filtered]'],
+            list: [{ otp: '[Filtered]' }, '/a?*'],
             loop: { id: 1, self: '[Circular]' },
             nested: { Token: '[Filtered]', userId: 'user-1' },
             newPassword: '[Filtered]',
             otp: '[Filtered]',
-            page: 'https://sadra.nl/a?token=[Filtered]',
+            page: 'https://sadra.nl/a?*',
             'set-cookie': '[Filtered]',
         });
     });

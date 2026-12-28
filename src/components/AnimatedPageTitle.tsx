@@ -1,6 +1,6 @@
-import { type Ref } from 'react';
+import type { Ref } from 'react';
 
-import { type EmphasisHeading } from '~/lib/site/content';
+import type { EmphasisHeading } from '~/lib/site/content';
 
 import { HeadingWords } from './HeadingWords';
 
@@ -11,7 +11,7 @@ export function AnimatedPageTitle({
 }: {
     readonly className?: string;
     readonly heading: EmphasisHeading;
-    readonly ref?: Ref<HTMLHeadingElement>;
+    readonly ref?: Ref<HTMLHeadingElement> | undefined;
 }) {
     return (
         <h1

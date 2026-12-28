@@ -1,5 +1,5 @@
-import { type sensorHubMessages } from '~/lib/i18n/messages/en/sensorHub';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { sensorHubMessages } from '~/lib/i18n/messages/en/sensorHub';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchSensorHubMessages: Translated<typeof sensorHubMessages> = {
     devices: {
@@ -101,8 +101,6 @@ export const dutchSensorHubMessages: Translated<typeof sensorHubMessages> = {
         download: 'Opname downloaden',
         emptyTitle: 'Nog geen opnames',
         loading: 'Opnames laden',
-        logIn: 'Inloggen',
-        loginNeeded: 'Log in om de opnames te beluisteren.',
         next: 'Volgende',
         noMatches: 'Geen opnames gevonden',
         nowPlaying: 'Speelt nu',
@@ -128,7 +126,7 @@ export const dutchSensorHubMessages: Translated<typeof sensorHubMessages> = {
         deletedMany:
             '{count, plural, one {# meting} other {# metingen}} verwijderd.',
         deleteMany:
-            '{count, plural, one {# gekozen meting} other {# gekozen metingen}} verwijderen',
+            '{count, plural, one {# verwijderen, gekozen meting} other {# verwijderen, gekozen metingen}}',
         deleteManyDescription: 'Dit kun je niet ongedaan maken.',
         deleteManyTitle:
             '{count, plural, one {# meting} other {# metingen}} verwijderen?',

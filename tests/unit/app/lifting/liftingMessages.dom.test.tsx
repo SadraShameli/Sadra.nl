@@ -5,7 +5,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 
 import { useProgramActions } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/useEnrollment';
 import { useStartWorkout } from '~/app/[locale]/(dashboard)/profile/lifting/_components/useStartWorkout';
-import { type UserProgramStatus } from '~/lib/lifting/types';
+import type { UserProgramStatus } from '~/lib/lifting/types';
 
 const harness = vi.hoisted(() => ({ resumed: false, status: 'active' }));
 
@@ -14,7 +14,7 @@ vi.mock('sonner', () => ({
     toast: { error: vi.fn(), info: vi.fn(), success: vi.fn() },
 }));
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const answering = (answer: () => unknown) => ({
         mutation: (options: {
             readonly onSuccess: (data: unknown, input: unknown) => unknown;

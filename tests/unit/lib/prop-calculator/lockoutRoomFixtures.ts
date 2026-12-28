@@ -24,10 +24,7 @@ import {
     wholeContractRisk,
 } from '~/lib/prop-calculator/core';
 import { findFirm } from '~/lib/prop-calculator/firms';
-import {
-    type SimInputs,
-    type SimOutputs,
-} from '~/lib/prop-calculator/simulator';
+import type { SimInputs, SimOutputs } from '~/lib/prop-calculator/simulator';
 
 import { withSeptemberRules } from './fixtures/septemberRules';
 

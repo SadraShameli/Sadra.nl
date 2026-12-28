@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { englishErrorText } from '~tests/stubs/engineText';
 
 import {
     placeSnapshotPlausibilityIssues,
@@ -25,8 +26,6 @@ import {
     SnapshotIssueSeverity,
     SnapshotPlausibilityIssueKind,
 } from '~/lib/prop-calculator/advisor';
-
-import { englishErrorText } from '../../../../stubs/engineText';
 
 const ACCOUNT_SIZE = 50_000;
 

@@ -1,9 +1,9 @@
 import { ArrowRight } from 'lucide-react';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { UnbrokenFacts } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/UnbrokenFacts';
+import { IntentLink } from '~/components/IntentLink';
 import { PanelSubheading } from '~/components/PanelSubheading';
-import { Link } from '~/lib/i18n/navigation';
 import { routes } from '~/lib/site/routes';
 
 export const PROGRAM_LIST_CLASS =
@@ -23,7 +23,7 @@ export function ProgramRow({
     readonly description: null | string;
     readonly facts: readonly string[];
     readonly name: string;
-    readonly note?: readonly string[];
+    readonly note?: readonly string[] | undefined;
     readonly slug: string;
 }) {
     return (
@@ -31,12 +31,12 @@ export function ProgramRow({
             <div className="flex min-w-0 flex-col gap-1">
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <PanelSubheading className="text-base wrap-anywhere">
-                        <Link
+                        <IntentLink
                             className="group-hover:underline after:absolute after:inset-0"
                             href={routes.lifting.program(slug)}
                         >
-                            {name}
-                        </Link>
+                            <bdi>{name}</bdi>
+                        </IntentLink>
                     </PanelSubheading>
                     {badge}
                 </div>
@@ -49,7 +49,10 @@ export function ProgramRow({
                     </p>
                 )}
                 {description !== null && description !== '' && (
-                    <p className="m-0 max-w-3xl text-sm text-pretty text-ink">
+                    <p
+                        className="m-0 max-w-3xl text-sm text-pretty text-ink"
+                        dir="auto"
+                    >
                         {description}
                     </p>
                 )}

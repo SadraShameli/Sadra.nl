@@ -34,15 +34,15 @@ import {
 } from '~/components/ui/table';
 import { useScrollStrip } from '~/components/useScrollStrip';
 import { useText } from '~/lib/i18n/useText';
-import { type FirmId } from '~/lib/prop-calculator';
+import type { FirmId } from '~/lib/prop-calculator';
 import { cn } from '~/lib/utilities';
 
-import {
-    type PlanColumn,
-    type PlanRulesTable,
-    type RuleGroup,
-    type RuleRow,
-    type RuleValue,
+import type {
+    PlanColumn,
+    PlanRulesTable,
+    RuleGroup,
+    RuleRow,
+    RuleValue,
 } from './planRulesTable';
 
 const PLANS_BESIDE_EACH_OTHER = 4;
@@ -195,8 +195,10 @@ function PlanRulesGrid({
             >
                 <Table
                     className="[&_tbody_:is(td,th)]:h-auto [&_tbody_:is(td,th)]:py-3 [&_tbody_:is(td,th)]:align-top"
+                    containerClassName="[--bars-start:12rem]"
                     containerProps={{ ref: scrollerReference }}
                     isFirstColumnFixed
+                    isScrolledByKeys={edges.hasMoreLeft || edges.hasMoreRight}
                 >
                     <TableHeader>
                         <TableRow>

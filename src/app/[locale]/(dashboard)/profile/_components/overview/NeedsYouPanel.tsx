@@ -94,12 +94,14 @@ function AttentionRow({ entry }: { readonly entry: AttentionEntry }) {
             return (
                 <DashboardRow
                     detail={
-                        isSingle
-                            ? entry.accountLabel
-                            : t('accountAndMore', {
-                                  account: entry.accountLabel,
-                                  count: String(entry.count - 1),
-                              })
+                        isSingle ? (
+                            <bdi>{entry.accountLabel}</bdi>
+                        ) : (
+                            t('accountAndMore', {
+                                account: entry.accountLabel,
+                                count: String(entry.count - 1),
+                            })
+                        )
                     }
                     end={t('accounts', { count: entry.count })}
                     href={

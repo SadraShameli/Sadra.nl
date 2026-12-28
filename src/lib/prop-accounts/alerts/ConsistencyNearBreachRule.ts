@@ -4,8 +4,8 @@ import {
     type ReconstructedFundedOrEvalAccount,
 } from '~/lib/prop-calculator/advisor';
 
-import { type AccountAlert } from './AccountAlert';
-import { type AlertContext, type MonitoredAccount } from './AlertContext';
+import type { AccountAlert } from './AccountAlert';
+import type { AlertContext, MonitoredAccount } from './AlertContext';
 import { AlertKind } from './AlertKind';
 import { AccountAlertRule } from './AlertRule';
 import { AlertSeverity } from './AlertSeverity';

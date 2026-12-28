@@ -1,6 +1,8 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import Navbar from '~/app/[locale]/(app)/_components/Navbar';
 import { LoginForm } from '~/app/[locale]/(auth)/login/LoginForm';
@@ -10,15 +12,13 @@ import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
 
-import { withMessages } from '../../stubs/withMessages';
-
 vi.mock('next/navigation', () => ({
     usePathname: () => routes.contact,
     useRouter: () => ({}),
     useSearchParams: () => new URLSearchParams(),
+    useSelectedLayoutSegment: () => null,
 }));
 vi.mock('~/lib/auth/client', () => ({ authClient: {} }));
-vi.mock('@sentry/nextjs', () => ({ captureException: vi.fn() }));
 
 function AuthErrors() {
     const authErrorText = useAuthErrorText();
@@ -88,7 +88,7 @@ describe('the shell in Dutch', () => {
         ).toBe('Inloggen');
     });
 
-    it('explains a failed page and offers a retry', () => {
+    it('explains a failed page and offers a retry', async () => {
         render(
             <SectionError
                 error={new Error('down')}
@@ -96,6 +96,7 @@ describe('the shell in Dutch', () => {
                 section="De prop-calculator"
             />,
         );
+        await lazyPartsLoaded();
 
         expect(container.querySelector('h1')?.textContent).toBe(
             'De prop-calculator kon niet laden.',

@@ -1,7 +1,6 @@
-import type { Answers, TradeAssessmentRow } from '~/lib/trading/types';
-
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 import { scoreAssessment } from '~/lib/trading/scoring';
+import type { Answers, TradeAssessmentRow } from '~/lib/trading/types';
 
 export const ANSWERS: Answers = {
     bias: {

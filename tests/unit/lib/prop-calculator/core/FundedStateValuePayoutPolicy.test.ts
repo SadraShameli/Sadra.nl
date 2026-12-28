@@ -1,4 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 import { ALL_FIRMS } from '~/lib/prop-calculator';
 import {
@@ -19,11 +20,11 @@ import {
     PayoutRequestPolicy,
     type Plan,
 } from '~/lib/prop-calculator/core';
-import {
-    type EvalGridConfig,
-    type FundedGridConfig,
+import type {
+    EvalGridConfig,
+    FundedGridConfig,
 } from '~/lib/prop-calculator/core/AverageRewardSolver';
-import { type EvalStateValueConfig } from '~/lib/prop-calculator/core/EvalStateValue';
+import type { EvalStateValueConfig } from '~/lib/prop-calculator/core/EvalStateValue';
 import {
     computeFundedStateValue,
     type FundedStateValueConfig,
@@ -32,8 +33,6 @@ import {
 import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
 import { TopStep } from '~/lib/prop-calculator/firms/topstep/TopStep';
 import { simulate } from '~/lib/prop-calculator/simulator';
-
-import { withSeptemberRules } from '../fixtures/septemberRules';
 
 const TOY_REQUEST_SIZE = dollars(150);
 const RESET_FEE = 20;

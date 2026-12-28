@@ -18,19 +18,12 @@ import {
 } from 'drizzle-orm';
 import 'server-only';
 
-import type { Booking } from '~/lib/accounting/core/types';
-import type {
-    RunFailure,
-    RunListStatus,
-    RunOutcome,
-    RunSortKey,
-    RunStatus,
-    RunSummary,
-    SortDirection,
-} from '~/lib/accounting/runs/types';
-
-import { ExplainedError } from '~/lib/accounting/core/ExplainedError';
+import {
+    ExplainedError,
+    UnforeseenError,
+} from '~/lib/accounting/core/ExplainedError';
 import { CredentialId, RunId, UserId } from '~/lib/accounting/core/ids';
+import type { Booking } from '~/lib/accounting/core/types';
 import {
     bookingLock,
     LOCKED_RUN_STATUSES,
@@ -43,15 +36,24 @@ import {
     type RunOutcomes,
     uncertainElsewhere,
 } from '~/lib/accounting/runs/outcomes';
-import { type PostedImport } from '~/lib/accounting/runs/postedEarlier';
+import type { PostedImport } from '~/lib/accounting/runs/postedEarlier';
 import {
     interruptedBefore,
     isInterruptedRun,
     oldestUnsettled,
 } from '~/lib/accounting/runs/PostingLease';
 import { readRunSummary } from '~/lib/accounting/runs/readRunSummary';
+import type {
+    RunFailure,
+    RunListStatus,
+    RunOutcome,
+    RunSortKey,
+    RunStatus,
+    RunSummary,
+    SortDirection,
+} from '~/lib/accounting/runs/types';
 import { INTERRUPTED_STATUS } from '~/lib/accounting/runs/types';
-import { type ImportRecord } from '~/lib/accounting/runs/unreadImport';
+import type { ImportRecord } from '~/lib/accounting/runs/unreadImport';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { accountingCredential, accountingRun, db } from '~/server/db';
 
@@ -64,6 +66,17 @@ const POSTING_LOCK_PREFIX = 'accounting-posting:';
 const MONEY_IN = moneyOf(sql`entry.element ->> 'direction' = 'IN'`);
 
 const MONEY_OUT = moneyOf(sql`entry.element ->> 'direction' <> 'IN'`);
+
+const BOOKED_AMOUNTS = sql<
+    BookedAmount[]
+>`(select coalesce(jsonb_agg(jsonb_build_object('amountEur', entry.element -> 'amountEur', 'direction', entry.element -> 'direction') order by entry.position), '[]'::jsonb) from jsonb_array_elements(${accountingRun.bookings}) with ordinality as entry(element, position))`.as(
+    'amounts',
+);
+
+const HAS_UNCERTAIN_BOOKING =
+    sql<boolean>`exists (select 1 from jsonb_each(${accountingRun.outcomes}) as outcome(txn, value) where outcome.value -> 'mayBePosted' = 'true'::jsonb)`.as(
+        'has_uncertain_booking',
+    );
 
 const RUN_SORT_EXPRESSIONS: Record<RunSortKey, SQLWrapper> = {
     accountingCredentialId: sql`(select ${accountingCredential.label} from ${accountingCredential} where ${accountingCredential.id} = ${accountingRun.accountingCredentialId})`,
@@ -92,6 +105,22 @@ export interface AccountingRun {
     userId: UserId;
 }
 
+export interface AccountingRunListing extends Pick<
+    AccountingRun,
+    | 'accountingCredentialId'
+    | 'createdAt'
+    | 'id'
+    | 'startDate'
+    | 'status'
+    | 'summary'
+    | 'updatedAt'
+> {
+    readonly amounts: BookedAmount[];
+    readonly hasUncertainBooking: boolean;
+}
+
+export type BookedAmount = Pick<Booking, 'amountEur' | 'direction'>;
+
 export interface CreateRunInput {
     accountingCredentialId: string | undefined;
     apiCredentialIds: readonly string[];
@@ -102,16 +131,16 @@ export interface CreateRunInput {
 }
 
 export interface RunListFilter {
-    accountingCredentialId?: CredentialId;
-    counterpart?: string;
-    status?: RunListStatus;
+    accountingCredentialId?: CredentialId | undefined;
+    counterpart?: string | undefined;
+    status?: RunListStatus | undefined;
 }
 
 export interface RunListOptions extends RunListFilter {
     limit?: number;
     offset?: number;
-    sortBy?: RunSortKey;
-    sortDir?: SortDirection;
+    sortBy?: RunSortKey | undefined;
+    sortDir?: SortDirection | undefined;
 }
 
 export class AccountingRunRepo {
@@ -129,7 +158,7 @@ export class AccountingRunRepo {
             })
             .returning({ id: accountingRun.id });
         if (!row) {
-            throw new ExplainedError(errorText('accounting.runNotCreated'));
+            throw new UnforeseenError(errorText('accounting.runNotCreated'));
         }
         return RunId(row.id);
     }
@@ -247,10 +276,20 @@ export class AccountingRunRepo {
     async list(
         userId: UserId,
         options: RunListOptions = {},
-    ): Promise<AccountingRun[]> {
+    ): Promise<AccountingRunListing[]> {
         const orderBy = options.sortDir === 'asc' ? asc : desc;
         const rows = await db
-            .select()
+            .select({
+                accountingCredentialId: accountingRun.accountingCredentialId,
+                amounts: BOOKED_AMOUNTS,
+                createdAt: accountingRun.createdAt,
+                hasUncertainBooking: HAS_UNCERTAIN_BOOKING,
+                id: accountingRun.id,
+                startDate: accountingRun.startDate,
+                status: accountingRun.status,
+                summary: accountingRun.summary,
+                updatedAt: accountingRun.updatedAt,
+            })
             .from(accountingRun)
             .where(runListCondition(userId, options))
             .orderBy(
@@ -258,7 +297,15 @@ export class AccountingRunRepo {
             )
             .limit(options.limit ?? 20)
             .offset(options.offset ?? 0);
-        return rows.map(toAccountingRun);
+        return rows.map((row) => ({
+            ...row,
+            accountingCredentialId:
+                row.accountingCredentialId === null
+                    ? null
+                    : CredentialId(row.accountingCredentialId),
+            id: RunId(row.id),
+            summary: readRunSummary(row.summary),
+        }));
     }
 
     async postedBefore({
@@ -336,16 +383,16 @@ export class AccountingRunRepo {
         id: RunId,
         userId: UserId,
         txnId: string,
-        patch: Partial<
-            Pick<
-                Booking,
-                | 'counterpartLedger'
-                | 'counterpartName'
-                | 'direction'
-                | 'isRefund'
-                | 'taxCode'
-            >
-        >,
+        patch: {
+            [
+                Name in
+                    | 'counterpartLedger'
+                    | 'counterpartName'
+                    | 'direction'
+                    | 'isRefund'
+                    | 'taxCode'
+            ]?: Booking[Name] | undefined;
+        },
     ): Promise<void> {
         const isEdited = await db.transaction(async (transaction) => {
             const [stored] = await transaction
@@ -407,7 +454,9 @@ export class AccountingRunRepo {
 function assertNoRefundOut(
     bookings: readonly Booking[] | undefined,
     txnId: string,
-    patch: Partial<Booking>,
+    patch: {
+        [Name in 'direction' | 'isRefund']?: Booking[Name] | undefined;
+    },
 ): void {
     if (patch.direction === undefined && patch.isRefund === undefined) return;
     const booking = bookings?.find((stored) => stored.txnId === txnId);
@@ -459,7 +508,7 @@ function statusCondition(status: RunListStatus | undefined) {
             );
         }
         case undefined: {
-            return;
+            return undefined;
         }
     }
 }

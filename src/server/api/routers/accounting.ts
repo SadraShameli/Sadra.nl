@@ -15,32 +15,37 @@ import {
     RunId,
     UserId,
 } from '~/lib/accounting/core/ids';
+import { isExpectedAnswer } from '~/lib/accounting/core/provider-error';
 import {
     type MatchType,
     rulePatternProblem,
 } from '~/lib/accounting/core/rules/matcher';
 import { Rule } from '~/lib/accounting/core/rules/rule';
 import { RuleSet } from '~/lib/accounting/core/rules/rule-set';
+import { tellFailure } from '~/lib/accounting/core/tellFailure';
+import type { MessageKey } from '~/lib/i18n/Translator';
+import '~/lib/accounting/credentials/server';
 import {
     BOOKING_DIRECTIONS,
     type RawTransaction,
 } from '~/lib/accounting/core/types';
-import '~/lib/accounting/credentials/server';
+import '~/lib/accounting/providers/index';
 import {
     CredentialRegistry,
     CredentialRole,
     MetaFieldType,
 } from '~/lib/accounting/credentials/index';
-import '~/lib/accounting/providers/index';
 import {
     getCredentialTest,
     getFieldOptionsLoader,
 } from '~/lib/accounting/credentials/server';
+import { closeSession } from '~/lib/accounting/providers/closeSession';
 import {
     ProviderRegistry,
     type ProviderSession,
 } from '~/lib/accounting/providers/provider';
 import { loadRuleSet } from '~/lib/accounting/rules/load';
+import { RULE_ORDER } from '~/lib/accounting/rules/order';
 import { bookingLocks } from '~/lib/accounting/runs/edit-policy';
 import { failureOf } from '~/lib/accounting/runs/failureOf';
 import { isUnconfirmedRun } from '~/lib/accounting/runs/outcomes';
@@ -49,8 +54,8 @@ import {
     INTERRUPTED_RUN,
     isInterruptedRun,
 } from '~/lib/accounting/runs/PostingLease';
-import { accountingRunRepo } from '~/lib/accounting/runs/repo';
 import '~/lib/accounting/sources/index';
+import { accountingRunRepo } from '~/lib/accounting/runs/repo';
 import {
     RUN_LIST_STATUSES,
     RUN_SORT_KEYS,
@@ -76,8 +81,6 @@ import { openSecret, sealSecret } from '~/lib/crypto/secrets';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { errorTextIn } from '~/lib/i18n/errorTextIn';
 import { localeFromHeaders } from '~/lib/i18n/requestLocale';
-import { type MessageKey } from '~/lib/i18n/Translator';
-import { captureError, logger } from '~/lib/observability/logger';
 import {
     bankAccountUpsertSchema,
     credentialCreateSchema,
@@ -97,6 +100,7 @@ import {
     accountingRule,
     db,
 } from '~/server/db';
+import { positionById } from '~/server/db/integerById';
 
 enum VisualizationRead {
     History = 'mutation history',
@@ -121,10 +125,12 @@ async function explained<T>(read: () => Promise<T>): Promise<T> {
         return await read();
     } catch (error) {
         if (!(error instanceof ExplainedError)) throw error;
+        const isExpected = isExpectedAnswer(error);
+        if (isExpected) tellFailure(error, 'read');
         throw new TRPCError({
             cause: error,
-            code: 'INTERNAL_SERVER_ERROR',
-            message: error.explanation,
+            code: isExpected ? 'BAD_GATEWAY' : 'INTERNAL_SERVER_ERROR',
+            message: error.detail,
         });
     }
 }
@@ -210,9 +216,9 @@ async function loadFieldOptions(input: {
         });
         return { options };
     } catch (error) {
-        captureError(error, {
-            fields: { fieldKey: input.fieldKey, kind: input.kind },
-            tag: 'accounting.fieldOptions.load',
+        tellFailure(error, 'fieldOptions.load', {
+            fieldKey: input.fieldKey,
+            kind: input.kind,
         });
         throw new TRPCError({
             cause: error,
@@ -315,11 +321,7 @@ async function withAccountingSession<T>(
     try {
         return await run(session);
     } finally {
-        try {
-            await session.close();
-        } catch {
-            logger.warn('Could not close accounting provider session');
-        }
+        await closeSession(session);
     }
 }
 
@@ -337,10 +339,7 @@ async function withVisualizationSession<T>(
         if (isAbortError(error)) {
             throw new TRPCError({ code: 'CLIENT_CLOSED_REQUEST' });
         }
-        logger.warn('Could not read accounting visualization data', {
-            err: error,
-            operation,
-        });
+        tellFailure(error, 'visualization', { operation });
         throw new TRPCError({
             code: 'BAD_GATEWAY',
             message: errorText(UNAVAILABLE_READ[operation]),
@@ -687,9 +686,9 @@ export const accountingRouter = createTRPCRouter({
                         ok: result.ok,
                     };
                 } catch (error) {
-                    captureError(error, {
-                        fields: { credentialId: input.id, kind: cred.kind },
-                        tag: 'accounting.credential.test',
+                    tellFailure(error, 'credential.test', {
+                        credentialId: input.id,
+                        kind: cred.kind,
                     });
                     return {
                         detail: translate(explanationOf(error)),
@@ -910,7 +909,7 @@ export const accountingRouter = createTRPCRouter({
             .mutation(async ({ ctx, input }) => {
                 await loadCredentialOrThrow(input.credentialId, ctx.userId);
                 const existing = await ctx.db
-                    .select({ id: accountingRule.id })
+                    .select({ sortOrder: accountingRule.sortOrder })
                     .from(accountingRule)
                     .where(
                         and(
@@ -918,6 +917,10 @@ export const accountingRouter = createTRPCRouter({
                             eq(accountingRule.userId, ctx.userId),
                         ),
                     );
+                const lastPlace = Math.max(
+                    -1,
+                    ...existing.map(({ sortOrder }) => sortOrder),
+                );
                 const [row] = await ctx.db
                     .insert(accountingRule)
                     .values({
@@ -933,7 +936,7 @@ export const accountingRouter = createTRPCRouter({
                         matchType: input.matchType ?? 'contains',
                         maxAmount: input.maxAmount,
                         minAmount: input.minAmount,
-                        sortOrder: existing.length,
+                        sortOrder: lastPlace + 1,
                         userId: ctx.userId,
                         vatCode: input.taxCode,
                     })
@@ -971,7 +974,7 @@ export const accountingRouter = createTRPCRouter({
                             eq(accountingRule.userId, ctx.userId),
                         ),
                     )
-                    .orderBy(asc(accountingRule.sortOrder));
+                    .orderBy(...RULE_ORDER);
                 return rows.map((r) => ({
                     currency: r.currency,
                     dateFrom: r.dateFrom,
@@ -992,23 +995,22 @@ export const accountingRouter = createTRPCRouter({
         reorder: rootProcedure
             .input(ruleReorderSchema)
             .mutation(async ({ ctx, input }) => {
-                await ctx.db.transaction(async (tx) => {
-                    for (const [index, id] of input.orderedIds.entries()) {
-                        await tx
-                            .update(accountingRule)
-                            .set({ sortOrder: index, updatedAt: new Date() })
-                            .where(
-                                and(
-                                    eq(accountingRule.id, id),
-                                    eq(
-                                        accountingRule.credentialId,
-                                        input.credentialId,
-                                    ),
-                                    eq(accountingRule.userId, ctx.userId),
-                                ),
-                            );
-                    }
-                });
+                await ctx.db
+                    .update(accountingRule)
+                    .set({
+                        sortOrder: positionById(
+                            accountingRule.id,
+                            input.orderedIds,
+                        ),
+                        updatedAt: new Date(),
+                    })
+                    .where(
+                        and(
+                            inArray(accountingRule.id, input.orderedIds),
+                            eq(accountingRule.credentialId, input.credentialId),
+                            eq(accountingRule.userId, ctx.userId),
+                        ),
+                    );
                 return { ok: true };
             }),
         update: rootProcedure
@@ -1136,14 +1138,14 @@ export const accountingRouter = createTRPCRouter({
                 return {
                     items: runs.map((r) => ({
                         accountingCredentialId: r.accountingCredentialId,
-                        bookingsCount: r.bookings.length,
+                        bookingsCount: r.amounts.length,
                         createdAt: r.createdAt,
                         id: r.id,
                         isInterrupted: isInterruptedRun(r),
                         isUnconfirmed: isUnconfirmedRun(r),
                         startDate: r.startDate,
                         status: r.status,
-                        totals: bookingTotals(r.bookings),
+                        totals: bookingTotals(r.amounts),
                         unknownsCount: r.summary?.unknownsCount ?? null,
                     })),
                     totalCount,
@@ -1178,6 +1180,11 @@ export const accountingRouter = createTRPCRouter({
                         input.patch,
                     );
                 } catch (error) {
+                    if (!(error instanceof z.ZodError)) {
+                        tellFailure(error, 'booking.update', {
+                            runId: input.runId,
+                        });
+                    }
                     throw new TRPCError({
                         cause: error,
                         code: 'BAD_REQUEST',

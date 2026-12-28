@@ -22,7 +22,9 @@ line.
   shape. Utilities, hooks, and route files use camelCase (`useCalculator.ts`,
   `rng.ts`, `stats.ts`). Exception: everything in `src/components/ui/` uses
   shadcn's kebab-case names (`button.tsx`, `alert-dialog.tsx`) so the shadcn
-  CLI can detect, diff and update them.
+  CLI can detect, diff and update them, and `src/cli/base/` with its tests is
+  the same letter for letter in every project of the owner: never change it
+  here alone.
 - **shadcn first.** Check `bunx --bun shadcn@latest search` before writing UI;
   add components with the CLI. The current registry imports `cn` from the
   `cn` package and `Slot` from `radix-ui`; rewrite those to
@@ -76,9 +78,13 @@ line.
 - **Nothing runs on commit or pull request.** There are no git hooks and no
   check workflow, so run the checks by hand when a piece of work is finished,
   not before every commit. Don't add hooks or commit-triggered workflows.
-- **Run Vitest from the repo root** (`bunx vitest run tests/unit/...`), never
+- **Run Vitest from the repo root** (`bun run vitest run tests/unit/...`), never
   from inside `tests/`: from a subfolder it skips `vitest.config.ts` (the `~/`
   alias fails) and writes its cache to a nested `node_modules/.vite`.
+- **`bun run` starts every tool with Bun** (`[run] bun = true`); `bunx` ignores
+  that setting, so write `bun run vitest`, never `bunx vitest`.
+- `bun run test` is the unit and DOM tests, `bun run test:integration` the
+  tests in `tests/integration`, `bun run test:e2e` builds the site first.
 - **Verify UI changes in a real browser**: drive the user's running dev
   server (`localhost:3000`) through the Chrome DevTools MCP or the built-in
   browser pane, and check both the Day and Night themes. If no dev server is
@@ -100,11 +106,12 @@ line.
   credential id — see `loadRuleSet`'s `and(eq(credentialId), eq(userId))` in
   `lib/accounting/rules/load.ts`. A query keyed only on credential id can leak
   another user's data.
-- **Deletes and updates always carry a `where` clause** — `bun lint` enforces
-  this (`drizzle/enforce-delete-with-where`, `drizzle/enforce-update-with-where`)
-  for `db`/`ctx.db`. Don't work around it.
+- **Deletes and updates always carry a `where` clause** for `db`/`ctx.db`.
 - **New accounting rules/booking logic are DB-editable seed data**, added to
-  `src/server/db/seeds/accounting/rules.ts` and applied via `bun run db:seed`
+  `src/server/db/seeds/accounting/rules.ts` and applied via
+  `bun run db:seed accounting:rules`, on the live database with `--live`, which
+  only takes seeds that say `isForLive: true`. It only adds what a credential
+  was never given (`seededKeys`), so change an existing rule on the site
   — never a one-off raw SQL/DB script.
 - **Schema changes go through `drizzle-kit`**: `bun run db:generate` then
   `bun run db:migrate` / `db:push`, never a hand-edited migration or a direct

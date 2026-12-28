@@ -10,13 +10,13 @@ import {
     type NextActionView,
     NextPayoutKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountValueColumns';
-import { type AccountRoom } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/accountRoom';
+import type { AccountRoom } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/accountRoom';
 import {
     AccountStrip,
     NowCard,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/NowCard';
 import { AlertActionTarget } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/alertAction';
-import { type OverviewAlert } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import type { OverviewAlert } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import { AlertKind, AlertSeverity } from '~/lib/prop-accounts';
 import { AccountAction } from '~/lib/prop-calculator/advisor';
 import { routes } from '~/lib/site/routes';

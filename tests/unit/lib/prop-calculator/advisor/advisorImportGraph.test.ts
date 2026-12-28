@@ -8,13 +8,13 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
 
+import { afterEach, describe, expect, it } from 'vitest';
 import {
     importSpecifiersOf,
     moduleGraphFrom,
     resolveLocalSpecifier,
-} from '../../../importSpecifiers';
+} from '~tests/unit/importSpecifiers';
 
 const SOURCE_ROOT = path.join(process.cwd(), 'src');
 const ADVISOR_ROOT = path.join(

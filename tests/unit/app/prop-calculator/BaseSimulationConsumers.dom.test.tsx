@@ -1,4 +1,5 @@
 import path from 'node:path';
+
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
@@ -46,12 +47,12 @@ vi.mock(import('~/lib/prop-calculator'), async (importOriginal) => {
     return { ...actual, simulate: vi.fn(actual.simulate) };
 });
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: false }),
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

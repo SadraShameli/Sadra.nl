@@ -1,4 +1,4 @@
-import { type Config } from 'drizzle-kit';
+import type { Config } from 'drizzle-kit';
 
 export default {
     dbCredentials: {
@@ -6,5 +6,5 @@ export default {
     },
     dialect: 'postgresql',
     schema: './src/server/db/schemas/*.ts',
-    tablesFilter: ['sadranl_*'],
+    tablesFilter: ['sadranl_*', 'mail_*'],
 } satisfies Config;

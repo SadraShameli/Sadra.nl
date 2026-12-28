@@ -25,7 +25,7 @@ import { AdviceDisplayKind } from './adviceViewModel';
 import { AssumptionsList } from './AssumptionsList';
 import { type LastFigures, oldestRunOf } from './lastFigures';
 import { DpAdviceSection, OptimaTable } from './OptimaTable';
-import { type ValueFigures } from './outlookFigures';
+import type { ValueFigures } from './outlookFigures';
 import { ReasonsList } from './ReasonsList';
 import { AdviceValuesPhase, OptimaPhase } from './useAccountAdvice';
 import {

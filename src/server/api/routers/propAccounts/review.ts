@@ -16,7 +16,7 @@ import {
     PropAccountRepo,
     PropQuotaGuard,
 } from '~/lib/prop-accounts/server';
-import { type Plan } from '~/lib/prop-calculator';
+import type { Plan } from '~/lib/prop-calculator';
 import { AdviceSource } from '~/lib/prop-calculator/advisor';
 import { PropQuota } from '~/lib/schemas/propAccountOutputs';
 import {

@@ -4,9 +4,11 @@ import { lazy, type ReactNode } from 'react';
 
 import { PendingSentence } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/PendingSentence';
 import { ChartSize } from '~/components/ChartSkeleton';
+import { latePart } from '~/components/latePart';
 import { NearViewport } from '~/components/NearViewport';
+import { ChartsNamed } from '~/components/ui/chart/chart-name';
 import { useText } from '~/lib/i18n/useText';
-import { type SimOutputs } from '~/lib/prop-calculator';
+import type { SimOutputs } from '~/lib/prop-calculator';
 import { ToolSectionId } from '~/lib/site/toolSectionIds';
 
 import { PlotPlaceholder } from './charts/PlotPlaceholder';
@@ -19,23 +21,41 @@ import { ToolSection } from './ToolSection';
 import { ChartType } from './types';
 
 const DaysToPassHistogramView = lazy(
-    () => import('./charts/DaysToPassHistogramView'),
+    latePart(async () => {
+        const part = await import('./charts/DaysToPassHistogramView');
+        return part.default;
+    }),
 );
 const DrawdownCurveChartView = lazy(
-    () => import('./charts/DrawdownCurveChartView'),
+    latePart(async () => {
+        const part = await import('./charts/DrawdownCurveChartView');
+        return part.default;
+    }),
 );
 const EquityCurveChartView = lazy(
-    () => import('./charts/EquityCurveChartView'),
+    latePart(async () => {
+        const part = await import('./charts/EquityCurveChartView');
+        return part.default;
+    }),
 );
 const FinalBalanceHistogramView = lazy(
-    () => import('./charts/FinalBalanceHistogramView'),
+    latePart(async () => {
+        const part = await import('./charts/FinalBalanceHistogramView');
+        return part.default;
+    }),
 );
 const PassRateByDayChartView = lazy(
-    () => import('./charts/PassRateByDayChartView'),
+    latePart(async () => {
+        const part = await import('./charts/PassRateByDayChartView');
+        return part.default;
+    }),
 );
 
 const PayoutCountChartView = lazy(
-    () => import('./charts/PayoutCountChartView'),
+    latePart(async () => {
+        const part = await import('./charts/PayoutCountChartView');
+        return part.default;
+    }),
 );
 
 const NEAR_PX = 300;
@@ -126,9 +146,11 @@ export default function ChartPanel({
                 idleAfterMs={PRINT_READY_AFTER_MS}
                 margin={NEAR_PX}
             >
-                {result === null
-                    ? placeholder
-                    : chartOf(chartType, result, evalDayCap, totalTrials)}
+                <ChartsNamed aria-label={t(`chart.selector.${chartType}`)}>
+                    {result === null
+                        ? placeholder
+                        : chartOf(chartType, result, evalDayCap, totalTrials)}
+                </ChartsNamed>
             </NearViewport>
             <ChartPercentiles
                 accountSize={accountSize}

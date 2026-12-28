@@ -1,6 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
+import { posixPath } from '~tests/unit/posixPath';
 
 import * as core from '~/lib/prop-calculator/core';
 import {
@@ -25,7 +28,7 @@ import {
     RungSizing,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
-import { FtmoFutures } from '~/lib/prop-calculator/firms';
+import { firmNotesOf, FtmoFutures } from '~/lib/prop-calculator/firms';
 import { mulberry32 } from '~/lib/prop-calculator/rng';
 import {
     LossStreak,
@@ -34,9 +37,6 @@ import {
     runDay,
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
-
-import { posixPath } from '../../../posixPath';
-import { scriptedRng } from '../scriptedRng';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../../../../..');
 const SCANNED_ROOTS = ['src', 'tests'];
@@ -338,7 +338,7 @@ describe('a cushion-capped loser lands on the drawdown threshold without float d
 });
 
 function ftmoDllNote(): string {
-    const note = new FtmoFutures().notes.find((text) =>
+    const note = firmNotesOf(FirmId.FtmoFutures).find((text) =>
         text.includes('DailyLossLimitBreachEffect'),
     );
     if (note === undefined) {

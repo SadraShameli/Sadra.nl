@@ -18,11 +18,12 @@ import {
     PopoverContent,
     PopoverTrigger,
 } from '~/components/ui/popover';
+import { useOnLeave } from '~/components/useOnLeave';
 import { cn } from '~/lib/utilities';
 
 export interface SearchComboboxField {
     readonly className?: string;
-    readonly describedBy?: string;
+    readonly describedBy?: string | undefined;
     readonly id?: string;
     readonly isInvalid?: boolean;
     readonly label?: string;
@@ -58,6 +59,7 @@ export function SearchCombobox<TOption extends SearchComboboxOption>({
     readonly value: null | SearchComboboxOption;
 }) {
     const [isOpen, setIsOpen] = useState(false);
+    useOnLeave(() => setIsOpen(false));
     const chosen = options.find((option) => option.id === value?.id);
     return (
         <Popover onOpenChange={setIsOpen} open={isOpen}>
@@ -84,16 +86,20 @@ export function SearchCombobox<TOption extends SearchComboboxOption>({
                     variant={null}
                 >
                     <span className="min-w-0 flex-1 wrap-anywhere">
-                        {value?.label ?? placeholder}
+                        <bdi>{value?.label ?? placeholder}</bdi>
                     </span>
                     <ChevronsUpDown className="size-4 opacity-50" />
                 </Button>
             </PopoverTrigger>
             <PopoverContent
                 align="start"
+                aria-label={label ?? placeholder}
                 className="w-(--radix-popover-trigger-width) min-w-72 p-0"
             >
-                <Command defaultValue={chosen?.label}>
+                <Command
+                    label={searchText}
+                    {...(chosen && { defaultValue: chosen.label })}
+                >
                     <CommandInput placeholder={searchText} />
                     <CommandList>
                         <CommandEmpty>{emptyText}</CommandEmpty>
@@ -114,7 +120,7 @@ export function SearchCombobox<TOption extends SearchComboboxOption>({
                                     value={option.label}
                                 >
                                     <span className="min-w-0 flex-1">
-                                        {option.label}
+                                        <bdi>{option.label}</bdi>
                                     </span>
                                     {option.id === value?.id && (
                                         <Check aria-hidden />

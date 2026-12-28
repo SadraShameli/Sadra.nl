@@ -1,4 +1,4 @@
-import { type RouteSubnavItem } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
+import type { RouteSubnavItem } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import {
     subnavGroup,
     type SubnavPage,
@@ -27,7 +27,6 @@ export function toolNavPage(
         carriesQuery: entry.usesCalculatorInputs,
         href: entry.route,
         labelKey: entry.labelKey,
-        prefetch: false,
         query: withPageStateBlobsOnly(query, pageStateBlobsOf(entry.id)),
     };
 }

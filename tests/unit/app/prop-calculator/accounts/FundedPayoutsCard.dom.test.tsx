@@ -1,7 +1,6 @@
-import type * as Recharts from 'recharts';
-
 import { act, cloneElement, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import type * as Recharts from 'recharts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('recharts', async (importOriginal) => {
@@ -13,11 +12,12 @@ vi.mock('recharts', async (importOriginal) => {
     };
 });
 
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
+
 import { PENDING_FIGURE } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/figureValues';
 import { FundedPayoutsCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/FundedPayoutsCard';
-import { type FundedPayoutsCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import type { FundedPayoutsCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 
-import { infoText } from '../infoPopover';
 import { inlineWarningNotes, warningNotes } from './warningNotes';
 
 type Row = FundedPayoutsCardModel['rows'][number];

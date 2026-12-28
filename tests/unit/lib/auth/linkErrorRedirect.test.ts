@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { EmailCodePath } from '~/lib/auth/emailCodeOptions';
 import { EMAIL_LINK_LIFETIME_SECONDS, EmailLink } from '~/lib/auth/EmailLink';
+import { inOwnWords } from '~/lib/i18n/addressWords';
+import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
 
 import { BASE_URL, buildHarness, sessionCookie } from './emailCodeHarness';
@@ -79,7 +81,7 @@ describe('verification links', () => {
             expectAuthError(
                 await get(`${BASE_URL}/api/auth/verify-email?${query}`),
                 { callbackUrl, error: 'INVALID_TOKEN' },
-                `/nl${routes.auth.error}`,
+                `/nl${inOwnWords(routes.auth.error, Locale.Dutch)}`,
             );
         },
     );

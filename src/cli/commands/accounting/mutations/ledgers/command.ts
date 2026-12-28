@@ -1,8 +1,9 @@
 import { defineCommand } from 'citty';
 
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import { AccountingProviderResolver } from '~/cli/commands/accounting/AccountingProviderResolver';
 import { formatLedger } from '~/cli/commands/accounting/mutations/format';
-import { ui } from '~/cli/ui';
 import { endDb } from '~/server/db';
 
 const command = defineCommand({
@@ -32,9 +33,7 @@ const command = defineCommand({
             }
             const { label, session } = resolved;
             try {
-                const spinner = ui
-                    .spinner(`Fetching ledgers from ${label}`)
-                    .start();
+                const spinner = startSpinner(`Fetching ledgers from ${label}`);
                 const ledgers = await session.listLedgers();
                 spinner.succeed(`${ledgers.length} ledger(s) fetched`);
 

@@ -15,11 +15,11 @@ import { Slot } from '@radix-ui/react-slot';
 import {
     type AnyExtension,
     type ChainedCommands,
+    type Editor as TiptapEditor,
     Extension,
     type JSONContent,
     posToDOMRect,
     type Range,
-    type Editor as TiptapEditor,
 } from '@tiptap/core';
 import { TaskItem, TaskList } from '@tiptap/extension-list';
 import { CharacterCount, Placeholder } from '@tiptap/extensions';
@@ -80,7 +80,7 @@ import {
     SelectValue,
 } from '~/components/ui/select';
 import { Separator } from '~/components/ui/separator';
-import { type Messages } from '~/lib/i18n/messages';
+import type { Messages } from '~/lib/i18n/messages';
 import { cn } from '~/lib/utilities';
 
 const ROOT_NAME = 'Editor';
@@ -226,7 +226,7 @@ interface EditorContextValue {
     editor: null | TiptapEditor;
     instance: null | TiptapEditor;
     labels: EditorLabels;
-    limit?: number;
+    limit?: number | undefined;
     linkOpeners: Set<() => LinkOpenResult>;
 }
 
@@ -340,7 +340,7 @@ interface EditorProps<TFormat extends EditorFormat> extends Omit<
     labels?: Partial<EditorLabels>;
     limit?: number;
     onValueChange?: (value: EditorValueMap[TFormat]) => void;
-    placeholder?: string;
+    placeholder?: string | undefined;
     readOnly?: boolean;
     schemaExtensions?: AnyExtension[];
     value?: EditorValueMap[TFormat];
@@ -383,7 +383,7 @@ function Editor<TFormat extends EditorFormat>({
     const editor = useEditor(
         {
             autofocus: autoFocus,
-            content: initialValue,
+            ...(initialValue !== undefined && { content: initialValue }),
             contentType: format,
             editable: isEditable,
             editorProps: {
@@ -468,7 +468,7 @@ function Editor<TFormat extends EditorFormat>({
     const [createdEditor, setCreatedEditor] =
         React.useState<null | TiptapEditor>(null);
     React.useEffect(() => {
-        if (!editor) return;
+        if (!editor) return undefined;
         const onCreate = () => setCreatedEditor(editor);
         editor.on('create', onCreate);
         return () => {
@@ -517,7 +517,7 @@ function Editor<TFormat extends EditorFormat>({
                 data-slot="editor"
                 {...props}
                 className={cn(
-                    'flex flex-col overflow-hidden rounded-md border border-line-hover bg-background shadow-xs transition-[color,box-shadow] has-[[contenteditable=true]:focus-visible]:outline-2 has-[[contenteditable=true]:focus-visible]:outline-offset-1 has-[[contenteditable=true]:focus-visible]:outline-ring has-[[contenteditable=true]:focus-visible]:outline-solid has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/20 data-disabled:cursor-not-allowed data-disabled:opacity-50 dark:border-line-hover dark:bg-ground dark:has-aria-invalid:ring-destructive/40',
+                    'flex flex-col overflow-hidden rounded-md border border-line-hover bg-background shadow-xs transition-[color,box-shadow] has-aria-invalid:border-destructive has-aria-invalid:ring-destructive/20 has-[[contenteditable=true]:focus-visible]:outline-2 has-[[contenteditable=true]:focus-visible]:outline-offset-1 has-[[contenteditable=true]:focus-visible]:outline-ring has-[[contenteditable=true]:focus-visible]:outline-solid data-disabled:cursor-not-allowed data-disabled:opacity-50 dark:border-line-hover dark:bg-ground dark:has-aria-invalid:ring-destructive/40',
                     className,
                 )}
             />
@@ -541,7 +541,7 @@ function EditorContent({
     } = useEditorContext(CONTENT_NAME);
 
     useIsoLayoutEffect(() => {
-        if (!editor) return;
+        if (!editor || editor.isDestroyed) return;
         const dom = editor.view.dom;
         const attributes: Record<string, string | undefined> = {
             'aria-describedby': ariaDescribedBy,
@@ -636,18 +636,18 @@ interface EditorToolbarProps extends DivProps {
 }
 
 interface FloatingOptions {
-    align?: Align;
-    alignOffset?: number;
-    avoidCollisions?: boolean;
-    collisionPadding?: number;
+    align?: Align | undefined;
+    alignOffset?: number | undefined;
+    avoidCollisions?: boolean | undefined;
+    collisionPadding?: number | undefined;
     portalContainer?: DocumentFragment | Element | null;
-    side?: Side;
-    sideOffset?: number;
+    side?: Side | undefined;
+    sideOffset?: number | undefined;
 }
 
 interface SlashMenuContextValue {
     getOptionId: (value: string) => string;
-    highlightedValue?: string;
+    highlightedValue?: string | undefined;
     listboxId: string;
     onHighlight: (value: string) => void;
     onSelect: (item: EditorSlashMenuItemData) => void;
@@ -790,7 +790,10 @@ function EditorBubbleMenu({
     });
 
     const isOpen = editable && !!state?.visible && (state.focused || hasFocus);
-    const contentElement = editor?.view.dom.parentElement ?? null;
+    const contentElement =
+        editor === null || editor.isDestroyed
+            ? null
+            : editor.view.dom.parentElement;
     const getSelectionRect = React.useCallback(() => {
         if (!editor) return null;
         const { from, head, to } = editor.state.selection;
@@ -1046,6 +1049,7 @@ function EditorLink({
             </PopoverTrigger>
             <PopoverContent
                 align="start"
+                aria-label={labels.link}
                 className="w-80 p-1"
                 collisionPadding={8}
                 data-slot="editor-link-content"
@@ -1346,7 +1350,7 @@ function useEditorFloating(
 ) {
     const reference = React.useMemo(
         () =>
-            isOpen && editor
+            isOpen && editor && !editor.isDestroyed
                 ? {
                       contextElement: editor.view.dom,
                       getBoundingClientRect: () =>
@@ -1421,7 +1425,7 @@ function useRovingFocus(
 
     useIsoLayoutEffect(() => {
         const toolbar = ref.current;
-        if (!toolbar) return;
+        if (!toolbar) return undefined;
         sync();
         const observer = new MutationObserver(sync);
         observer.observe(toolbar, {
@@ -1508,7 +1512,7 @@ interface EditorCharacterCountProps extends Omit<
     asChild?: boolean;
     children?: (count: {
         characters: number;
-        limit?: number;
+        limit?: number | undefined;
         words: number;
     }) => React.ReactNode;
     mode?: 'characters' | 'words';
@@ -1661,7 +1665,7 @@ function EditorSlashMenu({
     });
 
     React.useEffect(() => {
-        if (!editor || editor.isDestroyed) return;
+        if (!editor || editor.isDestroyed) return undefined;
 
         const plugin = Suggestion<
             EditorSlashMenuItemData,
@@ -1731,7 +1735,7 @@ function EditorSlashMenu({
     );
 
     useIsoLayoutEffect(() => {
-        if (!editor || !state.open) return;
+        if (!editor || editor.isDestroyed || !state.open) return undefined;
         const dom = editor.view.dom;
         dom.setAttribute('aria-controls', listboxId);
         dom.setAttribute('aria-autocomplete', 'list');
@@ -1808,7 +1812,7 @@ function EditorSlashMenu({
                     role="listbox"
                     {...props}
                     className={cn(
-                        'flex max-h-80 w-64 flex-col overflow-y-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
+                        'flex max-h-80 w-64 flex-col overflow-y-auto overscroll-contain rounded-md border bg-popover p-1 text-popover-foreground shadow-md data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
                         className,
                     )}
                     onMouseDown={(event: React.MouseEvent<HTMLDivElement>) => {

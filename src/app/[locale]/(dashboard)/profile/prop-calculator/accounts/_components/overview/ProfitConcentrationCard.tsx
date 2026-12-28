@@ -8,7 +8,7 @@ import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useText } from '~/lib/i18n/useText';
 
-import { type ProfitConcentrationCardModel } from './overviewModel';
+import type { ProfitConcentrationCardModel } from './overviewModel';
 import { infoLinesOf, OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
@@ -60,7 +60,9 @@ export const ProfitConcentrationCard = memo(function ProfitConcentrationCard({
                         {
                             accessorFn: (row) => row.firm,
                             cell: ({ row }) => (
-                                <FigureText text={row.original.firm} />
+                                <bdi>
+                                    <FigureText text={row.original.firm} />
+                                </bdi>
                             ),
                             header: t('columns.firm'),
                             id: ProfitConcentrationCardColumn.Firm,

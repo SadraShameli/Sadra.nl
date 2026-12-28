@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     nextPayoutEvidenceText,
@@ -8,8 +10,6 @@ import {
     NextPayoutTimingKind,
     nextPayoutTimingOf,
 } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 function projection(
     overrides: Partial<NextPayoutProjection> = {},

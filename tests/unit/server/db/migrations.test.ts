@@ -1,15 +1,16 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
 import { DrizzleQueryError } from 'drizzle-orm/errors';
 import pg from 'pg';
 import { describe, expect, it } from 'vitest';
+import { createFakeDatabase } from '~tests/unit/server/fakeDatabase';
 
 import {
     applyMigrations,
     failureText,
     pendingMigrations,
 } from '~/server/db/migrations';
-
-import manifest from '../../../../package.json';
-import { createFakeDatabase } from '../fakeDatabase';
 
 const PASSWORD = 'hunter2secret';
 const HOST = 'db.example.test';
@@ -70,8 +71,22 @@ describe('applyMigrations', () => {
     });
 
     it('is what the package command runs', () => {
-        expect(manifest.scripts['db:migrate']).toBe(
+        const manifest: unknown = JSON.parse(
+            readFileSync(path.join(process.cwd(), 'package.json'), 'utf8'),
+        );
+        expect(manifest).toHaveProperty(
+            ['scripts', 'db:migrate'],
             'bun ./src/server/db/migrate.ts',
+        );
+    });
+
+    it('is the only way to change a database that is not local', () => {
+        const manifest: unknown = JSON.parse(
+            readFileSync(path.join(process.cwd(), 'package.json'), 'utf8'),
+        );
+        expect(manifest).toHaveProperty(
+            ['scripts', 'db:push'],
+            expect.stringMatching(/^bun run db:bootstrap && /u),
         );
     });
 });
@@ -97,5 +112,20 @@ describe('failureText', () => {
         expect(text).toContain('[hidden]');
         expect(text).not.toContain(PASSWORD);
         expect(text).not.toContain(HOST);
+    });
+
+    it('hides the password of the site in a refused statement', () => {
+        const sitePassword = 'a1'.repeat(16);
+        const error = new DrizzleQueryError(
+            `alter role site with password '${sitePassword}'`,
+            [],
+            new pg.DatabaseError('permission denied', 1, 'error'),
+        );
+        expect(failureText(error, DATABASE_URL, sitePassword)).toBe(
+            [
+                'permission denied (no code)',
+                "Statement: alter role site with password '[hidden]'",
+            ].join('\n'),
+        );
     });
 });

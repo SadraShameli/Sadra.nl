@@ -13,7 +13,8 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 
-import { MilestoneKind, milestoneState } from './MilestoneState';
+import { MilestoneKind } from './MilestoneKind';
+import { milestoneState } from './MilestoneState';
 import { valueAtState } from './ValueAtState';
 import { requestNowValue, requireValue } from './ValueChain';
 import {
@@ -31,7 +32,7 @@ export type PayoutStakeComparisonOutcome =
     PayoutStakeComparisonResult | ValueNotModeledResult;
 
 export interface PayoutStakeComparisonRequest {
-    readonly reducedRiskDollars?: number;
+    readonly reducedRiskDollars?: number | undefined;
     readonly requestNowDollars?: number;
 }
 

@@ -1,5 +1,5 @@
-import { type Dollars } from '~/lib/prop-calculator/core';
-import { type SimOutputs } from '~/lib/prop-calculator/simulator';
+import type { Dollars } from '~/lib/prop-calculator/core';
+import type { SimOutputs } from '~/lib/prop-calculator/simulator';
 
 import {
     bankrollAttempts,

@@ -48,7 +48,7 @@ import {
     type SizingAdvisorCreateOptions,
 } from '~/lib/prop-calculator/advisor';
 
-import { type PersonalLimits } from './adviceViewModel';
+import type { PersonalLimits } from './adviceViewModel';
 
 export enum SizingAdvisorBuildKind {
     NotModeled = 'not-modeled',
@@ -86,8 +86,8 @@ interface PersonalAdvisorOptionsInput {
 interface PersonalLimitOptions {
     readonly personalCaps: PersonalCaps;
     readonly personalDll: Dollars | null;
-    readonly personalPayoutOverride?: Dollars | null;
-    readonly personalRetainedCushion?: Dollars | null;
+    readonly personalPayoutOverride?: Dollars | null | undefined;
+    readonly personalRetainedCushion?: Dollars | null | undefined;
 }
 
 interface ReadinessBoardAccount extends ReadinessOverrideAccount {

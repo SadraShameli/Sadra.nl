@@ -1,8 +1,15 @@
+import { isLocalDatabase } from './DatabaseConnection';
 import { maintenanceClient } from './maintenanceClient';
 
 const REQUIRED_EXTENSIONS = ['pg_trgm'] as const;
 
-const client = maintenanceClient(process.env.DATABASE_URL);
+const rawUrl = process.env.DATABASE_URL ?? '';
+if (!isLocalDatabase(rawUrl)) {
+    throw new Error(
+        'Only for a local database. Any other changes with db:migrate.',
+    );
+}
+const client = maintenanceClient(rawUrl);
 
 await client.connect();
 try {

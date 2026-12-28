@@ -48,7 +48,7 @@ import {
     NO_PLAN_OPT_INS,
     type PlanOptIns,
 } from '~/lib/prop-calculator';
-import { type RulebookParameters } from '~/lib/prop-calculator/advisor';
+import type { RulebookParameters } from '~/lib/prop-calculator/advisor';
 import { planRulesFingerprint } from '~/lib/prop-calculator/describe';
 import {
     PropLimitRejection,
@@ -60,7 +60,7 @@ import {
 } from '~/lib/schemas/propAccountOutputs';
 import { stableJson } from '~/lib/stableJson';
 import { unreadableValuesText } from '~/lib/validationMessage';
-import { type db } from '~/server/db';
+import type { db } from '~/server/db';
 import {
     propAccount,
     propAccountEvent,
@@ -114,9 +114,9 @@ const ACCOUNT_REF_COLUMNS = {
 };
 
 export interface AccountListFilter {
-    readonly firmId?: FirmId;
+    readonly firmId?: FirmId | undefined;
     readonly includeArchived: boolean;
-    readonly stage?: AccountStage;
+    readonly stage?: AccountStage | undefined;
 }
 
 export interface EditedAccount {
@@ -126,7 +126,7 @@ export interface EditedAccount {
 }
 
 export interface EventRange {
-    readonly accountId?: string;
+    readonly accountId?: string | undefined;
     readonly from: string;
     readonly to: string;
 }
@@ -571,6 +571,26 @@ export class PropAccountRepo {
             rows,
             PROP_QUOTA_LIMITS[PropQuota.ExternalFirms],
             PropRecord.ExternalFirm,
+        );
+    }
+
+    async listFeeAmounts(
+        accountIds: readonly string[],
+    ): Promise<Pick<PropFeeRow, 'amountCents' | 'kind'>[]> {
+        const rows = await this.database
+            .select({ amountCents: propFee.amountCents, kind: propFee.kind })
+            .from(propFee)
+            .where(
+                and(
+                    eq(propFee.userId, this.userId),
+                    inArray(propFee.accountId, [...accountIds]),
+                ),
+            )
+            .limit(PROP_QUOTA_LIMITS[PropQuota.Fees] + 1);
+        return boundedRows(
+            rows,
+            PROP_QUOTA_LIMITS[PropQuota.Fees],
+            PropRecord.Fee,
         );
     }
 
@@ -1153,11 +1173,11 @@ export class PropInvalidStoredRecordError
 
     constructor(
         readonly record: PropRecord,
-        problems: null | string,
+        readonly detail: null | string,
         recordId: null | string,
         label: null | string,
     ) {
-        super(invalidRecordError(record, problems, label));
+        super(invalidRecordError(record, detail, label));
         this.name = 'PropInvalidStoredRecordError';
         this.propRejection = {
             lifecycleRejection: null,

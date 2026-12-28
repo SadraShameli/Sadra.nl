@@ -1,7 +1,6 @@
-import type * as Recharts from 'recharts';
-
 import { act, cloneElement, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import type * as Recharts from 'recharts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('recharts', async (importOriginal) => {
@@ -13,15 +12,15 @@ vi.mock('recharts', async (importOriginal) => {
     };
 });
 
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
+
 import { MonthlyPayoutChart } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/MonthlyPayoutChart';
-import {
-    type RepeatabilityCardModel,
-    type StatementCardModel,
+import type {
+    RepeatabilityCardModel,
+    StatementCardModel,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 import { RepeatabilityCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/RepeatabilityCard';
 import { StatementCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/StatementCard';
-
-import { infoText } from '../infoPopover';
 
 const STATEMENT: StatementCardModel = {
     caveat: 'A month mixes accounts you bought at different times.',

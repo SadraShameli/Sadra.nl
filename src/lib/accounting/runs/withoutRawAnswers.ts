@@ -1,5 +1,5 @@
 import { answerText, RequestPurpose } from '~/lib/accounting/core/answerText';
-import { type TranslateErrorText } from '~/lib/i18n/ErrorText';
+import type { TranslateErrorText } from '~/lib/i18n/ErrorText';
 
 const RAW_ANSWER = /\[[^\]]*\] ([^\n]*?) \(status=(\d{3})\)\.?/gu;
 const RAW_ANSWER_LABEL = 'eBoekhouden';

@@ -1,19 +1,32 @@
-import 'zod/compile';
-import * as Sentry from '@sentry/nextjs';
-
 import {
-    sentryBaseOptions,
-    sentryTunnel,
-} from '~/lib/observability/SentryOptions';
+    reportRouterTransition,
+    startBrowserReports,
+} from '~/lib/observability/browser-reports';
+import {
+    hideFiguresInReport,
+    isPrivateTool,
+} from '~/lib/observability/figures';
+import { reportWorkerCrashes } from '~/lib/observability/workerCrashes';
 
-if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
-    Sentry.init({
-        dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-        tunnel: sentryTunnel,
-        ...sentryBaseOptions({
-            nodeEnvironment: process.env.NODE_ENV,
-        }),
+const visit = { hadFigures: isPrivateTool(window.location.pathname) };
+
+reportWorkerCrashes();
+void startBrowserReports((client) => {
+    client.addEventProcessor((report, { originalException }) => {
+        if (visit.hadFigures) {
+            hideFiguresInReport(
+                report,
+                originalException,
+                window.location.pathname,
+            );
+        }
+        return report;
     });
-}
+});
 
-export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
+export function onRouterTransitionStart(
+    ...transition: Parameters<typeof reportRouterTransition>
+): Promise<void> {
+    visit.hadFigures ||= isPrivateTool(transition[0]);
+    return reportRouterTransition(...transition);
+}

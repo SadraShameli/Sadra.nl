@@ -2,11 +2,10 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { Booking } from '~/lib/accounting/core/types';
-
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { LedgerId } from '~/lib/accounting/core/ids';
+import type { Booking } from '~/lib/accounting/core/types';
 
 import { PostingHarness } from './PostingHarness';
 
@@ -18,7 +17,7 @@ const stream = vi.hoisted(() => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             accounting: {
@@ -92,7 +91,7 @@ function render(onCompleted = vi.fn()): HTMLDivElement {
 }
 
 function spinnersIn(container: HTMLElement): number {
-    return container.querySelectorAll('[role="status"]').length;
+    return container.querySelectorAll('.animate-spin').length;
 }
 
 describe('posting an import', () => {

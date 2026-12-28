@@ -12,7 +12,7 @@ export type FilterSelectOption = {
 export type FilterSelectProperties = {
     disabled?: boolean;
     id?: string;
-    label?: string;
+    label?: string | undefined;
     onValueChange: (value: string | undefined) => void;
     options: readonly FilterSelectOption[];
     placeholder: string;

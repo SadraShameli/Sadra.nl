@@ -1,13 +1,13 @@
 import { z } from 'zod';
 
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
-import { type AccountState } from './AccountState';
+import type { AccountState } from './AccountState';
 import {
     CALENDAR_DAYS_PER_WEEK,
     SESSION_DAYS_PER_CALENDAR_WEEK,
 } from './constants';
-import { type FundedCycleSnapshot } from './DayPolicy';
+import type { FundedCycleSnapshot } from './DayPolicy';
 import {
     type Dollars,
     dollars,
@@ -25,8 +25,8 @@ import {
     minimumPayoutRequest,
     PayoutRequestPolicy,
 } from './PayoutRequestPolicy';
-import { type PayoutLadder } from './PayoutTiers';
-import { type Plan } from './Plan';
+import type { PayoutLadder } from './PayoutTiers';
+import type { Plan } from './Plan';
 import {
     applyPayoutFloorEffect,
     postPayoutThreshold,
@@ -69,7 +69,7 @@ export type FundedCycleSeed = z.input<typeof fundedCycleSeedSchema>;
 
 export interface FundedPayoutOptions {
     minRetainedCushion: number;
-    payoutRequestPolicy?: PayoutRequestPolicy;
+    payoutRequestPolicy?: PayoutRequestPolicy | undefined;
     payoutRequestSize: number | undefined;
     plan: Plan;
     state: AccountState;
@@ -105,7 +105,7 @@ export type ValidFundedCycleSeed = z.output<typeof fundedCycleSeedSchema>;
 
 export interface WithdrawableNowOptions {
     minRetainedCushion: number;
-    payoutRequestSize?: number;
+    payoutRequestSize?: number | undefined;
     plan: Plan;
     state: AccountState;
 }

@@ -18,8 +18,8 @@ import {
     PROP_QUOTA_LIMITS,
     type PropDatabase,
 } from '~/lib/prop-accounts/server';
-import { type Plan } from '~/lib/prop-calculator';
-import { type SnapshotPlausibilityIssue } from '~/lib/prop-calculator/advisor';
+import type { Plan } from '~/lib/prop-calculator';
+import type { SnapshotPlausibilityIssue } from '~/lib/prop-calculator/advisor';
 import {
     PropMutationRejection,
     PropQuota,

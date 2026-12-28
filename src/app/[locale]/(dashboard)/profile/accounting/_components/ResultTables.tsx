@@ -2,15 +2,7 @@
 
 import { Users } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { type DateRange } from 'react-day-picker';
-
-import type {
-    BookingDirection,
-    ConversionResult,
-    LedgerReference,
-    MatchAudit,
-    UnknownMerchant,
-} from '~/lib/accounting/core/types';
+import type { DateRange } from 'react-day-picker';
 
 import { Button } from '~/components/ui/button';
 import {
@@ -24,7 +16,15 @@ import { DataTableFacetSelect } from '~/components/ui/data-table-facet-select';
 import { Dialog } from '~/components/ui/dialog';
 import { EmptyState, NoMatchesState } from '~/components/ui/empty-state';
 import { FilterDateRange } from '~/components/ui/filter-date-range';
+import { useOnLeave } from '~/components/useOnLeave';
 import { Eur } from '~/lib/accounting/core/money';
+import type {
+    BookingDirection,
+    ConversionResult,
+    LedgerReference,
+    MatchAudit,
+    UnknownMerchant,
+} from '~/lib/accounting/core/types';
 import { useText } from '~/lib/i18n/useText';
 import { isIsoDateInRange } from '~/lib/localDate';
 
@@ -48,6 +48,7 @@ export function MatchAuditTable({ result }: { result: ConversionResult }) {
         () => [
             {
                 accessorKey: 'rawName',
+                cell: ({ row }) => <bdi>{row.original.rawName}</bdi>,
                 header: t('rawName'),
                 meta: { isRowHeader: true },
             },
@@ -61,6 +62,7 @@ export function MatchAuditTable({ result }: { result: ConversionResult }) {
             }),
             {
                 accessorKey: 'matchedDisplay',
+                cell: ({ row }) => <bdi>{row.original.matchedDisplay}</bdi>,
                 filterFn: DataTableFilterFunction.Equals,
                 header: t('matchedAs'),
             },
@@ -150,6 +152,7 @@ export function PerCounterpartTable({ result }: { result: ConversionResult }) {
         () => [
             {
                 accessorKey: 'name',
+                cell: ({ row }) => <bdi>{row.original.name}</bdi>,
                 header: t('counterpart'),
                 meta: { isRowHeader: true },
             },
@@ -207,8 +210,8 @@ export function UnknownsTable({
     ledgerOptions,
     result,
 }: {
-    credentialId?: string;
-    ledgerOptions?: LedgerReference[];
+    credentialId?: string | undefined;
+    ledgerOptions?: LedgerReference[] | undefined;
     result: ConversionResult;
 }) {
     const { format, t } = useText('accounting.bookings.unknowns');
@@ -217,6 +220,7 @@ export function UnknownsTable({
     const [ruleDialog, setRuleDialog] = useState<null | RuleFormDialogPrefill>(
         null,
     );
+    useOnLeave(() => setRuleDialog(null));
 
     const rows = useMemo(
         () =>
@@ -232,6 +236,7 @@ export function UnknownsTable({
         () => [
             {
                 accessorKey: 'rawName',
+                cell: ({ row }) => <bdi>{row.original.rawName}</bdi>,
                 header: t('rawName'),
                 meta: { isRowHeader: true },
             },

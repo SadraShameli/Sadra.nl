@@ -1,12 +1,11 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
 
 import { subnavHref } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
+import { IntentLink } from '~/components/IntentLink';
 import { ToolPanel } from '~/components/ToolPanel';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
-import { Link } from '~/lib/i18n/navigation';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 
 import { readLastToolQuery } from './lastToolQuery';
 import {
@@ -15,6 +14,7 @@ import {
     toolsByGroup,
 } from './toolCatalog';
 import { toolNavPage } from './toolNavItems';
+import { useReadOnShow } from './useReadOnShow';
 
 export function hubCardHref(entry: ToolCatalogEntry, query = ''): AppRoute {
     return subnavHref(toolNavPage(entry, query), '');
@@ -23,12 +23,7 @@ export function hubCardHref(entry: ToolCatalogEntry, query = ''): AppRoute {
 export function HubToolCards() {
     const t = useTranslations('navigation');
     const pagesT = useTranslations('propToolPages');
-    const [lastQuery, setLastQuery] = useState<null | string>(null);
-
-    useEffect(() => {
-        setLastQuery(readLastToolQuery());
-    }, []);
-
+    const lastQuery = useReadOnShow(readLastToolQuery);
     const groups = toolsByGroup(LINKED_TOOL_CATALOG);
 
     return groups.map(({ group, labelKey, tools }) => (
@@ -38,13 +33,12 @@ export function HubToolCards() {
                     const Icon = entry.icon;
                     return (
                         <li key={entry.id}>
-                            <Link
-                                className="app-prop-calculator__hub-tool hover:bg-surface-muted flex h-full items-start gap-3 rounded-lg p-2 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                            <IntentLink
+                                className="app-prop-calculator__hub-tool hover:bg-surface-muted flex h-full items-start gap-3 rounded-lg p-2 transition-colors"
                                 href={hubCardHref(
                                     entry,
                                     lastQuery ?? undefined,
                                 )}
-                                prefetch={false}
                             >
                                 <Icon
                                     aria-hidden
@@ -58,7 +52,7 @@ export function HubToolCards() {
                                         {pagesT(`toolBlurbs.${entry.id}`)}
                                     </span>
                                 </span>
-                            </Link>
+                            </IntentLink>
                         </li>
                     );
                 })}

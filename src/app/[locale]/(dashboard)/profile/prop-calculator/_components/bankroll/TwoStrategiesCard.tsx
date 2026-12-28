@@ -41,7 +41,7 @@ import {
 import { FoldedFields } from './FoldedFields';
 import { PurchaseOutlookNote } from './PurchaseOutlookNote';
 import { rulebookOwnerOf } from './rulebookSource';
-import { type BankrollFields } from './useBankrollFields';
+import type { BankrollFields } from './useBankrollFields';
 import { useBankrollVariant } from './useBankrollVariant';
 import { useToolsRequest } from './useToolsRequest';
 
@@ -237,7 +237,7 @@ function StrategySummary({
     risk,
     summary,
 }: {
-    readonly figure?: BankrollCycleFigure;
+    readonly figure?: BankrollCycleFigure | undefined;
     readonly label: string;
     readonly risk: number;
     readonly summary: BankrollProjectionSummary | null;

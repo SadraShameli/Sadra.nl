@@ -1,4 +1,4 @@
-import { type Locale } from '~/lib/i18n/Locale';
+import type { Locale } from '~/lib/i18n/Locale';
 
 export interface ResumeTranslations<Version> {
     readonly id: string;

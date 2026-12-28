@@ -1,5 +1,5 @@
-import { type rulebookFieldMessages } from '~/lib/i18n/messages/en/propAccountPages/rulebook/fields';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { rulebookFieldMessages } from '~/lib/i18n/messages/en/propAccountPages/rulebook/fields';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchRulebookFieldMessages: Translated<
     typeof rulebookFieldMessages

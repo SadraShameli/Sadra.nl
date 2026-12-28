@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const failing = vi.hoisted(() => new Set<string>());
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const loads = (name: string, data: unknown) => ({
         query: () => ({
             data: failing.has(name) ? undefined : data,

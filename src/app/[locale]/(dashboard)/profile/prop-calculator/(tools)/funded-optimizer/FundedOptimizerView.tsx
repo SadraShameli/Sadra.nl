@@ -22,9 +22,9 @@ import { ToolId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_comp
 import { ToolPageHeading } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPageHeading';
 import { useToolRulebook } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolRulebook';
 import { WorkerTaskPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
-import {
-    type FundedSweepRequest,
-    type FundedSweepResult,
+import type {
+    FundedSweepRequest,
+    FundedSweepResult,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/fundedSweepWorkerMessages';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { ToolPanel } from '~/components/ToolPanel';
@@ -38,7 +38,7 @@ import {
     DataTableColumnKind,
 } from '~/components/ui/data-table.features';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
-import { type FullTextContext } from '~/lib/i18n/Translator';
+import type { FullTextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     DEFAULT_FUNDED_FLAT_CANDIDATES,
@@ -49,7 +49,7 @@ import {
     fundedSortDescription,
     FundedSortKey,
 } from '~/lib/prop-calculator/optimize';
-import { type SimInputs } from '~/lib/prop-calculator/simulator';
+import type { SimInputs } from '~/lib/prop-calculator/simulator';
 
 const RESULT_HEADING_ID = 'funded-optimizer-result-heading';
 
@@ -161,7 +161,7 @@ export function FundedOptimizerView() {
                                     <li key={note}>{sentenceOf(note)}</li>
                                 ))}
                                 {isPending && sweep.progress !== null && (
-                                    <li role="status">
+                                    <li>
                                         {t('fundedOptimizer.progress', {
                                             completed: format.count(
                                                 sweep.progress.completed,
@@ -227,7 +227,7 @@ function fundedColumn(
                 </span>
             );
         },
-        header,
+        header: header ?? '',
         id: fundedColumnId(column),
         meta: isPolicy
             ? { isRowHeader: true }

@@ -26,7 +26,7 @@ import {
 } from './Assumption';
 import { AssumptionKind } from './AssumptionKind';
 import { SizingAssumption } from './DocumentedSizing';
-import { fundedRetainedCushionResolution } from './PayoutRequestRule';
+import { fundedRetainedCushionResolution } from './FundedRetainedCushion';
 import { NO_PERSONAL_CAPS, type PersonalCaps } from './PersonalCaps';
 import {
     cappedRisk,
@@ -50,12 +50,12 @@ export interface EnginePolicyBuild {
 }
 
 export interface EnginePolicyBuilderInput {
-    readonly accountPolicy?: FirmAccountPolicy;
+    readonly accountPolicy?: FirmAccountPolicy | undefined;
     readonly fundedHorizonDays: number;
-    readonly measuredRebuyLag?: MeasuredRebuyLag | null;
-    readonly personalCaps?: PersonalCaps;
-    readonly personalDll?: Dollars | null;
-    readonly personalRetainedCushion?: Dollars;
+    readonly measuredRebuyLag?: MeasuredRebuyLag | null | undefined;
+    readonly personalCaps?: PersonalCaps | undefined;
+    readonly personalDll?: Dollars | null | undefined;
+    readonly personalRetainedCushion?: Dollars | undefined;
     readonly plan: Plan;
     readonly positionSizing?: EnginePolicyPositionSizing | null;
     readonly rulebook: RulebookParameters;

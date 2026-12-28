@@ -1,10 +1,9 @@
-import type { MoneybirdTaxRate } from '~/lib/accounting/providers/moneybird/schemas';
-
 import {
     BaseTaxCodeCatalog,
     TaxCode,
     type TaxCodeOption,
 } from '~/lib/accounting/core/tax-code';
+import type { MoneybirdTaxRate } from '~/lib/accounting/providers/moneybird/schemas';
 
 export class MoneybirdTaxCodeCatalog extends BaseTaxCodeCatalog {
     readonly providerId = 'moneybird';

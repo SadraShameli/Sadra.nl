@@ -1,7 +1,7 @@
-import {
-    type RunStatus,
-    type RunSummary,
-    type UnreadTransactions,
+import type {
+    RunStatus,
+    RunSummary,
+    UnreadTransactions,
 } from '~/lib/accounting/runs/types';
 
 const MOST_SHOWN = 3;

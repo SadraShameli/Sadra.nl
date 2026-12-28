@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import {
+    lockAtOneFiftyToyPlan,
+    TOY_DRAWDOWN,
+} from '~tests/unit/lib/prop-calculator/fundedStateValueToy';
 
 import { dollars } from '~/lib/prop-calculator/core';
 import {
@@ -8,8 +12,6 @@ import {
     type FundedStateValueConfig,
     isBeyondFundedGrid,
 } from '~/lib/prop-calculator/core/FundedStateValue';
-
-import { lockAtOneFiftyToyPlan, TOY_DRAWDOWN } from '../fundedStateValueToy';
 
 const CUSHION_STEP_MULTIPLE = 0.25;
 

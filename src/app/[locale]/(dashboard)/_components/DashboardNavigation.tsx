@@ -2,9 +2,22 @@
 
 import { ChevronDown, ChevronRight, Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { Suspense, use, useRef, useState } from 'react';
+import {
+    type ComponentProps,
+    type ComponentType,
+    Suspense,
+    use,
+    useEffect,
+    useRef,
+    useState,
+} from 'react';
 
 import { BlockableLink } from '~/components/NavigationBlocker';
+import {
+    type OpenedPart,
+    useIsOpenHere,
+    useOpenedPart,
+} from '~/components/openedPart';
 import { Button } from '~/components/ui/button';
 import {
     Collapsible,
@@ -29,7 +42,7 @@ import {
     MORE_BELOW_CLASS,
     useHasMoreBelow,
 } from '~/components/useHasMoreBelow';
-import { type Role, ROLE } from '~/lib/auth/roles';
+import { ROLE, type Role } from '~/lib/auth/roles';
 import { usePathname } from '~/lib/i18n/navigation';
 import { cn } from '~/lib/utilities';
 
@@ -37,14 +50,18 @@ import {
     DashboardAccountMenu,
     DashboardAccountMenuSkeleton,
 } from './DashboardAccountMenu';
-import { DashboardCommandPalette } from './DashboardCommandPalette';
+import type { DashboardCommandPalette } from './DashboardCommandPalette';
+import {
+    loadCommandPalette,
+    loadMenuDialog,
+    prepareDialog,
+} from './dashboardDialogs';
 import { FOLDED_BEFORE_START_CLASS } from './DashboardFrame';
-import { DashboardMenuDialog } from './DashboardMenuDialog';
 import {
     DashboardToolPages,
     NAVIGATION_TEXT_CLASS,
 } from './DashboardToolPages';
-import { type DashboardUser } from './DashboardUser';
+import type { DashboardUser } from './DashboardUser';
 import { FoldedTool } from './FoldedTool';
 import {
     type DashboardGroup,
@@ -54,6 +71,9 @@ import {
     type DashboardLocation,
     dashboardLocation,
 } from './navigationItems';
+import { SessionWatch } from './SessionWatch';
+import { useDialogOnDemand } from './useDialogOnDemand';
+import { usePaletteHint, usePaletteShortcut } from './usePaletteShortcut';
 import { DashboardUserContext, VisitorLock } from './VisitorLock';
 
 interface SignedInProperties {
@@ -65,17 +85,31 @@ const EVERYONE_GROUPS = sidebarGroupsFor(ROLE.USER);
 export function DashboardNavigation({ user }: SignedInProperties) {
     const t = useTranslations('profile');
     const { isMobile } = useSidebar();
-    const [isPaletteOpen, setIsPaletteOpen] = useState(false);
+    const palette = useDialogOnDemand(loadCommandPalette);
+    const paletteHint = usePaletteHint();
+    const search = useOpenedPart();
+    const openPalette = async () => {
+        search.setIsOpen(true);
+        if (!(await palette.demand())) search.setIsOpen(false);
+    };
+    usePaletteShortcut(() => {
+        if (search.openedAt === null) void openPalette();
+        else search.setIsOpen(false);
+    });
     const list = useRef<HTMLDivElement>(null);
     const hasMoreBelow = useHasMoreBelow(list, !isMobile);
     return (
         <DashboardUserContext value={user}>
             <Suspense fallback={null}>
                 <NavigationDialogs
-                    isPaletteOpen={isPaletteOpen}
-                    onPaletteOpenChange={setIsPaletteOpen}
+                    onSearch={() => void openPalette()}
+                    Palette={palette.Dialog}
+                    search={search}
                     user={user}
                 />
+            </Suspense>
+            <Suspense fallback={null}>
+                <SessionWatch user={user} />
             </Suspense>
             {!isMobile && (
                 <Sidebar
@@ -86,31 +120,40 @@ export function DashboardNavigation({ user }: SignedInProperties) {
                     variant="sidebar"
                 >
                     <SidebarHeader className="gap-1">
-                        <Button
-                            aria-label={t('search.placeholder')}
-                            className="mb-1 h-8.5 w-full justify-start px-3! font-normal text-ink-muted group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0! max-[1200px]:in-data-[starting=true]:justify-center max-[1200px]:in-data-[starting=true]:px-0!"
-                            onClick={() => setIsPaletteOpen(true)}
-                            type="button"
-                            variant="outline"
-                        >
-                            <Search aria-hidden />
-                            <span
-                                className={cn(
-                                    'group-data-[collapsible=icon]:hidden',
-                                    FOLDED_BEFORE_START_CLASS,
-                                )}
+                        <div className="relative mb-1">
+                            <Button
+                                aria-label={t('search.placeholder')}
+                                className="h-8.5 w-full justify-start px-3! font-normal text-ink-muted group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0! max-[1200px]:in-data-[starting=true]:justify-center max-[1200px]:in-data-[starting=true]:px-0!"
+                                onClick={() => void openPalette()}
+                                onFocus={() =>
+                                    prepareDialog(loadCommandPalette)
+                                }
+                                onPointerEnter={() =>
+                                    prepareDialog(loadCommandPalette)
+                                }
+                                type="button"
+                                variant="outline"
                             >
-                                {t('search.title')}
-                            </span>
+                                <Search aria-hidden />
+                                <span
+                                    className={cn(
+                                        'group-data-[collapsible=icon]:hidden',
+                                        FOLDED_BEFORE_START_CLASS,
+                                    )}
+                                >
+                                    {t('search.title')}
+                                </span>
+                            </Button>
                             <Kbd
+                                aria-hidden
                                 className={cn(
-                                    'ml-auto bg-transparent group-data-[collapsible=icon]:hidden',
+                                    'pointer-events-none absolute inset-y-0 right-3 my-auto bg-transparent group-data-[collapsible=icon]:hidden',
                                     FOLDED_BEFORE_START_CLASS,
                                 )}
                             >
-                                ⌘ K
+                                {paletteHint}
                             </Kbd>
-                        </Button>
+                        </div>
                     </SidebarHeader>
                     <SidebarContent
                         className={cn(
@@ -140,27 +183,49 @@ export function DashboardNavigation({ user }: SignedInProperties) {
 }
 
 function NavigationDialogs({
-    isPaletteOpen,
-    onPaletteOpenChange,
+    onSearch,
+    Palette,
+    search,
     user,
 }: SignedInProperties & {
-    readonly isPaletteOpen: boolean;
-    readonly onPaletteOpenChange: (isOpen: boolean) => void;
+    readonly onSearch: () => void;
+    readonly Palette: ComponentType<
+        ComponentProps<typeof DashboardCommandPalette>
+    > | null;
+    readonly search: OpenedPart;
 }) {
     const known = use(user);
     const groups = dashboardGroupsFor(known?.role ?? ROLE.USER);
+    const { demand, Dialog: Menu } = useDialogOnDemand(loadMenuDialog);
+    const { mobileMenu } = useSidebar();
+    const { setIsOpen: setIsMenuOpen } = mobileMenu;
+    const pathname = usePathname();
+    const isMenuOpen = useIsOpenHere(mobileMenu, pathname);
+    const isSearchOpen = useIsOpenHere(search, pathname);
+    const isMenuMissing = isMenuOpen && Menu === null;
+    useEffect(() => {
+        if (!isMenuMissing) return;
+        void (async () => {
+            if (!(await demand())) setIsMenuOpen(false);
+        })();
+    }, [demand, isMenuMissing, setIsMenuOpen]);
     return (
         <>
-            <DashboardCommandPalette
-                groups={groups}
-                isOpen={isPaletteOpen}
-                onOpenChange={onPaletteOpenChange}
-            />
-            <DashboardMenuDialog
-                groups={groups}
-                isVisitor={known === null}
-                onSearch={() => onPaletteOpenChange(true)}
-            />
+            {Palette !== null && (
+                <Palette
+                    groups={groups}
+                    isOpen={isSearchOpen}
+                    onOpenChange={search.setIsOpen}
+                />
+            )}
+            {Menu !== null && (
+                <Menu
+                    groups={groups}
+                    isOpen={isMenuOpen}
+                    isVisitor={known === null}
+                    onSearch={onSearch}
+                />
+            )}
         </>
     );
 }
@@ -271,7 +336,7 @@ function NavigationItemLink({
             <BlockableLink
                 aria-current={isActive ? 'page' : undefined}
                 href={entry.href}
-                onClick={onClick}
+                onClick={() => onClick?.()}
             >
                 <entry.icon aria-hidden />
                 <span>{label}</span>

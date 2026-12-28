@@ -36,7 +36,7 @@ const harness = vi.hoisted(() => {
             {},
             {
                 get(_target, key) {
-                    if (typeof key !== 'string') return;
+                    if (typeof key !== 'string') return undefined;
                     const name = path.join('.');
                     if (key === 'query') {
                         return () => queries.get(name) ?? pending;
@@ -68,7 +68,7 @@ const harness = vi.hoisted(() => {
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: harness.api,
     });
@@ -285,6 +285,18 @@ describe('ImportView error notices', () => {
         container.replaceChildren();
         expect(takeEarlyText(ImportKind.Accounts)).toBe(EXAMPLE_ACCOUNT_CSV);
         expect(takeEarlyText(ImportKind.Accounts)).toBe('');
+    });
+
+    it('passes over the field of a page that is hidden', async () => {
+        harness.queries.set('propAccounts.account.list', answer([]));
+        container.innerHTML = `<textarea data-early-text="${ImportKind.Accounts}"></textarea><div style="display: none"><textarea data-early-text="${ImportKind.Accounts}"></textarea></div>`;
+        const area = container.querySelector('textarea');
+        if (area === null) throw new Error('no text field');
+        area.value = EXAMPLE_ACCOUNT_CSV;
+        vi.resetModules();
+        const { takeEarlyText } =
+            await import('~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/import/earlyText');
+        expect(takeEarlyText(ImportKind.Accounts)).toBe(EXAMPLE_ACCOUNT_CSV);
     });
 
     it('shows the stage and the plan as the site writes them', () => {

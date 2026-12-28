@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import { describeConsistencyBadge } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/consistencyBadge';
 import {
@@ -14,9 +16,6 @@ import {
     TradeifyVariant,
 } from '~/lib/prop-calculator';
 import { findFirm } from '~/lib/prop-calculator/firms';
-
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
 
 function alphaPlan(variant: AlphaFuturesVariant): Plan {
     return planFor({ accountSize: 50_000, firm: FirmId.AlphaFutures, variant });

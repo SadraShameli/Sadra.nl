@@ -2,9 +2,10 @@
 
 import { ChevronsUpDown, LogIn, LogOut, User } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { BlockableLink } from '~/components/NavigationBlocker';
+import { useIsOpenHere, useOpenedPart } from '~/components/openedPart';
 import { Avatar, AvatarFallback } from '~/components/ui/avatar';
 import {
     DropdownMenu,
@@ -16,10 +17,11 @@ import { SidebarMenuButton } from '~/components/ui/sidebar';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { accountLabel } from '~/lib/auth/accountName';
 import { useSignOut } from '~/lib/auth/useSignOut';
+import { usePathname } from '~/lib/i18n/navigation';
 import { routes } from '~/lib/site/routes';
 import { cn } from '~/lib/utilities';
 
-import { type DashboardUser } from './DashboardUser';
+import type { DashboardUser } from './DashboardUser';
 import { VisitorButtons } from './VisitorButtons';
 
 const ACCOUNT_ROW_CLASS =
@@ -33,6 +35,8 @@ export function DashboardAccountMenu({
     const t = useTranslations('profile.shell');
     const { isPending, label: signOutLabel, signOut } = useSignOut();
     const accountText = useTranslations('navigation.account');
+    const menu = useOpenedPart();
+    const isOpen = useIsOpenHere(menu, usePathname());
     if (user === null) {
         return (
             <>
@@ -54,15 +58,13 @@ export function DashboardAccountMenu({
     }
     const name = accountLabel(user);
     return (
-        <DropdownMenu>
+        <DropdownMenu onOpenChange={menu.setIsOpen} open={isOpen}>
             <DropdownMenuTrigger asChild>
-                <SidebarMenuButton
-                    aria-label={t('accountMenu', { name })}
-                    className={ACCOUNT_ROW_CLASS}
-                >
+                <SidebarMenuButton className={ACCOUNT_ROW_CLASS}>
                     <AccountRow
                         email={user.email}
                         initial={name.charAt(0).toUpperCase()}
+                        label={t('accountMenu', { name })}
                         name={name}
                     />
                 </SidebarMenuButton>
@@ -108,16 +110,22 @@ export function DashboardAccountMenuSkeleton() {
 function AccountRow({
     email,
     initial,
+    label,
     name,
 }: {
     readonly email: ReactNode;
     readonly initial: null | string;
+    readonly label?: string;
     readonly name: ReactNode;
 }) {
     return (
         <>
             <Avatar className="size-8 shrink-0">
+                {label !== undefined && (
+                    <span className="sr-only">{label}</span>
+                )}
                 <AvatarFallback
+                    aria-hidden
                     className={cn(
                         'font-serif text-base',
                         initial === null ? 'bg-ink/10' : 'selected-pill',
@@ -128,7 +136,7 @@ function AccountRow({
             </Avatar>
             <span className="flex min-w-0 flex-1 flex-col group-data-[collapsible=icon]:hidden">
                 <span className="truncate type-dashboard-detail leading-4.5 font-semibold text-ink">
-                    {name}
+                    <bdi aria-hidden>{name}</bdi>
                 </span>
                 <span className="truncate text-xs text-ink-muted">{email}</span>
             </span>

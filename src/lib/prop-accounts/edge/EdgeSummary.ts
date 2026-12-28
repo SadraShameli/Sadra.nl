@@ -2,13 +2,13 @@ import { z } from 'zod';
 
 import { errorText } from '~/lib/i18n/ErrorText';
 import { fraction } from '~/lib/prop-calculator';
-import { type StrategyAssumptions } from '~/lib/prop-calculator/advisor';
+import type { StrategyAssumptions } from '~/lib/prop-calculator/advisor';
 import { expectancyPerTradeR } from '~/lib/prop-calculator/economics';
 import {
     binomialStandardError,
     NOISE_STANDARD_ERRORS,
-    wilsonInterval,
     type WilsonInterval,
+    wilsonInterval,
 } from '~/lib/prop-calculator/stats';
 import { accountDateSchema } from '~/lib/schemas/propAccounts';
 import { expectancyR, type LightAssessment } from '~/lib/trading/analytics';

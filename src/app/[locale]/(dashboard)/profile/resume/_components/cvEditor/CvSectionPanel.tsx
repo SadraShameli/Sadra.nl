@@ -1,14 +1,14 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { type ReactNode } from 'react';
-import { type UseFormReturn } from 'react-hook-form';
+import type { ReactNode } from 'react';
+import type { UseFormReturn } from 'react-hook-form';
 
 import { ToolPanel } from '~/components/ToolPanel';
-import { type CvInput } from '~/lib/schemas/resume';
+import type { CvInput } from '~/lib/schemas/resume';
 
 import { RemoveItemButton } from './CvListControls';
-import { type CvSectionPath } from './cvPaths';
+import type { CvSectionPath } from './cvPaths';
 import { CvTextField } from './CvTextField';
 
 export function CvSectionPanel({

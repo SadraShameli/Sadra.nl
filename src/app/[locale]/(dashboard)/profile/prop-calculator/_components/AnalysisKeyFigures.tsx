@@ -5,13 +5,13 @@ import { useMemo } from 'react';
 import { knownCaption, StatStrip } from '~/components/StatStrip';
 import { ToolPanel } from '~/components/ToolPanel';
 import { useText } from '~/lib/i18n/useText';
-import { type SimInputs, type SimOutputs } from '~/lib/prop-calculator';
+import type { SimInputs, SimOutputs } from '~/lib/prop-calculator';
 
 import { readyValue } from './bankroll/bankrollStatItems';
 import { resilienceFigures } from './resilienceModel';
 import { breakEvenWinRate, edgeFigures, zLevel } from './StrategyAnalysis';
 import { tailRiskFigures } from './TailRiskPanel';
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 import { ValueOrMissing } from './ValueOrMissing';
 
 export function AnalysisKeyFigures({

@@ -1,4 +1,4 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 
 import { accountingMetadata } from '~/app/[locale]/(dashboard)/profile/accounting/_components/accountingMetadata';
 import { AccountingPageFrame } from '~/app/[locale]/(dashboard)/profile/accounting/_components/AccountingPageFrame';
@@ -6,6 +6,8 @@ import { AccountingSection } from '~/app/[locale]/(dashboard)/profile/accounting
 import { ConnectionsManager } from '~/app/[locale]/(dashboard)/profile/accounting/_components/ConnectionsManager';
 import { NewCredentialDialog } from '~/app/[locale]/(dashboard)/profile/accounting/_components/NewCredentialDialog';
 import { requireRootUser } from '~/lib/auth/guards';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
+import { routes } from '~/lib/site/routes';
 import { HydrateClient, prefetch, trpc } from '~/trpc/server';
 
 export default function ConnectionsPage() {
@@ -26,7 +28,7 @@ export function generateMetadata(): Promise<Metadata> {
 }
 
 async function ConnectionsContent() {
-    await requireRootUser();
+    await requireRootUser(loginRedirectFor(routes.accounting.connections));
     await prefetch(trpc.accounting.credentials.list.queryOptions());
     return (
         <HydrateClient>

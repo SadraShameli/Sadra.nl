@@ -20,7 +20,7 @@ export const siteMessages = {
         sent: 'Thanks, I’ll reply soon.',
         sentHeading: {
             before: 'Message',
-            emphasis: 'sent',
+            emphasis: 'received',
         },
         writeAnother: 'Write another message',
     },
@@ -144,15 +144,15 @@ export const siteMessages = {
         collect: {
             account: {
                 name: 'Account data',
-                text: 'Your email address, name and, if you choose one, a password. Only a hash of it is stored, from which the password cannot be read back.',
+                text: 'Your email address, name and, if you choose one, a password. Only a hash of it is stored, from which the password cannot be read back. When you sign up, I get an email with your name and address.',
             },
             contactMessages: {
                 name: 'Contact messages',
-                text: 'The name, email address and message you send through the contact form, together with your IP address. They reach me by email and are not saved in the database.',
+                text: 'The name, email address and message you send through the contact form, together with your IP address. They reach me by email, in my mailbox at Google. The database keeps them until that email is sent, usually for a few seconds. If it cannot be sent, they stay for at most three months, counted again when I send them again by hand.',
             },
             errorReports: {
                 name: 'Error reports and logs',
-                text: 'When something breaks, a report goes to Sentry with the error, the page, your browser, and possibly your IP address and account ID. Sentry also gets timings of a sample of visits. My server logs note errors, logins and account changes with your account ID.',
+                text: 'When something breaks, a report goes to Sentry with the error, the page, the kind of browser you use, your IP address and, if you are logged in, your account ID. Of one visit in ten, Sentry also gets how fast the pages loaded. Your visit is never recorded. My server logs note errors, logins and account changes with your account ID.',
             },
             lifting: {
                 name: 'Lifting log',
@@ -168,11 +168,11 @@ export const siteMessages = {
             },
             requestLimits: {
                 name: 'Request limits',
-                text: 'To stop abuse, I count requests per IP address, account, session or email address. Sessions and email addresses are stored as a hash.',
+                text: 'To stop abuse, I count requests per IP address, account, session or email address. Sessions and email addresses are stored as a hash. A count is deleted at most an hour after its period is over. That period is mostly minutes, an hour or a day, and 31 days for emails you ask for and messages you send.',
             },
             sensorHub: {
                 name: 'Sensor Hub',
-                text: 'IoT devices submit sensor readings and audio recordings, some of them made at home. Readings are public: anyone can view them on this site. Only people who are logged in can play the recordings.',
+                text: 'IoT devices submit sensor readings and audio recordings, some of them made at home. Both are public: anyone can view the readings and play the recordings on this site.',
             },
             session: {
                 name: 'Session data',
@@ -189,7 +189,7 @@ export const siteMessages = {
             title: 'Contact',
         },
         dataLocation: {
-            body: 'The site and its database run on a server in the EU that I rent and manage myself. Encrypted backups are stored at Backblaze in the EU.',
+            body: 'The site and its database run on a server in the EU that I rent and manage myself. Encrypted backups are stored at Backblaze in the EU, and error reports and loading times at Sentry in the EU.',
             title: 'Data location',
         },
         heading: {
@@ -202,13 +202,13 @@ export const siteMessages = {
             title: 'What I don’t collect',
         },
         recipients: {
-            body: 'The company I rent the server from hosts the site and its database. Sentry receives error reports, and Backblaze stores the encrypted backups. Lettermint sends my emails, and Resend takes over when Lettermint fails. Google or GitHub is involved only if you log in with it.',
+            body: 'The company I rent the server from hosts the site and its database. Sentry receives error reports and loading times, and Backblaze stores the encrypted backups. Lettermint sends my emails from the EU and keeps them for 28 days. My own mailbox is at Google, so contact messages and the notice of a new account go there. Google or GitHub is involved only if you log in with it.',
             spotify:
                 'The homepage has a Spotify player. It loads from Spotify when you scroll towards it, so Spotify sees your IP address and browser even if you don’t press play.',
             title: 'Who receives data',
         },
         retention: {
-            body: 'A session lasts 30 days and is extended while you use the site. A login link works for {signInLink}; links to verify your email, reset your password or delete your account work for {otherLinks}. What you save in your account stays until you delete it.',
+            body: 'A session lasts 30 days and is extended while you use the site. A login link works for {signInLink}; links to verify your email, reset your password or delete your account work for {otherLinks}. What you save in your account stays until you delete it. The database keeps an email until it is sent. If that fails, it deletes the text of an email with a link when the link expires, and any other email after three months at most, counted again when I send it again by hand. Sentry keeps error reports and loading times for 30 days.',
             title: 'How long it lasts',
         },
         rights: {
@@ -218,7 +218,7 @@ export const siteMessages = {
             title: 'Your rights (GDPR)',
         },
         storage: {
-            body: 'Logging in sets cookies that keep you logged in and protect the login itself. A cookie remembers your language for a year. Your browser also remembers your color theme, menu layout, recent tools and saved scenarios. While you are logged in, it also keeps the last calculated figures of your prop accounts, such as risk and expected payout. They are removed when you log out or your account is deleted. Until you close the tab, it keeps your last calculation and the email address you asked a link for.',
+            body: 'Logging in sets cookies that keep you logged in and protect the login itself. A cookie remembers your language for a year. Another one remembers for a year that you logged in with this browser, so that you still get a login email when others ask for many. It holds a random number and a signature, from which your address cannot be read, and stays when you log out or delete your account; you can remove it in your browser. Your browser also remembers your color theme, menu layout, recent tools, saved scenarios and the ID of the account that was last used in it. While you are logged in, it also keeps the last calculated figures of your prop accounts, such as risk and expected payout. They are removed when you log out or your account is deleted. It keeps your last calculation until you log out or close the tab, and the email address you asked a link for until you close the tab.',
             title: 'Cookies and browser storage',
         },
         title: 'Privacy policy',

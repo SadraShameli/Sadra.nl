@@ -8,6 +8,7 @@ import {
     type SpendPayoutCurveRow,
     ToolsResponseKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
+import { latePart } from '~/components/latePart';
 import {
     DataTable,
     DataTableCardPriority,
@@ -16,7 +17,7 @@ import {
 } from '~/components/ui/data-table';
 import { FieldRow } from '~/components/ui/field';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     economicsReasonText,
@@ -32,7 +33,7 @@ import {
     isAwaitingRequestedResult,
 } from './BankrollRunStatus';
 import { BankrollSection } from './BankrollSection';
-import { type BankrollFields } from './useBankrollFields';
+import type { BankrollFields } from './useBankrollFields';
 import { useBankrollVariant } from './useBankrollVariant';
 import { useToolsRequest } from './useToolsRequest';
 
@@ -47,7 +48,12 @@ enum CurveColumn {
     NetP90 = 'net-p90',
 }
 
-const CurveChart = lazy(() => import('./CurveChart'));
+const CurveChart = lazy(
+    latePart(async () => {
+        const part = await import('./CurveChart');
+        return part.default;
+    }),
+);
 
 export function SpendPayoutCurveCard({
     fields,
@@ -137,7 +143,7 @@ function CurveTable({
     readonly attemptCost: null | number;
     readonly isLoading: boolean;
     readonly rows: readonly SpendPayoutCurveRow[];
-    readonly skeletonRows?: number;
+    readonly skeletonRows?: number | undefined;
 }) {
     const engineText = useText('propEngine');
     const text = useText('propToolPages.bankroll.curve');

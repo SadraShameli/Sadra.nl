@@ -1,5 +1,5 @@
-import { type propEngineOptimizeMessages } from '~/lib/i18n/messages/en/propEngine/optimize';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propEngineOptimizeMessages } from '~/lib/i18n/messages/en/propEngine/optimize';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropEngineOptimizeMessages: Translated<
     typeof propEngineOptimizeMessages

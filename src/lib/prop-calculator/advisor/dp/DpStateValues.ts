@@ -3,21 +3,21 @@ import {
     DpSampleStage,
     DpSamplesUnavailableReason,
 } from '~/lib/prop-calculator/advisor/DpAdviceRow';
-import { type DocumentedPolicySpec } from '~/lib/prop-calculator/advisor/policy';
+import type { DocumentedPolicySpec } from '~/lib/prop-calculator/advisor/policy';
 import {
     VALUE_CHAIN_STEP_ORDER,
     valueChainStepAccount,
     ValueChainStepKind,
 } from '~/lib/prop-calculator/advisor/value';
-import {
-    type AccountState,
-    type DpTradeValue,
-    type DpValueReading,
-    type EvalStateValueResult,
-    type FundedCycleSnapshot,
+import type {
+    AccountState,
+    DpTradeValue,
+    DpValueReading,
+    EvalStateValueResult,
+    FundedCycleSnapshot,
 } from '~/lib/prop-calculator/core';
 import { centsOf } from '~/lib/prop-calculator/core/EvalDayTopology';
-import { type FundedStateValueResult } from '~/lib/prop-calculator/core/FundedStateValue';
+import type { FundedStateValueResult } from '~/lib/prop-calculator/core/FundedStateValue';
 
 import {
     type DpAdviceAccount,

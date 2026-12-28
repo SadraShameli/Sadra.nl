@@ -1,14 +1,5 @@
 import { describe, expect, it } from 'vitest';
-
-import { payoutTimingCardOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/payoutTimingModel';
-import {
-    AccountEventKind,
-    AccountStatus,
-    PayoutStatus,
-} from '~/lib/prop-accounts/core';
-import { payoutTiming } from '~/lib/prop-accounts/metrics';
-
-import { OVERVIEW_TEXT } from '../../../../stubs/overviewText';
+import { OVERVIEW_TEXT } from '~tests/stubs/overviewText';
 import {
     account,
     EVAL_PLAN,
@@ -17,8 +8,16 @@ import {
     OTHER_FIRM_EVAL_PLAN,
     payout,
     purchased,
-} from '../../../lib/prop-accounts/metrics/ledgerFixtures';
-import { EM_DASH } from '../../../proseDashes';
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
+import { EM_DASH } from '~tests/unit/proseDashes';
+
+import { payoutTimingCardOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/payoutTimingModel';
+import {
+    AccountEventKind,
+    AccountStatus,
+    PayoutStatus,
+} from '~/lib/prop-accounts/core';
+import { payoutTiming } from '~/lib/prop-accounts/metrics';
 
 const TODAY = '2026-06-01';
 

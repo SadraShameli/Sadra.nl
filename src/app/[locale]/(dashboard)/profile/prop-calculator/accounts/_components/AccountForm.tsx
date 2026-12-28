@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { type BaseSyntheticEvent, useId, useRef, useState } from 'react';
 import {
@@ -17,6 +16,7 @@ import { z } from 'zod';
 import { useTodayIsoDate } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
 import { SaveBar } from '~/components/dashboard';
 import { DetailList } from '~/components/DetailList';
+import { useEndVisit } from '~/components/FreshVisit';
 import { LabelWithInfo } from '~/components/LabelWithInfo';
 import { LoadNotice } from '~/components/LoadedContent';
 import {
@@ -87,10 +87,11 @@ import {
     MAX_ACCOUNT_LABEL_LENGTH,
 } from '~/lib/schemas/propAccounts';
 import { routes } from '~/lib/site/routes';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import { AccountActionsMenu } from './AccountActionsMenu';
-import { type AccountDetailText } from './AccountDetailText';
+import type { AccountDetailText } from './AccountDetailText';
 import {
     ACCOUNT_LIST_INPUT,
     accountFirmLabel,
@@ -138,8 +139,8 @@ import {
     parseSnapshotForm,
     parseTagsText,
     type SnapshotDraft,
-    snapshotDraftWarnings,
     type SnapshotDraftWarnings,
+    snapshotDraftWarnings,
     type SnapshotFieldIssue,
     type SnapshotFormResult,
     SnapshotFormResultKind,
@@ -147,7 +148,7 @@ import {
     validateSnapshotDraft,
 } from './snapshotFieldRules';
 import { SnapshotFields } from './SnapshotFields';
-import { type SnapshotPlausibilityContext } from './snapshotPlausibilityIssues';
+import type { SnapshotPlausibilityContext } from './snapshotPlausibilityIssues';
 import {
     StoredFormValues,
     StoredSelectValue,
@@ -2040,6 +2041,7 @@ function useAccountFormSubmit({
     const { t } = useText('propAccountDetail');
     const api = useTRPC();
     const router = useRouter();
+    const endVisit = useEndVisit();
     const queryClient = useQueryClient();
     const create = useMutation(
         api.propAccounts.account.create.mutationOptions(),
@@ -2176,6 +2178,7 @@ function useAccountFormSubmit({
             await queryClient.invalidateQueries(api.propAccounts.pathFilter());
         }
         form.reset(values);
+        endVisit();
         router.push(
             stored === null
                 ? routes.propCalculator.accounts.index

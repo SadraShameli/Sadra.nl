@@ -1,6 +1,14 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    ledger,
+    payout,
+    purchased,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import { measuredHazardsOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/rulebook/rulebookFormValues';
 import {
@@ -16,15 +24,6 @@ import {
     liveTransferRate,
     LiveTransferRateUnavailable,
 } from '~/lib/prop-accounts/firms';
-
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    ledger,
-    payout,
-    purchased,
-} from '../../../lib/prop-accounts/metrics/ledgerFixtures';
 
 interface FakeQuery {
     data: unknown;
@@ -50,12 +49,12 @@ const harness = vi.hoisted((): Harness => ({
     session: { data: undefined },
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => harness.session,
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {
@@ -359,7 +358,8 @@ describe('useMeasuredHazards (PT-73, F-V26)', () => {
         harness.fees = { data: [] };
         harness.payouts = { data: rows.payouts };
 
-        const logged = vi.spyOn(console, 'error').mockImplementation(vi.fn());
+        const told = vi.fn();
+        vi.stubGlobal('reportError', told);
         expect(() => {
             renderProbe();
         }).not.toThrow();
@@ -371,7 +371,6 @@ describe('useMeasuredHazards (PT-73, F-V26)', () => {
             refreshFailed: false,
             unavailable: {},
         });
-        expect(logged).toHaveBeenCalledTimes(1);
-        logged.mockRestore();
+        expect(told).toHaveBeenCalledOnce();
     });
 });

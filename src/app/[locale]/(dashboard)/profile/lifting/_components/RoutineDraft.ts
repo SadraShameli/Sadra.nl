@@ -1,11 +1,11 @@
-import { type ZodNumber } from 'zod';
+import type { ZodNumber } from 'zod';
 
 import { isWorkingSetType } from '~/lib/lifting/math/volume';
 import {
     type CreateRoutineInput,
     routineBlockSchema,
 } from '~/lib/lifting/schemas';
-import { type SetType } from '~/lib/lifting/types';
+import type { SetType } from '~/lib/lifting/types';
 
 export interface RoutineSourceExercise {
     readonly exercise: {

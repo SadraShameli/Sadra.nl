@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { posixPath } from '~tests/unit/posixPath';
 
 import { dollars, fraction } from '~/lib/prop-calculator/core';
 import {
@@ -18,8 +20,6 @@ import {
     spendPayoutCurve,
     spendPayoutCurveOfRun,
 } from '~/lib/prop-calculator/economics';
-
-import { posixPath } from '../../../posixPath';
 
 const THREE_POINT_NETS = [
     ...Array.from({ length: 80 }, () => -250),

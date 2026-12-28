@@ -24,7 +24,7 @@ import {
     type TrackedDailyLossLimitContext,
 } from './DailyLossLimit';
 import { type AffordableRoom, resolveAffordableRoom } from './DayPolicy';
-import { type DrawdownStrategy } from './DrawdownStrategy';
+import type { DrawdownStrategy } from './DrawdownStrategy';
 import {
     type CouponDiscounts,
     type FeeSchedule,
@@ -36,7 +36,7 @@ import {
     type OneTimeEarlyWithdrawal,
     PayoutDayGateBasis,
 } from './FundedPayoutCycle';
-import { type FundedResetPolicy } from './FundedReset';
+import type { FundedResetPolicy } from './FundedReset';
 import {
     assertValidCalendarWeekInactivityRule,
     type CalendarWeekInactivityRule,
@@ -51,7 +51,7 @@ import {
     percent,
     type ProfitShareMultiplier,
 } from './lib/units';
-import { type PayoutBuffer } from './PayoutBuffer';
+import type { PayoutBuffer } from './PayoutBuffer';
 import {
     FlatPayoutCap,
     type PayoutCapRegime,
@@ -79,7 +79,7 @@ import {
 } from './PayoutTiers';
 import { PeakRatchet } from './PeakRatchet';
 import { PlanAvailability } from './PlanAvailability';
-import { type PlanId } from './PlanId';
+import type { PlanId } from './PlanId';
 import { fundedContractLimit } from './PositionSizing';
 import { NEW_YORK_FUTURES_RESET, type SessionReset } from './SessionReset';
 import {
@@ -118,13 +118,13 @@ export interface PlanInit {
     availability?: PlanAvailability;
     basketDiscount?: BasketDiscount;
     bulkDiscount?: { minAccounts: number; percent: Fraction0to1 };
-    calendarWeekInactivity?: CalendarWeekInactivityRule;
+    calendarWeekInactivity?: CalendarWeekInactivityRule | undefined;
     consistency: ConsistencyRule | null;
-    contractLimits?: ContractLimits;
+    contractLimits?: ContractLimits | undefined;
     drawdown: DrawdownStrategy;
     evalAccessWindowDays?: null | number;
     evalDailyLossLimit: DailyLossLimitConfig;
-    evalDailyLossLimitBreach?: DailyLossLimitBreachEffect;
+    evalDailyLossLimitBreach?: DailyLossLimitBreachEffect | undefined;
     evalMaxConsecutiveIdleDays?: null | number;
     feeRefundWithFirstPayout?: Dollars;
     fees: FeeSchedule;
@@ -140,34 +140,34 @@ export interface PlanInit {
     isInstantFunded?: boolean;
     isSizedInContracts?: boolean;
     label: string;
-    laterEvalTargets?: readonly Dollars[];
-    lifetimeDollarCapScope?: LifetimeCapScope;
-    maxConsecutiveIdleDays?: number;
-    maxEvalTradingDays?: number;
+    laterEvalTargets?: readonly Dollars[] | undefined;
+    lifetimeDollarCapScope?: LifetimeCapScope | undefined;
+    maxConsecutiveIdleDays?: number | undefined;
+    maxEvalTradingDays?: number | undefined;
     maxFundedAccounts: number;
     maxLifetimePayoutDollars?: Dollars;
-    maxLifetimePayouts?: number;
+    maxLifetimePayouts?: number | undefined;
     minDaysAfterPassForPayout?: number;
     minDaysAfterPassForPayoutPerCycle?: number;
     minPayoutProfit?: Dollars;
-    minPayoutProfitPerCycle?: Dollars;
-    minPayoutRequest?: Dollars;
-    minQualifyingDayProfit?: Dollars | null;
-    minRetainedCushionOverride?: Dollars;
+    minPayoutProfitPerCycle?: Dollars | undefined;
+    minPayoutRequest?: Dollars | undefined;
+    minQualifyingDayProfit?: Dollars | null | undefined;
+    minRetainedCushionOverride?: Dollars | undefined;
     minTradingDays: number;
-    oneTimeEarlyWithdrawal?: OneTimeEarlyWithdrawal;
-    payoutBalanceShareCap?: Fraction0to1;
+    oneTimeEarlyWithdrawal?: OneTimeEarlyWithdrawal | undefined;
+    payoutBalanceShareCap?: Fraction0to1 | undefined;
     payoutBuffer?: PayoutBuffer;
-    payoutCapOverride?: PayoutCapStrategy;
+    payoutCapOverride?: PayoutCapStrategy | undefined;
     payoutDayGateBasis?: PayoutDayGateBasis;
     payoutFloorEffect?: PayoutFloorEffect;
-    payoutLadder?: null | PayoutLadder;
+    payoutLadder?: null | PayoutLadder | undefined;
     payoutMethodFee?: Dollars;
     payoutProfitPool?: PayoutProfitPool;
     payoutProfitShare?: ProfitShareMultiplier;
-    payoutRequestCap?: Dollars;
+    payoutRequestCap?: Dollars | undefined;
     payoutTiers: readonly PayoutTier[];
-    payoutTiersFromPayout?: readonly PayoutCountSplitTier[];
+    payoutTiersFromPayout?: readonly PayoutCountSplitTier[] | undefined;
     profitTarget: Dollars;
     sessionReset?: SessionReset;
     takesFundedReset?: boolean;

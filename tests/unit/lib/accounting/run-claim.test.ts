@@ -1,17 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { RunOutcome, RunStatus } from '~/lib/accounting/runs/types';
+import type { FakeRow, IssuedQuery } from '~tests/unit/server/fakeDatabase';
 
 import { RunId, UserId } from '~/lib/accounting/core/ids';
 import { failureOf } from '~/lib/accounting/runs/failureOf';
 import { accountingRunRepo } from '~/lib/accounting/runs/repo';
+import type { RunOutcome, RunStatus } from '~/lib/accounting/runs/types';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { errorTextIn } from '~/lib/i18n/errorTextIn';
 import { Locale } from '~/lib/i18n/Locale';
 import { accountingRouter } from '~/server/api/routers/accounting';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
-import type { FakeRow, IssuedQuery } from '../../server/fakeDatabase';
 
 const RUN_ID = '7c9e6679-7425-40de-944b-e07fc1f90ae7';
 const OTHER_RUN_ID = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
@@ -28,7 +26,8 @@ const fake = vi.hoisted(() => ({
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {
     const { databaseSchema } = await import('~/server/db/databaseSchema');
-    const { createFakeDatabase } = await import('../../server/fakeDatabase');
+    const { createFakeDatabase } =
+        await import('~tests/unit/server/fakeDatabase');
     const { database, queries } = createFakeDatabase((query) => {
         if (query.text.startsWith('select "id", "outcomes"')) return fake.rows;
         return fake.rows.slice(0, 1);

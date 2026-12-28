@@ -1,10 +1,8 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { type FieldErrors } from 'react-hook-form';
+import type { FieldErrors } from 'react-hook-form';
 import { z } from 'zod';
-
-import type { CredentialDescriptor } from '~/lib/accounting/credentials/index';
 
 import {
     Field,
@@ -22,6 +20,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '~/components/ui/select';
+import type { CredentialDescriptor } from '~/lib/accounting/credentials/index';
 import {
     CredentialKind,
     CredentialRole,

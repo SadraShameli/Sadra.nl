@@ -1,6 +1,17 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { englishPart } from '~tests/stubs/accountsText';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    fee,
+    INSTANT_PLAN,
+    ledger,
+    payout,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import {
     type RealizedLossRisk,
@@ -13,20 +24,9 @@ import {
     addIsoDays,
     FeeKind,
 } from '~/lib/prop-accounts/core';
-import { type Dollars } from '~/lib/prop-calculator';
+import type { Dollars } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
-import { type Quantity } from '~/lib/prop-calculator/economics';
-
-import { englishPart } from '../../../../stubs/accountsText';
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    fee,
-    INSTANT_PLAN,
-    ledger,
-    payout,
-} from '../metrics/ledgerFixtures';
+import type { Quantity } from '~/lib/prop-calculator/economics';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../../../../..');
 const THREE_POINT_COST_CENTS = 25_000;

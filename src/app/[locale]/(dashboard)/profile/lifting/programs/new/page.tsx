@@ -1,14 +1,16 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { ProgramEditor } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/ProgramEditor';
 import { DashboardPage } from '~/components/dashboard';
+import { FreshVisit } from '~/components/FreshVisit';
 import { PageTransition } from '~/components/PageTransition';
 import { PendingPage } from '~/components/PendingPage';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { EMPTY_PROGRAM_DRAFT } from '~/lib/lifting/programs/ProgramDraft';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -49,6 +51,10 @@ export default async function NewProgramPage() {
 }
 
 async function NewProgramContent() {
-    await requireSessionUser();
-    return <ProgramEditor draft={EMPTY_PROGRAM_DRAFT} />;
+    await requireSessionUser(loginRedirectFor(routes.lifting.programNew));
+    return (
+        <FreshVisit>
+            <ProgramEditor draft={EMPTY_PROGRAM_DRAFT} />
+        </FreshVisit>
+    );
 }

@@ -64,7 +64,7 @@ class HandBuiltRule extends DocumentedRule<FundedRuleContext> {
         return this.sizing;
     }
 
-    protected tradeAfter(): NextTrade {
+    protected override tradeAfter(): NextTrade {
         return this.trade;
     }
 }

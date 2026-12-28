@@ -8,6 +8,7 @@ import {
     TOOL_CATALOG,
     ToolId,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
+import { inOwnWords } from '~/lib/i18n/addressWords';
 import { Locale } from '~/lib/i18n/Locale';
 import { languageAlternates } from '~/lib/i18n/localePath';
 import { dutchToolBlurbMessages } from '~/lib/i18n/messages/nl/propToolPages/tools';
@@ -28,6 +29,8 @@ vi.mock('next-intl/server', async () => {
 
 const MAX_DUTCH_BLURB_LENGTH = 160;
 
+const dutch = (route: string) => `/nl${inOwnWords(route, Locale.Dutch)}`;
+
 describe('the prop calculator metadata in Dutch', () => {
     it('gives a tool page its Dutch title, description, canonical and hreflang', async () => {
         const metadata = await buildToolMetadata(ToolId.PositionSize);
@@ -37,19 +40,19 @@ describe('the prop calculator metadata in Dutch', () => {
             `${dutchToolBlurbMessages['position-size']} Voor ${ALL_FIRMS.length} futures prop firms.`,
         );
         expect(metadata.alternates).toEqual({
-            canonical: `/nl${route}`,
+            canonical: dutch(route),
             languages: languageAlternates(route),
         });
         expect(metadata.openGraph).toMatchObject({
             locale: 'nl_NL',
-            url: `/nl${route}`,
+            url: dutch(route),
         });
     });
 
     it('points every tool page at its own Dutch address', async () => {
         for (const { id, route } of TOOL_CATALOG) {
             const { alternates } = await buildToolMetadata(id);
-            expect(alternates?.canonical).toBe(`/nl${route}`);
+            expect(alternates?.canonical).toBe(dutch(route));
         }
     });
 
@@ -60,7 +63,7 @@ describe('the prop calculator metadata in Dutch', () => {
             'Kans om de eval te halen, dagen, kosten en payouts voor',
         );
         expect(metadata.alternates?.canonical).toBe(
-            `/nl${routes.propCalculator.index}`,
+            dutch(routes.propCalculator.index),
         );
     });
 

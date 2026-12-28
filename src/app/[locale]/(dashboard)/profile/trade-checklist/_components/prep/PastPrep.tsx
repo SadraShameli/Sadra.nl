@@ -2,9 +2,8 @@
 
 import { Check, Minus } from 'lucide-react';
 
-import type { DailyPreparationRow } from '~/lib/schemas/tradingRows';
-
 import { useText } from '~/lib/i18n/useText';
+import type { DailyPreparationRow } from '~/lib/schemas/tradingRows';
 import { PREP_CHECK_KEYS } from '~/lib/trading/types';
 
 export function PastPrep({ row }: { readonly row: DailyPreparationRow }) {
@@ -38,7 +37,10 @@ export function PastPrep({ row }: { readonly row: DailyPreparationRow }) {
             {row.notes !== null && row.notes !== '' && (
                 <div>
                     <p className="m-0 font-medium">{t('shared.notes')}</p>
-                    <p className="m-0 mt-1 whitespace-pre-wrap text-ink-muted">
+                    <p
+                        className="m-0 mt-1 whitespace-pre-wrap text-ink-muted"
+                        dir="auto"
+                    >
                         {row.notes}
                     </p>
                 </div>

@@ -1,7 +1,6 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, LazyMotion, m } from 'framer-motion';
 import {
     ArrowLeft,
     ArrowRight,
@@ -9,11 +8,14 @@ import {
     ChevronDown,
     Sparkles,
 } from 'lucide-react';
-import { type ReactNode, useMemo, useRef, useState } from 'react';
+import {
+    type MouseEvent,
+    type ReactNode,
+    useMemo,
+    useRef,
+    useState,
+} from 'react';
 import { type FieldPath, FormProvider, useForm } from 'react-hook-form';
-
-import type { Answers, AssessmentResult } from '~/lib/schemas/trading';
-import type { TradingPlanRow } from '~/lib/schemas/tradingRows';
 
 import { SaveBar } from '~/components/dashboard';
 import { useBlockNavigationWhile } from '~/components/NavigationBlocker';
@@ -29,7 +31,10 @@ import {
 } from '~/components/ui/dropdown-menu';
 import { Progress } from '~/components/ui/progress';
 import { useText } from '~/lib/i18n/useText';
+import type { Answers, AssessmentResult } from '~/lib/schemas/trading';
+import type { TradingPlanRow } from '~/lib/schemas/tradingRows';
 import { findCurrentWindow, scoreAssessment } from '~/lib/trading/scoring';
+import { zodResolver } from '~/lib/zodResolver';
 
 import { ChecklistFrame } from './ChecklistFrame';
 import {
@@ -101,16 +106,21 @@ export function WizardStepper({
         if (isValid) goTo(target);
     };
 
-    const submit = methods.handleSubmit(
-        (answers) => onSubmit(answers, scoreAssessment(plan.config, answers)),
-        (errors) => {
-            const open = WIZARD_STEPS.filter((id) => errors[id] !== undefined);
-            setDoneSteps(
-                (done) => new Set([...done].filter((id) => !open.includes(id))),
-            );
-            if (open[0] !== undefined) goTo(open[0]);
-        },
-    );
+    const submit = (event: MouseEvent) =>
+        methods.handleSubmit(
+            (answers) =>
+                onSubmit(answers, scoreAssessment(plan.config, answers)),
+            (errors) => {
+                const open = WIZARD_STEPS.filter(
+                    (id) => errors[id] !== undefined,
+                );
+                setDoneSteps(
+                    (done) =>
+                        new Set([...done].filter((id) => !open.includes(id))),
+                );
+                if (open[0] !== undefined) goTo(open[0]);
+            },
+        )(event);
 
     return (
         <FormProvider {...methods}>
@@ -178,22 +188,32 @@ export function WizardStepper({
                             </p>
                         </div>
 
-                        <AnimatePresence initial={false} mode="wait">
-                            <motion.div
-                                animate={{ opacity: 1, x: 0 }}
-                                exit={{ opacity: 0, x: -24 }}
-                                initial={{ opacity: 0, x: 24 }}
-                                key={step}
-                                transition={{ duration: 0.2 }}
-                            >
-                                <StepBody config={plan.config} step={step} />
-                            </motion.div>
-                        </AnimatePresence>
+                        <LazyMotion features={loadStepAnimation} strict>
+                            <AnimatePresence initial={false} mode="wait">
+                                <m.div
+                                    animate={{ opacity: 1, x: 0 }}
+                                    exit={{ opacity: 0, x: -24 }}
+                                    initial={{ opacity: 0, x: 24 }}
+                                    key={step}
+                                    transition={{ duration: 0.2 }}
+                                >
+                                    <StepBody
+                                        config={plan.config}
+                                        step={step}
+                                    />
+                                </m.div>
+                            </AnimatePresence>
+                        </LazyMotion>
                     </CardContent>
                 </Card>
             </ChecklistFrame>
         </FormProvider>
     );
+}
+
+async function loadStepAnimation() {
+    const { domAnimation } = await import('framer-motion');
+    return domAnimation;
 }
 
 function stepFields(

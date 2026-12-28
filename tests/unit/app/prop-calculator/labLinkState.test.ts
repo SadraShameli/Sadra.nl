@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { englishOf } from '~tests/stubs/engineText';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import {
     type CalculatorAction,
@@ -29,10 +32,6 @@ import {
 } from '~/lib/prop-calculator';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 import { MAX_LAB_SCENARIOS } from '~/lib/schemas/url';
-
-import { englishOf } from '../../../stubs/engineText';
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
 
 function throwingDecode(): never {
     throw new Error('decode failed');

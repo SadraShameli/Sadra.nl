@@ -1,18 +1,18 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { AlertCircle, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 import { useForm, useFormState, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
-import { type z } from 'zod';
+import type { z } from 'zod';
 
 import { FormDialog } from '~/components/FormDialog';
 import { Alert, AlertDescription } from '~/components/ui/alert';
 import { Button } from '~/components/ui/button';
 import { Dialog, DialogTrigger } from '~/components/ui/dialog';
+import { useOnLeave } from '~/components/useOnLeave';
 import {
     type CredentialDescriptor,
     CredentialRegistry,
@@ -21,6 +21,7 @@ import {
     type CredentialCreateInput,
     credentialCreateSchema,
 } from '~/lib/schemas/accounting';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { CredentialFormFields, defaultMetaFor } from './CredentialFormFields';
@@ -30,6 +31,7 @@ import { useRefreshCredentials } from './useRefreshCredentials';
 export function NewCredentialDialog() {
     const t = useTranslations('accounting.connections.form');
     const [open, setOpen] = useState(false);
+    useOnLeave(() => setOpen(false));
     const [first] = CredentialRegistry.instance.list();
 
     if (!first) {
@@ -115,6 +117,7 @@ function NewCredentialForm({
     return (
         <FormDialog
             form={form}
+            holdsSecret
             onCancel={onClose}
             onSubmit={save}
             pending={creationMutation.isPending}

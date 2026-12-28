@@ -7,8 +7,13 @@ export enum EmailKind {
     LocationCreated = 'location-created',
     LoudnessAlert = 'loudness-alert',
     MagicLink = 'magic-link',
+    NewcomerMagicLink = 'newcomer-magic-link',
+    NewcomerPasswordReset = 'newcomer-password-reset',
     PasswordReset = 'password-reset',
     ReadingCreated = 'reading-created',
     RecordingCreated = 'recording-created',
     SignUpNotification = 'sign-up-notification',
+    SpareContact = 'spare-contact',
+    SpareLink = 'spare-link',
+    SpareLoginLink = 'spare-login-link',
 }

@@ -13,7 +13,7 @@ import {
     restErrorResponse,
 } from '~/server/api/restRequest';
 import { db } from '~/server/db';
-import { markIotReadingsStale } from '~/server/iot/IotPublicReads';
+import { markIotReadingsStale } from '~/server/iot/iotCache';
 import { caller } from '~/trpc/server';
 
 export async function GET(request: NextRequest) {

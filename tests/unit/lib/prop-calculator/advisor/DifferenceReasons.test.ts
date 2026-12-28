@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { englishMessages } from '~/lib/i18n/messages/en';
 import { dollars } from '~/lib/prop-calculator';
@@ -18,8 +19,6 @@ import {
     SizingConstraint,
     StartBasis,
 } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 const SIZING_CONSTRAINT_TEXT =
     englishMessages.propEngine.advisor.sizing.constraint;

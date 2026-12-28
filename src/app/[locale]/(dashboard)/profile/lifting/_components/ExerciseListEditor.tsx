@@ -17,8 +17,8 @@ import { useText } from '~/lib/i18n/useText';
 import {
     type ExerciseDraft,
     ExerciseField,
-    exerciseProblems,
     type ExerciseProblems,
+    exerciseProblems,
 } from '~/lib/lifting/programs/ProgramDraft';
 
 import { AddExerciseSheet } from './log/AddExerciseSheet';
@@ -265,7 +265,7 @@ function ExerciseTitle({
                 </Button>
             </SortableItemHandle>
             <p className="m-0 min-w-0 flex-1 text-sm font-medium wrap-anywhere text-ink">
-                {name}
+                <bdi>{name}</bdi>
             </p>
             <Button
                 aria-label={t('exerciseList.remove', { name })}

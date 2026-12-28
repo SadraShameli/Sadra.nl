@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-
-import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import {
     buildDefaultLabScenarios,
@@ -10,6 +10,7 @@ import {
     nextLabScenario,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import { buildSimInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorSimInputs';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import { SizingMode } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import {
     ApexVariant,
@@ -22,9 +23,6 @@ import {
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 import { CALCULATOR_SCALAR_BOUNDS } from '~/lib/schemas/url';
-
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
 
 function apex() {
     const firm = ALL_FIRMS.find((f) => f.id === FirmId.Apex);

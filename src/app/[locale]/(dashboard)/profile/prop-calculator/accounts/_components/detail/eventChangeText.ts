@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import {
     type AccountEventChange,
     AccountEventKind,

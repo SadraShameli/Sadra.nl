@@ -1,4 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
+import {
+    assertInsertedForUser,
+    assertUserScopedWhere,
+    createFakeDatabase,
+    type FakeRow,
+    insertedColumnValues,
+} from '~tests/unit/server/fakeDatabase';
 
 import { errorText } from '~/lib/i18n/ErrorText';
 import { errorTextIn } from '~/lib/i18n/errorTextIn';
@@ -17,14 +24,6 @@ import {
 } from '~/lib/schemas/richText';
 import { resumeRouter } from '~/server/api/routers/resume';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
-import {
-    assertInsertedForUser,
-    assertUserScopedWhere,
-    createFakeDatabase,
-    type FakeRow,
-    insertedColumnValues,
-} from '../fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/lib/auth/server', () => ({

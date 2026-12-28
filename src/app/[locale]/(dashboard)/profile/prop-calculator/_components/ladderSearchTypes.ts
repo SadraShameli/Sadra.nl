@@ -1,11 +1,11 @@
-import {
-    type CouponDiscounts,
-    type DayStopRule,
-    type InstrumentSymbol,
-    type LadderGridConfig,
-    type LadderScoreRanking,
-    type Plan,
-    type RungSizing,
+import type {
+    CouponDiscounts,
+    DayStopRule,
+    InstrumentSymbol,
+    LadderGridConfig,
+    LadderScoreRanking,
+    Plan,
+    RungSizing,
 } from '~/lib/prop-calculator';
 
 export enum LadderRunPhase {

@@ -1,6 +1,6 @@
-import { type RowData } from '@tanstack/react-table';
+import type { RowData } from '@tanstack/react-table';
 
-import { type DataTableColumn } from '~/components/ui/data-table';
+import type { DataTableColumn } from '~/components/ui/data-table';
 
 export function columnWhenAnyRow<TRow extends RowData>(
     rows: readonly TRow[],

@@ -1,6 +1,6 @@
-import {
-    type CopyGroupWorkerMember,
-    type CopyGroupWorkerRequest,
+import type {
+    CopyGroupWorkerMember,
+    CopyGroupWorkerRequest,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/copyGroupWorkerMessages';
 import {
     buildDocumentedSpec,
@@ -12,8 +12,8 @@ import {
     memberPolicyOverridesOf,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/personalRuleOptions';
 import { errorMessage } from '~/lib/errorMessage';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { TextContext } from '~/lib/i18n/Translator';
 import {
     CENTS_PER_DOLLAR,
     type Dollars,
@@ -37,8 +37,8 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { documentedLiveTransferHazard } from '~/lib/prop-calculator/advisor/policy';
 import { startStateOf } from '~/lib/prop-calculator/advisor/value';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
-import { type CopyGroupSimulationOutputs } from '~/lib/prop-calculator/simulator';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+import type { CopyGroupSimulationOutputs } from '~/lib/prop-calculator/simulator';
 
 export enum CopyGroupSimulationPlanKind {
     Ready = 'ready',

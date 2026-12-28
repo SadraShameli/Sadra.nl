@@ -1,7 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, expectTypeOf, it } from 'vitest';
 import { z } from 'zod';
+import { englishIssues } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     DayStopRuleKind,
@@ -31,9 +34,6 @@ import {
     PlausibilityLevel,
     type PlausibilityThresholds,
 } from '~/lib/prop-calculator/economics';
-
-import { englishIssues } from '../../../../stubs/accountsText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 const PROP_CALCULATOR_SOURCE = path.join(
     process.cwd(),

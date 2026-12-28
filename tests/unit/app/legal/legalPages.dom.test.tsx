@@ -1,10 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { hrefOf, render, unmountAll } from '~tests/unit/app/auth/authScreen';
 
 import PrivacyPage from '~/app/[locale]/(app)/legal/privacy/page';
 import TermsPage from '~/app/[locale]/(app)/legal/terms/page';
 import { routes } from '~/lib/site/routes';
-
-import { hrefOf, render, unmountAll } from '../auth/authScreen';
 
 const PAGES = [
     ['privacy policy', PrivacyPage, 'Privacy policy'],
@@ -71,7 +70,7 @@ describe('legal pages', () => {
     it('dates both pages and names where the database is', async () => {
         await render(await PrivacyPage());
         const text = document.body.textContent;
-        expect(text).toContain('Last updated: 26 Dec 2026');
+        expect(text).toContain('Last updated: 28 Dec 2026');
         expect(text).toContain(
             'The site and its database run on a server in the EU that I rent and manage myself.',
         );

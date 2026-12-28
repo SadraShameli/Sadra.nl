@@ -3,9 +3,9 @@
 import { useTranslations } from 'next-intl';
 import { useFieldArray, type UseFormReturn } from 'react-hook-form';
 
-import { type CvInput } from '~/lib/schemas/resume';
+import type { CvInput } from '~/lib/schemas/resume';
 
-import { type CvSectionPath } from './cvPaths';
+import type { CvSectionPath } from './cvPaths';
 import { CvSortableList, CvSortableVariant } from './CvSortableList';
 import { CvTagsField } from './CvTagsField';
 import { CvTextField } from './CvTextField';

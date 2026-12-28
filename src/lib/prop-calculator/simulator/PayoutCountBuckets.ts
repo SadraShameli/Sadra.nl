@@ -1,0 +1,1 @@
+export const FUNDED_PAYOUT_COUNT_TAIL_BUCKET = 10;

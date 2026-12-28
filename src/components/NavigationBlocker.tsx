@@ -2,20 +2,36 @@
 
 import { useTranslations } from 'next-intl';
 import {
+    type ComponentType,
     createContext,
+    type Dispatch,
+    lazy,
     type ReactNode,
-    type RefObject,
+    type SetStateAction,
+    Suspense,
     useContext,
     useEffect,
+    useEffectEvent,
     useRef,
     useState,
 } from 'react';
 
-import { ConfirmDialog } from '~/components/ui/confirm-dialog';
-import { type AppHref, type AppRoute } from '~/lib/i18n/AppRoute';
-import { splitLocale } from '~/lib/i18n/localePath';
+import { isPageCovered } from '~/lib/auth/pageCover';
+import type { AppHref, AppRoute } from '~/lib/i18n/AppRoute';
 import { Link, type LinkProperties, useRouter } from '~/lib/i18n/navigation';
 import { parseSameOriginRoute } from '~/lib/site/routes';
+
+import type { LeaveDialogProperties } from './LeaveDialog';
+import { targetOf } from './pageLeave';
+import { discardShownVisit } from './pageVisit';
+
+const LeaveDialog = lazy(async (): Promise<LoadedLeaveDialog> => {
+    try {
+        return await import('./LeaveDialog');
+    } catch {
+        return { default: BrowserLeaveDialog };
+    }
+});
 
 interface Leave {
     readonly destination?: AppRoute;
@@ -23,11 +39,15 @@ interface Leave {
     readonly run?: () => void;
 }
 
+interface LoadedLeaveDialog {
+    readonly default: ComponentType<LeaveDialogProperties>;
+}
+
 interface NavigationBlockerState {
     readonly askToLeave: (leave: Leave) => void;
     readonly isBlocked: boolean;
-    readonly isLeavingSite: RefObject<boolean>;
-    readonly setIsBlocked: (isBlocked: boolean) => void;
+    readonly setUnsavedCount: Dispatch<SetStateAction<number>>;
+    readonly stayOnSite: () => void;
 }
 
 export class NavigationBlockerMissingError extends Error {
@@ -69,32 +89,53 @@ export function NavigationBlockerProvider({
     readonly children: ReactNode;
 }) {
     const router = useRouter();
-    const t = useTranslations('common');
-    const [isBlocked, setIsBlocked] = useState(false);
+    const [unsavedCount, setUnsavedCount] = useState(0);
+    const isBlocked = unsavedCount > 0;
+    const [hasBeenBlocked, setHasBeenBlocked] = useState(false);
+    if (isBlocked && !hasBeenBlocked) setHasBeenBlocked(true);
     const [leave, askToLeave] = useState<Leave | null>(null);
     const isLeavingSite = useRef(false);
+    useEffect(() => {
+        if (!isBlocked) return undefined;
+        const warnBeforeUnload = (event: BeforeUnloadEvent) => {
+            if (!isLeavingSite.current) event.preventDefault();
+        };
+        window.addEventListener('beforeunload', warnBeforeUnload);
+        const releaseHistory = holdHistoryTraversal(askToLeave);
+        return () => {
+            releaseHistory();
+            window.removeEventListener('beforeunload', warnBeforeUnload);
+        };
+    }, [isBlocked]);
     return (
         <NavigationBlockerContext
-            value={{ askToLeave, isBlocked, isLeavingSite, setIsBlocked }}
+            value={{
+                askToLeave,
+                isBlocked,
+                setUnsavedCount,
+                stayOnSite: () => {
+                    isLeavingSite.current = false;
+                },
+            }}
         >
             {children}
-            <ConfirmDialog
-                cancelLabel={t('discardChanges.keepEditing')}
-                confirmLabel={t('discardChanges.confirm')}
-                description={t('navigationBlocker.description')}
-                onConfirm={() => {
-                    isLeavingSite.current = leave?.isLeavingSite === true;
-                    leave?.run?.();
-                    if (leave?.destination !== undefined) {
-                        router.push(leave.destination);
-                    }
-                }}
-                onOpenChange={(isOpen) => {
-                    if (!isOpen) askToLeave(null);
-                }}
-                open={leave !== null}
-                title={t('discardChanges.title')}
-            />
+            {hasBeenBlocked ? (
+                <Suspense fallback={null}>
+                    <LeaveDialog
+                        isOpen={leave !== null}
+                        onLeave={() => {
+                            discardShownVisit();
+                            isLeavingSite.current =
+                                leave?.isLeavingSite === true;
+                            leave?.run?.();
+                            if (leave?.destination !== undefined) {
+                                router.push(leave.destination);
+                            }
+                        }}
+                        onStay={() => askToLeave(null)}
+                    />
+                </Suspense>
+            ) : null}
         </NavigationBlockerContext>
     );
 }
@@ -103,15 +144,13 @@ export function useAskBeforeLeavingSite(): {
     readonly ask: (run: () => void) => void;
     readonly stay: () => void;
 } {
-    const { askToLeave, isBlocked, isLeavingSite } = useNavigationBlocker();
+    const { askToLeave, isBlocked, stayOnSite } = useNavigationBlocker();
     return {
         ask: (run) => {
             if (isBlocked) askToLeave({ isLeavingSite: true, run });
             else run();
         },
-        stay: () => {
-            isLeavingSite.current = false;
-        },
+        stay: stayOnSite,
     };
 }
 
@@ -124,22 +163,39 @@ export function useAskBeforeLosingChanges(): (run: () => void) => void {
 }
 
 export function useBlockNavigationWhile(isUnsaved: boolean): void {
-    const { askToLeave, isLeavingSite, setIsBlocked } = useNavigationBlocker();
+    useNavigationBlocker();
+    useHoldUnsaved(isUnsaved);
+}
 
+export function useHasUnsavedChanges(): boolean {
+    return useContext(NavigationBlockerContext)?.isBlocked ?? false;
+}
+
+export function useHoldUnsaved(isUnsaved: boolean): void {
+    const setUnsavedCount = useContext(
+        NavigationBlockerContext,
+    )?.setUnsavedCount;
     useEffect(() => {
-        setIsBlocked(isUnsaved);
-        if (!isUnsaved) return;
-        const warnBeforeUnload = (event: BeforeUnloadEvent) => {
-            if (!isLeavingSite.current) event.preventDefault();
-        };
-        window.addEventListener('beforeunload', warnBeforeUnload);
-        const releaseHistory = holdHistoryTraversal(askToLeave);
-        return () => {
-            releaseHistory();
-            window.removeEventListener('beforeunload', warnBeforeUnload);
-            setIsBlocked(false);
-        };
-    }, [askToLeave, isLeavingSite, isUnsaved, setIsBlocked]);
+        if (!isUnsaved || setUnsavedCount === undefined) return undefined;
+        setUnsavedCount((count) => count + 1);
+        return () => setUnsavedCount((count) => count - 1);
+    }, [isUnsaved, setUnsavedCount]);
+}
+
+function BrowserLeaveDialog({
+    isOpen,
+    onLeave,
+    onStay,
+}: LeaveDialogProperties) {
+    const t = useTranslations('common.navigationBlocker');
+    const ask = useEffectEvent(() => {
+        if (window.confirm(t('description'))) onLeave();
+        onStay();
+    });
+    useEffect(() => {
+        if (isOpen) ask();
+    }, [isOpen]);
+    return null;
 }
 
 function holdHistoryTraversal(askToLeave: (leave: Leave) => void): () => void {
@@ -159,6 +215,7 @@ function holdHistoryTraversal(askToLeave: (leave: Leave) => void): () => void {
         )
             return;
         event.preventDefault();
+        if (isPageCovered()) return;
         const { key } = event.destination;
         askToLeave({
             run: () => {
@@ -176,19 +233,6 @@ function routeOf(href: AppHref): AppRoute {
     return parseSameOriginRoute(
         `${target.pathname}${target.search}${target.hash}`,
     );
-}
-
-function targetOf(href: AppHref): URL {
-    const { hash, origin, search } = window.location;
-    const here = new URL(
-        `${splitLocale(window.location.pathname).pathname}${search}${hash}`,
-        origin,
-    );
-    if (typeof href === 'string') return new URL(href, here);
-    const target = new URL(href.pathname ?? here.pathname, here);
-    target.search = href.search ?? '';
-    target.hash = href.hash ?? '';
-    return target;
 }
 
 function useNavigationBlocker(): NavigationBlockerState {

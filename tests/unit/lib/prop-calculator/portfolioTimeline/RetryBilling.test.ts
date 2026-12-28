@@ -1,4 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 import {
     DailyLossLimitKind,
@@ -28,8 +29,6 @@ import {
     type EvalWithRetriesResult,
 } from '~/lib/prop-calculator/simulator';
 
-import { scriptedRng } from '../scriptedRng';
-
 const EVAL_FEE = 30;
 const MONTHLY = 100;
 const ACTIVATION = 50;
@@ -42,7 +41,7 @@ interface SubscriptionPlanOptions {
     activation?: number;
     bustDay: number;
     evalFee?: number;
-    maxEvalTradingDays?: number;
+    maxEvalTradingDays?: number | undefined;
     monthlySubscription?: number;
     profitTarget?: number;
     reset: number;

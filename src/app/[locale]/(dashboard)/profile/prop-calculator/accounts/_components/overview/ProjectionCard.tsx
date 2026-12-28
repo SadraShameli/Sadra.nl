@@ -1,12 +1,14 @@
 import { TrendingUp } from 'lucide-react';
-import { memo, useState } from 'react';
+import dynamic from 'next/dynamic';
+import { memo, useId, useState } from 'react';
 
-import CashFlowBandChartView from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/charts/CashFlowBandChartView';
 import { SimulationFailureNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SimulationFailureNotice';
 import { figureColumns } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/FigureText';
 import { ChartSize, ChartSkeleton } from '~/components/ChartSkeleton';
+import { latePart } from '~/components/latePart';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { useIsPagePending } from '~/components/PendingPage';
+import { ChartsNamed } from '~/components/ui/chart/chart-name';
 import { DataTableAlign, DataTableKind } from '~/components/ui/data-table';
 import { DataTableColumnsMenuPlace } from '~/components/ui/data-table-columns-menu';
 import { SkeletonText } from '~/components/ui/skeleton';
@@ -23,6 +25,15 @@ import { OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
 import { PlanSelect } from './PlanSelect';
+
+const CashFlowBandChartView = dynamic(
+    latePart(async () => {
+        const chart =
+            await import('~/app/[locale]/(dashboard)/profile/prop-calculator/_components/charts/CashFlowBandChartView');
+        return chart.default;
+    }),
+    { loading: () => <ChartSkeleton /> },
+);
 
 enum ProjectionCardColumn {
     Accounts = 'accounts',
@@ -212,27 +223,35 @@ function ProjectionChart({
     readonly rows: readonly ProjectionRow[];
 }) {
     const { t } = useText('propOverview');
+    const titleId = useId();
     const isPending = useIsPagePending();
     const [chosen, setChosen] = useState<null | string>(null);
-    const row = rows.find(({ key }) => key === chosen) ?? rows[0];
+    const charted = rows.filter(
+        (entry) => entry.result !== null || entry.isPending,
+    );
+    const row = charted.find(({ key }) => key === chosen) ?? charted[0];
     if (row === undefined && !isPending) return null;
     return (
         <div className="flex min-w-0 flex-col gap-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <PanelSubheading>{t('projection.chartTitle')}</PanelSubheading>
+                <PanelSubheading id={titleId}>
+                    {t('projection.chartTitle')}
+                </PanelSubheading>
                 <PlanSelect
                     onValueChange={setChosen}
-                    plans={rows}
+                    plans={charted}
                     value={row?.key}
                 />
             </div>
             {row?.result == null ? (
                 <ChartSkeleton />
             ) : (
-                <CashFlowBandChartView
-                    result={row.result}
-                    size={ChartSize.Standard}
-                />
+                <ChartsNamed aria-labelledby={titleId}>
+                    <CashFlowBandChartView
+                        result={row.result}
+                        size={ChartSize.Standard}
+                    />
+                </ChartsNamed>
             )}
             <p className="min-h-8 text-xs text-muted-foreground md:min-h-4">
                 {row?.assumptions ?? <SkeletonText className="w-80" />}

@@ -1,4 +1,4 @@
-import { type FirmPolicySource } from './FirmPolicySource';
+import type { FirmPolicySource } from './FirmPolicySource';
 
 export enum EvalPurchaseEffect {
     ActivationBlocked = 'activation-blocked',

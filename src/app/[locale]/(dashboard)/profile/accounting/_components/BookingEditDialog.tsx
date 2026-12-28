@@ -3,12 +3,6 @@
 import { useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 
-import type {
-    Booking,
-    BookingDirection,
-    LedgerReference,
-} from '~/lib/accounting/core/types';
-
 import {
     LedgerLoadNotice,
     TaxCodeLoadNotice,
@@ -20,6 +14,11 @@ import {
     FormTextField,
 } from '~/components/FormFields';
 import { FieldRow } from '~/components/ui/field';
+import type {
+    Booking,
+    BookingDirection,
+    LedgerReference,
+} from '~/lib/accounting/core/types';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { useText } from '~/lib/i18n/useText';
 
@@ -27,7 +26,7 @@ import { DialogMode, useDialogSubmitLabels } from './dialogSubmitLabels';
 import { directedAmount, useDirectionOptions } from './DirectionBadge';
 import { LedgerCombobox } from './LedgerCombobox';
 import { SwitchField } from './SwitchField';
-import { type TaxCodeOption } from './useTaxCodes';
+import type { TaxCodeOption } from './useTaxCodes';
 
 export interface PurchaseRule {
     direction: BookingDirection;

@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { DUTCH_ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { DUTCH_ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { Locale } from '~/lib/i18n/Locale';
 import { localeFormat } from '~/lib/i18n/LocaleFormat';
@@ -15,9 +17,6 @@ import {
     purchaseOutlookText,
     WaitingLimitKind,
 } from '~/lib/prop-calculator/portfolioTimeline';
-
-import { DUTCH_ACCOUNTS_TEXT } from '../../../stubs/accountsText';
-import { DUTCH_ENGINE_TEXT } from '../../../stubs/engineText';
 
 describe('the projection texts in Dutch', () => {
     it('write the assumptions of both phases with Dutch figures', () => {

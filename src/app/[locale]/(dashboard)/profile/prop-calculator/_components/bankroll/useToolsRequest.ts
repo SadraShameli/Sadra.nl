@@ -8,7 +8,7 @@ import {
     ToolsWorkerPhase,
     useToolsWorker,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
-import { type ToolsWorkerRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
+import type { ToolsWorkerRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
 
 export function useToolsRequest(
     requestKey: null | string,

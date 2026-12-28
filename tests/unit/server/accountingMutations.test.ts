@@ -1,4 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    FakeEBoekhoudenApi,
+    type FakeMutation,
+} from '~tests/unit/lib/accounting/eboekhouden-fake-api';
 
 import { IsoDate } from '~/lib/accounting/core/date';
 import { CredentialKind } from '~/lib/accounting/credentials/index';
@@ -8,10 +12,13 @@ import { accountingRouter } from '~/server/api/routers/accounting';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
 import {
-    FakeEBoekhoudenApi,
-    type FakeMutation,
-} from '../lib/accounting/eboekhouden-fake-api';
-import { assertUserScopedWhere, createFakeDatabase } from './fakeDatabase';
+    assertUserScopedWhere,
+    createFakeDatabase,
+    type FakeRow,
+    insertedColumnValues,
+    readTable,
+    writeTable,
+} from './fakeDatabase';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 const current = vi.hoisted(() => ({ database: {} }));
@@ -37,6 +44,8 @@ vi.mock('~/lib/notify', () => ({ scheduleFanOut: vi.fn() }));
 const ROOT_ID = 'root-1';
 const ROOT = { user: { email: 'root@x.test', id: ROOT_ID, role: 'root' } };
 const CREDENTIAL_ID = '3f2504e0-4f89-41d3-9a0c-0305e82c3301';
+const RULE_ID = '3f2504e0-4f89-41d3-9a0c-0305e82c3302';
+const OTHER_RULE_ID = '3f2504e0-4f89-41d3-9a0c-0305e82c3303';
 const TODAY = new Date('2026-10-18T12:00:00');
 const FIRST_BOOKING_DAY = IsoDate.parse('2025-06-01');
 const BOOKINGS_PER_DAY = 6;
@@ -54,6 +63,8 @@ const LEDGER: FakeMutation[] = Array.from(
     }),
 );
 
+const RULE_TABLE = 'sadranl_accounting_importer_rule';
+
 const CREDENTIAL_ROW = {
     ciphertext: 'sealed',
     created_at: new Date('2026-01-01T00:00:00Z'),
@@ -66,10 +77,12 @@ const CREDENTIAL_ROW = {
     user_id: ROOT_ID,
 };
 
-function callerWithCredential() {
-    const { database, queries } = createFakeDatabase((query) =>
-        query.text.startsWith('select') ? [CREDENTIAL_ROW] : [],
-    );
+function callerWithCredential(rules: readonly FakeRow[] = []) {
+    const { database, queries } = createFakeDatabase((query) => {
+        if (writeTable(query) === RULE_TABLE) return [{ id: RULE_ID }];
+        if (readTable(query) === RULE_TABLE) return [...rules];
+        return query.text.startsWith('select') ? [CREDENTIAL_ROW] : [];
+    });
     current.database = database;
     const caller = createCallerFactory(
         createTRPCRouter({ accounting: accountingRouter }),
@@ -240,4 +253,38 @@ describe('accounting mutations router', () => {
         expect(reads.length).toBeGreaterThan(0);
         for (const read of reads) assertUserScopedWhere(read, ROOT_ID);
     });
+});
+
+it('saves the order of the rules with one statement for the caller only', async () => {
+    const { caller, queries } = callerWithCredential();
+    await caller.accounting.rules.reorder({
+        credentialId: CREDENTIAL_ID,
+        orderedIds: [OTHER_RULE_ID, RULE_ID],
+    });
+    const writes = queries.filter((query) => writeTable(query) !== null);
+    const [update] = writes;
+    if (!update) throw new Error('no update issued');
+    expect(writes).toHaveLength(1);
+    assertUserScopedWhere(update, ROOT_ID);
+    expect(update.text).toMatch(/ where .*"credential_id" = \$\d+/u);
+    expect(update.params.slice(0, 4)).toEqual([RULE_ID, 1, OTHER_RULE_ID, 0]);
+    expect(update.params.slice(-2)).toEqual([CREDENTIAL_ID, ROOT_ID]);
+});
+
+it('puts a new rule behind the last one, also after some were deleted', async () => {
+    const { caller, queries } = callerWithCredential([
+        { sort_order: 4 },
+        { sort_order: 29 },
+    ]);
+    await caller.accounting.rules.create({
+        credentialId: CREDENTIAL_ID,
+        direction: 'OUT',
+        display: 'Shop',
+        ledger: { id: '1', label: 'Costs' },
+        match: 'shop',
+        taxCode: 'GEEN',
+    });
+    const insert = queries.find((query) => writeTable(query) === RULE_TABLE);
+    if (!insert) throw new Error('no insert issued');
+    expect(insertedColumnValues(insert, 'sort_order')).toEqual([30]);
 });

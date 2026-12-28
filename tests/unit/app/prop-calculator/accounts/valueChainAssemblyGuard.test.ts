@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 const SOURCE_ROOT = path.join(process.cwd(), 'src');
@@ -49,7 +50,7 @@ describe('one value chain assembly in src (PT-67e, F-V18)', () => {
                 'profile',
                 'prop-calculator',
                 '_workers',
-                'overviewWorkerMessages.ts',
+                'overviewJobs.ts',
             ),
             path.join(
                 'app',

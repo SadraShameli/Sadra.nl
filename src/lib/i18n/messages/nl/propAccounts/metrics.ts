@@ -6,8 +6,7 @@ import type {
     sampleNoteMessages,
     scaleGateMessages,
 } from '~/lib/i18n/messages/en/propAccounts/metrics';
-
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchBustEvidenceMessages: Translated<
     typeof bustEvidenceMessages

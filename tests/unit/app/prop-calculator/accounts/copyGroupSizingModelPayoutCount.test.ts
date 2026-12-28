@@ -1,14 +1,18 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { COPY_GROUPS_TEXT } from '~tests/stubs/accountPagesText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     type CopyGroupAccount,
     copyGroupRows,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/copyGroups/copyGroupRows';
-import {
-    type OverviewAccountRow,
-    type OverviewPayoutRow,
-    type OverviewSnapshotRow,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import type {
+    OverviewAccountRow,
+    OverviewPayoutRow,
+    OverviewSnapshotRow,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import { copyGroupSizingSectionsOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/copy-groups/copyGroupSizingModel';
 import {
     AccountStage,
@@ -30,11 +34,6 @@ import {
     CopyGroupSizingResultKind,
     DEFAULT_RULEBOOK,
 } from '~/lib/prop-calculator/advisor';
-
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { COPY_GROUPS_TEXT } from '../../../../stubs/accountPagesText';
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 const USER_ID = 'user-a';
 const TODAY = '2026-09-26';

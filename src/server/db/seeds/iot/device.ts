@@ -1,10 +1,9 @@
+import type { Seed } from '~/cli/base/seed-group';
 import { db } from '~/server/db';
 import { device } from '~/server/db/schemas/iot';
-import { DatabaseSeeder } from '~/server/db/types';
 
-export default class SeedDevice extends DatabaseSeeder {
-    readonly name = 'iot:device';
-    override readonly priority = 120;
+export const deviceSeed: Seed = {
+    name: 'iot:device',
 
     async run(): Promise<void> {
         await db
@@ -61,5 +60,5 @@ export default class SeedDevice extends DatabaseSeeder {
                 },
             ])
             .onConflictDoNothing({ target: device.device_id });
-    }
-}
+    },
+};

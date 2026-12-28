@@ -13,7 +13,7 @@ export interface PayoutCountSplitTier {
 }
 
 export interface PayoutLadder {
-    capsAtLastStep?: boolean;
+    capsAtLastStep?: boolean | undefined;
     deniesIfUnaffordable?: boolean;
     minRequestAmount: Dollars;
     steps: readonly number[];

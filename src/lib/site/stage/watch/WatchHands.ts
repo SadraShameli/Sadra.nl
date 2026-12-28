@@ -8,13 +8,13 @@ import {
 } from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
-import { type NyseBell } from '~/lib/site/NyseBell';
+import type { NyseBell } from '~/lib/site/NyseBell';
 import { ExplodedLayer } from '~/lib/site/stage/ExplodedLayer';
 import { mix } from '~/lib/site/stage/MotionTrack';
 import { MovingPart } from '~/lib/site/stage/MovingPart';
 import { lathe } from '~/lib/site/stage/StageGeometry';
 
-import { type WatchMaterials } from './WatchMaterials';
+import type { WatchMaterials } from './WatchMaterials';
 
 const BEATS_PER_SECOND = 6;
 const DEGREES_PER_SECOND = 6;

@@ -30,6 +30,28 @@ describe('Table', () => {
         vi.unstubAllGlobals();
     });
 
+    it.each([true, false])(
+        'is a named stop for the keyboard when it scrolls without controls (%s)',
+        (isScrolledByKeys) => {
+            act(() => {
+                root.render(
+                    <Table isScrolledByKeys={isScrolledByKeys}>
+                        <TableBody />
+                    </Table>,
+                );
+            });
+            const scroller = container.querySelector(
+                '[data-slot="table-container"]',
+            );
+            expect(scroller?.getAttribute('tabindex')).toBe(
+                isScrolledByKeys ? '0' : null,
+            );
+            expect(scroller?.getAttribute('aria-label')).toBe(
+                isScrolledByKeys ? 'Table' : null,
+            );
+        },
+    );
+
     it('puts the container props on the scroll container and the table props on the table', () => {
         act(() => {
             root.render(

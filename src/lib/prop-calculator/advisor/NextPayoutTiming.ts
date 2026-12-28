@@ -1,7 +1,7 @@
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
-import { type UncertainValue } from '~/lib/prop-calculator/stats';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
 
-import { type NextPayoutProjection } from './NextPayoutProjection';
+import type { NextPayoutProjection } from './NextPayoutProjection';
 
 export enum NextPayoutTimingKind {
     AlreadyEligible = 'already-eligible',

@@ -1,20 +1,27 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { COPY_GROUPS_TEXT } from '~tests/stubs/accountPagesText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
+import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
 
 import {
     type CopyGroupAccount,
     copyGroupRows,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/copyGroups/copyGroupRows';
-import {
-    type OverviewAccountRow,
-    type OverviewSnapshotRow,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import type {
+    OverviewAccountRow,
+    OverviewSnapshotRow,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import {
     bindingMemberIdsOf,
     copyGroupSizingSectionsOf,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/copy-groups/copyGroupSizingModel';
 import { CopyGroupsView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/copy-groups/CopyGroupsView';
+import { waits } from '~/components/waits';
 import { formatCurrency, formatDisplayDate, formatPercent } from '~/lib/format';
 import {
     AccountReadIssueKind,
@@ -47,12 +54,6 @@ import {
 } from '~/lib/schemas/propAccountOutputs';
 import { MAX_ACCOUNT_LABEL_LENGTH } from '~/lib/schemas/propAccounts';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { COPY_GROUPS_TEXT } from '../../../../stubs/accountPagesText';
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { chooseRowAction } from '../../../components/rowActionsMenu';
-import { withInfoTexts } from '../infoPopover';
 import { pickOption } from './pickOption';
 
 const ACCOUNT_SELECT_LABEL = 'Account';
@@ -102,57 +103,57 @@ const harness = await vi.hoisted(async () => {
             listeners.delete(listener);
         };
     };
+    const mutation = (name: string) => {
+        const useMutationDouble = (options: MutationCallbacks = {}) => {
+            const isPending = useSyncExternalStore(subscribe, () =>
+                pendingNames.has(name),
+            );
+            const run = (
+                input: unknown,
+                own: MutationCallbacks,
+                settle: (outcome: unknown) => void,
+            ) => {
+                calls.push([name, input]);
+                const finish = async () => {
+                    const outcome = outcomes.get(name);
+                    const key =
+                        outcome instanceof Error ? 'onError' : 'onSuccess';
+                    for (const callbacks of [options, own]) {
+                        await (key === 'onError'
+                            ? callbacks.onError?.(outcome as Error, input)
+                            : callbacks.onSuccess?.(outcome, input));
+                    }
+                    setPending(name, false);
+                    settle(outcome);
+                };
+                if (held.has(name)) {
+                    setPending(name, true);
+                    releases.push(finish);
+                } else {
+                    void finish();
+                }
+            };
+            return {
+                isPending,
+                mutate: (input: unknown, own: MutationCallbacks = {}) => {
+                    run(input, own, () => undefined);
+                },
+                mutateAsync: (input: unknown) =>
+                    new Promise((resolve, reject) => {
+                        run(input, {}, (outcome) => {
+                            if (outcome instanceof Error) reject(outcome);
+                            else resolve(outcome);
+                        });
+                    }),
+            };
+        };
+        return { mutation: useMutationDouble };
+    };
     return {
         calls,
         held,
         invalidate,
-        mutation: (name: string) => ({
-            mutation: function useMutationDouble(
-                options: MutationCallbacks = {},
-            ) {
-                const isPending = useSyncExternalStore(subscribe, () =>
-                    pendingNames.has(name),
-                );
-                const run = (
-                    input: unknown,
-                    own: MutationCallbacks,
-                    settle: (outcome: unknown) => void,
-                ) => {
-                    calls.push([name, input]);
-                    const finish = async () => {
-                        const outcome = outcomes.get(name);
-                        const key =
-                            outcome instanceof Error ? 'onError' : 'onSuccess';
-                        for (const callbacks of [options, own]) {
-                            await (key === 'onError'
-                                ? callbacks.onError?.(outcome as Error, input)
-                                : callbacks.onSuccess?.(outcome, input));
-                        }
-                        setPending(name, false);
-                        settle(outcome);
-                    };
-                    if (held.has(name)) {
-                        setPending(name, true);
-                        releases.push(finish);
-                    } else {
-                        void finish();
-                    }
-                };
-                return {
-                    isPending,
-                    mutate: (input: unknown, own: MutationCallbacks = {}) => {
-                        run(input, own, () => undefined);
-                    },
-                    mutateAsync: (input: unknown) =>
-                        new Promise((resolve, reject) => {
-                            run(input, {}, (outcome) => {
-                                if (outcome instanceof Error) reject(outcome);
-                                else resolve(outcome);
-                            });
-                        }),
-                };
-            },
-        }),
+        mutation,
         outcomes,
         pendingNames,
         queries,
@@ -172,7 +173,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {
@@ -1578,11 +1579,9 @@ describe('CopyGroupsView', () => {
             answerWith([MAIN], accounts);
             harness.queries.delete('snapshot.latestForAll');
             render();
-            const status =
-                groupSection('Main copy').querySelector('[role="status"]');
-            expect(status?.getAttribute('aria-label')).toBe(
-                'The size of the group is still loading.',
-            );
+            expect(waits.get()).toContainEqual({
+                said: 'The size of the group is still loading.',
+            });
 
             harness.queries.set('rulebook.get', {
                 data: undefined,

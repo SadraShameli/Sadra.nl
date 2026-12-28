@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     ApexVariant,
@@ -28,7 +30,6 @@ import {
     simulate,
 } from '~/lib/prop-calculator/simulator';
 
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 import { payoutCapToyPlan } from './toyPlans';
 
 function registryPlan(id: PlanId): Plan {

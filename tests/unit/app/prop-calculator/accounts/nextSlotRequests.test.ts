@@ -1,8 +1,16 @@
 import { describe, expect, it } from 'vitest';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    firmEngagement,
+    ledger,
+    OTHER_FIRM_EVAL_PLAN,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
+import { overviewOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewJobs';
 import {
     OverviewOutcomeKind,
-    overviewOutcomeOf,
     type OverviewRequest,
     overviewRequestKey,
     OverviewRequestKind,
@@ -44,15 +52,6 @@ import {
     RebuyLagBasis,
     toSimInputs,
 } from '~/lib/prop-calculator/advisor';
-
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    firmEngagement,
-    ledger,
-    OTHER_FIRM_EVAL_PLAN,
-} from '../../../lib/prop-accounts/metrics/ledgerFixtures';
 
 const TODAY = '2026-09-30';
 

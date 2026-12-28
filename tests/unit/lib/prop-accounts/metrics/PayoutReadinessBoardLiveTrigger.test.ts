@@ -1,4 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import {
+    fundedReconstructed,
+    mffProPlan,
+    reconstructedEntry,
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     payoutReadinessBoardOf,
@@ -21,12 +26,6 @@ import {
     LiveTriggerScope,
     PayoutBlockReasonKind,
 } from '~/lib/prop-calculator/advisor';
-
-import {
-    fundedReconstructed,
-    mffProPlan,
-    reconstructedEntry,
-} from '../reconstructionFixtures';
 
 const CONFIRMED_SOURCE = {
     fetchedOn: '2026-09-01',

@@ -8,13 +8,13 @@ describe('cn with the theme utilities', () => {
     });
 
     it('lets a type utility replace earlier font size and weight', () => {
-        expect(cn('text-sm font-medium leading-none', 'type-eyebrow')).toBe(
+        expect(cn('text-sm leading-none font-medium', 'type-eyebrow')).toBe(
             'type-eyebrow',
         );
     });
 
     it('lets glass replace an earlier background, border colour and shadow', () => {
-        expect(cn('bg-card border-line shadow-sm', 'glass')).toBe('glass');
+        expect(cn('border-line bg-card shadow-sm', 'glass')).toBe('glass');
     });
 
     it('keeps unrelated classes beside a theme utility', () => {

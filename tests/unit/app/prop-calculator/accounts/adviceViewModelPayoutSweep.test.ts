@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ADVICE_TEXTS } from '~tests/stubs/adviceTexts';
 
 import {
     AdviceDisplayKind,
@@ -29,7 +30,6 @@ import {
     StartBasis,
 } from '~/lib/prop-calculator/advisor';
 
-import { ADVICE_TEXTS } from '../../../../stubs/adviceTexts';
 import { NO_PERSONAL_LIMITS } from './personalLimitsFixture';
 
 const HEAVY_TEST_TIMEOUT_MS = 10_000;

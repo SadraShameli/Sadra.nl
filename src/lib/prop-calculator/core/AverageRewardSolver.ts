@@ -10,7 +10,7 @@ import {
     FundedWorkerSession,
 } from './FundedStateValue';
 import { dollars, type Fraction0to1 } from './lib/units';
-import { type RenewalCycleObjective } from './RenewalCycleObjective';
+import type { RenewalCycleObjective } from './RenewalCycleObjective';
 
 export enum RateSearchStatus {
     Converged = 'converged',
@@ -20,13 +20,13 @@ export enum RateSearchStatus {
 export interface AverageRewardConfig {
     readonly evalGrid?: EvalGridConfig;
     readonly fundedGrid?: FundedGridConfig;
-    readonly fundedWorkers?: FundedWorkerSession;
+    readonly fundedWorkers?: FundedWorkerSession | undefined;
     readonly maxSolves: number;
-    readonly maxWorkers?: number;
+    readonly maxWorkers?: number | undefined;
     readonly objective: RenewalCycleObjective;
     readonly rateTolerancePerDay?: number;
     readonly rrRatio: number;
-    readonly startRatePerDay?: number;
+    readonly startRatePerDay?: number | undefined;
     readonly winrate: Fraction0to1;
 }
 

@@ -1,10 +1,9 @@
 import 'server-only';
 
 import type { RawTransaction } from '~/lib/accounting/core/types';
-import type { FileSource } from '~/lib/accounting/sources/source';
-
 import { CredentialKind } from '~/lib/accounting/credentials/registry';
 import { RiseCsvParser } from '~/lib/accounting/providers/rise/csv-parser';
+import type { FileSource } from '~/lib/accounting/sources/source';
 import {
     SourceAuthority,
     SourceRegistry,

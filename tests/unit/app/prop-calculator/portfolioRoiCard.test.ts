@@ -1,13 +1,12 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import { portfolioRoiItem } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/PortfolioPanel';
 import { StatStrip, type StatStripItem } from '~/components/StatStrip';
 import { annualisedRoiOnCost } from '~/lib/prop-calculator';
-
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
 
 function renderedRoiCard(monthlyNet: number, totalCost: number): string {
     return renderToStaticMarkup(

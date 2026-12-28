@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Activity, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -41,6 +40,7 @@ import {
 } from '~/components/ui/data-table';
 import { Dialog } from '~/components/ui/dialog';
 import { NoMatchesState } from '~/components/ui/empty-state';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useText } from '~/lib/i18n/useText';
 import {
     type ReadingCreateAdminInput,
@@ -48,6 +48,7 @@ import {
 } from '~/lib/schemas/sensor-hub';
 import { useSensorText } from '~/lib/sensors/useSensorText';
 import { cn } from '~/lib/utilities';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { NewItemAction } from './NewItemAction';
@@ -126,6 +127,7 @@ export function ReadingsPanel() {
     const deleteSelected = () =>
         delBulk.mutate({ ids: selected.map(({ id }) => id) });
     const [newOpen, setNewOpen] = useState(false);
+    useOnLeave(() => setNewOpen(false));
 
     const rows = readings.data ?? [];
     const sensorMap = useMemo(
@@ -204,7 +206,9 @@ export function ReadingsPanel() {
                     deviceNames.get(row.device_id) ??
                     t('scope.unknownDevice', { id: String(row.device_id) }),
                 cell: ({ getValue }) => (
-                    <MutedCell>{String(getValue())}</MutedCell>
+                    <MutedCell>
+                        <bdi>{String(getValue())}</bdi>
+                    </MutedCell>
                 ),
                 header: t('readings.device'),
                 id: 'device',
@@ -273,6 +277,9 @@ export function ReadingsPanel() {
                     />
                 ) : (
                     <DataTable
+                        className={cn(
+                            selected.length > 0 && '[--bars-below:4.5rem]',
+                        )}
                         columns={columns}
                         data={rows}
                         emptyState={

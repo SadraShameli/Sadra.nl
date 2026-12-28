@@ -1,4 +1,4 @@
-import { type RouterOutputs } from '~/trpc/react';
+import type { RouterOutputs } from '~/trpc/react';
 
 export type RoundAccount =
     RouterOutputs['propAccounts']['account']['list'][number];

@@ -1,5 +1,5 @@
-import { type propToolsSharedMessages } from '~/lib/i18n/messages/en/propTools/shared';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propToolsSharedMessages } from '~/lib/i18n/messages/en/propTools/shared';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropToolsSharedMessages: Translated<
     typeof propToolsSharedMessages

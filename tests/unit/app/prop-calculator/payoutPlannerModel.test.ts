@@ -1,20 +1,24 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT, englishOf } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
-    joinedPayoutPath,
-    payoutBlockReasonText,
     payoutFirmMinimumMessage,
-    payoutPathStepText,
     type PayoutPlannerAccountInput,
     type PayoutPlannerImplausibleResult,
     type PayoutPlannerNeedsInputResult,
     PayoutPlannerResultKind,
     type PayoutPlannerUnreadableResult,
-    payoutWaitText,
     planPayoutOutlook,
     planPayoutReadiness,
     simStayCeilingText,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerModel';
+import {
+    joinedPayoutPath,
+    payoutBlockReasonText,
+    payoutPathStepText,
+    payoutWaitText,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutTexts';
 import {
     CumulativeAmountTrigger,
     type Dollars,
@@ -56,9 +60,6 @@ import {
     TopStepVariant,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
-
-import { ENGINE_TEXT, englishOf } from '../../../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
 
 const UNPLANNED_KINDS: ReadonlySet<PayoutPlannerResultKind> = new Set([
     PayoutPlannerResultKind.Implausible,

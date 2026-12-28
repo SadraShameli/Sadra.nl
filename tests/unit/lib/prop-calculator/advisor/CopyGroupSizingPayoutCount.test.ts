@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { fundedReconstructed } from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     type AccountState,
@@ -26,8 +27,6 @@ import {
     PayoutBlockReasonKind,
     type ReconstructedFundedOrEvalAccount,
 } from '~/lib/prop-calculator/advisor';
-
-import { fundedReconstructed } from '../../prop-accounts/reconstructionFixtures';
 
 const MFF_PRO_ID: PlanId = {
     accountSize: 50_000,

@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { toast } from 'sonner';
 
 import { useText } from '~/lib/i18n/useText';
@@ -13,7 +13,7 @@ import SavedScenarios from './SavedScenarios';
 import { queryOfToolScenario } from './scenarioTool';
 import { buildShareLink, shareLinkForQuery } from './shareLink';
 import ShareLinkButton from './ShareLinkButton';
-import { type OwnCodecToolId } from './toolCatalog';
+import type { OwnCodecToolId } from './toolCatalog';
 import {
     decodeSavedScenario,
     encodeSavedScenario,
@@ -22,8 +22,9 @@ import {
 
 interface CalculatorToolbarProperties {
     extraAction?: ReactNode;
-    ownTool?: { readonly id: OwnCodecToolId; readonly query: string };
-    pageQuery?: string;
+    ownTool?:
+        { readonly id: OwnCodecToolId; readonly query: string } | undefined;
+    pageQuery?: string | undefined;
 }
 
 export function CalculatorToolbar({

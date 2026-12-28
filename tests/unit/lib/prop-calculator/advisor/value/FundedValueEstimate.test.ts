@@ -4,9 +4,9 @@ import {
     buildEnginePolicy,
     DEFAULT_RULEBOOK,
 } from '~/lib/prop-calculator/advisor';
-import {
-    type DocumentedPolicySpec,
-    type EnginePolicy,
+import type {
+    DocumentedPolicySpec,
+    EnginePolicy,
 } from '~/lib/prop-calculator/advisor/policy';
 import { fundedValueEstimate } from '~/lib/prop-calculator/advisor/value/FundedValueEstimate';
 import { FirmId, MffuVariant, type Plan } from '~/lib/prop-calculator/core';

@@ -1,10 +1,9 @@
 import type { Booking } from '~/lib/accounting/core/types';
-import type { RunOutcome, RunStatus } from '~/lib/accounting/runs/types';
-
 import {
     INTERRUPTED_RUN,
     isInterruptedRun,
 } from '~/lib/accounting/runs/PostingLease';
+import type { RunOutcome, RunStatus } from '~/lib/accounting/runs/types';
 import { errorText } from '~/lib/i18n/ErrorText';
 
 export const LOCKED_RUN_STATUSES = [

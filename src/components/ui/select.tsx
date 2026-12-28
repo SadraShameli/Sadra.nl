@@ -5,12 +5,18 @@ import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from 'lucide-react';
 import * as React from 'react';
 
 import { FIELD_SURFACE_CLASS } from '~/components/ui/field-surface';
+import { useClosedOnLeave } from '~/components/ui/use-closed-on-leave';
 import { cn } from '~/lib/utilities';
 
 type ListAlign = 'end' | 'start';
 
-const PressedTriggerContext =
-    React.createContext<null | React.RefObject<HTMLButtonElement | null>>(null);
+interface PressedTrigger {
+    readonly forget: () => void;
+    readonly read: () => HTMLButtonElement | null;
+    readonly remember: (trigger: HTMLButtonElement) => void;
+}
+
+const PressedTriggerContext = React.createContext<null | PressedTrigger>(null);
 
 const ListAlignContext = React.createContext<
     readonly [ListAlign, (align: ListAlign) => void]
@@ -26,12 +32,26 @@ function listAlignOf(trigger: HTMLElement): ListAlign {
 function Select({
     ...properties
 }: React.ComponentProps<typeof SelectPrimitive.Root>) {
-    const pressedTrigger = React.useRef<HTMLButtonElement>(null);
+    const pressed = React.useRef<HTMLButtonElement>(null);
+    const pressedTrigger: PressedTrigger = {
+        forget: () => {
+            pressed.current = null;
+        },
+        read: () => pressed.current,
+        remember: (trigger) => {
+            pressed.current = trigger;
+        },
+    };
     const listAlign = React.useState<ListAlign>('start');
+    const closedOnLeave = useClosedOnLeave(properties);
     return (
         <PressedTriggerContext value={pressedTrigger}>
             <ListAlignContext value={listAlign}>
-                <SelectPrimitive.Root data-slot="select" {...properties} />
+                <SelectPrimitive.Root
+                    data-slot="select"
+                    {...properties}
+                    {...closedOnLeave}
+                />
             </ListAlignContext>
         </PressedTriggerContext>
     );
@@ -54,7 +74,7 @@ function SelectContent({
             <SelectPrimitive.Content
                 align={align ?? listAlign}
                 className={cn(
-                    'relative z-50 max-h-(--radix-select-content-available-height) max-w-[min(var(--radix-select-content-available-width),max(var(--radix-select-trigger-width),18rem))] min-w-32 md:max-w-[min(var(--radix-select-content-available-width),max(var(--radix-select-trigger-width),28rem))] origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-md border bg-popover text-popover-foreground shadow-md data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
+                    'relative z-50 max-h-(--radix-select-content-available-height) max-w-[min(var(--radix-select-content-available-width),max(var(--radix-select-trigger-width),18rem))] min-w-32 origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto overscroll-contain rounded-md border bg-popover text-popover-foreground shadow-md data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 md:max-w-[min(var(--radix-select-content-available-width),max(var(--radix-select-trigger-width),28rem))]',
                     position === 'popper' &&
                         'data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1',
                     className,
@@ -63,14 +83,14 @@ function SelectContent({
                 data-slot="select-content"
                 onCloseAutoFocus={(event) => {
                     onCloseAutoFocus?.(event);
-                    const trigger = pressedTrigger?.current ?? null;
+                    const trigger = pressedTrigger?.read() ?? null;
                     if (trigger === null || event.defaultPrevented) return;
                     event.preventDefault();
                     trigger.focus({ focusVisible: false, preventScroll: true });
                 }}
                 onKeyDown={(event) => {
                     onKeyDown?.(event);
-                    if (pressedTrigger) pressedTrigger.current = null;
+                    pressedTrigger?.forget();
                 }}
                 position={position}
                 {...properties}
@@ -105,7 +125,7 @@ function SelectItem({
     return (
         <SelectPrimitive.Item
             className={cn(
-                "relative flex w-full cursor-default items-center gap-2 rounded-sm py-2.5 pr-8 pl-2 text-base outline-hidden select-none focus:bg-accent focus:text-accent-foreground md:py-1.5 md:text-sm data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+                "relative flex w-full cursor-default items-center gap-2 rounded-sm py-2.5 pr-8 pl-2 text-base outline-hidden select-none focus:bg-accent focus:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 md:py-1.5 md:text-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
                 className,
             )}
             data-slot="select-item"
@@ -119,7 +139,7 @@ function SelectItem({
                     <CheckIcon className="size-4" />
                 </SelectPrimitive.ItemIndicator>
             </span>
-            <span className="min-w-0 wrap-anywhere">
+            <span className="min-w-0 wrap-anywhere" dir="auto">
                 <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
             </span>
         </SelectPrimitive.Item>
@@ -210,7 +230,7 @@ function SelectTrigger({
         <SelectPrimitive.Trigger
             className={cn(
                 FIELD_SURFACE_CLASS,
-                'flex h-auto min-h-10 w-full items-center justify-between gap-2 px-3 py-1.5 text-left disabled:pointer-events-none md:min-h-9 md:data-[size=sm]:min-h-8 data-[size=sm]:py-1 [&_svg]:shrink-0 [&>span]:min-w-0 [&>span]:wrap-break-word',
+                'flex h-auto min-h-10 w-full items-center justify-between gap-2 px-3 py-1.5 text-left disabled:pointer-events-none data-[size=sm]:py-1 md:min-h-9 md:data-[size=sm]:min-h-8 [&_svg]:shrink-0 [&>span]:min-w-0 [&>span]:wrap-break-word',
                 className,
             )}
             data-size={size}
@@ -218,13 +238,12 @@ function SelectTrigger({
             onKeyDown={(event) => {
                 onKeyDown?.(event);
                 setListAlign(listAlignOf(event.currentTarget));
-                if (pressedTrigger) pressedTrigger.current = null;
+                pressedTrigger?.forget();
             }}
             onPointerDown={(event) => {
                 onPointerDown?.(event);
                 setListAlign(listAlignOf(event.currentTarget));
-                if (pressedTrigger)
-                    pressedTrigger.current = event.currentTarget;
+                pressedTrigger?.remember(event.currentTarget);
             }}
             {...properties}
         >

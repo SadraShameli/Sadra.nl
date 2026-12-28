@@ -95,6 +95,7 @@ export {
 } from './apex/ApexLive';
 export { ApexTraderFunding } from './apex/ApexTraderFunding';
 export { E8Futures } from './e8futures/E8Futures';
+export { firmNotesOf } from './FirmNotes';
 export { FtmoFutures } from './ftmo-futures/FtmoFutures';
 export { FundedNext } from './fundednext/FundedNext';
 export {

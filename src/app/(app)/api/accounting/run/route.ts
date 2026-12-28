@@ -1,36 +1,40 @@
-import { and, eq } from 'drizzle-orm';
+import { and, eq, inArray } from 'drizzle-orm';
 import { type NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-
-import type { BankAccount } from '~/lib/accounting/core/types';
-import type {
-    DecryptedCredential,
-    FileCredential,
-    FileInput,
-    UnavailableSource,
-} from '~/lib/accounting/runner-types';
 
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import {
     ExplainedError,
     explanationOf,
 } from '~/lib/accounting/core/ExplainedError';
-import { type RuleSet } from '~/lib/accounting/core/rules/rule-set';
+import type { RuleSet } from '~/lib/accounting/core/rules/rule-set';
+import { tellFailure } from '~/lib/accounting/core/tellFailure';
+import type { BankAccount } from '~/lib/accounting/core/types';
 import {
     CredentialRegistry,
     CredentialRole,
 } from '~/lib/accounting/credentials/index';
 import { loadRuleSet } from '~/lib/accounting/rules/load';
 import { runPlan } from '~/lib/accounting/runner';
+import type {
+    DecryptedCredential,
+    FileCredential,
+    FileInput,
+    UnavailableSource,
+} from '~/lib/accounting/runner-types';
 import { asSseResponse } from '~/lib/accounting/sse';
 import { isRoot } from '~/lib/auth/roles';
 import { getServerSession } from '~/lib/auth/server';
 import { openSecret } from '~/lib/crypto/secrets';
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';
-import { captureError } from '~/lib/observability/logger';
 import { isWithinRateLimit } from '~/lib/observability/rate-limit';
 import { runPlanRequestSchema } from '~/lib/schemas/accounting';
 import { accountingBankAccount, accountingCredential, db } from '~/server/db';
+
+type Source = Pick<
+    typeof accountingCredential.$inferSelect,
+    'ciphertext' | 'id' | 'kind' | 'meta'
+>;
 
 export async function POST(request: NextRequest) {
     const session = await getServerSession();
@@ -71,20 +75,25 @@ export async function POST(request: NextRequest) {
 
     const unavailableSources: UnavailableSource[] = [];
     const reportUnavailable = (credentialId: string, error: unknown) => {
-        captureError(error, {
-            fields: { credentialId },
-            tag: 'accounting.run.loadCredential',
-        });
+        tellFailure(error, 'run.loadCredential', { credentialId });
         unavailableSources.push({
             credentialId,
             message: explanationOf(error),
         });
     };
 
+    const sourceIds = [
+        ...input.apiCredentialIds,
+        ...input.files.map(({ credentialId }) => credentialId),
+    ];
+    const sources = await loadSources(sourceIds, userId);
+
     const apiCredentials: DecryptedCredential[] = [];
     for (const credentialId of input.apiCredentialIds) {
         try {
-            apiCredentials.push(await loadCredential(credentialId, userId));
+            apiCredentials.push(
+                await apiCredentialOf(sources.get(credentialId)),
+            );
         } catch (error) {
             reportUnavailable(credentialId, error);
         }
@@ -93,7 +102,7 @@ export async function POST(request: NextRequest) {
     const fileInputs: FileInput[] = [];
     for (const { content, credentialId, payer } of input.files) {
         try {
-            const credential = await loadFileCredential(credentialId, userId);
+            const credential = fileCredentialOf(sources.get(credentialId));
             fileInputs.push({ content, credential, payer });
         } catch (error) {
             reportUnavailable(credentialId, error);
@@ -111,10 +120,7 @@ export async function POST(request: NextRequest) {
         bankAccounts,
         fileInputs,
         ruleSet,
-        sourceIds: [
-            ...input.apiCredentialIds,
-            ...input.files.map(({ credentialId }) => credentialId),
-        ],
+        sourceIds,
         startDate: input.startDate,
         unavailableSources,
         userId,
@@ -123,11 +129,46 @@ export async function POST(request: NextRequest) {
     return asSseResponse(stream);
 }
 
-async function loadCredential(
-    id: string,
-    userId: string,
+async function apiCredentialOf(
+    source: Source | undefined,
 ): Promise<DecryptedCredential> {
-    const [row] = await db
+    if (source === undefined) {
+        throw new ExplainedError(errorText('accounting.runLog.apiSourceGone'));
+    }
+    const { ciphertext, id, kind, meta } = source;
+    const descriptor = CredentialRegistry.instance.get(kind);
+    if (descriptor?.role !== CredentialRole.Transactions) {
+        throw new ExplainedError(
+            errorText('accounting.runLog.apiSourceMissing', {
+                credentialKind: kind,
+            }),
+        );
+    }
+    const secret = await openStoredKey(ciphertext, descriptor.label);
+    return { id, kind, meta, secret };
+}
+
+function fileCredentialOf(source: Source | undefined): FileCredential {
+    if (source === undefined) {
+        throw new ExplainedError(errorText('accounting.runLog.fileSourceGone'));
+    }
+    const { id, kind } = source;
+    const descriptor = CredentialRegistry.instance.get(kind);
+    if (descriptor?.role !== CredentialRole.Transactions) {
+        throw new ExplainedError(
+            errorText('accounting.runLog.fileSourceMissing', {
+                credentialKind: kind,
+            }),
+        );
+    }
+    return { id, kind };
+}
+
+async function loadSources(
+    ids: readonly string[],
+    userId: string,
+): Promise<ReadonlyMap<string, Source>> {
+    const rows = await db
         .select({
             ciphertext: accountingCredential.ciphertext,
             id: accountingCredential.id,
@@ -137,55 +178,11 @@ async function loadCredential(
         .from(accountingCredential)
         .where(
             and(
-                eq(accountingCredential.id, id),
+                inArray(accountingCredential.id, [...ids]),
                 eq(accountingCredential.userId, userId),
             ),
-        )
-        .limit(1);
-    if (!row) {
-        throw new ExplainedError(errorText('accounting.runLog.apiSourceGone'));
-    }
-    const descriptor = CredentialRegistry.instance.get(row.kind);
-    if (descriptor?.role !== CredentialRole.Transactions) {
-        throw new ExplainedError(
-            errorText('accounting.runLog.apiSourceMissing', {
-                credentialKind: row.kind,
-            }),
         );
-    }
-    const secret = await openStoredKey(row.ciphertext, descriptor.label);
-    return { id: row.id, kind: row.kind, meta: row.meta, secret };
-}
-
-async function loadFileCredential(
-    id: string,
-    userId: string,
-): Promise<FileCredential> {
-    const [row] = await db
-        .select({
-            id: accountingCredential.id,
-            kind: accountingCredential.kind,
-        })
-        .from(accountingCredential)
-        .where(
-            and(
-                eq(accountingCredential.id, id),
-                eq(accountingCredential.userId, userId),
-            ),
-        )
-        .limit(1);
-    if (!row) {
-        throw new ExplainedError(errorText('accounting.runLog.fileSourceGone'));
-    }
-    const descriptor = CredentialRegistry.instance.get(row.kind);
-    if (descriptor?.role !== CredentialRole.Transactions) {
-        throw new ExplainedError(
-            errorText('accounting.runLog.fileSourceMissing', {
-                credentialKind: row.kind,
-            }),
-        );
-    }
-    return { id: row.id, kind: row.kind };
+    return new Map(rows.map((row) => [row.id, row]));
 }
 
 async function loadRoutingConfig(

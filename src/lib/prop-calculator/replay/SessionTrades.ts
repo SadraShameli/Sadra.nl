@@ -8,10 +8,10 @@ import {
     weekdaysInRange,
 } from '~/lib/prop-calculator/core/lib/isoDate';
 import { points } from '~/lib/prop-calculator/core/lib/units';
-import { type PositionSizingConfig } from '~/lib/prop-calculator/core/PositionSizing';
+import type { PositionSizingConfig } from '~/lib/prop-calculator/core/PositionSizing';
 
-import { type TradeTurn } from './EdgeCut';
-import { type SessionClock } from './SessionClock';
+import type { TradeTurn } from './EdgeCut';
+import type { SessionClock } from './SessionClock';
 import { type ReplayTrade, TradeFileError } from './TradeFile';
 
 export interface HistoryRange {

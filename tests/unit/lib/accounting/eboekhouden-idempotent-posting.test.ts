@@ -1,10 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { Booking } from '~/lib/accounting/core/types';
-
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { LedgerId } from '~/lib/accounting/core/ids';
+import type { Booking } from '~/lib/accounting/core/types';
 import { eboekhoudenProvider } from '~/lib/accounting/providers/eboekhouden/provider';
 
 import { EBoekhoudenPostingServer } from './eboekhouden-posting-server';

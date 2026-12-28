@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { dollars } from '~/lib/prop-calculator';
 import {
@@ -6,8 +7,6 @@ import {
     type DifferenceReasonDetail,
     differenceReasonText,
 } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 const THOUSANDS = dollars(12_345.5);
 

@@ -1,5 +1,5 @@
-import { type Metadata } from 'next';
-import { type ReactNode } from 'react';
+import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 
 import { IconList } from '~/app/[locale]/(app)/legal/_components/IconList';
 import { LegalDocument } from '~/app/[locale]/(app)/legal/_components/LegalDocument';
@@ -15,7 +15,7 @@ import { SITE_NAME } from '~/lib/site/siteName';
 
 import { COLLECTED_DATA } from './collectedData';
 
-const UPDATED_ON = '2026-12-26';
+const UPDATED_ON = '2026-12-28';
 
 export async function generateMetadata(): Promise<Metadata> {
     const { format, t } = await serverText('site.privacy');

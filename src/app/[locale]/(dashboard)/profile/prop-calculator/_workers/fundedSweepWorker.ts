@@ -12,10 +12,10 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
 import { errorText } from '~/lib/i18n/ErrorText';
 
-import {
-    type FundedSweepProgress,
-    type FundedSweepRequest,
-    type FundedSweepResult,
+import type {
+    FundedSweepProgress,
+    FundedSweepRequest,
+    FundedSweepResult,
 } from './fundedSweepWorkerMessages';
 
 type FundedSweepMessage = WorkerTaskMessage<

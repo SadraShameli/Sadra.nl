@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     PayoutPlannerMissingInput,
@@ -41,10 +44,6 @@ import {
     retainedCushionForStage,
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
-
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../../../../stubs/toolPagesText';
 
 const TODAY = '2026-12-24';
 const SNAPSHOT_ON = '2026-12-10';
@@ -380,6 +379,9 @@ describe('an account the planner cannot take over gets no link, with the reason'
     const withFundedReset = PLANS.find(
         (candidate) => candidate.fundedReset !== null,
     )?.withOverrides({ takesFundedReset: true });
+    if (withFundedReset === undefined) {
+        throw new Error('expected a plan with a funded reset');
+    }
 
     it.each<
         [string, Partial<PayoutPlannerLinkInput>, PayoutPlannerLinkRefusal]

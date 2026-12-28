@@ -9,12 +9,21 @@
         "isolatedModules": true,
         "verbatimModuleSyntax": true,
         "strict": true,
+        "exactOptionalPropertyTypes": true,
+        "forceConsistentCasingInFileNames": true,
+        "noFallthroughCasesInSwitch": true,
+        "noImplicitOverride": true,
+        "noImplicitReturns": true,
         "noUncheckedIndexedAccess": true,
+        "noUncheckedSideEffectImports": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
         "checkJs": true,
         "lib": ["dom", "dom.iterable", "ESNext"],
         "noEmit": true,
         "module": "ESNext",
         "moduleResolution": "Bundler",
+        "allowImportingTsExtensions": true,
         "jsx": "react-jsx",
         "plugins": [
             {
@@ -23,7 +32,8 @@
         ],
         "incremental": true,
         "paths": {
-            "~/*": ["./src/*"]
+            "~/*": ["./src/*"],
+            "~tests/*": ["./tests/*"]
         }
     },
     "include": [

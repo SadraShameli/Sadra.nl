@@ -5,8 +5,8 @@ import {
     type Plan,
 } from '~/lib/prop-calculator';
 
-import { type AccountStage } from './AccountStage';
-import { type AccountStatus } from './AccountStatus';
+import type { AccountStage } from './AccountStage';
+import type { AccountStatus } from './AccountStatus';
 import {
     type AccountRow,
     AccountTracking,

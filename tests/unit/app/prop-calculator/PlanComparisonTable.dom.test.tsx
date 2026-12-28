@@ -1,10 +1,9 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 const synthetic = vi.hoisted(() => ({
     rows: null as null | readonly unknown[],

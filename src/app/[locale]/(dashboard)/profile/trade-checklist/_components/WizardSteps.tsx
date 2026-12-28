@@ -7,12 +7,6 @@ import {
     useWatch,
 } from 'react-hook-form';
 
-import type {
-    AccountType,
-    ConfluenceKey,
-    TradingPlanConfig,
-} from '~/lib/trading/types';
-
 import { SegmentedSwitch } from '~/components/dashboard';
 import { FormNumberField } from '~/components/FormFields';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
@@ -38,6 +32,11 @@ import { MENTAL_FLAG_KEYS } from '~/lib/trading/AssessmentText';
 import { confluenceGroups } from '~/lib/trading/defaults';
 import { liquidityHint, liquidityLabel } from '~/lib/trading/labels';
 import { windowAt, windowTimes } from '~/lib/trading/planWindows';
+import type {
+    AccountType,
+    ConfluenceKey,
+    TradingPlanConfig,
+} from '~/lib/trading/types';
 import {
     ACCOUNT_TYPE_VALUES,
     BIAS_DIRECTION_VALUES,
@@ -236,7 +235,9 @@ function ContextStep({ config }: StepProperties) {
                     options={config.windows.map((window) => ({
                         hint: (
                             <>
-                                <span className="block">{window.label}</span>
+                                <span className="block">
+                                    <bdi>{window.label}</bdi>
+                                </span>
                                 <span className="block tabular-nums">
                                     {localHours(window)}
                                 </span>

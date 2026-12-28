@@ -1,11 +1,10 @@
+import { bookingDescription } from '~/lib/accounting/core/BookingReference';
+import { isRefundBooking } from '~/lib/accounting/core/isRefundBooking';
 import type { Booking } from '~/lib/accounting/core/types';
 import type {
     CreateInvoiceRequest,
     CreatePaymentRequest,
 } from '~/lib/accounting/providers/moneybird/schemas';
-
-import { bookingDescription } from '~/lib/accounting/core/BookingReference';
-import { isRefundBooking } from '~/lib/accounting/core/isRefundBooking';
 import { ManualPaymentAction } from '~/lib/accounting/providers/moneybird/schemas';
 
 export function invoicePayload(

@@ -1,22 +1,24 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslations } from 'next-intl';
 import { useForm, type UseFormReturn, useWatch } from 'react-hook-form';
 
-import { FormTextField } from '~/components/FormFields';
+import { FormTextField } from '~/components/FormTextFields';
 import { ObjectCardNotice } from '~/components/ObjectCardNotice';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
-import {
-    type ForgotPasswordInput,
-    forgotPasswordInputSchema,
-} from '~/lib/schemas/auth';
+import { lazyResolver } from '~/lib/lazyResolver';
+import type { ForgotPasswordInput } from '~/lib/schemas/auth';
 
-import { type PendingLink } from './pendingEmail';
+import type { PendingLink } from './pendingEmail';
 import { SubmitButton } from './SubmitButton';
 import { type AuthAttempt, useAuthAttempt } from './useAuthAttempt';
 import { useSendEmailLink } from './useSendEmailLink';
+
+const forgotPasswordResolver = lazyResolver<ForgotPasswordInput>(async () => {
+    const resolvers = await import('~/lib/schemas/visitorFormResolvers');
+    return resolvers.forgotPasswordResolver;
+});
 
 export interface EmailRequest {
     readonly attempt: AuthAttempt;
@@ -70,7 +72,7 @@ export function useEmailRequest(
     const sendEmailLink = useSendEmailLink();
     const form = useForm<ForgotPasswordInput>({
         defaultValues: { email: '' },
-        resolver: zodResolver(forgotPasswordInputSchema),
+        resolver: forgotPasswordResolver,
     });
     const email = useWatch({ control: form.control, name: 'email' });
     useOnLeave(attempt.reset);

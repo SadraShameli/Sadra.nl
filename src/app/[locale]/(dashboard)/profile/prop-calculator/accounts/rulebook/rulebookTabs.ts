@@ -1,4 +1,4 @@
-import { type RulebookFieldName } from './rulebookFormValues';
+import type { RulebookFieldName } from './rulebookFormValues';
 
 export enum RulebookTab {
     Alerts = 'alerts',

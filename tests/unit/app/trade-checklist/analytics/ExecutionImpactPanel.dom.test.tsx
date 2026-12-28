@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
 
 import { ExecutionImpactPanel } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/analytics/ExecutionImpactPanel';
-import { type LightAssessment } from '~/lib/trading/analytics';
+import type { LightAssessment } from '~/lib/trading/analytics';
 
 function losses(
     hasFollowedPlan: boolean,

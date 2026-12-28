@@ -1,5 +1,5 @@
 import { ChevronDown } from 'lucide-react';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { Button } from '~/components/ui/button';
 import { CollapsibleTrigger } from '~/components/ui/collapsible';

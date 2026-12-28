@@ -3,10 +3,10 @@
 import { useEffect, useState } from 'react';
 
 import { packInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/simulationInputs';
-import { type SimInputs, type SimOutputs } from '~/lib/prop-calculator';
+import type { SimInputs, SimOutputs } from '~/lib/prop-calculator';
 import { simInputsSizingIssue } from '~/lib/prop-calculator/simulator';
 
-import { type ComputationCache } from './computationCache';
+import type { ComputationCache } from './computationCache';
 import { ComputationId } from './ComputationId';
 import { runSimulation } from './runSimulation';
 import { simInputsCacheKey } from './simInputsCacheKey';
@@ -57,7 +57,7 @@ export function useBaseSimulation(
     );
 
     useEffect(() => {
-        if (!isEnabled || debouncedInputs !== simInputs) return;
+        if (!isEnabled || debouncedInputs !== simInputs) return undefined;
         const controller = new AbortController();
         void runBaseSimulation(
             debouncedInputs,

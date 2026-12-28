@@ -1,6 +1,14 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    assertUserScopedWhere,
+    type FakeRow,
+    type IssuedQuery,
+    readTable,
+    writeTable,
+} from '~tests/unit/server/fakeDatabase';
 
 import { isWithinRateLimit } from '~/lib/observability/rate-limit';
 import {
@@ -16,13 +24,6 @@ import { EvalSizingMode } from '~/lib/prop-calculator/advisor';
 import { PLAN_TIMEZONE } from '~/lib/trading/defaults';
 import { PropRouterBucket } from '~/server/api/routers/propAccounts/mutationGuard';
 
-import {
-    assertUserScopedWhere,
-    type FakeRow,
-    type IssuedQuery,
-    readTable,
-    writeTable,
-} from '../fakeDatabase';
 import {
     ANONYMOUS,
     callerFor,

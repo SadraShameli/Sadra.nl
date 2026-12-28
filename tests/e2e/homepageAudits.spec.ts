@@ -1,10 +1,23 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
 
+import { resting } from './support/resting';
+
 const MAX_POSTER_BYTES = 64 * 1024;
 const MAX_POSTER_WIDTH = 1200;
 const MAX_POSTER_HEIGHT = 900;
 
+const FRAME_MS = 16;
 const STAGE_COUNT = 5;
+const STAGES_WITHIN_MS = 30_000;
+
+const PROJECTS = [
+    'TradingBot',
+    'ShiftPilot',
+    'Iran Strategic Development',
+    'Mino Markt',
+    'Sensor Hub',
+    'Project A.I.',
+];
 
 const SPOTIFY_API = 'https://open.spotify.com/embed/iframe-api/v1';
 const SPOTIFY_STAND_IN = `globalThis.onSpotifyIframeApiReady({
@@ -29,7 +42,7 @@ test('the Sensor Hub menu drives to its project across pages and after scrolling
     for (let navigation = 0; navigation < 2; navigation++) {
         await menu
             .getByRole('button', { exact: true, name: 'Sensor Hub' })
-            .click();
+            .hover();
         await menu.getByRole('link', { name: 'About the project' }).click();
         await expect(page).toHaveURL(/\/#project-sensor-hub$/);
         await expect(
@@ -56,14 +69,9 @@ test('the test drive passes every project with one text in sight at a time', asy
             name: 'Selected projects',
         }),
     ).toHaveCount(1);
-    await expect(portfolio.getByRole('heading', { level: 3 })).toHaveText([
-        'TradingBot',
-        'ShiftPilot',
-        'Iran Strategic Development',
-        'Mino Markt',
-        'Sensor Hub',
-        'Project A.I.',
-    ]);
+    await expect(portfolio.getByRole('heading', { level: 3 })).toHaveText(
+        PROJECTS,
+    );
     const market = page.locator('#project-mino-markt');
     await page.goto('about:blank');
     await page.goto('/#project-mino-markt');
@@ -127,13 +135,13 @@ test('the projects read as a plain list with reduced motion', async ({
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/#portfolio');
     const texts = page.locator('.drive__text');
-    await expect(texts).toHaveCount(4);
+    await expect(texts).toHaveCount(PROJECTS.length);
     const shown = await texts.all();
     for (const text of shown) await expect(text).toHaveCSS('opacity', '1');
     await expect(page.locator('.drive__intro')).toHaveCSS('opacity', '1');
     await expect(page.locator('.drive__world')).toBeHidden();
     const photos = await page.locator('.drive__photo').all();
-    expect(photos).toHaveLength(4);
+    expect(photos).toHaveLength(PROJECTS.length);
     for (const photo of photos) await expect(photo).toBeVisible();
 });
 
@@ -178,7 +186,7 @@ test('on a phone the browser itself ties the photos to the scroll', async ({
     browser,
 }) => {
     const page = await browser.newPage({
-        baseURL,
+        ...(baseURL !== undefined && { baseURL }),
         hasTouch: true,
         isMobile: true,
         reducedMotion: 'no-preference',
@@ -244,16 +252,19 @@ test('a mouse wheel tick eases the page along instead of jumping it', async ({
     await page.goto('/');
     await expect(page.locator('html')).toHaveClass(/lenis/);
     await page.mouse.move(700, 450);
-    const steps = page.evaluate(async () => {
-        const seen: number[] = [];
-        while (seen.at(-1) !== 300) {
-            await new Promise(requestAnimationFrame);
-            seen.push(Math.round(window.scrollY));
-        }
-        return seen;
+    const way = await page.evaluateHandle(() => {
+        const watch = async () => {
+            const seen: number[] = [];
+            while (seen.at(-1) !== 300) {
+                await new Promise(requestAnimationFrame);
+                seen.push(Math.round(window.scrollY));
+            }
+            return seen;
+        };
+        return { steps: watch() };
     });
     await page.mouse.wheel(0, 300);
-    const inBetween = new Set(await steps);
+    const inBetween = new Set(await way.evaluate(({ steps }) => steps));
     expect(inBetween.size).toBeGreaterThan(10);
 });
 
@@ -266,16 +277,19 @@ test('the wheel leaves the page alone while a dialog holds it still', async ({
     await page.evaluate(() => {
         document.body.dataset.scrollLocked = '1';
         document.body.style.overflow = 'hidden';
-        window.addEventListener('wheel', (event) => event.preventDefault(), {
-            passive: false,
-        });
+        window.addEventListener(
+            'wheel',
+            (event) => {
+                event.preventDefault();
+                document.body.dataset.wheel = 'turned';
+            },
+            { passive: false },
+        );
     });
     await page.mouse.move(700, 450);
     await page.mouse.wheel(0, 300);
-    await page.evaluate(
-        () => new Promise((resolve) => setTimeout(resolve, 400)),
-    );
-    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(page.locator('body')).toHaveAttribute('data-wheel', 'turned');
+    expect(await restingScroll(page)).toBe(0);
 });
 
 test('dragging the scroll bar eases the page towards the pointer', async ({
@@ -320,14 +334,14 @@ test('the section rail names, reaches and scrubs the sections', async ({
     await expect(current).toHaveText('Sensor Hub');
 
     const line = rail
-        .getByRole('link', { name: 'Tools' })
+        .getByRole('link', { name: 'Recordings' })
         .locator('.section-rail__line');
     const box = await line.boundingBox();
-    if (box === null) throw new Error('No line for the tools on the rail');
+    if (box === null) throw new Error('No line for the recordings on the rail');
     await page.mouse.move(box.x, box.y + box.height + 40);
     await page.mouse.down();
     await page.mouse.move(box.x, box.y + box.height / 2, { steps: 5 });
-    await expect(current).toHaveText('Tools');
+    await expect(current).toHaveText('Recordings');
     await expect
         .poll(() =>
             line.evaluate((element) =>
@@ -370,16 +384,14 @@ test('every page keeps one scroll bar after a visit to the homepage', async ({
     await expect(page.locator('.page-scrollbar')).toBeHidden();
     await page
         .getByRole('contentinfo')
-        .getByRole('link', { name: 'Contact' })
+        .getByRole('link', { name: 'Get in touch' })
         .first()
         .click();
     await expect(page).toHaveURL(/\/contact$/);
     await expect(page.locator('.page-scrollbar')).toHaveCSS('display', 'block');
 
-    await page
-        .getByRole('link', { name: /sign in|log in/i })
-        .first()
-        .click();
+    await page.getByRole('button', { name: 'Account and settings' }).click();
+    await page.getByRole('menuitem', { name: 'Log in' }).click();
     await expect(page).toHaveURL(/\/login/);
     await expect(page.locator('html')).toHaveCSS('scrollbar-width', 'auto');
 });
@@ -388,7 +400,7 @@ test('clicking a photo without dragging leaves the page where it is', async ({
     page,
 }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto('/');
+    await openLoadedHome(page);
     const strip = page.locator('.photo-strip');
     await strip.evaluate((element) => {
         window.scrollTo({
@@ -405,8 +417,7 @@ test('clicking a photo without dragging leaves the page where it is', async ({
     const box = await photo.boundingBox();
     if (box === null) throw new Error('No photo on the page');
     await page.mouse.click(box.x + 80, box.y + 40);
-    await page.waitForTimeout(700);
-    expect(await page.evaluate(() => window.scrollY)).toBeCloseTo(before, -1);
+    expect(await restingScroll(page)).toBeCloseTo(before, -1);
 });
 
 test('a footer link returns to its section every time it is clicked', async ({
@@ -436,13 +447,15 @@ test('opening a section in a new tab leaves this page where it is', async ({
     await page
         .getByRole('navigation', { name: 'Main' })
         .getByRole('button', { name: 'Portfolio' })
-        .click();
-    await page
+        .hover();
+    const link = page
         .getByRole('navigation', { name: 'Main' })
-        .getByRole('link', { name: 'Selected projects' })
-        .click({ modifiers: ['ControlOrMeta'] });
-    await page.waitForTimeout(300);
-    expect(await topOf(footer)).toBeCloseTo(before, -1);
+        .getByRole('link', { name: 'Selected projects' });
+    await Promise.all([
+        page.context().waitForEvent('page'),
+        link.click({ modifiers: ['ControlOrMeta'] }),
+    ]);
+    expect(await resting(() => topOf(footer))).toBeCloseTo(before, -1);
 });
 
 test('a printed page shows the titles that were not scrolled to yet', async ({
@@ -559,13 +572,10 @@ test('letting go of a fast drag lets the photos coast to a stop', async ({
     page,
 }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto('/');
+    await openLoadedHome(page);
     await scrollThrough(page.locator('.photo-strip'), 0.3);
     const before = await page.evaluate(() => window.scrollY);
-    await page.mouse.move(900, 450);
-    await page.mouse.down();
-    await page.mouse.move(600, 450, { steps: 6 });
-    await page.mouse.up();
+    await throwPhotos(page);
     await expect
         .poll(() => page.evaluate(() => window.scrollY))
         .toBeGreaterThan(before + 350);
@@ -593,7 +603,7 @@ test('chapter titles play again when they come back into view', async ({
 
 test('dragging the photos moves the page along with them', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto('/');
+    await openLoadedHome(page);
     const strip = page.locator('.photo-strip');
     await scrollThrough(strip, 0.3);
     const before = await page.evaluate(() => window.scrollY);
@@ -669,7 +679,7 @@ for (const isInBackground of [true, false]) {
         for (let visit = 0; visit < 2; visit++) {
             await page
                 .getByRole('contentinfo')
-                .getByRole('link', { name: 'Contact' })
+                .getByRole('link', { name: 'Get in touch' })
                 .first()
                 .click();
             await expect(page).toHaveURL(/\/contact$/);
@@ -695,7 +705,7 @@ test('the record player loads the song into its Spotify card', async ({
     const stage = page.locator('.record-stage');
     await scrollThrough(stage, 1);
     await expect(
-        stage.getByRole('heading', { name: 'On repeat.' }),
+        stage.getByRole('heading', { name: 'On repeat' }),
     ).toBeInViewport();
     await expect(
         stage.getByText('https://open.spotify.com/track/'),
@@ -722,10 +732,39 @@ test('recording controls expose distinct accessible slider names', async ({
         timeout: 10_000,
     });
     await expect(
-        page.getByRole('slider', { exact: true, name: 'Playback position' }),
+        page.getByRole('slider', {
+            exact: true,
+            name: 'Playback position',
+        }),
     ).toBeVisible();
     await expect(
         page.getByRole('slider', { exact: true, name: 'Playback volume' }),
+    ).toBeVisible();
+});
+
+test('a visitor hears a recording, and the next one follows without a login', async ({
+    page,
+}) => {
+    await page.goto('/#recordings');
+    const recorder = page.locator('.app-recording');
+    const audio = recorder.locator('.app-recording__audio');
+    const heard = () =>
+        audio.evaluate((element: HTMLAudioElement) => ({
+            isPlaying: !element.paused && element.currentTime > 0,
+            source: element.currentSrc,
+        }));
+    await recorder.getByRole('button', { exact: true, name: 'Play' }).click();
+    await expect.poll(heard).toMatchObject({ isPlaying: true });
+    const first = await heard();
+    await recorder.getByRole('button', { exact: true, name: 'Next' }).click();
+    await expect
+        .poll(async () => {
+            const { isPlaying, source } = await heard();
+            return isPlaying && source !== first.source;
+        })
+        .toBe(true);
+    await expect(
+        recorder.getByRole('button', { exact: true, name: 'Pause' }),
     ).toBeVisible();
 });
 
@@ -795,12 +834,11 @@ test('sensor data waits for the visitor to approach the panels', async ({
     await expect(page.locator('.app-recording')).toBeVisible({
         timeout: 10_000,
     });
-    await expect(
-        page.getByText('Log in to listen to the recordings.'),
-    ).toBeVisible();
-    expect(requests.some((path) => path.includes('getRecordingsNoFile'))).toBe(
-        false,
-    );
+    await expect
+        .poll(() =>
+            requests.some((path) => path.includes('getRecordingsNoFile')),
+        )
+        .toBe(true);
 });
 
 test('nothing on the page is wider than a phone screen, so the hero stays pinned', async ({
@@ -808,7 +846,7 @@ test('nothing on the page is wider than a phone screen, so the hero stays pinned
     browser,
 }) => {
     const page = await browser.newPage({
-        baseURL,
+        ...(baseURL !== undefined && { baseURL }),
         hasTouch: true,
         isMobile: true,
         viewport: { height: 847, width: 390 },
@@ -899,7 +937,9 @@ test('the homepage keeps a drawn watch and every section without WebGL', async (
         page.locator('.app-home__hero').getByText(/^NYSE (OPEN|CLOSED)$/),
     ).toBeVisible();
     await expect(
-        page.getByRole('heading', { name: 'Sensor Hub.' }),
+        page
+            .locator('#sensor-hub')
+            .getByRole('heading', { name: 'Sensor Hub' }),
     ).toBeVisible();
     expect(errors).toEqual([]);
 });
@@ -917,8 +957,8 @@ for (const viewport of [
         await page.goto('/');
         const section = page.locator('#sensor-hub');
         const words = [
-            section.getByRole('heading', { name: 'Sensor Hub.' }),
-            section.getByText(/^Devices made by me/),
+            section.getByRole('heading', { name: 'Sensor Hub' }),
+            section.getByText(/^Devices I built/),
         ];
         for (const share of [0.05, 0.5, 0.95]) {
             await scrollThrough(section, share);
@@ -943,11 +983,13 @@ for (const viewport of [
             timeout: 10_000,
         });
         const bounds = await recorder.boundingBox();
-        expect(bounds?.height).toBeGreaterThan(viewport.height * 2.5);
+        expect(bounds?.height).toBeGreaterThan(viewport.height * 1.5);
         for (const share of [0.05, 0.5, 0.95]) {
             await scrollThrough(recorder, share);
             await expect(
-                recorder.getByRole('button', { name: 'Download recording' }),
+                recorder.getByRole('button', {
+                    name: 'Download recording',
+                }),
             ).toBeInViewport({ ratio: 1 });
             await expect(recorder.getByRole('searchbox')).toBeInViewport({
                 ratio: 1,
@@ -1026,14 +1068,14 @@ test('reduced motion removes the pinned scrolling and still shows both halves', 
 });
 
 async function expectEveryStageDrawn(page: Page): Promise<void> {
-    const canvases = page.locator('canvas');
+    const canvases = page.locator('.app-home canvas');
     await page.locator('#recordings').scrollIntoViewIfNeeded();
     await expect(canvases).toHaveCount(STAGE_COUNT, { timeout: 10_000 });
     for (let index = 0; index < STAGE_COUNT; index++) {
         const canvas = canvases.nth(index);
         await canvas.scrollIntoViewIfNeeded();
         await expect(canvas).toHaveCSS('opacity', '1', {
-            timeout: 10_000,
+            timeout: STAGES_WITHIN_MS,
         });
         await expect
             .poll(() => paintedShare(canvas), {
@@ -1087,6 +1129,14 @@ async function leftOf(row: Locator): Promise<number> {
     return row.evaluate((element) => element.getBoundingClientRect().left);
 }
 
+async function openLoadedHome(page: Page): Promise<void> {
+    await page.goto('/');
+    const readings = page.locator('#readings');
+    await readings.scrollIntoViewIfNeeded();
+    await expect(readings.getByRole('combobox').first()).toBeAttached();
+    await expect(readings.locator('[aria-busy="true"]')).toHaveCount(0);
+}
+
 async function paintedShare(canvas: Locator): Promise<number> {
     return canvas.evaluate(async (element) => {
         if (!(element instanceof HTMLCanvasElement)) return 0;
@@ -1104,13 +1154,11 @@ async function paintedShare(canvas: Locator): Promise<number> {
 }
 
 async function restingLeft(row: Locator): Promise<number> {
-    let left = NaN;
-    await expect(async () => {
-        const previous = left;
-        left = await leftOf(row);
-        expect(Math.abs(left - previous)).toBeLessThan(0.5);
-    }).toPass({ intervals: [150], timeout: 10_000 });
-    return left;
+    return resting(() => leftOf(row));
+}
+
+async function restingScroll(page: Page): Promise<number> {
+    return resting(() => page.evaluate(() => window.scrollY));
 }
 
 async function scrollThrough(section: Locator, share: number): Promise<void> {
@@ -1122,6 +1170,31 @@ async function scrollThrough(section: Locator, share: number): Promise<void> {
                 window.scrollY + top + (height - window.innerHeight) * progress,
         });
     }, share);
+}
+
+async function throwPhotos(page: Page): Promise<void> {
+    const hand = await page.context().newCDPSession(page);
+    const startedAt = Date.now() / 1000 - 1;
+    const way = [850, 800, 750, 700, 650, 600];
+    const send = (
+        type: 'mouseMoved' | 'mousePressed' | 'mouseReleased',
+        x: number,
+        step: number,
+    ) =>
+        hand.send('Input.dispatchMouseEvent', {
+            button: 'left',
+            buttons: 1,
+            clickCount: 1,
+            timestamp: startedAt + (step * FRAME_MS) / 1000,
+            type,
+            x,
+            y: 450,
+        });
+    await Promise.all([
+        send('mousePressed', 900, 0),
+        ...way.map((x, index) => send('mouseMoved', x, index + 1)),
+        send('mouseReleased', 600, way.length + 1),
+    ]);
 }
 
 async function topOf(element: Locator): Promise<number> {

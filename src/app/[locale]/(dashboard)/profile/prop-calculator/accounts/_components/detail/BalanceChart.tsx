@@ -8,7 +8,7 @@ import { dayTime } from '~/components/ui/chart/time-axis';
 import TimeLineChart from '~/components/ui/chart/time-line-chart';
 import { useText } from '~/lib/i18n/useText';
 
-import { type BalancePoint } from './balancePoints';
+import type { BalancePoint } from './balancePoints';
 
 export function BalanceChart({
     points,
@@ -36,7 +36,6 @@ export function BalanceChart({
                     : undefined
             }
             points={chartPoints}
-            role="group"
             size={ChartSize.Compact}
             tickTextOf={(scale) => currencyTicks(format, scale)}
             valueText={(value) => format.currency(value, 2)}

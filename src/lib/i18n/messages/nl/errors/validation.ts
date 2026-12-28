@@ -1,5 +1,5 @@
-import { type validationErrorMessages } from '~/lib/i18n/messages/en/errors/validation';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { validationErrorMessages } from '~/lib/i18n/messages/en/errors/validation';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchValidationErrorMessages: Translated<
     typeof validationErrorMessages

@@ -1,6 +1,8 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withMessages } from '~tests/stubs/withMessages';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { BankrollField } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/BankrollField';
 import {
@@ -10,9 +12,6 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/bankrollFields';
 import { useBankrollFields } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/useBankrollFields';
 import { Locale } from '~/lib/i18n/Locale';
-
-import { withMessages } from '../../../../stubs/withMessages';
-import { typeInto } from '../../../components/formDialog';
 
 function Harness({ id }: { readonly id: BankrollFieldId }) {
     const fields = useBankrollFields('');

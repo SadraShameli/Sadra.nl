@@ -1,12 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { liftingAnalyticsRouter } from '~/server/api/routers/lifting/analytics';
-import { liftingGoalRouter } from '~/server/api/routers/lifting/goal';
-import { PrSyncService } from '~/server/api/routers/lifting/pr-sync';
-import { liftingSetRouter } from '~/server/api/routers/lifting/set';
-import { liftingWorkoutRouter } from '~/server/api/routers/lifting/workout';
-import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
 import {
     assertUserScopedWhere,
     createFakeDatabase,
@@ -15,7 +7,14 @@ import {
     type IssuedQuery,
     readTable,
     writeTable,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
+
+import { liftingAnalyticsRouter } from '~/server/api/routers/lifting/analytics';
+import { liftingGoalRouter } from '~/server/api/routers/lifting/goal';
+import { PrSyncService } from '~/server/api/routers/lifting/pr-sync';
+import { liftingSetRouter } from '~/server/api/routers/lifting/set';
+import { liftingWorkoutRouter } from '~/server/api/routers/lifting/workout';
+import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {

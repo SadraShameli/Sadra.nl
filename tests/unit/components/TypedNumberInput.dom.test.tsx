@@ -1,12 +1,13 @@
 import { globSync, readFileSync } from 'node:fs';
+
 import { act, useEffect, useRef, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import { MoneyInput, TypedNumberInput } from '~/components/TypedNumberInput';
 import { Locale } from '~/lib/i18n/Locale';
 
-import { withMessages } from '../../stubs/withMessages';
 import { typeInto } from './formDialog';
 
 const INPUT_TAG = /<Input\b(?:(?!\/>)[\s\S])*\/>/gu;

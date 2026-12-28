@@ -6,11 +6,11 @@ import {
     DataTableColumnKind,
 } from '~/components/ui/data-table';
 import { Link } from '~/lib/i18n/navigation';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { WeightUnit } from '~/lib/lifting/format';
-import { type PrKind, type UnitWeight } from '~/lib/lifting/types';
+import type { PrKind, UnitWeight } from '~/lib/lifting/types';
 import { routes } from '~/lib/site/routes';
-import { type RouterOutputs } from '~/trpc/react';
+import type { RouterOutputs } from '~/trpc/react';
 
 type PrTableRow = RouterOutputs['lifting']['analytics']['prTimeline'][number];
 type RecentPrRow =
@@ -55,7 +55,7 @@ export function recentPrTableColumns(
                     className="font-medium text-foreground hover:underline"
                     href={routes.lifting.exercise(row.original.exerciseSlug)}
                 >
-                    {row.original.exerciseName}
+                    <bdi>{row.original.exerciseName}</bdi>
                 </Link>
             ),
             header: t('shared.exercise'),

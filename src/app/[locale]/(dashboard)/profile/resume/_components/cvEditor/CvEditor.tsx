@@ -6,9 +6,10 @@ import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
+import { useEndVisit } from '~/components/FreshVisit';
 import { useBlockNavigationWhile } from '~/components/NavigationBlocker';
 import { useRouter } from '~/lib/i18n/navigation';
-import { type CvLanguageOption } from '~/lib/resume';
+import type { CvLanguageOption } from '~/lib/resume';
 import { schemaResolver } from '~/lib/schemaResolver';
 import { type CvInput, cvInputSchema } from '~/lib/schemas/resume';
 import { routes } from '~/lib/site/routes';
@@ -31,6 +32,7 @@ export function CvEditor({
     const api = useTRPC();
     const queryClient = useQueryClient();
     const router = useRouter();
+    const endVisit = useEndVisit();
     const form = useForm<CvInput>({
         defaultValues: initial,
         resolver: schemaResolver(cvInputSchema),
@@ -45,7 +47,7 @@ export function CvEditor({
             onSuccess: async (cv) => {
                 await refreshList();
                 toast.success(t('saved', { title: cv.title }));
-                router.replace(routes.resume.cv(cv.id));
+                endVisit();
             },
         }),
     );
@@ -60,6 +62,7 @@ export function CvEditor({
                     locale: cv.locale,
                     title: cv.title,
                 });
+                router.refresh();
             },
         }),
     );
@@ -72,8 +75,12 @@ export function CvEditor({
             onSubmit={form.handleSubmit(
                 (values) => {
                     dismissUndo();
-                    if (cvId === null) creationMutation.mutate(values);
-                    else {
+                    if (cvId === null) {
+                        creationMutation.mutate(values, {
+                            onSuccess: (cv) =>
+                                router.replace(routes.resume.cv(cv.id)),
+                        });
+                    } else {
                         updateMutation.mutate({
                             document: values.document,
                             id: cvId,

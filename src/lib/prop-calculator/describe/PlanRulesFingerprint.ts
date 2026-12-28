@@ -1,4 +1,4 @@
-import { type Plan } from '~/lib/prop-calculator/core';
+import type { Plan } from '~/lib/prop-calculator/core';
 
 import { serializePlanRules } from './PlanRulesSerialization';
 

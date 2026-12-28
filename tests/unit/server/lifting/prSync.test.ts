@@ -1,9 +1,4 @@
 import { describe, expect, it, vi } from 'vitest';
-
-import { PrSyncService } from '~/server/api/routers/lifting/pr-sync';
-import { liftingWorkoutRouter } from '~/server/api/routers/lifting/workout';
-import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
 import {
     createFakeDatabase,
     type FakeRow,
@@ -12,7 +7,11 @@ import {
     TransactionStep,
     transactionSteps,
     writeTable,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
+
+import { PrSyncService } from '~/server/api/routers/lifting/pr-sync';
+import { liftingWorkoutRouter } from '~/server/api/routers/lifting/workout';
+import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {

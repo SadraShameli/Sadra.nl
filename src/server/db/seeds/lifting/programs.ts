@@ -1,13 +1,13 @@
 import { sql } from 'drizzle-orm';
 
+import type { Seed } from '~/cli/base/seed-group';
 import { OFFICIAL_PROGRAMS } from '~/lib/lifting/programs/official';
 import { db } from '~/server/db';
 import { liftingProgram } from '~/server/db/schemas/lifting';
-import { DatabaseSeeder } from '~/server/db/types';
 
-export class SeedLiftingPrograms extends DatabaseSeeder {
-    readonly name = 'lifting:programs';
-    override readonly priority = 20;
+export const programsSeed: Seed = {
+    isForLive: true,
+    name: 'lifting:programs',
 
     async run(): Promise<void> {
         for (const program of OFFICIAL_PROGRAMS) {
@@ -35,5 +35,5 @@ export class SeedLiftingPrograms extends DatabaseSeeder {
                     targetWhere: sql`${liftingProgram.ownerId} IS NULL`,
                 });
         }
-    }
-}
+    },
+};

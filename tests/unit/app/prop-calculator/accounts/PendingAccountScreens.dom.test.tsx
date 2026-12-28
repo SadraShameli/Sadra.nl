@@ -22,17 +22,14 @@ import { PendingPage } from '~/components/PendingPage';
 import { NO_PLAN_OPT_INS } from '~/lib/prop-calculator';
 import { TRPCReactProvider } from '~/trpc/react';
 
-vi.mock(
-    '~/components/PageTabs',
-    () => import('../../../../stubs/openPageTabs'),
-);
+vi.mock('~/components/PageTabs', () => import('~tests/stubs/openPageTabs'));
 
 vi.mock('~/lib/i18n/navigation', async (importOriginal) => ({
     ...(await importOriginal<object>()),
     useRouter: () => ({ push: vi.fn() }),
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: true }),
 }));
 

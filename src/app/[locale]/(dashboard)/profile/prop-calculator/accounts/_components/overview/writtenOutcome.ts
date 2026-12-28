@@ -6,7 +6,7 @@ import {
     type ValueChainStepOutcome,
     ValueChainStepOutcomeKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
-import { type TranslateErrorText } from '~/lib/i18n/ErrorText';
+import type { TranslateErrorText } from '~/lib/i18n/ErrorText';
 
 export function writtenOutcome(
     writeError: TranslateErrorText,

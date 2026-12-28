@@ -1,3 +1,5 @@
+import { cleanLogLine } from '~/lib/observability/scrub';
+
 const FILTERED = '[Filtered]';
 
 const BOUND_PARAMETERS = /\nparams: [\s\S]*?(?=\n {4}at |$)/gu;
@@ -21,8 +23,6 @@ const SECRET_FIELDS: ReadonlySet<string> = new Set([
     'token',
 ]);
 
-const SDK_INTERNALS = 'sdkProcessingMetadata';
-
 export const MAX_CAUSE_DEPTH = 4;
 
 type Fields = Record<string, unknown>;
@@ -31,14 +31,11 @@ interface SerializedError {
     cause?: SerializedError;
     message: string;
     name: string;
-    stack?: string;
+    stack?: string | undefined;
 }
 
-export function redacted<T extends object>(target: T): T {
-    const sent = Object.fromEntries(
-        Object.entries(target).filter(([key]) => key !== SDK_INTERNALS),
-    );
-    return Object.assign(target, redactedFields(sent));
+export function logLine(text: string): string {
+    return cleanLogLine(withoutSecrets(text));
 }
 
 export function redactedFields(fields: Fields = {}): Fields {
@@ -50,13 +47,12 @@ export function serializeError(
     depth = 0,
 ): SerializedError | { value: string } {
     if (!(error instanceof Error)) {
-        return { value: withoutSecrets(String(error)) };
+        return { value: logLine(String(error)) };
     }
     const serialized: SerializedError = {
-        message: withoutSecrets(error.message),
+        message: logLine(error.message),
         name: error.name,
-        stack:
-            error.stack === undefined ? undefined : withoutSecrets(error.stack),
+        stack: error.stack === undefined ? undefined : logLine(error.stack),
     };
     if (
         depth < MAX_CAUSE_DEPTH &&
@@ -114,9 +110,9 @@ function redactedEntries(fields: object, parents: ReadonlySet<object>): Fields {
 }
 
 function redactedValue(value: unknown, parents: ReadonlySet<object>): unknown {
-    if (typeof value === 'string') return withoutSecrets(value);
+    if (typeof value === 'string') return logLine(value);
     if (value instanceof Error) return serializeError(value);
-    if (value instanceof URL) return withoutSecrets(value.href);
+    if (value instanceof URL) return logLine(value.href);
     if (typeof value !== 'object' || value === null || value instanceof Date) {
         return value;
     }

@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AnalyticsDashboard } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/AnalyticsDashboard';
 import { DashboardPage } from '~/components/dashboard';
-import { type LightAssessment } from '~/lib/trading/analytics';
+import type { LightAssessment } from '~/lib/trading/analytics';
 
 const PLANS = [
     { id: 'one', name: 'One' },

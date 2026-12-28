@@ -27,6 +27,7 @@ import {
 } from '~/components/ui/data-table.features';
 import { Dialog } from '~/components/ui/dialog';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useErrorText, useLocaleFormat, useText } from '~/lib/i18n/useText';
 import {
     CorrelationMode,
@@ -38,7 +39,7 @@ import {
     EconomicsDisclosure,
     economicsReasonText,
 } from '~/lib/prop-calculator/economics';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     liveTransferContinuationNotes,
     liveTransferContinuationText,
@@ -54,7 +55,7 @@ import { LabVerdictLines } from './lab/LabVerdictLines';
 import { LabScenarioDialog } from './LabScenarioDialog';
 import { labScenarioLabel } from './labScenarioLabel';
 import { SimulationFailureNotice } from './SimulationFailureNotice';
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 import { type LabLinkOutcome, LabLinkStatus, type LabScenario } from './types';
 import { type LabResult, useLabSimulation } from './useLabSimulation';
 
@@ -103,7 +104,7 @@ interface LabScenarioEdit {
 interface ResultColumn {
     readonly header: string;
     readonly id: string;
-    readonly meta?: DataTableColumnMeta;
+    readonly meta?: DataTableColumnMeta | undefined;
     readonly text: (value: number) => string;
     readonly valueOf: (result: LabResult) => number | undefined;
 }
@@ -116,7 +117,7 @@ interface StrategyLabPanelProperties {
     idleDayProbability?: number;
     labLink: LabLinkOutcome;
     linkActivationDiscount: boolean;
-    liveTransferHazard?: number;
+    liveTransferHazard?: number | undefined;
     maxEvalDays: number;
     minRetainedCushion: number | undefined;
     monthlySubscriptionDiscountPercent: number;
@@ -200,6 +201,7 @@ export default function StrategyLabPanel({
         .map((result) => result.lifetimeCapPoolingGap)
         .find((gap) => gap !== null);
     const [editing, setEditing] = useState<LabScenarioEdit | null>(null);
+    useOnLeave(() => setEditing(null));
     const [columnsPlace, setColumnsPlace] = useState<HTMLElement | null>(null);
 
     return (
@@ -540,12 +542,12 @@ function StrategyLabTable({
                     labScenarioLabel(toolsText, r.scenario.label),
                 cell: ({ row: { original } }) => (
                     <span className="flex flex-col gap-1 lg:min-w-56">
-                        <span data-slot="scenario-name">
+                        <bdi data-slot="scenario-name">
                             {labScenarioLabel(
                                 toolsText,
                                 original.scenario.label,
                             )}
-                        </span>
+                        </bdi>
                         <span className="text-xs font-normal text-pretty whitespace-normal text-ink-muted">
                             {labSettingsText(toolsText, original.scenario)}
                         </span>

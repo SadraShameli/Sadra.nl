@@ -1,4 +1,6 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { withSeptemberRules } from '~tests/unit/lib/prop-calculator/fixtures/septemberRules';
 
 import * as core from '~/lib/prop-calculator/core';
 import {
@@ -36,9 +38,6 @@ import { LucidTrading } from '~/lib/prop-calculator/firms/lucid/LucidTrading';
 import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
 import { TopStep } from '~/lib/prop-calculator/firms/topstep/TopStep';
 import { Tradeify } from '~/lib/prop-calculator/firms/tradeify/Tradeify';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { withSeptemberRules } from '../fixtures/septemberRules';
 
 const mffu = new MyFundedFutures();
 const apex = new ApexTraderFunding();

@@ -9,7 +9,7 @@ import {
     StageOrder,
     StageReport,
 } from './stageMessages';
-import { type Stage } from './StageOptions';
+import type { Stage } from './StageOptions';
 
 export interface StageHostScope {
     readonly fonts: Pick<FontFaceSet, 'add' | 'load'>;

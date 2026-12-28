@@ -4,7 +4,7 @@ import { Fragment, type ReactNode } from 'react';
 
 import { SampledText } from '~/components/SampledText';
 import InfoPopover from '~/components/ui/info-popover';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     exerciseNameOf,
@@ -16,10 +16,10 @@ import {
     type PlannedLift,
     type PlannedSets,
 } from '~/lib/lifting/programs/programLifts';
-import {
-    type OneRepMaxMap,
-    type ProgramBlock,
-    type UnitWeight,
+import type {
+    OneRepMaxMap,
+    ProgramBlock,
+    UnitWeight,
 } from '~/lib/lifting/types';
 
 const DETAIL_SEPARATOR = ', ';
@@ -102,7 +102,9 @@ function Lift({
     return (
         <div className="flex flex-col gap-0.5">
             <p className="m-0 text-sm font-medium text-ink">
-                <Value>{exerciseNameOf(context.names, slug)}</Value>
+                <Value>
+                    <bdi>{exerciseNameOf(context.names, slug)}</bdi>
+                </Value>
             </p>
             {sets.map((planned, index) => {
                 const detail = setsDetail(text, planned, slug, context);

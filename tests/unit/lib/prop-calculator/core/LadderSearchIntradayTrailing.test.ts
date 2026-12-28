@@ -23,7 +23,7 @@ import {
 import { ApexTraderFunding } from '~/lib/prop-calculator/firms/apex/ApexTraderFunding';
 import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
 import { TakeProfitTrader } from '~/lib/prop-calculator/firms/tpt/TakeProfitTrader';
-import { type Rng } from '~/lib/prop-calculator/rng';
+import type { Rng } from '~/lib/prop-calculator/rng';
 import { simulate } from '~/lib/prop-calculator/simulator';
 
 function apexPlan(variant: ApexVariant): Plan {
@@ -159,7 +159,7 @@ describe('enumerateDay sizes each rung on the intraday cushion', () => {
 
 describe('scoreLadder decides a breach at trade granularity', () => {
     const base = rapidEod().withOverrides({
-        consistency: undefined,
+        consistency: null,
         evalDailyLossLimit: { kind: DailyLossLimitKind.None },
         minTradingDays: 1,
         profitTarget: dollars(3000),

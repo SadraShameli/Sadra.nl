@@ -1,5 +1,5 @@
-import { type profileAccountMessages } from '~/lib/i18n/messages/en/profile/account';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { profileAccountMessages } from '~/lib/i18n/messages/en/profile/account';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchProfileAccountMessages: Translated<
     typeof profileAccountMessages
@@ -7,7 +7,7 @@ export const dutchProfileAccountMessages: Translated<
     addEmailFirst:
         'Voeg een e-mailadres toe voordat je een wachtwoord instelt.',
     approvalSent:
-        'Er is een goedkeuringslink naar je huidige adres gestuurd. Keur de wijziging daar goed en bevestig daarna het nieuwe adres.',
+        'Je krijgt een goedkeuringslink op je huidige adres. Keur de wijziging daar goed en bevestig daarna het nieuwe adres.',
     confirmPassword: 'Nieuw wachtwoord bevestigen',
     currentPassword: 'Huidig wachtwoord',
     deletion: {
@@ -48,7 +48,7 @@ export const dutchProfileAccountMessages: Translated<
     setPassword: 'Mail me een link om een wachtwoord in te stellen',
     setPasswordFailed: 'De e-mail kon niet worden verstuurd.',
     setPasswordSent:
-        'Kijk in je inbox voor de link om een wachtwoord in te stellen.',
+        'Je krijgt een e-mail met een link om een wachtwoord in te stellen.',
     successes: {
         email: 'E-mailadres gewijzigd.',
         name: 'Naam gewijzigd.',

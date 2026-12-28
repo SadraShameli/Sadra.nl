@@ -1,16 +1,16 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { DailyPreparationRow } from '~/lib/schemas/tradingRows';
-import type { TradingPlanRow } from '~/lib/trading/types';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { ChecklistShell } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/ChecklistShell';
 import { PrepView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/PrepView';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
+import type { DailyPreparationRow } from '~/lib/schemas/tradingRows';
 import { DEFAULT_PLAN, DEFAULT_WINDOWS } from '~/lib/trading/defaults';
+import type { TradingPlanRow } from '~/lib/trading/types';
 
-import { typeInto } from '../../components/formDialog';
 import { assessment } from './assessmentFixture';
 
 const actions = vi.hoisted(() => ({
@@ -20,7 +20,7 @@ const actions = vi.hoisted(() => ({
 const router = vi.hoisted(() => ({ push: vi.fn(), refresh: vi.fn() }));
 
 vi.mock('framer-motion', async () => {
-    const { motionStub } = await import('../motionStub');
+    const { motionStub } = await import('~tests/unit/app/motionStub');
     return motionStub;
 });
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
@@ -154,7 +154,7 @@ describe('switching what a changed checklist form belongs to', () => {
         vi.useRealTimers();
     });
 
-    it('asks before another prep day drops the notes of today', () => {
+    it('asks before another prep day drops the notes of today', async () => {
         render(
             <PrepView
                 activePlanId="one"
@@ -166,6 +166,7 @@ describe('switching what a changed checklist form belongs to', () => {
         const notes = container.querySelector('textarea');
         if (notes === null) throw new Error('no notes');
         typeInto(notes, 'Watch the open');
+        await lazyPartsLoaded();
         const otherDay =
             '.app-trade-checklist__prep-history-day[data-state="idle"]';
         click(otherDay);
@@ -200,7 +201,7 @@ describe('switching what a changed checklist form belongs to', () => {
         expect(container.textContent).toContain('0 of 7 done');
     });
 
-    it('keeps typed notes on their own day until the user starts today', () => {
+    it('keeps typed notes on their own day until the user starts today', async () => {
         const prepOf = (today: string) => (
             <PrepView
                 activePlanId="one"
@@ -218,6 +219,7 @@ describe('switching what a changed checklist form belongs to', () => {
         const field = container.querySelector('textarea');
         if (field === null) throw new Error('no notes');
         typeInto(field, 'Typed before midnight');
+        await lazyPartsLoaded();
         render(prepOf(TODAY));
         expect(notes()).toBe('Typed before midnight');
         expect(container.textContent).toContain('Preparation for 14 Oct 2026');
@@ -234,9 +236,10 @@ describe('switching what a changed checklist form belongs to', () => {
         expect(container.textContent).not.toContain('A new day has started');
     });
 
-    it('asks before another plan restarts a started checklist', () => {
+    it('asks before another plan restarts a started checklist', async () => {
         renderChecklist();
         click('[role="switch"]');
+        await lazyPartsLoaded();
         chooseOtherPlan();
         expect(isAsking()).toBe(true);
         answer('Cancel');

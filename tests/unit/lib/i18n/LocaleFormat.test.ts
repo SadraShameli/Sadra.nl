@@ -154,6 +154,14 @@ describe('LocaleFormat', () => {
         );
     });
 
+    it('joins a long date and a time with a word of its own', () => {
+        const moment = new Date('2026-12-24T00:10:00Z');
+        expect(english.longUtcDateTime(moment)).toBe(
+            '24 December 2026 at 00:10',
+        );
+        expect(dutch.longUtcDateTime(moment)).toBe('24 december 2026 om 00:10');
+    });
+
     it('names months and weekdays in the language of the reader', () => {
         expect(english.weekdayDate('2026-03-01')).toBe('Sunday 1 Mar 2026');
         expect(dutch.weekdayDate('2026-03-01')).toBe('zondag 1 mrt 2026');

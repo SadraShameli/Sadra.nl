@@ -1,4 +1,4 @@
-import { type SetupChecklistCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import type { SetupChecklistCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio';
 import { SetupChecklistCompact } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/SetupChecklistCard';
 
 export default function HubSetup({

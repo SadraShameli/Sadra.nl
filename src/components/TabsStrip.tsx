@@ -36,10 +36,10 @@ export function TabsStrip({
         });
     };
     return (
-        <div className={cn('relative min-w-0 max-w-full', className)}>
+        <div className={cn('relative max-w-full min-w-0', className)}>
             <div
                 className={cn(
-                    '-mx-1 max-w-[calc(100%+0.5rem)] scrollbar-none overflow-x-auto p-1 ',
+                    '-mx-1 max-w-[calc(100%+0.5rem)] scrollbar-none overflow-x-auto p-1',
                     scrollStripFadeClass(edges),
                 )}
                 data-slot="tabs-strip"

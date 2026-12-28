@@ -1,5 +1,5 @@
-import { type propEngineAdvisorSizingMessages } from '~/lib/i18n/messages/en/propEngine/advisor/sizing';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propEngineAdvisorSizingMessages } from '~/lib/i18n/messages/en/propEngine/advisor/sizing';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropEngineAdvisorSizingMessages: Translated<
     typeof propEngineAdvisorSizingMessages

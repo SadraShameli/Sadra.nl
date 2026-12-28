@@ -1,6 +1,21 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    clickColumnHeader,
+    columnTexts,
+} from '~tests/unit/app/prop-calculator/tableSorting';
+import {
+    dialogTitled,
+    findDialogTitled,
+    typeInto,
+} from '~tests/unit/components/formDialog';
+import {
+    chooseRowAction,
+    confirmRowAction,
+    openRowActions,
+    rowActionLabels,
+} from '~tests/unit/components/rowActionsMenu';
 
 import { ViolationsSection } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/ViolationsSection';
 import { formatDisplayDate } from '~/lib/format';
@@ -9,20 +24,8 @@ import {
     usdCents,
     ViolationSource,
 } from '~/lib/prop-accounts';
-import { type RouterOutputs } from '~/trpc/react';
+import type { RouterOutputs } from '~/trpc/react';
 
-import {
-    dialogTitled,
-    findDialogTitled,
-    typeInto,
-} from '../../../components/formDialog';
-import {
-    chooseRowAction,
-    confirmRowAction,
-    openRowActions,
-    rowActionLabels,
-} from '../../../components/rowActionsMenu';
-import { clickColumnHeader, columnTexts } from '../tableSorting';
 import { pickOption } from './pickOption';
 
 type ViolationRow = RouterOutputs['propAccounts']['violation']['list'][number];
@@ -107,7 +110,7 @@ vi.mock('sonner', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

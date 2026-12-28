@@ -48,8 +48,8 @@ export interface EvalRuleContext extends SharedRuleContext {
 }
 
 export interface FundedRuleContext extends SharedRuleContext {
-    readonly consistencyCeiling?: Dollars | null;
-    readonly consistencyNote?: ConsistencyCeilingNote | null;
+    readonly consistencyCeiling?: Dollars | null | undefined;
+    readonly consistencyNote?: ConsistencyCeilingNote | null | undefined;
     readonly stage: SizingStage.Funded;
 }
 

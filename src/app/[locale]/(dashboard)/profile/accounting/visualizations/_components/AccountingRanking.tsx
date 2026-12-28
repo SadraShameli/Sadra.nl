@@ -33,7 +33,7 @@ export function AccountingRanking({
     unit,
 }: {
     readonly description: string;
-    readonly emptyTitle?: string;
+    readonly emptyTitle?: string | undefined;
     readonly items: readonly RankingItem[];
     readonly title: string;
     readonly unit: MetricUnit;
@@ -114,7 +114,7 @@ function RankingRow({
     return (
         <li className="flex flex-col gap-1.5">
             <div className="flex items-baseline justify-between gap-3 text-sm">
-                <span className="min-w-0 wrap-break-word">{label}</span>
+                <bdi className="min-w-0 wrap-break-word">{label}</bdi>
                 <span className="shrink-0 tabular-nums">{value}</span>
             </div>
             <div

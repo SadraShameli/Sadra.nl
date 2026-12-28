@@ -1,13 +1,13 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import CashFlowPanel from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CashFlowPanel';
 import { buildSimInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useCalculator';
 
-import { typeInto } from '../../components/formDialog';
-import { hasComputingIndicator } from './computingIndicator';
+import { hasComputingIndicator, hasSilencedVoice } from './computingIndicator';
 
 vi.mock(
     import('~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useCashFlowSimulation'),
@@ -61,8 +61,8 @@ describe('CashFlowPanel on a phone', () => {
     }
 
     it('shows the one computing indicator and skeletons while the first run is in flight, not computing text notes', () => {
-        const panel = container.querySelector('[aria-busy="true"]');
-        expect(hasComputingIndicator(panel)).toBe(true);
+        expect(hasComputingIndicator(container)).toBe(true);
+        expect(hasSilencedVoice(container)).toBe(false);
         expect(container.textContent).not.toMatch(
             /computing…|Computing cash flow/,
         );

@@ -1,10 +1,9 @@
 'use client';
 
-import type { Booking } from '~/lib/accounting/core/types';
-
 import { MissingValue } from '~/components/MissingValue';
 import { StatStrip } from '~/components/StatStrip';
 import { bookingTotals } from '~/lib/accounting/core/bookingTotals';
+import type { Booking } from '~/lib/accounting/core/types';
 import { useText } from '~/lib/i18n/useText';
 
 export interface RunFindings {

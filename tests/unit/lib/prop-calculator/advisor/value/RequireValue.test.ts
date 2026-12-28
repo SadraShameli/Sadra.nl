@@ -1,9 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
-import { requireValue } from '~/lib/prop-calculator/advisor/value';
 import {
+    requireValue,
     type ValueNotModeledResult,
     ValueResultKind,
     ValueUnavailableReason,

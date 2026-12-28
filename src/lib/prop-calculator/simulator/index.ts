@@ -4,11 +4,11 @@ export {
     type CopyGroupSimulationMemberOutput,
     type CopyGroupSimulationOutputs,
     type CopyGroupSimulationRejection,
-    CopyGroupSimulationRejectionKind,
     type CopyGroupSimulationResult,
     CopyGroupSimulationResultKind,
     simulateCopyGroup,
 } from './CopyGroupSimulation';
+export { CopyGroupSimulationRejectionKind } from './CopyGroupSimulationRejectionKind';
 export { resolveDayPolicy, runDay } from './day';
 export {
     assertDeclaredSizingMatchesPhase,
@@ -22,7 +22,6 @@ export {
 export {
     freshRunOf,
     fromStateCashSamples,
-    FUNDED_PAYOUT_COUNT_TAIL_BUCKET,
     liveTransferValueAfterPayout,
     simulate,
     simulateFromState,
@@ -62,6 +61,7 @@ export {
     liveTransferSentLiveText,
     liveTransferTimelineOptions,
 } from './LiveTransfer';
+export { FUNDED_PAYOUT_COUNT_TAIL_BUCKET } from './PayoutCountBuckets';
 export {
     AttemptRecord,
     DrawdownTracker,

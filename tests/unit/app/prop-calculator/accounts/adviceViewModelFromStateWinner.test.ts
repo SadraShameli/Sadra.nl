@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ADVICE_TEXTS } from '~tests/stubs/adviceTexts';
+import { flatLabel, percentLabel } from '~tests/stubs/fundedCandidateLabels';
 
 import {
     AdviceDisplayKind,
@@ -26,13 +28,8 @@ import {
     FundedWinnerPolicyKind,
     NO_PENDING_PAYOUT_COUNTS,
 } from '~/lib/prop-calculator/advisor';
-import { type FundedCandidateLabel } from '~/lib/prop-calculator/optimize';
+import type { FundedCandidateLabel } from '~/lib/prop-calculator/optimize';
 
-import { ADVICE_TEXTS } from '../../../../stubs/adviceTexts';
-import {
-    flatLabel,
-    percentLabel,
-} from '../../../../stubs/fundedCandidateLabels';
 import { NO_PERSONAL_LIMITS } from './personalLimitsFixture';
 
 const CUSHION = 1700;

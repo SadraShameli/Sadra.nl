@@ -34,7 +34,7 @@ import {
     PANEL_HOLE_RADIUS,
     panelNutGeometry,
 } from './PanelButton';
-import { type SensorDisplay } from './SensorDisplay';
+import type { SensorDisplay } from './SensorDisplay';
 import { SensorMaterials } from './SensorMaterials';
 import { createClimateSensor, createMicrophone } from './SensorModules';
 import { Silkscreen } from './Silkscreen';

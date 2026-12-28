@@ -1,6 +1,4 @@
-import { type z } from 'zod';
-
-import type { PropAccountRow, PropRoundRow } from '~/server/db/schemas/prop';
+import type { z } from 'zod';
 
 import { errorText } from '~/lib/i18n/ErrorText';
 import {
@@ -31,6 +29,7 @@ import {
     accountCreateSchema,
     MAX_IMPORT_ROWS,
 } from '~/lib/schemas/propAccounts';
+import type { PropAccountRow, PropRoundRow } from '~/server/db/schemas/prop';
 
 import {
     appendCsvIssues,

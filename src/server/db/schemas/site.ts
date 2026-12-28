@@ -8,10 +8,9 @@ import {
     uuid,
 } from 'drizzle-orm/pg-core';
 
+import type { Locale } from '~/lib/i18n/Locale';
 import type { CvDocument } from '~/lib/schemas/resume';
 import type { RichTextDocument } from '~/lib/schemas/richText';
-
-import { type Locale } from '~/lib/i18n/Locale';
 
 import { user } from './auth';
 import { createTable } from './main';

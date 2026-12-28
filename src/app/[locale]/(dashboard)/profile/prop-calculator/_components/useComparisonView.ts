@@ -9,9 +9,9 @@ import {
     type SimOutputs,
     withPlanOptIns,
 } from '~/lib/prop-calculator';
-import { type SizingObjective } from '~/lib/prop-calculator/advisor';
+import type { SizingObjective } from '~/lib/prop-calculator/advisor';
 
-import { type ScreenTime } from './comparisonColumns';
+import type { ScreenTime } from './comparisonColumns';
 import {
     BatchLossCache,
     type PricedComparisonRow,

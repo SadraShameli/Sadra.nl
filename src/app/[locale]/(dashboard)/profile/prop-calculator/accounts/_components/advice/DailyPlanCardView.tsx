@@ -5,9 +5,9 @@ import { useMemo } from 'react';
 
 import { riskAmountText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/riskAmountText';
 import { DetailList, type DetailListItem } from '~/components/DetailList';
+import { IntentLink } from '~/components/IntentLink';
 import { Button } from '~/components/ui/button';
 import { WarningNote } from '~/components/WarningNote';
-import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import {
     type InstrumentSymbol,
@@ -20,9 +20,9 @@ import {
     RungPlacement,
 } from '~/lib/prop-calculator/advisor';
 
-import {
-    type CappedAmountView,
-    type DailyPlanCardViewModel,
+import type {
+    CappedAmountView,
+    DailyPlanCardViewModel,
 } from './adviceViewModel';
 import { contractsSizingOf } from './contractsSizingModel';
 import { InstrumentStopEntry } from './InstrumentStopEntry';
@@ -235,9 +235,9 @@ function ContractsSizing({
                 stopInput={stopInput}
             >
                 <Button asChild variant="outline">
-                    <Link href={result.href} prefetch={false}>
+                    <IntentLink href={result.href}>
                         {t('advicePanel.dailyPlan.sizeInContracts')}
-                    </Link>
+                    </IntentLink>
                 </Button>
             </InstrumentStopEntry>
             {isSettled && result.inline !== null && (

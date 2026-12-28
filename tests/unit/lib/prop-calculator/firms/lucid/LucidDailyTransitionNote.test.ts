@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { dollars, type LivePlan } from '~/lib/prop-calculator/core';
+import { dollars, FirmId, type LivePlan } from '~/lib/prop-calculator/core';
 import {
     buildLucidDailyLivePlan,
-    LucidTrading,
+    firmNotesOf,
 } from '~/lib/prop-calculator/firms';
 
 function dailyTransitionNote(): string {
-    const note = new LucidTrading().notes.find((candidate) =>
+    const note = firmNotesOf(FirmId.Lucid).find((candidate) =>
         candidate.startsWith("LucidDaily's confirmed live-transition"),
     );
     if (note === undefined) throw new Error('no LucidDaily transition note');

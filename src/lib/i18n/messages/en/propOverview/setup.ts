@@ -6,7 +6,6 @@ export const propOverviewSetupMessages = {
         'firm-rules-verified': 'Check the rules',
         'stages-captured': 'Enter balances',
     },
-    counting: 'Checking the steps',
     detail: {
         budgetMissing: 'Add a deposit or fill in a bankroll in your rulebook.',
         costsMissing: 'Add the fee you bought these accounts with.',

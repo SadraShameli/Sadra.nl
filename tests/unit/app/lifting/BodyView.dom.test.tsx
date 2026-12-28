@@ -2,13 +2,12 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { formatDisplayDate } from '~/lib/format';
-
 import {
     chooseRowAction,
     confirmRowAction,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
+
+import { formatDisplayDate } from '~/lib/format';
 
 const harness = vi.hoisted(() => ({
     deleted: [] as unknown[],
@@ -19,7 +18,7 @@ const harness = vi.hoisted(() => ({
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             lifting: {

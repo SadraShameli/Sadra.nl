@@ -2,8 +2,7 @@ import type {
     alertKindMessages,
     alertMessages,
 } from '~/lib/i18n/messages/en/propAccounts/alerts';
-
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchAlertKindMessages: Translated<typeof alertKindMessages> = {
     'bankroll-loss-risk-above-threshold':

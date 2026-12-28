@@ -10,10 +10,10 @@ import {
     type PlanOptIns,
     resolvePositionSizing,
 } from '~/lib/prop-calculator/core';
-import {
-    type AverageRewardConfig,
-    type EvalGridConfig,
-    type FundedGridConfig,
+import type {
+    AverageRewardConfig,
+    EvalGridConfig,
+    FundedGridConfig,
 } from '~/lib/prop-calculator/core/AverageRewardSolver';
 import {
     RenewalCycleObjective,
@@ -126,7 +126,7 @@ export interface DpSolveConfig {
 }
 
 export interface DpSolveRuntime {
-    readonly maxWorkers?: number;
+    readonly maxWorkers?: number | undefined;
 }
 
 type KeyedFieldsOf<Table> = {

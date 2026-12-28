@@ -1,5 +1,5 @@
+import { fundedRetainedCushionResolution } from './FundedRetainedCushion';
 import { RetainedCushionBasis } from './PayoutRequestDecision';
-import { fundedRetainedCushionResolution } from './PayoutRequestRule';
 import {
     type DocumentedPolicySpec,
     resolveDocumentedRetainedCushion,

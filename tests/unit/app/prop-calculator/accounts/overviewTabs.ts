@@ -1,9 +1,8 @@
 import { act, useSyncExternalStore } from 'react';
 import { vi } from 'vitest';
+import { OVERVIEW_TEXT } from '~tests/stubs/overviewText';
 
-import { type OverviewTab } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewSections';
-
-import { OVERVIEW_TEXT } from '../../../../stubs/overviewText';
+import type { OverviewTab } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewSections';
 
 const PAGE_ORIGIN = 'http://localhost';
 

@@ -1,4 +1,4 @@
-import { type PageTab } from '~/components/PageTabs';
+import type { PageTab } from '~/components/PageTabs';
 
 interface OpenPageTabsProperties {
     readonly tabs: readonly PageTab<string>[];

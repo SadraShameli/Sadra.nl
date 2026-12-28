@@ -33,8 +33,6 @@ export function useWorkerTask<TRequest, TProgress, TResult>(
         [WorkerTaskEvent<TProgress, TResult>]
     >(reduceWorkerTask, IDLE_WORKER_TASK);
     const writeError = useErrorText();
-    const workerFactoryReference = useRef(createWorker);
-    workerFactoryReference.current = createWorker;
     const workerReference = useRef<null | Worker>(null);
     const runIdReference = useRef(0);
 
@@ -58,7 +56,7 @@ export function useWorkerTask<TRequest, TProgress, TResult>(
             dispatch({ kind: WorkerTaskEventKind.Start, runId });
             const message: WorkerTaskRequest<TRequest> = { request, runId };
             const start = (canRetry: boolean) => {
-                const worker = workerFactoryReference.current();
+                const worker = createWorker();
                 workerReference.current = worker;
                 worker.addEventListener(
                     'message',
@@ -92,7 +90,7 @@ export function useWorkerTask<TRequest, TProgress, TResult>(
             };
             start(true);
         },
-        [terminate],
+        [createWorker, terminate],
     );
 
     const writtenState = useMemo(

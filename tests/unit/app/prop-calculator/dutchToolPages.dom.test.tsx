@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withPageMessages } from '~tests/stubs/withMessages';
 
 import { PayoutPlannerView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/payout-planner/PayoutPlannerView';
 import { PositionSizeView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/position-size/PositionSizeView';
@@ -10,12 +11,11 @@ import { PositionSizeUrlParameter } from '~/app/[locale]/(dashboard)/profile/pro
 import { QueryErrorNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import { Locale } from '~/lib/i18n/Locale';
 import { messagesIn } from '~/lib/i18n/messages';
-import { type ScopedNamespace } from '~/lib/i18n/sectionCatalog';
+import type { ScopedNamespace } from '~/lib/i18n/sectionCatalog';
 import { dollars } from '~/lib/prop-calculator';
 import { NO_PERSONAL_CAPS } from '~/lib/prop-calculator/advisor';
 import { PayoutPlannerUrlParameter } from '~/lib/schemas/payoutPlannerUrlParameter';
 
-import { withPageMessages } from '../../../stubs/withMessages';
 import { propCalculatorAppDir } from './appPageFiles';
 import { sourceText } from './toolPageFiles';
 
@@ -25,12 +25,12 @@ vi.mock('next/navigation', () => ({
     useSearchParams: () => new URLSearchParams(harness.query),
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: false }),
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

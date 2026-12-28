@@ -21,11 +21,11 @@ export function TruncatedText({
                         className,
                     )}
                 >
-                    {text}
+                    <bdi>{text}</bdi>
                 </span>
             </TooltipTrigger>
             <TooltipContent className="max-w-80 wrap-anywhere whitespace-normal">
-                {text}
+                <bdi>{text}</bdi>
             </TooltipContent>
         </Tooltip>
     );

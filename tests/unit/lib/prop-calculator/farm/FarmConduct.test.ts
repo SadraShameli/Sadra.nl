@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import {
+    replayOf,
+    tradeOn,
+} from '~tests/unit/lib/prop-calculator/replay/replayFixtures';
 
 import { FirmId, fraction, type Plan } from '~/lib/prop-calculator';
 import {
@@ -9,8 +13,6 @@ import {
 } from '~/lib/prop-calculator/farm';
 import { ALL_FIRMS, CFD_FIRMS } from '~/lib/prop-calculator/firms';
 import { ConductVerdict } from '~/lib/prop-calculator/firms/BotConduct';
-
-import { replayOf, tradeOn } from '../replay/replayFixtures';
 
 const EVEN: FarmRisk = { dollars: 200, kind: FarmRiskKind.Even };
 const ROOM: FarmRisk = { kind: FarmRiskKind.Room, share: fraction(0.35) };

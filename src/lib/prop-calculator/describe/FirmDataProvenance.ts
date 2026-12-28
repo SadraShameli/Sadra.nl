@@ -1,4 +1,4 @@
-import { type MessageKey } from '~/lib/i18n/Translator';
+import type { MessageKey } from '~/lib/i18n/Translator';
 import { FirmId } from '~/lib/prop-calculator/core';
 
 export interface FirmDataProvenanceEntry {

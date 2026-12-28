@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { errorText } from '~/lib/i18n/ErrorText';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 
 export const accountingDateRangeSchema = z
     .object({ from: z.iso.date(), to: z.iso.date() })

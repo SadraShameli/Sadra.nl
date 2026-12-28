@@ -5,9 +5,9 @@ import {
     DpGateResultKind,
     DpNotValidatedCause,
 } from '~/lib/prop-calculator/advisor';
-import {
-    type InstrumentSymbol,
-    type PayoutRequestPolicy,
+import type {
+    InstrumentSymbol,
+    PayoutRequestPolicy,
 } from '~/lib/prop-calculator/core';
 import { RateSearchStatus } from '~/lib/prop-calculator/core/AverageRewardSolver';
 

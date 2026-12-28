@@ -1,7 +1,7 @@
 import { errorText } from '~/lib/i18n/ErrorText';
 
-import { type AccountState } from './AccountState';
-import { type Plan } from './Plan';
+import type { AccountState } from './AccountState';
+import type { Plan } from './Plan';
 import { TradingPhase } from './TradingPhase';
 
 export function evalStartStateIssue(

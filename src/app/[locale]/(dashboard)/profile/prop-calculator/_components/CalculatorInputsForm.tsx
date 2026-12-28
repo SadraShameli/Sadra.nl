@@ -1,13 +1,14 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { InputsBesideResults } from '~/components/InputsBesideResults';
 import { ToolPanel } from '~/components/ToolPanel';
 import { FieldRow } from '~/components/ui/field';
 import { Separator } from '~/components/ui/separator';
 import { CALCULATOR_SCALAR_BOUNDS } from '~/lib/schemas/url';
+import { cn } from '~/lib/utilities';
 
 import {
     AppliedEvalLadderNotice,
@@ -163,6 +164,10 @@ export function CalculatorInputsForm({
                         {planInputs}
                     </ToolPanel>
                     <InputsBesideResults
+                        className={cn(
+                            Boolean(asideOnPhone) &&
+                                '[--bars-below:7rem] lg:[--bars-below:0px]',
+                        )}
                         inputs={
                             <>
                                 {tradingInputs}

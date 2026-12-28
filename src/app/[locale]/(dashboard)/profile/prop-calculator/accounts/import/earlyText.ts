@@ -1,4 +1,4 @@
-import { type ImportKind } from './importKind';
+import type { ImportKind } from './importKind';
 
 const SELECTOR = 'textarea[data-early-text]';
 
@@ -22,6 +22,8 @@ function keepInput({ target }: Event): void {
 }
 
 if (typeof document !== 'undefined') {
-    for (const field of document.querySelectorAll(SELECTOR)) keep(field);
+    for (const field of document.querySelectorAll(SELECTOR)) {
+        if (field.checkVisibility()) keep(field);
+    }
     document.addEventListener('input', keepInput);
 }

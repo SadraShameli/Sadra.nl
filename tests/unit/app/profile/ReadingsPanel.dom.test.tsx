@@ -2,10 +2,9 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { type Control, useController } from 'react-hook-form';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { DashboardPage } from '~/components/dashboard';
-
-import { typeInto } from '../../components/formDialog';
 
 interface NativeSelectProperties {
     readonly control: Control<Record<string, number>>;
@@ -54,7 +53,7 @@ vi.mock('~/components/FormFields', async (importOriginal) => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const query = (data: unknown) => () => ({ data, isLoading: false });
     const mutation = () => ({ isPending: false, mutate: vi.fn() });
     return trpcDoubleReact({

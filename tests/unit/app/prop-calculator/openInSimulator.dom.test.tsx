@@ -15,6 +15,7 @@ import {
     type MockInstance,
     vi,
 } from 'vitest';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     CalculatorProvider,
@@ -27,7 +28,7 @@ import {
     defaultCalculatorState,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import { readablePlanName } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/readablePlanName';
-import { type CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import { encodeState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/urlState';
 import {
     type OpenInSimulator,
@@ -43,7 +44,6 @@ import { SizingObjective } from '~/lib/prop-calculator/advisor';
 import { OBJECTIVE_URL_PARAMETER } from '~/lib/schemas/url';
 import { routes } from '~/lib/site/routes';
 
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
 import { ComparedFirms, ComparedPlans } from './comparisonHarness';
 
 enum ComparisonTable {
@@ -84,12 +84,12 @@ vi.mock('next/navigation', async () => {
     };
 });
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: false }),
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

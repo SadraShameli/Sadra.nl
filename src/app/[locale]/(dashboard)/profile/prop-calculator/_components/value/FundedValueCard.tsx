@@ -10,8 +10,8 @@ import {
     SAMPLE_AMOUNT,
     SAMPLE_COUNT,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/pendingSamples';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import { type ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
 import { SIM_DEBOUNCE_MS } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useCalculator';
 import { useDebouncedValue } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useDebouncedSimulation';
 import { ToolsWorkerPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
@@ -26,8 +26,7 @@ import {
     assumptionText,
     liveTransferAssumptionLines,
 } from '~/lib/prop-calculator/advisor';
-import { type FundedValueEstimateResult } from '~/lib/prop-calculator/advisor/value';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { FundedValueEstimateResult } from '~/lib/prop-calculator/advisor/value';
 import { stableJson } from '~/lib/stableJson';
 
 import { ValueBlock } from './ValueBlock';
@@ -60,7 +59,6 @@ export function FundedValueCard({
     rulebookSampleThreshold: null | number;
 }) {
     const writeError = useErrorText();
-    const engineText = useText('propEngine');
     const toolText = useText('propToolPages');
     const toolsText = useText('propTools');
     const t = useTranslations('propToolPages.fundedValue');
@@ -147,31 +145,40 @@ export function FundedValueCard({
                     text={sampleSizeText}
                 />
             </div>
-            <div aria-live="polite" className="flex flex-col gap-3">
-                {failureReason === null ? null : (
-                    <Alert variant="destructive">
-                        <AlertDescription>
-                            {writeError(failureReason)}
-                        </AlertDescription>
-                    </Alert>
-                )}
-                {cancelledText === null ? null : (
-                    <InfoNote>{cancelledText}</InfoNote>
-                )}
-                {result === null && !isComputing ? null : (
+            <div>
+                {isComputing && (
                     <StatStrip
-                        isLoading={result === null}
+                        isLoading
                         items={fundedValueItems(
                             toolText,
                             toolsText,
-                            engineText,
-                            result,
-                            result === null
-                                ? pendingSampleSize
-                                : settled.sampleSize,
+                            null,
+                            pendingSampleSize,
                         )}
                     />
                 )}
+                <div aria-live="polite" className="flex flex-col gap-3">
+                    {failureReason === null ? null : (
+                        <Alert variant="destructive">
+                            <AlertDescription>
+                                {writeError(failureReason)}
+                            </AlertDescription>
+                        </Alert>
+                    )}
+                    {cancelledText === null ? null : (
+                        <InfoNote>{cancelledText}</InfoNote>
+                    )}
+                    {result === null ? null : (
+                        <StatStrip
+                            items={fundedValueItems(
+                                toolText,
+                                toolsText,
+                                result,
+                                settled.sampleSize,
+                            )}
+                        />
+                    )}
+                </div>
             </div>
         </ValueBlock>
     );
@@ -222,7 +229,6 @@ function FundedValueAssumptions({
 function fundedValueItems(
     toolText: ToolPagesText,
     toolsText: ToolsText,
-    engineText: EngineText,
     result: FundedValueEstimateResult | null,
     sampleSize: null | number,
 ): StatStripItem[] {

@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
@@ -19,8 +18,9 @@ import { Button } from '~/components/ui/button';
 import { Dialog } from '~/components/ui/dialog';
 import { FieldRow } from '~/components/ui/field';
 import { Textarea } from '~/components/ui/textarea';
+import { useOnLeave } from '~/components/useOnLeave';
 import { errorText } from '~/lib/i18n/ErrorText';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
 import {
     EQUIPMENT_VALUES,
@@ -29,6 +29,7 @@ import {
     MUSCLE_VALUES,
 } from '~/lib/lifting/types';
 import { formNameSchema, tooLongText } from '~/lib/schemas/formText';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 type Exercise = RouterOutputs['lifting']['exercise']['list'][number];
@@ -64,6 +65,7 @@ type ExerciseValues = z.output<typeof exerciseFormSchema>;
 export function AddExerciseButton() {
     const { t } = useText('lifting');
     const [isOpen, setIsOpen] = useState(false);
+    useOnLeave(() => setIsOpen(false));
     return (
         <>
             <Button onClick={() => setIsOpen(true)} type="button">

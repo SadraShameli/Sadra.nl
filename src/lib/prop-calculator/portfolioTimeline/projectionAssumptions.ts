@@ -2,10 +2,10 @@ import {
     canonicaliseLadder,
     type DayPolicy,
 } from '~/lib/prop-calculator/core/DayPolicy';
-import { type Plan } from '~/lib/prop-calculator/core/Plan';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
-import { type PhaseAssumptions, type ProjectionAssumptions } from './types';
+import type { PhaseAssumptions, ProjectionAssumptions } from './types';
 
 interface ProjectionRun {
     readonly dayBudget: number;

@@ -1,9 +1,9 @@
 'use client';
 
-import { type RowData } from '@tanstack/react-table';
+import type { RowData } from '@tanstack/react-table';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { type MouseEvent } from 'react';
+import type { MouseEvent } from 'react';
 
 import { Button } from '~/components/ui/button';
 import {
@@ -11,9 +11,9 @@ import {
     DATA_TABLE_PAGE_SIZES,
     DATA_TABLE_SMALLEST_PAGE_SIZE,
 } from '~/components/ui/data-table-page-size';
-import {
-    type DataTableInstance,
-    type DataTableServerPagination,
+import type {
+    DataTableInstance,
+    DataTableServerPagination,
 } from '~/components/ui/data-table.features';
 import {
     Pagination,
@@ -36,7 +36,7 @@ const PAGE_SLOTS = 7;
 const PAGES_AT_AN_END = 5;
 const TABLE_SELECTOR = '[data-slot="data-table"]';
 const PAGER_CLASS =
-    'flex min-h-10 items-center gap-4 text-sm text-muted-foreground md:min-h-8';
+    'flex min-h-10 flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground md:min-h-8';
 const PAGE_BUTTON_CLASS = 'max-md:size-10';
 
 enum PageGap {
@@ -50,7 +50,7 @@ interface PagerProperties {
     readonly isPending?: boolean;
     readonly label: string;
     readonly onPageIndexChange: (pageIndex: number) => void;
-    readonly onPageSizeChange?: (pageSize: number) => void;
+    readonly onPageSizeChange?: ((pageSize: number) => void) | undefined;
     readonly pageCount: number;
     readonly pageIndex: number;
     readonly pageSize: number;
@@ -186,8 +186,8 @@ function DataTablePager({
                 </div>
             )}
             {pageCount > 1 && (
-                <Pagination className="mx-0 w-auto shrink-0">
-                    <PaginationContent>
+                <Pagination className="mx-0 w-auto">
+                    <PaginationContent className="flex-wrap justify-end">
                         <PaginationItem>
                             <Button
                                 aria-label={t('pagination.previous')}

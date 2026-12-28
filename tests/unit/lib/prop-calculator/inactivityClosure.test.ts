@@ -20,7 +20,7 @@ import {
     newPhaseStats,
     TradeTotals,
 } from '~/lib/prop-calculator/simulator/PhaseStats';
-import { type DayRunOptions } from '~/lib/prop-calculator/simulator/types';
+import type { DayRunOptions } from '~/lib/prop-calculator/simulator/types';
 
 interface CountedRng {
     draws: () => number;

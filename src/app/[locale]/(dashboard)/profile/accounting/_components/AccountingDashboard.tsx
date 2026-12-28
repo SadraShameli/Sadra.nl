@@ -5,18 +5,13 @@ import { addDays } from 'date-fns';
 import { AlertCircle, ChevronDown, Download, StopCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
-import { type ReactNode, useEffect, useId, useMemo, useState } from 'react';
-
-import type { RunId } from '~/lib/accounting/core/ids';
-import type {
-    ConversionResult,
-    LedgerReference,
-} from '~/lib/accounting/core/types';
-import type { ImportEvent, Stage } from '~/lib/accounting/runner-types';
-import type { UnreadImport } from '~/lib/accounting/runs/unreadImport';
+import { type ReactNode, useId, useMemo, useState } from 'react';
 
 import { ChartSkeleton } from '~/components/ChartSkeleton';
+import { latePart } from '~/components/latePart';
 import { LoadNotice } from '~/components/LoadedContent';
+import { LoadingStatus } from '~/components/LoadingStatus';
+import { BlockableLink, useHoldUnsaved } from '~/components/NavigationBlocker';
 import { PanelErrorBoundary } from '~/components/PanelErrorBoundary';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { TabsStrip } from '~/components/TabsStrip';
@@ -45,14 +40,21 @@ import { Label } from '~/components/ui/label';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { Switch } from '~/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
+import { useOnDiscard } from '~/components/useOnDiscard';
 import { useToday } from '~/components/useToday';
+import type { RunId } from '~/lib/accounting/core/ids';
+import type {
+    ConversionResult,
+    LedgerReference,
+} from '~/lib/accounting/core/types';
 import {
     CredentialRegistry,
     CredentialRole,
 } from '~/lib/accounting/credentials/index';
+import type { ImportEvent, Stage } from '~/lib/accounting/runner-types';
 import { STAGES } from '~/lib/accounting/runner-types';
+import type { UnreadImport } from '~/lib/accounting/runs/unreadImport';
 import { errorText } from '~/lib/i18n/ErrorText';
-import { Link } from '~/lib/i18n/navigation';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
 import { useErrorText, useText } from '~/lib/i18n/useText';
 import { DurationFormat } from '~/lib/lifting/format';
@@ -87,10 +89,10 @@ import { useRunPosting } from './useRunPosting';
 import { useSentToast } from './useSentToast';
 
 const ResultsCharts = dynamic(
-    async () => {
+    latePart(async () => {
         const charts = await import('./ResultsCharts');
         return charts.ResultsCharts;
-    },
+    }),
     {
         loading: PendingResultsCharts,
     },
@@ -179,12 +181,15 @@ export function AccountingDashboard() {
         startDate,
         unreadImportQuery,
     } = useRunStartDate(accountingCredentialId, isLoading);
-    const [result, setResult] = useState<ConversionResult | null>(null);
-    const [runId, setRunId] = useState<null | RunId>(null);
     const [importCount, setImportCount] = useState(0);
     const [importedFrom, setImportedFrom] = useState<string>();
 
     const stream = useImportStream<ImportEvent>();
+    const result =
+        stream.events.findLast((event) => event.kind === 'preview')?.result ??
+        null;
+    const runId =
+        stream.events.findLast((event) => event.kind === 'run')?.runId ?? null;
 
     const [chosenSourceIds, setChosenSourceIds] = useState<null | string[]>(
         null,
@@ -194,6 +199,13 @@ export function AccountingDashboard() {
         new Map(),
     );
     const [payers, setPayers] = useState<Map<string, string>>(new Map());
+    useHoldUnsaved(fileContents.size > 0 && result === null);
+    useOnDiscard(() => {
+        setChosenSourceIds(null);
+        setFileContents(new Map());
+        setPayers(new Map());
+        setIsChecked(false);
+    });
     const changePayer = (id: string, payer: string | undefined) => {
         setPayers((previous) => {
             const next = new Map(previous);
@@ -246,8 +258,7 @@ export function AccountingDashboard() {
 
     const logLines = useMemo<LogLine[]>(() => {
         const out: LogLine[] = [];
-        if (stream.events.length === 0) return out;
-        let ts = Date.now();
+        let ts = stream.lastEventAt;
         for (const event of stream.events) {
             ts += 1;
             if (event.kind === 'log') {
@@ -274,17 +285,7 @@ export function AccountingDashboard() {
             }
         }
         return out;
-    }, [format, stageName, stream.events, translateError]);
-
-    useEffect(() => {
-        for (const event of stream.events) {
-            if (event.kind === 'preview') {
-                setResult(event.result);
-            } else if (event.kind === 'run') {
-                setRunId(event.runId);
-            }
-        }
-    }, [stream.events]);
+    }, [format, stageName, stream.events, stream.lastEventAt, translateError]);
 
     const fileSourceIds = useMemo(
         () =>
@@ -326,8 +327,6 @@ export function AccountingDashboard() {
     const handleRun = async () => {
         setIsChecked(!isReady);
         if (!isReady) return;
-        setResult(null);
-        setRunId(null);
         setImportedFrom(startDate);
         setImportCount((count) => count + 1);
         const selectedApiIds = apiCredentialIds.filter(
@@ -367,18 +366,20 @@ export function AccountingDashboard() {
                                 {t('startDate')}
                             </FieldLabel>
                             {isStartDateResolving ? (
-                                <div
-                                    aria-busy="true"
-                                    className={cn(
-                                        FIELD_SURFACE_CLASS,
-                                        'flex h-10 items-center px-3 md:h-9',
-                                    )}
-                                >
-                                    <SkeletonText />
-                                    <span className="sr-only" role="status">
+                                <>
+                                    <LoadingStatus>
                                         {t('resolvingStart')}
-                                    </span>
-                                </div>
+                                    </LoadingStatus>
+                                    <div
+                                        aria-busy="true"
+                                        className={cn(
+                                            FIELD_SURFACE_CLASS,
+                                            'flex h-10 items-center px-3 md:h-9',
+                                        )}
+                                    >
+                                        <SkeletonText />
+                                    </div>
+                                </>
                             ) : (
                                 <IsoDatePicker
                                     aria-describedby={startDateNoteId}
@@ -413,7 +414,10 @@ export function AccountingDashboard() {
                                 query={connections}
                             />
                             {(isLoading || sources.length > 0) && (
-                                <ul className="m-0 flex list-none flex-wrap items-start gap-3 p-0">
+                                <ul
+                                    aria-busy={isLoading || undefined}
+                                    className="m-0 flex list-none flex-wrap items-start gap-3 p-0"
+                                >
                                     {isLoading &&
                                         PLACEHOLDER_SOURCES.map((id) => (
                                             <SourceItem key={id}>
@@ -647,9 +651,11 @@ function ResultsView({
                         <StatusRow
                             actions={
                                 <Button asChild size="sm" variant="outline">
-                                    <Link href={routes.accounting.connections}>
+                                    <BlockableLink
+                                        href={routes.accounting.connections}
+                                    >
                                         {t('openConnections')}
-                                    </Link>
+                                    </BlockableLink>
                                 </Button>
                             }
                             title={t('connectionNeeded')}
@@ -875,7 +881,7 @@ function SourceOption({
                 )}
             >
                 <span className="min-w-0 py-1.5 wrap-anywhere">
-                    {source.label}
+                    <bdi>{source.label}</bdi>
                 </span>
                 <Switch checked={isChecked} onCheckedChange={onToggle} />
             </Label>

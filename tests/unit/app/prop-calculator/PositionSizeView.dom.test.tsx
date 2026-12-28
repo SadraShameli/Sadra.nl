@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { PositionSizeView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/position-size/PositionSizeView';
 import { PositionSizeUrlParameter } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/positionSize/positionSizeUrlState';
@@ -10,7 +11,6 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import { EconomicsDisclosure } from '~/lib/prop-calculator/economics';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
 import { pickOption } from './accounts/pickOption';
 import { statStripCaption, statStripValue } from './statStripValue';
 
@@ -20,7 +20,7 @@ const harness = vi.hoisted(() => ({
     session: null as null | { user: { id: string } },
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({
         data: harness.session,
         error: null,
@@ -29,7 +29,7 @@ vi.mock('~/lib/auth/client', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

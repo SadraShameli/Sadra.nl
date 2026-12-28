@@ -17,7 +17,7 @@ import {
     type OverviewWorkerRequest,
     type OverviewWorkerResult,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
-import { type ProgressCoalescing } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/ProgressCoalescer';
+import type { ProgressCoalescing } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/ProgressCoalescer';
 import { useIsClient } from '~/components/useIsClient';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { useErrorText } from '~/lib/i18n/useText';
@@ -27,7 +27,8 @@ import {
     slotEngineFromGroups,
     uniformSlotEngine,
 } from './engineSlot';
-import { NO_OVERVIEW_ENGINE, type OverviewEngine } from './overviewModel';
+import { NO_OVERVIEW_ENGINE } from './overviewEngine';
+import type { OverviewEngine } from './portfolioAlerts';
 import { writtenOutcome } from './writtenOutcome';
 
 const WORKERS_UNAVAILABLE = errorText('propTools.worker.unavailable');

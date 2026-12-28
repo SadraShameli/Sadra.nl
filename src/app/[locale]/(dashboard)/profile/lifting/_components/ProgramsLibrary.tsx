@@ -10,7 +10,7 @@ import { RowActionsMenu } from '~/components/RowActionsMenu';
 import { ToolPanel } from '~/components/ToolPanel';
 import { EmptyState } from '~/components/ui/empty-state';
 import { useText } from '~/lib/i18n/useText';
-import { type ExerciseNames } from '~/lib/lifting/exerciseNames';
+import type { ExerciseNames } from '~/lib/lifting/exerciseNames';
 import {
     programDescription,
     programName,

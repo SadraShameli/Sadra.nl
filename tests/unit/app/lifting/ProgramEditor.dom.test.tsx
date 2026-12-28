@@ -1,18 +1,20 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { typeInto } from '~tests/unit/components/formDialog';
+import { openLeavablePage } from '~tests/unit/components/leavablePage';
 
 import { ProgramEditor } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/ProgramEditor';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { TooltipProvider } from '~/components/ui/tooltip';
-import { type LoadedProgramDraft } from '~/lib/lifting/programs/ProgramDraft';
+import type { LoadedProgramDraft } from '~/lib/lifting/programs/ProgramDraft';
 
 const harness = vi.hoisted(() => ({ created: [] as unknown[] }));
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             lifting: {
@@ -124,4 +126,29 @@ describe('a program with different weeks', () => {
             );
         },
     );
+});
+
+it('keeps an unfinished program when the page is shown again', async () => {
+    vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+    const draft = draftWith(8);
+    const page = await openLeavablePage(
+        () => <ProgramEditor draft={draft} />,
+        (shown) => (
+            <NavigationBlockerProvider>
+                <TooltipProvider>{shown}</TooltipProvider>
+            </NavigationBlockerProvider>
+        ),
+    );
+    const name = () => {
+        const field = document.querySelector('input[name="name"]');
+        if (!(field instanceof HTMLInputElement))
+            throw new TypeError('no name field');
+        return field;
+    };
+    typeInto(name(), 'Half a plan');
+    await page.leave();
+    await page.show();
+    expect(name().value).toBe('Half a plan');
+    page.close();
+    vi.unstubAllGlobals();
 });

@@ -1,6 +1,5 @@
-import type { RawTransaction } from '~/lib/accounting/core/types';
-
 import { RetryPolicy } from '~/lib/accounting/core/retry-policy';
+import type { RawTransaction } from '~/lib/accounting/core/types';
 
 export enum SourceAuthority {
     Bank = 1,
@@ -17,7 +16,7 @@ export interface ApiSource {
 }
 
 export interface ApiSourceContext {
-    fetchImpl?: typeof fetch;
+    fetchImpl?: typeof fetch | undefined;
     from: string;
     meta: Record<string, unknown>;
     secret: string;

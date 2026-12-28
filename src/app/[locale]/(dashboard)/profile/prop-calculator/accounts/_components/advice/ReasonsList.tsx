@@ -1,4 +1,4 @@
-import { type ReasonView } from './adviceViewModel';
+import type { ReasonView } from './adviceViewModel';
 
 export function ReasonsList({
     reasons,

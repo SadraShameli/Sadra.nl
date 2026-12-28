@@ -1,13 +1,13 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { withPageMessages } from '~tests/stubs/withMessages';
 
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { Compass } from '~/components/objects';
 import { SectionError, SectionErrorScope } from '~/components/SectionError';
 import { Locale } from '~/lib/i18n/Locale';
 
-import { withPageMessages } from '../../stubs/withMessages';
 import { clickButton, render, submitForm, unmountAll } from './auth/authScreen';
 
 vi.mock('next-intl/server', async () => {
@@ -20,12 +20,6 @@ vi.mock('next-intl/server', async () => {
     };
 });
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
-vi.mock('@sentry/nextjs', () => ({ captureException: vi.fn() }));
-vi.mock('~/trpc/react', () => ({
-    useTRPC: () => ({
-        contact: { send: { mutationOptions: (options: object) => options } },
-    }),
-}));
 
 const { default: ContactPage } =
     await import('~/app/[locale]/(app)/contact/page');
@@ -43,9 +37,7 @@ function renderDutch(page: ReactNode): Promise<void> {
         withPageMessages(
             Locale.Dutch,
             ['site'],
-            <QueryClientProvider client={new QueryClient()}>
-                <NavigationBlockerProvider>{page}</NavigationBlockerProvider>
-            </QueryClientProvider>,
+            <NavigationBlockerProvider>{page}</NavigationBlockerProvider>,
         ),
     );
 }
@@ -75,7 +67,7 @@ it('translates the whole privacy policy', async () => {
     await renderDutch(await PrivacyPage());
     expect(title()).toBe('Privacybeleid');
     expect(document.querySelectorAll('.legal-list > li')).toHaveLength(10);
-    expect(pageText()).toContain('Laatst bijgewerkt: 26 dec 2026');
+    expect(pageText()).toContain('Laatst bijgewerkt: 28 dec 2026');
     expect(pageText()).toContain('Een inloglink werkt 5 minuten;');
     expect(pageText()).toContain(
         'De site en de database draaien op een server in de EU die ik huur en zelf beheer.',
@@ -101,14 +93,16 @@ it.each([
     const retry = vi.fn();
     await renderDutch(
         <SectionError
-            error={new Error('down')}
+            error={Object.assign(new Error('down'), { digest: '4521' })}
             retry={retry}
             scope={scope}
             section="Je profiel"
         />,
     );
+    await lazyPartsLoaded();
     expect(pageText()).toContain(heading);
     expect(pageText()).toContain(`bij het laden van ${part}.`);
+    expect(pageText()).toContain('Foutnummer: 4521');
     await clickButton(/Opnieuw proberen/);
     expect(retry).toHaveBeenCalledOnce();
 });

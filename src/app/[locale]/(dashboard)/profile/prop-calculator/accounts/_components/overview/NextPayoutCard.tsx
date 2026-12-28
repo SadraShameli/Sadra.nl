@@ -2,7 +2,7 @@ import { CalendarClock } from 'lucide-react';
 import { memo } from 'react';
 
 import { SimulationFailureNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SimulationFailureNotice';
-import { type ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
 import { EnterBalancesButton } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/EnterBalancesButton';
 import { FigureText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/FigureText';
 import {
@@ -26,10 +26,7 @@ import {
     type AccountFromStateModel,
     AccountFromStateViewKind,
 } from './accountFromStateModel';
-import {
-    type NextPayoutCardModel,
-    type NextPayoutCardRow,
-} from './overviewModel';
+import type { NextPayoutCardModel, NextPayoutCardRow } from './overviewModel';
 import {
     infoLinesOf,
     OverviewEmptyPanel,
@@ -37,7 +34,7 @@ import {
 } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
-import { type OverviewText } from './OverviewText';
+import type { OverviewText } from './OverviewText';
 
 export const NextPayoutCard = memo(function NextPayoutCard({
     model,
@@ -142,7 +139,7 @@ function nextPayoutColumns(
             accessorFn: (row) => row.label,
             cell: ({ row: { original: row } }) => (
                 <>
-                    {row.label}
+                    <bdi>{row.label}</bdi>
                     <span className="block text-xs font-normal text-muted-foreground">
                         {row.plan}
                     </span>

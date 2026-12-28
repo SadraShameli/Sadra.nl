@@ -1,7 +1,7 @@
 import { describePayoutDayGate, type Plan } from '~/lib/prop-calculator';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 
 const SMALLEST_NAMED_PROFIT = 1;
 

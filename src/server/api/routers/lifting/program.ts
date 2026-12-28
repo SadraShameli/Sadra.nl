@@ -1,6 +1,6 @@
 import 'server-only';
 import { TRPCError } from '@trpc/server';
-import { and, asc, eq, ne } from 'drizzle-orm';
+import { and, asc, eq, inArray, ne } from 'drizzle-orm';
 
 import { errorText } from '~/lib/i18n/ErrorText';
 import { localeFromHeaders } from '~/lib/i18n/requestLocale';
@@ -22,6 +22,7 @@ import {
 import { USER_PROGRAM_STATUS } from '~/lib/lifting/types';
 import { createTRPCRouter, protectedProcedure } from '~/server/api/trpc';
 import { liftingProgram, liftingUserProgram } from '~/server/db';
+import { integerById } from '~/server/db/integerById';
 
 import { programVisibleTo } from './visibility';
 
@@ -313,23 +314,35 @@ export const liftingProgramRouter = createTRPCRouter({
                             eq(liftingUserProgram.userId, ctx.userId),
                         ),
                     );
-                for (const { id, ...position } of enrollments) {
+                const moved = enrollments.flatMap(({ id, ...position }) => {
                     const { day, week } = positionWithin(
                         input.schedule,
                         position,
                     );
-                    if (day === position.day && week === position.week)
-                        continue;
+                    return day === position.day && week === position.week
+                        ? []
+                        : [{ day, id, week }];
+                });
+                if (moved.length > 0) {
                     await tx
                         .update(liftingUserProgram)
                         .set({
-                            currentDay: day,
-                            currentWeek: week,
+                            currentDay: integerById(
+                                liftingUserProgram.id,
+                                moved.map(({ day, id }) => [id, day]),
+                            ),
+                            currentWeek: integerById(
+                                liftingUserProgram.id,
+                                moved.map(({ id, week }) => [id, week]),
+                            ),
                             updatedAt: new Date(),
                         })
                         .where(
                             and(
-                                eq(liftingUserProgram.id, id),
+                                inArray(
+                                    liftingUserProgram.id,
+                                    moved.map(({ id }) => id),
+                                ),
                                 eq(liftingUserProgram.userId, ctx.userId),
                             ),
                         );

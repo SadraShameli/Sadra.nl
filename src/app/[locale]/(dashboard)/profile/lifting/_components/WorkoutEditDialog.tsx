@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
@@ -13,13 +12,14 @@ import { FormControlField, FormTextField } from '~/components/FormFields';
 import { Dialog } from '~/components/ui/dialog';
 import { Textarea } from '~/components/ui/textarea';
 import { WeightUnit } from '~/lib/lifting/format';
-import { type UnitWeight } from '~/lib/lifting/types';
+import type { UnitWeight } from '~/lib/lifting/types';
 import {
     readWeight,
     weightTextSchema,
     writeWeight,
 } from '~/lib/lifting/weightText';
 import { tooLongText } from '~/lib/schemas/formText';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import { WeightField } from './WeightField';

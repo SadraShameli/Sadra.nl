@@ -10,7 +10,7 @@ import {
     CollapsibleContent,
     CollapsibleTrigger,
 } from '~/components/ui/collapsible';
-import { type ToolSectionId } from '~/lib/site/toolSectionIds';
+import type { ToolSectionId } from '~/lib/site/toolSectionIds';
 
 import { ToolSection } from './ToolSection';
 

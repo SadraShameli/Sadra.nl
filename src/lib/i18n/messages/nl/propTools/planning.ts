@@ -1,5 +1,5 @@
-import { type propToolsPlanningMessages } from '~/lib/i18n/messages/en/propTools/planning';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propToolsPlanningMessages } from '~/lib/i18n/messages/en/propTools/planning';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropToolsPlanningMessages: Translated<
     typeof propToolsPlanningMessages
@@ -183,6 +183,8 @@ export const dutchPropToolsPlanningMessages: Translated<
         localHeading: 'Opgeslagen',
         name: 'Naam',
         nameTaken: 'Een andere tool gebruikt deze naam al. Kies een andere.',
+        ofAnother:
+            'Andere scenario’s in deze browser horen bij een ander account. Je ziet ze als je bent uitgelogd.',
         refreshFailed:
             'De opgeslagen scenario’s konden niet worden vernieuwd: {error}',
         replace: 'Vervangen door de huidige invoer',

@@ -15,7 +15,7 @@ import {
 } from '~/lib/prop-calculator/core/PositionSizing';
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
 
-import { type SimInputs } from './types';
+import type { SimInputs } from './types';
 
 export type DeclaredSizingInputs = Pick<SimInputs, 'instrument' | 'stopPoints'>;
 

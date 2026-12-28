@@ -3,11 +3,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { endOfDay, startOfDay } from 'date-fns';
 import { useMemo, useState } from 'react';
-import { type DateRange } from 'react-day-picker';
+import type { DateRange } from 'react-day-picker';
 import { toast } from 'sonner';
 
 import { labelColumn } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/labelColumn';
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
+import { IntentLink } from '~/components/IntentLink';
 import { ListLimitNote } from '~/components/ListLimitNote';
 import { LoadNotice } from '~/components/LoadedContent';
 import { MissingValue } from '~/components/MissingValue';
@@ -29,8 +30,8 @@ import { EmptyStatePanel, NoMatchesState } from '~/components/ui/empty-state';
 import { FilterDateRange } from '~/components/ui/filter-date-range';
 import { FilterSelect } from '~/components/ui/filter-select';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useToday } from '~/components/useToday';
-import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { DurationFormat, WeightUnit } from '~/lib/lifting/format';
 import { calendarWeekStart } from '~/lib/lifting/localWeek';
@@ -55,6 +56,7 @@ export function HistoryView() {
     const queryClient = useQueryClient();
     const [dateRange, setDateRange] = useState<DateRange | undefined>();
     const [editing, setEditing] = useState<null | WorkoutRow>(null);
+    useOnLeave(() => setEditing(null));
     const settings = useQuery(api.lifting.settings.get.queryOptions());
     const unitWeight = settings.data?.unitWeight ?? 'kg';
     const workouts = useQuery(
@@ -83,12 +85,12 @@ export function HistoryView() {
                     workoutName({ t }, workout),
                 ),
                 cell: ({ row }) => (
-                    <Link
+                    <IntentLink
                         className="font-medium hover:underline"
                         href={routes.lifting.workout(row.original.id)}
                     >
-                        {workoutName({ t }, row.original)}
-                    </Link>
+                        <bdi>{workoutName({ t }, row.original)}</bdi>
+                    </IntentLink>
                 ),
                 header: t('history.workout'),
                 id: 'name',

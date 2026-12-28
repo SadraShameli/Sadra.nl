@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 import {
     readRecentTools,
@@ -10,8 +10,10 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/hub/recentTools';
 import { hubCardHref } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/HubToolCards';
 import { readLastToolQuery } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/lastToolQuery';
-import { type ToolCatalogEntry } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
-import { Link, usePathname } from '~/lib/i18n/navigation';
+import type { ToolCatalogEntry } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
+import { useReadOnShow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useReadOnShow';
+import { IntentLink } from '~/components/IntentLink';
+import { usePathname } from '~/lib/i18n/navigation';
 
 interface RecentToolsState {
     lastQuery: null | string;
@@ -21,14 +23,7 @@ interface RecentToolsState {
 export function HubRecentTools() {
     const hub = useTranslations('propToolPages.hub');
     const t = useTranslations('navigation');
-    const [recent, setRecent] = useState<null | RecentToolsState>(null);
-
-    useEffect(() => {
-        setRecent({
-            lastQuery: readLastToolQuery(),
-            tools: recentToolLinks(readRecentTools()),
-        });
-    }, []);
+    const recent = useReadOnShow(readRecentToolsState);
 
     if (recent === null || recent.tools.length === 0) return null;
     return (
@@ -40,14 +35,13 @@ export function HubRecentTools() {
                 {hub('recent.title')}
             </span>
             {recent.tools.map((entry) => (
-                <Link
+                <IntentLink
                     className="app-prop-calculator__recent-tool py-2 text-ink underline-offset-4 hover:underline"
                     href={hubCardHref(entry, recent.lastQuery ?? undefined)}
                     key={entry.id}
-                    prefetch={false}
                 >
                     {t(entry.labelKey)}
-                </Link>
+                </IntentLink>
             ))}
         </nav>
     );
@@ -61,4 +55,11 @@ export function RecentToolRecorder() {
     }, [pathname]);
 
     return null;
+}
+
+function readRecentToolsState(): RecentToolsState {
+    return {
+        lastQuery: readLastToolQuery(),
+        tools: recentToolLinks(readRecentTools()),
+    };
 }

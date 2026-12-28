@@ -1,4 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { freshFundedCycle } from '~tests/unit/lib/prop-calculator/dayRunOptions';
 
 import {
     contractLimitAt,
@@ -31,15 +32,13 @@ import {
     TradingPhase,
     type UntrackedTierProfitContext,
 } from '~/lib/prop-calculator/core';
-import { ALL_FIRMS, findFirm } from '~/lib/prop-calculator/firms';
+import { ALL_FIRMS, findFirm, firmNotesOf } from '~/lib/prop-calculator/firms';
 import {
     LossStreak,
     newPhaseStats,
     runDay,
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
-
-import { freshFundedCycle } from '../dayRunOptions';
 
 const CROSSING: TierProfitContext = {
     peakDayCloseProfit: 3100,
@@ -401,7 +400,7 @@ describe('Plan tier profit context', () => {
 describe('firm notes describe the TierBasis their configs use', () => {
     it('never claims the contract-limit and daily-loss-limit tier bases are one identical flag', () => {
         for (const firm of ALL_FIRMS) {
-            for (const note of firm.notes) {
+            for (const note of firmNotesOf(firm.id)) {
                 expect(note, firm.displayName).not.toMatch(
                     /mirroring (the identical flag|DailyLossLimitConfig's)/,
                 );
@@ -410,7 +409,7 @@ describe('firm notes describe the TierBasis their configs use', () => {
     });
 
     it('describes the Tradeify scaling daily loss limit as tiering off the highest intraday profit reached, not the prior day close', () => {
-        const note = findFirm(FirmId.Tradeify)?.notes.find(
+        const note = firmNotesOf(FirmId.Tradeify).find(
             (candidate) =>
                 candidate.includes('SCALING_FUNDED_DLL') &&
                 candidate.includes('TierBasis.PeakIntradayProfit'),

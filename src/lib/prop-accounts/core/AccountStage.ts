@@ -1,4 +1,4 @@
-import { type SizingStage as AccountStage } from '~/lib/prop-calculator/advisor';
+import type { SizingStage as AccountStage } from '~/lib/prop-calculator/advisor';
 
 import {
     accountsMessage,

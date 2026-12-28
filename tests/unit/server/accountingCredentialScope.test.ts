@@ -6,7 +6,6 @@ import { accountingRouter } from '~/server/api/routers/accounting';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
 import type { IssuedQuery } from './fakeDatabase';
-
 import { assertUserScopedWhere } from './fakeDatabase';
 
 const ROOT_ID = 'root-1';
@@ -19,6 +18,10 @@ const fake = vi.hoisted(() => ({
     },
 }));
 
+vi.mock('next/server', async (importOriginal) => {
+    const stubs = await import('~tests/unit/app/nextRequestStubs');
+    return stubs.nextServerWithoutAfter(importOriginal);
+});
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {
     const { databaseSchema } = await import('~/server/db/databaseSchema');

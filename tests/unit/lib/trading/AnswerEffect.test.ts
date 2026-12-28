@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-
-import type { Answers, TradingPlanConfig } from '~/lib/trading/types';
+import { ANSWERS } from '~tests/unit/app/trade-checklist/assessmentFixture';
 
 import {
     AnswerEffect,
@@ -10,8 +9,7 @@ import {
 } from '~/lib/trading/AnswerEffect';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 import { scoreAssessment } from '~/lib/trading/scoring';
-
-import { ANSWERS } from '../../app/trade-checklist/assessmentFixture';
+import type { Answers, TradingPlanConfig } from '~/lib/trading/types';
 
 const RULES_OFF: TradingPlanConfig = {
     ...DEFAULT_PLAN,

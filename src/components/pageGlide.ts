@@ -1,18 +1,15 @@
 'use client';
 
 import type Lenis from 'lenis';
+import { createContext, type RefObject, useContext } from 'react';
 
-import { createContext, useCallback, useContext } from 'react';
-
-export const PageGlide = createContext<Lenis | null>(null);
+export const PageGlide = createContext<RefObject<Lenis | null> | null>(null);
 
 export function useGlideTo(): (top: number) => void {
     const glide = useContext(PageGlide);
-    return useCallback(
-        (top) => {
-            if (glide === null) window.scrollTo({ behavior: 'instant', top });
-            else glide.scrollTo(top);
-        },
-        [glide],
-    );
+    return (top) => {
+        const lenis = glide?.current;
+        if (lenis) lenis.scrollTo(top);
+        else window.scrollTo({ behavior: 'instant', top });
+    };
 }

@@ -90,24 +90,27 @@ interface GetItemValue<T> {
     getItemValue: (item: T) => UniqueIdentifier;
 }
 
-type SortableProps<T> = Omit<
+interface SortableFields<T> extends Omit<
     DndContextProps,
     'onDragCancel' | 'onDragEnd' | 'onDragStart'
-> &
-    (T extends object ? GetItemValue<T> : Partial<GetItemValue<T>>) & {
-        flatCursor?: boolean;
-        getItemLabel?: (item: T) => string;
-        onDragCancel?: (event: DragCancelEvent) => void;
-        onDragEnd?: (event: DragEndEvent) => void;
-        onDragStart?: (event: DragStartEvent) => void;
-        onMove?: (
-            event: DragEndEvent & { activeIndex: number; overIndex: number },
-        ) => void;
-        onValueChange?: (items: T[]) => void;
-        orientation?: 'horizontal' | 'mixed' | 'vertical';
-        strategy?: SortableContextProps['strategy'];
-        value: T[];
-    };
+> {
+    flatCursor?: boolean;
+    getItemValue?: ((item: T) => UniqueIdentifier) | undefined;
+    getItemLabel?: (item: T) => string;
+    onDragCancel?: (event: DragCancelEvent) => void;
+    onDragEnd?: (event: DragEndEvent) => void;
+    onDragStart?: (event: DragStartEvent) => void;
+    onMove?: (
+        event: DragEndEvent & { activeIndex: number; overIndex: number },
+    ) => void;
+    onValueChange?: (items: T[]) => void;
+    orientation?: 'horizontal' | 'mixed' | 'vertical';
+    strategy?: SortableContextProps['strategy'];
+    value: T[];
+}
+
+type SortableProps<T> = SortableFields<T> &
+    (T extends object ? GetItemValue<T> : unknown);
 
 function Sortable<T>(props: SortableProps<T>) {
     const {
@@ -126,7 +129,7 @@ function Sortable<T>(props: SortableProps<T>) {
         strategy,
         value,
         ...sortableProps
-    } = props;
+    }: SortableFields<T> = props;
 
     const id = React.useId();
     const [activeId, setActiveId] = React.useState<null | UniqueIdentifier>(
@@ -251,7 +254,7 @@ function Sortable<T>(props: SortableProps<T>) {
             },
             onDragOver({ active, over }) {
                 const overIndex = getIndex(over);
-                if (overIndex === overIndexRef.current) return;
+                if (overIndex === overIndexRef.current) return undefined;
                 overIndexRef.current = overIndex;
                 return overIndex === undefined
                     ? t('outside', { label: getLabel(active.id) })
@@ -349,7 +352,7 @@ interface SortableContentProps extends React.ComponentProps<'div'> {
 
 interface SortableItemContextValue {
     attributes: DraggableAttributes;
-    disabled?: boolean;
+    disabled?: boolean | undefined;
     id: string;
     isDragging?: boolean;
     listeners: DraggableSyntheticListeners | undefined;
@@ -368,13 +371,15 @@ function SortableContent(props: SortableContentProps) {
 
     const context = useSortableContext(CONTENT_NAME);
 
+    const strategy = strategyProp ?? context.strategy;
+
     const ContentPrimitive = asChild ? Slot : 'div';
 
     return (
         <SortableContentContext.Provider value={true}>
             <SortableContext
                 items={context.items}
-                strategy={strategyProp ?? context.strategy}
+                {...(strategy && { strategy })}
             >
                 {withoutSlot ? (
                     children
@@ -446,7 +451,7 @@ function SortableItem(props: SortableItemProps) {
         transition,
     } = useSortable({
         attributes: { roleDescription: t('roleDescription') },
-        disabled,
+        ...(disabled !== undefined && { disabled }),
         id: value,
     });
 
@@ -610,7 +615,7 @@ function SortableOverlay(props: SortableOverlayProps) {
         <DragOverlay
             className={cn(!context.flatCursor && 'cursor-grabbing')}
             dropAnimation={dropAnimation}
-            modifiers={context.modifiers}
+            {...(context.modifiers && { modifiers: context.modifiers })}
             {...overlayProps}
         >
             <SortableOverlayContext.Provider value={true}>

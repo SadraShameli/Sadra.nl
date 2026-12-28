@@ -1,5 +1,3 @@
-'use client';
-
 import { ArrowRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useContext, useId } from 'react';
@@ -11,7 +9,7 @@ import { cn } from '~/lib/utilities';
 import { NAV_ENTRY_ICONS } from './navEntryIcons';
 import { NavEntryTile } from './NavEntryTile';
 import { NavSelectionContext } from './navSelection';
-import { type NavEntry } from './siteNavigation';
+import type { NavEntry } from './siteNavigation';
 
 export function NavMenuEntry({ entry }: { readonly entry: NavEntry }) {
     const t = useTranslations('navigation');
@@ -58,7 +56,7 @@ export function NavMenuEntry({ entry }: { readonly entry: NavEntry }) {
                 id={paneId}
             >
                 <BlockableLink
-                    className="inline-block rounded-sm font-serif text-2xl/tight text-ink focus-camel"
+                    className="inline-block rounded-sm font-serif text-2xl/tight text-ink"
                     href={entry.href}
                 >
                     {t(entry.labelKey)}
@@ -70,7 +68,7 @@ export function NavMenuEntry({ entry }: { readonly entry: NavEntry }) {
                     {entry.links.map((page) => (
                         <li key={page.labelKey}>
                             <BlockableLink
-                                className="inline-block rounded-sm py-0.5 text-sm text-ink-soft underline-offset-4 focus-camel hover:text-ink hover:underline"
+                                className="inline-block rounded-sm py-0.5 text-sm text-ink-soft underline-offset-4 hover:text-ink hover:underline"
                                 href={page.href}
                             >
                                 {t(page.labelKey)}

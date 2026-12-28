@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { useActiveCredentials } from '~/app/[locale]/(dashboard)/profile/accounting/_components/useActiveCredentials';
 import { Button } from '~/components/ui/button';
 import { Spinner } from '~/components/ui/spinner';
+import { useIsClient } from '~/components/useIsClient';
 import { cn } from '~/lib/utilities';
 import { useTRPC } from '~/trpc/react';
 
@@ -24,7 +25,8 @@ function RefreshButton({ isDisabled }: { readonly isDisabled: boolean }) {
     const t = useTranslations('accounting.visualizations.dashboard');
     const queryClient = useQueryClient();
     const filter = useTRPC().accounting.visualizations.pathFilter();
-    const isRefreshing = useIsFetching(filter) > 0;
+    const isHydrated = useIsClient();
+    const isRefreshing = useIsFetching(filter) > 0 && isHydrated;
     return (
         <Button
             aria-busy={isRefreshing}

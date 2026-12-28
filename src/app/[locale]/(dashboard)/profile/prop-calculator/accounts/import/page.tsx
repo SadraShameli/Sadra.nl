@@ -1,4 +1,4 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import {
@@ -7,6 +7,7 @@ import {
 } from '~/app/[locale]/(dashboard)/_components/readPageName';
 import { ACCOUNT_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import { AccountsPageHeader } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountsPageHeader';
+import { FreshVisit } from '~/components/FreshVisit';
 import { PageTransition } from '~/components/PageTransition';
 import { PendingPage } from '~/components/PendingPage';
 import { ScopedMessages } from '~/components/ScopedMessages';
@@ -63,7 +64,9 @@ async function PropAccountsImportContent() {
     ]);
     return (
         <HydrateClient>
-            <ImportView />
+            <FreshVisit>
+                <ImportView />
+            </FreshVisit>
         </HydrateClient>
     );
 }

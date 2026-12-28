@@ -1,11 +1,16 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import * as ts from 'typescript/ast';
 import { describe, expect, it } from 'vitest';
 
 import config from '../../vitest.config';
 import { parseSource } from './parseSource';
 
+const ALIASES: Readonly<Record<string, string>> = {
+    '~/': 'src',
+    '~tests/': 'tests',
+};
 const TESTS_ROOT = path.join(process.cwd(), 'tests');
 const TEST_FILE = /\.tsx?$/;
 const MAX_TIMEOUT_MS = 10_000;
@@ -111,11 +116,18 @@ class SourceIndex {
     }
 
     private resolveModule(from: string, specifier: string): null | string {
-        const base = specifier.startsWith('~/')
-            ? path.join(process.cwd(), 'src', specifier.slice(2))
-            : specifier.startsWith('.')
-              ? path.resolve(path.dirname(from), specifier)
-              : null;
+        const alias = Object.keys(ALIASES).find((start) =>
+            specifier.startsWith(start),
+        );
+        const base = specifier.startsWith('.')
+            ? path.resolve(path.dirname(from), specifier)
+            : alias === undefined
+              ? null
+              : path.join(
+                    process.cwd(),
+                    ALIASES[alias] ?? '',
+                    specifier.slice(alias.length),
+                );
         if (base === null) return null;
         const resolved = MODULE_CANDIDATES.map(
             (suffix) => `${base}${suffix}`,
@@ -364,7 +376,7 @@ describe('the test suite speed guard', () => {
         },
     );
 
-    it('leaves the vitest config on its default 5 second test timeout and 10 second hook timeout', () => {
+    it('sets no test, hook or teardown timeout above 10 seconds in the vitest config', () => {
         expect(configuredTimeouts(config, 'vitest.config')).toEqual([]);
     });
 

@@ -1,6 +1,9 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+
 import { beforeAll, describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import {
     dollars,
@@ -29,9 +32,6 @@ import {
     liveTransferContinuationNotes,
     liveTransferContinuationText,
 } from '~/lib/prop-calculator/simulator';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { EM_DASH } from '../../../proseDashes';
 
 const SOURCE_ROOT = path.join(process.cwd(), 'src');
 const TEXT_FILES = ['en', 'nl'].map((locale) =>

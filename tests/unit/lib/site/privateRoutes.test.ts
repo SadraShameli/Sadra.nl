@@ -1,6 +1,7 @@
-import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server.js';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
+import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server.js';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Locale, LOCALES } from '~/lib/i18n/Locale';
@@ -198,6 +199,10 @@ describe('readCallbackUrl', () => {
             '//evil.com',
             String.raw`/\evil.com`,
             'https://evil.com',
+            '/.//evil.com',
+            '/..//evil.com',
+            '/%2e//evil.com',
+            '/profile/..//evil.com?a=1',
             'javascript:alert(1)',
             '/accounts\r\nLocation: https://evil.com',
             `/${'a'.repeat(600)}`,
@@ -255,6 +260,9 @@ describe('the proxy matcher', () => {
                 for (const pathname of [prefix, `${prefix}/a/b.c`]) {
                     expect(isProxied(pathname), pathname).toBe(true);
                     expect(isProxied(`/${locale}${pathname}`)).toBe(true);
+                    expect(
+                        isProxied(explicitLocalePath(pathname, locale)),
+                    ).toBe(true);
                 }
             }
         }
@@ -277,6 +285,25 @@ describe('the proxy matcher', () => {
             '/robots.txt',
             '/sitemap.xml',
         ]) {
+            expect(isProxied(pathname), pathname).toBe(false);
+        }
+    });
+
+    it('lets only the way of the error reports past, not what looks like it', () => {
+        expect(isProxied('/monitoring/x')).toBe(true);
+        expect(isProxied('/monitorings')).toBe(true);
+    });
+
+    it('covers a broken percent code everywhere, dots included', () => {
+        for (const pathname of [
+            '/%E0%A4%A',
+            '/en/%E0%A4%A',
+            '/nl/%E0%A4%A.html',
+            '/foo%zz.html',
+        ]) {
+            expect(isProxied(pathname), pathname).toBe(true);
+        }
+        for (const pathname of ['/api/foo%zz', '/_next/static/foo%zz.js']) {
             expect(isProxied(pathname), pathname).toBe(false);
         }
     });

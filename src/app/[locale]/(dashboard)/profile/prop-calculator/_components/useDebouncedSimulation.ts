@@ -1,8 +1,15 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import {
+    createContext,
+    useContext,
+    useEffect,
+    useEffectEvent,
+    useRef,
+    useState,
+} from 'react';
 
 import { ComputationCache, initialFor } from './computationCache';
 import { useIsComputationHeld } from './ComputationHold';
-import { type ComputationId, type ComputationResultMap } from './ComputationId';
+import type { ComputationId, ComputationResultMap } from './ComputationId';
 import { describeSimulationFailure } from './simulationFailure';
 
 export interface DebouncedComputation<T> {
@@ -30,10 +37,8 @@ export function useDebouncedComputation<Id extends ComputationId>(
     const [localCache] = useState(() => new ComputationCache());
     const cache = sharedCache ?? localCache;
     const debouncedKey = useDebouncedValue(key, delay);
-    const computeReference = useRef(compute);
-    computeReference.current = compute;
-    const initialReference = useRef(initial);
-    initialReference.current = initial;
+    const computeLatest = useEffectEvent(compute);
+    const readInitial = useEffectEvent(() => initial);
     const [initialState] = useState(() => initialFor(id, key, cache));
     const [result, setResult] = useState<ComputationResultMap[Id]>(
         initialState.shouldCompute ? initial : initialState.result,
@@ -43,31 +48,34 @@ export function useDebouncedComputation<Id extends ComputationId>(
     const resultKeyReference = useRef<null | string>(
         initialState.shouldCompute ? null : key,
     );
+    const isRefused = refusal !== null;
+    const [wasRefused, setWasRefused] = useState(false);
+    if (isRefused !== wasRefused) {
+        setWasRefused(isRefused);
+        setPending(false);
+        setError(null);
+        setResult(initial);
+    }
 
     useEffect(() => {
-        if (refusal !== null) {
+        if (isRefused) {
             resultKeyReference.current = null;
-            setPending(false);
-            setError(null);
-            setResult(initialReference.current);
-            return;
+            return undefined;
         }
         if (resultKeyReference.current === key) {
             setPending(false);
-            return;
+            return undefined;
         }
         setPending(true);
         setError(null);
-        if (isHeld || debouncedKey !== key) return;
+        if (isHeld || debouncedKey !== key) return undefined;
         const controller = new AbortController();
         const { signal } = controller;
         const calculate = async () => {
             try {
                 const cached = cache.get(id, key);
                 const isCacheMiss = cached === undefined;
-                const next = isCacheMiss
-                    ? await computeReference.current(signal)
-                    : cached;
+                const next = isCacheMiss ? await computeLatest(signal) : cached;
                 if (signal.aborted) return;
                 if (isCacheMiss) cache.set(id, key, next);
                 resultKeyReference.current = key;
@@ -75,7 +83,7 @@ export function useDebouncedComputation<Id extends ComputationId>(
             } catch (error_) {
                 if (signal.aborted) return;
                 resultKeyReference.current = null;
-                setResult(initialReference.current);
+                setResult(readInitial());
                 setError(describeSimulationFailure(error_));
             }
             setPending(false);
@@ -87,7 +95,7 @@ export function useDebouncedComputation<Id extends ComputationId>(
             controller.abort();
             clearTimeout(handle);
         };
-    }, [cache, debouncedKey, id, isHeld, key, refusal]);
+    }, [cache, debouncedKey, id, isHeld, isRefused, key]);
 
     return refusal === null
         ? { error, pending, result }

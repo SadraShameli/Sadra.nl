@@ -1,4 +1,4 @@
-import { type z } from 'zod';
+import type { z } from 'zod';
 
 import {
     capRiskToRemainingDailyLoss,
@@ -9,8 +9,8 @@ import {
     isAtOrBelowWithinCentTolerance,
     minStopPoints,
     ONE_CENT,
-    points,
     type Points,
+    points,
     shouldStopDay,
 } from '~/lib/prop-calculator/core';
 
@@ -27,7 +27,7 @@ import {
     type SizingTerms,
 } from './DocumentedSizing';
 import { floorToPlaceableUnit } from './PlaceableMinimum';
-import { type EvalSizingMode, type RulebookParameters } from './Rulebook';
+import type { EvalSizingMode, RulebookParameters } from './Rulebook';
 import {
     dailyLossRoom,
     type DayProgress,

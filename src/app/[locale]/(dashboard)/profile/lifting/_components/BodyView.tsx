@@ -6,6 +6,7 @@ import { Ruler } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
+import { TrendChart } from '~/app/[locale]/(dashboard)/profile/_components/TrendChart';
 import { labelColumn } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/labelColumn';
 import { DATE_AFTER_NUMBER_CLASS } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/tableSpacing';
 import { ChartSkeleton } from '~/components/ChartSkeleton';
@@ -50,7 +51,6 @@ import {
     measurementUnitFor,
     measurementValue,
 } from './measurementText';
-import { TrendChart } from './TrendChart';
 
 const CHANGE_DAYS = 30;
 const EXPECTED_MEASUREMENTS = 6;
@@ -222,7 +222,12 @@ function MeasurementsTable({
             },
             {
                 accessorFn: ({ notes }) => notes ?? undefined,
-                cell: ({ row }) => row.original.notes ?? <MissingValue />,
+                cell: ({ row }) =>
+                    row.original.notes === null ? (
+                        <MissingValue />
+                    ) : (
+                        <bdi>{row.original.notes}</bdi>
+                    ),
                 header: t('body.notes'),
                 id: 'notes',
                 meta: { cardPriority: DataTableCardPriority.Main },

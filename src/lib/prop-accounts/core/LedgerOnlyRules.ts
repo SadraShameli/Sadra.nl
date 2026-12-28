@@ -1,10 +1,9 @@
-import type { SnapshotField } from '~/lib/prop-accounts/snapshots';
-
 import {
     errorText,
     type ErrorTextList,
     errorTextList,
 } from '~/lib/i18n/ErrorText';
+import type { SnapshotField } from '~/lib/prop-accounts/snapshots';
 
 import {
     describeLifecycleRejection,
@@ -12,8 +11,8 @@ import {
     lifecycleRejectionError,
     type PlanLifecycleFacts,
 } from './AccountLifecycle';
-import { type AccountsText } from './AccountsMessage';
-import { type AccountStage } from './AccountStage';
+import type { AccountsText } from './AccountsMessage';
+import type { AccountStage } from './AccountStage';
 
 export const LEDGER_ONLY_SNAPSHOT_FIELDS = [
     'asOf',

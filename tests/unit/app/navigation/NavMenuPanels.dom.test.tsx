@@ -1,11 +1,10 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 import { DesktopMenuPanel } from '~/app/[locale]/(app)/_components/navigation/NavMenuPanels';
 import { NAV_MENUS } from '~/app/[locale]/(app)/_components/navigation/siteNavigation';
-
-import { navigationLabel } from '../navigationLabel';
 
 describe('the desktop navbar menu panels', () => {
     let container: HTMLDivElement;
@@ -34,7 +33,7 @@ describe('the desktop navbar menu panels', () => {
         'keeps the %s panel within the viewport and scrolls it when it is taller',
         (_, menu) => {
             act(() => {
-                root.render(<DesktopMenuPanel extra={null} menu={menu} />);
+                root.render(<DesktopMenuPanel extra={null} id={menu.id} />);
             });
             const panel = container.firstElementChild;
             expect(panel?.classList.contains('overflow-y-auto')).toBe(true);

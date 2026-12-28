@@ -1,13 +1,14 @@
-import { runCommand } from 'citty';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
+import { runCommand } from 'citty';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { ui } from '~/cli/base/ui';
 import followCommand from '~/cli/commands/prop/trades/follow';
-import { ui } from '~/cli/ui';
 
-import { restoreExitCode } from './exitCode';
+import { resetExitCode } from './exitCode';
 
 const HEADER =
     'strategy,entry_time,exit_time,result_r,worst_open_r,best_open_r,stop_points,cost_r,instrument';
@@ -20,7 +21,6 @@ function dayOfTrades(date: string): string[] {
 }
 
 describe('prop trades follow', () => {
-    const { exitCode } = process;
     let folder = '';
     const lines: string[] = [];
     const failures: string[] = [];
@@ -62,6 +62,7 @@ describe('prop trades follow', () => {
     }
 
     beforeEach(() => {
+        resetExitCode();
         folder = mkdtempSync(path.join(tmpdir(), 'prop-follow-'));
         lines.length = 0;
         failures.length = 0;
@@ -87,7 +88,7 @@ describe('prop trades follow', () => {
     afterEach(() => {
         vi.restoreAllMocks();
         rmSync(folder, { force: true, recursive: true });
-        restoreExitCode(exitCode);
+        resetExitCode();
     });
 
     it('shows an account that is left with less room than one contract, and the months it pays', async () => {

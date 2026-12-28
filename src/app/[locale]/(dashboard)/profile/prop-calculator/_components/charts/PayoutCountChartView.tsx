@@ -3,7 +3,7 @@
 import AccountsPassedDistributionChart from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/AccountsPassedDistributionChart';
 import { ChartSize } from '~/components/ChartSkeleton';
 import { useText } from '~/lib/i18n/useText';
-import { type SimOutputs } from '~/lib/prop-calculator';
+import type { SimOutputs } from '~/lib/prop-calculator';
 
 import { ChartEmptyState } from './ChartEmptyState';
 

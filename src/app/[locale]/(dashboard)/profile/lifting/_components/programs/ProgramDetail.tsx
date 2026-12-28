@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check, Copy, Pencil, Play, Trash2 } from 'lucide-react';
 import { useMemo } from 'react';
@@ -12,6 +11,11 @@ import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { UnbrokenFacts } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/UnbrokenFacts';
 import { WeightField } from '~/app/[locale]/(dashboard)/profile/lifting/_components/WeightField';
 import { LoadNotice } from '~/components/LoadedContent';
+import {
+    BlockableLink,
+    useAskBeforeLosingChanges,
+    useHoldUnsaved,
+} from '~/components/NavigationBlocker';
 import { PageHeader } from '~/components/PageHeader';
 import { useIsPagePending } from '~/components/PendingPage';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
@@ -19,7 +23,8 @@ import { ToolPanel } from '~/components/ToolPanel';
 import { Button } from '~/components/ui/button';
 import { ConfirmDialog } from '~/components/ui/confirm-dialog';
 import { FieldRow } from '~/components/ui/field';
-import { Link, useRouter } from '~/lib/i18n/navigation';
+import { useOnDiscard } from '~/components/useOnDiscard';
+import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import {
     exerciseNameOf,
@@ -44,6 +49,7 @@ import {
 } from '~/lib/lifting/weightText';
 import { localIsoDate } from '~/lib/localDate';
 import { routes } from '~/lib/site/routes';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { DETAIL_ACTIONS_CLASS } from './detailActionsClass';
@@ -80,6 +86,7 @@ export function ProgramDetail({
     const { advance, enroll, resume, saveMaxes } = useProgramActions();
 
     const name = programName(common.t, program.name);
+    const description = programDescription(t, program);
     const schedule = useMemo(
         () => readSchedule(program.schedule),
         [program.schedule],
@@ -114,6 +121,8 @@ export function ProgramDetail({
             ),
         },
     });
+    useHoldUnsaved(form.formState.isDirty);
+    useOnDiscard(() => form.reset());
     const typedMaxes = useWatch({ control: form.control, name: 'oneRepMaxes' });
 
     const active =
@@ -207,13 +216,13 @@ export function ProgramDetail({
                     label: t('pages.programs.title'),
                 }}
                 className="mb-0"
-                lead={programDescription(t, program)}
+                lead={description === null ? null : <bdi>{description}</bdi>}
                 meta={
                     <p className="m-0 text-sm text-balance text-ink-muted tabular-nums">
                         <UnbrokenFacts facts={programFacts(t, program)} />
                     </p>
                 }
-                title={name}
+                title={<bdi>{name}</bdi>}
             />
             <LoadNotice noun={t('nouns.unitSettings')} query={settings} />
             <LoadNotice noun={t('nouns.programs')} query={mine} />
@@ -281,19 +290,29 @@ function CopyButton({ id }: { readonly id: string }) {
     const copy = useMutation(
         api.lifting.program.cloneToCustom.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async ({ slug }) => {
+            onSuccess: async () => {
                 toast.success(t('programs.cloned'));
                 await queryClient.invalidateQueries(
                     api.lifting.program.listMine.pathFilter(),
                 );
-                router.push(routes.lifting.programEdit(slug));
             },
         }),
     );
+    const askBeforeLosing = useAskBeforeLosingChanges();
     return (
         <Button
             disabled={copy.isPending}
-            onClick={() => copy.mutate({ id })}
+            onClick={() =>
+                askBeforeLosing(() =>
+                    copy.mutate(
+                        { id },
+                        {
+                            onSuccess: ({ slug }) =>
+                                router.push(routes.lifting.programEdit(slug)),
+                        },
+                    ),
+                )
+            }
             type="button"
             variant="outline"
         >
@@ -337,10 +356,10 @@ function EditButton({ slug }: { readonly slug: string }) {
     const { t } = useText('common');
     return (
         <Button asChild variant="outline">
-            <Link href={routes.lifting.programEdit(slug)}>
+            <BlockableLink href={routes.lifting.programEdit(slug)}>
                 <Pencil />
                 {t('actions.edit')}
-            </Link>
+            </BlockableLink>
         </Button>
     );
 }

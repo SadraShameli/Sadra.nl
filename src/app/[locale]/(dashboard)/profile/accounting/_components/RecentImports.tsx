@@ -3,10 +3,10 @@
 import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 
+import { BlockableLink } from '~/components/NavigationBlocker';
 import { ToolPanel } from '~/components/ToolPanel';
 import { Button } from '~/components/ui/button';
 import { DataTable, DataTableKind } from '~/components/ui/data-table';
-import { Link } from '~/lib/i18n/navigation';
 import { routes } from '~/lib/site/routes';
 import { useTRPC } from '~/trpc/react';
 
@@ -25,7 +25,9 @@ export function RecentImports() {
         <ToolPanel
             actions={
                 <Button asChild size="sm" variant="outline">
-                    <Link href={routes.accounting.runs}>{t('all')}</Link>
+                    <BlockableLink href={routes.accounting.runs}>
+                        {t('all')}
+                    </BlockableLink>
                 </Button>
             }
             title={t('title')}

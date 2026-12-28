@@ -10,9 +10,9 @@ import {
     resolveDocumentedPayoutRequestSize,
     resolveDocumentedPlan,
 } from '~/lib/prop-calculator/advisor/policy';
+import { MilestoneKind } from '~/lib/prop-calculator/advisor/value/MilestoneKind';
 import {
     documentedRetainedCushion,
-    MilestoneKind,
     milestoneState,
 } from '~/lib/prop-calculator/advisor/value/MilestoneState';
 import {

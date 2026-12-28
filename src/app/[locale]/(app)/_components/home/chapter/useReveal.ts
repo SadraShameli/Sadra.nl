@@ -19,20 +19,25 @@ export function useReveal(reference: RefObject<HTMLElement | null>): void {
             isReducedMotionPreferred() ||
             element.getBoundingClientRect().top < window.innerHeight
         )
-            return;
-        element.dataset.reveal = RevealState.Armed;
+            return undefined;
+        showState(element, RevealState.Armed);
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (!entry?.isIntersecting) return;
                 observer.disconnect();
-                element.dataset.reveal = RevealState.Playing;
+                showState(element, RevealState.Playing);
             },
             { rootMargin: REVEAL_MARGIN },
         );
         observer.observe(element);
         return () => {
             observer.disconnect();
-            delete element.dataset.reveal;
+            showState(element, null);
         };
     }, [reference]);
+}
+
+function showState(element: HTMLElement, state: null | RevealState): void {
+    if (state === null) delete element.dataset.reveal;
+    else element.dataset.reveal = state;
 }

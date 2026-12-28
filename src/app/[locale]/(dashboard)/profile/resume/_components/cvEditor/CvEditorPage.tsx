@@ -2,10 +2,11 @@ import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { readPageName } from '~/app/[locale]/(dashboard)/_components/readPageName';
 import { resumeEditorFormat } from '~/app/[locale]/(dashboard)/profile/resume/_components/resumeEditorFormat';
 import { DashboardPage } from '~/components/dashboard';
+import { FreshVisit } from '~/components/FreshVisit';
 import { PendingPage } from '~/components/PendingPage';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { serverText } from '~/lib/i18n/serverText';
-import { type CvInput } from '~/lib/schemas/resume';
+import type { CvInput } from '~/lib/schemas/resume';
 import { routes } from '~/lib/site/routes';
 
 import { CvEditor } from './CvEditor';
@@ -29,14 +30,16 @@ export async function CvEditorPage({
         <DashboardPage
             backLink={await resumeBackLink()}
             description={lead}
-            title={title}
+            title={<bdi>{title}</bdi>}
         >
             <PageCrumb name={title} />
-            <CvEditor
-                cvId={cvId}
-                initial={initial}
-                languageOptions={format.languageOptions()}
-            />
+            <FreshVisit>
+                <CvEditor
+                    cvId={cvId}
+                    initial={initial}
+                    languageOptions={format.languageOptions()}
+                />
+            </FreshVisit>
         </DashboardPage>
     );
 }

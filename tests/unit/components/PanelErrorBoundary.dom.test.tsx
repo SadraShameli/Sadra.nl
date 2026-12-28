@@ -1,13 +1,11 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 import { PanelErrorBoundary } from '~/components/PanelErrorBoundary';
 
-const sentry = vi.hoisted(() => ({ captureException: vi.fn() }));
-
-vi.mock('@sentry/nextjs', () => sentry);
-
+const report = vi.fn();
 const PANEL_FAILURE = 'The chart data was malformed.';
 
 function doNothing(): void {
@@ -23,9 +21,10 @@ describe('PanelErrorBoundary', () => {
     let root: Root;
 
     beforeEach(() => {
+        vi.stubGlobal('reportError', report);
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         vi.spyOn(console, 'error').mockImplementation(doNothing);
-        sentry.captureException.mockClear();
+        report.mockClear();
         container = document.createElement('div');
         document.body.append(container);
         root = createRoot(container);
@@ -40,7 +39,7 @@ describe('PanelErrorBoundary', () => {
         vi.unstubAllGlobals();
     });
 
-    it('replaces only the failing panel with the section error and keeps its siblings', () => {
+    it('replaces only the failing panel with the section error and keeps its siblings', async () => {
         act(() => {
             root.render(
                 <>
@@ -53,11 +52,12 @@ describe('PanelErrorBoundary', () => {
                 </>,
             );
         });
+        await lazyPartsLoaded();
 
         expect(container.textContent).toContain('Charts could not load');
         expect(container.textContent).toContain('Total 1,234');
         expect(container.textContent).not.toContain('Totals could not load');
-        expect(sentry.captureException).toHaveBeenCalledWith(
+        expect(report).toHaveBeenCalledWith(
             expect.objectContaining({ message: PANEL_FAILURE }),
         );
     });

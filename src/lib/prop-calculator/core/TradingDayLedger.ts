@@ -1,6 +1,6 @@
-import { type AccountState } from './AccountState';
+import type { AccountState } from './AccountState';
 import { didCalendarWeekCloseForInactivity } from './InactivityRule';
-import { type Plan } from './Plan';
+import type { Plan } from './Plan';
 import { TradingPhase } from './TradingPhase';
 
 export interface TradingDayCloseResult {

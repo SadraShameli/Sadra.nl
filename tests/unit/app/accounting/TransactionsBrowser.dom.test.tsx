@@ -33,7 +33,7 @@ vi.mock('next/link', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             accounting: {
@@ -136,7 +136,7 @@ describe('the transactions table', () => {
         expect(container.textContent).toContain('No transactions yet');
         expect(container.textContent).not.toContain('No matches');
         expect(
-            container.querySelector(':scope [aria-label="Transaction date"]'),
+            container.querySelector(':scope [aria-label^="Transaction date"]'),
         ).not.toBeNull();
     });
 

@@ -4,7 +4,7 @@ import { HandCoins } from 'lucide-react';
 import { memo, useState } from 'react';
 
 import { DeferredDistributionChart } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/DeferredDistributionChart';
-import { type ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
 import { FigureText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/FigureText';
 import {
     hasFigure,
@@ -28,7 +28,7 @@ import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
 
 import { expectedFigureReason } from './expectedFigureReason';
-import { type FundedPayoutsCardModel } from './overviewModel';
+import type { FundedPayoutsCardModel } from './overviewModel';
 import {
     infoLinesOf,
     OverviewEmptyPanel,
@@ -36,7 +36,7 @@ import {
 } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
-import { type OverviewText } from './OverviewText';
+import type { OverviewText } from './OverviewText';
 import { PlanSelect } from './PlanSelect';
 
 enum FundedPayoutsColumn {

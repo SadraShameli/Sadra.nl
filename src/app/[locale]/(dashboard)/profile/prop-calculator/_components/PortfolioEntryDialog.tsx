@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMemo } from 'react';
 import { type FieldErrors, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
@@ -26,9 +25,10 @@ import {
     type TradingFirm,
 } from '~/lib/prop-calculator';
 import { portfolioEntrySchema } from '~/lib/schemas/url';
+import { zodResolver } from '~/lib/zodResolver';
 
 import { CouponFields, type CouponPercentName } from './CouponFields';
-import { type PortfolioEntry } from './types';
+import type { PortfolioEntry } from './types';
 
 const GLOBAL_SIZING_KEY = 'global';
 const SIZING_HEADING_ID = 'portfolio-entry-sizing-heading';
@@ -128,15 +128,13 @@ export function PortfolioEntryDialog({
             })),
         [firms],
     );
-    const planOptions = useMemo<readonly FormSelectOption<PlanId>[]>(
-        () =>
-            (firm?.plans ?? []).map((candidate) => ({
-                label: format.planName(candidate.label),
-                value: candidate.id,
-            })),
-        [firm, format],
-    );
     if (firm === undefined || plan === undefined) return null;
+    const planOptions: readonly FormSelectOption<PlanId>[] = firm.plans.map(
+        (candidate) => ({
+            label: format.planName(candidate.label),
+            value: candidate.id,
+        }),
+    );
     const maxAccounts = firm.maxFundedAccounts(plan);
     const coupon = {
         activationDiscountPercent,
@@ -289,7 +287,7 @@ export function PortfolioEntryDialog({
 
 function couponErrorsOf(
     errors: FieldErrors<PortfolioEntry>,
-): Partial<Record<CouponPercentName, string>> {
+): Partial<Record<CouponPercentName, string | undefined>> {
     return {
         activationDiscountPercent: errors.activationDiscountPercent?.message,
         evalDiscountPercent: errors.evalDiscountPercent?.message,

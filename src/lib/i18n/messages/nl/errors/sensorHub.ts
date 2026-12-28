@@ -1,5 +1,5 @@
-import { type sensorHubErrorMessages } from '~/lib/i18n/messages/en/errors/sensorHub';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { sensorHubErrorMessages } from '~/lib/i18n/messages/en/errors/sensorHub';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchSensorHubErrorMessages: Translated<
     typeof sensorHubErrorMessages

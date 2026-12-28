@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import { decodeState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/urlState';
@@ -9,8 +11,8 @@ import {
 import {
     ALL_FIRMS,
     DayStopRuleKind,
-    dollars,
     type Dollars,
+    dollars,
     effectivePayoutRequest,
     FirmId,
     InstrumentSymbol,
@@ -35,9 +37,6 @@ import {
 import { evalStartAccount } from '~/lib/prop-calculator/advisor/value';
 import { CalculatorUrlParameter } from '~/lib/schemas/url';
 import { routes } from '~/lib/site/routes';
-
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { EM_DASH } from '../../../proseDashes';
 
 const FRESH_START_TEXT = ACCOUNT_DETAIL_TEXT.t('state.simulate.freshStart');
 

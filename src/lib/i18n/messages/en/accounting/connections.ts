@@ -46,6 +46,7 @@ export const connectionMessages = {
         pickOne: 'Choose one',
         provider: 'Provider',
         refresh: 'Refresh',
+        refreshField: 'Refresh the choices for {field}',
         secretHint: 'Fill this in only to replace it.',
         secretSaved: 'Saved',
         tokenFirst: 'Fill in the key first',

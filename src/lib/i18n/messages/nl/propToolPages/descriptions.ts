@@ -1,5 +1,5 @@
-import { type descriptionMessages } from '~/lib/i18n/messages/en/propToolPages/descriptions';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { descriptionMessages } from '~/lib/i18n/messages/en/propToolPages/descriptions';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchDescriptionMessages: Translated<typeof descriptionMessages> =
     {

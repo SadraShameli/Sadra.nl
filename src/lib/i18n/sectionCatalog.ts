@@ -1,6 +1,6 @@
 import { Locale } from './Locale';
-import { type Messages } from './messages';
-import { type Translated } from './messages/Translated';
+import type { Messages } from './messages';
+import type { Translated } from './messages/Translated';
 
 export type ScopedCatalog = Omit<Partial<Messages>, 'errors'> & {
     readonly errors: Partial<Messages['errors']>;

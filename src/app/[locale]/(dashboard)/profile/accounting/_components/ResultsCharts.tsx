@@ -4,8 +4,6 @@ import { eachDayOfInterval, parseISO } from 'date-fns';
 import { useMemo } from 'react';
 import { BarChart, BarStack } from 'recharts';
 
-import type { ConversionResult } from '~/lib/accounting/core/types';
-
 import { ToolPanel } from '~/components/ToolPanel';
 import { type ChartConfig, ChartContainer } from '~/components/ui/chart';
 import {
@@ -18,6 +16,7 @@ import { ChartTooltip } from '~/components/ui/chart/chart-tooltip';
 import { SeriesLook, SeriesShape } from '~/components/ui/chart/series-look';
 import { euroTicks } from '~/components/ui/chart/tick-text';
 import { valueScaleOf } from '~/components/ui/chart/value-scale';
+import type { ConversionResult } from '~/lib/accounting/core/types';
 import { useText } from '~/lib/i18n/useText';
 import { localIsoDate } from '~/lib/localDate';
 
@@ -104,7 +103,7 @@ export function ResultsCharts({ result }: { result: ConversionResult }) {
                         <li className="flex flex-col gap-1.5" key={row.name}>
                             <div className="flex items-baseline justify-between gap-4 text-sm">
                                 <span className="truncate text-ink">
-                                    {row.name}
+                                    <bdi>{row.name}</bdi>
                                 </span>
                                 <span className="shrink-0 text-ink-muted tabular-nums">
                                     {format.wholeEuros(row.value)}

@@ -1,16 +1,30 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { OVERVIEW_TEXT } from '~tests/stubs/overviewText';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    payout,
+    type PlanEntry,
+    purchased,
+    transfer,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import { accountAlerts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/accountAlerts';
+import type { OverviewAlerts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import {
     type OverviewAccountRow,
-    type OverviewAlerts,
     OverviewSectionStatus,
     type OverviewSnapshotRow,
     type PortfolioQueries,
     PortfolioSource,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import {
     AccountEventKind,
     AccountStage,
@@ -33,20 +47,6 @@ import {
     DEFAULT_RULEBOOK,
     type RulebookParameters,
 } from '~/lib/prop-calculator/advisor';
-
-import { ACCOUNT_DETAIL_TEXT } from '../../../../../stubs/accountDetailText';
-import { ACCOUNTS_TEXT } from '../../../../../stubs/accountsText';
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
-import { OVERVIEW_TEXT } from '../../../../../stubs/overviewText';
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    payout,
-    type PlanEntry,
-    purchased,
-    transfer,
-} from '../../../../lib/prop-accounts/metrics/ledgerFixtures';
 
 const TODAY = '2026-09-26';
 
@@ -733,14 +733,14 @@ describe('the alert-extras helpers have one copy (PT-69c, F-V29)', () => {
             .map(({ file }) => path.basename(file));
     }
 
-    it('defines each shared helper once, in the overview model', () => {
+    it('defines each shared helper once, in the portfolio alerts', () => {
         for (const name of [
             'alertExtrasOf',
             'availableBankrollCentsFor',
             'combinedNote',
             'decisionsCaveatFor',
         ]) {
-            expect(definitionsOf(name)).toEqual(['overviewModel.ts']);
+            expect(definitionsOf(name)).toEqual(['portfolioAlerts.ts']);
         }
     });
 

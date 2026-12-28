@@ -23,7 +23,7 @@ import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 
 import { useTodayIsoDate } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import { BalanceDialog } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/BalanceDialog';
 import {
     previousValueNoteOf,
@@ -33,7 +33,7 @@ import { ViolationForm } from '~/app/[locale]/(dashboard)/profile/prop-calculato
 import {
     EVENT_LIST_INPUT,
     LEDGER_LIST_INPUT,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import { PendingSentence } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/PendingSentence';
 import { QueryErrorNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import {
@@ -63,6 +63,7 @@ import { Dialog } from '~/components/ui/dialog';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { ToolbarSelect } from '~/components/ui/toolbar-select';
+import { useOnLeave } from '~/components/useOnLeave';
 import { WarningNote } from '~/components/WarningNote';
 import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
@@ -80,9 +81,9 @@ import {
     usdCentsText,
     usdCentsToText,
 } from '~/lib/prop-accounts';
-import { type AccountsText } from '~/lib/prop-accounts/core';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import { accountsMessage, accountsPartText } from '~/lib/prop-accounts/core';
-import { type DecisionAdherence } from '~/lib/prop-accounts/metrics';
+import type { DecisionAdherence } from '~/lib/prop-accounts/metrics';
 import { snapshotFieldLabel } from '~/lib/prop-accounts/snapshots';
 import { findFirm, FirmId, type Plan } from '~/lib/prop-calculator';
 import { routes } from '~/lib/site/routes';
@@ -177,6 +178,10 @@ export function WeeklyReviewView() {
     const [correctingAccountId, setCorrectingAccountId] = useState<
         null | string
     >(null);
+    useOnLeave(() => {
+        setLoggingAccountId(null);
+        setCorrectingAccountId(null);
+    });
     const [activeAccountId, setActiveAccountId] = useState<null | string>(null);
     const activeHeadingReference = useRef<HTMLHeadingElement>(null);
     const isHeadingFocusPendingReference = useRef(false);
@@ -711,7 +716,7 @@ export function WeeklyReviewView() {
                                     )}
                                     hidden={!isActive}
                                     key={row.accountId}
-                                    title={row.label}
+                                    title={<bdi>{row.label}</bdi>}
                                     titleReference={
                                         isActive
                                             ? activeHeadingReference
@@ -1654,7 +1659,11 @@ function WeekViolations({
                         {violation.costCents === null
                             ? ''
                             : ` ${t('violations.cost', { amount: usdCentsText(format, usdCents(violation.costCents)) })}`}
-                        {violation.note === null ? '' : `: ${violation.note}`}
+                        {violation.note !== null && (
+                            <>
+                                : <bdi>{violation.note}</bdi>
+                            </>
+                        )}
                     </li>
                 ))}
             </ul>
@@ -1697,7 +1706,7 @@ function ReviewAccountNav({
                         label: (
                             <span className="flex min-w-0 flex-col">
                                 <span className="wrap-anywhere">
-                                    {row.label}
+                                    <bdi>{row.label}</bdi>
                                 </span>
                                 <span className="text-xs text-muted-foreground">
                                     {t(`navigation.status.${statusOf(row)}`)}
@@ -1733,7 +1742,7 @@ function ReviewAccountNav({
                                     </span>
                                     <span className="flex min-w-0 flex-col gap-0.5">
                                         <span className="font-medium wrap-anywhere whitespace-normal">
-                                            {row.label}
+                                            <bdi>{row.label}</bdi>
                                         </span>
                                         <span className="text-xs font-normal text-muted-foreground">
                                             {t(`navigation.status.${status}`)}

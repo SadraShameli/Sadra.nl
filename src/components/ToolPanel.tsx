@@ -1,25 +1,27 @@
 import { useTranslations } from 'next-intl';
-import { type ComponentProps, type ReactNode, type Ref } from 'react';
+import { type ComponentProps, type ReactNode, type Ref, useId } from 'react';
 
 import { ComputingIndicator } from '~/components/ComputingIndicator';
 import { NotPrintedYet } from '~/components/NotPrintedYet';
 import { ToolSectionHeading } from '~/components/ToolSectionHeading';
 import { Card, CardContent, CardHeader } from '~/components/ui/card';
-import InfoPopover, { INFO_ROOM_CLASS } from '~/components/ui/info-popover';
-import { type TitleTag } from '~/components/ui/title-tag';
+import { ChartsNamed } from '~/components/ui/chart/chart-name';
+import InfoPopover from '~/components/ui/info-popover';
+import { INFO_ROOM_CLASS } from '~/components/ui/info-room';
+import type { TitleTag } from '~/components/ui/title-tag';
 import { cn } from '~/lib/utilities';
 
 type ToolPanelProperties = Omit<ComponentProps<typeof Card>, 'title'> & {
     readonly actions?: ReactNode;
     readonly children: ReactNode;
-    readonly contentClassName?: string;
+    readonly contentClassName?: string | undefined;
     readonly description?: ReactNode;
     readonly info?: ReactNode;
     readonly isComputing?: boolean;
     readonly title: ReactNode;
     readonly titleAs?: TitleTag;
     readonly titleId?: string;
-    readonly titleReference?: Ref<HTMLHeadingElement>;
+    readonly titleReference?: Ref<HTMLHeadingElement> | undefined;
 };
 
 export function ToolPanel({
@@ -32,14 +34,15 @@ export function ToolPanel({
     isComputing = false,
     title,
     titleAs = 'h2',
-    titleId,
+    titleId: ownTitleId,
     titleReference,
     ...properties
 }: ToolPanelProperties) {
     const t = useTranslations('common.info');
+    const id = useId();
+    const titleId = ownTitleId ?? id;
     return (
         <Card
-            aria-busy={isComputing || undefined}
             className={cn('app-tool__panel', 'min-w-0', className)}
             {...properties}
         >
@@ -104,7 +107,7 @@ export function ToolPanel({
                     isComputing && 'print:hidden',
                 )}
             >
-                {children}
+                <ChartsNamed aria-labelledby={titleId}>{children}</ChartsNamed>
             </CardContent>
         </Card>
     );

@@ -9,14 +9,12 @@ import {
     type ReconstructedFundedOrEvalAccount,
     ReconstructedLiveKind,
 } from '~/lib/prop-calculator/advisor';
-import {
-    type DocumentedPolicySpec,
-    type EnginePolicy,
+import type {
+    DocumentedPolicySpec,
+    EnginePolicy,
 } from '~/lib/prop-calculator/advisor/policy';
-import {
-    MilestoneKind,
-    milestoneState,
-} from '~/lib/prop-calculator/advisor/value/MilestoneState';
+import { MilestoneKind } from '~/lib/prop-calculator/advisor/value/MilestoneKind';
+import { milestoneState } from '~/lib/prop-calculator/advisor/value/MilestoneState';
 import {
     payoutStakeComparison,
     REDUCED_RISK_WHAT_IF_LABEL,

@@ -1,11 +1,18 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { chooseStage } from '~tests/stubs/planChoice';
+import { typeInto } from '~tests/unit/components/formDialog';
+import {
+    type LeavablePage,
+    openLeavablePage,
+} from '~tests/unit/components/leavablePage';
 
 import {
     AccountCreator,
     AccountEditor,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountForm';
+import { FreshVisit } from '~/components/FreshVisit';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import {
     AccountStage,
@@ -31,9 +38,6 @@ import {
 } from '~/lib/prop-calculator/firms';
 import { MAX_ACCOUNT_LABEL_LENGTH } from '~/lib/schemas/propAccounts';
 
-import { chooseStage } from '../../../../stubs/planChoice';
-import { typeInto } from '../../../components/formDialog';
-
 const harness = vi.hoisted(() => ({
     create: vi.fn(() => Promise.resolve({ id: 'created-account' })),
     mutation: () => ({
@@ -57,7 +61,7 @@ vi.mock('next/navigation', () => ({
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {
@@ -835,3 +839,56 @@ function fieldErrorOf(control: HTMLElement): null | string {
             ?.querySelector('[data-slot="field-error"]')?.textContent ?? null
     );
 }
+
+describe('a new account page that was left', () => {
+    const label = () => inputIn(document.body, 'input[name="label"]');
+    let page: LeavablePage;
+
+    beforeEach(async () => {
+        vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+        harness.create.mockClear();
+        page = await openLeavablePage(
+            () => (
+                <FreshVisit>
+                    <AccountCreator
+                        initialFirm={fiftyKEval.firm.id}
+                        initialOptIns={NO_PLAN_OPT_INS}
+                        initialPlan={serializePlanId(fiftyKEval.plan.id)}
+                    />
+                </FreshVisit>
+            ),
+            (shown) => (
+                <NavigationBlockerProvider>{shown}</NavigationBlockerProvider>
+            ),
+        );
+        typeInto(label(), 'Second 50K');
+    });
+
+    afterEach(() => {
+        page.close();
+        vi.unstubAllGlobals();
+    });
+
+    it('still has the unfinished account', async () => {
+        await page.leave();
+        await page.show();
+        expect(label().value).toBe('Second 50K');
+    });
+
+    it('is empty once the account was added', async () => {
+        chooseStage(document.body, AccountStage.Eval);
+        chooseSelectValue(document.body, DashboardBalanceConvention.ZeroBased);
+        for (const [field, value] of [
+            [SnapshotField.Balance, '2,400'],
+            [SnapshotField.HighestEodBalance, '2,400'],
+            [SnapshotField.TradingDays, '3'],
+        ] as const) {
+            typeInto(inputIn(document.body, `#snapshot-${field}`), value);
+        }
+        await submitForm(document.body);
+        expect(harness.create).toHaveBeenCalledOnce();
+        await page.leave();
+        await page.show();
+        expect(label().value).toBe('');
+    });
+});

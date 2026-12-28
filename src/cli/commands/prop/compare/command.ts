@@ -1,6 +1,8 @@
 import { defineCommand } from 'citty';
 import { z } from 'zod';
 
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import {
     ENGINE_TEXT,
     englishErrorText,
@@ -45,7 +47,6 @@ import {
     readRoomShares,
     roomShareArguments,
 } from '~/cli/commands/prop/sizingPolicies';
-import { ui } from '~/cli/ui';
 import {
     formatCurrency,
     formatExactPercent,
@@ -100,7 +101,7 @@ import {
     rankRuinFirst,
     type RuinFirstFallback,
 } from '~/lib/prop-calculator/economics';
-import { type ReplayTally } from '~/lib/prop-calculator/replay';
+import type { ReplayTally } from '~/lib/prop-calculator/replay';
 import {
     shareOfFundedText,
     shareOfTrialsText,
@@ -123,9 +124,9 @@ export interface CompareRanking {
 }
 
 export interface CompareRankingArguments {
-    bankroll?: string;
-    objective?: string;
-    sort?: string;
+    bankroll?: string | undefined;
+    objective?: string | undefined;
+    sort?: string | undefined;
 }
 
 export type OrderedSortKey = Exclude<CompareSortKey, CompareSortKey.RuinFirst>;
@@ -152,7 +153,7 @@ export interface RankedRows<T> {
 }
 
 export interface TopLimitArguments {
-    top?: string;
+    top?: string | undefined;
 }
 
 export const SORT_KEYS: readonly CompareSortKey[] =
@@ -208,7 +209,7 @@ const command = defineCommand({
         name: 'compare',
     },
     run(context) {
-        let spinner: ReturnType<typeof ui.spinner> | undefined;
+        let spinner: ReturnType<typeof startSpinner> | undefined;
         try {
             const { excluded, plans } = planResolver.resolveRankable(
                 context.args,
@@ -239,11 +240,9 @@ const command = defineCommand({
                 return;
             }
 
-            spinner = ui
-                .spinner(
-                    `simulating ${plans.length} plan(s) x ${inputs.trials} trials`,
-                )
-                .start();
+            spinner = startSpinner(
+                `simulating ${plans.length} plan(s) x ${inputs.trials} trials`,
+            );
             const simulated = plans.map((plan) => {
                 const simInputs = inputs.toSimInputs(plan);
                 const out = simulate(simInputs);
@@ -377,8 +376,8 @@ const FIRM_COLUMN_WIDTH = Math.max(
 );
 
 interface SplitArguments {
-    splits?: string;
-    'total-risk'?: string;
+    splits?: string | undefined;
+    'total-risk'?: string | undefined;
 }
 
 interface SplitRequest {

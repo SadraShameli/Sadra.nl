@@ -1,4 +1,4 @@
-import { type ResumeMessages } from './en';
+import type { ResumeMessages } from './en';
 
 export const dutchResumeMessages: ResumeMessages = {
     coverLetter: {

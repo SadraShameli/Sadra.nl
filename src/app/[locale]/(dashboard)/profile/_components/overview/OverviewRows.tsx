@@ -1,20 +1,21 @@
-import { type ReactNode } from 'react';
+import type { ComponentProps } from 'react';
 
 import { SkeletonText } from '~/components/ui/skeleton';
 
 const PENDING_ROWS = 4;
 
-export function OverviewRows({ children }: { readonly children: ReactNode }) {
+export function OverviewRows(properties: ComponentProps<'div'>) {
     return (
-        <div className="-my-2 flex flex-col [&>*:first-child]:before:hidden">
-            {children}
-        </div>
+        <div
+            className="-my-2 flex flex-col [&>*:first-child]:before:hidden"
+            {...properties}
+        />
     );
 }
 
 export function PendingOverviewRows() {
     return (
-        <OverviewRows>
+        <OverviewRows aria-busy="true">
             {Array.from({ length: PENDING_ROWS }, (_, index) => (
                 <div
                     className="relative flex min-h-14.25 items-center gap-3 before:absolute before:inset-x-0 before:top-0 before:border-t before:border-line-faint"

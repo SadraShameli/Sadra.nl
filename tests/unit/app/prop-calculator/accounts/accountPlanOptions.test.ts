@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 import {
     accountFirmOptions,
@@ -41,9 +43,6 @@ import {
     serializePlanId,
     type TradingFirm,
 } from '~/lib/prop-calculator';
-
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
 
 interface FirmPlan {
     readonly firm: TradingFirm;

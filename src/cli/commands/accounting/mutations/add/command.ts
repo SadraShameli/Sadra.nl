@@ -1,8 +1,9 @@
 import { defineCommand } from 'citty';
 
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import { EboekhoudenCredentialResolver } from '~/cli/commands/accounting/EboekhoudenCredentialResolver';
 import { formatMutationPayload } from '~/cli/commands/accounting/mutations/format';
-import { ui } from '~/cli/ui';
 import {
     MUTATION_TYPE_LABEL,
     VAT_CODE_LABEL,
@@ -134,7 +135,7 @@ const command = defineCommand({
                 await EboekhoudenCredentialResolver.openClient(credentialRow);
             try {
                 const mutationsApi = new MutationsResource(client);
-                const spinner = ui.spinner('Posting mutation').start();
+                const spinner = startSpinner('Posting mutation');
                 const created = await mutationsApi.create(payload);
                 spinner.succeed(`Mutation created: ${created.id}`);
             } finally {

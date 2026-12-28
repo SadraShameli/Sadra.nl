@@ -1,5 +1,5 @@
-import { type edgePageMessages } from '~/lib/i18n/messages/en/propAccountPages/edge';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { edgePageMessages } from '~/lib/i18n/messages/en/propAccountPages/edge';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchEdgePageMessages: Translated<typeof edgePageMessages> = {
     basis: 'Gebaseerd op <strong>{sampleSize}</strong> {count, plural, one {trade} other {trades}} uit je journal. Break-even telt als niet gewonnen.',

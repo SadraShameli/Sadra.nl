@@ -5,6 +5,6 @@
         "incremental": false,
         "plugins": []
     },
-    "include": ["*.ts"],
+    "include": ["**/*.ts"],
     "exclude": []
 }

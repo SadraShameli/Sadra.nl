@@ -14,6 +14,8 @@ import {
 } from '~/server/api/trpc';
 import { sensor, sensorUnit } from '~/server/db/schemas/iot';
 
+import { registryAdminProcedure } from './iotAdminProcedures';
+
 export const sensorUnitRouter = createTRPCRouter({
     create: adminProcedure
         .input(sensorUnitCreateSchema)
@@ -73,7 +75,7 @@ export const sensorUnitRouter = createTRPCRouter({
         });
     }),
 
-    update: adminProcedure
+    update: registryAdminProcedure
         .input(sensorUnitUpdateSchema)
         .mutation(async ({ ctx, input }) => {
             return ctx.db.transaction(async (tx) => {

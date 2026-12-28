@@ -25,7 +25,7 @@ import {
 } from './BankrollRunStatus';
 import { BankrollSection } from './BankrollSection';
 import { readyValue } from './bankrollStatItems';
-import { type BankrollFields } from './useBankrollFields';
+import type { BankrollFields } from './useBankrollFields';
 import { useBankrollVariant } from './useBankrollVariant';
 import { useToolsRequest } from './useToolsRequest';
 

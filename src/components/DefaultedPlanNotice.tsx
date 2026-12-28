@@ -2,7 +2,7 @@
 
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { useText } from '~/lib/i18n/useText';
-import { type TradingPlanRow } from '~/lib/trading/types';
+import type { TradingPlanRow } from '~/lib/trading/types';
 
 export function DefaultedPlanNotice({
     plan,

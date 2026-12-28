@@ -129,7 +129,7 @@ function doubleQueryClient(real: unknown): unknown {
         {
             get: (_target, key) => {
                 if (typeof key !== 'string' || key === 'then') {
-                    return;
+                    return undefined;
                 }
                 const utilsMethod = UTILS_METHOD_BY_CLIENT_METHOD.get(key);
                 const delegate = isRecord(real) ? real[key] : undefined;
@@ -188,7 +188,7 @@ function operationOf(value: unknown): DoubleOperation | undefined {
 function operationProxy(path: readonly string[]): unknown {
     return new Proxy(proxyTarget, {
         get: (_target, key) => {
-            if (typeof key !== 'string' || key === 'then') return;
+            if (typeof key !== 'string' || key === 'then') return undefined;
             if (QUERY_OPTION_METHODS.has(key)) {
                 return (input?: unknown, options?: unknown) =>
                     tag(

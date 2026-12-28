@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
 
 import {
     CalculatorActionType,
@@ -19,7 +20,6 @@ import {
 import { InstrumentSymbol } from '~/lib/prop-calculator';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
 
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
 import { InlineToolsWorker } from './labWorkerFixtures';
 
 vi.mock('next/dynamic', () => ({ default: () => renderNothing }));

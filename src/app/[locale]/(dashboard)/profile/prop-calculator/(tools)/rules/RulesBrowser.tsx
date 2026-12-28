@@ -18,7 +18,7 @@ import {
 } from '~/components/ui/select';
 import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
-import { type FirmId } from '~/lib/prop-calculator';
+import type { FirmId } from '~/lib/prop-calculator';
 
 import { type FirmRules, PlanRulesCard } from './PlanRulesCard';
 import { RulesUrlParameter } from './RulesUrlParameter';

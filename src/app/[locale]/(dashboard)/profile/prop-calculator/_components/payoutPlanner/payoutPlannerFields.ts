@@ -3,7 +3,7 @@ import {
     type NumberRule,
     numberRuleText,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/numberRule';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
 import {
     dollars,
     DrawdownKind,

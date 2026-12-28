@@ -8,12 +8,12 @@ import {
     type ReconstructedFundedOrEvalAccount,
     ReconstructedLiveKind,
 } from '~/lib/prop-calculator/advisor';
-import {
-    type DocumentedPolicySpec,
-    type EnginePolicy,
+import type {
+    DocumentedPolicySpec,
+    EnginePolicy,
 } from '~/lib/prop-calculator/advisor/policy';
+import { continuationValue } from '~/lib/prop-calculator/advisor/value/ContinuationValue';
 import {
-    continuationValue,
     RiskCandidateBasis,
     riskCandidateValues,
 } from '~/lib/prop-calculator/advisor/value/RiskCandidateValues';

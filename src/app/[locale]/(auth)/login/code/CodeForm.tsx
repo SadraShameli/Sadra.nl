@@ -1,9 +1,14 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
 import { useTranslations } from 'next-intl';
-import { useEffect, useId, useRef, useState } from 'react';
+import {
+    type BaseSyntheticEvent,
+    useEffect,
+    useId,
+    useRef,
+    useState,
+} from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 
 import { AuthCard } from '~/app/[locale]/(auth)/_components/AuthCard';
@@ -34,7 +39,8 @@ import {
 } from '~/lib/auth/EmailLink';
 import { useRouter } from '~/lib/i18n/navigation';
 import { useLocaleFormat } from '~/lib/i18n/useText';
-import { type EmailCodeInput, emailCodeInputSchema } from '~/lib/schemas/auth';
+import { lazyResolver } from '~/lib/lazyResolver';
+import type { EmailCodeInput } from '~/lib/schemas/auth';
 import { routes } from '~/lib/site/routes';
 
 import { useSubmitEmailCode } from './useSubmitEmailCode';
@@ -43,6 +49,11 @@ const CODE_LINKS: readonly PendingLink[] = [
     EmailLink.SignIn,
     EmailLink.Verification,
 ];
+
+const emailCodeResolver = lazyResolver<EmailCodeInput>(async () => {
+    const resolvers = await import('~/lib/schemas/visitorFormResolvers');
+    return resolvers.emailCodeResolver;
+});
 
 export function CodeForm() {
     const t = useTranslations('auth');
@@ -57,7 +68,7 @@ export function CodeForm() {
     const form = useForm<EmailCodeInput>({
         defaultValues: { code: '' },
         mode: 'onSubmit',
-        resolver: zodResolver(emailCodeInputSchema),
+        resolver: emailCodeResolver,
     });
     const code = useWatch({ control: form.control, name: 'code' });
     const isMissingEmail = pendingEmail === null;
@@ -93,7 +104,8 @@ export function CodeForm() {
             return failure;
         });
     };
-    const submit = form.handleSubmit(check, () => attempt.refuse(null));
+    const submit = (event?: BaseSyntheticEvent) =>
+        form.handleSubmit(check, () => attempt.refuse(null))(event);
     const isBusy = attempt.isPending || isOpen;
     return (
         <AuthCard
@@ -123,7 +135,7 @@ export function CodeForm() {
                 className="app-auth__form"
                 method="post"
                 noValidate
-                onSubmit={submit}
+                onSubmit={(event) => void submit(event)}
             >
                 <Controller
                     control={form.control}

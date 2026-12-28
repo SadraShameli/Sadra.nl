@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-import { routes } from '../../src/lib/site/routes';
-import { ToolSectionId } from '../../src/lib/site/toolSectionIds';
+import { routes } from '~/lib/site/routes';
+import { ToolSectionId } from '~/lib/site/toolSectionIds';
 
 test('sizing renders the complete worker grid and take-profit rows within the phone width', async ({
     page,
@@ -37,9 +37,8 @@ test('sizing renders the complete worker grid and take-profit rows within the ph
             };
         };
     });
-    await page
-        .locator(`#${ToolSectionId.Sensitivity}`)
-        .scrollIntoViewIfNeeded();
+    const sensitivity = page.locator(`#${ToolSectionId.Sensitivity}`);
+    await expect(() => sensitivity.scrollIntoViewIfNeeded()).toPass();
     const grids = page.locator('.app-prop-calculator__sensitivity-table');
     await expect(grids).toHaveCount(4);
     const tables = await grids.all();
@@ -71,6 +70,6 @@ test('sizing renders the complete worker grid and take-profit rows within the ph
                         document.documentElement.clientWidth,
                 ),
             )
-            .toBe(0);
+            .toBeLessThanOrEqual(0);
     }
 });

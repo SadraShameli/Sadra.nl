@@ -1,5 +1,7 @@
 import { type ArgsDef, defineCommand } from 'citty';
 
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import { ENGINE_TEXT, failureText } from '~/cli/commands/prop/engineText';
 import {
     commonSimArguments,
@@ -34,7 +36,6 @@ import {
     unpricedTriggerLine,
     UnpricedTriggerSurface,
 } from '~/cli/commands/prop/unpricedTrigger';
-import { ui } from '~/cli/ui';
 import {
     formatCurrency,
     formatExactPercent,
@@ -107,24 +108,24 @@ export interface DpArguments
             | 'retain-cushion'
             | 'stop-points'
         > {
-    'action-step-multiple'?: string;
+    'action-step-multiple'?: string | undefined;
     'copy-accounts': string;
-    'cushion-step-multiple'?: string;
+    'cushion-step-multiple'?: string | undefined;
     'eval-days': string;
     'funded-days': string;
     iterations: string;
-    'max-action-multiple'?: string;
-    'max-cushion-multiple'?: string;
-    'max-tail-cushion-multiple'?: string;
+    'max-action-multiple'?: string | undefined;
+    'max-cushion-multiple'?: string | undefined;
+    'max-tail-cushion-multiple'?: string | undefined;
     'payout-policy': PayoutRequestPolicy;
     'rebuy-lag-days': string;
     rr: string;
     seed: string;
-    'start-rate'?: string;
-    'tail-cushion-step-multiple'?: string;
+    'start-rate'?: string | undefined;
+    'tail-cushion-step-multiple'?: string | undefined;
     trials: string;
     winrate: string;
-    workers?: string;
+    workers?: string | undefined;
 }
 
 export interface DpInputs {
@@ -745,7 +746,7 @@ const command = defineCommand({
         name: 'dp',
     },
     async run(context) {
-        let spinner: ReturnType<typeof ui.spinner> | undefined;
+        let spinner: ReturnType<typeof startSpinner> | undefined;
         try {
             const sizingObjective = readObjective(
                 context.args,
@@ -807,9 +808,9 @@ const command = defineCommand({
             }
             ui.muted(`${dpPayoutSettingsLine(plan, inputs)}\n`);
 
-            spinner = ui
-                .spinner(`solving average-reward DP for ${plan.label}`)
-                .start();
+            spinner = startSpinner(
+                `solving average-reward DP for ${plan.label}`,
+            );
             const started = performance.now();
             const solution = solveAverageRewardPolicy(
                 dpObjectiveSolverConfig(

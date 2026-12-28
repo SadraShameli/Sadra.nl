@@ -14,7 +14,7 @@ import {
     SizingProvenance,
     type SizingTerms,
 } from './DocumentedSizing';
-import { type RulebookParameters } from './Rulebook';
+import type { RulebookParameters } from './Rulebook';
 import {
     type LiveRuleContext,
     liveRuleContextSchema,

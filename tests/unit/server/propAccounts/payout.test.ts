@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
-
-import { PayoutStatus } from '~/lib/prop-accounts';
-import { PropMutationRejection } from '~/lib/schemas/propAccountOutputs';
-
 import {
     assertUserScopedWhere,
     FakeDatabaseError,
     insertedColumnValues,
     readTable,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
+
+import { PayoutStatus } from '~/lib/prop-accounts';
+import { PropMutationRejection } from '~/lib/schemas/propAccountOutputs';
+
 import {
     callerFor,
     defined,

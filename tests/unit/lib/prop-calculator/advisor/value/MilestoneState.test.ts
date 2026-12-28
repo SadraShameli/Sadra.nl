@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { inEnglish } from '~tests/stubs/engineText';
 
 import {
     buildEnginePolicy,
@@ -16,10 +17,12 @@ import {
     resolveDocumentedRetainedCushion,
 } from '~/lib/prop-calculator/advisor/policy';
 import {
-    accountAfterClosedSession,
-    closedSessionOf,
     EvalMilestoneGap,
     MilestoneKind,
+} from '~/lib/prop-calculator/advisor/value/MilestoneKind';
+import {
+    accountAfterClosedSession,
+    closedSessionOf,
     milestoneState,
 } from '~/lib/prop-calculator/advisor/value/MilestoneState';
 import {
@@ -41,8 +44,6 @@ import {
     LiveNotModeledReason,
     livePlanApplicability,
 } from '~/lib/prop-calculator/firms';
-
-import { inEnglish } from '../../../../../stubs/engineText';
 
 function e8SignaturePlan(): Plan {
     const plan = findFirm(FirmId.E8Futures)?.findPlan({

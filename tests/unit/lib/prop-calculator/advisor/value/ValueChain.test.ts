@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT, englishOf, inEnglish } from '~tests/stubs/engineText';
 
 import { formatCurrency } from '~/lib/format';
 import {
@@ -22,23 +23,25 @@ import {
     type ValueAssumption,
     valueAssumptionText,
 } from '~/lib/prop-calculator/advisor/value';
+import { evalStartAccount } from '~/lib/prop-calculator/advisor/value/EvalStartAccount';
+import { MilestoneKind } from '~/lib/prop-calculator/advisor/value/MilestoneKind';
 import {
     accountAfterClosedSession,
-    MilestoneKind,
     milestoneState,
 } from '~/lib/prop-calculator/advisor/value/MilestoneState';
 import { valueAtState } from '~/lib/prop-calculator/advisor/value/ValueAtState';
 import {
-    evalStartAccount,
     firstPayoutEligibleAccount,
     freshFundedAccount,
     fundedTrackerAfterMilestonePayout,
     postFirstPayoutAccount,
     requestNowValue,
-    VALUE_CHAIN_STEP_ORDER,
     valueChain,
-    ValueChainStepKind,
 } from '~/lib/prop-calculator/advisor/value/ValueChain';
+import {
+    VALUE_CHAIN_STEP_ORDER,
+    ValueChainStepKind,
+} from '~/lib/prop-calculator/advisor/value/ValueChainStepKind';
 import { isValueResult } from '~/lib/prop-calculator/advisor/value/ValueEstimate';
 import {
     dollars,
@@ -54,12 +57,6 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 import { ALL_FIRMS, findFirm } from '~/lib/prop-calculator/firms';
-
-import {
-    ENGINE_TEXT,
-    englishOf,
-    inEnglish,
-} from '../../../../../stubs/engineText';
 
 const HARD_RULE_2_BASIS_TEXT = ENGINE_TEXT.t(
     `advisor.sizing.retainedCushionBasis.${RetainedCushionBasis.HardRule2Default}`,

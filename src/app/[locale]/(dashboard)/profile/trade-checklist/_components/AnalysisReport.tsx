@@ -1,15 +1,7 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { Pencil, RotateCcw } from 'lucide-react';
 import { type ReactNode, useState, useTransition } from 'react';
-
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
-import type {
-    Answers,
-    AssessmentResult,
-    TradingPlanConfig,
-} from '~/lib/trading/types';
 
 import { SaveBar } from '~/components/dashboard';
 import {
@@ -23,12 +15,21 @@ import { ToolSectionHeading } from '~/components/ToolSectionHeading';
 import { Button } from '~/components/ui/button';
 import { Card, CardContent } from '~/components/ui/card';
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
-import { type TextContext } from '~/lib/i18n/Translator';
+import { useOnLeave } from '~/components/useOnLeave';
+import { pageOwner } from '~/lib/auth/pageOwner';
+import { answerOf } from '~/lib/auth/refusedLogin';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { saveAssessment } from '~/lib/trading/actions';
-import { type OutcomeTally } from '~/lib/trading/analytics';
+import type { OutcomeTally } from '~/lib/trading/analytics';
 import { readAssessmentText } from '~/lib/trading/AssessmentText';
 import { weightCategories } from '~/lib/trading/defaults';
+import type { StoredAssessment } from '~/lib/trading/storedAssessment';
+import type {
+    Answers,
+    AssessmentResult,
+    TradingPlanConfig,
+} from '~/lib/trading/types';
 
 import { expectancyStat } from './analytics/outcomeStats';
 import { ChecklistFrame } from './ChecklistFrame';
@@ -71,6 +72,7 @@ export function AnalysisReport({
     const { format, t } = text;
     const [isSaving, startSave] = useTransition();
     const [isOutcomeOpen, setIsOutcomeOpen] = useState(false);
+    useOnLeave(() => setIsOutcomeOpen(false));
     const askBeforeLosing = useAskBeforeLosingChanges();
     useBlockNavigationWhile(savedId === null);
 
@@ -84,12 +86,17 @@ export function AnalysisReport({
     const save = (onDone?: () => void) => {
         startSave(async () => {
             try {
-                const { id } = await saveAssessment({
-                    answers,
-                    planId: plan.id,
-                    planSnapshot: plan.config,
-                    result,
-                });
+                const { id } = await answerOf(
+                    saveAssessment(
+                        {
+                            answers,
+                            planId: plan.id,
+                            planSnapshot: plan.config,
+                            result,
+                        },
+                        pageOwner(),
+                    ),
+                );
                 onSaved(id);
                 onDone?.();
             } catch (error) {
@@ -147,12 +154,7 @@ export function AnalysisReport({
             }
             view="result"
         >
-            <motion.div
-                animate={{ opacity: 1, y: 0 }}
-                className="app-trade-checklist__analysis-report flex flex-col gap-6"
-                initial={{ opacity: 0, y: 8 }}
-                transition={{ duration: 0.25 }}
-            >
+            <div className="app-trade-checklist__analysis-report flex animate-in flex-col gap-6 duration-250 fade-in slide-in-from-bottom-2">
                 <Card>
                     <CardContent className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-6 gap-y-4">
                         <div>
@@ -317,7 +319,7 @@ export function AnalysisReport({
                         />
                     </ToolPanel>
                 )}
-            </motion.div>
+            </div>
 
             {savedId !== null && (
                 <OutcomeDialog

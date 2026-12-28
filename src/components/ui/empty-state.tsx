@@ -1,7 +1,6 @@
-import type * as React from 'react';
-
-import { type LucideIcon } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import type * as React from 'react';
 
 import { Card, CardContent } from '~/components/ui/card';
 import {
@@ -21,7 +20,7 @@ export enum EmptyStateSize {
 
 interface EmptyStateProperties {
     readonly action?: React.ReactNode;
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly description?: React.ReactNode;
     readonly icon?: LucideIcon;
     readonly size?: EmptyStateSize;

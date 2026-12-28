@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-import { type VerifiedCumulativeTrigger } from '~/lib/prop-calculator/core';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { VerifiedCumulativeTrigger } from '~/lib/prop-calculator/core';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     liveTransferContinuationKindFor,
     liveTransferContinuationNotes,
@@ -16,7 +16,7 @@ import { LiveTransferContinuationKind } from '~/lib/prop-calculator/simulator/ty
 
 import { AssumptionKind } from './AssumptionKind';
 import { SizingAssumption } from './DocumentedSizing';
-import { type PolicyCitation } from './PayoutBlockReason';
+import type { PolicyCitation } from './PayoutBlockReason';
 
 export enum AssumptionBias {
     Conservative = 'conservative',

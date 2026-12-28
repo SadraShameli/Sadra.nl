@@ -5,15 +5,15 @@ import {
 } from '~/lib/prop-calculator/core/AccountState';
 import { TRADING_DAYS_PER_YEAR } from '~/lib/prop-calculator/core/constants';
 import {
-    dollars,
     type Dollars,
+    dollars,
     fraction,
     type Fraction0to1,
 } from '~/lib/prop-calculator/core/lib/units';
-import { type LiveAccountState } from '~/lib/prop-calculator/core/LiveAccountState';
-import { type LivePlan } from '~/lib/prop-calculator/core/LivePlan';
+import type { LiveAccountState } from '~/lib/prop-calculator/core/LiveAccountState';
+import type { LivePlan } from '~/lib/prop-calculator/core/LivePlan';
 import { effectivePayoutRequest } from '~/lib/prop-calculator/core/PayoutRequestPolicy';
-import { type PositionSizingConfig } from '~/lib/prop-calculator/core/PositionSizing';
+import type { PositionSizingConfig } from '~/lib/prop-calculator/core/PositionSizing';
 import { resolveLiveRiskAt } from '~/lib/prop-calculator/core/TradeRiskResolution';
 import { mulberry32, type Rng } from '~/lib/prop-calculator/rng';
 import {
@@ -26,13 +26,13 @@ import {
 
 import { requirePositionSizing } from './dayPolicyValidation';
 import { SIM_DEFAULTS } from './SimDefaults';
-import {
-    type LiveDayRunOptions,
-    type LiveEstimates,
-    type LiveOutputs,
-    type LiveSimInputs,
-    type LiveTransferContinuation,
-    type LiveTransferOneOffCash,
+import type {
+    LiveDayRunOptions,
+    LiveEstimates,
+    LiveOutputs,
+    LiveSimInputs,
+    LiveTransferContinuation,
+    LiveTransferOneOffCash,
 } from './types';
 import { assertPositiveSafeInteger } from './validation';
 
@@ -53,7 +53,7 @@ export const NO_LIVE_TRANSFER_CASH: LiveTransferCash = Object.freeze({
 interface LiveHorizonOptions {
     commission: Dollars;
     horizonDays: number;
-    idleDayProbability?: number;
+    idleDayProbability?: number | undefined;
     payoutRequestSize: number | undefined;
     plan: LivePlan;
     positionSizing: PositionSizingConfig;

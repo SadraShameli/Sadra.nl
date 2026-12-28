@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { BlockableLink } from '~/components/NavigationBlocker';
 import { homeSectionHref, type HomeSectionId } from '~/lib/site/homeSections';

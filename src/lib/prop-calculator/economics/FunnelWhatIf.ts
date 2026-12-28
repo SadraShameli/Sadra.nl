@@ -1,6 +1,6 @@
 import {
-    dollars,
     type Dollars,
+    dollars,
     type Fraction0to1,
 } from '~/lib/prop-calculator/core';
 

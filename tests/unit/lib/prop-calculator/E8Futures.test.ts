@@ -24,7 +24,7 @@ import { newFundedCycleTracker } from '~/lib/prop-calculator/core/FundedPayoutCy
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
 import { ALL_FIRMS, findFirm } from '~/lib/prop-calculator/firms';
 import { E8Futures } from '~/lib/prop-calculator/firms/e8futures/E8Futures';
-import { type Rng } from '~/lib/prop-calculator/rng';
+import type { Rng } from '~/lib/prop-calculator/rng';
 import {
     LossStreak,
     newPhaseStats,

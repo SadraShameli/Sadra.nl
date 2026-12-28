@@ -15,8 +15,8 @@ import { unitTicks } from '~/components/ui/chart/tick-text';
 import { valueScaleOf } from '~/components/ui/chart/value-scale';
 import { useText } from '~/lib/i18n/useText';
 import { WeightUnit } from '~/lib/lifting/format';
-import { type WeekTonnage } from '~/lib/lifting/localDayTrends';
-import { type UnitWeight } from '~/lib/lifting/types';
+import type { WeekTonnage } from '~/lib/lifting/localDayTrends';
+import type { UnitWeight } from '~/lib/lifting/types';
 
 interface WeekBar extends WeekTonnage {
     readonly volume: number;

@@ -2,8 +2,9 @@ import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { POST as postReadingRoute } from '~/app/(app)/api/reading/route';
-import { type ContextType } from '~/server/api/trpc';
-import { IotCacheTag, readPublicLocations } from '~/server/iot/IotPublicReads';
+import type { ContextType } from '~/server/api/trpc';
+import { IotCacheTag } from '~/server/iot/iotCache';
+import { readPublicLocations } from '~/server/iot/IotPublicReads';
 
 const mocks = vi.hoisted(() => ({
     createCaller: vi.fn<(context: ContextType) => unknown>(),

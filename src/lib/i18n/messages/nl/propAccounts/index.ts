@@ -1,5 +1,5 @@
-import { type propAccountsMessages } from '~/lib/i18n/messages/en/propAccounts';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propAccountsMessages } from '~/lib/i18n/messages/en/propAccounts';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 import { dutchAccountStateMessages } from './accountState';
 import { dutchAlertKindMessages, dutchAlertMessages } from './alerts';

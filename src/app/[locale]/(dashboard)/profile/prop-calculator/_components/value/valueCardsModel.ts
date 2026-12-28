@@ -1,3 +1,5 @@
+import '~/lib/plainZodWords';
+
 import { z } from 'zod';
 
 import { planReferenceOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/bankrollModel';
@@ -5,9 +7,9 @@ import {
     rulebookOwnerText,
     type RulebookSource,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/rulebookSource';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import { type ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
-import { type CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import {
     ToolsWorkerPhase,
     type ToolsWorkerState,
@@ -19,8 +21,8 @@ import {
     ToolsRequestKind,
     type ValueChainToolsRequest,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
-import { type MessageKey } from '~/lib/i18n/Translator';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { MessageKey } from '~/lib/i18n/Translator';
 import {
     CENTS_PER_DOLLAR,
     findFirm,
@@ -48,8 +50,8 @@ import {
     type ValueChainStepKind,
     valueGap,
 } from '~/lib/prop-calculator/advisor/value';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
-import { type UncertainValue } from '~/lib/prop-calculator/stats';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
 
 export enum ValueCardsInputKind {
     Loading = 'loading',

@@ -10,7 +10,7 @@ import {
 import { DataTableColumnsMenuPlace } from '~/components/ui/data-table-columns-menu';
 import { useText } from '~/lib/i18n/useText';
 
-import { type AttemptThroughputCardModel } from './overviewModel';
+import type { AttemptThroughputCardModel } from './overviewModel';
 import { OverviewEmptyPanel, OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
@@ -82,7 +82,7 @@ export const AttemptThroughputCard = memo(function AttemptThroughputCard({
             <OverviewTable
                 columns={[
                     {
-                        cell: ({ row }) => row.original.firm,
+                        cell: ({ row }) => <bdi>{row.original.firm}</bdi>,
                         header: t('columns.firm'),
                         id: AttemptsColumn.Firm,
                         meta: { isRowHeader: true },

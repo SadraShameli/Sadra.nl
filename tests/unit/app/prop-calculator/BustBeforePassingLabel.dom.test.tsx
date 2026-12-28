@@ -1,7 +1,6 @@
-import type * as Recharts from 'recharts';
-
 import { act, cloneElement, type ReactElement, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import type * as Recharts from 'recharts';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 vi.mock('recharts', async (importOriginal) => {
@@ -13,6 +12,8 @@ vi.mock('recharts', async (importOriginal) => {
     };
 });
 
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import { kpiDescription } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/kpiDescriptions';
 import ResultsPanel from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ResultsPanel';
@@ -20,7 +21,6 @@ import { buildSimInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculat
 import { formatPercent } from '~/lib/format';
 import { type SimOutputs, simulate } from '~/lib/prop-calculator';
 
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
 import { statStripCaption } from './statStripValue';
 
 vi.mock('~/components/ui/info-popover', async (importOriginal) => ({

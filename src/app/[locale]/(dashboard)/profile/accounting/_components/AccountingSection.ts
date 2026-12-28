@@ -1,4 +1,4 @@
-import { type RouteSubnavItem } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
+import type { RouteSubnavItem } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import {
     type NavigationKey,
     subnavGroup,
@@ -62,13 +62,10 @@ function sectionNavPage(section: AccountingSection, href: string): SubnavPage {
 
 export const ACCOUNTING_NAV: readonly RouteSubnavItem[] = [
     sectionNavPage(AccountingSection.Dashboard, routes.accounting.index),
-    {
-        ...sectionNavPage(
-            AccountingSection.Visualizations,
-            routes.accounting.visualizations,
-        ),
-        prefetch: false,
-    },
+    sectionNavPage(
+        AccountingSection.Visualizations,
+        routes.accounting.visualizations,
+    ),
     sectionNavPage(AccountingSection.Runs, routes.accounting.runs),
     subnavGroup('accounting.data', [
         sectionNavPage(

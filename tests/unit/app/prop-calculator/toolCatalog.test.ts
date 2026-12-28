@@ -1,6 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
-
-import type { ToolPageHeadingProperties } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPageHeading';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 import {
     isCalculatorInputsPath,
@@ -13,10 +12,9 @@ import {
     toolsByGroup,
     ToolUrlCodec,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
+import type { ToolPageHeadingProperties } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPageHeading';
 import { toolBlurbMessages } from '~/lib/i18n/messages/en/propToolPages/tools';
 import { routes } from '~/lib/site/routes';
-
-import { navigationLabel } from '../navigationLabel';
 
 const MAX_HUB_BLURB_LENGTH = 130;
 

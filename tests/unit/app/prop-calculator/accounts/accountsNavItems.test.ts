@@ -1,4 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
+import {
+    accountsPageRoutes,
+    hasAccountsPage,
+} from '~tests/unit/app/prop-calculator/accountsPageFiles';
+import { currentSubnavLabels, subnavPages } from '~tests/unit/app/subnavPages';
 
 import {
     subnavHref,
@@ -8,10 +14,6 @@ import { dashboardLocation } from '~/app/[locale]/(dashboard)/_components/naviga
 import { ACCOUNTS_NAV_ITEMS } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountsNavItems';
 import { compareText } from '~/lib/prop-accounts';
 import { routes } from '~/lib/site/routes';
-
-import { navigationLabel } from '../../navigationLabel';
-import { currentSubnavLabels, subnavPages } from '../../subnavPages';
-import { accountsPageRoutes, hasAccountsPage } from '../accountsPageFiles';
 
 const { accounts } = routes.propCalculator;
 const ACCOUNT_ID = '5b0c3f7e-8a51-4c4e-9f0a-3d0f1c2b4a61';

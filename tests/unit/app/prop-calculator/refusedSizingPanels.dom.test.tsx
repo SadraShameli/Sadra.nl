@@ -1,8 +1,8 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type * as UseToolsWorkerModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
+import { englishOf } from '~tests/stubs/engineText';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
 
 import { AnalysisView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/analysis/AnalysisView';
 import { CashFlowView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/cash-flow/CashFlowView';
@@ -26,6 +26,7 @@ import {
     type PortfolioEntry,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import { buildSimInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useCalculator';
+import type * as UseToolsWorkerModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
 import { formatCurrency } from '~/lib/format';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
 import {
@@ -47,8 +48,6 @@ import {
     simInputsSizingIssue,
 } from '~/lib/prop-calculator/simulator';
 
-import { englishOf } from '../../../stubs/engineText';
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
 import { ComparedFirms, ComparedPlans } from './comparisonHarness';
 import { InlineToolsWorker } from './labWorkerFixtures';
 import { statStripValue } from './statStripValue';
@@ -133,12 +132,12 @@ vi.mock(
     },
 );
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: false }),
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

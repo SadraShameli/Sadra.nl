@@ -50,8 +50,8 @@ import {
     type TakeProfitWhatIfRow,
     walkPassProbability,
 } from '~/lib/prop-calculator/economics';
+import type { BankrollTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
 import { simulateBankrollTimeline } from '~/lib/prop-calculator/portfolioTimeline';
-import { type BankrollTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
 
 import { resolvePlanReference } from './simulationInputs';
 import {

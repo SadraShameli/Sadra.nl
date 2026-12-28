@@ -6,7 +6,7 @@ import {
 } from 'three';
 
 import { PlainFinish } from '~/lib/site/stage/PlainFinish';
-import { type StagePalette } from '~/lib/site/stage/StagePalette';
+import type { StagePalette } from '~/lib/site/stage/StagePalette';
 import { ColorMode } from '~/lib/theme';
 
 export class DriveMaterials {

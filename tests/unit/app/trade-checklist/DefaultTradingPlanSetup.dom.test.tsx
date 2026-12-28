@@ -3,9 +3,11 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DefaultTradingPlanSetup } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/DefaultTradingPlanSetup';
+import { waits } from '~/components/waits';
+import { ActionRefusal, onRefusedLogin } from '~/lib/auth/refusedLogin';
 
 const actions = vi.hoisted(() => ({
-    createDefaultTradingPlan: vi.fn(() => Promise.resolve()),
+    createDefaultTradingPlan: vi.fn((): Promise<unknown> => Promise.resolve()),
 }));
 
 vi.mock('~/lib/trading/actions', () => actions);
@@ -54,6 +56,29 @@ describe('DefaultTradingPlanSetup', () => {
         expect(actions.createDefaultTradingPlan).toHaveBeenCalledOnce();
     });
 
+    it('tells the session check that the login ended, without failing', async () => {
+        const told = vi.fn();
+        const lifetime = new AbortController();
+        onRefusedLogin(told, lifetime.signal);
+        actions.createDefaultTradingPlan.mockResolvedValueOnce(
+            ActionRefusal.LoginEnded,
+        );
+        const { container, root } = mount();
+        await act(async () => {
+            root.render(
+                <DefaultTradingPlanSetup>
+                    <p>Checklist</p>
+                </DefaultTradingPlanSetup>,
+            );
+            await Promise.resolve();
+        });
+        await vi.waitFor(() => {
+            expect(told).toHaveBeenCalledOnce();
+        });
+        expect(container.textContent).toContain('Checklist');
+        lifetime.abort();
+    });
+
     it('keeps the loading screen and only tells that the plan is being set up', () => {
         const { container, root } = mount();
         act(() => {
@@ -64,11 +89,9 @@ describe('DefaultTradingPlanSetup', () => {
             );
         });
         expect(container.textContent).toContain('Checklist');
-        expect(container.querySelector('[role="status"]')?.classList).toContain(
-            'sr-only',
-        );
-        expect(container.querySelector('[role="status"]')?.textContent).toBe(
+        expect(container.querySelector('[role="status"]')).toBeNull();
+        expect(waits.get().map(({ said }) => said)).toEqual([
             'Adding your first trading plan.',
-        );
+        ]);
     });
 });

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     ActivationWindowKind,
@@ -13,8 +14,6 @@ import {
     purchaseOutlookText,
     simulateBankrollTimeline,
 } from '~/lib/prop-calculator/portfolioTimeline';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 const BUDGETS = [650, 680, 900, 1250, 1360, 1700, 2000];
 const LOSS_NOISE = 0.05;

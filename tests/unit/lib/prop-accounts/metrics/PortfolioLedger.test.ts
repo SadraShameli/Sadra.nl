@@ -32,7 +32,7 @@ import {
     TransitionProvenance,
 } from '~/lib/prop-accounts/metrics';
 import { NO_PLAN_OPT_INS } from '~/lib/prop-calculator';
-import { type PropAccountRow } from '~/server/db/schemas/prop';
+import type { PropAccountRow } from '~/server/db/schemas/prop';
 
 import {
     account,

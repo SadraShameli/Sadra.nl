@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT, englishOf } from '~tests/stubs/engineText';
 
 import { englishMessages } from '~/lib/i18n/messages/en';
 import {
@@ -40,8 +42,6 @@ import {
 } from '~/lib/prop-calculator/core';
 import { findFirm } from '~/lib/prop-calculator/firms';
 import { resolveDayPolicy } from '~/lib/prop-calculator/simulator';
-
-import { ENGINE_TEXT, englishOf } from '../../../../../stubs/engineText';
 
 const SIZING_OBJECTIVE_LABEL =
     englishMessages.propEngine.advisor.objective.label;

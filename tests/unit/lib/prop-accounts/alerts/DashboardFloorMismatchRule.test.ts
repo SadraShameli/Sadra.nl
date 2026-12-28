@@ -1,4 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import {
+    evalReconstructed,
+    fundedReconstructed,
+    liveReconstructed,
+    mffProPlan,
+    reconstructedEntry,
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     AlertKind,
@@ -12,13 +19,6 @@ import {
     inputAssumption,
 } from '~/lib/prop-calculator/advisor';
 
-import {
-    evalReconstructed,
-    fundedReconstructed,
-    liveReconstructed,
-    mffProPlan,
-    reconstructedEntry,
-} from '../reconstructionFixtures';
 import { accountFor, alertsOf } from './alertFixtures';
 
 const rule = new DashboardFloorMismatchRule();

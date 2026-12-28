@@ -9,6 +9,17 @@ import {
     type Mock,
     vi,
 } from 'vitest';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
+import {
+    cancelDialog,
+    dialogControl,
+    dialogField,
+    isDialogOpen,
+    submitDialog,
+    typeInto,
+} from '~tests/unit/components/formDialog';
+import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
 
 import StrategyLabPanel from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/StrategyLabPanel';
 import {
@@ -30,17 +41,6 @@ import {
     MAX_LAB_SCENARIOS,
 } from '~/lib/schemas/url';
 
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
-import {
-    cancelDialog,
-    dialogControl,
-    dialogField,
-    isDialogOpen,
-    submitDialog,
-    typeInto,
-} from '../../components/formDialog';
-import { chooseRowAction } from '../../components/rowActionsMenu';
 import { pickOption } from './accounts/pickOption';
 import { fieldValidation } from './labelledControl';
 import { InlineToolsWorker } from './labWorkerFixtures';

@@ -1,11 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { Booking } from '~/lib/accounting/core/types';
-
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { LedgerId } from '~/lib/accounting/core/ids';
 import { AccountingProviderError } from '~/lib/accounting/core/provider-error';
+import type { Booking } from '~/lib/accounting/core/types';
 import { MoneybirdClient } from '~/lib/accounting/providers/moneybird/client';
 import { MoneybirdSession } from '~/lib/accounting/providers/moneybird/provider';
 

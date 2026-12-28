@@ -22,7 +22,7 @@ import {
     EconomicsDisclosure,
     requiredR,
 } from '~/lib/prop-calculator/economics';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import { standardDeviation } from '~/lib/prop-calculator/stats';
 import { cn } from '~/lib/utilities';
 
@@ -36,8 +36,8 @@ import {
 } from './kellySizing';
 import { panelDescription } from './kpiDescriptions';
 import { SAMPLE_SHARE } from './pendingSamples';
-import { type ToolPagesText } from './ToolPagesText';
-import { type ToolsText } from './ToolsText';
+import type { ToolPagesText } from './ToolPagesText';
+import type { ToolsText } from './ToolsText';
 import { ValueOrMissing } from './ValueOrMissing';
 
 enum RatioBench {

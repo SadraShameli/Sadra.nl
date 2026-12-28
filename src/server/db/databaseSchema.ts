@@ -3,6 +3,7 @@ import * as accountingSchema from './schemas/accounting';
 import * as authSchema from './schemas/auth';
 import * as iotSchema from './schemas/iot';
 import * as liftingSchema from './schemas/lifting';
+import * as mailSchema from './schemas/mail';
 import * as mainSchema from './schemas/main';
 import * as notificationSchema from './schemas/notification';
 import * as observabilitySchema from './schemas/observability';
@@ -19,6 +20,7 @@ export const databaseSchema = {
     ...observabilitySchema,
     ...accountingSchema,
     ...liftingSchema,
+    ...mailSchema,
     ...propSchema,
     ...siteSchema,
     ...relationsModule,

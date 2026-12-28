@@ -1,6 +1,6 @@
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 
-import { type ValueScale } from './value-scale';
+import type { ValueScale } from './value-scale';
 
 export type TickText = (value: number) => string;
 

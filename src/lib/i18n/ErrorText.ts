@@ -4,13 +4,12 @@ import {
     IntlError,
     IntlErrorCode,
 } from 'use-intl/core';
-import { z } from 'zod';
 
 import { KeyedTextCodec, writeKeyedText } from './KeyedText';
-import { type Locale } from './Locale';
+import type { Locale } from './Locale';
 import { type LocaleFormat, localeFormat } from './LocaleFormat';
-import { type Messages } from './messages';
-import { type MessageKey, type Translator } from './Translator';
+import type { Messages } from './messages';
+import type { MessageKey, Translator } from './Translator';
 
 const ERROR_TEXT_PREFIX = 'error-text:';
 
@@ -30,23 +29,22 @@ const ERROR_TEXT_FORMATS = {
     },
 } as const;
 
-const errorTextListSchema = z.object({
-    separator: z.string().nullable(),
-    texts: z.array(z.string()).readonly(),
-});
+export interface ErrorTextList {
+    readonly separator: null | string;
+    readonly texts: readonly string[];
+}
 
-const errorTextValueSchema = z.union([
-    z.number(),
-    z.string(),
-    errorTextListSchema,
-]);
-
-const errorTextCodec = new KeyedTextCodec(
+const errorTextCodec = new KeyedTextCodec<ErrorTextList | number | string>(
     ERROR_TEXT_PREFIX,
-    errorTextValueSchema,
+    {
+        safeParse: (value) =>
+            typeof value === 'number' ||
+            typeof value === 'string' ||
+            isErrorTextList(value)
+                ? { data: value, success: true }
+                : { success: false },
+    },
 );
-
-export type ErrorTextList = z.infer<typeof errorTextListSchema>;
 
 export type TranslateErrorText = (text: string) => string;
 
@@ -118,6 +116,18 @@ export function errorTextTranslator(
 
 export function isErrorText(text: string): boolean {
     return errorTextCodec.find(text) !== null;
+}
+
+function isErrorTextList(value: unknown): value is ErrorTextList {
+    return (
+        typeof value === 'object' &&
+        value !== null &&
+        'separator' in value &&
+        (value.separator === null || typeof value.separator === 'string') &&
+        'texts' in value &&
+        Array.isArray(value.texts) &&
+        value.texts.every((text) => typeof text === 'string')
+    );
 }
 
 function isMissingMessage(error: unknown): boolean {

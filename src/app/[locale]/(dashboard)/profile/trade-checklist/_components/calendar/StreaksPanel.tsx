@@ -5,15 +5,26 @@ import { useMemo } from 'react';
 import { streakText } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/tradeText';
 import { StatStrip } from '~/components/StatStrip';
 import { useText } from '~/lib/i18n/useText';
-import { computeStreaks, type LightAssessment } from '~/lib/trading/analytics';
+import {
+    type CalendarAssessment,
+    computeStreaks,
+    consecutiveTradingDays,
+} from '~/lib/trading/analytics';
 
 export function StreaksPanel({
     assessments,
+    today,
 }: {
-    assessments: LightAssessment[];
+    assessments: CalendarAssessment[];
+    today: string;
 }) {
     const { format, t } = useText('tradeChecklist');
     const stats = useMemo(() => computeStreaks(assessments), [assessments]);
+    const tradingDays = useMemo(
+        () =>
+            consecutiveTradingDays(assessments, new Date(`${today}T12:00:00Z`)),
+        [assessments, today],
+    );
 
     return (
         <StatStrip
@@ -37,7 +48,7 @@ export function StreaksPanel({
                 {
                     id: 'trading-days',
                     label: t('calendar.tradingDays'),
-                    value: format.count(stats.consecutiveTradingDays),
+                    value: format.count(tradingDays),
                 },
             ]}
         />

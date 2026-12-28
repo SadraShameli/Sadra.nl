@@ -6,8 +6,10 @@ import dynamic from 'next/dynamic';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
+import { PRINT_READY_AFTER_MS } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/printReady';
 import { ChartSize, ChartSkeleton } from '~/components/ChartSkeleton';
 import { SegmentedSwitch } from '~/components/dashboard';
+import { latePart } from '~/components/latePart';
 import { MissingValue } from '~/components/MissingValue';
 import { NearViewport } from '~/components/NearViewport';
 import {
@@ -27,8 +29,8 @@ import { useText } from '~/lib/i18n/useText';
 import { usdCentsText } from '~/lib/prop-accounts';
 import { useTRPC } from '~/trpc/react';
 
-import { type BalanceRow } from './balanceForm';
-import { type BalancePoint } from './balancePoints';
+import type { BalanceRow } from './balanceForm';
+import type { BalancePoint } from './balancePoints';
 import {
     AddRecordButton,
     DetailSection,
@@ -38,10 +40,10 @@ import {
 } from './DetailParts';
 
 const BalanceChart = dynamic(
-    async () => {
+    latePart(async () => {
         const chart = await import('./BalanceChart');
         return chart.BalanceChart;
-    },
+    }),
     { loading: () => <ChartSkeleton size={ChartSize.Compact} /> },
 );
 
@@ -279,6 +281,7 @@ function PeriodChart({ points }: { readonly points: readonly BalancePoint[] }) {
             )}
             <NearViewport
                 fallback={<ChartSkeleton size={ChartSize.Compact} />}
+                idleAfterMs={PRINT_READY_AFTER_MS}
                 margin={240}
             >
                 <BalanceChart points={shown} />

@@ -1,5 +1,5 @@
-import { type rulesMessages } from '~/lib/i18n/messages/en/propToolPages/rules';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { rulesMessages } from '~/lib/i18n/messages/en/propToolPages/rules';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchRulesMessages: Translated<typeof rulesMessages> = {
     accountSize: 'Accountgrootte',

@@ -1,19 +1,18 @@
 import { act, lazy, Suspense } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type * as DebouncedSimulationModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useDebouncedSimulation';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     RulebookSource,
     rulebookSourceNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/rulebookSource';
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
-import { type CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import { buildSimInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useCalculator';
+import type * as DebouncedSimulationModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useDebouncedSimulation';
+import { waits } from '~/components/waits';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
-
-import { TOOL_PAGES_TEXT } from '../../../../stubs/toolPagesText';
 
 interface Harness {
     data: typeof DEFAULT_RULEBOOK | undefined;
@@ -50,7 +49,7 @@ vi.mock('next/dynamic', () => ({
     },
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({
         data: harness.userId === null ? null : { user: { id: harness.userId } },
         error: harness.sessionError,
@@ -59,7 +58,7 @@ vi.mock('~/lib/auth/client', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {
@@ -217,8 +216,11 @@ describe('the whole sizing page says which rulebook it used exactly once (PT-63e
                     status.closest('.app-prop-calculator__objective-select') ===
                     null,
             )
-            .map((status) => status.textContent)
-            .filter((text) => text !== 'Computing');
+            .map((status) => status.textContent);
+    }
+
+    function timesWaitedFor(words: string | undefined): number {
+        return waits.get().filter(({ said }) => said === words).length;
     }
 
     it('mounts the real optimal risk table and the take-profit card', async () => {
@@ -237,18 +239,20 @@ describe('the whole sizing page says which rulebook it used exactly once (PT-63e
         expect(container.querySelectorAll('[role="alert"]')).toHaveLength(1);
     });
 
-    it('prints one status while the signed-in rulebook loads', async () => {
+    it('tells the one voice of the page once that the signed-in rulebook loads', async () => {
         harness.userId = 'user-1';
         const text = await renderPage();
-        expect(occurrences(text, LOADING_TEXT ?? '')).toBe(1);
-        expect(ownStatuses()).toHaveLength(1);
+        expect(text).not.toContain(LOADING_TEXT);
+        expect(timesWaitedFor(LOADING_TEXT)).toBe(1);
+        expect(ownStatuses()).toEqual([]);
     });
 
-    it('prints one status while the session is pending', async () => {
+    it('tells the one voice of the page once that the session is pending', async () => {
         harness.sessionPending = true;
         const text = await renderPage();
-        expect(occurrences(text, SESSION_PENDING_TEXT ?? '')).toBe(1);
-        expect(ownStatuses()).toHaveLength(1);
+        expect(text).not.toContain(SESSION_PENDING_TEXT);
+        expect(timesWaitedFor(SESSION_PENDING_TEXT)).toBe(1);
+        expect(ownStatuses()).toEqual([]);
     });
 
     it('prints one alert when the session request failed', async () => {

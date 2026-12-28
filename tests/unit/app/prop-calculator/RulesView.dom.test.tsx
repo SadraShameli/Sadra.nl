@@ -1,6 +1,9 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
 import { firmSite } from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/rules/firmSites';
 import { planRulesTable } from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/rules/planRulesTable';
@@ -17,9 +20,6 @@ import {
     PlanRuleSegmentKind,
 } from '~/lib/prop-calculator/describe';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
-import { navigationLabel } from '../navigationLabel';
 import { labelledSelect, optionTexts, selectedText } from './labelledControl';
 
 const navigation = vi.hoisted(() => ({
@@ -58,7 +58,7 @@ function firmNamed(isMatch: (firm: TradingFirm) => boolean): TradingFirm {
 }
 
 function planChooser(container: Element): Element | null {
-    return container.querySelector('button[aria-label="Plans to compare"]');
+    return container.querySelector('button[aria-label^="Plans to compare"]');
 }
 
 function rowOf(container: Element, label: string): Element | undefined {

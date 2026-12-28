@@ -1,4 +1,5 @@
 import { availableParallelism } from 'node:os';
+
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import {

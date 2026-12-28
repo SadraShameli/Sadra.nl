@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { type RequestPurpose } from '~/lib/accounting/core/answerText';
+import type { RequestPurpose } from '~/lib/accounting/core/answerText';
 import { AccountingApiClientBase } from '~/lib/accounting/core/api-client';
 import {
     payloadFromResponse,

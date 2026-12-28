@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Receipt } from 'lucide-react';
 import { useId } from 'react';
@@ -12,7 +11,7 @@ import {
     useFollowToday,
     useTodayIsoDate,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
-import { feeKindLabel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import { feeKindLabel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/recordLabels';
 import { FormDialog } from '~/components/FormDialog';
 import { LabelWithInfo } from '~/components/LabelWithInfo';
 import { MissingValue } from '~/components/MissingValue';
@@ -58,6 +57,7 @@ import {
     usdCentsToText,
 } from '~/lib/prop-accounts';
 import { feeCreateSchema } from '~/lib/schemas/propAccounts';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import {
@@ -257,7 +257,11 @@ export function FeesSection({
                             {
                                 accessorFn: (row) => row.note,
                                 cell: ({ row: { original: row } }) =>
-                                    row.note ?? <MissingValue />,
+                                    row.note === null ? (
+                                        <MissingValue />
+                                    ) : (
+                                        <bdi>{row.note}</bdi>
+                                    ),
                                 header: t('ledgerRecords.note'),
                                 id: FeesSectionColumn.Note,
                                 meta: { isLongText: true },

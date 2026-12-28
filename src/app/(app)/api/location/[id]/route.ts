@@ -4,7 +4,7 @@ import { idPathParameterSchema, parseRouteParameters } from '~/lib/schemas/api';
 import { readPublicLocation } from '~/server/iot/IotPublicReads';
 
 export async function GET(
-    request: NextRequest,
+    _request: NextRequest,
     { params }: RouteContext<'/api/location/[id]'>,
 ) {
     const parsed = parseRouteParameters(idPathParameterSchema, await params);
@@ -14,5 +14,7 @@ export async function GET(
         location_id: parsed.data.id,
     });
 
-    return NextResponse.json(result.data ?? result, { status: result.status });
+    return NextResponse.json(result.data ?? result, {
+        status: result.status ?? 200,
+    });
 }

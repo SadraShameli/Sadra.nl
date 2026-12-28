@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-
-import { trpcDoubleQuery, trpcDoubleReact } from '../../stubs/trpcDouble';
+import { trpcDoubleQuery, trpcDoubleReact } from '~tests/stubs/trpcDouble';
 
 const MISSING_PROVIDER =
     'No QueryClient set, use QueryClientProvider to set one';

@@ -1,4 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     AdviceSource,
@@ -24,8 +25,6 @@ import {
     RungSizing,
 } from '~/lib/prop-calculator/core';
 import { findFirm } from '~/lib/prop-calculator/firms';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 const LADDER_SOURCES: readonly LadderSearchRequestSource[] = [
     AdviceSource.LadderSearchFresh,

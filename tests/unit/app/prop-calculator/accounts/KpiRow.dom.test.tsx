@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { infoText } from '~tests/unit/app/prop-calculator/infoPopover';
 
 import { PENDING_FIGURE } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/figureValues';
 import { KpiRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/KpiRow';
@@ -10,8 +11,6 @@ import {
     OverviewKpiKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 import { NOT_APPLICABLE } from '~/lib/format';
-
-import { infoText } from '../infoPopover';
 
 const ENGINE_FAILURE =
     'Some figures could not be calculated: Web workers are not available in this browser.';

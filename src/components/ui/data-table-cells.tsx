@@ -52,7 +52,7 @@ export function CardToggle({
             aria-expanded={isOpen}
             aria-label={t(isOpen ? 'hideDetails' : 'showDetails')}
             className={cn(
-                'absolute top-2 z-1 -mr-2 hidden size-8 items-center justify-center text-muted-foreground transition-colors before:absolute before:-inset-1 hover:text-ink table-cards:flex print:hidden!',
+                'absolute top-2 z-1 -mr-2 hidden size-8 items-center justify-center text-muted-foreground transition-colors before:absolute before:-inset-1 hover:text-ink print:hidden! table-cards:flex',
                 isBesideActions
                     ? 'right-[calc(var(--table-gutter)+2.5rem)] in-[tr:not(:has([data-row-actions]_:is(button,span)))]:right-(--table-gutter)'
                     : 'right-(--table-gutter)',
@@ -159,12 +159,15 @@ export function DataTableHead<TData extends RowData>({
                 isLead && DATA_TABLE_FIXED_CLASS.lead,
                 isRowActions === true && DATA_TABLE_FIXED_CLASS.actions,
             )}
+            data-fixed-at={
+                isLead ? 'start' : isRowActions === true ? 'end' : undefined
+            }
             scope="col"
         >
             {header.isPlaceholder ? null : isSortable ? (
                 <button
                     className={cn(
-                        '-mx-2 inline-flex min-h-7 items-center gap-1.5 rounded-md px-2 py-0.5 transition-colors hover:bg-surface-high hover:text-ink focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
+                        '-mx-2 inline-flex min-h-7 items-center gap-1.5 rounded-md px-2 py-0.5 transition-colors hover:bg-surface-high hover:text-ink focus-visible:-outline-offset-2!',
                         headingClass,
                         sorted !== false && 'text-ink',
                         align === DataTableAlign.End

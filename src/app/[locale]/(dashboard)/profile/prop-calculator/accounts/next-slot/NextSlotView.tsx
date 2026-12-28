@@ -5,7 +5,7 @@ import { type ReactNode, useMemo, useState } from 'react';
 import { z } from 'zod';
 
 import { ObjectiveNotes } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ObjectiveChip';
-import { type ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
 import { useTodayIsoDate } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
 import { ACCOUNT_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import { DisclosureTrigger } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/DisclosureTrigger';
@@ -17,7 +17,7 @@ import {
 import {
     EVENT_LIST_INPUT,
     LEDGER_LIST_INPUT,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import { useOverviewWorker } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/useOverviewWorker';
 import { PendingSentence } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/PendingSentence';
 import {
@@ -290,6 +290,7 @@ function CapacityRow({ model }: { readonly model: NextSlotModel | null }) {
         return (
             <StatusRow
                 detail={<SkeletonText className="w-64" />}
+                isPending
                 title={<SkeletonText className="w-48" />}
                 tone={StatusTone.Neutral}
             />
@@ -364,6 +365,7 @@ function hasRanking({ listed, ranked }: NextSlotModel): boolean {
 function listedColumnsOf(
     { format, t }: NextSlotText,
     toolsT: ToolsText['t'],
+    isProvisional: boolean,
 ): DataTableColumn<NextSlotListedRow>[] {
     const figure = (
         id:
@@ -380,6 +382,7 @@ function listedColumnsOf(
                 text={figureOf(row).text}
             />
         ),
+        enableSorting: !isProvisional,
         header: t(`columns.${id}`),
         id,
         meta: { cardPriority, kind: DataTableColumnKind.Number },
@@ -465,7 +468,11 @@ function ListedSection({
             title={t(isRankingShown ? 'listed.others' : 'listed.all')}
         >
             <DataTable
-                columns={listedColumnsOf(text, toolsT)}
+                columns={listedColumnsOf(
+                    text,
+                    toolsT,
+                    model?.isProvisional !== false,
+                )}
                 data={[...(model?.listed ?? [])]}
                 initialSorting={[{ desc: true, id: ListedColumn.MonthlyNet }]}
                 isLoading={model === null}
@@ -695,7 +702,7 @@ function RankedTable({
     const { t: toolsT } = useText('propTools');
     const engineText = useText('propEngine');
     const { ranked } = model;
-    const isLoading = model.isProvisional && ranked.length === 0;
+    const isLoading = model.isProvisional;
     const choiceNotes = [
         model.objectiveChoiceNote,
         model.objectiveFallbackNote,

@@ -101,7 +101,7 @@ export function StepperDescription({
     return (
         <span
             className={cn(
-                'tabular-nums text-[10px] tracking-wide text-muted-foreground',
+                'text-[10px] tracking-wide text-muted-foreground tabular-nums',
                 className,
             )}
             data-slot="stepper-description"

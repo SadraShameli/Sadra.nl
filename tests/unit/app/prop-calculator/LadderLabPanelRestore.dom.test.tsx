@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import LadderLabPanel from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/LadderLabPanel';
 import { ladderSearchInputsFor } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ladderLabRestore';
@@ -27,7 +28,6 @@ import {
 } from '~/lib/prop-calculator';
 import { findFirm } from '~/lib/prop-calculator/firms';
 
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
 import {
     labelledControl,
     labelledSelect,

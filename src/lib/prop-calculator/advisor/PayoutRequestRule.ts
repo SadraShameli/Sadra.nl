@@ -4,8 +4,8 @@ import {
     type AccountState,
     accountStateSchema,
     CENTS_PER_DOLLAR,
-    dollars,
     type Dollars,
+    dollars,
     DrawdownKind,
     FundedCycleTracker,
     isAtOrBelowWithinCentTolerance,
@@ -19,9 +19,13 @@ import {
     Plan,
 } from '~/lib/prop-calculator/core';
 
-import { type AccountPendingPayoutCounts } from './AccountSnapshotInput';
+import type { AccountPendingPayoutCounts } from './AccountSnapshotInput';
 import { documentedPayoutRequest } from './DocumentedPayoutRequest';
 import { RulebookRule } from './DocumentedRule';
+import {
+    fundedRetainedCushionResolution,
+    type RetainedCushionResolution,
+} from './FundedRetainedCushion';
 import {
     payoutAfterSnapshotReason,
     type PayoutBlockReason,
@@ -46,10 +50,7 @@ import {
     PayoutRequestNotice,
     RetainedCushionBasis,
 } from './PayoutRequestDecision';
-import {
-    HARD_RULE_2_MIN_RETAINED_CUSHION_DOLLARS,
-    type RulebookParameters,
-} from './Rulebook';
+import type { RulebookParameters } from './Rulebook';
 import { RuleSource } from './RuleSource';
 import { SizingStage } from './SizingStage';
 
@@ -90,11 +91,6 @@ interface FundedPayoutRuleInputs extends AccountPendingPayoutCounts {
     readonly plan: Plan;
     readonly state: AccountState;
     readonly tracker: FundedCycleTracker;
-}
-
-interface RetainedCushionResolution {
-    readonly amount: Dollars;
-    readonly basis: RetainedCushionBasis;
 }
 
 const paidPayoutsSinceLastLiveAccountSchema = z
@@ -395,25 +391,6 @@ export function fundedPayoutRuleContextOf(
         state: grossStateOf(inputs.state, inputs.pendingPayouts),
         tracker: inputs.tracker,
     };
-}
-
-export function fundedRetainedCushionResolution(
-    rulebook: RulebookParameters,
-    personal = 0,
-): RetainedCushionResolution {
-    const rulebookCushion =
-        rulebook.payout.retainedCushionCents / CENTS_PER_DOLLAR;
-    const hardFloor = rulebook.payout.allowBelowHardRule2
-        ? 0
-        : HARD_RULE_2_MIN_RETAINED_CUSHION_DOLLARS;
-    const amount = Math.max(hardFloor, rulebookCushion, personal);
-    const basis =
-        personal === amount && personal > 0
-            ? RetainedCushionBasis.PersonalOverride
-            : rulebookCushion === amount
-              ? RetainedCushionBasis.RulebookSize
-              : RetainedCushionBasis.HardRule2Default;
-    return { amount: dollars(amount), basis };
 }
 
 export function grossStateOf(

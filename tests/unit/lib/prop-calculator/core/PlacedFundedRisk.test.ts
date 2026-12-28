@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     ApexVariant,
@@ -19,8 +20,6 @@ import {
     wholeContractCount,
 } from '~/lib/prop-calculator';
 import { findFirm } from '~/lib/prop-calculator/firms';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 function apexEod50k(): Plan {
     const found = findFirm(FirmId.Apex)?.findPlan({

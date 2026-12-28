@@ -1,4 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
+import {
+    evalReconstructed,
+    fundedReconstructed,
+    mffProPlan,
+    reconstructedEntry,
+    unavailableEntry,
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import { usdCentsFromDollars } from '~/lib/prop-accounts/core';
 import {
@@ -21,14 +28,6 @@ import {
     ReconstructedLiveKind,
 } from '~/lib/prop-calculator/advisor';
 import { buildMffuRapidLivePlan } from '~/lib/prop-calculator/firms/mffu/MffuRapidLive';
-
-import {
-    evalReconstructed,
-    fundedReconstructed,
-    mffProPlan,
-    reconstructedEntry,
-    unavailableEntry,
-} from '../reconstructionFixtures';
 
 function tradeifyLightningPlan() {
     const plan = findFirm(FirmId.Tradeify)?.findPlan({

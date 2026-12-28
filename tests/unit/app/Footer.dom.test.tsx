@@ -3,12 +3,18 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import Footer from '~/app/[locale]/(app)/_components/Footer';
+import {
+    LEGAL_NAV_ENTRIES,
+    NavMenuId,
+    navMenuOf,
+} from '~/app/[locale]/(app)/_components/navigation/siteNavigation';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { siteContent } from '~/lib/site/content';
 import { HOME_SECTIONS } from '~/lib/site/homeSections';
 import { routes } from '~/lib/site/routes';
 
+import { navigationLabel } from './navigationLabel';
 import { resolveServerTree } from './resolveServerTree';
 
 const navigation = vi.hoisted(() => ({ pathname: '/' }));
@@ -128,6 +134,25 @@ describe('Footer', () => {
             expect(style).toContain('text-transparent');
             expect(style).not.toContain('hover:');
         }
+    });
+
+    it('shows the legal pages of the About menu as its fine print', async () => {
+        await render();
+
+        expect(navMenuOf(NavMenuId.About).entries).toEqual(
+            expect.arrayContaining([...LEGAL_NAV_ENTRIES]),
+        );
+        expect(
+            linksIn(t('finePrint')).map((link) => [
+                link.textContent,
+                link.getAttribute('href'),
+            ]),
+        ).toEqual(
+            LEGAL_NAV_ENTRIES.map(({ href, labelKey }) => [
+                navigationLabel(labelKey),
+                href,
+            ]),
+        );
     });
 
     it('centres the way to reach me above one row of links', async () => {

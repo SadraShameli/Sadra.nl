@@ -5,7 +5,7 @@ import {
     type PayoutMinimumSource,
 } from '~/lib/prop-calculator/core';
 
-import { type PayoutParameters } from './Rulebook';
+import type { PayoutParameters } from './Rulebook';
 
 export interface DocumentedPayoutRequest {
     readonly effective: Dollars;

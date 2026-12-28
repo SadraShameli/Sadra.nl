@@ -100,7 +100,7 @@ export const reviewPageMessages = {
         alreadyLogged: 'You already added a violation for this decision.',
         cost: '(cost {amount})',
         log: 'Add violation',
-        logFor: 'Add a violation for {account}',
+        logFor: 'Add violation for {account}',
         none: 'No violations from {from} to {to}.',
         period: 'Violations from {from} to {to}:',
     },

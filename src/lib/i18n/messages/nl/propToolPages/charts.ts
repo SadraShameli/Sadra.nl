@@ -1,5 +1,5 @@
-import { type chartMessages } from '~/lib/i18n/messages/en/propToolPages/charts';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { chartMessages } from '~/lib/i18n/messages/en/propToolPages/charts';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchChartMessages: Translated<typeof chartMessages> = {
     axis: {

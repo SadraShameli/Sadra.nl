@@ -10,8 +10,8 @@ import {
     type LiveTransferRate,
     liveTransferRate,
 } from '~/lib/prop-accounts/firms';
-import { type PortfolioLedger } from '~/lib/prop-accounts/metrics';
-import { type SampleThresholds } from '~/lib/prop-calculator/advisor';
+import type { PortfolioLedger } from '~/lib/prop-accounts/metrics';
+import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
 
 export interface FirmsModel {
     readonly roster: FirmRoster;

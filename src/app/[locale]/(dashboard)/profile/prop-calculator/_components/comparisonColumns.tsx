@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { Badge } from '~/components/ui/badge';
 import { Button } from '~/components/ui/button';
@@ -26,7 +26,7 @@ import {
     roiColumn,
     SimOutputColumn,
 } from './simOutputColumns';
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 import { ValueOrMissing } from './ValueOrMissing';
 
 export interface ComparisonRow {

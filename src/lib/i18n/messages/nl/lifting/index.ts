@@ -1,5 +1,5 @@
-import { type liftingMessages } from '~/lib/i18n/messages/en/lifting';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { liftingMessages } from '~/lib/i18n/messages/en/lifting';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 import { dutchLiftingAnalyticsMessages } from './analytics';
 import { dutchLiftingBodyMessages } from './body';

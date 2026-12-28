@@ -1,3 +1,6 @@
+import { availableParallelism, totalmem } from 'node:os';
+import { fileURLToPath } from 'node:url';
+
 import { withSentryConfig } from '@sentry/nextjs/config';
 import createNextIntlPlugin from 'next-intl/plugin';
 
@@ -6,10 +9,14 @@ import './src/environment.js';
 
 const isAotBuild = process.env.SITE_AOT === '1';
 const isProduction = process.env.NODE_ENV === 'production';
+const BYTES_PER_WORKER = 4 * 1024 ** 3;
+
+const SPOTIFY_PLAYER_SCRIPTS =
+    "'unsafe-eval' https://open.spotify.com https://embed-cdn.spotifycdn.com";
 
 const ContentSecurityPolicy = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://open.spotify.com https://embed-cdn.spotifycdn.com",
+    `script-src 'self' 'unsafe-inline' ${SPOTIFY_PLAYER_SCRIPTS}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://avatars.githubusercontent.com https://lh3.googleusercontent.com",
     "font-src 'self' data:",
@@ -48,36 +55,74 @@ const securityHeaders = [
 */
 const config = {
     ...(isAotBuild && {
-        images: { maximumDiskCacheSize: 0 },
+        cacheHandler: fileURLToPath(
+            new URL('src/server/ImageCache.ts', import.meta.url),
+        ),
         output: 'standalone',
     }),
-    allowedDevOrigins: isProduction ? undefined : developmentHosts(),
+    ...(!isProduction && {
+        allowedDevOrigins: developmentHosts(),
+        logging: { browserToTerminal: true },
+    }),
     cacheComponents: true,
     experimental: {
+        cpus: Math.max(
+            1,
+            Math.min(
+                availableParallelism(),
+                Math.floor(totalmem() / BYTES_PER_WORKER),
+            ),
+        ),
+        devMemoryThresholdRestart: false,
         exposeTestingApiInProductionBuild:
             process.env.EXPOSE_TESTING_API === '1',
         ...(isAotBuild && { isrFlushToDisk: false }),
         optimizePackageImports: ['framer-motion'],
+        staleTimes: { static: 30 },
+        turbopackCjsScopeHoisting: true,
+        turbopackCjsTreeShaking: true,
+        turbopackCrossModuleConstants: true,
         turbopackPluginRuntimeStrategy: 'childProcesses',
+        turbopackRustReactCompiler: true,
     },
     async headers() {
-        return [{ headers: securityHeaders, source: '/:path*' }];
+        return [
+            { headers: securityHeaders, source: '/:path*' },
+            {
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'public, max-age=86400, stale-while-revalidate=2592000',
+                    },
+                ],
+                source: '/:file([^/]+\\.(?:ico|mp4|png|webp))',
+            },
+        ];
     },
-    logging: isProduction ? undefined : { browserToTerminal: true },
+    images: {
+        customCacheHandler: isAotBuild,
+        formats: ['image/avif', 'image/webp'],
+    },
     partialPrefetching: true,
     poweredByHeader: false,
     reactCompiler: true,
-    serverExternalPackages: ['zod'],
     typedRoutes: true,
 };
 
+const reportsTo = process.env.NEXT_PUBLIC_SENTRY_DSN ?? '';
+
 const withNextIntl = createNextIntlPlugin('./src/lib/i18n/request.ts');
 
-const sentryConfig = withSentryConfig(withNextIntl(config), {
-    authToken: process.env.SENTRY_AUTH_TOKEN,
-    org: process.env.SENTRY_ORG,
-    project: process.env.SENTRY_PROJECT,
-    silent: false,
+const nextConfig = withNextIntl({
+    ...config,
+    env: { NEXT_PUBLIC_SENTRY_DSN: reportsTo },
 });
 
-export default sentryConfig;
+export default reportsTo === ''
+    ? nextConfig
+    : withSentryConfig(nextConfig, {
+          buildTimeInstrumentation: false,
+          release: { inject: false, setCommits: false },
+          sourcemaps: { delete: true },
+          telemetry: false,
+      });

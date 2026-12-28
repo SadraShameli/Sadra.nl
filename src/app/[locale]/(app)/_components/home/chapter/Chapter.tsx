@@ -1,7 +1,7 @@
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { HEADER_SCROLL_MARGIN } from '~/app/[locale]/(app)/_components/headerHeight';
-import { type HomeSectionId } from '~/lib/site/homeSections';
+import type { HomeSectionId } from '~/lib/site/homeSections';
 import { cn } from '~/lib/utilities';
 
 export function Chapter({

@@ -10,6 +10,8 @@ import {
     type Mock,
     vi,
 } from 'vitest';
+import { chooseStage } from '~tests/stubs/planChoice';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import {
     AccountCreator,
@@ -30,9 +32,6 @@ import {
     serializePlanId,
     type TradingFirm,
 } from '~/lib/prop-calculator';
-
-import { chooseStage } from '../../../../stubs/planChoice';
-import { typeInto } from '../../../components/formDialog';
 
 interface FakeQuery {
     data: unknown;
@@ -67,7 +66,7 @@ const harness = vi.hoisted(() => {
             {},
             {
                 get(_target, key) {
-                    if (typeof key !== 'string') return;
+                    if (typeof key !== 'string') return undefined;
                     const name = path.join('.');
                     if (key === 'query') {
                         return () => queries.get(name) ?? pending;
@@ -109,7 +108,7 @@ vi.mock('next/navigation', () => ({
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: harness.api,
     });

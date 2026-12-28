@@ -1,9 +1,8 @@
-import { type ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 import { vi } from 'vitest';
 
-import type TradingInputs from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/TradingInputs';
-
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
+import type TradingInputs from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/TradingInputs';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 
 export type TradingInputsProperties = ComponentProps<typeof TradingInputs>;

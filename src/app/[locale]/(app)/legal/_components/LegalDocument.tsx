@@ -1,11 +1,11 @@
 import { useTranslations } from 'next-intl';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { ObjectCard, ObjectCardSize } from '~/components/ObjectCard';
 import { PageTransition } from '~/components/PageTransition';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import { Link } from '~/lib/i18n/navigation';
-import { type EmphasisHeading } from '~/lib/site/content';
+import type { EmphasisHeading } from '~/lib/site/content';
 
 export function LegalDocument({
     children,

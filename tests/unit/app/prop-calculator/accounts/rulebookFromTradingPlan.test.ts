@@ -1,5 +1,9 @@
 import { readFileSync } from 'node:fs';
+
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { RULEBOOK_TEXT } from '~tests/stubs/accountPagesText';
+import { ENGINE_TEXT, englishErrorText } from '~tests/stubs/engineText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import {
     FieldKind,
@@ -35,10 +39,6 @@ import {
     RuleSource,
 } from '~/lib/prop-calculator/advisor';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
-
-import { RULEBOOK_TEXT } from '../../../../stubs/accountPagesText';
-import { ENGINE_TEXT, englishErrorText } from '../../../../stubs/engineText';
-import { EM_DASH } from '../../../proseDashes';
 
 function changeOf(
     changes: readonly TradingPlanImportChange[],

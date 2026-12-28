@@ -25,7 +25,8 @@ import {
     type UncertainValue,
 } from '~/lib/prop-calculator/stats';
 
-import { startStateOf } from './ValueAtState';
+import { RetireComparisonVerdict } from './RetireComparisonVerdict';
+import { startStateOf } from './StartState';
 import {
     notModeled,
     type ValueNotModeledResult,
@@ -43,11 +44,6 @@ export enum RetireComparisonReason {
     SwitchBehind = 'switch-behind',
     Unknown = 'unknown',
     WithinNoise = 'within-noise',
-}
-
-export enum RetireComparisonVerdict {
-    Keep = 'keep',
-    SwitchBeatsKeep = 'switch-beats-keep',
 }
 
 export type RetireComparisonOutcome =

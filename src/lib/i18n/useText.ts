@@ -5,7 +5,7 @@ import { useMemo } from 'react';
 
 import { errorTextTranslator, type TranslateErrorText } from './ErrorText';
 import { type LocaleFormat, localeFormat } from './LocaleFormat';
-import { type FullTextContext, type MessageNamespace } from './Translator';
+import type { FullTextContext, MessageNamespace } from './Translator';
 
 export function useErrorText(): TranslateErrorText {
     const locale = useLocale();

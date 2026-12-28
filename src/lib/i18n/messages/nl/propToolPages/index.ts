@@ -1,5 +1,5 @@
-import { type propToolPagesMessages } from '~/lib/i18n/messages/en/propToolPages';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propToolPagesMessages } from '~/lib/i18n/messages/en/propToolPages';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 import { dutchBankrollMessages, dutchNumberRuleMessages } from './bankroll';
 import { dutchChartMessages } from './charts';

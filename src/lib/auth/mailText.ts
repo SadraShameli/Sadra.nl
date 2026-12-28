@@ -5,7 +5,7 @@ import { DEFAULT_LOCALE, isLocale, type Locale } from '~/lib/i18n/Locale';
 import { LOCALE_HEADER } from '~/lib/i18n/localeHeader';
 import { localeFromHeaders } from '~/lib/i18n/requestLocale';
 import { textIn } from '~/lib/i18n/textIn';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 
 const CALLBACK_PARAMETER = 'callbackURL';
 const LOCALE_COOKIE = 'NEXT_LOCALE';

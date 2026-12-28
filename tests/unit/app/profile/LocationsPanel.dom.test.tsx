@@ -1,8 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { typeInto } from '../../components/formDialog';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 const LOCATION_COUNT = 12;
 const BUSY_LOCATION = 3;
@@ -23,7 +22,7 @@ const harness = vi.hoisted(() => ({
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { idle } = harness;
     return trpcDoubleReact({
         procedures: {

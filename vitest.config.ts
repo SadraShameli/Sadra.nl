@@ -8,9 +8,11 @@ const config = defineConfig({
                 import.meta.url,
             ).pathname,
             '~/': new URL('src/', import.meta.url).pathname,
+            '~tests/': new URL('tests/', import.meta.url).pathname,
         },
     },
     test: {
+        allowOnly: false,
         coverage: {
             include: [
                 'src/lib/**/*.ts',
@@ -27,8 +29,9 @@ const config = defineConfig({
                 extends: true,
                 test: {
                     environment: 'node',
+                    exclude: ['**/*.dom.test.tsx'],
                     include: [
-                        'tests/unit/**/*.test.ts',
+                        'tests/unit/**/*.test.{ts,tsx}',
                         'private/resume-seed/*.test.ts',
                     ],
                     isolate: true,
@@ -49,9 +52,21 @@ const config = defineConfig({
                     ],
                 },
             },
+            {
+                extends: true,
+                test: {
+                    environment: 'node',
+                    include: ['tests/integration/**/*.test.ts'],
+                    isolate: true,
+                    name: 'integration',
+                    setupFiles: ['tests/stubs/intlSetup.ts'],
+                },
+            },
         ],
         reporters: ['minimal'],
         server: { deps: { inline: ['next-intl'] } },
+        slowTestThreshold: 300,
+        testTimeout: 10_000,
     },
 });
 

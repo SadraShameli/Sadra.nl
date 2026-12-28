@@ -1,6 +1,6 @@
 'use client';
 
-import { type ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 import { BarChart } from 'recharts';
 
 import { type ChartConfig, ChartContainer } from '~/components/ui/chart';
@@ -21,10 +21,7 @@ import { percentTicks, rTicks } from '~/components/ui/chart/tick-text';
 import { PERCENT_SCALE, valueScaleOf } from '~/components/ui/chart/value-scale';
 import { useText } from '~/lib/i18n/useText';
 
-export enum OutcomeMeasure {
-    AverageR = 'average-r',
-    WinRate = 'win-rate',
-}
+import { OutcomeMeasure } from './OutcomeMeasure';
 
 interface OutcomeBar {
     readonly count: number;

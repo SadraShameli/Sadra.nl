@@ -1,5 +1,5 @@
-import { type DatedCharge } from '~/lib/prop-calculator/core/DatedCharge';
-import { type CouponDiscounts } from '~/lib/prop-calculator/core/FeeSchedule';
+import type { DatedCharge } from '~/lib/prop-calculator/core/DatedCharge';
+import type { CouponDiscounts } from '~/lib/prop-calculator/core/FeeSchedule';
 import {
     type FundedCycleTracker,
     type FundedPayoutResult,
@@ -11,7 +11,7 @@ import {
     canTakeFundedReset,
     fundedResetFee,
 } from '~/lib/prop-calculator/core/FundedReset';
-import { type PayoutRequestPolicy } from '~/lib/prop-calculator/core/PayoutRequestPolicy';
+import type { PayoutRequestPolicy } from '~/lib/prop-calculator/core/PayoutRequestPolicy';
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
 
 import { runDay } from './day';
@@ -20,12 +20,12 @@ import {
     runLiveTransferContinuation,
 } from './livePhase';
 import { newPhaseStats } from './PhaseStats';
-import {
-    type FundedDayStepOptions,
-    type FundedFromStateOptions,
-    type FundedHorizonOptions,
-    type FundedHorizonResult,
-    type LiveTransferOptions,
+import type {
+    FundedDayStepOptions,
+    FundedFromStateOptions,
+    FundedHorizonOptions,
+    FundedHorizonResult,
+    LiveTransferOptions,
 } from './types';
 
 export enum FundedDayOutcomeKind {
@@ -46,7 +46,7 @@ export interface FundedDayAdvanceOptions extends FundedDayStepOptions {
     discounts: CouponDiscounts | undefined;
     equityCurve: null | number[];
     minRetainedCushion: number;
-    payoutRequestPolicy?: PayoutRequestPolicy;
+    payoutRequestPolicy?: PayoutRequestPolicy | undefined;
     payoutRequestSize: number | undefined;
     resetsUsed: number;
 }
@@ -78,13 +78,13 @@ export interface FundedDaysOptions extends Omit<
     dayOffsetBase: number;
     discounts: CouponDiscounts | undefined;
     equityCurve: null | number[];
-    initialTracker?: FundedCycleTracker;
-    liveTransfer?: LiveTransferOptions;
+    initialTracker?: FundedCycleTracker | undefined;
+    liveTransfer?: LiveTransferOptions | undefined;
     maxDays: number;
     minRetainedCushion: number;
-    payoutRequestPolicy?: PayoutRequestPolicy;
+    payoutRequestPolicy?: PayoutRequestPolicy | undefined;
     payoutRequestSize: number | undefined;
-    priorFundedResetsUsed?: number;
+    priorFundedResetsUsed?: number | undefined;
     sink: PayoutSink;
 }
 

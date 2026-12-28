@@ -24,7 +24,7 @@ export function useSpotifyRecord(
 ): void {
     useEffect(() => {
         const host = card.current;
-        if (host === null) return;
+        if (host === null) return undefined;
         const lifetime = new AbortController();
         const patience = new AbortController();
         const signal = AbortSignal.any([lifetime.signal, patience.signal]);

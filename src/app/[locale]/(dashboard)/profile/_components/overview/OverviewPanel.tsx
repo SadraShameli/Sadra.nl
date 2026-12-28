@@ -1,8 +1,8 @@
 import { ChevronRight } from 'lucide-react';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { ToolPanel } from '~/components/ToolPanel';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import { Link } from '~/lib/i18n/navigation';
 
 export function OverviewPanel({
@@ -28,7 +28,7 @@ export function OverviewPanel({
                     title
                 ) : (
                     <Link
-                        className="group/title relative inline-flex items-center gap-1 rounded-sm focus-camel max-md:before:absolute max-md:before:-inset-x-1 max-md:before:-inset-y-2"
+                        className="group/title relative inline-flex items-center gap-1 rounded-sm max-md:before:absolute max-md:before:-inset-x-1 max-md:before:-inset-y-2"
                         href={href}
                     >
                         {title}

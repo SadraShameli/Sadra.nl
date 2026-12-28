@@ -1,4 +1,4 @@
-import { ui } from '~/cli/ui';
+import { ui } from '~/cli/base/ui';
 
 interface NamedCredential {
     readonly id: string;

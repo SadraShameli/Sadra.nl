@@ -1,7 +1,6 @@
-import type { RawTransaction } from '~/lib/accounting/core/types';
-
 import { IsoDate } from '~/lib/accounting/core/date';
 import { toCents } from '~/lib/accounting/core/money';
+import type { RawTransaction } from '~/lib/accounting/core/types';
 
 export const DUPLICATE_WINDOW_DAYS = 3;
 
@@ -58,7 +57,7 @@ export class CrossSourceDeduplicator {
 
 export function isIncomingPayout(tx: {
     direction: string;
-    isRefund?: boolean;
+    isRefund?: boolean | undefined;
 }): boolean {
     return tx.direction === 'IN' && tx.isRefund !== true;
 }

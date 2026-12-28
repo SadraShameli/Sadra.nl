@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import * as ts from 'typescript/ast';
 
 import { parseSource } from './parseSource';
@@ -11,12 +12,14 @@ export interface ModuleGraph {
 
 interface ImportSpecifier {
     readonly clause: string;
+    readonly isLate: boolean;
     readonly isTypeOnly: boolean;
     readonly specifier: string;
 }
 
 const LOCAL_CANDIDATES = ['.ts', '.tsx', '/index.ts', '/index.tsx'];
 
+const FILE_WITH_ENDING = /\.tsx?$/u;
 const SOURCE_ALIAS = '~/';
 
 export function aliasPathOf(
@@ -41,6 +44,7 @@ export function importSpecifiersOf(
                 clause: ts.isImportDeclaration(parent)
                     ? (parent.importClause?.getText(parsed) ?? '')
                     : '',
+                isLate: ts.isCallExpression(parent),
                 isTypeOnly: isTypeOnlyReference(parent),
                 specifier: reference.text,
             };
@@ -74,20 +78,17 @@ export function resolveLocalSpecifier(
     specifier: string,
     sourceRoot: string,
 ): null | string {
-    const aliased = aliasPathOf(specifier, sourceRoot);
-    if (aliased !== null) {
-        return (
-            LOCAL_CANDIDATES.map((suffix) =>
-                path.normalize(`${aliased}${suffix}`),
-            ).find((option) => existsSync(option)) ?? null
-        );
-    }
-    if (!specifier.startsWith('.')) return null;
-    const base = path.resolve(path.dirname(fromFile), specifier);
+    const base =
+        aliasPathOf(specifier, sourceRoot) ??
+        (specifier.startsWith('.')
+            ? path.resolve(path.dirname(fromFile), specifier)
+            : null);
+    if (base === null) return null;
+    const endings = FILE_WITH_ENDING.test(specifier) ? [''] : LOCAL_CANDIDATES;
     return (
-        LOCAL_CANDIDATES.map((suffix) =>
-            path.normalize(`${base}${suffix}`),
-        ).find((option) => existsSync(option)) ?? null
+        endings
+            .map((ending) => path.normalize(`${base}${ending}`))
+            .find((option) => existsSync(option)) ?? null
     );
 }
 

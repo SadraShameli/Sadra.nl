@@ -1,5 +1,5 @@
-import { type accountFormMessages } from '~/lib/i18n/messages/en/errors/propAccounts/form';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { accountFormMessages } from '~/lib/i18n/messages/en/errors/propAccounts/form';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchAccountFormMessages: Translated<typeof accountFormMessages> =
     {

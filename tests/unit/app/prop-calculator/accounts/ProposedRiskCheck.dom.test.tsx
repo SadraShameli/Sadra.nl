@@ -1,5 +1,4 @@
 import type * as ReactModule from 'react';
-
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -9,10 +8,10 @@ import {
     ValueSectionKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/adviceValueModel';
 import { PayoutStake } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/PayoutCard';
-import {
-    type RecordedRiskCheck,
-    type RiskCheckInputs,
-    type RiskCheckView,
+import type {
+    RecordedRiskCheck,
+    RiskCheckInputs,
+    RiskCheckView,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/riskCheckModel';
 import { RuleViolationKind } from '~/lib/prop-accounts';
 import { NextTradeRiskVerdict } from '~/lib/prop-calculator/advisor';
@@ -41,33 +40,31 @@ vi.mock('sonner', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { useState } = await vi.importActual<typeof ReactModule>('react');
+
+    const useMutationDouble = (options: { onSuccess?: () => void } = {}) => {
+        const [variables, setVariables] = useState<null | {
+            decisionId: null | string;
+        }>(null);
+        return {
+            isPending: false,
+            isSuccess: variables !== null,
+            mutate: (input: { decisionId: null | string }) => {
+                harness.mutate(input);
+                setVariables(input);
+                options.onSuccess?.();
+            },
+            variables: variables ?? undefined,
+        };
+    };
 
     return trpcDoubleReact({
         procedures: {
             propAccounts: {
                 violation: {
                     create: {
-                        mutation: function useMutationDouble(
-                            options: { onSuccess?: () => void } = {},
-                        ) {
-                            const [variables, setVariables] = useState<null | {
-                                decisionId: null | string;
-                            }>(null);
-                            return {
-                                isPending: false,
-                                isSuccess: variables !== null,
-                                mutate: (input: {
-                                    decisionId: null | string;
-                                }) => {
-                                    harness.mutate(input);
-                                    setVariables(input);
-                                    options.onSuccess?.();
-                                },
-                                variables: variables ?? undefined,
-                            };
-                        },
+                        mutation: useMutationDouble,
                     },
                     list: {
                         query: (input: unknown) => {

@@ -29,9 +29,9 @@ import {
     type ModeledLiveTransition,
 } from '~/lib/prop-calculator/firms';
 
-import {
-    type AccountPendingPayoutCounts,
-    type AccountSnapshotInput,
+import type {
+    AccountPendingPayoutCounts,
+    AccountSnapshotInput,
 } from './AccountSnapshotInput';
 import {
     type Assumption,

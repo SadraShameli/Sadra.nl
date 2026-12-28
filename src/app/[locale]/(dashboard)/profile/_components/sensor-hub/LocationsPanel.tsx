@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { MapPin } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -31,11 +30,13 @@ import {
 } from '~/components/ui/data-table';
 import { Dialog } from '~/components/ui/dialog';
 import { NoMatchesState } from '~/components/ui/empty-state';
+import { useOnLeave } from '~/components/useOnLeave';
 import {
     type LocationCreateInput,
     locationCreateSchema,
     locationUpdateSchema,
 } from '~/lib/schemas/sensor-hub';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import { NewItemAction } from './NewItemAction';
@@ -94,6 +95,10 @@ export function LocationsPanel() {
 
     const [newOpen, setNewOpen] = useState(false);
     const [editing, setEditing] = useState<LocationRow | null>(null);
+    useOnLeave(() => {
+        setNewOpen(false);
+        setEditing(null);
+    });
 
     const rows = useMemo(() => locs.data ?? [], [locs.data]);
 

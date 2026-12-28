@@ -1,11 +1,17 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type * as ContractsSizingModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/contractsSizingModel';
-import type * as UseAccountAdviceModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/useAccountAdvice';
+import { hasComputingIndicator } from '~tests/unit/app/prop-calculator/computingIndicator';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
+import {
+    dialogTitled,
+    findDialogTitled,
+} from '~tests/unit/components/formDialog';
+import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
 
 import { AdvisorRequestOutcomeKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/advisorWorkerMessages';
+import type * as ContractsSizingModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/contractsSizingModel';
+import type * as UseAccountAdviceModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/useAccountAdvice';
 import {
     AccountEventKind,
     AccountReadIssueKind,
@@ -30,9 +36,6 @@ import {
 } from '~/lib/prop-calculator/advisor';
 import * as advisorValue from '~/lib/prop-calculator/advisor/value';
 
-import { dialogTitled, findDialogTitled } from '../../../components/formDialog';
-import { chooseRowAction } from '../../../components/rowActionsMenu';
-import { withInfoTexts } from '../infoPopover';
 import { acceptButton, acceptRisk, findPanel, panelOf } from './advicePanels';
 
 const USER_ID = 'user-a';
@@ -113,10 +116,7 @@ const harness = vi.hoisted(() => {
     };
 });
 
-vi.mock(
-    '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
-);
+vi.mock('~/components/PendingPage', () => import('~tests/stubs/pendingPage'));
 
 vi.mock('sonner', () => ({
     toast: { error: vi.fn(), success: vi.fn() },
@@ -129,7 +129,7 @@ vi.mock('next/navigation', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {
@@ -1713,13 +1713,11 @@ describe('AdvicePanel (PT-34, F-131, F-132)', () => {
 
             expect(container.textContent).toContain('Your rule');
             expect(
-                sectionOf('What the next trade can do').getAttribute(
-                    'aria-busy',
-                ),
-            ).toBe('true');
+                hasComputingIndicator(sectionOf('What the next trade can do')),
+            ).toBe(true);
             expect(
-                sectionOf('Other risks compared').getAttribute('aria-busy'),
-            ).toBe('true');
+                hasComputingIndicator(sectionOf('Other risks compared')),
+            ).toBe(true);
         });
 
         it('states a failed value run and retries it, keeping the advice', () => {

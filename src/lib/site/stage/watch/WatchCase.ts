@@ -4,7 +4,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { ExplodedLayer } from '~/lib/site/stage/ExplodedLayer';
 import { extrude, lathe } from '~/lib/site/stage/StageGeometry';
 
-import { type WatchMaterials } from './WatchMaterials';
+import type { WatchMaterials } from './WatchMaterials';
 
 const LUG_OFFSET = 0.56;
 const LUG_WIDTH = 0.19;

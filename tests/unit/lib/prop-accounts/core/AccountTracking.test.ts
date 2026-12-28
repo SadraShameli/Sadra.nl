@@ -13,7 +13,7 @@ import {
     type TrackedAccountRow,
 } from '~/lib/prop-accounts';
 import { FirmId, NO_PLAN_OPT_INS } from '~/lib/prop-calculator';
-import { type PropAccountRow } from '~/server/db/schemas/prop';
+import type { PropAccountRow } from '~/server/db/schemas/prop';
 
 const EXTERNAL_FIRM_ID = '0b8c7f0e-6f3a-4f55-9a3e-8f4c1d2e3a4b';
 

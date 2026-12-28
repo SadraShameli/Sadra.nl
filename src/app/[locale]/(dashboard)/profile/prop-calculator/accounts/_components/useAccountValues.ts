@@ -15,8 +15,8 @@ import {
     type PlanValuesFigures,
     withPreviousAccount,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
-import { type AccountListBoards } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountListBoards } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import { accountStateUnavailableText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountStateReasonText';
 import {
     type AccountValueColumns,
@@ -59,7 +59,7 @@ import {
     type OverviewAccountRow,
     OverviewSectionStatus,
     type PortfolioLoad,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import { useOverviewWorker } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/useOverviewWorker';
 import { usePortfolioData } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/usePortfolioData';
 import { useText } from '~/lib/i18n/useText';
@@ -94,7 +94,7 @@ import {
     snapshotInputFrom,
     trackedAccountOf,
 } from '~/lib/prop-accounts';
-import { type AccountsText } from '~/lib/prop-accounts/core';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import {
     type Plan,
     serializePlanId,
@@ -109,7 +109,7 @@ import {
     type SampleThresholds,
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 enum PreparedKind {
     Final = 'final',
@@ -126,7 +126,7 @@ interface AccountValuesInput {
     readonly accountId?: string;
     readonly extraRequests?: readonly OverviewRequest[];
     readonly includeFromStateDetail?: boolean;
-    readonly userId?: string;
+    readonly userId?: string | undefined;
 }
 
 interface AccountValuesPreparation {

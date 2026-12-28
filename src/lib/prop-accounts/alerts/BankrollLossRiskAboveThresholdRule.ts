@@ -17,7 +17,7 @@ import {
 } from '~/lib/prop-calculator/economics';
 
 import { type AccountAlert, AlertSubjectKind } from './AccountAlert';
-import { type AlertContext } from './AlertContext';
+import type { AlertContext } from './AlertContext';
 import { AlertKind } from './AlertKind';
 import { AlertRule } from './AlertRule';
 import { AlertSeverity } from './AlertSeverity';

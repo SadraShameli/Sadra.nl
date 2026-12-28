@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { type Dollars } from '~/lib/prop-calculator';
+import type { Dollars } from '~/lib/prop-calculator';
 import { formBoundedNumberSchema } from '~/lib/schemas/formNumber';
 
 import {
@@ -12,12 +12,12 @@ import {
 export const MAX_PERSONAL_TRADES_PER_DAY = 20;
 
 export interface PersonalRules {
-    readonly dailyLossLimitCents?: UsdCents;
-    readonly dailyProfitCapCents?: UsdCents;
-    readonly maxRiskPerTradeCents?: UsdCents;
-    readonly maxTradesPerDay?: number;
-    readonly payoutRequestOverrideCents?: UsdCents;
-    readonly retainedCushionCents?: UsdCents;
+    readonly dailyLossLimitCents?: UsdCents | undefined;
+    readonly dailyProfitCapCents?: UsdCents | undefined;
+    readonly maxRiskPerTradeCents?: UsdCents | undefined;
+    readonly maxTradesPerDay?: number | undefined;
+    readonly payoutRequestOverrideCents?: UsdCents | undefined;
+    readonly retainedCushionCents?: UsdCents | undefined;
 }
 
 export const personalRulesSchema = z.object({

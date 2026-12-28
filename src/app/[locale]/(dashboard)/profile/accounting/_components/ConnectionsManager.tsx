@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
     AlertCircle,
@@ -14,12 +13,10 @@ import { type ReactNode, useMemo, useState } from 'react';
 import { useForm, useFormState, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
 
-import type { CredentialDescriptor } from '~/lib/accounting/credentials/index';
-import type { CredentialKind } from '~/lib/accounting/credentials/registry';
-
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { FormDialog } from '~/components/FormDialog';
 import { LoadNotice } from '~/components/LoadedContent';
+import { LoadingStatus } from '~/components/LoadingStatus';
 import {
     deleteRowAction,
     editRowAction,
@@ -46,17 +43,21 @@ import {
     useDisplayDate,
     useDisplayDateTime,
 } from '~/components/useDisplayDateTime';
+import { useOnLeave } from '~/components/useOnLeave';
+import type { CredentialDescriptor } from '~/lib/accounting/credentials/index';
 import {
     CredentialRegistry,
     CredentialRole,
     MetaFieldType,
 } from '~/lib/accounting/credentials/index';
+import type { CredentialKind } from '~/lib/accounting/credentials/registry';
 import { errorMessage } from '~/lib/errorMessage';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
 import {
     type CredentialUpdateInput,
     credentialUpdateSchemaFor,
 } from '~/lib/schemas/accounting';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { CredentialFormFields } from './CredentialFormFields';
@@ -127,6 +128,7 @@ export function ConnectionsManager() {
         new Map(),
     );
     const [editing, setEditing] = useState<null | StoredCredential>(null);
+    useOnLeave(() => setEditing(null));
 
     const grouped = useMemo(() => {
         const byRole: Record<CredentialRole, StoredCredential[]> = {
@@ -234,7 +236,7 @@ export function ConnectionsManager() {
                     />
                 }
                 key={cred.id}
-                label={cred.label}
+                label={<bdi>{cred.label}</bdi>}
                 menu={
                     <RowActionsMenu
                         actions={actions}
@@ -259,28 +261,33 @@ export function ConnectionsManager() {
                     </>
                 }
                 test={
-                    isTesting ? (
-                        <TestLine icon={<Spinner />}>{t('testing')}</TestLine>
-                    ) : (
-                        test && (
-                            <TestLine
-                                icon={
-                                    test.isPassed ? (
-                                        <CheckCircle2 aria-hidden />
-                                    ) : (
-                                        <TriangleAlert aria-hidden />
-                                    )
-                                }
-                            >
-                                {sentenceOf(
-                                    test.isPassed
-                                        ? t('testPassed', {
-                                              detail: test.detail,
-                                          })
-                                        : test.detail,
-                                )}
-                            </TestLine>
-                        )
+                    !isTesting &&
+                    test && (
+                        <TestLine
+                            icon={
+                                test.isPassed ? (
+                                    <CheckCircle2 aria-hidden />
+                                ) : (
+                                    <TriangleAlert aria-hidden />
+                                )
+                            }
+                        >
+                            {sentenceOf(
+                                test.isPassed
+                                    ? t('testPassed', {
+                                          detail: test.detail,
+                                      })
+                                    : test.detail,
+                            )}
+                        </TestLine>
+                    )
+                }
+                testing={
+                    isTesting && (
+                        <TestLine icon={<Spinner aria-hidden />}>
+                            <LoadingStatus>{t('testing')}</LoadingStatus>
+                            {t('testing')}
+                        </TestLine>
                     )
                 }
             />
@@ -328,6 +335,7 @@ export function ConnectionsManager() {
                                                 {pendingFacts[role]}
                                             </SampledText>
                                         }
+                                        isPending
                                         key={row}
                                         label={<SkeletonText />}
                                         menu={<SkeletonText className="w-4" />}
@@ -389,20 +397,27 @@ function ConnectionFacts({
 function ConnectionRow({
     dates,
     facts,
+    isPending = false,
     label,
     menu,
     status,
     test,
+    testing,
 }: {
     readonly dates: readonly ReactNode[];
     readonly facts: ReactNode;
+    readonly isPending?: boolean;
     readonly label: ReactNode;
     readonly menu: ReactNode;
     readonly status: ReactNode;
     readonly test?: ReactNode;
+    readonly testing?: ReactNode;
 }) {
     return (
-        <li className="flex items-start justify-between gap-4 border-b border-line-faint py-4 first:pt-0 last:border-b-0 last:pb-0">
+        <li
+            aria-busy={isPending || undefined}
+            className="flex items-start justify-between gap-4 border-b border-line-faint py-4 first:pt-0 last:border-b-0 last:pb-0"
+        >
             <div className="flex min-w-0 flex-col gap-1">
                 <div className="flex items-center gap-2">
                     <span className="min-w-0 type-small font-medium wrap-anywhere text-ink">
@@ -418,9 +433,12 @@ function ConnectionRow({
                         <span key={index}>{date}</span>
                     ))}
                 </div>
-                <div className="empty:hidden" role="status">
-                    {test}
-                </div>
+                {testing}
+                {!isPending && (
+                    <div className="empty:hidden" role="status">
+                        {test}
+                    </div>
+                )}
             </div>
             {menu}
         </li>
@@ -508,6 +526,7 @@ function EditCredentialFields({
     return (
         <FormDialog
             form={form}
+            holdsSecret
             onCancel={onClose}
             onSubmit={save}
             pending={updateMut.isPending}

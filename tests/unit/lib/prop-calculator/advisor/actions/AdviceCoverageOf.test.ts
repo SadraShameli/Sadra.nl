@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { ApexVariant, FirmId, type Plan } from '~/lib/prop-calculator';
 import {
@@ -12,8 +13,6 @@ import {
     AdviceCoverageUnsupportedReason,
 } from '~/lib/prop-calculator/advisor/actions';
 import { findFirm } from '~/lib/prop-calculator/firms';
-
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
 
 const TODAY = '2026-01-12';
 

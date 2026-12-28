@@ -1,5 +1,5 @@
-import { type accountDetailLiveMoveMessages } from '~/lib/i18n/messages/en/propAccountDetail/liveMove';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { accountDetailLiveMoveMessages } from '~/lib/i18n/messages/en/propAccountDetail/liveMove';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchAccountDetailLiveMoveMessages: Translated<
     typeof accountDetailLiveMoveMessages

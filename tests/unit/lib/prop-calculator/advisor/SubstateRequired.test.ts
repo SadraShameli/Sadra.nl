@@ -1,11 +1,11 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
-import {
-    type AccountSubstate,
-    type EvalSizingAdvisorInput,
-    type FundedSizingAdvisorInput,
-    type LiveSizingAdvisorInput,
-    type SizingAdvisorCreateOptions,
+import type {
+    AccountSubstate,
+    EvalSizingAdvisorInput,
+    FundedSizingAdvisorInput,
+    LiveSizingAdvisorInput,
+    SizingAdvisorCreateOptions,
 } from '~/lib/prop-calculator/advisor';
 
 describe('substate is required but nullable on every advisor input (PT-19i, F-118)', () => {

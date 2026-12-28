@@ -1,7 +1,7 @@
 'use client';
 
-import { type RowData } from '@tanstack/react-table';
-import { type MouseEvent, type ReactNode } from 'react';
+import type { RowData } from '@tanstack/react-table';
+import type { MouseEvent, ReactNode } from 'react';
 
 import {
     CardToggle,
@@ -15,9 +15,9 @@ import {
     DATA_TABLE_ROW_TONE_CLASS,
     type DataTableCardParts,
 } from '~/components/ui/data-table-layout';
-import {
-    type DataTableColumn,
-    type DataTableRow,
+import type {
+    DataTableColumn,
+    DataTableRow,
 } from '~/components/ui/data-table.features';
 import {
     TableCell,
@@ -192,7 +192,7 @@ export function DataTableBodyRow<TData extends RowData>({
                             <div className={cellTextClassOf(columnDef, value)}>
                                 {isLead && onOpen !== undefined ? (
                                     <button
-                                        className="cursor-pointer rounded-sm text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                                        className="cursor-pointer rounded-sm text-left"
                                         data-row-open
                                         onClick={() => onOpen(row.original)}
                                         type="button"

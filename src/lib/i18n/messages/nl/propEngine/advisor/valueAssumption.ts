@@ -1,5 +1,5 @@
-import { type propEngineAdvisorValueAssumptionMessages } from '~/lib/i18n/messages/en/propEngine/advisor/valueAssumption';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propEngineAdvisorValueAssumptionMessages } from '~/lib/i18n/messages/en/propEngine/advisor/valueAssumption';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropEngineAdvisorValueAssumptionMessages: Translated<
     typeof propEngineAdvisorValueAssumptionMessages

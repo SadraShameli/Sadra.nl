@@ -1,16 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
-
-import { liftingGoalRouter } from '~/server/api/routers/lifting/goal';
-import { liftingWorkoutRouter } from '~/server/api/routers/lifting/workout';
-import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
 import {
     createFakeDatabase,
     type FakeRow,
     type IssuedQuery,
     readTable,
     writeTable,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
+
+import { liftingGoalRouter } from '~/server/api/routers/lifting/goal';
+import { liftingWorkoutRouter } from '~/server/api/routers/lifting/workout';
+import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {

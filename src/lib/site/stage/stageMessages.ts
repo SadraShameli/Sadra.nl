@@ -1,7 +1,7 @@
-import { type StageFontFace } from './stageFonts';
-import { type StageLook, type StageSize } from './StageOptions';
-import { type StageRecipe } from './StageRecipe';
-import { type StageTokens } from './stageTokens';
+import type { StageFontFace } from './stageFonts';
+import type { StageLook, StageSize } from './StageOptions';
+import type { StageRecipe } from './StageRecipe';
+import type { StageTokens } from './stageTokens';
 
 export enum StageOrder {
     Beat = 'beat',

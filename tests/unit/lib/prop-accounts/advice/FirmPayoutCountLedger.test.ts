@@ -1,4 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import {
+    account,
+    EVAL_PLAN,
+    ledger,
+    payout,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import {
     FirmPayoutCountResultKind,
@@ -6,8 +12,6 @@ import {
     firmPayoutCounts,
 } from '~/lib/prop-accounts/advice';
 import { AccountStage, PayoutStatus } from '~/lib/prop-accounts/core';
-
-import { account, EVAL_PLAN, ledger, payout } from '../metrics/ledgerFixtures';
 
 const ASOF = '2026-09-30';
 

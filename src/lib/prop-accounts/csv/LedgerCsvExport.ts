@@ -1,11 +1,5 @@
 import Papa from 'papaparse';
 
-import type {
-    PropAccountRow,
-    PropFeeRow,
-    PropPayoutRow,
-} from '~/server/db/schemas/prop';
-
 import {
     AccountTracking,
     compareText,
@@ -17,10 +11,15 @@ import {
     trackedAccountOf,
     usdCentsToText,
 } from '~/lib/prop-accounts/core';
-import {
-    type LedgerFeeRow,
-    type LedgerPayoutRow,
+import type {
+    LedgerFeeRow,
+    LedgerPayoutRow,
 } from '~/lib/prop-accounts/metrics';
+import type {
+    PropAccountRow,
+    PropFeeRow,
+    PropPayoutRow,
+} from '~/server/db/schemas/prop';
 
 const UNLISTED_FIRM_VALUE = 'Unlisted firm';
 

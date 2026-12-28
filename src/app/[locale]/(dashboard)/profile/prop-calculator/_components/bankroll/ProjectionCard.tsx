@@ -1,13 +1,15 @@
 'use client';
 
-import { lazy, Suspense, useCallback } from 'react';
+import { lazy, Suspense, useCallback, useId } from 'react';
 
 import { PlotPlaceholder } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/charts/PlotPlaceholder';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
 import { ToolsWorkerPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
 import { ToolsResponseKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
+import { latePart } from '~/components/latePart';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { StatStrip, type StatStripItem } from '~/components/StatStrip';
+import { ChartsNamed } from '~/components/ui/chart/chart-name';
 import {
     DataTable,
     DataTableCardPriority,
@@ -16,7 +18,7 @@ import {
 } from '~/components/ui/data-table';
 import { FieldRow } from '~/components/ui/field';
 import { useText } from '~/lib/i18n/useText';
-import { type ProjectionMonthEnd } from '~/lib/prop-calculator/economics';
+import type { ProjectionMonthEnd } from '~/lib/prop-calculator/economics';
 import {
     bankrollPolicyText,
     nothingBoughtText,
@@ -46,7 +48,7 @@ import {
 } from './bankrollStatItems';
 import { FoldedFields } from './FoldedFields';
 import { PurchaseOutlookNote } from './PurchaseOutlookNote';
-import { type BankrollFields } from './useBankrollFields';
+import type { BankrollFields } from './useBankrollFields';
 import { useBankrollVariant } from './useBankrollVariant';
 import { useToolsRequest } from './useToolsRequest';
 
@@ -59,7 +61,12 @@ enum ProjectionCardColumn {
     SpendP50 = 'spend-p50',
 }
 
-const MonthEndChart = lazy(() => import('./MonthEndChart'));
+const MonthEndChart = lazy(
+    latePart(async () => {
+        const part = await import('./MonthEndChart');
+        return part.default;
+    }),
+);
 
 const CYCLE_FIELDS = [
     BankrollNumberId.CycleMultipleA,
@@ -223,22 +230,25 @@ function MonthEndBands({
 }) {
     const { t } = useText('propToolPages.bankroll.projection');
     const chartText = useText('propToolPages.chart');
+    const titleId = useId();
     if (monthEnds?.length === 0) return null;
     const placeholder = (
         <PlotPlaceholder xAxisLabel={chartText.t('axis.months')} />
     );
     return (
         <div className="flex flex-col gap-3">
-            <PanelSubheading>{t('monthEnds')}</PanelSubheading>
+            <PanelSubheading id={titleId}>{t('monthEnds')}</PanelSubheading>
             {monthEnds === null ? (
                 placeholder
             ) : (
                 <>
                     <Suspense fallback={placeholder}>
-                        <MonthEndChart
-                            bankroll={bankroll ?? 0}
-                            monthEnds={monthEnds}
-                        />
+                        <ChartsNamed aria-labelledby={titleId}>
+                            <MonthEndChart
+                                bankroll={bankroll ?? 0}
+                                monthEnds={monthEnds}
+                            />
+                        </ChartsNamed>
                     </Suspense>
                     <FoldedFields label={t('showTable')}>
                         <p className="m-0 pb-3 text-sm text-ink-muted md:hidden">

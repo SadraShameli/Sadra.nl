@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { numberedItemLabel } from '~/app/[locale]/(dashboard)/profile/resume/_components/resumeEditorFormat';
 import {

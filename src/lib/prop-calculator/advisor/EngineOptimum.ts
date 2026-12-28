@@ -3,11 +3,11 @@ import {
     type Dollars,
     dollars,
 } from '~/lib/prop-calculator/core';
-import {
-    type FundedCandidateLabel,
-    type FundedCandidateRefusalDetail,
+import type {
+    FundedCandidateLabel,
+    FundedCandidateRefusalDetail,
 } from '~/lib/prop-calculator/optimize';
-import { type SimOutputs } from '~/lib/prop-calculator/simulator';
+import type { SimOutputs } from '~/lib/prop-calculator/simulator';
 
 export enum EngineOptimumRefusalKind {
     FlatBelowOneContract = 'flat-below-one-contract',

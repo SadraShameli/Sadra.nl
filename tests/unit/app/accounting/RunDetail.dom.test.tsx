@@ -2,6 +2,10 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, type ComponentProps } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    chooseRowAction,
+    confirmRowAction,
+} from '~tests/unit/components/rowActionsMenu';
 
 import { RunDetail } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RunDetail';
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
@@ -14,11 +18,6 @@ import {
 } from '~/lib/accounting/core/ids';
 import { formatDisplayDateTime } from '~/lib/format';
 import { routes } from '~/lib/site/routes';
-
-import {
-    chooseRowAction,
-    confirmRowAction,
-} from '../../components/rowActionsMenu';
 
 type Run = NonNullable<ComponentProps<typeof RunDetail>['initial']>;
 
@@ -45,7 +44,7 @@ vi.mock(
 );
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const empty = { query: () => ({ data: [], isError: false }) };
     return trpcDoubleReact({
         procedures: {

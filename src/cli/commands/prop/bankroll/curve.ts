@@ -1,5 +1,6 @@
 import { defineCommand } from 'citty';
 
+import { ui } from '~/cli/base/ui';
 import { failureText } from '~/cli/commands/prop/engineText';
 import {
     planArguments,
@@ -9,7 +10,6 @@ import {
     tradingArguments,
     TradingInputs,
 } from '~/cli/commands/prop/shared';
-import { ui } from '~/cli/ui';
 import { formatCurrency, formatSimulatedShareWithError } from '~/lib/format';
 import { type Dollars, type SimOutputs, simulate } from '~/lib/prop-calculator';
 import {

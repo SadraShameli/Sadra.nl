@@ -19,7 +19,9 @@ import { cn } from '~/lib/utilities';
 
 const Command = React.forwardRef<
     React.ComponentRef<typeof CommandPrimitive>,
-    React.ComponentPropsWithoutRef<typeof CommandPrimitive>
+    React.ComponentPropsWithoutRef<typeof CommandPrimitive> & {
+        readonly label: string;
+    }
 >(({ className, ...properties }, reference) => (
     <CommandPrimitive
         className={cn(
@@ -67,8 +69,9 @@ const CommandDialog = ({
                     {description ?? t('description')}
                 </DialogDescription>
                 <Command
+                    label={title ?? t('title')}
                     className="**:data-[slot=command-input-wrapper]:h-12 **:data-[slot=command-list]:max-h-[min(28.75rem,60dvh)] [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-item]_svg]:size-4 **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground **:[[cmdk-group]]:px-2 **:[[cmdk-input]]:h-12 **:[[cmdk-item]]:px-2 **:[[cmdk-item]]:py-2.5 **:[[cmdk-list]]:pb-1"
-                    filter={filter}
+                    {...(filter && { filter })}
                 >
                     {children}
                 </Command>
@@ -82,7 +85,7 @@ const CommandInput = React.forwardRef<
     React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
 >(({ className, ...properties }, reference) => (
     <div
-        className="flex items-center border-b border-border/60 px-3"
+        className="flex items-center rounded-t-[inherit] border-b border-border/60 px-3 has-[[data-slot=command-input]:focus-visible]:outline-2 has-[[data-slot=command-input]:focus-visible]:-outline-offset-2 has-[[data-slot=command-input]:focus-visible]:outline-ring has-[[data-slot=command-input]:focus-visible]:outline-solid"
         data-slot="command-input-wrapper"
     >
         <Search className="mr-2 size-4 shrink-0 text-muted-foreground" />
@@ -92,6 +95,7 @@ const CommandInput = React.forwardRef<
                 className,
             )}
             data-slot="command-input"
+            dir="auto"
             ref={reference}
             {...properties}
         />
@@ -114,7 +118,7 @@ const CommandList = React.forwardRef<
     return (
         <CommandPrimitive.List
             className={cn(
-                'max-h-75 overflow-x-hidden overflow-y-auto',
+                'max-h-75 overflow-x-hidden overflow-y-auto overscroll-contain',
                 hasMoreBelow && MORE_BELOW_CLASS,
                 className,
             )}

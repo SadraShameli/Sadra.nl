@@ -25,7 +25,7 @@ import {
 } from './emailCodeHarness';
 
 const audited = vi.hoisted(() => {
-    const lines: { fields?: object; message: string }[] = [];
+    const lines: { fields?: object | undefined; message: string }[] = [];
     return {
         lines,
         record: (message: string, fields?: object) => {
@@ -586,8 +586,8 @@ describe('secrecy', () => {
         const log = vi.fn();
         const { post, requestSignIn, tables } = buildHarness({ log });
         const otp = await requestSignIn(EMAIL);
-        const row = tables.verification.find(({ identifier }) =>
-            identifier.startsWith('sign-in-otp-'),
+        const row = tables.verification.find(({ value }) =>
+            value.endsWith(':0'),
         );
         const digest = await crypto.subtle.digest(
             'SHA-256',

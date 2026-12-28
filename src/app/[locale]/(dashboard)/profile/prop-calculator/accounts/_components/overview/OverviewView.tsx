@@ -65,22 +65,15 @@ import {
     buildOverview,
     loadFailureTitle,
     overviewAccountRequestsOf,
-    type OverviewAlerts,
     overviewEngineRequestsOf,
     type OverviewLedgerCards,
     type OverviewModel,
     type OverviewNotice,
     OverviewNoticeKind,
     overviewProjectionRequestsOf,
-    type OverviewSectionGap,
-    OverviewSectionStatus,
     type OverviewSetup,
     overviewValueRequestsOf,
     type OverviewViolations,
-    type PortfolioLoad,
-    portfolioLoad,
-    type PortfolioLoadIssue,
-    PortfolioSource,
     staleLoadNoticeOf,
 } from './overviewModel';
 import { InfoLines, OverviewPanel } from './OverviewPanel';
@@ -94,10 +87,18 @@ import {
     overviewTabSections,
     pendingTabSections,
 } from './overviewSections';
-import { type OverviewText } from './OverviewText';
+import type { OverviewText } from './OverviewText';
 import { PayoutSizesCard } from './PayoutSizesCard';
 import { PayoutTimingCard } from './PayoutTimingCard';
 import { PooledCapCard } from './PooledCapCard';
+import type { OverviewAlerts, OverviewSectionGap } from './portfolioAlerts';
+import {
+    OverviewSectionStatus,
+    type PortfolioLoad,
+    portfolioLoad,
+    type PortfolioLoadIssue,
+    PortfolioSource,
+} from './portfolioLoad';
 import { ProfitConcentrationCard } from './ProfitConcentrationCard';
 import { ProjectionCard } from './ProjectionCard';
 import { ReadinessBoardCard } from './ReadinessBoardCard';
@@ -235,7 +236,11 @@ export function OverviewView({ userId }: { readonly userId: string }) {
         }),
         [lastFigures, values],
     );
-    const run = useMemo(() => ({ isRunning, last }), [isRunning, last]);
+    const hasFailed = engine.failure !== null;
+    const run = useMemo(
+        () => ({ hasFailed, isRunning, last }),
+        [hasFailed, isRunning, last],
+    );
     const accountsTable = useMemo(
         () => <AccountsSection values={shownValues} />,
         [shownValues],

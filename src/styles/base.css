@@ -14,7 +14,23 @@
     }
 
     :root {
+        --bars-above: 0px;
+        --bars-below: 0px;
+        --bars-end: 0px;
+        --bars-start: 0px;
+
         color-scheme: light;
+    }
+
+    :where(a[href], button, input, select, summary, textarea, [tabindex]) {
+        scroll-margin-block: calc(var(--bars-above) + 5px)
+            calc(var(--bars-below) + 5px);
+    }
+
+    :where([data-slot='table-container'])
+        :where(a[href], button, input, select, summary, textarea, [tabindex]) {
+        scroll-margin-inline: calc(var(--bars-start) + 5px)
+            calc(var(--bars-end) + 5px);
     }
 
     @media screen {
@@ -33,9 +49,17 @@
         @apply bg-background text-foreground;
     }
 
+    @media screen {
+        body[data-scroll-locked] {
+            margin-right: 0 !important;
+            overflow: visible !important;
+        }
+    }
+
     html {
         accent-color: var(--primary);
         scrollbar-color: var(--border) transparent;
+        scrollbar-gutter: stable;
     }
 
     ::selection {
@@ -62,6 +86,10 @@
         width: 1rem;
     }
 
+    input[type='search']:placeholder-shown::-webkit-search-cancel-button {
+        display: none;
+    }
+
     .skip-link {
         background: var(--foreground);
         border-radius: 0.375rem;
@@ -76,21 +104,18 @@
         z-index: 100;
     }
 
-    .skip-link:focus,
-    .skip-link:focus-visible {
-        outline: 2px solid var(--ring);
-        outline-offset: 2px;
+    .skip-link:focus {
         top: 1rem;
     }
 
     @media (prefers-reduced-motion: reduce) {
-        *,
+        *:not(.animate-spin),
         *::before,
         *::after {
             animation-duration: 0.01ms !important;
             animation-iteration-count: 1 !important;
             scroll-behavior: auto !important;
-            transition-duration: 0s !important;
+            transition-duration: 0.01ms !important;
         }
     }
 

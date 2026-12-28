@@ -19,24 +19,24 @@ import {
     fundedCandidateKey,
     type FundedCandidateLabel,
 } from '~/lib/prop-calculator/optimize';
-import {
-    type FundedSimStart,
-    type SimInputs,
+import type {
+    FundedSimStart,
+    SimInputs,
 } from '~/lib/prop-calculator/simulator';
 import {
     noiseThreshold,
-    noiseVerdict,
     NoiseVerdict,
+    noiseVerdict,
     type UncertainValue,
 } from '~/lib/prop-calculator/stats';
 
-import { type AccountSubstate } from './AccountSubstate';
-import { type Advice } from './Advice';
+import type { AccountSubstate } from './AccountSubstate';
+import type { Advice } from './Advice';
 import { adviceProvenance } from './AdviceProvenance';
 import { AdviceSource } from './AdviceSource';
 import {
-    adviceStaleness,
     type AdviceStaleness,
+    adviceStaleness,
     type PlanRulesFingerprintCheck,
 } from './AdviceStaleness';
 import {
@@ -63,16 +63,16 @@ import {
     EngineOptimumRowKind,
     FundedSweepOptimumResultKind,
 } from './EngineOptimum';
-import {
-    type EngineOptimumRequest,
-    type FundedSweepFreshRequest,
-    type NextPayoutProjectionRequest,
+import type {
+    EngineOptimumRequest,
+    FundedSweepFreshRequest,
+    NextPayoutProjectionRequest,
 } from './EngineOptimumRequest';
-import {
-    type EngineOptimumRunnerResult,
-    type FundedFromStateEngineOptimumResult,
-    type FundedSweepEngineOptimumResult,
-    type PayoutSizeSweepEngineOptimumResult,
+import type {
+    EngineOptimumRunnerResult,
+    FundedFromStateEngineOptimumResult,
+    FundedSweepEngineOptimumResult,
+    PayoutSizeSweepEngineOptimumResult,
 } from './EngineOptimumRunner';
 import {
     buildEnginePolicy,
@@ -83,19 +83,19 @@ import {
     fundedConsistencyCeiling,
     fundedConsistencyNote,
 } from './FundedConsistencyCeiling';
-import {
-    fundedCycleSeedFromTracker,
-    type FundedFromStateOptimum,
-    FundedFromStateOptimumResultKind,
-    type FundedFromStateSweepRequest,
+import { fundedCycleSeedFromTracker } from './FundedCycleSeedFromTracker';
+import { FundedFromStateOptimumResultKind } from './FundedFromStateOptimumResultKind';
+import type {
+    FundedFromStateOptimum,
+    FundedFromStateSweepRequest,
 } from './FundedFromStateSweep';
 import {
     areLiveTriggersEnginePriced,
     type LiveTriggerLimits,
     liveTriggerLimitsFor,
     liveTriggerRuleCaps,
-    payoutAdvice,
     type PayoutAdvice,
+    payoutAdvice,
 } from './PayoutAdvice';
 import { PayoutBlockReasonKind } from './PayoutBlockReason';
 import { PayoutRequestDecisionKind } from './PayoutRequestDecision';
@@ -103,13 +103,13 @@ import {
     type FundedPayoutRuleContext,
     fundedPayoutRuleContextOf,
 } from './PayoutRequestRule';
-import {
-    type PayoutSizeSweepOptimum,
-    type PayoutSizeSweepRequest,
-    PayoutSizeSweepResultKind,
+import type {
+    PayoutSizeSweepOptimum,
+    PayoutSizeSweepRequest,
 } from './PayoutSizeSweep';
+import { PayoutSizeSweepResultKind } from './PayoutSizeSweepResultKind';
 import { NO_PERSONAL_CAPS, type PersonalCaps } from './PersonalCaps';
-import { type SizingPlacement } from './PlaceableMinimum';
+import type { SizingPlacement } from './PlaceableMinimum';
 import {
     cappedRisk,
     documentedFundedRisk,
@@ -123,7 +123,7 @@ import {
     pendingPayoutCountsOf,
     type ReconstructedFundedOrEvalAccount,
 } from './ReconstructedAccount';
-import { contractLimitOf, riskCaps, type RiskCaps } from './RiskCaps';
+import { contractLimitOf, type RiskCaps, riskCaps } from './RiskCaps';
 import {
     fundedStopRuleToDayStopRule,
     type RulebookParameters,
@@ -137,25 +137,29 @@ import { StartBasis } from './StartBasis';
 
 export interface FundedSizingAdvisorInput {
     readonly account: ReconstructedFundedOrEvalAccount;
-    readonly accountPolicy?: FirmAccountPolicy;
+    readonly accountPolicy?: FirmAccountPolicy | undefined;
     readonly fundedHorizonDays: number;
     readonly measuredRebuyLag?: MeasuredRebuyLag | null;
     readonly paidPayoutsSinceLastLiveAccount?: null | number;
     readonly personalCaps?: PersonalCaps;
     readonly personalDll?: Dollars | null;
     readonly personalPayoutOverride?: Dollars | null;
-    readonly personalRetainedCushion?: Dollars | null;
-    readonly planRulesFingerprint?: null | PlanRulesFingerprintCheck;
-    readonly positionSizing?: null | {
-        readonly instrument: InstrumentSymbol;
-        readonly stopPoints: number;
-    };
+    readonly personalRetainedCushion?: Dollars | null | undefined;
+    readonly planRulesFingerprint?:
+        null | PlanRulesFingerprintCheck | undefined;
+    readonly positionSizing?:
+        | null
+        | {
+              readonly instrument: InstrumentSymbol;
+              readonly stopPoints: number;
+          }
+        | undefined;
     readonly rulebook: RulebookParameters;
     readonly seed?: number;
     readonly snapshotAsOf: string;
     readonly substate: AccountSubstate.Suspended | null;
     readonly today: string;
-    readonly trials?: number;
+    readonly trials?: number | undefined;
 }
 
 type SweepOptimum = EngineOptimum | FundedFromStateOptimum;
@@ -826,7 +830,7 @@ export class FundedSizingAdvisor extends SizingAdvisor<FundedRuleContext> {
         return this.input.positionSizing ?? null;
     }
 
-    protected payoutEligibleForRiskCheck(): boolean {
+    protected override payoutEligibleForRiskCheck(): boolean {
         return this.isPayoutRequestDecision(this.payoutRuleContext());
     }
 }

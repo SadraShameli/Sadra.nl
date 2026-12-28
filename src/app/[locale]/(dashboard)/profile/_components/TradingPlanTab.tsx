@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { Check, Copy, GripVertical, Pencil, Plus } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import {
@@ -13,8 +12,6 @@ import {
 } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-
-import type { TradingPlanRow } from '~/lib/trading/types';
 
 import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { ActionPlaceholder } from '~/app/[locale]/(dashboard)/profile/_components/ActionPlaceholder';
@@ -53,8 +50,11 @@ import {
     TableRow,
 } from '~/components/ui/table';
 import { useIsClient } from '~/components/useIsClient';
+import { useOnLeave } from '~/components/useOnLeave';
+import { pageOwner } from '~/lib/auth/pageOwner';
+import { type ActionRefusal, answerOf } from '~/lib/auth/refusedLogin';
 import { Link, usePathname, useRouter } from '~/lib/i18n/navigation';
-import { type MessageKey } from '~/lib/i18n/Translator';
+import type { MessageKey } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     type CreateTradingPlanInput,
@@ -69,6 +69,8 @@ import {
     setActiveTradingPlan,
 } from '~/lib/trading/actions';
 import { isStarterPlan } from '~/lib/trading/planText';
+import type { TradingPlanRow } from '~/lib/trading/types';
+import { zodResolver } from '~/lib/zodResolver';
 
 import { PlanEditor } from './PlanEditor';
 
@@ -154,7 +156,7 @@ export function TradingPlanTab({
                       ? 'activeNote'
                       : 'inactiveNote',
             )}
-            title={editing.name}
+            title={<bdi>{editing.name}</bdi>}
         >
             <PageCrumb name={editing.name} />
             <PlanEditor
@@ -250,6 +252,7 @@ function PlanListPage({
         (current: TradingPlanRow[], change: PlanListChange) => change(current),
     );
     const [isAdding, setIsAdding] = useState(false);
+    useOnLeave(() => setIsAdding(false));
     const form = useForm<CreateTradingPlanInput>({
         defaultValues: { name: '' },
         resolver: zodResolver(tradingPlanCreationSchema),
@@ -263,7 +266,7 @@ function PlanListPage({
 
     const act = (
         planId: null | string,
-        run: () => Promise<void>,
+        run: () => Promise<ActionRefusal | undefined>,
         failure: MessageKey<'profile.plans.requestFailures'>,
         change?: PlanListChange,
     ) => {
@@ -271,7 +274,7 @@ function PlanListPage({
         startPlanAction(async () => {
             if (change !== undefined) applyOptimisticChange(change);
             try {
-                await run();
+                await answerOf(run());
             } catch (error) {
                 reportActionFailure(error, t(`requestFailures.${failure}`));
             }
@@ -282,18 +285,26 @@ function PlanListPage({
         onActivate: (planId) =>
             act(
                 planId,
-                () => setActiveTradingPlan({ planId }),
+                () => setActiveTradingPlan({ planId }, pageOwner()),
                 'activate',
                 (current) => activatePlan(current, planId),
             ),
         onDelete: (planId) =>
-            act(planId, () => deleteTradingPlan({ planId }), 'delete'),
+            act(
+                planId,
+                () => deleteTradingPlan({ planId }, pageOwner()),
+                'delete',
+            ),
         onDuplicate: (planId) =>
-            act(planId, () => cloneTradingPlan({ planId }), 'duplicate'),
+            act(
+                planId,
+                () => cloneTradingPlan({ planId }, pageOwner()),
+                'duplicate',
+            ),
         onReorder: (orderedIds) =>
             act(
                 null,
-                () => reorderTradingPlans({ orderedIds }),
+                () => reorderTradingPlans({ orderedIds }, pageOwner()),
                 'reorder',
                 (current) => reorderPlans(current, orderedIds),
             ),
@@ -303,7 +314,7 @@ function PlanListPage({
     const create = ({ name }: CreateTradingPlanInput) => {
         startCreate(async () => {
             try {
-                await createTradingPlan({ name });
+                await answerOf(createTradingPlan({ name }, pageOwner()));
             } catch (error) {
                 reportActionFailure(error, t('requestFailures.create'));
             }
@@ -406,10 +417,10 @@ function PlanRow({
                 )}
                 <TableCell>
                     <Link
-                        className="font-medium wrap-anywhere text-ink focus-camel after:absolute after:inset-0"
+                        className="font-medium wrap-anywhere text-ink after:absolute after:inset-0"
                         href={href}
                     >
-                        {plan.name}
+                        <bdi>{plan.name}</bdi>
                     </Link>
                     <p className="m-0 text-xs text-ink-muted tabular-nums md:hidden">
                         {updated}

@@ -1,5 +1,5 @@
-import { type InstrumentSymbol } from '~/lib/prop-calculator/core/Instruments';
-import { type Plan } from '~/lib/prop-calculator/core/Plan';
+import type { InstrumentSymbol } from '~/lib/prop-calculator/core/Instruments';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
 import {
     NEW_YORK_FUTURES_RESET,
     type SessionReset,
@@ -9,7 +9,7 @@ import {
 import { cutEdge, EdgeShape } from './EdgeCut';
 import { ReplayCalendars } from './ReplayCalendar';
 import { ReplayCursor } from './ReplayCursor';
-import { type ReplayDiary } from './ReplayDiary';
+import type { ReplayDiary } from './ReplayDiary';
 import { ReplayTally } from './ReplayTally';
 import { SessionClock } from './SessionClock';
 import {
@@ -33,8 +33,8 @@ export interface CursorOptions {
     readonly plan: Plan;
     readonly seed: number;
     readonly startDay?: number;
-    readonly stream?: number;
-    readonly tally?: ReplayTally;
+    readonly stream?: number | undefined;
+    readonly tally?: ReplayTally | undefined;
     readonly trial: number;
 }
 
@@ -47,10 +47,10 @@ export interface TradeReplayInit {
     readonly edgeShare?: number;
     readonly extraCostR?: number;
     readonly fallbackInstrument: InstrumentSymbol;
-    readonly range?: HistoryRange;
+    readonly range?: HistoryRange | undefined;
     readonly roundsUpToOneContract?: boolean;
     readonly spread?: TradeSpread;
-    readonly strategies?: readonly string[];
+    readonly strategies?: readonly string[] | undefined;
     readonly streams?: number;
     readonly trades: readonly ReplayTrade[];
 }

@@ -25,9 +25,9 @@ import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { AlertKind, AlertSeverity } from '~/lib/prop-accounts';
 
-import { type AlertAction } from './alertAction';
+import type { AlertAction } from './alertAction';
 import { type AlertGroup, groupAlertsByKind } from './AlertGroups';
-import { type OverviewAlert } from './overviewModel';
+import type { OverviewAlert } from './portfolioAlerts';
 
 const FIRST_ALERTS = 4;
 

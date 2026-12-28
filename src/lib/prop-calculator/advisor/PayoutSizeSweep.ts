@@ -11,7 +11,7 @@ import {
     simulateFromState,
 } from '~/lib/prop-calculator/simulator';
 
-import { type AdviceSource } from './AdviceSource';
+import type { AdviceSource } from './AdviceSource';
 import {
     type CumulativePayoutTriggerAssumption,
     liveTransferAssumptionOf,
@@ -24,7 +24,8 @@ import {
     type PairedPayoutRun,
     pairedPayoutRunOf,
 } from './PairedPayoutRuns';
-import { type RetainedCushionBasis } from './PayoutRequestDecision';
+import type { RetainedCushionBasis } from './PayoutRequestDecision';
+import { PayoutSizeSweepResultKind } from './PayoutSizeSweepResultKind';
 import {
     type DocumentedPolicySpec,
     documentedPolicySpecSchema,
@@ -43,11 +44,6 @@ export enum PayoutSizeSweepObjective {
 
 export const PAYOUT_SIZE_SWEEP_OBJECTIVE =
     PayoutSizeSweepObjective.CreditInclusiveMonthlyNet;
-
-export enum PayoutSizeSweepResultKind {
-    NoOptimum = 'no-optimum',
-    Optimum = 'optimum',
-}
 
 export interface FirmMinimumAboveRequestNote {
     readonly minimum: number;
@@ -87,7 +83,7 @@ export interface PayoutSizeSweepNoOptimumResult {
 export interface PayoutSizeSweepOptimum {
     readonly creditSensitive: boolean;
     readonly cumulativePayoutTrigger?: CumulativePayoutTriggerAssumption;
-    readonly isDocumentedWithinNoise?: boolean;
+    readonly isDocumentedWithinNoise?: boolean | undefined;
     readonly liveTransfer?: LiveTransferHazardAssumption;
     readonly objective: PayoutSizeSweepObjective;
     readonly personalOverride: null | PersonalPayoutOverrideResult;
@@ -97,7 +93,7 @@ export interface PayoutSizeSweepOptimum {
 
 export interface PayoutSizeSweepRequest {
     readonly comparesDocumentedSize?: boolean;
-    readonly personalOverrideRequest?: null | number;
+    readonly personalOverrideRequest?: null | number | undefined;
     readonly source: AdviceSource.PayoutSizeSweep;
     readonly spec: DocumentedPolicySpec;
 }

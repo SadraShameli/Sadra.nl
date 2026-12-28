@@ -6,8 +6,8 @@ import { errorText } from '~/lib/i18n/ErrorText';
 import {
     compareText,
     RoundStatus,
-    usdCents,
     type UsdCents,
+    usdCents,
     usdCentsToDollars,
 } from '~/lib/prop-accounts';
 import { roundBudgetStatus } from '~/lib/prop-accounts/bankroll';
@@ -385,11 +385,6 @@ async function roundSpentCents(
 ): Promise<UsdCents> {
     const members = await repo.listAccountRefsInRound(roundId);
     if (members.length === 0) return usdCents(0);
-    const fees = await Promise.all(
-        members.map((member) => repo.listFees(member.id)),
-    );
-    const spent = fees
-        .flat()
-        .reduce((sum, fee) => sum + signedFeeCents(fee), 0);
-    return usdCents(spent);
+    const fees = await repo.listFeeAmounts(members.map(({ id }) => id));
+    return usdCents(fees.reduce((sum, fee) => sum + signedFeeCents(fee), 0));
 }

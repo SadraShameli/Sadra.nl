@@ -1,28 +1,28 @@
-import { type DatedCharge } from '~/lib/prop-calculator/core/DatedCharge';
-import {
-    type DayPolicy,
-    type DayStopRule,
-    type RungSizing,
+import type { DatedCharge } from '~/lib/prop-calculator/core/DatedCharge';
+import type {
+    DayPolicy,
+    DayStopRule,
+    RungSizing,
 } from '~/lib/prop-calculator/core/DayPolicy';
-import { type CouponDiscounts } from '~/lib/prop-calculator/core/FeeSchedule';
-import { type InstrumentSymbol } from '~/lib/prop-calculator/core/Instruments';
-import {
-    type Dollars,
-    type Fraction0to1,
+import type { CouponDiscounts } from '~/lib/prop-calculator/core/FeeSchedule';
+import type { InstrumentSymbol } from '~/lib/prop-calculator/core/Instruments';
+import type {
+    Dollars,
+    Fraction0to1,
 } from '~/lib/prop-calculator/core/lib/units';
-import { type PayoutRequestPolicy } from '~/lib/prop-calculator/core/PayoutRequestPolicy';
-import { type Plan } from '~/lib/prop-calculator/core/Plan';
-import { type PositionSizingConfig } from '~/lib/prop-calculator/core/PositionSizing';
-import {
-    type ReplayCursor,
-    type ReplayTally,
-    type TradeReplay,
+import type { PayoutRequestPolicy } from '~/lib/prop-calculator/core/PayoutRequestPolicy';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
+import type { PositionSizingConfig } from '~/lib/prop-calculator/core/PositionSizing';
+import type {
+    ReplayCursor,
+    ReplayTally,
+    TradeReplay,
 } from '~/lib/prop-calculator/replay';
-import { type Rng } from '~/lib/prop-calculator/rng';
-import {
-    type EvalAttemptResult,
-    type LiveTransferOptions,
-    type TradeTotals,
+import type { Rng } from '~/lib/prop-calculator/rng';
+import type {
+    EvalAttemptResult,
+    LiveTransferOptions,
+    TradeTotals,
 } from '~/lib/prop-calculator/simulator';
 
 export { TRADING_DAYS_PER_YEAR as DEFAULT_DAY_BUDGET } from '~/lib/prop-calculator/core/constants';
@@ -53,26 +53,26 @@ export enum WaitingLimitKind {
 }
 
 export interface AccountTimelineInputs {
-    commissionPerRoundTrip?: number;
+    commissionPerRoundTrip?: number | undefined;
     dayBudget?: number;
-    dayStop?: DayStopRule;
-    discounts?: CouponDiscounts;
-    evalDayPolicy?: DayPolicy;
-    fundedDayPolicy?: DayPolicy;
-    idleDayProbability?: number;
-    initialPurchaseDiscounts?: CouponDiscounts;
-    instrument?: InstrumentSymbol;
-    liveTransfer?: LiveTransferOptions;
+    dayStop?: DayStopRule | undefined;
+    discounts?: CouponDiscounts | undefined;
+    evalDayPolicy?: DayPolicy | undefined;
+    fundedDayPolicy?: DayPolicy | undefined;
+    idleDayProbability?: number | undefined;
+    initialPurchaseDiscounts?: CouponDiscounts | undefined;
+    instrument?: InstrumentSymbol | undefined;
+    liveTransfer?: LiveTransferOptions | undefined;
     maxEvalDays: number;
-    minRetainedCushion?: number;
-    payoutRequestPolicy?: PayoutRequestPolicy;
-    payoutRequestSize?: number;
+    minRetainedCushion?: number | undefined;
+    payoutRequestPolicy?: PayoutRequestPolicy | undefined;
+    payoutRequestSize?: number | undefined;
     plan: Plan;
     riskPerTrade: number;
     rng: Rng;
     rrRatio: number;
-    rungSizing?: RungSizing;
-    stopPoints?: number;
+    rungSizing?: RungSizing | undefined;
+    stopPoints?: number | undefined;
     tradesPerDay: number;
     winrate: number;
 }
@@ -105,10 +105,10 @@ export interface BankrollTimelineInputs extends Omit<
     'accounts'
 > {
     bankroll: BankrollPolicy;
-    copyAccounts?: number;
-    fundedRiskPerTrade?: number;
-    fundedRrRatio?: number;
-    fundedTradesPerDay?: number;
+    copyAccounts?: number | undefined;
+    fundedRiskPerTrade?: number | undefined;
+    fundedRrRatio?: number | undefined;
+    fundedTradesPerDay?: number | undefined;
     replay?: TradeReplay;
     replayTally?: ReplayTally;
 }
@@ -155,16 +155,16 @@ export interface EvalToFundedCycleOptions {
     evalDayPolicy: DayPolicy;
     fundedDayPolicy: DayPolicy;
     fundedRrRatio?: number;
-    idleDayProbability?: number;
-    liveTransfer?: LiveTransferOptions;
+    idleDayProbability?: number | undefined;
+    liveTransfer?: LiveTransferOptions | undefined;
     maxEvalDays: number;
     maxFundedDays: number;
     minRetainedCushion: Dollars;
-    payoutRequestPolicy?: PayoutRequestPolicy;
+    payoutRequestPolicy?: PayoutRequestPolicy | undefined;
     payoutRequestSize: Dollars | undefined;
     plan: Plan;
     positionSizing: null | PositionSizingConfig;
-    replay?: ReplayCursor;
+    replay?: ReplayCursor | undefined;
     rng: Rng;
     rrRatio: number;
     rungSizing: RungSizing;
@@ -203,25 +203,25 @@ export interface PhaseAssumptions {
 
 export interface PortfolioTimelineInputs {
     accounts: number;
-    commissionPerRoundTrip?: number;
+    commissionPerRoundTrip?: number | undefined;
     dayBudget?: number;
-    dayStop?: DayStopRule;
-    discounts?: CouponDiscounts;
-    evalDayPolicy?: DayPolicy;
-    fundedDayPolicy?: DayPolicy;
-    idleDayProbability?: number;
-    instrument?: InstrumentSymbol;
-    liveTransferHazard?: Fraction0to1;
+    dayStop?: DayStopRule | undefined;
+    discounts?: CouponDiscounts | undefined;
+    evalDayPolicy?: DayPolicy | undefined;
+    fundedDayPolicy?: DayPolicy | undefined;
+    idleDayProbability?: number | undefined;
+    instrument?: InstrumentSymbol | undefined;
+    liveTransferHazard?: Fraction0to1 | undefined;
     maxEvalDays: number;
-    minRetainedCushion?: number;
-    payoutRequestPolicy?: PayoutRequestPolicy;
-    payoutRequestSize?: number;
+    minRetainedCushion?: number | undefined;
+    payoutRequestPolicy?: PayoutRequestPolicy | undefined;
+    payoutRequestSize?: number | undefined;
     plan: Plan;
     riskPerTrade: number;
     rrRatio: number;
-    rungSizing?: RungSizing;
+    rungSizing?: RungSizing | undefined;
     seed: number;
-    stopPoints?: number;
+    stopPoints?: number | undefined;
     tradesPerDay: number;
     trials: number;
     winrate: number;

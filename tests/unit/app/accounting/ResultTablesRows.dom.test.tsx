@@ -1,30 +1,28 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { Booking, ConversionResult } from '~/lib/accounting/core/types';
+import {
+    dialogField,
+    dialogTitled,
+    submitDialog,
+    typeInto,
+} from '~tests/unit/components/formDialog';
+import {
+    chooseRowAction,
+    closeRowActions,
+    isRowActionDisabled,
+    openRowActions,
+} from '~tests/unit/components/rowActionsMenu';
 
 import { BookingsTable } from '~/app/[locale]/(dashboard)/profile/accounting/_components/BookingsTable';
 import { UnknownsTable } from '~/app/[locale]/(dashboard)/profile/accounting/_components/ResultTables';
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { LedgerId } from '~/lib/accounting/core/ids';
-
-import {
-    dialogField,
-    dialogTitled,
-    submitDialog,
-    typeInto,
-} from '../../components/formDialog';
-import {
-    chooseRowAction,
-    closeRowActions,
-    isRowActionDisabled,
-    openRowActions,
-} from '../../components/rowActionsMenu';
+import type { Booking, ConversionResult } from '~/lib/accounting/core/types';
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const mutation = {
         mutation: () => ({ isPending: false, mutate: vi.fn() }),
     };
@@ -201,7 +199,7 @@ describe('the run result rows', () => {
         act(() => {
             container
                 .querySelector<HTMLButtonElement>(
-                    ':scope button[aria-label="Add a rule for UNKNOWN SHOP"]',
+                    ':scope button[aria-label="Add rule for UNKNOWN SHOP"]',
                 )
                 ?.click();
         });

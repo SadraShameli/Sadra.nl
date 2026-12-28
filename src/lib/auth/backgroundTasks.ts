@@ -1,5 +1,4 @@
 import type { BetterAuthOptions } from 'better-auth';
-
 import { after } from 'next/server';
 
 type BackgroundTasks = NonNullable<

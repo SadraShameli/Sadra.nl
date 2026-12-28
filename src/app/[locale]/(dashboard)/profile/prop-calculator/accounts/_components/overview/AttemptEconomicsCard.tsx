@@ -1,7 +1,7 @@
 import { Calculator } from 'lucide-react';
 import { memo, useState } from 'react';
 
-import { type ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
 import {
     type FigureColumn,
     figureColumns,
@@ -14,11 +14,11 @@ import { useText } from '~/lib/i18n/useText';
 
 import { CalculationNotes } from './CalculationNotes';
 import { expectedFigureReason } from './expectedFigureReason';
-import { type AttemptEconomicsCardModel } from './overviewModel';
+import type { AttemptEconomicsCardModel } from './overviewModel';
 import { OverviewEmptyPanel, OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
-import { type OverviewText } from './OverviewText';
+import type { OverviewText } from './OverviewText';
 import { TooFewResultsNote } from './TooFewResultsNote';
 
 enum AttemptEconomicsCardColumn {

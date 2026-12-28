@@ -16,7 +16,7 @@ function InputOTP({
         <OTPInput
             className={cn('disabled:cursor-not-allowed', className)}
             containerClassName={cn(
-                'flex items-center gap-2 has-disabled:opacity-50',
+                'flex items-center gap-2 rounded-md has-disabled:opacity-50 has-[[data-slot=input-otp]:focus-visible]:outline-2 has-[[data-slot=input-otp]:focus-visible]:outline-offset-4 has-[[data-slot=input-otp]:focus-visible]:outline-ring has-[[data-slot=input-otp]:focus-visible]:outline-solid',
                 containerClassName,
             )}
             data-slot="input-otp"

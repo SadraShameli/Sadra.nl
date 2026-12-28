@@ -1,6 +1,6 @@
+import type { Seed } from '~/cli/base/seed-group';
 import { db } from '~/server/db';
 import { sensor, sensorUnit } from '~/server/db/schemas/iot';
-import { DatabaseSeeder } from '~/server/db/types';
 
 const SENSORS: ReadonlyArray<{ name: string; unit: string }> = [
     { name: 'Temperature', unit: '°C' },
@@ -13,9 +13,8 @@ const SENSORS: ReadonlyArray<{ name: string; unit: string }> = [
     { name: 'RPM', unit: 'rpm' },
 ];
 
-export default class SeedSensor extends DatabaseSeeder {
-    readonly name = 'iot:sensor';
-    override readonly priority = 110;
+export const sensorSeed: Seed = {
+    name: 'iot:sensor',
 
     async run(): Promise<void> {
         const requiredUnits = [...new Set(SENSORS.map((s) => s.unit))];
@@ -37,5 +36,5 @@ export default class SeedSensor extends DatabaseSeeder {
         if (toInsert.length === 0) return;
         const q2 = db.insert(sensor).values(toInsert);
         await q2;
-    }
-}
+    },
+};

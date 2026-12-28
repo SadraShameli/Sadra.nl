@@ -1,2 +1,2 @@
 include:
-    - docker-compose.production.yml
+    - set-the-command-from-README.md-under-Advanced-in-Dokploy

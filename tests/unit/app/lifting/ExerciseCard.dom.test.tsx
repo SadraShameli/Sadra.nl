@@ -1,13 +1,12 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { type UnitWeight } from '~/lib/lifting/types';
-
 import {
     chooseRowAction,
     confirmRowAction,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
+
+import type { UnitWeight } from '~/lib/lifting/types';
 
 const harness = vi.hoisted(() => ({
     completed: [] as unknown[],
@@ -27,7 +26,7 @@ const harness = vi.hoisted(() => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { recorder } = harness;
 
     return trpcDoubleReact({

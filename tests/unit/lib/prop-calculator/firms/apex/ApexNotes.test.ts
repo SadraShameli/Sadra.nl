@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { SPACED_DOUBLE_HYPHEN } from '~tests/unit/proseDashes';
 
 import { ApexVariant, FirmId } from '~/lib/prop-calculator/core';
 import { isFundedDpEligible } from '~/lib/prop-calculator/core/FundedStateValue';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 import { ApexTraderFunding } from '~/lib/prop-calculator/firms/apex/ApexTraderFunding';
 
-import { SPACED_DOUBLE_HYPHEN } from '../../../../proseDashes';
-
-const notes = new ApexTraderFunding().notes;
+const notes = firmNotesOf(FirmId.Apex);
 
 const FEE_NOTE_MARKER = 'Apex 50K fees are the no-code';
 const COUPON_NOTE_MARKER = 'SAVENOW';

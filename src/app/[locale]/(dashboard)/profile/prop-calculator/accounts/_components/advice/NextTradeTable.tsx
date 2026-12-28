@@ -3,7 +3,7 @@ import {
     uncertainCurrencyText,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/value/valueCardsModel';
 import { withMargin } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/withMargin';
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import { EstimateText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/EstimateText';
 import { InfoNote } from '~/components/InfoNote';
 import {
@@ -13,14 +13,14 @@ import {
     DataTableKind,
 } from '~/components/ui/data-table';
 import { useText } from '~/lib/i18n/useText';
-import { type UncertainValue } from '~/lib/prop-calculator/stats';
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
 
 import {
     type EvSwingRowView,
     type OneStepTreeView,
     ValueSectionKind,
 } from './adviceValueModel';
-import { type ValueFigures } from './outlookFigures';
+import type { ValueFigures } from './outlookFigures';
 
 enum NextTradeColumn {
     Chance = 'chance',

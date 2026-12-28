@@ -4,8 +4,7 @@ import type {
     recordNotFoundErrorMessages,
     storedRecordErrorMessages,
 } from '~/lib/i18n/messages/en/errors/propAccounts/records';
-
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchQuotaErrorMessages: Translated<typeof quotaErrorMessages> = {
     accounts: 'Je kunt hoogstens {limit, number} accounts bewaren',

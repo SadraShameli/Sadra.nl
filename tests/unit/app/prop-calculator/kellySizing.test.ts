@@ -5,7 +5,7 @@ import {
     KellyIndexStatus,
     kellySizing,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/kellySizing';
-import { dollars, type Dollars } from '~/lib/prop-calculator';
+import { type Dollars, dollars } from '~/lib/prop-calculator';
 
 describe('kellySizing (N-18, T22)', () => {
     it('sizes the Kelly index on the realized average risk when a ladder sizes below the configured risk', () => {

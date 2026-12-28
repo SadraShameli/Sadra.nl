@@ -1,11 +1,10 @@
-import type { Booking } from '~/lib/accounting/core/types';
-
 import { ExplainedError, reasonOf } from '~/lib/accounting/core/ExplainedError';
 import {
     isRefusedByProvider,
     RateLimitError,
 } from '~/lib/accounting/core/provider-error';
 import { RetryPolicy } from '~/lib/accounting/core/retry-policy';
+import type { Booking } from '~/lib/accounting/core/types';
 import { errorText } from '~/lib/i18n/ErrorText';
 
 export class HeldBookingError extends ExplainedError {
@@ -36,7 +35,7 @@ export async function lookedUp<T>(lookup: () => Promise<T>): Promise<T> {
         );
     } catch (error) {
         if (error instanceof RateLimitError) {
-            throw new PausedRunError(error.explanation, { cause: error });
+            throw new PausedRunError(error.detail, { cause: error });
         }
         throw new HeldBookingError(
             errorText('accounting.posting.lookupFailed', {

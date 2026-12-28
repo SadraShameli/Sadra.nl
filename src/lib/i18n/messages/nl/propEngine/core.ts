@@ -1,5 +1,5 @@
-import { type propEngineCoreMessages } from '~/lib/i18n/messages/en/propEngine/core';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propEngineCoreMessages } from '~/lib/i18n/messages/en/propEngine/core';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropEngineCoreMessages: Translated<
     typeof propEngineCoreMessages

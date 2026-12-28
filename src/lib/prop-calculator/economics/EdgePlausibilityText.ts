@@ -1,5 +1,5 @@
 import { TRADING_DAYS_PER_MONTH } from '~/lib/prop-calculator/core';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import { compoundedMultiple } from './EdgeMath';
 import {
@@ -14,8 +14,8 @@ export type EdgePlausibilityNoteInputs = Pick<
     EdgePlausibilityInputs,
     'rrRatio' | 'winrate'
 > & {
-    compoundStartDollars?: number;
-    tradesPerDay?: number;
+    compoundStartDollars?: number | undefined;
+    tradesPerDay?: number | undefined;
 };
 
 interface SecondExpectancySource {

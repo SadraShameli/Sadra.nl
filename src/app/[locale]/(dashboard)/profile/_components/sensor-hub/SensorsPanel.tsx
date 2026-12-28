@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Pencil, Plus, Radio, Ruler } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -59,6 +58,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '~/components/ui/select';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useLocaleFormat } from '~/lib/i18n/useText';
 import {
     type SensorCreateInput,
@@ -69,6 +69,7 @@ import {
     sensorUnitUpdateSchema,
 } from '~/lib/schemas/sensor-hub';
 import { useSensorText } from '~/lib/sensors/useSensorText';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import { NewItemAction } from './NewItemAction';
@@ -129,6 +130,11 @@ export function SensorsPanel() {
     const [newOpen, setNewOpen] = useState(false);
     const [editing, setEditing] = useState<null | SensorRow>(null);
     const [unitsOpen, setUnitsOpen] = useState(false);
+    useOnLeave(() => {
+        setNewOpen(false);
+        setEditing(null);
+        setUnitsOpen(false);
+    });
     const scope = useSensorHubScope();
     const { deviceId, locationId } = scope.scope;
 

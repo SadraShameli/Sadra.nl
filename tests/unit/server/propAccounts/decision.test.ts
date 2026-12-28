@@ -1,15 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import {
+    assertUserScopedWhere,
+    insertedColumnValues,
+    readTable,
+} from '~tests/unit/server/fakeDatabase';
 
 import { AccountStage, accountStageLabel } from '~/lib/prop-accounts';
 import { AdviceSource } from '~/lib/prop-calculator/advisor';
 import { PropMutationRejection } from '~/lib/schemas/propAccountOutputs';
 
-import { ACCOUNTS_TEXT } from '../../../stubs/accountsText';
-import {
-    assertUserScopedWhere,
-    insertedColumnValues,
-    readTable,
-} from '../fakeDatabase';
 import {
     accountRow,
     callerFor,

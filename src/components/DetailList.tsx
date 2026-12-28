@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { TextWithInfo } from '~/components/TextWithInfo';
 import { cn } from '~/lib/utilities';
@@ -27,7 +27,7 @@ const VALUE_CLASS: Readonly<Record<DetailListLayout, string>> = {
 
 const ITEM_CLASS: Readonly<Record<DetailListLayout, string>> = {
     [DetailListLayout.Columns]: `${LINE_CLASS} md:contents`,
-    [DetailListLayout.Stacked]: LINE_CLASS,
+    [DetailListLayout.Stacked]: `${LINE_CLASS} md:grid md:grid-cols-[auto_minmax(min-content,1fr)]`,
     [DetailListLayout.Wide]: `${LINE_CLASS} md:contents`,
 };
 

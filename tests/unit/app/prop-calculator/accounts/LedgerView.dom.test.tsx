@@ -1,6 +1,20 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withMessages } from '~tests/stubs/withMessages';
+import {
+    clickColumnHeader,
+    columnTexts,
+} from '~tests/unit/app/prop-calculator/tableSorting';
+import { dialogTitled, typeInto } from '~tests/unit/components/formDialog';
+import {
+    chooseRowAction,
+    confirmRowAction,
+    openRowActions,
+    rowActionItem,
+    rowActionLabels,
+    rowActionsTrigger,
+} from '~tests/unit/components/rowActionsMenu';
 
 import { LedgerView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/ledger/LedgerView';
 import { Locale } from '~/lib/i18n/Locale';
@@ -20,17 +34,6 @@ import {
     serializePlanId,
 } from '~/lib/prop-calculator';
 
-import { withMessages } from '../../../../stubs/withMessages';
-import { dialogTitled, typeInto } from '../../../components/formDialog';
-import {
-    chooseRowAction,
-    confirmRowAction,
-    openRowActions,
-    rowActionItem,
-    rowActionLabels,
-    rowActionsTrigger,
-} from '../../../components/rowActionsMenu';
-import { clickColumnHeader, columnTexts } from '../tableSorting';
 import { detailListEntries } from './detailListEntries';
 
 interface FakeQuery {
@@ -100,7 +103,7 @@ vi.mock('next/navigation', () => ({
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({
         data: { user: { id: USER_ID } },
         error: null,
@@ -109,7 +112,7 @@ vi.mock('~/lib/auth/client', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
 
-import { importSpecifiersOf } from '../../../../importSpecifiers';
+import { describe, expect, it } from 'vitest';
+import { importSpecifiersOf } from '~tests/unit/importSpecifiers';
 
 const VALUE_ROOT = path.join(
     process.cwd(),

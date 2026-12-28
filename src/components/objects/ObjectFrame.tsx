@@ -6,15 +6,14 @@ import { isReducedMotionPreferred } from '~/components/useIsReducedMotion';
 import { cn } from '~/lib/utilities';
 
 import type { LetterState } from './LetterState';
-import type { ObjectKind } from './ObjectPart';
-
 import { isInMotion, type ObjectMotion, playMotion } from './ObjectMotion';
+import type { ObjectKind } from './ObjectPart';
 import { useObjectLean } from './useObjectLean';
 import { useRefusalShake } from './useRefusalShake';
 
 export interface ObjectProps {
-    readonly className?: string;
-    readonly refusals?: number;
+    readonly className?: string | undefined;
+    readonly refusals?: number | undefined;
 }
 
 export interface PoweredObjectProps extends ObjectProps {
@@ -24,7 +23,7 @@ export interface PoweredObjectProps extends ObjectProps {
 interface ObjectFrameProps extends ObjectProps {
     readonly children: ReactNode;
     readonly hoverMotions: readonly ObjectMotion[];
-    readonly isOpen?: boolean;
+    readonly isOpen?: boolean | undefined;
     readonly isPowered?: boolean;
     readonly kind: ObjectKind;
     readonly state?: LetterState;

@@ -1,4 +1,8 @@
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import {
@@ -23,8 +27,8 @@ import {
     ALL_FIRMS,
     ALL_INSTRUMENTS,
     contractLimitAt,
-    dollars,
     type Dollars,
+    dollars,
     formatOneContractRisk,
     fundedStartContractLimit,
     INSTRUMENTS,
@@ -34,10 +38,10 @@ import {
     oneContractRisk,
     placedFundedRiskAt,
     type Plan,
-    retryFee as planRetryFee,
-    points,
     type Points,
+    points,
     resolvePositionSizing,
+    retryFee as planRetryFee,
     TierBasis,
     TradingPhase,
     wholeContractCount,
@@ -48,11 +52,6 @@ import {
     feeEquivalentTradeRisk,
 } from '~/lib/prop-calculator/economics';
 import { simInputsSizingIssue } from '~/lib/prop-calculator/simulator';
-
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
-import { EM_DASH } from '../../proseDashes';
 
 const ALL_PLANS: readonly Plan[] = ALL_FIRMS.flatMap((firm) => firm.plans);
 const DEFAULT_PLAN = defaultCalculatorState().plan;

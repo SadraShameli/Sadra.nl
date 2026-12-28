@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     ladderRungPlacements,
@@ -65,7 +67,6 @@ import {
     type RuinFirstFallback,
 } from '~/lib/prop-calculator/economics';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
 import {
     RUIN_FIXTURE_BANKROLL_CENTS,
     RUIN_FIXTURE_RUIN_FIRST_ORDER,

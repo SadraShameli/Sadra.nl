@@ -9,9 +9,10 @@ import {
     Pencil,
     Upload,
 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 
 import { StatusBadge } from '~/components/dashboard';
+import { IntentLink } from '~/components/IntentLink';
 import { MissingValue } from '~/components/MissingValue';
 import { useIsPagePending } from '~/components/PendingPage';
 import { RetryFailedLoads } from '~/components/RetryFailedLoads';
@@ -54,12 +55,12 @@ import {
     isEndedAccountRow,
     usdCentsText,
 } from '~/lib/prop-accounts';
-import { type AccountsText } from '~/lib/prop-accounts/core';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import { routes } from '~/lib/site/routes';
 import { parseEnum } from '~/lib/utilities';
 import { useTRPC } from '~/trpc/react';
 
-import { type AccountDetailText } from './AccountDetailText';
+import type { AccountDetailText } from './AccountDetailText';
 import {
     ACCOUNT_LIST_INPUT,
     accountFirmLabel,
@@ -80,7 +81,7 @@ import {
     NextActionFigure,
     NextPayoutFigure,
 } from './AccountValueCells';
-import { type AccountValueColumns } from './accountValueColumns';
+import type { AccountValueColumns } from './accountValueColumns';
 import {
     firmKeyOfOption,
     type LedgerOnlyFirmOption,
@@ -517,15 +518,19 @@ function accountColumns(
         },
         {
             accessorFn: ({ account }) => copyGroupNameOf(groupNames, account),
-            cell: ({ row: { original: row } }) =>
-                copyGroupNameOf(groupNames, row.account) ??
-                t('accounts.noCopyGroup'),
+            cell: ({ row: { original: row } }) => (
+                <bdi>
+                    {copyGroupNameOf(groupNames, row.account) ??
+                        t('accounts.noCopyGroup')}
+                </bdi>
+            ),
             header: t('accounts.column.copyGroup'),
             id: AccountColumn.CopyGroup,
         },
         {
             accessorFn: ({ account }) => account.notes ?? '',
-            cell: ({ row: { original: row } }) => row.account.notes,
+            cell: ({ row: { original: row } }) =>
+                row.account.notes ? <bdi>{row.account.notes}</bdi> : null,
             header: t('accounts.column.notes'),
             id: AccountColumn.Notes,
             meta: { isShortened: true },
@@ -673,13 +678,12 @@ function AccountNameCell({
     return (
         <div className="flex min-w-48 flex-col gap-0.5 whitespace-normal">
             <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <Link
+                <IntentLink
                     className="font-medium underline-offset-4 hover:underline"
                     href={routes.propCalculator.accounts.detail(account.id)}
-                    prefetch
                 >
-                    {account.label}
-                </Link>
+                    <bdi>{account.label}</bdi>
+                </IntentLink>
                 {status !== null && (
                     <StatusBadge tone={status.tone}>{status.label}</StatusBadge>
                 )}
@@ -689,7 +693,11 @@ function AccountNameCell({
             </span>
             {account.tags.length > 0 && (
                 <span className="line-clamp-1 text-xs font-normal text-muted-foreground">
-                    {account.tags.map((tag) => `#${tag}`).join(' ')}
+                    {account.tags.map((tag, index) => (
+                        <Fragment key={tag}>
+                            {index > 0 && ' '}#<bdi>{tag}</bdi>
+                        </Fragment>
+                    ))}
                 </span>
             )}
             {row.planIssue !== null && (
@@ -836,7 +844,7 @@ function valueCell(
         columns: AccountValueColumns,
         account: AccountListRow['account'],
     ) => React.ReactNode,
-): DataTableColumn<AccountListRow>['cell'] {
+): NonNullable<DataTableColumn<AccountListRow>['cell']> {
     return ({ row: { original: row } }) => {
         if (!isActiveAccount(row.account)) {
             return (

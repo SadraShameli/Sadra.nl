@@ -11,7 +11,7 @@ import {
     Text,
     View,
 } from '@react-pdf/renderer';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { displayUrl } from '~/lib/displayUrl';
 import { type ResumeFormat, ResumePdfKind } from '~/lib/resume';
@@ -242,7 +242,7 @@ function Entry({
 }: {
     entry: CvEntry;
     format: ResumeFormat;
-    sectionTitle?: string;
+    sectionTitle?: string | undefined;
     startOnNewPage: boolean;
 }) {
     const depth = entry.depth ?? 0;
@@ -368,7 +368,7 @@ function EntrySections({
 }: {
     entries: readonly CvEntry[];
     format: ResumeFormat;
-    startOnNewPage?: boolean;
+    startOnNewPage?: boolean | undefined;
     title: string;
 }) {
     return entries.map((entry, index) => (
@@ -481,7 +481,7 @@ function Section({
     wrap?: boolean;
 }) {
     return (
-        <View style={title ? styles.sectionStart : undefined} wrap={wrap}>
+        <View {...(title && { style: styles.sectionStart })} wrap={wrap}>
             {title && <SectionLabel title={title} />}
             {children}
         </View>

@@ -1,4 +1,4 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import {
@@ -8,6 +8,8 @@ import {
 import { emptyCv } from '~/app/[locale]/(dashboard)/profile/resume/_components/cvEditor/emptyCv';
 import { requireRootUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
+import { routes } from '~/lib/site/routes';
 
 export async function generateMetadata(): Promise<Metadata> {
     const { t } = await serverText('resume.cvs');
@@ -30,7 +32,7 @@ export default async function NewCvPage() {
 }
 
 async function NewCvContent() {
-    await requireRootUser();
+    await requireRootUser(loginRedirectFor(routes.resume.cvNew));
     const {
         format: { locale },
         t,

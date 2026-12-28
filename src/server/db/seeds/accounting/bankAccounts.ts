@@ -1,7 +1,6 @@
-import type { CurrencyCode } from '~/lib/accounting/core/types';
-
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { LedgerId } from '~/lib/accounting/core/ids';
+import type { CurrencyCode } from '~/lib/accounting/core/types';
 
 enum CredentialLabel {
     Rise = 'Main - Rise',
@@ -11,11 +10,6 @@ enum CredentialLabel {
 export interface SeedBankAccount {
     currency: CurrencyCode;
     ledger: SeedLedger;
-}
-
-export interface SeededBankAccounts {
-    accounts: readonly SeedBankAccount[];
-    isOverride: boolean;
 }
 
 interface SeedLedger {
@@ -61,13 +55,11 @@ const OVERRIDES_BY_LABEL = new Map<CredentialLabel, readonly SeedBankAccount[]>(
     ],
 );
 
-export function seedBankAccountsFor(label: string): SeededBankAccounts {
-    const override = isCredentialLabel(label)
+export function seedBankAccountsFor(label: string): readonly SeedBankAccount[] {
+    const own = isCredentialLabel(label)
         ? OVERRIDES_BY_LABEL.get(label)
         : undefined;
-    return override === undefined
-        ? { accounts: DEFAULT_BANK_ACCOUNTS, isOverride: false }
-        : { accounts: override, isOverride: true };
+    return own ?? DEFAULT_BANK_ACCOUNTS;
 }
 
 function isCredentialLabel(label: string): label is CredentialLabel {

@@ -1,5 +1,6 @@
-import { type CommandDef, parseArgs } from 'citty';
 import { stripVTControlCharacters } from 'node:util';
+
+import { type CommandDef, parseArgs } from 'citty';
 import { describe, expect, it, vi } from 'vitest';
 
 import {
@@ -52,7 +53,7 @@ import {
 } from '~/lib/prop-calculator/economics';
 import { simulateBankrollTimeline } from '~/lib/prop-calculator/portfolioTimeline';
 
-import { capturedExitCode, resetExitCode, restoreExitCode } from './exitCode';
+import { capturedExitCode, resetExitCode } from './exitCode';
 import { acceptedFlags, flagsNamedButNotAccepted } from './helpFlags';
 
 const SMALL_PLAN = ['--firm', 'mffu', '--variant', 'rapid-eod'];
@@ -71,7 +72,7 @@ async function capturedFailure(
     args: unknown,
     argv: string[],
 ): Promise<{
-    exitCode: number | string | undefined;
+    exitCode: number | string;
     stderr: string;
     stdout: string;
 }> {
@@ -91,7 +92,6 @@ async function capturedFailure(
                 return true;
             }),
     ];
-    const previous = process.exitCode;
     resetExitCode();
     try {
         await command.run?.({ args, cmd: command, rawArgs: argv } as never);
@@ -102,7 +102,7 @@ async function capturedFailure(
         };
     } finally {
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(previous);
+        resetExitCode();
     }
 }
 
@@ -121,12 +121,12 @@ async function capturedRun(
             }),
         vi.spyOn(process.stderr, 'write').mockImplementation(() => true),
     ];
-    const exitCode = process.exitCode;
+    resetExitCode();
     try {
         await command.run?.({ args, cmd: command, rawArgs: argv } as never);
     } finally {
         for (const spy of writeSpies) spy.mockRestore();
-        restoreExitCode(exitCode);
+        resetExitCode();
     }
     return written.join('');
 }

@@ -64,7 +64,7 @@ interface LedgerReportQuery {
 
 interface Selection {
     readonly grouping: AccountingGrouping;
-    readonly range?: AccountingDateRange;
+    readonly range?: AccountingDateRange | undefined;
 }
 
 const NO_RETURN_SCOPE: ReturnScope = { income: [], spending: [] };

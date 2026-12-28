@@ -1,11 +1,11 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import { FirmPlanSummary } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/FirmPlanSummary';
 import { readablePlanName } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/readablePlanName';
 import { ALL_FIRMS } from '~/lib/prop-calculator';
-
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 
 describe('FirmPlanSummary (27, 151)', () => {
     it.each(ALL_FIRMS)(
@@ -23,7 +23,7 @@ describe('FirmPlanSummary (27, 151)', () => {
             expect(shown.textContent).not.toMatch(/\b(?:DD|DLL)\b/u);
             expect(shown.textContent).toContain('Your share of payouts');
             expect(shown.textContent).toContain('First payout: ');
-            for (const note of firm.notes) {
+            for (const note of firmNotesOf(firm.id)) {
                 expect(shown.textContent).not.toContain(note);
             }
             const link = shown.querySelector('a');

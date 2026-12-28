@@ -1,4 +1,4 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import { AccountEditPage } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountEditPage';
@@ -7,6 +7,7 @@ import {
     accountLabelOf,
     openAccountPage,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/accountIdParameter';
+import { FreshVisit } from '~/components/FreshVisit';
 import { PageTransition } from '~/components/PageTransition';
 import { PendingPage } from '~/components/PendingPage';
 import { serverText } from '~/lib/i18n/serverText';
@@ -71,7 +72,9 @@ async function EditPropAccountContent({
     ]);
     return (
         <HydrateClient>
-            <AccountEditPage id={id} />
+            <FreshVisit>
+                <AccountEditPage id={id} />
+            </FreshVisit>
         </HydrateClient>
     );
 }

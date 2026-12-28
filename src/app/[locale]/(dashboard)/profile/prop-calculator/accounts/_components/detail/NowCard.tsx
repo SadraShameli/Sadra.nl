@@ -1,6 +1,6 @@
 import { CircleAlert } from 'lucide-react';
 
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import {
     type AccountValueColumns,
     AtRiskKind,
@@ -9,8 +9,8 @@ import {
     type NextActionView,
     NextPayoutKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountValueColumns';
-import { type LastFigures } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/lastFigures';
-import { type OverviewAlert } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import type { LastFigures } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/lastFigures';
+import type { OverviewAlert } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import { PendingText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/PendingText';
 import { sentenceOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
 import { StatStrip, type StatStripItem } from '~/components/StatStrip';
@@ -25,8 +25,8 @@ import {
     type SnapshotPlausibilityIssue,
 } from '~/lib/prop-calculator/advisor';
 
-import { type AccountFigures } from './accountFigures';
-import { type AccountRoom } from './accountRoom';
+import type { AccountFigures } from './accountFigures';
+import type { AccountRoom } from './accountRoom';
 
 type StripFigures = Pick<AccountFigures, 'atRisk' | 'expected' | 'nextPayout'>;
 
@@ -175,6 +175,7 @@ export function PendingNow() {
         <>
             <StatusRow
                 detail={<PendingText characters={90} />}
+                isPending
                 title={<PendingText characters={30} />}
                 tone={StatusTone.Neutral}
             />

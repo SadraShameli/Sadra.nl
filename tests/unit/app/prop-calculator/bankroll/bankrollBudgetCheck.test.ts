@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     bankrollBudgetCheck,
@@ -11,8 +12,6 @@ import {
     EconomicsReason,
     type Quantity,
 } from '~/lib/prop-calculator/economics';
-
-import { TOOL_PAGES_TEXT } from '../../../../stubs/toolPagesText';
 
 function minimum(
     budget: number,

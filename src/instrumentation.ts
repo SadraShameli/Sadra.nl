@@ -1,35 +1,38 @@
-import * as Sentry from '@sentry/nextjs';
+import type { Instrumentation } from 'next';
 
-import {
-    sentryBaseOptions,
-    sentryTunnel,
-    withAbsoluteFilename,
-} from '~/lib/observability/SentryOptions';
+import { hideFiguresAt } from '~/lib/observability/figures';
+
+const LONGEST_POSTING_ENDS_WITHIN_MS = 55_000;
+
+export const onRequestError: Instrumentation.onRequestError = async (
+    ...failure
+) => {
+    if (
+        process.env.NEXT_RUNTIME !== 'nodejs' ||
+        !process.env.NEXT_PUBLIC_SENTRY_DSN
+    ) {
+        return;
+    }
+    const [error, , { routePath }] = failure;
+    hideFiguresAt(error, routePath);
+    const { reportRequestError } =
+        await import('~/lib/observability/server-sentry');
+    await reportRequestError(...failure);
+};
 
 export async function register(): Promise<void> {
-    if (process.env.NEXT_RUNTIME === 'nodejs') await import('zod/compile');
-    if (!process.env.SENTRY_DSN) return;
-
-    const common = {
-        dsn: process.env.SENTRY_DSN,
-        ...sentryBaseOptions({
-            nodeEnvironment: process.env.NODE_ENV,
-        }),
-    };
-
-    if (process.env.NEXT_RUNTIME === 'nodejs') {
-        Sentry.init({
-            ...common,
-            integrations: [
-                Sentry.serveTunnelIntegration(sentryTunnel),
-                Sentry.rewriteFramesIntegration({
-                    iteratee: withAbsoluteFilename,
-                }),
-            ],
-        });
-    } else if (process.env.NEXT_RUNTIME === 'edge') {
-        Sentry.init(common);
+    if (process.env.NEXT_RUNTIME !== 'nodejs') return;
+    const { endWithoutWaiting } = await import('~/server/stopping');
+    endWithoutWaiting(LONGEST_POSTING_ENDS_WITHIN_MS);
+    if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
+        const { startServerReports } =
+            await import('~/lib/observability/server-sentry');
+        startServerReports(process.env.NEXT_PUBLIC_SENTRY_DSN);
     }
+    const { checkImageLibrary } = await import('~/server/imageLibrary');
+    void checkImageLibrary();
+    const { startMail } = await import('~/server/email/mail');
+    startMail();
+    const { startHousekeeping } = await import('~/server/housekeeping');
+    startHousekeeping();
 }
-
-export const onRequestError = Sentry.captureRequestError;

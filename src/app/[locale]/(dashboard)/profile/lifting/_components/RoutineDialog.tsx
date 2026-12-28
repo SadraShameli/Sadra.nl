@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
@@ -12,15 +11,17 @@ import { FormDialog } from '~/components/FormDialog';
 import { FormTextField } from '~/components/FormFields';
 import { Button } from '~/components/ui/button';
 import { Dialog } from '~/components/ui/dialog';
+import { useOnLeave } from '~/components/useOnLeave';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { useText } from '~/lib/i18n/useText';
-import { type ExerciseNames } from '~/lib/lifting/exerciseNames';
+import type { ExerciseNames } from '~/lib/lifting/exerciseNames';
 import {
     type ExerciseDraft,
     exerciseProblems,
     hasExerciseProblem,
 } from '~/lib/lifting/programs/ProgramDraft';
 import { formNameSchema } from '~/lib/schemas/formText';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { ExerciseListEditor } from './ExerciseListEditor';
@@ -59,6 +60,7 @@ const routineFormSchema = z.object({
 export function AddRoutineButton() {
     const { t } = useText('lifting');
     const [isOpen, setIsOpen] = useState(false);
+    useOnLeave(() => setIsOpen(false));
     return (
         <>
             <Button onClick={() => setIsOpen(true)} type="button">

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 import {
     calibrateStepProbability,
@@ -6,8 +7,6 @@ import {
     type TradePathResult,
 } from '~/lib/prop-calculator/core/TradePathSimulation';
 import { mulberry32 } from '~/lib/prop-calculator/rng';
-
-import { scriptedRng } from '../scriptedRng';
 
 function alwaysStepDown() {
     return 0.99;

@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     ConductCategory,
@@ -19,8 +21,6 @@ import {
     LiveTriggerScope,
 } from '~/lib/prop-calculator/advisor';
 import { FundedDpModelGapKind } from '~/lib/prop-calculator/core';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 const DIFFERENCE_REASON_SOURCE = path.join(
     process.cwd(),

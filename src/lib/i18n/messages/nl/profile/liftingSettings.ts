@@ -1,5 +1,5 @@
-import { type profileLiftingSettingsMessages } from '~/lib/i18n/messages/en/profile/liftingSettings';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { profileLiftingSettingsMessages } from '~/lib/i18n/messages/en/profile/liftingSettings';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchProfileLiftingSettingsMessages: Translated<
     typeof profileLiftingSettingsMessages

@@ -26,7 +26,7 @@ import {
 } from './dayPolicyValidation';
 import { runReplayDay } from './replayDay';
 import { SIM_DEFAULTS } from './SimDefaults';
-import { type DayRunOptions, type SimInputs } from './types';
+import type { DayRunOptions, SimInputs } from './types';
 
 const MAX_INTRADAY_PATH_STEPS = 100_000;
 

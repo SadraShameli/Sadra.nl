@@ -1,6 +1,5 @@
-import type { ReactNode } from 'react';
-
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 
 import { ToolPanel } from '~/components/ToolPanel';
 import { cn } from '~/lib/utilities';

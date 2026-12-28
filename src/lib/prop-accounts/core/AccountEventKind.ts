@@ -29,7 +29,7 @@ export interface AccountEventChange {
 export type AccountEventChangeValue = boolean | null | number | string;
 
 export interface AccountEventDetail {
-    readonly bustCause?: BustCause;
+    readonly bustCause?: BustCause | undefined;
     readonly changes: readonly AccountEventChange[];
     readonly note: null | string;
 }

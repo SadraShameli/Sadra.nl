@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import {
     DataTable,
@@ -8,8 +9,6 @@ import {
     DataTableColumnKind,
     DataTableKind,
 } from '~/components/ui/data-table';
-
-import { typeInto } from '../formDialog';
 
 interface Payment {
     readonly amount: null | number;

@@ -1,8 +1,7 @@
 'use client';
 
-import { useMotionValueEvent } from 'framer-motion';
 import { useTranslations } from 'next-intl';
-import { useRef, useState } from 'react';
+import { type ComponentType, lazy, Suspense, useRef, useState } from 'react';
 
 import { RevealState } from '~/app/[locale]/(app)/_components/home/chapter/useReveal';
 import { useTitleReveal } from '~/app/[locale]/(app)/_components/home/chapter/useTitleReveal';
@@ -13,14 +12,26 @@ import {
     useStage,
 } from '~/app/[locale]/(app)/_components/home/stage/useStage';
 import { useStageProgress } from '~/app/[locale]/(app)/_components/home/stage/useStageProgress';
+import { useLiveValue } from '~/app/[locale]/(app)/_components/home/useLiveValue';
 import { RevealWord } from '~/components/RevealWord';
 import { Toggle } from '~/components/ui/toggle';
 import { HeroMode, siteContent } from '~/lib/site/content';
 import { MarketStatus } from '~/lib/site/NyseBell';
+import type { LiveValue } from '~/lib/site/scroll/LiveValue';
 import { StageKind, type WatchContent } from '~/lib/site/stage/StageRecipe';
 import { cn } from '~/lib/utilities';
 
-import { HeroWatchFallback } from './HeroWatchFallback';
+interface LoadedWatch {
+    readonly default: ComponentType<{ readonly progress: LiveValue<number> }>;
+}
+
+const HeroWatchFallback = lazy(async (): Promise<LoadedWatch> => {
+    try {
+        return await import('./HeroWatchFallback');
+    } catch {
+        return { default: NoWatch };
+    }
+});
 
 const ENGINEER_FROM = 0.5;
 const MODE_PROGRESS: Readonly<Record<HeroMode, number>> = {
@@ -52,7 +63,7 @@ export function HeroStage() {
     );
     const { canvasKey, status } = useStage(canvas, loadWatch, exact);
 
-    useMotionValueEvent(exact, 'change', (value) =>
+    useLiveValue(exact, (value) =>
         setMode(value > ENGINEER_FROM ? HeroMode.Engineer : HeroMode.Trader),
     );
 
@@ -96,7 +107,9 @@ export function HeroStage() {
                         ref={canvas}
                     />
                     {status === StageStatus.Unavailable ? (
-                        <HeroWatchFallback progress={exact} />
+                        <Suspense fallback={null}>
+                            <HeroWatchFallback progress={exact} />
+                        </Suspense>
                     ) : null}
                 </div>
                 <div className="absolute inset-x-0 top-0 bottom-(--stage-overhang) mx-auto flex max-w-site flex-col justify-end px-6 pb-[13svh] wide-stage:justify-center wide-stage:pt-header wide-stage:pb-0">
@@ -146,7 +159,7 @@ function HeroWord({
         <Toggle
             aria-label={word}
             className={cn(
-                'hero-word h-auto min-w-0 justify-start md:h-auto md:min-w-0 gap-0 rounded-none bg-transparent p-0 text-left font-[inherit] text-[length:inherit] leading-[inherit] tracking-[inherit] hover:bg-transparent hover:text-ink focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-camel',
+                'hero-word h-auto min-w-0 justify-start gap-0 rounded-none bg-transparent p-0 text-left font-[inherit] text-[length:inherit] leading-[inherit] tracking-[inherit] hover:bg-transparent hover:text-ink md:h-auto md:min-w-0',
                 isActive ? 'text-ink' : 'text-ink-soft',
                 className,
             )}
@@ -160,6 +173,10 @@ function HeroWord({
             </RevealWord>
         </Toggle>
     );
+}
+
+function NoWatch(): null {
+    return null;
 }
 
 function watchLoader(status: WatchContent['status']): StageLoader {

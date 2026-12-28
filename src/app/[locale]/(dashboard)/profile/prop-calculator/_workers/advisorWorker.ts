@@ -9,11 +9,10 @@ import {
 import { errorText } from '~/lib/i18n/ErrorText';
 import { findFirm, withPlanOptIns } from '~/lib/prop-calculator';
 
-import {
-    advisorRequestOutcomeOf,
-    advisorValueOutcomeOf,
-    type AdvisorWorkerRequest,
-    type AdvisorWorkerResult,
+import { advisorRequestOutcomeOf, advisorValueOutcomeOf } from './advisorJobs';
+import type {
+    AdvisorWorkerRequest,
+    AdvisorWorkerResult,
 } from './advisorWorkerMessages';
 
 function fail(runId: number, reason: string): void {

@@ -11,7 +11,9 @@ import {
     PopoverContent,
     PopoverTrigger,
 } from '~/components/ui/popover';
+import { spokenName } from '~/components/ui/spokenName';
 import { ToggleGroup, ToggleGroupItem } from '~/components/ui/toggle-group';
+import { useOnLeave } from '~/components/useOnLeave';
 import { cn } from '~/lib/utilities';
 
 const HOURS_PER_DAY = 24;
@@ -113,13 +115,16 @@ function TimeInput({
 }) {
     const t = useTranslations('common.time');
     const [isOpen, setIsOpen] = React.useState(false);
+    useOnLeave(() => setIsOpen(false));
     const time = ClockTime.parse(value);
     const change = (next: ClockTime) => onValueChange(next.toString());
     return (
         <Popover onOpenChange={setIsOpen} open={isOpen}>
             <PopoverTrigger asChild>
                 <Button
-                    aria-label={ariaLabel}
+                    aria-label={
+                        ariaLabel && spokenName(ariaLabel, time.toString())
+                    }
                     className={cn(
                         'h-10 justify-between gap-2 px-3 font-normal text-ink tabular-nums has-[>svg]:px-3 md:h-9',
                         FIELD_SURFACE_CLASS,
@@ -136,6 +141,7 @@ function TimeInput({
             </PopoverTrigger>
             <PopoverContent
                 align="start"
+                aria-label={ariaLabel}
                 className="flex w-auto gap-1 rounded-2xl p-1.5"
             >
                 <TimeColumn

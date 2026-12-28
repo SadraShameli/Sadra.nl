@@ -2,7 +2,7 @@
 
 import { TriangleAlert } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { Alert, AlertDescription } from '~/components/ui/alert';
 import { Button } from '~/components/ui/button';
@@ -14,7 +14,7 @@ export interface LoadedQuery {
 }
 
 interface LoadNoticeProperties {
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly noun: string;
     readonly query: LoadedQuery;
 }
@@ -43,7 +43,7 @@ export function LoadErrorNotice({
     noun,
     onRetry,
 }: {
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly isRefresh?: boolean;
     readonly noun: string;
     readonly onRetry: () => void;

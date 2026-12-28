@@ -1,15 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
-
-import { GOAL_STATUS } from '~/lib/lifting/types';
-import { liftingGoalRouter } from '~/server/api/routers/lifting/goal';
-import { createCallerFactory } from '~/server/api/trpc';
-
 import {
     assertUserScopedWhere,
     createFakeDatabase,
     readTable,
     writeTable,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
+
+import { GOAL_STATUS } from '~/lib/lifting/types';
+import { liftingGoalRouter } from '~/server/api/routers/lifting/goal';
+import { createCallerFactory } from '~/server/api/trpc';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {

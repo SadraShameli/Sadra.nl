@@ -1,13 +1,13 @@
 import { type UsdCents, usdCents } from '~/lib/prop-accounts/core';
 import { meanStandardError } from '~/lib/prop-calculator/stats';
 
-import { type MonthlyStatement } from './MonthlyStatement';
+import type { MonthlyStatement } from './MonthlyStatement';
 import {
     roundCents,
     type SampledEstimate,
     sampledRate,
 } from './PortfolioLedger';
-import { type RealizedNetPerSlot } from './RealizedNetPerSlot';
+import type { RealizedNetPerSlot } from './RealizedNetPerSlot';
 
 export interface Repeatability {
     readonly overall: null | PortfolioRepeatabilityStats;

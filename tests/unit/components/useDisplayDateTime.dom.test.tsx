@@ -1,9 +1,8 @@
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { withEnglishMessages } from '~tests/stubs/withMessages';
 
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
-
-import { withEnglishMessages } from '../../stubs/withMessages';
 
 function Started({ value }: { readonly value: string }) {
     return useDisplayDateTime()(value);

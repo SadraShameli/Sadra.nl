@@ -1,9 +1,6 @@
 import { TRPCClientError } from '@trpc/client';
 import { act, Activity, type ReactNode, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { type ContactInput } from '~/lib/schemas/contact';
-
 import {
     clickButton,
     inputNamed,
@@ -12,28 +9,22 @@ import {
     submitForm,
     typeInto,
     unmountAll,
-} from '../auth/authScreen';
+} from '~tests/unit/app/auth/authScreen';
+
+import { discardShownVisit } from '~/components/pageVisit';
+import type { ContactInput } from '~/lib/schemas/contact';
 
 const sendMessage = vi.hoisted(() =>
     vi.fn<(input: ContactInput) => Promise<{ ok: boolean }>>(),
 );
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
-vi.mock('~/trpc/react', () => ({
-    useTRPC: () => ({
-        contact: {
-            send: {
-                mutationOptions: (options: object) => ({
-                    ...options,
-                    mutationFn: sendMessage,
-                }),
-            },
-        },
+vi.mock('~/trpc/browserClient', () => ({
+    createBrowserClient: () => ({
+        contact: { send: { mutate: sendMessage } },
     }),
 }));
 
-const { QueryClient, QueryClientProvider } =
-    await import('@tanstack/react-query');
 const { default: ContactPage } =
     await import('~/app/[locale]/(app)/contact/page');
 const { NavigationBlockerProvider } =
@@ -97,10 +88,9 @@ async function sendValidMessage(): Promise<void> {
 }
 
 function Site({ children }: { readonly children: ReactNode }) {
-    const [client] = useState(() => new QueryClient());
     const [isAway, setIsAway] = useState(false);
     return (
-        <QueryClientProvider client={client}>
+        <>
             <button onClick={() => setIsAway(!isAway)} type="button">
                 Travel
             </button>
@@ -109,7 +99,7 @@ function Site({ children }: { readonly children: ReactNode }) {
                     {children}
                 </Activity>
             </NavigationBlockerProvider>
-        </QueryClientProvider>
+        </>
     );
 }
 
@@ -184,7 +174,9 @@ describe('contact page', () => {
             answer.resolve({ ok: true });
             await settle();
         });
-        expect(document.querySelector('h1')?.textContent).toBe('Message sent');
+        expect(document.querySelector('h1')?.textContent).toBe(
+            'Message received',
+        );
     });
 
     it.each([
@@ -228,7 +220,7 @@ describe('contact page', () => {
         expect(written?.dataset.state).toBe('sealed');
         expect(letterText()).not.toBe('');
         const title = document.querySelector('h1');
-        expect(title?.textContent).toBe('Message sent');
+        expect(title?.textContent).toBe('Message received');
         expect(document.activeElement).toBe(title);
         expect(document.body.textContent).toContain('Thanks, I’ll reply soon.');
         expect(document.querySelector('form')).toBeNull();
@@ -257,12 +249,29 @@ describe('contact page', () => {
         await clickButton(/Travel/);
         expect(messageField().value).toBe(MESSAGE.message);
         await sendValidMessage();
-        expect(document.querySelector('h1')?.textContent).toBe('Message sent');
+        expect(document.querySelector('h1')?.textContent).toBe(
+            'Message received',
+        );
         await clickButton(/Travel/);
         await clickButton(/Travel/);
         expect(document.querySelector('h1')?.textContent).toBe('Contact');
         expect(messageField().value).toBe('');
         expect(inputNamed('name').value).toBe(MESSAGE.name);
+    });
+
+    it('forgets a draft once leaving without it was confirmed', async () => {
+        await openPage();
+        await typeInto('name', MESSAGE.name);
+        await writeMessage(MESSAGE.message);
+        await act(async () => {
+            discardShownVisit();
+            await settle();
+        });
+        expect(isUnloadHeld()).toBe(false);
+        await clickButton(/Travel/);
+        await clickButton(/Travel/);
+        expect(messageField().value).toBe('');
+        expect(inputNamed('name').value).toBe('');
     });
 
     it('has one h1, unique ids and a form that never puts the message in the url', async () => {

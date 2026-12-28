@@ -1,34 +1,22 @@
-import { act, type ReactNode } from 'react';
+import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { Recommendation, TradeAssessmentRow } from '~/lib/trading/types';
+import {
+    statStripLabels,
+    statStripValue,
+} from '~tests/unit/app/prop-calculator/statStripValue';
 
 import { AnalysisReport } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/AnalysisReport';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { outcomeTally } from '~/lib/trading/analytics';
 import { scoreAssessment } from '~/lib/trading/scoring';
+import type { Recommendation, TradeAssessmentRow } from '~/lib/trading/types';
 
-import {
-    statStripLabels,
-    statStripValue,
-} from '../prop-calculator/statStripValue';
 import { assessment } from './assessmentFixture';
 
 vi.mock('~/lib/trading/actions', () => ({
     recordAssessmentOutcome: vi.fn(() => Promise.resolve()),
     saveAssessment: vi.fn(() => Promise.resolve({ id: 'saved' })),
-}));
-vi.mock('framer-motion', () => ({
-    motion: {
-        div: ({
-            children,
-            className,
-        }: {
-            children?: ReactNode;
-            className?: string;
-        }) => <div className={className}>{children}</div>,
-    },
 }));
 vi.mock('next/navigation', () => ({
     useRouter: () => ({ refresh: vi.fn() }),

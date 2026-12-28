@@ -18,7 +18,7 @@ import {
     WorkerTaskPhase,
     type WorkerTaskState,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
-import { type PayoutSweepResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/payoutSweepWorkerMessages';
+import type { PayoutSweepResult } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/payoutSweepWorkerMessages';
 import { PayoutSizeSweepResultKind } from '~/lib/prop-calculator/advisor';
 
 interface TestRequest {
@@ -219,6 +219,24 @@ describe('useCachedWorkerTask', () => {
         expect(latest.current?.state).toMatchObject({
             phase: WorkerTaskPhase.Done,
             result: result('cached'),
+        });
+    });
+
+    it('shows a result another reader cached while this one waited for the debounce', () => {
+        render(job('a'), DEBOUNCE_MS);
+        finish(result('a'));
+        render(job('b'), DEBOUNCE_MS);
+        expect(phase()).toBe(WorkerTaskPhase.Running);
+
+        cache.set(ComputationId.PayoutSweep, 'key-b', result('elsewhere'));
+        act(() => {
+            vi.advanceTimersByTime(DEBOUNCE_MS);
+        });
+
+        expect(fakeWorker.runSpy).toHaveBeenCalledTimes(1);
+        expect(latest.current?.state).toMatchObject({
+            phase: WorkerTaskPhase.Done,
+            result: result('elsewhere'),
         });
     });
 

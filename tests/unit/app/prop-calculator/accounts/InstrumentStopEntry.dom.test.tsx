@@ -1,6 +1,8 @@
 import { act, type ReactNode, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withMessages } from '~tests/stubs/withMessages';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import {
     DEFAULT_ENTRY_INSTRUMENT,
@@ -8,9 +10,6 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/InstrumentStopEntry';
 import { Locale } from '~/lib/i18n/Locale';
 import { InstrumentSymbol } from '~/lib/prop-calculator';
-
-import { withMessages } from '../../../../stubs/withMessages';
-import { typeInto } from '../../../components/formDialog';
 
 vi.mock('~/components/ui/select', () => ({
     Select: ({

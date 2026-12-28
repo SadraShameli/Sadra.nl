@@ -41,7 +41,7 @@ const harness = vi.hoisted(() => {
             {},
             {
                 get(_target, key) {
-                    if (typeof key !== 'string') return;
+                    if (typeof key !== 'string') return undefined;
                     if (key === 'query') return () => failed;
                     if (key === 'mutation') {
                         return () => ({
@@ -65,7 +65,7 @@ vi.mock('next/navigation', () => ({
     useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
     useSearchParams: () => new URLSearchParams(),
 }));
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({
         data: { user: { id: 'user-a' } },
         error: null,
@@ -73,7 +73,7 @@ vi.mock('~/lib/auth/client', () => ({
     }),
 }));
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         abortableQueryTransport: {},
         procedures: {

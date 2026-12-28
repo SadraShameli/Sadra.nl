@@ -1,6 +1,6 @@
 import { startOfWeek } from 'date-fns';
 
-import { type WeekStart } from '~/lib/lifting/types';
+import type { WeekStart } from '~/lib/lifting/types';
 
 export function calendarWeekStart(weekStart: undefined | WeekStart): 0 | 1 {
     return weekStart === 'sun' ? 0 : 1;

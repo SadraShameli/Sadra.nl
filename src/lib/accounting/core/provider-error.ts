@@ -2,7 +2,7 @@ import { errorText } from '~/lib/i18n/ErrorText';
 import { withoutSecrets } from '~/lib/observability/Redaction';
 
 import { FIRST_SERVER_ERROR, REQUEST_TIMEOUT } from './answerText';
-import { ExplainedError } from './ExplainedError';
+import { ExplainedError, UnforeseenError } from './ExplainedError';
 
 const FIRST_CLIENT_ERROR = 400;
 export const TOO_MANY_REQUESTS = 429;
@@ -10,12 +10,12 @@ const MINUTE_MS = 60_000;
 
 export abstract class AccountingProviderError extends ExplainedError {
     protected constructor(
-        explanation: string,
+        detail: string,
         readonly status: number,
         answer?: string,
     ) {
         super(
-            explanation,
+            detail,
             answer === undefined
                 ? undefined
                 : { cause: new Error(withoutSecrets(answer)) },
@@ -40,6 +40,20 @@ export class RateLimitError extends AccountingProviderError {
         );
         this.name = 'RateLimitError';
     }
+}
+
+export function isExpectedAnswer(error: unknown): boolean {
+    if (
+        !(error instanceof ExplainedError) ||
+        error instanceof UnforeseenError
+    ) {
+        return false;
+    }
+    return (
+        isRefusedByProvider(error) ||
+        error.cause === undefined ||
+        isExpectedAnswer(error.cause)
+    );
 }
 
 export function isRefusedByProvider(error: unknown): boolean {

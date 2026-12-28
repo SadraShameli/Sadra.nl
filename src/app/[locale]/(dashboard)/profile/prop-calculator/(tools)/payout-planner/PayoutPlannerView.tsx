@@ -28,11 +28,8 @@ import {
     shownPayoutInputs,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutPlannerFields';
 import {
-    isTerminalPayoutGate,
-    payoutBlockReasonText,
     payoutFirmMinimumMessage,
     payoutMissingInputText,
-    payoutPathStepText,
     type PayoutPlannerAccountInput,
     type PayoutPlannerBlockedResult,
     type PayoutPlannerReadyResult,
@@ -57,12 +54,17 @@ import {
     sweepVerdict,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutSweepVerdict';
 import {
+    isTerminalPayoutGate,
+    payoutBlockReasonText,
+    payoutPathStepText,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/payoutPlanner/payoutTexts';
+import {
     SAMPLE_AMOUNT,
     SAMPLE_ERROR,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/pendingSamples';
 import { ToolId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
 import { ToolPageHeading } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPageHeading';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
 import { ToolSearch } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolSearch';
 import {
     type CachedWorkerJob,
@@ -149,7 +151,7 @@ import {
     type ValueNotModeledResult,
     ValueResultKind,
 } from '~/lib/prop-calculator/advisor/value';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import { shareOfTrialsText } from '~/lib/prop-calculator/simulator';
 import { noiseVerdict } from '~/lib/prop-calculator/stats';
 import { PayoutPlannerUrlParameter } from '~/lib/schemas/payoutPlannerUrlParameter';
@@ -675,7 +677,7 @@ function PayoutPlannerInputs({
                 />
             )}
             <FieldRow
-                className="[&>[data-slot=field]:last-child:nth-child(odd)]:col-span-2"
+                className="[&>[data-slot=field]:last-child:nth-child(odd)]:col-span-full"
                 columns={2}
                 isPairedOnPhone
             >
@@ -720,7 +722,7 @@ function PayoutPlannerInputs({
                 label={t('more')}
             >
                 <FieldRow
-                    className="[&>[data-slot=field]:last-child:nth-child(odd)]:col-span-2"
+                    className="[&>[data-slot=field]:last-child:nth-child(odd)]:col-span-full"
                     columns={2}
                     isPairedOnPhone
                 >
@@ -1619,6 +1621,7 @@ function PendingReadiness({ result }: PendingReadinessProperties) {
                     <SampledText>{lines.detail}</SampledText>
                 )
             }
+            isPending
             title={
                 lines === null ? (
                     <SkeletonText className="w-full max-w-sm" />

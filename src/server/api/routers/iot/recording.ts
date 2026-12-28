@@ -13,7 +13,7 @@ import {
     type ContextType,
     createTRPCRouter,
     deviceProcedure,
-    protectedProcedure,
+    publicProcedure,
 } from '~/server/api/trpc';
 import {
     type PublicRecording,
@@ -154,32 +154,33 @@ export const recordingsRouter = createTRPCRouter({
             );
             const fileName = getRecordingFileName(new Date());
 
-            const q = ctx.db.insert(recording).values({
-                device_id: ctx.device.id,
-                duration_seconds: durationSeconds,
-                file,
-                file_name: fileName,
-                location_id: ctx.device.location_id,
-            });
-            await q;
-
             const [loc] = await ctx.db
                 .select({ name: location.name })
                 .from(location)
                 .where(eq(location.id, ctx.device.location_id))
                 .limit(1);
 
-            scheduleFanOut(
-                'recording_created',
-                (text, to) =>
-                    new RecordingCreatedEmail(text, to, {
-                        deviceName: ctx.device.name,
-                        durationSeconds,
-                        fileName,
-                        locationName: loc?.name ?? undefined,
-                    }),
-                'recording.notify',
-            );
+            await ctx.db.transaction(async (transaction) => {
+                await transaction.insert(recording).values({
+                    device_id: ctx.device.id,
+                    duration_seconds: durationSeconds,
+                    file,
+                    file_name: fileName,
+                    location_id: ctx.device.location_id,
+                });
+                await scheduleFanOut(
+                    transaction,
+                    'recording_created',
+                    (text, to) =>
+                        new RecordingCreatedEmail(text, to, {
+                            deviceName: ctx.device.name,
+                            durationSeconds,
+                            fileName,
+                            locationName: loc?.name ?? undefined,
+                        }),
+                    'recording.notify',
+                );
+            });
 
             return { status: 201 };
         }),
@@ -191,19 +192,19 @@ export const recordingsRouter = createTRPCRouter({
             return { ok: true };
         }),
 
-    getRecordingNoFile: protectedProcedure
+    getRecordingNoFile: publicProcedure
         .input(recordingProperties)
         .query(async ({ ctx, input }) => {
             return await getRecordingNoFile(input, ctx);
         }),
 
-    getRecordings: protectedProcedure
+    getRecordings: publicProcedure
         .input(recordingsPageProperties.prefault({}))
         .query(async ({ ctx, input }) => {
             return { data: await findPublicRecordings(ctx, input) };
         }),
 
-    getRecordingsNoFile: protectedProcedure
+    getRecordingsNoFile: publicProcedure
         .input(recordingsPageProperties.prefault({}))
         .query(async ({ ctx, input }) => {
             return await getRecordingsNoFile(input, ctx);

@@ -1,13 +1,16 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { LiveView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/live/LiveView';
 import { EvalLadderScope } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/AppliedEvalLadderNotice';
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
-import { type CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import {
     ALL_FIRMS,
     FirmId,
@@ -22,9 +25,6 @@ import {
     LiveApplicabilityKind,
     livePlanApplicability,
 } from '~/lib/prop-calculator/firms';
-
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
-import { typeInto } from '../../components/formDialog';
 
 interface RulebookQueryResult {
     data: RulebookParameters | undefined;
@@ -41,12 +41,12 @@ const sessionMock = vi.fn(() => ({
     isPending: false,
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => sessionMock(),
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

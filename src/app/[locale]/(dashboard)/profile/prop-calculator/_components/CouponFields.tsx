@@ -12,12 +12,12 @@ import {
     FieldRow,
 } from '~/components/ui/field';
 import { Separator } from '~/components/ui/separator';
-import { type TitleTag } from '~/components/ui/title-tag';
+import type { TitleTag } from '~/components/ui/title-tag';
 import { Toggle } from '~/components/ui/toggle';
 import { useText } from '~/lib/i18n/useText';
-import { type Plan } from '~/lib/prop-calculator';
+import type { Plan } from '~/lib/prop-calculator';
 
-import { type CouponDiscountFields } from './couponDiscounts';
+import type { CouponDiscountFields } from './couponDiscounts';
 import {
     describeActivationFee,
     describeEvalFee,
@@ -52,7 +52,7 @@ export function CouponFields({
 }: {
     readonly accountCount: number;
     readonly discounts: CouponDiscountFields;
-    readonly errors?: Partial<Record<CouponPercentName, string>>;
+    readonly errors?: Partial<Record<CouponPercentName, string | undefined>>;
     readonly idPrefix?: string;
     readonly onChange: (patch: Partial<CouponDiscountFields>) => void;
     readonly onReset?: () => void;
@@ -210,7 +210,7 @@ function DiscountField({
     value,
 }: {
     readonly children?: ReactNode;
-    readonly error?: string;
+    readonly error?: string | undefined;
     readonly id: string;
     readonly info?: string;
     readonly isDisabled?: boolean;

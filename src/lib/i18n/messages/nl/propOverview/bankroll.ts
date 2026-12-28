@@ -1,5 +1,5 @@
-import { type propOverviewBankrollMessages } from '~/lib/i18n/messages/en/propOverview/bankroll';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewBankrollMessages } from '~/lib/i18n/messages/en/propOverview/bankroll';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewBankrollMessages: Translated<
     typeof propOverviewBankrollMessages

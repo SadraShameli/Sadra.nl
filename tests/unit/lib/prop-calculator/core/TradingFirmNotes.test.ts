@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { SPACED_DOUBLE_HYPHEN } from '~tests/unit/proseDashes';
 
 import {
     E8FuturesVariant,
@@ -7,37 +8,27 @@ import {
     FundedNextVariant,
     InstrumentSymbol,
     TradeifyVariant,
-    TradingFirm,
+    type TradingFirm,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 import {
     ALL_FIRMS,
     buildMffuRapidLivePlan,
     findFirm,
+    firmNotesOf,
     LIVE_PLAN_BUILDERS,
 } from '~/lib/prop-calculator/firms';
 import { E8Futures } from '~/lib/prop-calculator/firms/e8futures/E8Futures';
-import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
 
-import { SPACED_DOUBLE_HYPHEN } from '../../../proseDashes';
-
-class NotesLessFirm extends TradingFirm {
-    readonly displayName = 'NotesLessFirm';
-    readonly id = FirmId.TopStep;
-    readonly plans = [];
-    readonly website = 'https://example.invalid';
-}
-
-describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
+describe('Firm notes (live-verified 2026-09-10, MFFU only)', () => {
     it('MFFU documents its supported platforms and the Rapid EOD inactivity rule', () => {
-        const notes = new MyFundedFutures().notes;
+        const notes = firmNotesOf(FirmId.Mffu);
         expect(notes.some((note) => note.includes('NinjaTrader'))).toBe(true);
         expect(notes.some((note) => note.includes('Tradovate'))).toBe(true);
         expect(notes.some((note) => note.includes('7 consecutive'))).toBe(true);
     });
 
-    it('a firm that does not override notes correctly inherits an empty array from TradingFirm, with zero code changes (every registered firm now documents live-verification notes of its own)', () => {
-        expect(new NotesLessFirm().notes).toStrictEqual([]);
+    it('every registered firm documents live-verification notes of its own', () => {
         for (const firm of [
             FirmId.AlphaFutures,
             FirmId.Apex,
@@ -50,12 +41,12 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
             FirmId.Tpt,
             FirmId.Tradeify,
         ]) {
-            expect(findFirm(firm)?.notes.length).toBeGreaterThan(0);
+            expect(firmNotesOf(firm).length).toBeGreaterThan(0);
         }
     });
 
     it('FundedNext documents its live-verified minTradingDays fix, the firm-wide inactivity rule, and the payoutFloorEffect gap found on re-audit', () => {
-        const notes = findFirm(FirmId.FundedNext)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.FundedNext);
         expect(
             notes.some((note) => note.includes('minimum-trading-days')),
         ).toBe(true);
@@ -68,7 +59,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('FundedNext documents the Rapid Daily dead minPayoutProfit fix and the Rapid Pro payout-cadence fix found on deep re-audit', () => {
-        const notes = findFirm(FirmId.FundedNext)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.FundedNext);
         expect(
             notes.some((note) =>
                 note.includes("Rapid Daily's minPayoutProfit"),
@@ -83,24 +74,24 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
 
     it('Apex, Lucid, and Tradeify document their minPayoutRequest fallback-chain fixes', () => {
         expect(
-            findFirm(FirmId.Apex)?.notes.some((note) =>
+            firmNotesOf(FirmId.Apex).some((note) =>
                 note.includes('minPayoutRequest'),
             ),
         ).toBe(true);
         expect(
-            findFirm(FirmId.Lucid)?.notes.some((note) =>
+            firmNotesOf(FirmId.Lucid).some((note) =>
                 note.includes('minPayoutRequest'),
             ),
         ).toBe(true);
         expect(
-            findFirm(FirmId.Tradeify)?.notes.some((note) =>
+            firmNotesOf(FirmId.Tradeify).some((note) =>
                 note.includes('minPayoutRequest'),
             ),
         ).toBe(true);
     });
 
     it("MyFundedFutures documents the CLUB coupon code and Builder's separately-confirmed discount tiers", () => {
-        const notes = new MyFundedFutures().notes;
+        const notes = firmNotesOf(FirmId.Mffu);
         expect(notes.some((note) => note.includes('CODE: CLUB'))).toBe(true);
         expect(notes.some((note) => note.includes('50%OFF'))).toBe(true);
         expect(
@@ -111,7 +102,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('FundedNext documents the FNFLEX/RAPID coupon codes, their confirmed percentages, and the Legacy-exclusion fact', () => {
-        const notes = findFirm(FirmId.FundedNext)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.FundedNext);
         expect(notes.some((note) => note.includes('FNFLEX (~47% off'))).toBe(
             true,
         );
@@ -131,7 +122,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('Tradeify documents the standing monthly promo code and its confirmed 30-50% range, the one-time-subscription confirmation, and the banner-artifact caveat', () => {
-        const notes = findFirm(FirmId.Tradeify)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.Tradeify);
         expect(
             notes.some((note) => note.includes('monthly-renamed promo code')),
         ).toBe(true);
@@ -143,7 +134,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('AlphaFutures documents the TRADINGVIEW code at its confirmed 50% and the lower-confidence DIRECT35 secondary offer with its percentage and all-four-sizes scoping', () => {
-        const notes = findFirm(FirmId.AlphaFutures)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.AlphaFutures);
         expect(
             notes.some((note) => note.includes('50% off all evaluations')),
         ).toBe(true);
@@ -158,7 +149,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it("Take Profit Trader documents the NOFEE40 coupon's exact two-field mechanics", () => {
-        const notes = findFirm(FirmId.Tpt)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.Tpt);
         expect(notes.some((note) => note.includes('NOFEE40'))).toBe(true);
         expect(
             notes.some((note) =>
@@ -176,7 +167,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('Apex documents the SAVENOW scope with its confirmed percentage, the March 1, 2026 fee-model change, and the product-picker 5-Pack bundle prices', () => {
-        const notes = findFirm(FirmId.Apex)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.Apex);
         expect(notes.some((note) => note.includes('up to 90% off'))).toBe(true);
         expect(notes.some((note) => note.includes('March 1, 2026'))).toBe(true);
         expect(
@@ -185,7 +176,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('Apex drops the unsourced SAVENOW exclusion from resets and PA activation fees and cites the Coupon Codes article instead (N-33)', () => {
-        const notes = findFirm(FirmId.Apex)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.Apex);
         const savenowNote = notes.find((note) => note.includes('SAVENOW'));
         for (const note of notes) {
             expect(note).not.toContain(
@@ -204,7 +195,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('Apex says a re-buy after the SAVENOW expiry is still priced at the --eval-discount rate under T9, so it is under-priced (N-33)', () => {
-        const savenowNote = findFirm(FirmId.Apex)?.notes.find((note) =>
+        const savenowNote = firmNotesOf(FirmId.Apex).find((note) =>
             note.includes('SAVENOW'),
         );
         expect(savenowNote).toContain(
@@ -213,7 +204,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('Apex lists the No Activation Fee Intraday 5-Pack prices from the product picker (N-33)', () => {
-        const packNote = findFirm(FirmId.Apex)?.notes.find((note) =>
+        const packNote = firmNotesOf(FirmId.Apex).find((note) =>
             note.includes('5-Pack Evaluation Bundle'),
         );
         expect(packNote).toContain(
@@ -222,14 +213,14 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('TopStep documents the Responsible Trading Discount as a structural price variant, not a coupon code', () => {
-        const notes = findFirm(FirmId.TopStep)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.TopStep);
         expect(
             notes.some((note) => note.includes('Responsible Trading Discount')),
         ).toBe(true);
     });
 
     it('Lucid documents the automatic DLL-ON promo and the no-DLL reset add-on as modeled, and the VAULT code as a typed code', () => {
-        const notes = findFirm(FirmId.Lucid)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.Lucid);
         expect(notes.some((note) => note.includes('addonPromos'))).toBe(true);
         expect(notes.some((note) => note.includes('VAULT'))).toBe(true);
         expect(
@@ -245,7 +236,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('Lucid fee note names the undiscountable add-on and promo on evals and resets, and no longer says --eval-discount scales the combined price (N-52)', () => {
-        const notes = findFirm(FirmId.Lucid)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.Lucid);
         const feeNotes = notes.filter((note) => note.startsWith('Fee basis'));
         expect(feeNotes).toHaveLength(1);
         const [feeNote = ''] = feeNotes;
@@ -267,7 +258,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('TopStep notes state the published $95 No-fee reset, the LFA payout gate and the confirmed LFA 90/10 split', () => {
-        const notes = findFirm(FirmId.TopStep)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.TopStep);
         expect(
             notes.some((note) =>
                 note.includes(
@@ -289,7 +280,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('TopStep LFA notes describe the shipped live model (R-10): the $1,000 static floor, seed payouts, the Reserve, the capital channel and the liquidation payout', () => {
-        const notes = findFirm(FirmId.TopStep)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.TopStep);
         const stale = [
             'liveDrawdown is null',
             'no bust condition at all',
@@ -320,7 +311,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('TopStep LFA notes describe the net-trading-profit tier basis, the wired lot caps and the Daily Loss Limit Safeguard (WP18g: N-57, N-58)', () => {
-        const notes = findFirm(FirmId.TopStep)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.TopStep);
         for (const phrase of [
             'are NOT wired into an actual ContractLimitConfig',
             'a Friday-only safeguard that drops the DLL further',
@@ -345,7 +336,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('TopStep LFA notes describe the end-of-day tier timing with 10 Active Trading Days per tier and the Safeguard reading after a Reserve deposit (WP18h: N-59)', () => {
-        const notes = findFirm(FirmId.TopStep)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.TopStep);
         for (const phrase of [
             'has no day-count concept and applies the new tier',
             "the new tier's DLL also applies intraday",
@@ -372,7 +363,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
 
     it('no firm note names the retired resolveContractLimit; the contract-limit notes name contractLimitAt instead (WP21b)', () => {
         const offenders = ALL_FIRMS.flatMap((firm) =>
-            firm.notes
+            firmNotesOf(firm.id)
                 .filter((note) => note.includes('resolveContractLimit'))
                 .map(() => firm.id),
         );
@@ -384,7 +375,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
             FirmId.Tradeify,
         ]) {
             expect(
-                findFirm(firm)?.notes.some((note) =>
+                firmNotesOf(firm).some((note) =>
                     note.includes('contractLimitAt'),
                 ),
             ).toBe(true);
@@ -394,14 +385,14 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     it("notes that describe Tradeify's scaling daily loss limit name its PeakIntradayProfit tier basis, never PeakSessionCloseProfit, across every firm (WP21b, WP23)", () => {
         const subject = "Tradeify's scaling daily loss limit uses TierBasis.";
         const stale = ALL_FIRMS.filter((firm) =>
-            firm.notes.some((note) =>
+            firmNotesOf(firm.id).some((note) =>
                 note.includes(`${subject}PeakSessionCloseProfit`),
             ),
         ).map((firm) => firm.id);
         expect(stale).toStrictEqual([]);
         for (const firm of [FirmId.E8Futures, FirmId.Lucid, FirmId.TopStep]) {
             expect(
-                findFirm(firm)?.notes.some((note) =>
+                firmNotesOf(firm).some((note) =>
                     note.includes(`${subject}PeakIntradayProfit`),
                 ),
             ).toBe(true);
@@ -409,7 +400,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('Tradeify keeps one Select contract-scaling note, not two overlapping ones (WP21b)', () => {
-        const notes = findFirm(FirmId.Tradeify)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.Tradeify);
         const selectTierNotes = notes.filter((note) =>
             note.includes('SELECT_CONTRACT_LIMITS'),
         );
@@ -426,7 +417,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it("Lucid's Flex DLL note cites the pasted homepage config's per-tier figures instead of calling $1,200 an unconfirmed analogy (WP21b)", () => {
-        const notes = findFirm(FirmId.Lucid)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.Lucid);
         expect(
             notes.some((note) =>
                 note.includes(
@@ -445,12 +436,12 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('TopStep notes use no em dashes', () => {
-        const notes = findFirm(FirmId.TopStep)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.TopStep);
         expect(notes.some((note) => note.includes('\u{2014}'))).toBe(false);
     });
 
     it('Lucid notes name the prop live route to the LucidDaily transition credit (R-4)', () => {
-        const notes = findFirm(FirmId.Lucid)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.Lucid);
         expect(
             notes.some((note) =>
                 note.includes('it is reachable by direct construction'),
@@ -466,7 +457,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('TopStep notes name only identifiers that still exist: the shared TOPSTEP_PAYOUT_POLICY, never the deleted TRADER_SHARE', () => {
-        const notes = findFirm(FirmId.TopStep)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.TopStep);
         expect(notes.some((note) => note.includes('TRADER_SHARE'))).toBe(false);
         expect(
             notes.some((note) =>
@@ -476,7 +467,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('TopStep discloses that article 14289835 extends the Responsible Trading Discount to Express Funded Account Activations without a published amount', () => {
-        const notes = findFirm(FirmId.TopStep)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.TopStep);
         expect(
             notes.some((note) =>
                 note.includes(
@@ -492,7 +483,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('Tradeify notes match the code: the $109 Select reset, no deleted bulkDiscountFactor, and Apex and TopStep tiers on SessionOpenProfit', () => {
-        const notes = findFirm(FirmId.Tradeify)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.Tradeify);
         expect(notes.some((note) => note.includes('bulkDiscountFactor'))).toBe(
             false,
         );
@@ -512,7 +503,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('E8 Futures notes match the code: code E8 is not a site-wide 25%, Zero tiers name their TierBasis, and LadderSearch no longer reads plan.drawdown.lock', () => {
-        const notes = new E8Futures().notes;
+        const notes = firmNotesOf(FirmId.E8Futures);
         expect(
             notes.some((note) =>
                 note.includes('standing, site-wide 25% discount'),
@@ -538,7 +529,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it("E8 Futures documents the E8 coupon's exact eval-fee cut and the confirmed 5-payout lifetime cap", () => {
-        const notes = findFirm(FirmId.E8Futures)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.E8Futures);
         expect(notes.some((note) => note.includes('Coupon code "E8"'))).toBe(
             true,
         );
@@ -560,11 +551,11 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
         });
         if (!signature) throw new Error('E8 Signature 50K plan not found');
         expect(
-            firm.notes.some((note) =>
+            firmNotesOf(firm.id).some((note) =>
                 note.includes('Corrected 2026-09-18 to dollars(100)'),
             ),
         ).toBe(false);
-        const note = firm.notes.find((n) =>
+        const note = firmNotesOf(firm.id).find((n) =>
             n.startsWith("Signature's minPayoutRequest"),
         );
         expect(note).toContain(`dollars(${signature.minPayoutRequest})`);
@@ -572,7 +563,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('E8 Futures notes describe margin-based micro caps and list-price Zero fees, without the superseded premises', () => {
-        const notes = new E8Futures().notes;
+        const notes = firmNotesOf(FirmId.E8Futures);
         expect(
             notes.some((note) =>
                 note.includes("doesn't distinguish mini vs micro"),
@@ -590,7 +581,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('the Alpha Qualified Reset note states how optimize dp values the reset, never that it does not model it (N-34, WP24)', () => {
-        const notes = findFirm(FirmId.AlphaFutures)?.notes ?? [];
+        const notes = firmNotesOf(FirmId.AlphaFutures);
         const resetNote = notes.find((note) =>
             note.startsWith('The Qualified Account Reset'),
         );
@@ -603,14 +594,14 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
     });
 
     it('no firm note names the deleted tryFundedPayout; payout notes name FundedCycleTracker.tryPayout instead (WP24)', () => {
-        const notes = ALL_FIRMS.flatMap((firm) => firm.notes);
+        const notes = ALL_FIRMS.flatMap((firm) => firmNotesOf(firm.id));
 
         expect(notes.some((note) => note.includes('tryFundedPayout'))).toBe(
             false,
         );
         for (const firmId of [FirmId.E8Futures, FirmId.Lucid]) {
             expect(
-                (findFirm(firmId)?.notes ?? []).some((note) =>
+                firmNotesOf(firmId).some((note) =>
                     note.includes('FundedCycleTracker.tryPayout'),
                 ),
             ).toBe(true);
@@ -621,7 +612,7 @@ describe('TradingFirm.notes (live-verified 2026-09-10, MFFU only)', () => {
 function firmNotes(firmId: FirmId): readonly string[] {
     const firm = findFirm(firmId);
     if (firm === undefined) throw new Error(`firm ${firmId} not registered`);
-    return firm.notes;
+    return firmNotesOf(firm.id);
 }
 
 function firmPlans(firmId: FirmId): TradingFirm['plans'] {
@@ -647,7 +638,9 @@ function noteOf(firmId: FirmId, marker: string): string {
 describe('firm notes match the current engine (WP26 notes audit)', () => {
     it('no firm note says an unset minPayoutRequest inherits minPayoutProfit, since the Plan default is $0', () => {
         const offenders = ALL_FIRMS.filter((firm) =>
-            firm.notes.some((note) => note.includes('inherit minPayoutProfit')),
+            firmNotesOf(firm.id).some((note) =>
+                note.includes('inherit minPayoutProfit'),
+            ),
         ).map((firm) => firm.id);
 
         expect(offenders).toStrictEqual([]);
@@ -666,7 +659,7 @@ describe('firm notes match the current engine (WP26 notes audit)', () => {
 
     it('no firm note says the engine lacks an eval/funded idle-day split, and the notes that rely on it name evalMaxConsecutiveIdleDays', () => {
         const offenders = ALL_FIRMS.filter((firm) =>
-            firm.notes.some(
+            firmNotesOf(firm.id).some(
                 (note) =>
                     note.includes('no eval/funded split') ||
                     note.includes('no eval/funded phase split'),
@@ -699,7 +692,7 @@ describe('firm notes match the current engine (WP26 notes audit)', () => {
 
     it('no firm note uses an em dash', () => {
         const offenders = ALL_FIRMS.filter((firm) =>
-            firm.notes.some((note) => note.includes('\u{2014}')),
+            firmNotesOf(firm.id).some((note) => note.includes('\u{2014}')),
         ).map((firm) => firm.id);
 
         expect(offenders).toStrictEqual([]);

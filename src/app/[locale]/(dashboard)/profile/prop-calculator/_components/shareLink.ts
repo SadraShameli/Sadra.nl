@@ -1,7 +1,7 @@
 import { splitLocale } from '~/lib/i18n/localePath';
 
 import { pageEncodeOptions } from './calculatorUrlSync';
-import { type CalculatorState } from './types';
+import type { CalculatorState } from './types';
 import { encodeState, type EncodeStateOptions } from './urlState';
 
 export function buildShareLink(

@@ -5,7 +5,7 @@ import {
     type LucideIcon,
     TriangleAlert,
 } from 'lucide-react';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { ErrorTextLine } from '~/components/ErrorTextLine';
 import { cn } from '~/lib/utilities';
@@ -28,14 +28,16 @@ export function StatusRow({
     actions,
     className,
     detail,
+    isPending = false,
     meter,
     title,
     tone,
     value,
 }: {
     readonly actions?: ReactNode;
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly detail?: ReactNode;
+    readonly isPending?: boolean;
     readonly meter?: { readonly filled: number; readonly total: number };
     readonly title: ReactNode;
     readonly tone: StatusTone;
@@ -44,12 +46,13 @@ export function StatusRow({
     const Icon = STATUS_ICON[tone];
     return (
         <div
+            aria-busy={isPending || undefined}
             className={cn(
                 'app-status-row',
                 'flex flex-col gap-3 rounded-2xl border border-line px-4 py-3',
                 className,
             )}
-            role="status"
+            role={isPending ? undefined : 'status'}
         >
             <div className="flex flex-wrap items-center gap-3">
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-ink">

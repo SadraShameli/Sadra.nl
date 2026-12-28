@@ -1,9 +1,9 @@
 'use client';
 
 import {
-    min as earliestOf,
     endOfMonth,
     max as latestOf,
+    min as earliestOf,
     startOfDay,
     startOfMonth,
     startOfYear,
@@ -12,7 +12,7 @@ import {
 } from 'date-fns';
 import { CalendarIcon } from 'lucide-react';
 import * as React from 'react';
-import { type DateRange } from 'react-day-picker';
+import type { DateRange } from 'react-day-picker';
 
 import { Button } from '~/components/ui/button';
 import { Calendar, type CalendarWeekStart } from '~/components/ui/calendar';
@@ -30,9 +30,11 @@ import {
     SheetSide,
     SheetTitle,
 } from '~/components/ui/sheet';
+import { spokenName } from '~/components/ui/spokenName';
 import { useDoesMediaMatch } from '~/components/useDoesMediaMatch';
 import { useIsClient } from '~/components/useIsClient';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import { useOnLeave } from '~/components/useOnLeave';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
 import { localIsoDate, parseLocalDate } from '~/lib/localDate';
 import { cn } from '~/lib/utilities';
@@ -52,12 +54,12 @@ enum QuickRange {
 
 interface DatePickerProperties {
     align?: 'center' | 'end' | 'start';
-    'aria-describedby'?: string;
+    'aria-describedby'?: string | undefined;
     'aria-invalid'?: boolean;
     className?: string;
     disabled?: boolean;
     id?: string;
-    maxDate?: Date;
+    maxDate?: Date | undefined;
     minDate?: Date;
     onChange: (date: Date | undefined) => void;
     placeholder?: string;
@@ -66,19 +68,19 @@ interface DatePickerProperties {
 }
 
 interface DateRangePickerProperties {
-    align?: 'center' | 'end' | 'start';
+    align?: 'center' | 'end' | 'start' | undefined;
     'aria-label'?: string;
-    calendarStart?: Date;
+    calendarStart?: Date | undefined;
     className?: string;
     disabled?: boolean;
     id?: string;
-    maxDate?: Date;
-    minDate?: Date;
+    maxDate?: Date | undefined;
+    minDate?: Date | undefined;
     onChange: (range: DateRange | undefined) => void;
     placeholder?: string;
     span?: DateSpan;
     value: DateRange | undefined;
-    weekStartsOn?: CalendarWeekStart;
+    weekStartsOn?: CalendarWeekStart | undefined;
 }
 
 const WIDE_SCREEN = '(width >= 768px)';
@@ -145,6 +147,14 @@ export function DateRangePicker({
     const isClient = useIsClient();
     const isWide = useDoesMediaMatch(WIDE_SCREEN);
     const [isOpen, setIsOpen] = React.useState(false);
+    useOnLeave(() => setIsOpen(false));
+    const chosen =
+        value?.from && isClient
+            ? formatRange(format, value.from, value.to)
+            : undefined;
+    const shown = value?.from
+        ? chosen
+        : (placeholder ?? t('datePicker.pickRange'));
     const pickCalendar = (
         <RangeCalendar
             {...calendar}
@@ -161,7 +171,7 @@ export function DateRangePicker({
         <Popover onOpenChange={setIsOpen} open={isOpen && isWide}>
             <PopoverTrigger asChild>
                 <Button
-                    aria-label={ariaLabel}
+                    aria-label={ariaLabel && spokenName(ariaLabel, shown)}
                     className={cn(
                         'h-10 justify-between gap-2 px-3 text-left font-normal text-ink has-[>svg]:px-3 md:h-9',
                         FIELD_SURFACE_CLASS,
@@ -172,16 +182,15 @@ export function DateRangePicker({
                     type="button"
                     variant={null}
                 >
-                    <span className="min-w-0 truncate">
-                        {value?.from
-                            ? isClient &&
-                              formatRange(format, value.from, value.to)
-                            : (placeholder ?? t('datePicker.pickRange'))}
-                    </span>
+                    <span className="min-w-0 truncate">{shown}</span>
                     <CalendarIcon className="size-4 text-muted-foreground" />
                 </Button>
             </PopoverTrigger>
-            <PopoverContent align={align} className={CALENDAR_POPOVER_CLASS}>
+            <PopoverContent
+                align={align}
+                aria-label={ariaLabel ?? t('datePicker.pickRange')}
+                className={CALENDAR_POPOVER_CLASS}
+            >
                 {pickCalendar}
             </PopoverContent>
             <Sheet onOpenChange={setIsOpen} open={isOpen && !isWide}>
@@ -232,7 +241,10 @@ function formatRange(
 function quickRange(
     quick: QuickRange,
     today: Date,
-    { max, min }: { readonly max?: Date; readonly min?: Date },
+    {
+        max,
+        min,
+    }: { readonly max?: Date | undefined; readonly min?: Date | undefined },
 ): null | { from: Date; to: Date } {
     const { from, to } = wholeQuickRange(quick, today);
     const start = min === undefined ? from : latestOf([from, min]);
@@ -315,9 +327,10 @@ function RangeCalendar({
                     ...(minDate === undefined ? [] : [{ before: minDate }]),
                     ...(lastDay === undefined ? [] : [{ after: lastDay }]),
                 ]}
-                endMonth={
-                    isPast || calendarStart !== undefined ? lastDay : undefined
-                }
+                {...(lastDay !== undefined &&
+                    (isPast || calendarStart !== undefined) && {
+                        endMonth: lastDay,
+                    })}
                 key={String(isWide)}
                 mode="range"
                 numberOfMonths={isWide ? 2 : 1}

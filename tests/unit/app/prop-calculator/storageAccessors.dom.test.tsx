@@ -5,6 +5,7 @@ import {
     isScenarioImportDone,
     markScenarioImportDone,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/savedScenarioSync';
+import type * as BrowserStorage from '~/lib/browserStorage';
 
 class MemoryStorage {
     readonly values = new Map<string, string>();
@@ -23,7 +24,8 @@ const stores = vi.hoisted(() => ({
     session: null as MemoryStorage | null,
 }));
 
-vi.mock('~/lib/browserStorage', () => ({
+vi.mock('~/lib/browserStorage', async (importOriginal) => ({
+    ...(await importOriginal<typeof BrowserStorage>()),
     localStorageOrNull: () => stores.local,
     sessionStorageOrNull: () => stores.session,
 }));

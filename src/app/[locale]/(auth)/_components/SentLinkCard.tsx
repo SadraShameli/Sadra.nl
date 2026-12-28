@@ -3,7 +3,7 @@
 import { secondsToMilliseconds } from 'date-fns';
 import { Mail } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { ObjectCardNotice } from '~/components/ObjectCardNotice';
 import { Letter, LetterState } from '~/components/objects';
@@ -16,7 +16,7 @@ import { useLocaleFormat } from '~/lib/i18n/useText';
 import { AuthCard } from './AuthCard';
 import { BackToLogin } from './BackToLogin';
 import { Countdown } from './Countdown';
-import { type PendingEmail } from './pendingEmail';
+import type { PendingEmail } from './pendingEmail';
 import { ResendButton } from './ResendButton';
 import { SentAddress } from './SentAddress';
 import { TabTitle } from './TabTitle';

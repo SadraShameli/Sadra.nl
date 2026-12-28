@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     type AccountState,
@@ -25,8 +26,6 @@ import {
     type ReconstructedFundedOrEvalAccount,
 } from '~/lib/prop-calculator/advisor';
 import { NOISE_STANDARD_ERRORS } from '~/lib/prop-calculator/stats';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 const APEX_EOD_ID: PlanId = {
     accountSize: 50_000,

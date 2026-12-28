@@ -1,4 +1,4 @@
-import { type ComponentProps } from 'react';
+import type { ComponentProps } from 'react';
 
 import { CHART_SIZE_CLASS, ChartSize } from '~/components/ChartSkeleton';
 import { EmptyState } from '~/components/ui/empty-state';
@@ -9,7 +9,7 @@ export function ChartEmpty({
     size = ChartSize.Standard,
     ...properties
 }: Omit<ComponentProps<typeof EmptyState>, 'size'> & {
-    readonly size?: ChartSize;
+    readonly size?: ChartSize | undefined;
 }) {
     return (
         <EmptyState

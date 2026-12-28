@@ -1,5 +1,4 @@
-body:has(.app-dashboard)
-    :is(
+:is(
         a,
         button,
         input,
@@ -20,8 +19,7 @@ body:has(.app-dashboard)
         [data-slot='input-group-control'],
         [data-slot='tags-input-input'],
         [role^='menuitem'],
-        [role='option'],
-        [role='tabpanel']
+        [role='option']
     ) {
     --tw-ring-offset-shadow: 0 0 #0000;
     --tw-ring-shadow: 0 0 #0000;

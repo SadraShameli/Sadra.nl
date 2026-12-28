@@ -1,6 +1,29 @@
 import { describe, expect, it, vi } from 'vitest';
-
-import type * as PropAccounts from '~/lib/prop-accounts';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { ACCOUNTS_TEXT, DUTCH_ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { DUTCH_ENGINE_TEXT, ENGINE_TEXT } from '~tests/stubs/engineText';
+import { DUTCH_OVERVIEW_TEXT, OVERVIEW_TEXT } from '~tests/stubs/overviewText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    fee,
+    firmStatement,
+    FUNDED_RESET_PLAN,
+    OTHER_FIRM_EVAL_PLAN,
+    OTHER_USER_ID,
+    payout,
+    type PlanEntry,
+    purchased,
+    round,
+    SAME_FIRM_SECOND_EVAL_PLAN,
+    transfer,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
+import {
+    TEST_ASSUMPTIONS,
+    TEST_ASSUMPTIONS_TEXT,
+} from '~tests/unit/lib/prop-calculator/fixtures/projectionAssumptions';
 
 import {
     type AccountFromStateFigures,
@@ -23,31 +46,21 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/accountFromStateModel';
 import { uniformSlotEngine } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/engineSlot';
 import {
-    accountEventKindLabel,
-    accountStatesFromLoad,
-    alertExtrasOf,
-    alertsFor,
-    availableBankrollCentsFor,
+    hubPortfolioOf,
+    setupChecklistCardOf,
+    SetupRowStatus,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio';
+import { NO_OVERVIEW_ENGINE } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewEngine';
+import {
     BankrollLossRiskKind,
     buildOverview,
-    combinedNote,
-    decisionsCaveatFor,
     enteredMonthlyBudgetCentsOf,
     ExpectedNetStatus,
-    feeKindLabel,
     FunnelCohortStage,
-    hubPortfolioOf,
     isAwaitingOnlySnapshots,
     KpiState,
-    ledgerOrDateFailure,
     loadFailureTitle,
-    NO_OVERVIEW_ENGINE,
     overviewAccountRequestsOf,
-    type OverviewAccountRow,
-    type OverviewAlert,
-    type OverviewAlerts,
-    type OverviewDecisionRow,
-    type OverviewEngine,
     overviewEngineRequestsOf,
     type OverviewExposure,
     type OverviewInputs,
@@ -56,28 +69,46 @@ import {
     type OverviewLedgerCards,
     type OverviewNextPayout,
     OverviewNoticeKind,
-    type OverviewPayoutRow,
     type OverviewProjection,
     overviewProjectionRequestsOf,
+    overviewValueRequestsOf,
+    PayoutBalanceBandKey,
+    PooledCapScope,
+    scaleAtMultipleModel,
+    scaleModelAtBudget,
+    staleLoadNoticeOf,
+    violationsFor,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import {
+    accountStatesFromLoad,
+    alertExtrasOf,
+    alertsFor,
+    availableBankrollCentsFor,
+    combinedNote,
+    decisionsCaveatFor,
+    type OverviewAlert,
+    type OverviewAlerts,
+    type OverviewEngine,
+    portfolioAlerts,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
+import {
+    ledgerOrDateFailure,
+    type OverviewAccountRow,
+    type OverviewDecisionRow,
+    type OverviewPayoutRow,
     OverviewSectionStatus,
     type OverviewSnapshotRow,
-    overviewValueRequestsOf,
     type OverviewViolationRow,
-    PayoutBalanceBandKey,
-    payoutStatusLabel,
-    PooledCapScope,
-    portfolioAlerts,
     portfolioLoad,
     type PortfolioQueries,
     type PortfolioRows,
     PortfolioSource,
-    scaleAtMultipleModel,
-    scaleModelAtBudget,
-    setupChecklistCardOf,
-    SetupRowStatus,
-    staleLoadNoticeOf,
-    violationsFor,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
+import {
+    accountEventKindLabel,
+    feeKindLabel,
+    payoutStatusLabel,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/recordLabels';
 import {
     formatCurrency,
     formatDisplayDate,
@@ -86,6 +117,7 @@ import {
 } from '~/lib/format';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
+import type * as PropAccounts from '~/lib/prop-accounts';
 import {
     AccountEventKind,
     AccountReadIssueKind,
@@ -164,8 +196,8 @@ import {
 } from '~/lib/prop-calculator';
 import {
     assumptionText,
-    cumulativePayoutTriggerAssumption,
     type CumulativePayoutTriggerAssumption,
+    cumulativePayoutTriggerAssumption,
     DEFAULT_RULEBOOK,
     LifetimePayoutCapBasis,
     liveTransferAssumptionOf,
@@ -186,7 +218,7 @@ import {
 } from '~/lib/prop-calculator/advisor/value';
 import { firmDataProvenance } from '~/lib/prop-calculator/describe';
 import { fundedValueToAttemptCostLabel } from '~/lib/prop-calculator/economics';
-import { type PortfolioTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
+import type { PortfolioTimelineResult } from '~/lib/prop-calculator/portfolioTimeline';
 import {
     PropLimitRejection,
     PropQuota,
@@ -196,38 +228,6 @@ import {
     PropStoredRecordRejection,
 } from '~/lib/schemas/propAccountOutputs';
 import { routes } from '~/lib/site/routes';
-
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import {
-    ACCOUNTS_TEXT,
-    DUTCH_ACCOUNTS_TEXT,
-} from '../../../../stubs/accountsText';
-import { DUTCH_ENGINE_TEXT, ENGINE_TEXT } from '../../../../stubs/engineText';
-import {
-    DUTCH_OVERVIEW_TEXT,
-    OVERVIEW_TEXT,
-} from '../../../../stubs/overviewText';
-import { TOOL_PAGES_TEXT } from '../../../../stubs/toolPagesText';
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    fee,
-    firmStatement,
-    FUNDED_RESET_PLAN,
-    OTHER_FIRM_EVAL_PLAN,
-    OTHER_USER_ID,
-    payout,
-    type PlanEntry,
-    purchased,
-    round,
-    SAME_FIRM_SECOND_EVAL_PLAN,
-    transfer,
-} from '../../../lib/prop-accounts/metrics/ledgerFixtures';
-import {
-    TEST_ASSUMPTIONS,
-    TEST_ASSUMPTIONS_TEXT,
-} from '../../../lib/prop-calculator/fixtures/projectionAssumptions';
 
 const readinessOverride = vi.hoisted(() => ({
     rows: null as null | readonly unknown[],
@@ -3253,9 +3253,10 @@ describe('buildOverview violations (F-V20)', () => {
         const rows = pinnedRows();
         const violationCostCents = usdCents(2000);
         const busted = rows.accounts[1];
+        if (busted === undefined) throw new Error('expected a busted-account');
         const violationRows = [
             violationRow({
-                accountId: busted?.id,
+                accountId: busted.id,
                 costCents: violationCostCents,
                 kind: RuleViolationKind.Oversize,
             }),
@@ -3272,7 +3273,7 @@ describe('buildOverview violations (F-V20)', () => {
         expect(model.violations.model.netCost).toBe(cents(2000));
         expect(model.violations.model.rows).toEqual([
             expect.objectContaining({
-                account: busted?.label,
+                account: busted.label,
                 source: 'Added by you',
             }),
         ]);
@@ -4160,7 +4161,10 @@ describe('ledgerOrDateFailure', () => {
     it('turns a stored date error into a readable sentence', () => {
         expect(
             ledgerOrDateFailure(() => {
-                throw new IsoDateError('Not a calendar date: "2026-02-30"');
+                throw new IsoDateError(
+                    'Not a calendar date: "2026-02-30"',
+                    '2026-02-30',
+                );
             }),
         ).toEqual({
             kind: OverviewSectionStatus.Failed,
@@ -4168,7 +4172,10 @@ describe('ledgerOrDateFailure', () => {
         });
         expect(
             ledgerOrDateFailure(() => {
-                throw new IsoDateError('Not an ISO date (YYYY-MM-DD): "x".');
+                throw new IsoDateError(
+                    'Not an ISO date (YYYY-MM-DD): "x".',
+                    'x',
+                );
             }),
         ).toEqual({
             kind: OverviewSectionStatus.Failed,
@@ -4207,7 +4214,7 @@ describe('ledger labels', () => {
 
 interface PlanAnswers {
     readonly documented?: DocumentedRunFigures | string;
-    readonly optimum?: PayoutSizeOptimumFigures | string;
+    readonly optimum?: PayoutSizeOptimumFigures | string | undefined;
 }
 
 function amountOf(text: string, unit: 'attempt' | 'month'): number {

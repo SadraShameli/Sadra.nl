@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Banknote } from 'lucide-react';
 import { useId } from 'react';
@@ -13,7 +12,7 @@ import {
     useTodayIsoDate,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
 import { GrossOnlyPayoutsNote } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/GrossOnlyPayoutsNote';
-import { payoutStatusLabel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import { payoutStatusLabel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/recordLabels';
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { FormDialog } from '~/components/FormDialog';
 import { MissingValue } from '~/components/MissingValue';
@@ -54,6 +53,7 @@ import {
     usdCentsToText,
 } from '~/lib/prop-accounts';
 import { payoutCreateSchema } from '~/lib/schemas/propAccounts';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import {
@@ -261,7 +261,11 @@ export function PayoutsSection({
                                 {
                                     accessorFn: (row) => row.note,
                                     cell: ({ row: { original: row } }) =>
-                                        row.note ?? <MissingValue />,
+                                        row.note === null ? (
+                                            <MissingValue />
+                                        ) : (
+                                            <bdi>{row.note}</bdi>
+                                        ),
                                     header: t('ledgerRecords.note'),
                                     id: PayoutsSectionColumn.Note,
                                     meta: { isLongText: true },

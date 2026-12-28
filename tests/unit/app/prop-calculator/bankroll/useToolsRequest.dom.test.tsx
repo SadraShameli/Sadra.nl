@@ -1,18 +1,17 @@
 import { act, StrictMode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    FakeWorker,
+    projectionRequest,
+    projectionResult,
+} from '~tests/unit/app/prop-calculator/toolsWorkerFixtures';
 
 import { useToolsRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/useToolsRequest';
 import {
     type ToolsWorker,
     ToolsWorkerPhase,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
-
-import {
-    FakeWorker,
-    projectionRequest,
-    projectionResult,
-} from '../toolsWorkerFixtures';
 
 interface Latest {
     current: null | ToolsWorker;

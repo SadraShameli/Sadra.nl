@@ -1,6 +1,13 @@
 import { act, useSyncExternalStore } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    chooseRowAction,
+    confirmRowAction,
+    openRowActions,
+    rowActionItem,
+    rowActionLabels,
+} from '~tests/unit/components/rowActionsMenu';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import SavedScenarios from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SavedScenarios';
@@ -9,16 +16,9 @@ import {
     type EncodeStateOptions,
     ObjectiveUrlMode,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/urlState';
+import { waits } from '~/components/waits';
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
 import { OBJECTIVE_URL_PARAMETER } from '~/lib/schemas/url';
-
-import {
-    chooseRowAction,
-    confirmRowAction,
-    openRowActions,
-    rowActionItem,
-    rowActionLabels,
-} from '../../components/rowActionsMenu';
 
 interface FakeSession {
     data: null | { user: { id: string } };
@@ -83,13 +83,13 @@ const scenarioApi = vi.hoisted(() => ({
     },
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () =>
         useSyncExternalStore(harness.subscribe, () => harness.store.session),
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {
@@ -262,7 +262,10 @@ describe('SavedScenarios session stores', () => {
         act(() => {
             trigger.click();
         });
-        await flush();
+        await vi.waitFor(async () => {
+            await flush();
+            expect(trigger.getAttribute('aria-expanded')).toBe('true');
+        });
         await flush();
     }
 
@@ -280,7 +283,7 @@ describe('SavedScenarios session stores', () => {
         typeName('Morning plan');
 
         await setSession({ isPending: true, isRefetching: true });
-        expect(panelText()).not.toContain(LOADING_TEXT);
+        expect(waits.get()).toEqual([]);
         expect(sectionHeadings()).toEqual([LOCAL_HEADING]);
         expect(nameInput().value).toBe('Morning plan');
 
@@ -351,7 +354,7 @@ describe('SavedScenarios session stores', () => {
             isRefetching: true,
         };
         await openPanel();
-        expect(panelText()).toContain(LOADING_TEXT);
+        expect(waits.get()).toContainEqual({ said: LOADING_TEXT });
         expect(panelText()).not.toContain('...');
         expect(
             document.body.querySelector(
@@ -379,7 +382,7 @@ describe('SavedScenarios session stores', () => {
         });
         expect(harness.refetch).toHaveBeenCalledTimes(1);
         await setSession({ error: null, isPending: true, isRefetching: true });
-        expect(panelText()).toContain(LOADING_TEXT);
+        expect(waits.get()).toContainEqual({ said: LOADING_TEXT });
     });
 
     it('shows the account panel to a signed-in user', async () => {
@@ -414,6 +417,64 @@ describe('SavedScenarios session stores', () => {
             ],
         ]);
         expect(scenarioApi.save).not.toHaveBeenCalled();
+    });
+
+    it('empties the browser once its scenarios are in the account', async () => {
+        window.localStorage.setItem(
+            'propCalc.scenarios.v1',
+            JSON.stringify([{ name: 'Apex', params: 'firm=apex', savedAt: 2 }]),
+        );
+        harness.store.session = {
+            ...harness.store.session,
+            data: { user: { id: 'user-1' } },
+        };
+        await openPanel();
+        await vi.waitFor(async () => {
+            await flush();
+            expect(
+                window.localStorage.getItem('propCalc.scenarios.v1'),
+            ).not.toContain('Apex');
+        });
+        expect(Object.keys(window.localStorage)).toEqual([
+            'propCalc.scenarios.v1',
+        ]);
+    });
+
+    it('drops an old claim when a visitor fills an empty browser', async () => {
+        window.localStorage.setItem(
+            'propCalc.scenarios.imported.v1:user-2',
+            '1',
+        );
+        await openPanel();
+        await saveNamed('Mine');
+        expect(Object.keys(window.localStorage)).toEqual([
+            'propCalc.scenarios.v1',
+        ]);
+    });
+
+    it('leaves scenarios alone that another account took over', async () => {
+        const stored = JSON.stringify([
+            { name: 'Apex', params: 'firm=apex', savedAt: 2 },
+        ]);
+        window.localStorage.setItem('propCalc.scenarios.v1', stored);
+        window.localStorage.setItem(
+            'propCalc.scenarios.imported.v1:user-2',
+            '1',
+        );
+        harness.store.session = {
+            ...harness.store.session,
+            data: { user: { id: 'user-1' } },
+        };
+        await openPanel();
+        await flush();
+        expect(sectionHeadings()).toEqual([ACCOUNT_HEADING]);
+        expect(panelText()).toContain(
+            'Other scenarios in this browser belong to another account.',
+        );
+        expect(scenarioApi.importMany).not.toHaveBeenCalled();
+        expect(window.localStorage.getItem('propCalc.scenarios.v1')).toBe(
+            stored,
+        );
     });
 
     it('keeps the loaded scenarios when a refresh fails', async () => {

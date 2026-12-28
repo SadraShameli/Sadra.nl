@@ -1,5 +1,5 @@
-import { type contactErrorMessages } from '~/lib/i18n/messages/en/errors/contact';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { contactErrorMessages } from '~/lib/i18n/messages/en/errors/contact';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchContactErrorMessages: Translated<
     typeof contactErrorMessages

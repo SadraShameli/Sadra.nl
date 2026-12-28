@@ -1,8 +1,9 @@
-import { and, asc, eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import 'server-only';
 
 import { Rule } from '~/lib/accounting/core/rules/rule';
 import { RuleSet } from '~/lib/accounting/core/rules/rule-set';
+import { RULE_ORDER } from '~/lib/accounting/rules/order';
 import { accountingRule, db } from '~/server/db';
 
 export async function loadRuleSet(
@@ -19,7 +20,7 @@ export async function loadRuleSet(
                 eq(accountingRule.userId, userId),
             ),
         )
-        .orderBy(asc(accountingRule.sortOrder));
+        .orderBy(...RULE_ORDER);
     return new RuleSet(rows.map(toRule));
 }
 

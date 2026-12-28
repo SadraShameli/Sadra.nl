@@ -1,8 +1,8 @@
 import {
     ContractLimitKind,
     contracts,
-    dollars,
     type Dollars,
+    dollars,
     EodTrailingDrawdown,
     fraction,
     type LiveCushionPercent,

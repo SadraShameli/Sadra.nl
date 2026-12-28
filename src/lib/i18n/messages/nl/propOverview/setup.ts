@@ -1,5 +1,5 @@
-import { type propOverviewSetupMessages } from '~/lib/i18n/messages/en/propOverview/setup';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewSetupMessages } from '~/lib/i18n/messages/en/propOverview/setup';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewSetupMessages: Translated<
     typeof propOverviewSetupMessages
@@ -11,7 +11,6 @@ export const dutchPropOverviewSetupMessages: Translated<
         'firm-rules-verified': 'Regels controleren',
         'stages-captured': 'Saldo’s invullen',
     },
-    counting: 'Stappen controleren',
     detail: {
         budgetMissing:
             'Voeg een storting toe of vul een bankroll in je regelboek in.',

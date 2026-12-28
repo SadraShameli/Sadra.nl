@@ -2,9 +2,8 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { ToolbarSelectProperties } from '~/components/ui/toolbar-select';
-
 import ReadingSection from '~/app/[locale]/(app)/_components/Reading/Reading';
+import type { ToolbarSelectProperties } from '~/components/ui/toolbar-select';
 
 const harness = vi.hoisted(() => ({
     inputs: [] as unknown[],
@@ -19,7 +18,7 @@ vi.mock('~/components/ui/toolbar-select', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const at = Date.parse('2026-05-15T10:00:00Z');
     const readingOf = (id: number, value: number) => ({
         highest: value,

@@ -9,16 +9,15 @@ import {
     useQueryClient,
 } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
-import { createContext, type ReactNode, use, useState } from 'react';
+import { type ReactNode, useState } from 'react';
 
-const IsPagePending = createContext(false);
+import { LoadingStatus } from '~/components/LoadingStatus';
+import { PagePending, useIsPagePending } from '~/components/pagePending';
+
+export { useIsPagePending } from '~/components/pagePending';
 
 export function PendingPage({ children }: { readonly children: ReactNode }) {
     return useIsPagePending() ? children : <HeldPage>{children}</HeldPage>;
-}
-
-export function useIsPagePending(): boolean {
-    return use(IsPagePending);
 }
 
 function HeldPage({ children }: { readonly children: ReactNode }) {
@@ -34,10 +33,8 @@ function HeldPage({ children }: { readonly children: ReactNode }) {
     return (
         <QueryClientProvider client={held}>
             <IsRestoringProvider value>
-                <IsPagePending value>
-                    <span className="sr-only" role="status">
-                        {t('loading')}
-                    </span>
+                <PagePending value>
+                    <LoadingStatus>{t('loading')}</LoadingStatus>
                     <div
                         aria-busy="true"
                         className="contents"
@@ -46,7 +43,7 @@ function HeldPage({ children }: { readonly children: ReactNode }) {
                     >
                         {children}
                     </div>
-                </IsPagePending>
+                </PagePending>
             </IsRestoringProvider>
         </QueryClientProvider>
     );

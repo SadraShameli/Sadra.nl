@@ -24,8 +24,10 @@ import {
     TableHeader,
     TableRow,
 } from '~/components/ui/table';
+import { useIsScrollable } from '~/components/useIsScrollable';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useText } from '~/lib/i18n/useText';
-import { type RulebookParameters } from '~/lib/prop-calculator/advisor';
+import type { RulebookParameters } from '~/lib/prop-calculator/advisor';
 import { routes } from '~/lib/site/routes';
 import { cn } from '~/lib/utilities';
 
@@ -51,6 +53,7 @@ export function TradingPlanImportDialog({
     const { t } = useText('propAccountPages.rulebook');
     const { t: commonT } = useText('common');
     const [isOpen, setIsOpen] = useState(false);
+    useOnLeave(() => setIsOpen(false));
     const imported =
         parsed === null || tradingPlan?.kind !== TradingPlanSourceKind.Ready
             ? null
@@ -138,8 +141,9 @@ function ImportedSettings({
 }) {
     const text = useText('propAccountPages.rulebook');
     const { t, writeError } = text;
+    const [isScrollable, watch] = useIsScrollable();
     return (
-        <Table>
+        <Table containerProps={{ ref: watch }} isScrolledByKeys={isScrollable}>
             <TableHeader>
                 <TableRow>
                     <TableHead>{t('import.column.setting')}</TableHead>

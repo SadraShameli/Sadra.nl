@@ -10,7 +10,7 @@ import {
 import { RetryKind } from '~/lib/prop-calculator';
 
 import { earliestActivityMonth, filledMonths } from './MonthlyStatement';
-import { type LedgerAccount, type PortfolioLedger } from './PortfolioLedger';
+import type { LedgerAccount, PortfolioLedger } from './PortfolioLedger';
 
 export interface AttemptThroughput {
     readonly meanPerActiveFirmPerMonth: null | number;

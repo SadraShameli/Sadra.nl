@@ -1,10 +1,5 @@
-import type {
-    PropAccountRow,
-    PropAccountSnapshotRow,
-} from '~/server/db/schemas/prop';
-
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';
-import { dollars, type Dollars, type Plan } from '~/lib/prop-calculator';
+import { type Dollars, dollars, type Plan } from '~/lib/prop-calculator';
 import {
     type SnapshotDraftFields,
     snapshotDraftIssues,
@@ -13,8 +8,12 @@ import {
     type SnapshotPlausibilityIssue,
     SnapshotPlausibilityIssueKind,
 } from '~/lib/prop-calculator/advisor';
+import type {
+    PropAccountRow,
+    PropAccountSnapshotRow,
+} from '~/server/db/schemas/prop';
 
-import { type AccountStage } from './AccountStage';
+import type { AccountStage } from './AccountStage';
 import { type UsdCents, usdCentsToDollars } from './UsdCents';
 
 enum SnapshotEntryScope {

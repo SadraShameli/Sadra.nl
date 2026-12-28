@@ -2,7 +2,7 @@ import { Locale } from '~/lib/i18n/Locale';
 
 import { englishMessages } from './en';
 import { dutchMessages } from './nl';
-import { type Translated } from './Translated';
+import type { Translated } from './Translated';
 
 export type Messages = typeof englishMessages;
 

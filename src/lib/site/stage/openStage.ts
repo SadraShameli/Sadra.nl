@@ -1,7 +1,7 @@
 import { canDrawInBackground, openRemoteStage } from './RemoteStage';
 import { loadPageFonts } from './stageFonts';
-import { type Stage, type StageOptions } from './StageOptions';
-import { type StageRecipe } from './StageRecipe';
+import type { Stage, StageOptions } from './StageOptions';
+import type { StageRecipe } from './StageRecipe';
 
 export async function openStage(
     recipe: StageRecipe,

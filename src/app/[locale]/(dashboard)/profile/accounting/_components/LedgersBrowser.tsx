@@ -78,6 +78,7 @@ export function LedgersBrowser() {
             },
             {
                 accessorKey: 'description',
+                cell: ({ row }) => <bdi>{row.original.description}</bdi>,
                 header: t('description'),
                 meta: { isRowHeader: true },
             },
@@ -100,7 +101,7 @@ export function LedgersBrowser() {
                             <MissingValue />
                         ) : (
                             <span className="text-muted-foreground">
-                                {row.original.group}
+                                <bdi>{row.original.group}</bdi>
                             </span>
                         ),
                     header: t('group'),

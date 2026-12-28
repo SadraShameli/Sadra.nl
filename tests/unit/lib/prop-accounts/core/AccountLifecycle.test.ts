@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import {
     AccountEventKind,
@@ -14,9 +16,6 @@ import {
     validateStageForPlan,
 } from '~/lib/prop-accounts';
 import { ALL_FIRMS, type Plan } from '~/lib/prop-calculator';
-
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { EM_DASH } from '../../../proseDashes';
 
 const PLANS: readonly Plan[] = ALL_FIRMS.flatMap((firm) => firm.plans);
 
@@ -509,8 +508,10 @@ describe('applyLifecycleEvent', () => {
     });
 
     it('covers every event kind in the table', () => {
-        const covered = new Set(CASES.map((row) => row[3]));
-        covered.add(AccountEventKind.Edited);
+        const covered = new Set([
+            AccountEventKind.Edited,
+            ...CASES.map((row) => row[3]),
+        ]);
         expect([...covered].toSorted(byName)).toEqual(
             Object.values(AccountEventKind).toSorted(byName),
         );

@@ -19,6 +19,7 @@ import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { Progress } from '~/components/ui/progress';
 import { Skeleton, SkeletonText } from '~/components/ui/skeleton';
 import { useIsClient } from '~/components/useIsClient';
+import { useLoadedNow } from '~/components/useToday';
 import { useText } from '~/lib/i18n/useText';
 import { WeightUnit } from '~/lib/lifting/format';
 import {
@@ -55,10 +56,11 @@ const HEATMAP_PAST_DAYS = 364;
 
 type Volume = RouterOutputs['lifting']['analytics']['volumePerMuscle'];
 
-export function AnalyticsDashboard({ now }: { readonly now: Date }) {
+export function AnalyticsDashboard({ now: loadedAt }: { readonly now: Date }) {
     const { t } = useText('lifting');
     const api = useTRPC();
     const isClient = useIsClient();
+    const now = useLoadedNow(loadedAt);
     const [period, setPeriod] = useState(DEFAULT_ANALYTICS_PERIOD);
     const range = useMemo(() => periodRange(period, now), [now, period]);
     const year = useMemo(() => yearRange(now), [now]);
@@ -236,7 +238,7 @@ function SetsPerMuscle({
     const { format, t } = useText('lifting');
     if (volume === undefined) {
         return (
-            <ul className="flex flex-col gap-2">
+            <ul aria-busy="true" className="flex flex-col gap-2">
                 {MUSCLE_VALUES.map((muscle) => (
                     <MuscleRow
                         bar={<Skeleton className="h-1.5 flex-1" />}

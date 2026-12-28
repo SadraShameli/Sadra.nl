@@ -1,4 +1,4 @@
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import {
     emptySnapshotFormValues,
     ledgerOnlySnapshotRules,
@@ -27,9 +27,9 @@ import {
     usdCentsText,
     usdCentsToText,
 } from '~/lib/prop-accounts';
-import { type Plan } from '~/lib/prop-calculator';
+import type { Plan } from '~/lib/prop-calculator';
 import { payoutDebitDayOf } from '~/lib/prop-calculator/firms';
-import { type RouterOutputs } from '~/trpc/react';
+import type { RouterOutputs } from '~/trpc/react';
 
 export interface BalanceFormContext {
     readonly account: BalanceFormAccount;

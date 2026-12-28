@@ -2,14 +2,9 @@
 
 import { useLocaleFormat } from '~/lib/i18n/useText';
 import { OWNER_TIME_ZONE } from '~/lib/site/ownerTimeZone';
+import { wallClockIn } from '~/lib/wallClock';
 
 import { useIsClient } from './useIsClient';
-
-const ZONED_CLOCK = new Intl.DateTimeFormat('sv-SE', {
-    dateStyle: 'short',
-    timeStyle: 'medium',
-    timeZone: OWNER_TIME_ZONE,
-});
 
 export function useDisplayDate() {
     const { date } = useLocaleFormat();
@@ -22,6 +17,8 @@ export function useDisplayDateTime() {
 }
 
 function inOwnerZone(write: (value: Date | string) => string) {
-    return (value: Date | string): string =>
-        write(ZONED_CLOCK.format(new Date(value)).replace(' ', 'T'));
+    return (value: Date | string): string => {
+        const { date, time } = wallClockIn(OWNER_TIME_ZONE, new Date(value));
+        return write(`${date}T${time}`);
+    };
 }

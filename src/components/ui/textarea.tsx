@@ -15,6 +15,7 @@ const Textarea = React.forwardRef<
                 className,
             )}
             data-slot="textarea"
+            dir="auto"
             ref={reference}
             {...properties}
         />

@@ -1,4 +1,4 @@
-import { type AccountState } from './AccountState';
+import type { AccountState } from './AccountState';
 import { ConsistencyViolationEffect } from './ConsistencyRule';
 import { DEFAULT_TRADES_PER_DAY } from './constants';
 import {
@@ -18,7 +18,7 @@ import {
     type RungSizing,
     shouldStopDay,
 } from './DayPolicy';
-import { type DpTradeValue, type DpValueReading } from './DpValueReading';
+import type { DpTradeValue, DpValueReading } from './DpValueReading';
 import { DrawdownKind } from './DrawdownStrategy';
 import {
     centsOf,
@@ -26,18 +26,15 @@ import {
     EvalTradeOutcomeKind,
     type EvalTradeResult,
 } from './EvalDayTopology';
-import {
-    type CushionGridSplit,
-    type FundedCushionGrid,
-} from './FundedCushionGrid';
+import type { CushionGridSplit, FundedCushionGrid } from './FundedCushionGrid';
 import {
     CENTS_PER_DOLLAR,
     type ContractCount,
-    dollars,
     type Dollars,
+    dollars,
     type Fraction0to1,
 } from './lib/units';
-import { type Plan } from './Plan';
+import type { Plan } from './Plan';
 import {
     capRiskToContractLimit,
     contractLimitAt,
@@ -48,11 +45,11 @@ import { TradingPhase } from './TradingPhase';
 export type { CushionGridSplit } from './FundedCushionGrid';
 
 export interface EvalStateValueConfig {
-    readonly actionStepDollars?: number;
+    readonly actionStepDollars?: number | undefined;
     readonly commission?: Dollars;
-    readonly cushionStepDollars?: number;
+    readonly cushionStepDollars?: number | undefined;
     readonly dayCost?: (day: number) => number;
-    readonly maxActionDollars?: number;
+    readonly maxActionDollars?: number | undefined;
     readonly maxEvalDays: number;
     readonly plan: Plan;
     readonly positionSizing?: null | PositionSizingConfig;
@@ -60,7 +57,8 @@ export interface EvalStateValueConfig {
     readonly rrRatio: number;
     readonly rungSizing?: RungSizing;
     readonly stopRule?: DayStopRule;
-    readonly terminalValueAtFail?: (failedAttemptDays: number) => number;
+    readonly terminalValueAtFail?:
+        ((failedAttemptDays: number) => number) | undefined;
     readonly terminalValueAtPass?: number;
     readonly tradesPerDay?: number;
     readonly winrate: Fraction0to1;

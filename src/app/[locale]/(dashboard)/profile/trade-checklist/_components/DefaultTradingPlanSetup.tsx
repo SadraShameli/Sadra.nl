@@ -3,6 +3,9 @@
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useEffect, useRef, useTransition } from 'react';
 
+import { LoadingStatus } from '~/components/LoadingStatus';
+import { pageOwner } from '~/lib/auth/pageOwner';
+import { ActionRefusal, tellRefusedLogin } from '~/lib/auth/refusedLogin';
 import { createDefaultTradingPlan } from '~/lib/trading/actions';
 
 export function DefaultTradingPlanSetup({
@@ -18,18 +21,14 @@ export function DefaultTradingPlanSetup({
         if (requested.current) return;
         requested.current = true;
         startTransition(async () => {
-            await createDefaultTradingPlan();
+            const answer = await createDefaultTradingPlan(pageOwner());
+            if (answer === ActionRefusal.LoginEnded) tellRefusedLogin();
         });
     }, []);
 
     return (
         <>
-            <p
-                className="app-trade-checklist__default-plan-setup sr-only"
-                role="status"
-            >
-                {t('history.settingUp')}
-            </p>
+            <LoadingStatus>{t('history.settingUp')}</LoadingStatus>
             {children}
         </>
     );

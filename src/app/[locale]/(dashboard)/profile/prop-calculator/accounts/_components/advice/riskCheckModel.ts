@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import {
     type RuleViolationKind,
     type UsdCents,
@@ -22,7 +22,7 @@ import {
     dayProgressFromCounts,
     type NextTradeRiskCheckResult,
 } from '~/lib/prop-calculator/advisor/actions';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 export enum RiskCheckInputKind {
     Empty = 'empty',

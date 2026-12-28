@@ -1,4 +1,4 @@
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 
 import type {
     ConfluenceGroup,
@@ -6,7 +6,6 @@ import type {
     TradingPlanConfig,
     WeightCategory,
 } from './types';
-
 import {
     DOL_CONFLUENCE_KEYS,
     DOL_TYPE_VALUES,

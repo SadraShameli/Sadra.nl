@@ -1,4 +1,4 @@
-import { type RowData } from '@tanstack/react-table';
+import type { RowData } from '@tanstack/react-table';
 
 import {
     columnNameOf,
@@ -17,7 +17,7 @@ const LONGEST_UNWRAPPED_HEADING = 16;
 export const DATA_TABLE_CARD_CLASS = {
     actionsCell:
         'table-cards:absolute table-cards:top-2 table-cards:right-(--table-gutter) table-cards:h-auto table-cards:bg-transparent table-cards:w-auto! table-cards:p-0!',
-    body: 'table-cards:flex table-cards:flex-col',
+    body: 'table-cards:flex table-cards:flex-col table-cards:[--bars-above:var(--bars-over-table)]',
     foldedCell: 'not-print:table-cards:hidden!',
     fullRow: 'table-cards:block',
     fullRowCell: 'table-cards:block table-cards:h-auto',
@@ -43,10 +43,13 @@ export const DATA_TABLE_EDGE_CLASS =
 export const DATA_TABLE_HEADER_CLASS =
     'sticky top-14 z-5 lg:-top-6 [&_th]:shadow-[inset_0_-1px_0_var(--line)] print:static in-[[role=dialog]]:top-0';
 
+export const DATA_TABLE_UNDER_HEADER_CLASS =
+    '[--bars-above:calc(var(--bars-over-table)+2.5rem)]';
+
 export const DATA_TABLE_FIXED_CLASS = {
     actions:
-        'sticky right-0 z-2 w-px bg-(--table-row) print:static group-data-more-right/table:before:pointer-events-none group-data-more-right/table:before:absolute group-data-more-right/table:before:inset-y-0 group-data-more-right/table:before:right-full group-data-more-right/table:before:w-6 group-data-more-right/table:before:bg-linear-to-l group-data-more-right/table:before:from-(--table-row) group-data-more-right/table:before:to-transparent print:before:hidden table-cards:before:hidden',
-    lead: 'sticky left-0 z-2 bg-(--table-row) print:static group-data-more-left/table:after:pointer-events-none group-data-more-left/table:after:absolute group-data-more-left/table:after:inset-y-0 group-data-more-left/table:after:left-full group-data-more-left/table:after:w-6 group-data-more-left/table:after:bg-linear-to-r group-data-more-left/table:after:from-(--table-row) group-data-more-left/table:after:to-transparent print:after:hidden',
+        'sticky right-0 z-2 w-px bg-(--table-row) [--bars-end:0px] print:static group-data-more-right/table:before:pointer-events-none group-data-more-right/table:before:absolute group-data-more-right/table:before:inset-y-0 group-data-more-right/table:before:right-full group-data-more-right/table:before:w-6 group-data-more-right/table:before:bg-linear-to-l group-data-more-right/table:before:from-(--table-row) group-data-more-right/table:before:to-transparent print:before:hidden table-cards:before:hidden',
+    lead: 'sticky left-0 z-2 bg-(--table-row) [--bars-start:0px] print:static group-data-more-left/table:after:pointer-events-none group-data-more-left/table:after:absolute group-data-more-left/table:after:inset-y-0 group-data-more-left/table:after:left-full group-data-more-left/table:after:w-6 group-data-more-left/table:after:bg-linear-to-r group-data-more-left/table:after:from-(--table-row) group-data-more-left/table:after:to-transparent print:after:hidden',
     leadInCards: 'table-cards:static table-cards:after:hidden',
 } as const;
 

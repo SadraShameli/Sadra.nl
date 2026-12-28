@@ -3,8 +3,6 @@ process.env.AUTH_SECRET ??=
     'test-auth-secret-test-auth-secret-test-auth-secret';
 process.env.DATABASE_URL ??=
     'postgres://placeholder@localhost:5432/placeholder';
-process.env.LETTERMINT_PROJECT_TOKEN ??= 'test-token';
-process.env.RESEND_API_KEY ??= 'test-key';
 process.env.NEXT_PUBLIC_SERVER_URL ??= 'http://localhost:3000';
 
 const { openSecret, sealSecret } = await import('~/lib/crypto/secrets');

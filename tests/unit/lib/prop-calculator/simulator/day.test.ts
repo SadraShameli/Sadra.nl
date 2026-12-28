@@ -1,4 +1,5 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { dayRunOptionsFor } from '~tests/unit/lib/prop-calculator/dayRunOptions';
 
 import {
     ApexVariant,
@@ -29,8 +30,6 @@ import {
     type SimInputs,
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
-
-import { dayRunOptionsFor } from '../dayRunOptions';
 
 describe('runDay options are discriminated by phase (WP23)', () => {
     it('requires the funded cycle snapshot on a funded day, so a funded policy never falls back to a fresh cycle', () => {

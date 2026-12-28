@@ -1,4 +1,4 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 
 import { accountingMetadata } from '~/app/[locale]/(dashboard)/profile/accounting/_components/accountingMetadata';
 import { AccountingPageFrame } from '~/app/[locale]/(dashboard)/profile/accounting/_components/AccountingPageFrame';
@@ -6,6 +6,8 @@ import { AccountingSection } from '~/app/[locale]/(dashboard)/profile/accounting
 import { INITIAL_RUN_LIST } from '~/app/[locale]/(dashboard)/profile/accounting/_components/runListInput';
 import { RunsBrowser } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RunsBrowser';
 import { requireRootUser } from '~/lib/auth/guards';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
+import { routes } from '~/lib/site/routes';
 import { HydrateClient, prefetch, trpc } from '~/trpc/server';
 
 export function generateMetadata(): Promise<Metadata> {
@@ -25,7 +27,7 @@ export default function RunsPage() {
 }
 
 async function RunsContent() {
-    await requireRootUser();
+    await requireRootUser(loginRedirectFor(routes.accounting.runs));
     await Promise.all([
         prefetch(trpc.accounting.credentials.list.queryOptions()),
         prefetch(trpc.accounting.runs.list.queryOptions(INITIAL_RUN_LIST)),

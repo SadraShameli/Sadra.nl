@@ -2,8 +2,8 @@ import { Fragment } from 'react';
 
 import { MissingValue } from '~/components/MissingValue';
 import { StatStrip, StatStripSize } from '~/components/StatStrip';
-import { type PeriodSummary, type ProfileOverview } from '~/lib/dashboard';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { PeriodSummary, ProfileOverview } from '~/lib/dashboard';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { usdCents, usdCentsText } from '~/lib/prop-accounts/core';
 

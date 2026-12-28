@@ -1,15 +1,21 @@
-import { act, useState } from 'react';
+import { act, Activity, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { useForm } from 'react-hook-form';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { FormDialog } from '~/components/FormDialog';
+import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
+import { discardShownVisit } from '~/components/pageVisit';
 import { Dialog, DialogTrigger } from '~/components/ui/dialog';
+import { useOnLeave } from '~/components/useOnLeave';
 
 import { dialogButton, isDialogOpen, typeInto } from './formDialog';
 
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
+
 function Editor({ isSaving }: { readonly isSaving: boolean }) {
     const [isOpen, setIsOpen] = useState(false);
+    useOnLeave(() => setIsOpen(false));
     const form = useForm({ defaultValues: { name: 'Old' } });
     return (
         <Dialog onOpenChange={setIsOpen} open={isOpen}>
@@ -90,6 +96,10 @@ function answer(label: string): Promise<void> {
     });
 }
 
+function isUnloadHeld(): boolean {
+    return !dispatchEvent(new Event('beforeunload', { cancelable: true }));
+}
+
 function nameField(): HTMLInputElement {
     const field = document.querySelector<HTMLInputElement>('#name');
     if (field === null) throw new Error('no name field');
@@ -112,10 +122,25 @@ describe('closing a form dialog', () => {
     let container: HTMLDivElement;
     let root: Root;
 
-    async function open(isSaving = false) {
+    function draw(isSaving = false, mode: 'hidden' | 'visible' = 'visible') {
         act(() => {
-            root.render(<Editor isSaving={isSaving} />);
+            root.render(
+                <NavigationBlockerProvider>
+                    <Activity mode={mode}>
+                        <Editor isSaving={isSaving} />
+                    </Activity>
+                </NavigationBlockerProvider>,
+            );
         });
+    }
+
+    async function leaveAndReturn(): Promise<void> {
+        draw(false, 'hidden');
+        await settle(() => draw());
+    }
+
+    async function open(isSaving = false) {
+        draw(isSaving);
         const trigger = container.querySelector('button');
         trigger?.focus();
         await settle(() => trigger?.click());
@@ -135,6 +160,40 @@ describe('closing a form dialog', () => {
         });
         document.body.replaceChildren();
         vi.unstubAllGlobals();
+    });
+
+    it('holds the page while the window has changes', async () => {
+        await open();
+        expect(isUnloadHeld()).toBe(false);
+        typeInto(nameField(), 'New');
+        expect(isUnloadHeld()).toBe(true);
+        await settle(() => dialogButton('Cancel').click());
+        await answer('Discard');
+        expect(isUnloadHeld()).toBe(false);
+    });
+
+    it('still has the changes after Back in a browser that cannot ask first', async () => {
+        await open();
+        typeInto(nameField(), 'New');
+        await leaveAndReturn();
+        expect(isDialogOpen()).toBe(true);
+        expect(nameField().value).toBe('New');
+        expect(isUnloadHeld()).toBe(true);
+    });
+
+    it.each([
+        ['nothing was changed', false],
+        ['the changes were thrown away on the way out', true],
+    ])('is closed after Back when %s', async (_name, isDiscarded) => {
+        await open();
+        if (isDiscarded) {
+            typeInto(nameField(), 'New');
+            discardShownVisit();
+        }
+        await leaveAndReturn();
+        expect(isDialogOpen()).toBe(false);
+        await settle(() => container.querySelector('button')?.click());
+        expect(nameField().value).toBe('Old');
     });
 
     describe.each(WAYS_OUT)('with %s', (_name, leave) => {

@@ -1,5 +1,5 @@
 import ISO6391, { type LanguageCode } from 'iso-639-1';
-import { type ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import {
     createFormatter,
     createTranslator,

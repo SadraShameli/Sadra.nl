@@ -62,7 +62,7 @@ describe('StreakAnalyzer.longestStreak', () => {
 
 describe('StreakAnalyzer.sessionsPerWeek', () => {
     it('returns 0 for an invalid window', () => {
-        expect(analyzer.sessionsPerWeek([MONDAY_W1], 0)).toBe(0);
+        expect(analyzer.sessionsPerWeek([MONDAY_W1], 0, MONDAY_W2)).toBe(0);
     });
 
     it('averages across the trailing window', () => {

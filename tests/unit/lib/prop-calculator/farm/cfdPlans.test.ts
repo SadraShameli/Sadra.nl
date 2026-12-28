@@ -1,4 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import {
+    replayOf,
+    trade,
+    tradeOn,
+} from '~tests/unit/lib/prop-calculator/replay/replayFixtures';
 
 import {
     dayNumberOf,
@@ -19,12 +24,7 @@ import {
     runFarmTrial,
 } from '~/lib/prop-calculator/farm';
 import { CFD_FIRMS } from '~/lib/prop-calculator/firms';
-import {
-    type ReplayTrade,
-    type TradeReplay,
-} from '~/lib/prop-calculator/replay';
-
-import { replayOf, trade, tradeOn } from '../replay/replayFixtures';
+import type { ReplayTrade, TradeReplay } from '~/lib/prop-calculator/replay';
 
 const DAYS = 60;
 const FIRST_MONDAY = Date.parse('2024-01-01T00:00:00Z');

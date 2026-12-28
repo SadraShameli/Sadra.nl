@@ -15,11 +15,11 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/DetailParts';
 import { useRecordDialog } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/useRecordDialog';
 import { GrossOnlyPayoutsNote } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/GrossOnlyPayoutsNote';
+import { LEDGER_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import {
     feeKindLabel,
-    LEDGER_LIST_INPUT,
     payoutStatusLabel,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/recordLabels';
 import {
     ErrorNoticeTitle,
     QueryErrorNotice,
@@ -50,9 +50,9 @@ import { FilterIsoDateRange } from '~/components/ui/filter-iso-date-range';
 import { FilterSelect } from '~/components/ui/filter-select';
 import InfoPopover from '~/components/ui/info-popover';
 import { SkeletonText } from '~/components/ui/skeleton';
-import { useSession } from '~/lib/auth/client';
+import { useSession } from '~/lib/auth/useSession';
 import { Link } from '~/lib/i18n/navigation';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { localIsoDate } from '~/lib/localDate';
 import {
@@ -65,8 +65,8 @@ import {
     firmReconciliation,
     type FirmReconciliationEntry,
     paidPayoutCash,
-    payoutLag,
     type PayoutLag,
+    payoutLag,
     PayoutStatus,
     PortfolioLedger,
     reportedPayoutBasisLabel,
@@ -79,7 +79,7 @@ import {
     usdCents,
     usdCentsText,
 } from '~/lib/prop-accounts';
-import { type AccountsText } from '~/lib/prop-accounts/core';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import {
     buildLedgerEntries,
     BYTE_ORDER_MARK,
@@ -796,12 +796,15 @@ function FirmReconciliationSection({
                                         entry.firmKey,
                                         externalFirms,
                                     ),
-                                cell: ({ row: { original: entry } }) =>
-                                    firmKeyLabel(
-                                        accountsText,
-                                        entry.firmKey,
-                                        externalFirms,
-                                    ),
+                                cell: ({ row: { original: entry } }) => (
+                                    <bdi>
+                                        {firmKeyLabel(
+                                            accountsText,
+                                            entry.firmKey,
+                                            externalFirms,
+                                        )}
+                                    </bdi>
+                                ),
                                 header: t('statement.firm'),
                                 id: ReconciliationColumn.Firm,
                                 meta: { isRowHeader: true },
@@ -1069,7 +1072,7 @@ function ledgerColumns(
                         {t('deletedAccount')}
                     </span>
                 ) : (
-                    accountName(text, entry.account)
+                    <bdi>{accountName(text, entry.account)}</bdi>
                 ),
             header: t('columns.account'),
             id: LedgerColumn.Account,
@@ -1277,7 +1280,7 @@ function LedgerTotals({
 function NoteText({ note }: { readonly note: null | string }) {
     if (note === null || note === '') return <MissingValue />;
     return (
-        <span className="whitespace-pre-line text-muted-foreground">
+        <span className="whitespace-pre-line text-muted-foreground" dir="auto">
             {note}
         </span>
     );
@@ -1301,6 +1304,7 @@ function PayoutLagCard({
                 columns={[
                     {
                         accessorFn: (row) => row.firm,
+                        cell: ({ row }) => <bdi>{row.original.firm}</bdi>,
                         header: t('payoutLag.firm'),
                         id: PayoutLagColumn.Firm,
                         meta: { isRowHeader: true },
@@ -1382,7 +1386,10 @@ function TransferTotals({
     const deposited = totalOf(BankrollTransferKind.Deposit);
     const withdrawn = totalOf(BankrollTransferKind.Withdrawal);
     return (
-        <p className="m-0 text-sm text-muted-foreground tabular-nums">
+        <p
+            aria-busy={rows === null || undefined}
+            className="m-0 text-sm text-muted-foreground tabular-nums"
+        >
             {rows === null ? (
                 <SkeletonText className="w-64" />
             ) : (

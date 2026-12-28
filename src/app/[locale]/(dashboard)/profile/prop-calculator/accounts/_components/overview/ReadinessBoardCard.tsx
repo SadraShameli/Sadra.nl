@@ -19,7 +19,7 @@ import {
 import { OverviewEmptyPanel, OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
-import { type OverviewText } from './OverviewText';
+import type { OverviewText } from './OverviewText';
 
 enum ReadinessBoardCardColumn {
     Account = 'account',
@@ -93,6 +93,9 @@ export const ReadinessBoardCard = memo(function ReadinessBoardCard({
                     columns={[
                         {
                             accessorFn: (row) => row.account,
+                            cell: ({ row }) => (
+                                <bdi>{row.original.account}</bdi>
+                            ),
                             header: t('columns.account'),
                             id: ReadinessBoardCardColumn.Account,
                             meta: { isRowHeader: true },

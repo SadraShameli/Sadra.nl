@@ -1,9 +1,9 @@
 'use client';
 
-import { type RowData } from '@tanstack/react-table';
+import type { RowData } from '@tanstack/react-table';
 import { Columns3 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { type Ref } from 'react';
+import type { Ref } from 'react';
 
 import { Button } from '~/components/ui/button';
 import {

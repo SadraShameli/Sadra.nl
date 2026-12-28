@@ -1,12 +1,12 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { hasComputingIndicator } from '~tests/unit/app/prop-calculator/computingIndicator';
+import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
-import { type SimOutputs } from '~/lib/prop-calculator/simulator';
+import type { SimOutputs } from '~/lib/prop-calculator/simulator';
 
-import { hasComputingIndicator } from '../computingIndicator';
-import { statStripValue } from '../statStripValue';
 import { CardWithFields } from './CardWithFields';
 
 interface Harness {
@@ -34,12 +34,12 @@ vi.mock('next/navigation', () => ({
     useSearchParams: () => new URLSearchParams(),
 }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: false }),
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

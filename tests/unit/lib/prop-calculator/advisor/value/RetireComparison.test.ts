@@ -17,8 +17,8 @@ import {
     retireComparison,
     RetireComparisonBasis,
     RetireComparisonReason,
-    RetireComparisonVerdict,
 } from '~/lib/prop-calculator/advisor/value/RetireComparison';
+import { RetireComparisonVerdict } from '~/lib/prop-calculator/advisor/value/RetireComparisonVerdict';
 import {
     type AccountState,
     FirmId,

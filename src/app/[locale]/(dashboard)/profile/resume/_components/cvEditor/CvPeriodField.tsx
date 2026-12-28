@@ -35,7 +35,7 @@ import {
 } from '~/lib/schemas/resume';
 
 import { AddItemButton } from './CvListControls';
-import { type CvEntryPath } from './cvPaths';
+import type { CvEntryPath } from './cvPaths';
 
 type CvMonthPath = `${CvEntryPath}.period.end` | `${CvEntryPath}.period.start`;
 

@@ -3,10 +3,10 @@ import { type RefObject, useEffect, useState } from 'react';
 import { onApproach } from '~/lib/site/onApproach';
 
 export interface NearViewportOptions {
-    readonly early?: number;
-    readonly idleAfterMs?: number;
+    readonly early?: number | undefined;
+    readonly idleAfterMs?: number | undefined;
     readonly isWaiting?: boolean;
-    readonly margin?: number;
+    readonly margin?: number | undefined;
 }
 
 const USUAL_MARGIN_PX = 800;
@@ -23,12 +23,12 @@ export function useIsNearViewport(
     const [ready, setReady] = useState(false);
     useEffect(() => {
         const element = container.current;
-        if (!element || !isWaiting || ready) return;
-        if (typeof IntersectionObserver === 'undefined') {
-            setReady(true);
-            return;
-        }
+        if (!element || !isWaiting || ready) return undefined;
         const reveal = () => setReady(true);
+        if (typeof IntersectionObserver === 'undefined') {
+            queueMicrotask(reveal);
+            return undefined;
+        }
         const keyboard = (event: KeyboardEvent) => {
             if (
                 event.key === 'Tab' ||

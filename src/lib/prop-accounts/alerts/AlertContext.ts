@@ -1,12 +1,3 @@
-import type {
-    PropAccountEventRow,
-    PropAccountRow,
-    PropAccountSnapshotRow,
-    PropCopyGroupRow,
-    PropPayoutRow,
-    PropSizingDecisionRow,
-} from '~/server/db/schemas/prop';
-
 import {
     type FirmCountMember,
     type FirmPayoutCount,
@@ -15,9 +6,9 @@ import {
     otherAccountsRequestedPayoutCountOf,
     ownRequestedPayoutCountOf,
 } from '~/lib/prop-accounts/advice';
-import {
-    type RealizedLossRisk,
-    type RoundBudgetStatus,
+import type {
+    RealizedLossRisk,
+    RoundBudgetStatus,
 } from '~/lib/prop-accounts/bankroll';
 import {
     AccountEventKind,
@@ -71,6 +62,14 @@ import {
     RetainedCushionBasis,
     type RulebookParameters,
 } from '~/lib/prop-calculator/advisor';
+import type {
+    PropAccountEventRow,
+    PropAccountRow,
+    PropAccountSnapshotRow,
+    PropCopyGroupRow,
+    PropPayoutRow,
+    PropSizingDecisionRow,
+} from '~/server/db/schemas/prop';
 
 import { AlertDisclosure } from './AccountAlert';
 import { TradingSessionCalendar } from './TradingSessionCalendar';
@@ -172,7 +171,7 @@ export interface AlertInputs {
     readonly copyGroups: readonly AlertCopyGroupRow[];
     readonly decisions?: readonly AlertDecisionRow[];
     readonly evalValueLossDollars?: ReadonlyMap<string, number>;
-    readonly events?: readonly AlertEventRow[];
+    readonly events?: readonly AlertEventRow[] | undefined;
     readonly firmReconciliation?: readonly FirmReconciliationEntry[];
     readonly payouts: readonly AlertPayoutRow[];
     readonly personalPolicies?: ReadonlyMap<string, AccountPersonalPolicy>;

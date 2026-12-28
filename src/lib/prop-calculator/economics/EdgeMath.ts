@@ -1,5 +1,5 @@
-import { type Fraction0to1 } from '~/lib/prop-calculator/core';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { Fraction0to1 } from '~/lib/prop-calculator/core';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 export enum EconomicsDisclosure {
     DeterministicIllustration = 'deterministic-illustration',

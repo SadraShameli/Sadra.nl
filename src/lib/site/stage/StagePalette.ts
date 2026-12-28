@@ -1,8 +1,8 @@
 import { Color } from 'three';
 
-import { type ColorMode } from '~/lib/theme';
+import type { ColorMode } from '~/lib/theme';
 
-import { type StageTokens } from './stageTokens';
+import type { StageTokens } from './stageTokens';
 
 export interface StagePalette {
     readonly camel: Color;

@@ -30,17 +30,17 @@ export const MAX_COMMISSION_PER_ROUND_TRIP = 100;
 export interface EnginePolicy {
     readonly commissionPerRoundTrip: number;
     readonly fundedHorizonDays: number;
-    readonly instrument?: InstrumentSymbol;
-    readonly intradayPathStepsPerR?: number;
+    readonly instrument?: InstrumentSymbol | undefined;
+    readonly intradayPathStepsPerR?: number | undefined;
     readonly lifetimePayoutCapBasis: LifetimePayoutCapBasis;
     readonly lifetimePayoutCapOverride: null | number;
     readonly payoutRequestOverride: null | number;
-    readonly personalCaps?: PersonalCaps;
-    readonly personalDll?: Dollars | null;
+    readonly personalCaps?: PersonalCaps | undefined;
+    readonly personalDll?: Dollars | null | undefined;
     readonly rebuyLagBasis: RebuyLagBasis;
     readonly rebuyLagDays: number;
     readonly retainedCushionRequest: null | number;
-    readonly stopPoints?: number;
+    readonly stopPoints?: number | undefined;
 }
 
 const wholeCentDollarsSchema = z

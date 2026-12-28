@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 import * as root from '~/lib/prop-accounts';
 import * as core from '~/lib/prop-accounts/core';
@@ -10,8 +12,6 @@ import {
     accountStageLabel,
 } from '~/lib/prop-accounts/core';
 import * as stageModule from '~/lib/prop-accounts/core/AccountStage';
-
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '../../../../..');
 

@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { RequestPurpose } from '~/lib/accounting/core/answerText';
-import { ExplainedError } from '~/lib/accounting/core/ExplainedError';
+import { TimedOutError } from '~/lib/accounting/core/ExplainedError';
 import {
     RateLimitError,
     TOO_MANY_REQUESTS,
@@ -25,7 +25,7 @@ export interface ApiRequestOptions {
     params?: Record<string, string | undefined>;
     purpose?: RequestPurpose;
     requiresAuth?: boolean;
-    signal?: AbortSignal;
+    signal?: AbortSignal | undefined;
 }
 
 export abstract class AccountingApiClientBase {
@@ -61,13 +61,13 @@ export abstract class AccountingApiClientBase {
         const timeout = setTimeout(
             () =>
                 controller.abort(
-                    new ExplainedError(errorText('accounting.requestTimedOut')),
+                    new TimedOutError(errorText('accounting.requestTimedOut')),
                 ),
             this.timeoutMs,
         );
         try {
             const response = await fetch(url, {
-                body: json === undefined ? undefined : JSON.stringify(json),
+                ...(json !== undefined && { body: JSON.stringify(json) }),
                 cache: 'no-store',
                 headers,
                 method,

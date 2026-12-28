@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import {
@@ -11,6 +12,9 @@ import {
     type Mock,
     vi,
 } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { chooseStage } from '~tests/stubs/planChoice';
+import { dialogTitled, typeInto } from '~tests/unit/components/formDialog';
 
 import {
     AccountCreator,
@@ -51,10 +55,6 @@ import {
     serializePlanId,
 } from '~/lib/prop-calculator';
 
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { chooseStage } from '../../../../stubs/planChoice';
-import { typeInto } from '../../../components/formDialog';
-import { dialogTitled } from '../../../components/formDialog';
 import { AccountsTable } from './AccountsTableWithData';
 import { overviewNavigation } from './overviewTabs';
 import { pickOption } from './pickOption';
@@ -97,7 +97,7 @@ const harness = vi.hoisted(() => {
             {},
             {
                 get(_target, key) {
-                    if (typeof key !== 'string') return;
+                    if (typeof key !== 'string') return undefined;
                     const name = path.join('.');
                     if (key === 'query') {
                         return () => queries.get(name) ?? pending;
@@ -148,15 +148,9 @@ const harness = vi.hoisted(() => {
     };
 });
 
-vi.mock(
-    '~/components/PageTabs',
-    () => import('../../../../stubs/openPageTabs'),
-);
+vi.mock('~/components/PageTabs', () => import('~tests/stubs/openPageTabs'));
 
-vi.mock(
-    '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
-);
+vi.mock('~/components/PendingPage', () => import('~tests/stubs/pendingPage'));
 
 vi.mock('next/navigation', async () => {
     const { overviewNavigation, useFakeSearchParams } =
@@ -176,12 +170,12 @@ vi.mock('next/navigation', async () => {
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => harness.session.current,
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: harness.api,
     });

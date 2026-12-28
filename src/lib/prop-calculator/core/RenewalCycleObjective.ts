@@ -5,11 +5,11 @@ import {
     RetryKind,
     retryPath,
 } from './FeeSchedule';
-import { type Plan } from './Plan';
+import type { Plan } from './Plan';
 
 export interface RenewalCycleObjectiveInit {
     copyAccounts?: number;
-    discounts?: CouponDiscounts;
+    discounts?: CouponDiscounts | undefined;
     fundedHorizonDays: number;
     maxEvalDays: number;
     plan: Plan;

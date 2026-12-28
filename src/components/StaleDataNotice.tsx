@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl';
 
 import { RetryFailedLoads } from '~/components/RetryFailedLoads';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
-import { type MessageKey } from '~/lib/i18n/Translator';
+import type { MessageKey } from '~/lib/i18n/Translator';
 
 export interface StaleCheckQuery {
     readonly data: unknown;
@@ -16,7 +16,7 @@ export function StaleDataNotice({
     queries,
     subject,
 }: {
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly queries: readonly StaleCheckQuery[];
     readonly subject: StaleSubject;
 }) {

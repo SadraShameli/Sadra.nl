@@ -1,8 +1,8 @@
 import {
     AlphaFuturesVariant,
     ApexVariant,
-    dollars,
     type Dollars,
+    dollars,
     E8FuturesVariant,
     FirmId,
     FtmoFuturesVariant,
@@ -17,8 +17,6 @@ import {
     VestVariant,
 } from '~/lib/prop-calculator/core';
 
-import type { LivePlanBuilder, LiveTransitionPlanBuilder } from './index';
-
 import {
     ALPHAFUTURES_LIVE_DEFAULT_CUSHION_PERCENT,
     buildAlphaFuturesLivePlan,
@@ -31,6 +29,7 @@ import {
     buildFundedNextLivePlan,
     FUNDEDNEXT_LIVE_DEFAULT_CUSHION_PERCENT,
 } from './fundednext/FundedNextLive';
+import type { LivePlanBuilder, LiveTransitionPlanBuilder } from './index';
 import {
     buildLucidDailyLivePlan,
     buildLucidLivePlan,

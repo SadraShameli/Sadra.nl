@@ -1,12 +1,12 @@
-import { type Messages } from '~/lib/i18n/messages';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { Messages } from '~/lib/i18n/messages';
+import type { TextContext } from '~/lib/i18n/Translator';
 
-import { type EmphasisHeading } from './content';
+import type { EmphasisHeading } from './content';
 
 type HeadingId = keyof Messages['site']['headings'];
 
 export function emphasisHeading(
-    { t }: TextContext<'site'>,
+    { t }: Pick<TextContext<'site'>, 't'>,
     id: HeadingId,
 ): EmphasisHeading {
     return {

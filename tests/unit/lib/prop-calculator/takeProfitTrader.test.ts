@@ -10,6 +10,7 @@ import {
     RungSizing,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 import { TakeProfitTrader } from '~/lib/prop-calculator/firms/tpt/TakeProfitTrader';
 import { simulate } from '~/lib/prop-calculator/simulator';
 import { runDay } from '~/lib/prop-calculator/simulator/day';
@@ -218,7 +219,7 @@ describe('TPT PRO funded inactivity closure follows the calendar-week rule, not 
 });
 
 function proPlusSentences(): string[] {
-    const note = new TakeProfitTrader().notes.find((candidate) =>
+    const note = firmNotesOf(FirmId.Tpt).find((candidate) =>
         candidate.startsWith('PRO+ (the live-capital account'),
     );
     if (note === undefined) throw new Error('no PRO+ note');
@@ -239,20 +240,20 @@ describe("TPT notes cite the firm's own Zendesk articles, not the propfirmmatch 
     const firm = new TakeProfitTrader();
 
     it('never cites the propfirmmatch.com extraction', () => {
-        expect(firm.notes.some((note) => note.includes('propfirmmatch'))).toBe(
-            false,
-        );
+        expect(
+            firmNotesOf(firm.id).some((note) => note.includes('propfirmmatch')),
+        ).toBe(false);
     });
 
     it('cites Zendesk 15171769361053 for the calendar-week trading note', () => {
-        const note = firm.notes.find((candidate) =>
+        const note = firmNotesOf(firm.id).find((candidate) =>
             candidate.includes('traded day per calendar week'),
         );
         expect(note).toContain('15171769361053');
     });
 
     it('cites Zendesk 15169066911133 for the contract-limit note', () => {
-        const note = firm.notes.find((candidate) =>
+        const note = firmNotesOf(firm.id).find((candidate) =>
             candidate.includes(
                 '6 minis / 60 micros, flat across eval and funded',
             ),
@@ -261,7 +262,7 @@ describe("TPT notes cite the firm's own Zendesk articles, not the propfirmmatch 
     });
 
     it('cites the PRO+ Zendesk articles instead of a 403/search-engine caveat', () => {
-        const note = firm.notes.find((candidate) =>
+        const note = firmNotesOf(firm.id).find((candidate) =>
             candidate.startsWith('PRO+ (the live-capital account'),
         );
         expect(note).toContain('15172006753821');

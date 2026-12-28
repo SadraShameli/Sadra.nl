@@ -1,10 +1,9 @@
 import type { ArgsDef } from 'citty';
-
 import { z } from 'zod';
 
+import { ui } from '~/cli/base/ui';
 import { ENGINE_TEXT } from '~/cli/commands/prop/engineText';
-import { type ReplayRun } from '~/cli/commands/prop/replayFlags';
-import { ui } from '~/cli/ui';
+import type { ReplayRun } from '~/cli/commands/prop/replayFlags';
 import { formatCurrency, NOT_APPLICABLE } from '~/lib/format';
 import {
     ALL_FIRMS,
@@ -84,8 +83,8 @@ export enum ObjectiveFlag {
 }
 
 export interface BankrollArguments {
-    bankroll?: string;
-    'loss-threshold'?: string;
+    bankroll?: string | undefined;
+    'loss-threshold'?: string | undefined;
 }
 
 export interface BankrollInputs {
@@ -106,24 +105,24 @@ export interface CouponDiscountPercents {
 }
 
 export interface EdgeInputs {
-    readonly compoundStartDollars?: number;
+    readonly compoundStartDollars?: number | undefined;
     readonly rrRatio: number;
-    readonly tradesPerDay?: number;
+    readonly tradesPerDay?: number | undefined;
     readonly winrate: Fraction0to1;
 }
 
 export interface EdgeModelArguments {
-    'edge-anchor-rr'?: string;
+    'edge-anchor-rr'?: string | undefined;
     'edge-model': string;
 }
 
 export interface LiveTransferHazardArguments {
-    'live-transfer-hazard'?: string;
+    'live-transfer-hazard'?: string | undefined;
 }
 
 export interface ObjectiveArguments {
-    bankroll?: string;
-    objective?: string;
+    bankroll?: string | undefined;
+    objective?: string | undefined;
 }
 
 export interface ScreenTime {
@@ -132,8 +131,8 @@ export interface ScreenTime {
 }
 
 export interface ScreenTimeArguments {
-    'accounts-per-session'?: string;
-    'hours-per-day'?: string;
+    'accounts-per-session'?: string | undefined;
+    'hours-per-day'?: string | undefined;
 }
 
 export interface TableColumn {
@@ -146,27 +145,27 @@ export interface TradingArguments
     extends CouponDiscountArguments, PlanSelectorArguments {
     commission: string;
     'copy-accounts': string;
-    'early-withdrawal'?: boolean;
+    'early-withdrawal'?: boolean | undefined;
     'eval-days': string;
     'funded-days': string;
-    'funded-reset'?: boolean;
-    'funded-risk'?: string;
-    'funded-rr'?: string;
-    'funded-tpd'?: string;
+    'funded-reset'?: boolean | undefined;
+    'funded-risk'?: string | undefined;
+    'funded-rr'?: string | undefined;
+    'funded-tpd'?: string | undefined;
     'idle-day-probability': string;
     instrument: InstrumentSymbol;
-    ladder?: string;
+    ladder?: string | undefined;
     'max-attempts': string;
-    'max-lifetime-payouts'?: string;
-    'path-granularity'?: string;
+    'max-lifetime-payouts'?: string | undefined;
+    'path-granularity'?: string | undefined;
     'rebuy-lag-days': string;
-    'request-size'?: string;
+    'request-size'?: string | undefined;
     'retain-cushion': string;
     risk: string;
     rr: string;
     seed: string;
     stop: string;
-    'stop-points'?: string;
+    'stop-points'?: string | undefined;
     tpd: string;
     trials: string;
     unaffordable: RungSizing;
@@ -214,8 +213,8 @@ export interface TradingInputsInit {
 }
 
 interface PlanSelectorArguments {
-    firm?: FirmId;
-    variant?: string;
+    firm?: FirmId | undefined;
+    variant?: string | undefined;
 }
 
 interface RankablePlans {
@@ -1325,8 +1324,8 @@ export function readPercentAsFraction(
 }
 
 export function readPlanOptIns(arguments_: {
-    'early-withdrawal'?: boolean;
-    'funded-reset'?: boolean;
+    'early-withdrawal'?: boolean | undefined;
+    'funded-reset'?: boolean | undefined;
 }): PlanOptIns {
     return {
         takesFundedReset: arguments_['funded-reset'] ?? false,

@@ -1,9 +1,9 @@
 'use client';
 
-import { cancelFrame, frame, type MotionValue } from 'framer-motion';
 import { type RefObject, useEffect } from 'react';
 
 import { isReducedMotionPreferred } from '~/components/useIsReducedMotion';
+import type { LiveValue } from '~/lib/site/scroll/LiveValue';
 
 import { RevealState } from './useReveal';
 
@@ -11,7 +11,7 @@ const READING_AREA_MARGIN = '-6% 0px -14% 0px';
 const READABLE_OPACITY = 0.35;
 
 interface FadingText {
-    readonly share: MotionValue<number>;
+    readonly share: LiveValue<number>;
     readonly text: RefObject<HTMLElement | null>;
 }
 
@@ -21,7 +21,7 @@ export function useTitleReveal(
 ): void {
     useEffect(() => {
         const element = title.current;
-        if (element === null || isReducedMotionPreferred()) return;
+        if (element === null || isReducedMotionPreferred()) return undefined;
         let isInReadingArea = false;
         const followText = () => {
             const opacity = opacityOf(text?.current);
@@ -46,12 +46,11 @@ export function useTitleReveal(
         );
         screen.observe(element);
         readingArea.observe(element);
-        const stopFollowing = share?.on('change', () =>
-            frame.postRender(followText),
+        const stopFollowing = share?.subscribe(() =>
+            queueMicrotask(followText),
         );
         return () => {
             stopFollowing?.();
-            cancelFrame(followText);
             screen.disconnect();
             readingArea.disconnect();
             if (element.dataset.reveal === RevealState.Armed)

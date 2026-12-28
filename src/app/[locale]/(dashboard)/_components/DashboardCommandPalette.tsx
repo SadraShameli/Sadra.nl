@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 
 import { subnavHref } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import { BlockableLink } from '~/components/NavigationBlocker';
@@ -15,14 +15,12 @@ import {
 } from '~/components/ui/command';
 
 import { useCalculatorQuery } from './calculatorQuery';
-import {
-    type DashboardGroup,
-    type DashboardItem,
-    type DashboardPageLink,
+import type {
+    DashboardGroup,
+    DashboardItem,
+    DashboardPageLink,
 } from './navigationItems';
 import { paletteScore } from './paletteScore';
-
-const PALETTE_KEY = 'k';
 
 export function DashboardCommandPalette({
     groups,
@@ -35,19 +33,6 @@ export function DashboardCommandPalette({
 }) {
     const t = useTranslations('profile');
     const query = useCalculatorQuery();
-    useEffect(() => {
-        const openOnShortcut = (event: KeyboardEvent) => {
-            if (
-                event.key.toLowerCase() !== PALETTE_KEY ||
-                !(event.metaKey || event.ctrlKey)
-            )
-                return;
-            event.preventDefault();
-            onOpenChange(!isOpen);
-        };
-        window.addEventListener('keydown', openOnShortcut);
-        return () => window.removeEventListener('keydown', openOnShortcut);
-    }, [isOpen, onOpenChange]);
 
     return (
         <CommandDialog
@@ -108,18 +93,19 @@ function PaletteItem({
         >
             <entry.icon aria-hidden className="text-ink-muted" />
             <BlockableLink
-                className="pointer-events-none flex min-w-0 flex-1 items-baseline gap-2"
+                className="absolute inset-0"
                 href={page === null ? entry.href : subnavHref(page, '')}
+                inert
                 onClick={(event) => event.stopPropagation()}
-                tabIndex={-1}
-            >
+            />
+            <span className="flex min-w-0 flex-1 items-baseline gap-2">
                 <span className="truncate">{name}</span>
                 {page !== null && (
                     <span className="shrink-0 text-xs text-ink-muted">
                         {tool}
                     </span>
                 )}
-            </BlockableLink>
+            </span>
         </CommandItem>
     );
 }

@@ -1,9 +1,9 @@
 import { z } from 'zod';
 
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import { type DetailListItem } from '~/components/DetailList';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
-import { type AccountPersonalPolicy } from '~/lib/prop-accounts';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { DetailListItem } from '~/components/DetailList';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { AccountPersonalPolicy } from '~/lib/prop-accounts';
 import {
     type AccountPendingPayoutCounts,
     accountPendingPayoutCountsSchema,

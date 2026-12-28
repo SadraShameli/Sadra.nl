@@ -13,30 +13,38 @@ export function useSlidingIndicator<Key, Item extends HTMLElement>(
             container === null ||
             container === undefined
         ) {
-            return;
+            return undefined;
         }
-        const place = () => {
-            const target =
+        const place = () =>
+            placeOver(
+                indicator,
+                container,
                 activeKey === null || activeKey === undefined
                     ? undefined
-                    : itemReferences.current.get(activeKey);
-            const targetBox = target?.getBoundingClientRect();
-            if (targetBox === undefined || targetBox.width === 0) {
-                indicator.style.opacity = '0';
-                return;
-            }
-            const containerBox = container.getBoundingClientRect();
-            const left =
-                targetBox.left - containerBox.left + container.scrollLeft;
-            const top = targetBox.top - containerBox.top + container.scrollTop;
-            indicator.style.opacity = '1';
-            indicator.style.width = `${String(targetBox.width)}px`;
-            indicator.style.height = `${String(targetBox.height)}px`;
-            indicator.style.transform = `translate(${String(left)}px, ${String(top)}px)`;
-        };
+                    : itemReferences.current.get(activeKey),
+            );
         place();
         const observer = new ResizeObserver(place);
         observer.observe(container);
         return () => observer.disconnect();
     }, [activeKey, indicatorReference, itemReferences]);
+}
+
+function placeOver(
+    indicator: HTMLElement,
+    container: HTMLElement,
+    target: HTMLElement | undefined,
+): void {
+    const targetBox = target?.getBoundingClientRect();
+    if (targetBox === undefined || targetBox.width === 0) {
+        indicator.style.opacity = '0';
+        return;
+    }
+    const containerBox = container.getBoundingClientRect();
+    const left = targetBox.left - containerBox.left + container.scrollLeft;
+    const top = targetBox.top - containerBox.top + container.scrollTop;
+    indicator.style.opacity = '1';
+    indicator.style.width = `${String(targetBox.width)}px`;
+    indicator.style.height = `${String(targetBox.height)}px`;
+    indicator.style.transform = `translate(${String(left)}px, ${String(top)}px)`;
 }

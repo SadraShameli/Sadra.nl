@@ -1,8 +1,8 @@
-import {
-    type bankrollMessages,
-    type numberRuleMessages,
+import type {
+    bankrollMessages,
+    numberRuleMessages,
 } from '~/lib/i18n/messages/en/propToolPages/bankroll';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchNumberRuleMessages: Translated<typeof numberRuleMessages> = {
     any: 'Vul een getal van {min} tot en met {max} in.',

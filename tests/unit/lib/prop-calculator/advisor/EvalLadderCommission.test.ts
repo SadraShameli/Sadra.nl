@@ -1,7 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type * as SimDefaultsModule from '~/lib/prop-calculator/simulator/SimDefaults';
-
 import {
     ApexVariant,
     findFirm,
@@ -13,6 +11,7 @@ import {
     EvalSizingAdvisor,
     NO_PENDING_PAYOUT_COUNTS,
 } from '~/lib/prop-calculator/advisor';
+import type * as SimDefaultsModule from '~/lib/prop-calculator/simulator/SimDefaults';
 
 const { COMMISSION } = vi.hoisted(() => ({ COMMISSION: 4 }));
 

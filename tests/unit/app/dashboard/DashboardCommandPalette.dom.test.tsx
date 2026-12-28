@@ -1,6 +1,7 @@
 import { act, type MouseEvent, type ReactNode, type Ref } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 
 import { DashboardCommandPalette } from '~/app/[locale]/(dashboard)/_components/DashboardCommandPalette';
 import { dashboardGroupsFor } from '~/app/[locale]/(dashboard)/_components/navigationItems';
@@ -21,17 +22,20 @@ vi.mock('next/link', () => ({
         children,
         href,
         onClick,
+        inert,
         onNavigate,
         ref,
     }: {
-        readonly children: ReactNode;
+        readonly children?: ReactNode;
         readonly href: string;
+        readonly inert?: boolean;
         readonly onClick?: (event: MouseEvent) => void;
         readonly onNavigate?: (event: { preventDefault: () => void }) => void;
         readonly ref?: Ref<HTMLAnchorElement>;
     }) => (
         <a
             href={href}
+            inert={inert}
             onClick={(event: MouseEvent) => {
                 onClick?.(event);
                 event.preventDefault();
@@ -138,6 +142,7 @@ describe('DashboardCommandPalette', () => {
     it('stays put when the user cancels, without asking again', async () => {
         await render(true);
         await chooseHistory();
+        await lazyPartsLoaded();
         expect(visited).toEqual([]);
         expect(document.body.textContent).toContain('Discard your changes?');
         await answer('Keep editing');
@@ -150,11 +155,23 @@ describe('DashboardCommandPalette', () => {
     it('leaves once when the user confirms', async () => {
         await render(true);
         await chooseHistory();
+        await lazyPartsLoaded();
         await answer('Discard');
         expect(router.push).toHaveBeenCalledExactlyOnceWith(
             routes.lifting.history,
         );
         expect(onOpenChange).toHaveBeenCalledWith(false);
+    });
+
+    it('holds no second control inside a choice', async () => {
+        await render(false);
+        const options = [...document.querySelectorAll('[role="option"]')];
+        expect(options.length).toBeGreaterThan(0);
+        for (const option of options) {
+            expect(option.querySelector('a')?.hasAttribute('inert')).toBe(true);
+            expect(option.querySelector('a')?.textContent).toBe('');
+            expect(option.textContent).not.toBe('');
+        }
     });
 
     it('names the first page of a tool once, and the tool behind its other pages', async () => {

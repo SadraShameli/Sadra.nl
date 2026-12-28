@@ -1,4 +1,6 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import {
     type AccountReadIssue,
@@ -31,9 +33,6 @@ import {
     serializePlanId,
     type TradingFirm,
 } from '~/lib/prop-calculator';
-
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { EM_DASH } from '../../../proseDashes';
 
 interface RegistryEntry {
     readonly firm: TradingFirm;

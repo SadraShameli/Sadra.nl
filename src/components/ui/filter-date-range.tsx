@@ -1,23 +1,23 @@
 'use client';
 
-import { type DateRange } from 'react-day-picker';
+import type { DateRange } from 'react-day-picker';
 
-import { type CalendarWeekStart } from '~/components/ui/calendar';
+import type { CalendarWeekStart } from '~/components/ui/calendar';
 import { DateRangePicker, DateSpan } from '~/components/ui/date-picker';
 import { FILTER_CONTROL_CLASS } from '~/components/ui/filter-control';
 import { cn } from '~/lib/utilities';
 
 export type FilterDateRangeProperties = {
-    align?: 'center' | 'end' | 'start';
-    calendarStart?: Date;
+    align?: 'center' | 'end' | 'start' | undefined;
+    calendarStart?: Date | undefined;
     label: string;
-    maxDate?: Date;
-    minDate?: Date;
+    maxDate?: Date | undefined;
+    minDate?: Date | undefined;
     onChange: (range: DateRange | undefined) => void;
     placeholder: string;
-    span?: DateSpan;
+    span?: DateSpan | undefined;
     value: DateRange | undefined;
-    weekStartsOn?: CalendarWeekStart;
+    weekStartsOn?: CalendarWeekStart | undefined;
 };
 
 export function FilterDateRange({

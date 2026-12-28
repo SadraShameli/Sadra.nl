@@ -1,5 +1,3 @@
-import type { EvalStateValueResult } from '~/lib/prop-calculator/core';
-
 import {
     aggressiveOptimumChurnReasons,
     DifferenceReason,
@@ -25,6 +23,7 @@ import {
     DpSampleStage,
     DpSamplesUnavailableReason,
 } from '~/lib/prop-calculator/advisor/DpAdviceRow';
+import type { EvalStateValueResult } from '~/lib/prop-calculator/core';
 import {
     type AccountState,
     CENTS_PER_DOLLAR,
@@ -83,7 +82,7 @@ export type DpAdviceAccount = Pick<
 
 export interface DpAdviceInput {
     readonly account: DpAdviceAccount;
-    readonly accountPolicy?: FirmAccountPolicy;
+    readonly accountPolicy?: FirmAccountPolicy | undefined;
     readonly config: DpSolveConfig;
     readonly documentedPeakRisk: null | number;
     readonly documentedRungDollars: number;
@@ -121,7 +120,7 @@ export interface DpSolveConfigInput extends Omit<
         'minRetainedCushion' | 'payoutRequestPolicy' | 'payoutRequestSize'
     >;
     readonly personalPayoutRequest: null | number;
-    readonly personalRetainedCushion?: number;
+    readonly personalRetainedCushion?: number | undefined;
     readonly plan: Plan;
     readonly rulebook: RulebookParameters;
 }

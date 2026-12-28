@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Plus, X } from 'lucide-react';
 import { useId, useState } from 'react';
@@ -24,6 +23,7 @@ import {
 } from '~/components/ui/field';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { errorText } from '~/lib/i18n/ErrorText';
+import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { WeightUnit } from '~/lib/lifting/format';
 import { USUAL_BAR_KG, USUAL_PLATES_KG } from '~/lib/lifting/plates';
@@ -40,6 +40,7 @@ import {
     WEEK_START_VALUES,
 } from '~/lib/lifting/types';
 import { cn } from '~/lib/utilities';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 type ChoiceName = 'unitDistance' | 'unitLength' | 'unitWeight' | 'weekStart';
@@ -69,6 +70,7 @@ export function LiftingSettingsForm({ initial }: { initial: Settings }) {
         }),
     );
 
+    const router = useRouter();
     const [saved, setSaved] = useState<SettingsFormValues>(() =>
         settingsFormValuesOf(initial),
     );
@@ -121,6 +123,7 @@ export function LiftingSettingsForm({ initial }: { initial: Settings }) {
                 };
                 setSaved(next);
                 form.reset(next);
+                router.refresh();
             },
         });
     });

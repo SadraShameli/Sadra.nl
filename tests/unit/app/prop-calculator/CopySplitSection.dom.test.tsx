@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import {
@@ -11,25 +12,27 @@ import {
     type Mock,
     vi,
 } from 'vitest';
-
-import type {
-    BankrollPlanVariantInputs,
-    ToolsWorkerRequest,
-    ToolsWorkerResult,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import { RulebookSource } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/rulebookSource';
-import { type ObjectiveChoice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
+import type { ObjectiveChoice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
 import {
     type CalculatorAction,
     defaultCalculatorState,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import CopySplitSection from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CopySplitSection';
 import { ToolsWorkerPhase } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
+import type {
+    BankrollPlanVariantInputs,
+    ToolsWorkerRequest,
+    ToolsWorkerResult,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
 import {
     ToolsRequestKind,
     ToolsResponseKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
+import { waits } from '~/components/waits';
 import { Locale } from '~/lib/i18n/Locale';
 import { DayStopRuleKind, FirmId } from '~/lib/prop-calculator';
 import {
@@ -45,9 +48,7 @@ import {
     CopySplitRowKind,
 } from '~/lib/prop-calculator/advisor/policy';
 
-import { ENGINE_TEXT } from '../../../stubs/engineText';
-import { withMessages } from '../../../stubs/withMessages';
-import { hasComputingIndicator } from './computingIndicator';
+import { hasComputingIndicator, hasSilencedVoice } from './computingIndicator';
 import { infoText, withInfoTexts } from './infoPopover';
 import { hasObjectiveSelect } from './objectiveSelect';
 
@@ -488,7 +489,7 @@ describe('CopySplitSection (PT-63, F-V24, VD-24)', () => {
         expect(request.funded.source).toBe(
             CopySplitFundedSource.DefaultRulebook,
         );
-        expect(container.textContent).toContain(
+        expect(waits.get().map(({ said }) => said)).toContain(
             'Your rulebook is loading. The standard rules are used until then.',
         );
     });
@@ -587,13 +588,15 @@ describe('CopySplitSection (PT-63, F-V24, VD-24)', () => {
         );
     });
 
-    it('says it is computing while the worker runs, in a status region', () => {
+    it('tells the one voice of the page that it computes while the worker runs', () => {
         harness.phase = ToolsWorkerPhase.Running;
         render();
         expect(hasComputingIndicator(container)).toBe(true);
+        expect(waits.get()[0]?.said).toBe('Computing');
+        expect(hasSilencedVoice(container)).toBe(false);
     });
 
-    it('shows the table frame and the computing status before the worker starts, and no status once done', () => {
+    it('shows the table frame and that it computes before the worker starts, and neither once done', () => {
         render();
         expect(hasComputingIndicator(container)).toBe(true);
         expect(container.querySelector('thead')).not.toBeNull();
@@ -617,9 +620,9 @@ describe('CopySplitSection (PT-63, F-V24, VD-24)', () => {
     it('holds skeleton rows under the computing indicator while the first run is in flight', () => {
         harness.phase = ToolsWorkerPhase.Running;
         render();
-        expect(
-            container.querySelector('[aria-busy="true"]')?.textContent,
-        ).toContain('Computing');
+        expect(container.querySelector('[aria-busy="true"]')?.textContent).toBe(
+            'Computing',
+        );
         expect(
             container.querySelectorAll(':scope tbody [data-slot="skeleton"]')
                 .length,

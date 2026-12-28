@@ -156,9 +156,23 @@ export interface UseCalculatorReturn {
     unreadLink: readonly UnreadLinkField[];
 }
 
-interface ObjectiveOriginState {
-    automaticObjective: null | SizingObjective;
+enum ObjectiveActionType {
+    ApplyAutomatic = 'apply-automatic-objective',
+    RememberAutomatic = 'remember-automatic-objective',
+}
+
+type ObjectiveAction =
+    | {
+          objective: null | SizingObjective;
+          type: ObjectiveActionType.RememberAutomatic;
+      }
+    | { objective: SizingObjective; type: ObjectiveActionType.ApplyAutomatic };
+
+interface TrackedState {
+    appliedObjective: null | SizingObjective;
     origin: ObjectiveOrigin;
+    rememberedObjective: null | SizingObjective;
+    state: CalculatorState;
 }
 
 export function createCalculatorActions(
@@ -372,84 +386,47 @@ export function useCalculator(): UseCalculatorReturn {
     const searchParameters = useSearchParams();
     const pathname = usePathname();
     const locale = useLocale();
-    const [state, dispatch] = useReducer(
-        calculatorReducer,
+    const [hasLinkObjective] = useState(() =>
+        isObjectiveInSearch(searchParameters.toString()),
+    );
+    const [{ appliedObjective, origin, state }, dispatch] = useReducer(
+        trackedReducer,
         searchParameters.toString(),
-        (search) =>
-            initialStateFromSearch(
+        (search): TrackedState => ({
+            appliedObjective: null,
+            origin: hasLinkObjective
+                ? ObjectiveOrigin.Link
+                : ObjectiveOrigin.Default,
+            rememberedObjective: null,
+            state: initialStateFromSearch(
                 search,
                 decodeState,
                 defaultCalculatorState(buildDefaultLabScenarios()),
             ),
+        }),
     );
     const [mounted, setMounted] = useState(false);
     const hasMountedReference = useRef(false);
-    const [hasLinkObjective] = useState(() =>
-        isObjectiveInSearch(searchParameters.toString()),
-    );
-    const [originState, setOriginState] = useState<ObjectiveOriginState>(
-        () => ({
-            automaticObjective: null,
-            origin: hasLinkObjective
-                ? ObjectiveOrigin.Link
-                : ObjectiveOrigin.Default,
-        }),
-    );
     const objectiveOrigin =
-        originState.origin === ObjectiveOrigin.Automatic &&
-        state.objective !== originState.automaticObjective
+        origin === ObjectiveOrigin.Automatic &&
+        state.objective !== appliedObjective
             ? ObjectiveOrigin.Chosen
-            : originState.origin;
+            : origin;
     const encodeOptions = useMemo<EncodeStateOptions>(
         () => ({ objectiveUrl: objectiveUrlModeOf(objectiveOrigin) }),
         [objectiveOrigin],
     );
-    const automaticObjectiveReference = useRef<null | SizingObjective>(null);
-    const trackedDispatch = useCallback<Dispatch<CalculatorAction>>(
-        (action) => {
-            if (action.type === CalculatorActionType.SetObjective) {
-                setOriginState({
-                    automaticObjective: null,
-                    origin: ObjectiveOrigin.Chosen,
-                });
-            }
-            if (action.type === CalculatorActionType.Reset) {
-                const automatic = automaticObjectiveReference.current;
-                setOriginState({
-                    automaticObjective: automatic,
-                    origin:
-                        automatic === null
-                            ? ObjectiveOrigin.Default
-                            : ObjectiveOrigin.Automatic,
-                });
-                dispatch(action);
-                if (automatic !== null) {
-                    dispatch({
-                        objective: automatic,
-                        type: CalculatorActionType.SetObjective,
-                    });
-                }
-                return;
-            }
-            dispatch(action);
-        },
-        [],
-    );
     const applyAutomaticObjective = useCallback(
-        (objective: SizingObjective) => {
-            automaticObjectiveReference.current = objective;
-            setOriginState({
-                automaticObjective: objective,
-                origin: ObjectiveOrigin.Automatic,
-            });
-            dispatch({ objective, type: CalculatorActionType.SetObjective });
-        },
+        (objective: SizingObjective) =>
+            dispatch({ objective, type: ObjectiveActionType.ApplyAutomatic }),
         [],
     );
     const rememberAutomaticObjective = useCallback(
-        (objective: null | SizingObjective) => {
-            automaticObjectiveReference.current = objective;
-        },
+        (objective: null | SizingObjective) =>
+            dispatch({
+                objective,
+                type: ObjectiveActionType.RememberAutomatic,
+            }),
         [],
     );
     useEffect(() => {
@@ -594,10 +571,7 @@ export function useCalculator(): UseCalculatorReturn {
         [encodeOptions, state],
     );
     const debouncedQuery = useDebouncedValue(query, SIM_DEBOUNCE_MS);
-    const actions = useMemo(
-        () => createCalculatorActions(trackedDispatch),
-        [trackedDispatch],
-    );
+    const actions = useMemo(() => createCalculatorActions(dispatch), []);
 
     return {
         actions,
@@ -637,6 +611,56 @@ const SHARED_LINK_FIELDS = [
     'linkParameters',
     ...Object.values(LinkParameter).map(sharedLinkParameterField),
 ] satisfies readonly (keyof CalculatorState)[];
+
+function trackedReducer(
+    tracked: TrackedState,
+    action: CalculatorAction | ObjectiveAction,
+): TrackedState {
+    if (action.type === ObjectiveActionType.ApplyAutomatic) {
+        return withAutomaticObjective(tracked, action.objective);
+    }
+    if (action.type === ObjectiveActionType.RememberAutomatic) {
+        return action.objective === tracked.rememberedObjective
+            ? tracked
+            : { ...tracked, rememberedObjective: action.objective };
+    }
+    const state = calculatorReducer(tracked.state, action);
+    if (action.type === CalculatorActionType.SetObjective) {
+        return {
+            ...tracked,
+            appliedObjective: null,
+            origin: ObjectiveOrigin.Chosen,
+            state,
+        };
+    }
+    if (action.type === CalculatorActionType.Reset) {
+        const reset = {
+            ...tracked,
+            appliedObjective: null,
+            origin: ObjectiveOrigin.Default,
+            state,
+        };
+        return tracked.rememberedObjective === null
+            ? reset
+            : withAutomaticObjective(reset, tracked.rememberedObjective);
+    }
+    return state === tracked.state ? tracked : { ...tracked, state };
+}
+
+function withAutomaticObjective(
+    tracked: TrackedState,
+    objective: SizingObjective,
+): TrackedState {
+    return {
+        appliedObjective: objective,
+        origin: ObjectiveOrigin.Automatic,
+        rememberedObjective: objective,
+        state: calculatorReducer(tracked.state, {
+            objective,
+            type: CalculatorActionType.SetObjective,
+        }),
+    };
+}
 
 function withSharedLinkParameters(
     defaults: CalculatorState,

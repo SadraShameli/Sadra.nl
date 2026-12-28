@@ -9,7 +9,7 @@ export function useHeaderHeightVariable(
 ): void {
     useEffect(() => {
         const header = headerReference.current;
-        if (header === null) return;
+        if (header === null) return undefined;
         const root = document.documentElement;
         const observer = new ResizeObserver(() => {
             root.style.setProperty(

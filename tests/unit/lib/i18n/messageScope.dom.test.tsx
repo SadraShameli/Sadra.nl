@@ -31,7 +31,7 @@ function Probe() {
     return (
         <p>
             {[
-                picker('current', { language: 'x' }),
+                picker('current', { code: 'NL', language: 'x' }),
                 contact('send'),
                 readError(PICK_ONE),
                 readError(NAME_REQUIRED),
@@ -120,7 +120,9 @@ it('adds the texts of a section to those of the page around it', async () => {
     });
     expect(container.textContent).toBe(
         [
-            dutch.common.languagePicker.current.replace('{language}', 'x'),
+            dutch.common.languagePicker.current
+                .replace('{language}', 'x')
+                .replace('{code}', 'NL'),
             dutch.site.contact.send,
             dutch.errors.validation.pickOne,
             dutch.errors.contact.nameRequired,

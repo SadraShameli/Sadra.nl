@@ -2,10 +2,10 @@ import { z } from 'zod';
 
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { ExternalId, LedgerId } from '~/lib/accounting/core/ids';
-import {
-    type InExVat,
-    type MutationType,
-    type VatCode,
+import type {
+    InExVat,
+    MutationType,
+    VatCode,
 } from '~/lib/accounting/providers/eboekhouden/enums';
 
 const isoDate = z
@@ -102,13 +102,13 @@ export type AdministrationResponse = z.infer<typeof administrationSchema>;
 export interface CreateMutationRequestPayload {
     checkPaymentReference?: boolean;
     date: string;
-    description?: string;
+    description?: string | undefined;
     entryNumber?: string;
     inExVat?: InExVat;
-    invoiceNumber?: string;
+    invoiceNumber?: string | undefined;
     ledgerId: number;
     paymentReference?: string;
-    relationId?: number;
+    relationId?: number | undefined;
     rows: CreateMutationRowPayload[];
     termOfPayment?: number;
     type: MutationType;
@@ -117,7 +117,7 @@ export interface CreateMutationRequestPayload {
 export interface CreateMutationRowPayload {
     amount: number;
     costCenterId?: number;
-    description?: string;
+    description?: string | undefined;
     invoiceNumber?: string;
     ledgerId?: number;
     relationId?: number;

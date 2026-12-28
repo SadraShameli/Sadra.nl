@@ -4,26 +4,29 @@ import { connection } from 'next/server';
 import 'server-only';
 
 import { isAdminOrAbove, isRoot } from '~/lib/auth/roles';
-import { type Session } from '~/lib/auth/server';
+import type { Session } from '~/lib/auth/server';
 import { readSession } from '~/lib/auth/session';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import { redirect } from '~/lib/i18n/navigation';
-import { routes } from '~/lib/site/routes';
 
-export async function requireAdminUser(): Promise<Session['user']> {
-    const user = await requireSessionUser();
+export async function requireAdminUser(
+    loginRoute: AppRoute,
+): Promise<Session['user']> {
+    const user = await requireSessionUser(loginRoute);
     if (!isAdminOrAbove(user.role)) notFound();
     return user;
 }
 
-export async function requireRootUser(): Promise<Session['user']> {
-    const user = await requireSessionUser();
+export async function requireRootUser(
+    loginRoute: AppRoute,
+): Promise<Session['user']> {
+    const user = await requireSessionUser(loginRoute);
     if (!isRoot(user.role)) notFound();
     return user;
 }
 
 export async function requireSessionUser(
-    loginRoute: AppRoute = routes.auth.login,
+    loginRoute: AppRoute,
 ): Promise<Session['user']> {
     const session = await readSession();
     if (!session?.user.id) {

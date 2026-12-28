@@ -16,7 +16,7 @@ import {
     spendAndPayouts,
     summarizeCash,
 } from '~/lib/prop-accounts/metrics';
-import { type SampleThresholds } from '~/lib/prop-calculator/advisor';
+import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
 
 import {
     moneyWeightedReturn,

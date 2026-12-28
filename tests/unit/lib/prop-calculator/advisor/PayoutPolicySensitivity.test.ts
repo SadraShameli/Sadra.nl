@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     LifetimePayoutCapBasis,
@@ -9,8 +11,6 @@ import {
     StartBasis,
 } from '~/lib/prop-calculator/advisor';
 import { PayoutRequestPolicy } from '~/lib/prop-calculator/core';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 function entry(
     planKey: string,

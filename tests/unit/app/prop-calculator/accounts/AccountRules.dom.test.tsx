@@ -1,6 +1,7 @@
 import { act, type ComponentProps } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { AssumptionsList } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/AssumptionsList';
 import { AccountRules } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/AccountRules';
@@ -20,8 +21,6 @@ import {
 } from '~/lib/prop-calculator';
 import { AssumptionBias, AssumptionKind } from '~/lib/prop-calculator/advisor';
 import { firmDataProvenance } from '~/lib/prop-calculator/describe';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 const LIVE: LiveRulesCardView = {
     contractLimit: { micros: contracts(100), minis: contracts(10) },

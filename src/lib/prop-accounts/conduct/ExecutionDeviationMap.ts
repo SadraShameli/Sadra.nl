@@ -1,5 +1,5 @@
 import { RuleViolationKind } from '~/lib/prop-accounts/core';
-import { type ExecutionDeviation } from '~/lib/trading/types';
+import type { ExecutionDeviation } from '~/lib/trading/types';
 
 export const EXECUTION_DEVIATION_VIOLATION_KIND: Readonly<
     Record<ExecutionDeviation, null | RuleViolationKind>

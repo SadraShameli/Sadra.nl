@@ -1,12 +1,11 @@
 import 'server-only';
 import { z } from 'zod';
 
+import { RequestPurpose } from '~/lib/accounting/core/answerText';
 import type { ExternalId } from '~/lib/accounting/core/ids';
 import type { MoneybirdClient } from '~/lib/accounting/providers/moneybird/client';
 import type { InvoiceFilter } from '~/lib/accounting/providers/moneybird/invoice-filter';
 import type { MoneybirdPage } from '~/lib/accounting/providers/moneybird/page';
-
-import { RequestPurpose } from '~/lib/accounting/core/answerText';
 import {
     contactSchema,
     type CreateContactRequest,

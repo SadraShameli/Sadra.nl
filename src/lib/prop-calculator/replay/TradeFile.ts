@@ -1,7 +1,7 @@
 import Papa from 'papaparse';
 import { z } from 'zod';
 
-import { type TradeTurn } from './EdgeCut';
+import type { TradeTurn } from './EdgeCut';
 
 export enum TradeCostBasis {
     Alternative = 'alternative',

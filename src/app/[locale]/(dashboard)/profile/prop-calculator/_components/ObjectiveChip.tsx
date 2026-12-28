@@ -21,7 +21,7 @@ import {
     objectiveApplicability,
     type RankingSurface,
 } from '~/lib/prop-calculator/advisor/actions';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import {
     type AutomaticObjectiveBasis,
@@ -33,7 +33,7 @@ import {
 } from './CalculatorProvider';
 import { CalculatorActionType } from './calculatorReducer';
 import { objectiveOptions } from './objectiveRanking';
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 
 const objectiveSchema = z.enum(SizingObjective);
 

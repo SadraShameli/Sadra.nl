@@ -1,10 +1,12 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
+import { submitDialog } from '~tests/unit/components/formDialog';
 
 import { StrategyLabView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/strategy-lab/StrategyLabView';
 import { CalculatorProvider } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
-import { type LabScenario } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import type { LabScenario } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import { encodeState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/urlState';
 import {
     CorrelationMode,
@@ -12,8 +14,6 @@ import {
     InstrumentSymbol,
 } from '~/lib/prop-calculator';
 
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
-import { submitDialog } from '../../components/formDialog';
 import { FakeWorker } from './toolsWorkerFixtures';
 
 vi.mock('next/navigation', () => ({
@@ -42,12 +42,12 @@ vi.mock(
     }),
 );
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: false }),
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

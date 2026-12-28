@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { htmlOf } from '~tests/stubs/renderedEmail';
 
 import { DeviceCreatedEmail } from '~/lib/email/messages/device-created';
 import { LocationCreatedEmail } from '~/lib/email/messages/location-created';
@@ -27,7 +28,7 @@ describe('DeviceCreatedEmail', () => {
             deviceName: 'Garden Sensor',
             locationName: 'Garden',
         });
-        const html = await email.render();
+        const html = await htmlOf(email);
         expect(html).toContain('Garden Sensor');
         expect(html).toContain('7');
         expect(html).toContain('Garden');
@@ -39,7 +40,7 @@ describe('DeviceCreatedEmail', () => {
             deviceName: 'X',
             locationName: undefined,
         });
-        const html = await email.render();
+        const html = await htmlOf(email);
         expect(html).toContain('>-</p>');
     });
 });
@@ -58,7 +59,7 @@ describe('LocationCreatedEmail', () => {
             locationId: 42,
             locationName: 'Office',
         });
-        const html = await email.render();
+        const html = await htmlOf(email);
         expect(html).toContain('Office');
         expect(html).toContain('42');
     });
@@ -82,7 +83,7 @@ describe('LoudnessAlertEmail', () => {
             threshold: 80,
             value: 102,
         });
-        const html = await email.render();
+        const html = await htmlOf(email);
         expect(html).toContain('D1');
         expect(html).toContain('Living Room');
         expect(html).toContain('102');
@@ -96,7 +97,7 @@ describe('LoudnessAlertEmail', () => {
             threshold: 50,
             value: 90,
         });
-        const html = await email.render();
+        const html = await htmlOf(email);
         expect(html.match(/>-<\/p>/g)?.length ?? 0).toBeGreaterThanOrEqual(2);
     });
 });
@@ -120,7 +121,7 @@ describe('ReadingCreatedEmail', () => {
                 { name: 'Loudness', unit: null, value: 85 },
             ],
         });
-        const html = await email.render();
+        const html = await htmlOf(email);
         expect(html).toContain('Temp');
         expect(html).toContain('21.4567');
         expect(html).toContain('C');
@@ -134,7 +135,7 @@ describe('ReadingCreatedEmail', () => {
             locationName: 'L1',
             sensorReadings: [],
         });
-        await expect(email.render()).resolves.toBeTruthy();
+        await expect(htmlOf(email)).resolves.toBeTruthy();
     });
 });
 
@@ -156,7 +157,7 @@ describe('RecordingCreatedEmail', () => {
             fileName: 'clip.wav',
             locationName: 'L1',
         });
-        const html = await email.render();
+        const html = await htmlOf(email);
         expect(html).toContain('clip.wav');
         expect(html).toContain('12s');
     });
@@ -168,7 +169,7 @@ describe('RecordingCreatedEmail', () => {
             fileName: 'clip.wav',
             locationName: 'L1',
         });
-        const html = await email.render();
+        const html = await htmlOf(email);
         expect(html).toContain('clip.wav');
         expect(html).not.toMatch(/\(\d+s\)/);
     });

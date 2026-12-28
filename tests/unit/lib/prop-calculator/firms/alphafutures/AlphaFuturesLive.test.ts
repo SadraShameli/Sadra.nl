@@ -8,7 +8,7 @@ import {
     points,
 } from '~/lib/prop-calculator/core';
 import { buildAlphaFuturesLivePlan } from '~/lib/prop-calculator/firms/alphafutures/AlphaFuturesLive';
-import { type Rng } from '~/lib/prop-calculator/rng';
+import type { Rng } from '~/lib/prop-calculator/rng';
 import { runLiveHorizon } from '~/lib/prop-calculator/simulator';
 
 const alwaysWins: Rng = () => 0;

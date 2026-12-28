@@ -1,6 +1,7 @@
 import type * as ReactQuery from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
+import 'react-dom/client';
 import { vi } from 'vitest';
 
 import type * as SimulationTransport from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/runSimulation';
@@ -41,3 +42,5 @@ vi.mock(
 );
 
 Element.prototype.scrollIntoView = vi.fn();
+globalThis.reportError = vi.fn();
+Reflect.deleteProperty(globalThis, 'Worker');

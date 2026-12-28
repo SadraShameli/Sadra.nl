@@ -1,4 +1,4 @@
-import { type Plan } from '~/lib/prop-calculator/core/Plan';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
 import { serializePlanId } from '~/lib/prop-calculator/core/PlanId';
 
 export enum AccountCapPolicyKind {

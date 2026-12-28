@@ -1,18 +1,17 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type * as UseToolsWorkerModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import { AnalysisView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/analysis/AnalysisView';
 import { SimulatorView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/simulator/SimulatorView';
 import { CalculatorProvider } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
 import { SIM_DEBOUNCE_MS } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useCalculator';
+import type * as UseToolsWorkerModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
+import { inOwnWords } from '~/lib/i18n/addressWords';
 import { Locale } from '~/lib/i18n/Locale';
 import { SIM_INPUTS_REFUSAL_PREFIX, simulate } from '~/lib/prop-calculator';
 import { routes } from '~/lib/site/routes';
-
-import { withMessages } from '../../../stubs/withMessages';
 
 const navigation = vi.hoisted(() => ({
     pathname: '/',
@@ -68,12 +67,12 @@ vi.mock(
     },
 );
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: false }),
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {
@@ -212,7 +211,7 @@ describe('CalculatorProvider mount', () => {
         await settle(SIM_DEBOUNCE_MS + 1);
         expect(window.location.search).toContain('firm=');
         expect(window.location.pathname).toBe(
-            `/nl${routes.propCalculator.simulator}`,
+            `/nl${inOwnWords(routes.propCalculator.simulator, Locale.Dutch)}`,
         );
     });
 });

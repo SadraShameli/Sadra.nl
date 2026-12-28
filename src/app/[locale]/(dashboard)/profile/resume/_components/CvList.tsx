@@ -38,10 +38,7 @@ export function CvList({ resumeName }: { resumeName: string }) {
     const languageAdditionMutation = useMutation(
         api.resume.cvs.addLanguage.mutationOptions({
             ...mutationError,
-            onSuccess: async (cv) => {
-                await refresh();
-                router.push(routes.resume.cv(cv.id));
-            },
+            onSuccess: refresh,
         }),
     );
     const duplicateMutation = useMutation(
@@ -145,7 +142,13 @@ export function CvList({ resumeName }: { resumeName: string }) {
                     }))}
                     locale={locale}
                     onAddLanguage={(id, locale) =>
-                        languageAdditionMutation.mutate({ id, locale })
+                        languageAdditionMutation.mutate(
+                            { id, locale },
+                            {
+                                onSuccess: (cv) =>
+                                    router.push(routes.resume.cv(cv.id)),
+                            },
+                        )
                     }
                     parameter={ResumePdfParameter.Cv}
                     resumeName={resumeName}

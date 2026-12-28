@@ -7,7 +7,13 @@ import {
     useImportStream,
 } from '~/app/[locale]/(dashboard)/profile/accounting/_components/useImportStream';
 import { asSseResponse } from '~/lib/accounting/sse';
+import { onRefusedLogin } from '~/lib/auth/refusedLogin';
 import { errorText } from '~/lib/i18n/ErrorText';
+
+vi.mock('next/server', async (importOriginal) => {
+    const stubs = await import('~tests/unit/app/nextRequestStubs');
+    return stubs.nextServerWithoutAfter(importOriginal);
+});
 
 interface StageEvent {
     kind: 'done' | 'stage';
@@ -20,7 +26,11 @@ function currentHandle(): StreamHandle<StageEvent> {
     return latest.handle;
 }
 
-function Probe({ connectionLost }: { readonly connectionLost?: string }) {
+function Probe({
+    connectionLost,
+}: {
+    readonly connectionLost?: string | undefined;
+}) {
     latest.handle = useImportStream<StageEvent>(connectionLost);
     return null;
 }
@@ -99,11 +109,31 @@ describe('useImportStream', () => {
         expect(currentHandle().isCutOff).toBe(false);
     });
 
+    it.each([
+        ['a refusal', 403, 1],
+        ['another failure', 429, 0],
+    ])('asks who is logged in after %s', async (_name, status, times) => {
+        const told = vi.fn();
+        const lifetime = new AbortController();
+        onRefusedLogin(told, lifetime.signal);
+        await startedWith(Response.json({ error: 'x' }, { status }));
+        lifetime.abort();
+        expect(told).toHaveBeenCalledTimes(times);
+    });
+
     it('is not cut off when its last event arrived', async () => {
         await startedWith(new Response('data: {"kind":"done"}\n\n'));
 
         expect(currentHandle().error).toBeNull();
         expect(currentHandle().isCutOff).toBe(false);
+    });
+
+    it('tells when its last event arrived', async () => {
+        const arrival = Date.parse('2026-12-27T10:00:00Z');
+        vi.spyOn(Date, 'now').mockReturnValue(arrival);
+        await startedWith(new Response('data: {"kind":"done"}\n\n'));
+
+        expect(currentHandle().lastEventAt).toBe(arrival);
     });
 
     it('says that the import failed when the stream ends without its last event', async () => {

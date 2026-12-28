@@ -1,5 +1,16 @@
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
-import { type z } from 'zod';
+import type { z } from 'zod';
+import { englishErrorText } from '~tests/stubs/engineText';
+import { documentedLiveStartEntry } from '~tests/unit/lib/prop-accounts/liveStartFixtures';
+import {
+    assertUserScopedWhere,
+    createFakeDatabase,
+    type FakeRow,
+    insertedColumnValues,
+    readTable,
+    TransactionStep,
+    transactionSteps,
+} from '~tests/unit/server/fakeDatabase';
 
 import { captureError } from '~/lib/observability/logger';
 import {
@@ -35,17 +46,6 @@ import {
     resolvedPlanOrThrow,
 } from '~/server/api/routers/propAccounts/mutationGuard';
 
-import { englishErrorText } from '../../../stubs/engineText';
-import { documentedLiveStartEntry } from '../../lib/prop-accounts/liveStartFixtures';
-import {
-    assertUserScopedWhere,
-    createFakeDatabase,
-    type FakeRow,
-    insertedColumnValues,
-    readTable,
-    TransactionStep,
-    transactionSteps,
-} from '../fakeDatabase';
 import {
     accountRow,
     accountUpdateInput,

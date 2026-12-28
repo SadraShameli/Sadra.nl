@@ -1,4 +1,4 @@
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import { riskAmountText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/riskAmountText';
 import { MissingValue } from '~/components/MissingValue';
 import {
@@ -35,7 +35,7 @@ export function RungTable({
 }) {
     const text = useText('propAccountDetail');
     return (
-        <div className="[&_table]:table-fixed">
+        <div className="[&_th]:w-1/5">
             <DataTable
                 caption={label}
                 columns={rungColumns(

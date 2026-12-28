@@ -26,7 +26,7 @@ import {
     accountingRangeWithin,
     defaultAccountingGrouping,
 } from '~/lib/accounting/visualization';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
 

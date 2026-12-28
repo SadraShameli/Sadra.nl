@@ -34,10 +34,10 @@ import {
     polygonShape,
     ringSectorPath,
 } from '~/lib/site/stage/StageGeometry';
-import { type StagePalette } from '~/lib/site/stage/StagePalette';
+import type { StagePalette } from '~/lib/site/stage/StagePalette';
 
-import { type DialFonts } from './WatchDial';
-import { type WatchMaterials } from './WatchMaterials';
+import type { DialFonts } from './WatchDial';
+import type { WatchMaterials } from './WatchMaterials';
 
 const SPOKES = 5;
 const BALANCE_CENTER: OutlinePoint = [0.47, -0.45];

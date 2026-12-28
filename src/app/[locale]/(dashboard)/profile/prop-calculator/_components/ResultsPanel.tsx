@@ -1,7 +1,7 @@
 'use client';
 
 import { Pin, PinOff } from 'lucide-react';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { SampledSentence } from '~/components/SampledText';
@@ -9,7 +9,7 @@ import { StatStrip, type StatStripItem } from '~/components/StatStrip';
 import { ToolPanel } from '~/components/ToolPanel';
 import { Card, CardContent } from '~/components/ui/card';
 import { Toggle } from '~/components/ui/toggle';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
 import { ONE_CENT, type Plan, type SimOutputs } from '~/lib/prop-calculator';
 import { shareOfTrialsText } from '~/lib/prop-calculator/simulator';
@@ -24,9 +24,9 @@ import { kpiDescription } from './kpiDescriptions';
 import { SAMPLE_AMOUNT, SAMPLE_SHARE } from './pendingSamples';
 import { readablePlanName } from './readablePlanName';
 import { measuredPassDays } from './simOutputColumns';
-import { type ToolPagesText } from './ToolPagesText';
-import { type ToolsText } from './ToolsText';
-import { type PinnedScenario } from './useCalculator';
+import type { ToolPagesText } from './ToolPagesText';
+import type { ToolsText } from './ToolsText';
+import type { PinnedScenario } from './useCalculator';
 import { ValueOrMissing } from './ValueOrMissing';
 
 enum CostRow {

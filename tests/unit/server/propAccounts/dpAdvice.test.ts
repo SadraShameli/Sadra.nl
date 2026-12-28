@@ -1,11 +1,21 @@
+import { readFileSync } from 'node:fs';
+
 import {
     getTableConfig,
     type IndexedColumn,
     type PgColumn,
     PgDialect,
 } from 'drizzle-orm/pg-core';
-import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
+import {
+    assertUserScopedWhere,
+    createFakeDatabase,
+    type FakeRow,
+    type IssuedQuery,
+    readTable,
+    TransactionStep,
+    transactionSteps,
+} from '~tests/unit/server/fakeDatabase';
 
 import { captureError } from '~/lib/observability/logger';
 import {
@@ -27,15 +37,6 @@ import {
 import { PropQuota } from '~/lib/schemas/propAccountOutputs';
 import { propDpAdvice } from '~/server/db/schemas/prop';
 
-import {
-    assertUserScopedWhere,
-    createFakeDatabase,
-    type FakeRow,
-    type IssuedQuery,
-    readTable,
-    TransactionStep,
-    transactionSteps,
-} from '../fakeDatabase';
 import {
     accountRow,
     callerFor,

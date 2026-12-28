@@ -9,7 +9,7 @@ import {
     EvalDayCapRule,
 } from '~/lib/prop-accounts/alerts';
 import { AccountStage, PlanKeyResolutionKind } from '~/lib/prop-accounts/core';
-import { type Plan } from '~/lib/prop-calculator';
+import type { Plan } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 
 import {

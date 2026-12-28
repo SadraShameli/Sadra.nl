@@ -2,6 +2,12 @@ import { act } from 'react';
 import { createRoot, hydrateRoot, type Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withPageMessages } from '~tests/stubs/withMessages';
+import {
+    assessment,
+    record,
+    workout,
+} from '~tests/unit/lib/dashboard/overviewFixtures';
 
 import {
     OverviewView,
@@ -10,13 +16,6 @@ import {
 import { AttentionKind, type ProfileOverview } from '~/lib/dashboard';
 import { Locale } from '~/lib/i18n/Locale';
 import { usdCents } from '~/lib/prop-accounts/core';
-
-import { withPageMessages } from '../../../../stubs/withMessages';
-import {
-    assessment,
-    record,
-    workout,
-} from '../../../lib/dashboard/overviewFixtures';
 
 const NOW = new Date(2026, 11, 23, 14, 0);
 
@@ -34,10 +33,7 @@ vi.mock(
     }),
 );
 
-vi.mock(
-    '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
-);
+vi.mock('~/components/PendingPage', () => import('~tests/stubs/pendingPage'));
 
 const PREP = {
     date: '2026-12-23',
@@ -107,6 +103,12 @@ const EMPTY: ProfileOverview = {
 
 function skeletons(within: ParentNode): number {
     return within.querySelectorAll('[data-slot="skeleton"]').length;
+}
+
+function linkSaying(name: string): HTMLAnchorElement | undefined {
+    return [...document.querySelectorAll('a')].find(
+        (link) => link.querySelector('.sr-only')?.textContent === name,
+    );
 }
 
 describe('OverviewView', () => {
@@ -220,7 +222,7 @@ describe('OverviewView', () => {
 
     it('links a traded day to its trades', () => {
         show(FULL);
-        const day = container.querySelector('a[aria-label="22 Dec: -1R"]');
+        const day = linkSaying('22 Dec: -1R');
         expect(day?.getAttribute('href')).toBe(
             '/profile/trade-checklist/journal?date=2026-12-22',
         );
@@ -237,9 +239,7 @@ describe('OverviewView', () => {
                 }),
             ],
         });
-        const day = container.querySelector(
-            'a[aria-label="22 Dec: 1 trade without a result in R"]',
-        );
+        const day = linkSaying('22 Dec: 1 trade without a result in R');
         expect(day?.getAttribute('href')).toBe(
             '/profile/trade-checklist/journal?date=2026-12-22',
         );

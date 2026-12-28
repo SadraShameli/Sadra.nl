@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import * as advisor from '~/lib/prop-calculator/advisor';
@@ -30,6 +31,6 @@ describe('the cumulative trigger helpers live on the policy barrel (PT-73c adden
     it('keeps no explicit re-export from the policy internals in the advisor barrel', () => {
         const text = readFileSync(ADVISOR_BARREL, 'utf8');
 
-        expect(text).not.toContain('./policy/documentedPolicySimInputs');
+        expect(text).not.toMatch(/'\.\/policy\/[^']+'/u);
     });
 });

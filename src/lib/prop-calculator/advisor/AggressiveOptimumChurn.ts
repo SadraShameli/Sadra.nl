@@ -9,7 +9,7 @@ import {
     DifferenceReason,
     type DifferenceReasonDetail,
 } from './DifferenceReason';
-import { type DocumentedSizing } from './DocumentedSizing';
+import type { DocumentedSizing } from './DocumentedSizing';
 
 export interface AggressiveOptimumChurnInput {
     readonly accountPolicy: FirmAccountPolicy | undefined;

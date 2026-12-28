@@ -1,9 +1,11 @@
-import { runCommand } from 'citty';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+
+import { runCommand } from 'citty';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { ui } from '~/cli/base/ui';
 import bankrollCompareCommand from '~/cli/commands/prop/bankroll/compare';
 import projectCommand from '~/cli/commands/prop/bankroll/project';
 import compareCommand from '~/cli/commands/prop/compare/command';
@@ -11,9 +13,8 @@ import optimizeFundedCommand from '~/cli/commands/prop/optimize/funded/command';
 import simCommand from '~/cli/commands/prop/sim/command';
 import checkCommand from '~/cli/commands/prop/trades/check';
 import makeCommand from '~/cli/commands/prop/trades/make';
-import { ui } from '~/cli/ui';
 
-import { restoreExitCode } from './exitCode';
+import { resetExitCode } from './exitCode';
 
 const PLAN_FLAGS = ['--firm', 'ftmo-futures', '--variant', 'growth'];
 
@@ -24,13 +25,13 @@ async function runSim(...flags: string[]): Promise<void> {
 }
 
 describe('trade replay flags', () => {
-    const { exitCode } = process;
     let folder = '';
     let file = '';
     const lines: string[] = [];
     const failures: string[] = [];
 
     beforeEach(async () => {
+        resetExitCode();
         folder = mkdtempSync(path.join(tmpdir(), 'prop-replay-'));
         file = path.join(folder, 'trades.csv');
         lines.length = 0;
@@ -51,7 +52,7 @@ describe('trade replay flags', () => {
     afterEach(() => {
         vi.restoreAllMocks();
         rmSync(folder, { recursive: true });
-        restoreExitCode(exitCode);
+        resetExitCode();
     });
 
     it('replays a file, names what it replays and leaves the win-rate rows out', async () => {

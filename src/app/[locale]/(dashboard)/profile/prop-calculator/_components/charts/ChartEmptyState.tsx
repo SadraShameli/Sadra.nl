@@ -1,6 +1,6 @@
 import { ChartNoAxesColumn } from 'lucide-react';
 
-import { type ChartSize } from '~/components/ChartSkeleton';
+import type { ChartSize } from '~/components/ChartSkeleton';
 import { ChartEmpty } from '~/components/ui/chart/chart-empty';
 
 export function ChartEmptyState({

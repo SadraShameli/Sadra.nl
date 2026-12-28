@@ -1,6 +1,6 @@
 'use client';
 
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useEffectEvent, useRef, useState } from 'react';
 
 import { planReferenceOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/bankrollModel';
 import {
@@ -15,7 +15,7 @@ import {
     type ToolsWorkerResult,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
 import { errorText } from '~/lib/i18n/ErrorText';
-import { type Plan, type RungSizing } from '~/lib/prop-calculator';
+import type { Plan, RungSizing } from '~/lib/prop-calculator';
 
 import { ComputationCache, initialFor } from './computationCache';
 import { useIsComputationHeld } from './ComputationHold';
@@ -25,7 +25,7 @@ import {
     partitionBySizing,
     type SizingRefusal,
 } from './simulationFailure';
-import { type LabScenario } from './types';
+import type { LabScenario } from './types';
 import {
     ComputationCacheContext,
     useDebouncedValue,
@@ -39,16 +39,16 @@ interface Arguments {
     commissionPerRoundTrip: number;
     discountPercent?: number;
     fundedHorizonDays: number;
-    idleDayProbability?: number;
+    idleDayProbability?: number | undefined;
     linkActivationDiscount?: boolean;
-    liveTransferHazard?: number;
+    liveTransferHazard?: number | undefined;
     maxEvalDays: number;
-    minRetainedCushion?: number;
+    minRetainedCushion?: number | undefined;
     monthlySubscriptionDiscountPercent?: number;
-    payoutRequestSize?: number;
+    payoutRequestSize?: number | undefined;
     plan: Plan;
     resetDiscountPercent?: number;
-    rungSizing?: RungSizing;
+    rungSizing?: RungSizing | undefined;
     scenarios: LabScenario[];
     seed: number;
 }
@@ -119,12 +119,11 @@ export function useLabSimulation(arguments_: Arguments): {
     const [localCache] = useState(() => new ComputationCache());
     const cache = sharedCache ?? localCache;
     const debouncedKey = useDebouncedValue(key, DEBOUNCE_MS);
-    const keyReference = useRef(key);
-    keyReference.current = key;
-    const runReference = useRef(run);
-    runReference.current = run;
-    const acceptedReference = useRef(sizing.accepted);
-    acceptedReference.current = sizing.accepted;
+    const readInputs = useEffectEvent(() => ({
+        accepted: sizing.accepted,
+        key,
+        run,
+    }));
     const [initialState] = useState(() =>
         initialFor(ComputationId.StrategyLab, key, cache),
     );
@@ -153,14 +152,13 @@ export function useLabSimulation(arguments_: Arguments): {
         if (resultKeyReference.current === debouncedKey) {
             setPending(false);
             setError(settledErrorReference.current);
-            return;
+            return undefined;
         }
         setPending(true);
         setError(null);
-        if (isHeld) return;
-        const computedKey = keyReference.current;
-        const labRun = runReference.current;
-        const queue = [...acceptedReference.current];
+        if (isHeld) return undefined;
+        const { accepted, key: computedKey, run: labRun } = readInputs();
+        const queue = [...accepted];
         const collected = new Map<string, LabResult>();
         let inFlight: null | { requestId: number; scenarioId: string } = null;
 

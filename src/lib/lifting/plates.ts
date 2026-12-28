@@ -1,5 +1,5 @@
 import { WeightUnit } from '~/lib/lifting/format';
-import { type UnitWeight } from '~/lib/lifting/types';
+import type { UnitWeight } from '~/lib/lifting/types';
 
 const USUAL_POUND_PLATES = [45, 35, 25, 10, 5, 2.5] as const;
 const USUAL_POUND_BAR = 45;

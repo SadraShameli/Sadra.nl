@@ -1,8 +1,8 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
 
-import { aliasPathOf, importSpecifiersOf } from '../../../importSpecifiers';
+import { describe, expect, it } from 'vitest';
+import { aliasPathOf, importSpecifiersOf } from '~tests/unit/importSpecifiers';
 
 const SOURCE_ROOT = path.join(process.cwd(), 'src');
 const PROP_CALCULATOR = path.join(SOURCE_ROOT, 'lib', 'prop-calculator');

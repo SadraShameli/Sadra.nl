@@ -1,14 +1,14 @@
-import { format } from 'date-fns';
-import { eq } from 'drizzle-orm';
 import fs from 'node:fs';
 
+import { format } from 'date-fns';
+import { eq } from 'drizzle-orm';
+
+import type { Seed } from '~/cli/base/seed-group';
 import { db } from '~/server/db';
 import { recording } from '~/server/db/schemas/iot';
-import { DatabaseSeeder } from '~/server/db/types';
 
-export default class SeedRecording extends DatabaseSeeder {
-    readonly name = 'iot:recording';
-    override readonly priority = 150;
+export const recordingSeed: Seed = {
+    name: 'iot:recording',
 
     async run(): Promise<void> {
         const [existing] = await db
@@ -44,8 +44,8 @@ export default class SeedRecording extends DatabaseSeeder {
             },
         ]);
         await q;
-    }
-}
+    },
+};
 
 function recordingFileName(date: Date): string {
     return `${format(date, 'MMM d, y - HH.mm')}.wav`;

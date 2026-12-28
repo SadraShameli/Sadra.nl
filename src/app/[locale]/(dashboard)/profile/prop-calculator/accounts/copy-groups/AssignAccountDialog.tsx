@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
@@ -9,6 +8,7 @@ import { FormDialog } from '~/components/FormDialog';
 import { FormSelectField } from '~/components/FormFields';
 import { Dialog } from '~/components/ui/dialog';
 import { errorMessage } from '~/lib/errorMessage';
+import { zodResolver } from '~/lib/zodResolver';
 
 export interface AssignOption {
     readonly label: string;

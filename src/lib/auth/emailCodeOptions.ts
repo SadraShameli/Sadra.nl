@@ -1,11 +1,9 @@
-import type { BetterAuthOptions, BetterAuthPlugin } from 'better-auth';
+import { createHash, createHmac } from 'node:crypto';
 
+import type { BetterAuthOptions, BetterAuthPlugin } from 'better-auth';
 import { APIError, createAuthMiddleware, isAPIError } from 'better-auth/api';
 import { emailOTP } from 'better-auth/plugins';
-import { createHash, createHmac } from 'node:crypto';
 import { z } from 'zod';
-
-import type { isWithinRateLimit } from '~/lib/observability/rate-limit';
 
 import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
 import {
@@ -16,9 +14,11 @@ import {
 import {
     type CodeEmailLink,
     isReplacedLink,
+    mailedCode,
     retireCodes,
     retireSignInLinks,
 } from '~/lib/auth/mailProofs';
+import type { isWithinRateLimit } from '~/lib/observability/rate-limit';
 import { retryOnPoolConnectionTimeout } from '~/server/db/retryOnPoolConnectionTimeout';
 
 export enum EmailCodePath {
@@ -119,13 +119,14 @@ function emailCodeGuard(consume: typeof isWithinRateLimit) {
                         const query = linkRequestSchema.safeParse(
                             context.query,
                         );
-                        if (link === undefined || !query.success) return;
+                        if (link === undefined || !query.success)
+                            return undefined;
                         const isReplaced = await isReplacedLink(
                             context.context.internalAdapter,
                             link,
                             query.data.token,
                         );
-                        if (!isReplaced) return;
+                        if (!isReplaced) return undefined;
                         return {
                             context: { query: { ...query.data, token: '' } },
                         };
@@ -177,6 +178,7 @@ function emailCodePlugin(secret: string) {
     return emailOTP({
         allowedAttempts: EMAIL_CODE_ATTEMPTS,
         expiresIn: EMAIL_CODE_LIFETIME_SECONDS,
+        generateOTP: () => mailedCode.getStore(),
         otpLength: EMAIL_CODE_LENGTH,
         rateLimit: { max: 5, window: 60 },
         sendVerificationOTP: () =>

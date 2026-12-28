@@ -10,9 +10,6 @@ import {
     lt,
 } from 'drizzle-orm';
 
-import type { WeekStart } from '~/lib/lifting/types';
-import type { db as Database } from '~/server/db';
-
 import { rangeEnd } from '~/lib/lifting/date-range';
 import { oneRepMaxCalculator } from '~/lib/lifting/math/one-rep-max';
 import { VolumeAnalyzer, type VolumeSet } from '~/lib/lifting/math/volume';
@@ -21,8 +18,10 @@ import {
     exerciseRangeInputSchema,
     idActionSchema,
 } from '~/lib/lifting/schemas';
+import type { WeekStart } from '~/lib/lifting/types';
 import { WEEK_START_VALUES } from '~/lib/lifting/types';
 import { createTRPCRouter, protectedProcedure } from '~/server/api/trpc';
+import type { db as Database } from '~/server/db';
 import {
     liftingExercise,
     liftingPersonalRecord,

@@ -1,8 +1,4 @@
-import { z } from 'zod';
-
 const JSON_TOKEN = /"(?:[^"\\]|\\.)*"|[[\]{}]/gu;
-
-const writtenTextSchema = z.string();
 
 export interface KeyedTextMatch<Value> {
     readonly after: string;
@@ -11,17 +7,34 @@ export interface KeyedTextMatch<Value> {
     readonly values: Readonly<Record<string, Value>>;
 }
 
-export class KeyedTextCodec<Value> {
-    private readonly payloadSchema;
+export interface KeyedTextValue<Value> {
+    readonly safeParse: (
+        value: unknown,
+    ) =>
+        | { readonly data: Value; readonly success: true }
+        | { readonly success: false };
+}
 
+export class KeyedTextCodec<Value> {
     constructor(
         private readonly prefix: string,
-        valueSchema: z.ZodType<Value>,
-    ) {
-        this.payloadSchema = z.tuple([
-            z.string(),
-            z.record(z.string(), valueSchema),
-        ]);
+        private readonly value: KeyedTextValue<Value>,
+    ) {}
+
+    private readValues(payload: unknown): null | Record<string, Value> {
+        if (
+            typeof payload !== 'object' ||
+            payload === null ||
+            Array.isArray(payload)
+        )
+            return null;
+        const values: Record<string, Value> = {};
+        for (const [name, written] of Object.entries(payload)) {
+            const read = this.value.safeParse(written);
+            if (!read.success) return null;
+            values[name] = read.data;
+        }
+        return values;
     }
 
     encode(key: string, values: object = {}): string {
@@ -33,11 +46,11 @@ export class KeyedTextCodec<Value> {
         if (start === -1) return null;
         const encoded = text.slice(start + this.prefix.length);
         const length = jsonLength(encoded);
-        const payload = this.payloadSchema.safeParse(
-            parsedJson(encoded.slice(0, length)),
-        );
-        if (!payload.success) return null;
-        const [key, values] = payload.data;
+        const payload = parsedJson(encoded.slice(0, length));
+        if (!Array.isArray(payload) || payload.length !== 2) return null;
+        const [key, written] = payload as readonly unknown[];
+        const values = this.readValues(written);
+        if (typeof key !== 'string' || values === null) return null;
         return {
             after: encoded.slice(length),
             before: text.slice(0, start),
@@ -51,7 +64,10 @@ export function writeKeyedText(
     translate: (...input: never[]) => string,
     ...input: readonly unknown[]
 ): string {
-    return writtenTextSchema.parse(Reflect.apply(translate, undefined, input));
+    const written: unknown = Reflect.apply(translate, undefined, input);
+    if (typeof written !== 'string')
+        throw new TypeError('A keyed text must be written as text');
+    return written;
 }
 
 function jsonLength(text: string): number {

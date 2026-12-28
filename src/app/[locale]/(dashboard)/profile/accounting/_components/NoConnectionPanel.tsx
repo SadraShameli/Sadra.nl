@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 
 import { Button } from '~/components/ui/button';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
-import { type CredentialRole } from '~/lib/accounting/credentials/index';
+import type { CredentialRole } from '~/lib/accounting/credentials/index';
 import { Link } from '~/lib/i18n/navigation';
 import { routes } from '~/lib/site/routes';
 

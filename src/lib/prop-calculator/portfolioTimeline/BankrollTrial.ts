@@ -1,5 +1,5 @@
 import { TRADING_DAYS_PER_MONTH } from '~/lib/prop-calculator/core/constants';
-import { type DayPolicy } from '~/lib/prop-calculator/core/DayPolicy';
+import type { DayPolicy } from '~/lib/prop-calculator/core/DayPolicy';
 import {
     activationFee,
     type CouponDiscounts,
@@ -9,13 +9,13 @@ import {
     RetryKind,
     retryPath,
 } from '~/lib/prop-calculator/core/FeeSchedule';
-import { type Fraction0to1 } from '~/lib/prop-calculator/core/lib/units';
-import { type Plan } from '~/lib/prop-calculator/core/Plan';
+import type { Fraction0to1 } from '~/lib/prop-calculator/core/lib/units';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
 import { hasEvaluationPlace } from '~/lib/prop-calculator/firms/PersonLimits';
-import {
-    type ReplayCursor,
-    type ReplayTally,
-    type TradeReplay,
+import type {
+    ReplayCursor,
+    ReplayTally,
+    TradeReplay,
 } from '~/lib/prop-calculator/replay';
 import { deriveSubSeed, mulberry32, type Rng } from '~/lib/prop-calculator/rng';
 import {
@@ -33,11 +33,11 @@ import {
     pooledLifetimePayoutBudget,
     type SharedPayoutBudget,
 } from './SharedPayoutBudget';
-import {
-    type BankrollPolicy,
-    type FundedCardOptions,
-    type FundedCardResult,
-    type PassedEvaluation,
+import type {
+    BankrollPolicy,
+    FundedCardOptions,
+    FundedCardResult,
+    PassedEvaluation,
 } from './types';
 
 enum CardStage {

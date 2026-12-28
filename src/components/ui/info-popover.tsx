@@ -22,8 +22,6 @@ const WIDTH_CLASS: Record<InfoPopoverWidth, string> = {
     [InfoPopoverWidth.Wide]: 'w-xl',
 };
 
-export const INFO_ROOM_CLASS = 'pr-5.5';
-
 const GAP_PX = 8;
 const ROOM_ABOVE_PX = 220;
 const FIELD_SELECTOR = '[data-slot="field"]';
@@ -79,6 +77,7 @@ export default function InfoPopover({
             </PopoverTrigger>
             <PopoverContent
                 align="start"
+                aria-label={title}
                 className={cn(
                     WIDTH_CLASS[width],
                     'max-h-(--radix-popover-content-available-height) max-w-[calc(100vw-2rem)] overflow-y-auto',

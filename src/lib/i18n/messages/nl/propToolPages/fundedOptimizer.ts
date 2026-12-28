@@ -1,5 +1,5 @@
-import { type fundedOptimizerMessages } from '~/lib/i18n/messages/en/propToolPages/fundedOptimizer';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { fundedOptimizerMessages } from '~/lib/i18n/messages/en/propToolPages/fundedOptimizer';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchFundedOptimizerMessages: Translated<
     typeof fundedOptimizerMessages

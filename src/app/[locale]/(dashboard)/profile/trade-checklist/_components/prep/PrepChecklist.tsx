@@ -1,12 +1,9 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { Save, Trash2 } from 'lucide-react';
 import { type ReactNode, useEffect, useTransition } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
-
-import type { PrepCheckKey, PrepChecks } from '~/lib/trading/types';
 
 import { FormControlField } from '~/components/FormFields';
 import { useBlockNavigationWhile } from '~/components/NavigationBlocker';
@@ -19,11 +16,15 @@ import { Label } from '~/components/ui/label';
 import { Progress } from '~/components/ui/progress';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { Textarea } from '~/components/ui/textarea';
+import { pageOwner } from '~/lib/auth/pageOwner';
+import { answerOf } from '~/lib/auth/refusedLogin';
 import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { prepChecksSchema } from '~/lib/schemas/trading';
 import { deletePrep, savePrep } from '~/lib/trading/actions';
+import type { PrepCheckKey, PrepChecks } from '~/lib/trading/types';
 import { PREP_CHECK_KEYS } from '~/lib/trading/types';
+import { zodResolver } from '~/lib/zodResolver';
 
 const FULL_PERCENT = 100;
 
@@ -69,12 +70,17 @@ export function PrepChecklist({
     const save = form.handleSubmit((values) => {
         startAction(async () => {
             try {
-                await savePrep({
-                    checks: values.checks,
-                    date,
-                    notes: values.notes.trim() || null,
-                    planId,
-                });
+                await answerOf(
+                    savePrep(
+                        {
+                            checks: values.checks,
+                            date,
+                            notes: values.notes.trim() || null,
+                            planId,
+                        },
+                        pageOwner(),
+                    ),
+                );
                 form.reset(values);
                 router.refresh();
             } catch (error) {
@@ -86,7 +92,7 @@ export function PrepChecklist({
     const remove = () => {
         startAction(async () => {
             try {
-                await deletePrep({ date });
+                await answerOf(deletePrep({ date }, pageOwner()));
                 router.refresh();
             } catch (error) {
                 reportActionFailure(error, t('prep.deleteFailed'));

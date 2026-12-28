@@ -12,11 +12,11 @@ import {
 } from 'three/addons/utils/BufferGeometryUtils.js';
 
 import { ExplodedLayer } from '~/lib/site/stage/ExplodedLayer';
-import { type OutlinePoint } from '~/lib/site/stage/GearTrain';
+import type { OutlinePoint } from '~/lib/site/stage/GearTrain';
 import { MovingPart } from '~/lib/site/stage/MovingPart';
 import { extrude, lathe, polygonHole } from '~/lib/site/stage/StageGeometry';
 
-import { type HeadphoneMaterials } from './HeadphoneMaterials';
+import type { HeadphoneMaterials } from './HeadphoneMaterials';
 
 const CREASE_RADIANS = 0.5;
 const GRILLE_RINGS = [

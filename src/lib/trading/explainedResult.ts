@@ -3,11 +3,7 @@ import {
     hasUnreadableDetails,
     type StoredAssessment,
 } from './storedAssessment';
-import {
-    type AssessmentResult,
-    type ComponentScore,
-    type WeightCategory,
-} from './types';
+import type { AssessmentResult, ComponentScore, WeightCategory } from './types';
 
 export function explainedResult(
     row: StoredAssessment,

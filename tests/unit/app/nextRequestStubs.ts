@@ -1,6 +1,5 @@
 import type * as NextCache from 'next/cache';
 import type * as NextServer from 'next/server';
-
 import { vi } from 'vitest';
 
 export async function nextCacheWithoutCacheComponents(
@@ -16,4 +15,10 @@ export async function nextServerWithoutConnection(
         ...(await importOriginal()),
         connection: vi.fn(() => Promise.resolve()),
     };
+}
+
+export async function nextServerWithoutAfter(
+    importOriginal: () => Promise<typeof NextServer>,
+): Promise<typeof NextServer> {
+    return { ...(await importOriginal()), after: vi.fn() };
 }

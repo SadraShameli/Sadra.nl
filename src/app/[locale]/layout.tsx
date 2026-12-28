@@ -1,15 +1,20 @@
 import '~/styles/styles.css';
 
-import { type Metadata, type Viewport } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages } from 'next-intl/server';
+import { Suspense } from 'react';
 
 import { INITIAL_HEADER_HEIGHT } from '~/app/[locale]/(app)/_components/headerHeight';
+import { EarlyPresses } from '~/components/EarlyPresses';
+import { LeavingPage } from '~/components/LeavingPage';
 import { MeshBackground } from '~/components/MeshBackground';
+import { MissingPartNotice } from '~/components/MissingPartNotice';
+import { PressesReady } from '~/components/PressesReady';
 import { SiteThemeProvider } from '~/components/SiteThemeProvider';
 import { Toaster } from '~/components/ui/sonner';
-import { ZodLocale } from '~/components/ZodLocale';
-import { geist, geistMono, newsreader } from '~/fonts';
+import { WaitStatus } from '~/components/WaitStatus';
+import { geist, geistMono } from '~/fonts';
 import { type Locale, LOCALES } from '~/lib/i18n/Locale';
 import { sharedCatalog } from '~/lib/i18n/messageScope';
 import { serverText } from '~/lib/i18n/serverText';
@@ -18,7 +23,6 @@ import { tabTitle } from '~/lib/site/tabTitle';
 import { THEME_BACKGROUND_COLOR } from '~/lib/site/themeColor';
 import { getPublicSiteOrigin } from '~/lib/site/url';
 import { cn } from '~/lib/utilities';
-import { TRPCReactProvider } from '~/trpc/react';
 
 export const viewport: Viewport = {
     themeColor: THEME_BACKGROUND_COLOR,
@@ -63,7 +67,6 @@ export default async function RootLayout({
             className={cn(
                 'scroll-smooth antialiased',
                 INITIAL_HEADER_HEIGHT,
-                newsreader.variable,
                 geist.variable,
                 geistMono.variable,
             )}
@@ -72,17 +75,23 @@ export default async function RootLayout({
             suppressHydrationWarning
         >
             <body className={cn('app-shell', 'flex min-h-screen flex-col')}>
+                <MissingPartNotice />
+                <EarlyPresses />
                 <SiteThemeProvider>
                     <MeshBackground />
                     <NextIntlClientProvider
                         locale={locale}
                         messages={sharedCatalog(await getMessages())}
                     >
-                        <ZodLocale />
-                        <TRPCReactProvider>{children}</TRPCReactProvider>
+                        <WaitStatus />
+                        <Suspense fallback={null}>
+                            <LeavingPage />
+                        </Suspense>
+                        {children}
                         <Toaster position="bottom-center" />
                     </NextIntlClientProvider>
                 </SiteThemeProvider>
+                <PressesReady />
             </body>
         </html>
     );

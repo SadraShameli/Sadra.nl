@@ -1,6 +1,8 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { ContactCard } from '~/app/[locale]/(app)/contact/ContactCard';
 import { AccountDetailsForm } from '~/app/[locale]/(dashboard)/profile/_components/AccountDetailsForm';
@@ -17,8 +19,6 @@ import { defaultCvSections } from '~/lib/resume';
 import { plainRichTextDocument } from '~/lib/schemas/richText';
 import { routes } from '~/lib/site/routes';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
-
-import { typeInto } from '../components/formDialog';
 
 const actions = vi.hoisted(() => ({
     savePrep: vi.fn(() => Promise.resolve()),
@@ -52,18 +52,16 @@ vi.mock('next/link', () => ({
             {children}
         </button>
     ),
-    useLinkStatus: () => ({ pending: false }),
 }));
 vi.mock('~/lib/auth/client', () => ({ authClient: {} }));
 vi.mock('~/lib/trading/actions', () => actions);
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const idle = {
         mutation: () => ({ error: null, isPending: false, mutate: vi.fn() }),
     };
     return trpcDoubleReact({
         procedures: {
-            contact: { send: idle },
             lifting: { settings: { update: idle } },
             queryClient: () => ({}),
             resume: { cvs: { create: idle, update: idle } },
@@ -242,8 +240,9 @@ describe('leaving a form with unsaved changes', () => {
         expect(isUnloadHeld()).toBe(true);
     });
 
-    it('asks first when a section link is clicked', () => {
+    it('asks first when a section link is clicked', async () => {
         typeFirst('textarea')(render(PREP));
+        await lazyPartsLoaded();
         act(() => {
             container.querySelector<HTMLElement>(':scope nav button')?.click();
         });

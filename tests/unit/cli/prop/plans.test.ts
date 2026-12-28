@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { planHeadline, planRuleLines } from '~/cli/commands/prop/plans/command';
 import { planResolver } from '~/cli/commands/prop/shared';
@@ -27,8 +28,6 @@ import {
     formatPlanRuleLine,
 } from '~/lib/prop-calculator/describe';
 import { findFirm } from '~/lib/prop-calculator/firms';
-
-import { ENGINE_TEXT } from '../../../stubs/engineText';
 
 function linesFor(planId: PlanId): string[] {
     return planRuleLines(planFor(planId));

@@ -1,10 +1,9 @@
+import type { Seed } from '~/cli/base/seed-group';
 import { db } from '~/server/db';
 import { sensorsToDevices } from '~/server/db/schemas/iot';
-import { DatabaseSeeder } from '~/server/db/types';
 
-export default class SeedSensorsToDevices extends DatabaseSeeder {
-    readonly name = 'iot:sensors-to-devices';
-    override readonly priority = 130;
+export const sensorsToDevicesSeed: Seed = {
+    name: 'iot:sensors-to-devices',
 
     async run(): Promise<void> {
         await db
@@ -132,5 +131,5 @@ export default class SeedSensorsToDevices extends DatabaseSeeder {
                 },
             ])
             .onConflictDoNothing();
-    }
-}
+    },
+};

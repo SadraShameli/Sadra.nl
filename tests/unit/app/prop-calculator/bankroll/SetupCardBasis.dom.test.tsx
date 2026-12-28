@@ -1,28 +1,27 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { hasComputingIndicator } from '~tests/unit/app/prop-calculator/computingIndicator';
+import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
 
-import type * as UseToolsWorkerModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
-
-import { type BankrollFields } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/useBankrollFields';
+import type { BankrollFields } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/bankroll/useBankrollFields';
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
+import type * as UseToolsWorkerModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useToolsWorker';
 import {
     ToolsRequestKind,
     type ToolsWorkerRequest,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
 
-import { hasComputingIndicator } from '../computingIndicator';
-import { statStripValue } from '../statStripValue';
 import { CardWithFields } from './CardWithFields';
 
 const harness = vi.hoisted(() => ({ requests: [] as unknown[] }));
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: false }),
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const missing = { query: () => ({ data: undefined }) };
     return trpcDoubleReact({
         procedures: {

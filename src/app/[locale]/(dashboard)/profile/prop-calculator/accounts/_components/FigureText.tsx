@@ -1,12 +1,12 @@
-import { type RowData } from '@tanstack/react-table';
+import type { RowData } from '@tanstack/react-table';
 import { useTranslations } from 'next-intl';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { MissingValue } from '~/components/MissingValue';
-import {
-    type DataTableAlign,
-    type DataTableCardPriority,
-    type DataTableColumn,
+import type {
+    DataTableAlign,
+    DataTableCardPriority,
+    DataTableColumn,
 } from '~/components/ui/data-table';
 import { SkeletonText } from '~/components/ui/skeleton';
 
@@ -15,11 +15,11 @@ import { hasFigure, isMissingFigure, isPendingFigure } from './figureValues';
 export interface FigureColumn<Row extends RowData> {
     readonly align?: DataTableAlign;
     readonly cardPriority?: DataTableCardPriority;
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly header: string;
     readonly id: string;
     readonly isRowHeader?: boolean;
-    readonly missingReason?: ((row: Row) => string) | string;
+    readonly missingReason?: ((row: Row) => string) | string | undefined;
     readonly reasonOf?: (row: Row) => ReactNode;
     readonly sortValueOf?: (row: Row) => null | number | string | undefined;
     readonly textOf: (row: Row) => string;
@@ -51,16 +51,23 @@ export function figureColumns<Row extends RowData>(
                 ),
         )
         .map((column) => ({
-            cell: ({ row }) => (
-                <FigureText
-                    className={column.className}
-                    reason={
-                        column.reasonOf?.(row.original) ??
-                        missingReasonOf(column, row.original)
-                    }
-                    text={column.textOf(row.original)}
-                />
-            ),
+            cell: ({ row }) => {
+                const figure = (
+                    <FigureText
+                        className={column.className}
+                        reason={
+                            column.reasonOf?.(row.original) ??
+                            missingReasonOf(column, row.original)
+                        }
+                        text={column.textOf(row.original)}
+                    />
+                );
+                return column.isRowHeader === true ? (
+                    <bdi>{figure}</bdi>
+                ) : (
+                    figure
+                );
+            },
             ...(column.sortValueOf !== undefined && {
                 accessorFn: column.sortValueOf,
             }),
@@ -81,7 +88,7 @@ export function FigureText({
     reason,
     text,
 }: {
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly reason?: ReactNode;
     readonly text: string;
 }) {

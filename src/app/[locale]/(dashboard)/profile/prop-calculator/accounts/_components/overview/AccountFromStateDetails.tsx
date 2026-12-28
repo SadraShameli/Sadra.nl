@@ -1,4 +1,4 @@
-import { type ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
 import { EstimateText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/EstimateText';
 import { FigureText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/FigureText';
 import {
@@ -12,7 +12,7 @@ import {
     type AccountFromStateModel,
     MilestoneValueViewKind,
 } from './accountFromStateModel';
-import { type OverviewText } from './OverviewText';
+import type { OverviewText } from './OverviewText';
 
 export function AccountFromStateDetails({
     hasSummaryAbove = false,

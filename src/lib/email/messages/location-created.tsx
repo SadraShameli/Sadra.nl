@@ -1,5 +1,4 @@
 import type { ReactElement } from 'react';
-
 import { Heading, Text } from 'react-email';
 
 import { EmailKind } from '~/lib/email/EmailKind';
@@ -8,7 +7,8 @@ import {
     notificationSettingsUrl,
 } from '~/lib/email/NotificationEmail';
 import { BaseEmail } from '~/lib/email/templates/base';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
+import { Written } from '~/server/email/written';
 
 interface LocationCreatedTemplateProperties {
     locationId: number;
@@ -30,7 +30,7 @@ export class LocationCreatedEmail extends NotificationEmail {
         this.to = to;
     }
 
-    protected content(): ReactElement {
+    content(): ReactElement {
         return (
             <LocationCreatedTemplate text={this.text} {...this.parameters} />
         );
@@ -48,6 +48,7 @@ function LocationCreatedTemplate({
             notificationSettingsUrl={notificationSettingsUrl()}
             preview={t('location.preview', { location: locationName })}
             text={text}
+            title={t('location.subject')}
         >
             <Heading className="m-0 mb-4 font-serif text-3xl font-normal text-ink">
                 {t('location.title')}
@@ -55,9 +56,10 @@ function LocationCreatedTemplate({
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 {t('location.name')}
             </Text>
-            <Text className="m-0 text-sm/snug text-ink-soft">
-                {locationName}
-            </Text>
+            <Written
+                className="m-0 text-sm/snug text-ink-soft"
+                text={locationName}
+            />
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 {t('location.id')}
             </Text>

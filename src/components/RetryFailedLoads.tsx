@@ -10,7 +10,7 @@ export function RetryFailedLoads({
     onRetry,
 }: {
     readonly className?: string;
-    readonly onRetry?: () => void;
+    readonly onRetry?: (() => void) | undefined;
 }) {
     const t = useTranslations('common.actions');
     const queryClient = useQueryClient();

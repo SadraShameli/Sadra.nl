@@ -17,7 +17,7 @@ import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 
-import { type SetupChecklistCardModel, SetupRowStatus } from './overviewModel';
+import { type SetupChecklistCardModel, SetupRowStatus } from './hubPortfolio';
 import { OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 
@@ -101,14 +101,9 @@ function SetupCount({ model }: { readonly model: SetupChecklistCardModel }) {
 }
 
 function SetupProgress({ model }: { readonly model: SetupChecklistCardModel }) {
-    const isPending = useIsPagePending();
-    const { t } = useText('propOverview');
-    if (isPending) {
+    if (useIsPagePending()) {
         return (
             <div aria-busy="true" className="flex flex-col gap-2">
-                <span className="sr-only" role="status">
-                    {t('setup.counting')}
-                </span>
                 <Skeleton aria-hidden className="h-4 w-28" />
                 <Skeleton aria-hidden className="h-1.5 w-full" />
             </div>
@@ -162,7 +157,7 @@ function SetupStepDetail({ step }: { readonly step: SetupStepModel }) {
                     {step.accounts.map((account) => (
                         <li key={account.key}>
                             <Link className={LINK_CLASS} href={account.href}>
-                                {account.label}
+                                <bdi>{account.label}</bdi>
                             </Link>
                             {account.note !== null && `: ${account.note}`}
                         </li>

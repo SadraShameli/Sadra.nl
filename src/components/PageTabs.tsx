@@ -48,10 +48,10 @@ export function PageTabs<TValue extends string>({
     tabs,
     value: controlledValue,
 }: {
-    className?: string;
+    className?: string | undefined;
     defaultValue: TValue;
     isCorrectedBeforePaint?: boolean;
-    keepsOpenedTabs?: boolean;
+    keepsOpenedTabs?: boolean | undefined;
     onValueChange?: (value: TValue) => void;
     searchParameter?: string;
     tabs: readonly PageTab<TValue>[];

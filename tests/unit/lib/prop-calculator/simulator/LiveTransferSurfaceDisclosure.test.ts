@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     type AlphaFuturesVariant,
@@ -21,8 +22,6 @@ import {
     liveTransferNoteText,
     liveTransferSentLiveText,
 } from '~/lib/prop-calculator/simulator';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 function planOf(
     firm: FirmId,

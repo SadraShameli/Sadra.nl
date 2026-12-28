@@ -9,9 +9,9 @@ import {
     type NextRoundToolsRequest,
     ToolsRequestKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
-import { DEFAULT_REALIZED_HORIZON_DAYS } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
-import { type TextContext } from '~/lib/i18n/Translator';
+import { DEFAULT_REALIZED_HORIZON_DAYS } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { TextContext } from '~/lib/i18n/Translator';
 import {
     accountRoundId,
     accountsPartText,
@@ -50,7 +50,7 @@ import {
     scaleGateFromLedger,
     ScaleGateStatus,
 } from '~/lib/prop-accounts/bankroll';
-import { type AccountsText } from '~/lib/prop-accounts/core';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 import {
     CENTS_PER_DOLLAR,
     dollars,
@@ -72,7 +72,7 @@ import {
     type SampleThresholds,
 } from '~/lib/prop-calculator/advisor';
 import { documentedLiveTransferHazard } from '~/lib/prop-calculator/advisor/policy';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     type BankrollPolicy,
     bankrollPolicyText,

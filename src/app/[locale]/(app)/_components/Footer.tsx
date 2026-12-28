@@ -10,18 +10,16 @@ import { HOME_SECTIONS } from '~/lib/site/homeSections';
 import { routes } from '~/lib/site/routes';
 import { cn } from '~/lib/utilities';
 
+import { UNDER_HEADER } from './headerHeight';
 import { ChapterHeading } from './home/chapter/ChapterHeading';
 import { Marquee } from './home/Marquee';
+import { LanguagePicker } from './LanguagePicker';
 import { HomeSectionLink } from './navigation/HomeSectionLink';
+import { LEGAL_NAV_ENTRIES } from './navigation/siteNavigation';
 import { EverywhereExcept, OnlyOn } from './RoutePart';
 
-const FINE_PRINT = [
-    { href: routes.legal.privacy, labelKey: 'menu.privacyPolicy' },
-    { href: routes.legal.terms, labelKey: 'menu.termsOfUse' },
-] as const;
-
 const ROW_LINK_CLASS =
-    'inline-flex min-h-10 items-center focus-camel underline-offset-4 hover:underline';
+    'inline-flex min-h-10 items-center underline-offset-4 hover:underline';
 
 interface FooterYearProperties {
     readonly year: number;
@@ -35,7 +33,13 @@ export default async function Footer() {
     const { t } = text;
 
     return (
-        <footer className={cn('app-shell__footer', 'relative overflow-hidden')}>
+        <footer
+            className={cn(
+                'app-shell__footer',
+                'relative overflow-hidden',
+                UNDER_HEADER,
+            )}
+        >
             <div className="horizon-stage relative isolate overflow-hidden">
                 <Horizon />
                 <div className="relative mx-auto max-w-site px-6 pt-[calc(var(--horizon-top)+var(--horizon-depth))]">
@@ -49,7 +53,7 @@ export default async function Footer() {
                         <div className="flex items-center gap-2">
                             <EverywhereExcept route={routes.contact}>
                                 <BlockableLink
-                                    className="inline-flex h-11 items-center rounded-full selected-pill px-5 text-sm font-semibold focus-camel md:h-10 dark:bg-camel-strong"
+                                    className="inline-flex h-11 items-center rounded-full selected-pill px-5 text-sm font-semibold md:h-10 dark:bg-camel-strong"
                                     href={routes.contact}
                                 >
                                     {t('footer.contactMe')}
@@ -62,7 +66,7 @@ export default async function Footer() {
                                 {socialLinks.map((profile) => (
                                     <BlockableLink
                                         aria-label={profile.title}
-                                        className="inline-flex size-11 items-center justify-center rounded-full text-ink-muted focus-camel transition-colors hover:text-ink md:size-10 [&_svg]:size-4.5"
+                                        className="inline-flex size-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:text-ink md:size-10 [&_svg]:size-4.5"
                                         href={profile.url}
                                         key={profile.url}
                                         rel="noreferrer"
@@ -96,19 +100,20 @@ export default async function Footer() {
                             aria-label={t('footer.finePrint')}
                             className="flex gap-x-6"
                         >
-                            {FINE_PRINT.map((link) => (
+                            {LEGAL_NAV_ENTRIES.map((link) => (
                                 <BlockableLink
                                     className={cn(
                                         ROW_LINK_CLASS,
                                         'transition-colors hover:text-ink',
                                     )}
                                     href={link.href}
-                                    key={link.href}
+                                    key={link.id}
                                 >
                                     {navigation.t(link.labelKey)}
                                 </BlockableLink>
                             ))}
                         </nav>
+                        <LanguagePicker className="text-xs text-ink-muted" />
                     </div>
                 </div>
             </div>

@@ -12,9 +12,9 @@ import {
     encodePositionSize,
     PositionSizeUrlParameter,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/positionSize/positionSizeUrlState';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
-import { type ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import {
     contractLimitAt,
     type Dollars,
@@ -28,8 +28,8 @@ import {
     type TierProfitContext,
     TradingPhase,
 } from '~/lib/prop-calculator';
-import { type RiskDisplayUnit } from '~/lib/prop-calculator/advisor';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { RiskDisplayUnit } from '~/lib/prop-calculator/advisor';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import { routes } from '~/lib/site/routes';
 
 export interface ContractsSizingInput {

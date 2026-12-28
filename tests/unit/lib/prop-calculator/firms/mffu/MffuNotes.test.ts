@@ -9,9 +9,10 @@ import {
     FundedDpModelGapKind,
     fundedDpModelGaps,
 } from '~/lib/prop-calculator/core/FundedDpModelGaps';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 import { MyFundedFutures } from '~/lib/prop-calculator/firms/mffu/MyFundedFutures';
 
-const NOTES = new MyFundedFutures().notes;
+const NOTES = firmNotesOf(FirmId.Mffu);
 
 function noteContaining(marker: string): string {
     const note = NOTES.find((candidate) => candidate.includes(marker));

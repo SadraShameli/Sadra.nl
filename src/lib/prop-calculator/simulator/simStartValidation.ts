@@ -1,6 +1,6 @@
 import { errorMessage } from '~/lib/errorMessage';
 import { errorText } from '~/lib/i18n/ErrorText';
-import { type AccountState } from '~/lib/prop-calculator/core/AccountState';
+import type { AccountState } from '~/lib/prop-calculator/core/AccountState';
 import {
     evalStartStateIssue,
     subscriptionElapsedDaysIssue,
@@ -13,11 +13,11 @@ import {
     minimumPayoutRequest,
     PayoutRequestPolicy,
 } from '~/lib/prop-calculator/core/PayoutRequestPolicy';
-import { type Plan } from '~/lib/prop-calculator/core/Plan';
+import type { Plan } from '~/lib/prop-calculator/core/Plan';
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
 
 import { SIM_INPUTS_REFUSAL_PREFIX } from './dayPolicyValidation';
-import { type SimStart } from './types';
+import type { SimStart } from './types';
 
 export function assertPayoutRequestPolicy(
     plan: Plan,

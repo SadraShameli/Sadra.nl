@@ -1,12 +1,11 @@
-import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
-
 import {
     buildSimInputs,
     type SimInputsSource,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorSimInputs';
 import { FundedColumn } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/fundedOptimizer/FundedColumn';
 import { shownMargin } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/shownMargin';
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { CalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import {
     clampFundedSweepTrials,
     type FundedSweepBaseInputs,
@@ -38,8 +37,8 @@ import {
     objectiveApplicability,
     RankingSurface,
 } from '~/lib/prop-calculator/advisor/actions';
-import { type Plan } from '~/lib/prop-calculator/core';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { Plan } from '~/lib/prop-calculator/core';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     buildFundedCandidates,
     DEFAULT_FUNDED_FLAT_CANDIDATES,

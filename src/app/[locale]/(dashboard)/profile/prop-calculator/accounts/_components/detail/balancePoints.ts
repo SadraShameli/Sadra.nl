@@ -8,7 +8,7 @@ import {
     type UsdCents,
     usdCentsToDollars,
 } from '~/lib/prop-accounts';
-import { type Dollars } from '~/lib/prop-calculator';
+import type { Dollars } from '~/lib/prop-calculator';
 
 export interface BalancePoint {
     readonly asOf: string;

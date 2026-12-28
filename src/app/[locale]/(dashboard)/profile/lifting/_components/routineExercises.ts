@@ -6,7 +6,7 @@ import {
     type ExerciseDraft,
     repsOf,
 } from '~/lib/lifting/programs/ProgramDraft';
-import { type CreateRoutineInput } from '~/lib/lifting/schemas';
+import type { CreateRoutineInput } from '~/lib/lifting/schemas';
 
 export type RoutineBlocks = CreateRoutineInput['blocks'];
 

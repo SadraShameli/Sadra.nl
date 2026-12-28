@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { withFreshFundedCycle } from '~tests/unit/lib/prop-calculator/freshFundedCycle';
+import { EM_DASH } from '~tests/unit/proseDashes';
 
 import {
     type AccountState,
@@ -31,10 +34,6 @@ import {
     RebuyLagBasis,
 } from '~/lib/prop-calculator/advisor/policy';
 import { ALL_FIRMS } from '~/lib/prop-calculator/firms';
-
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
-import { EM_DASH } from '../../../../proseDashes';
-import { withFreshFundedCycle } from '../../freshFundedCycle';
 
 function registryPlan(id: PlanId): Plan {
     const firm = ALL_FIRMS.find((candidate) => candidate.id === id.firm);

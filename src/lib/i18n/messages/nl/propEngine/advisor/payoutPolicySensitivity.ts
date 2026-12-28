@@ -1,5 +1,5 @@
-import { type propEngineAdvisorPayoutPolicySensitivityMessages } from '~/lib/i18n/messages/en/propEngine/advisor/payoutPolicySensitivity';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propEngineAdvisorPayoutPolicySensitivityMessages } from '~/lib/i18n/messages/en/propEngine/advisor/payoutPolicySensitivity';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropEngineAdvisorPayoutPolicySensitivityMessages: Translated<
     typeof propEngineAdvisorPayoutPolicySensitivityMessages

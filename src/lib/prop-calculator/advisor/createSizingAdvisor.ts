@@ -5,18 +5,18 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 
-import { type AccountSubstate } from './AccountSubstate';
-import { type PlanRulesFingerprintCheck } from './AdviceStaleness';
-import { type MeasuredRebuyLag } from './EnginePolicyBuilder';
+import type { AccountSubstate } from './AccountSubstate';
+import type { PlanRulesFingerprintCheck } from './AdviceStaleness';
+import type { MeasuredRebuyLag } from './EnginePolicyBuilder';
 import { EvalSizingAdvisor } from './EvalSizingAdvisor';
 import { FundedSizingAdvisor } from './FundedSizingAdvisor';
 import { LiveSizingAdvisor } from './LiveSizingAdvisor';
-import { type PersonalCaps } from './PersonalCaps';
+import type { PersonalCaps } from './PersonalCaps';
 import {
     type ReconstructedAccount,
     ReconstructedLiveKind,
 } from './ReconstructedAccount';
-import { type RulebookParameters } from './Rulebook';
+import type { RulebookParameters } from './Rulebook';
 import {
     DEFAULT_FUNDED_HORIZON_DAYS,
     type SizingAdvisor,
@@ -25,7 +25,7 @@ import {
 export const DEFAULT_MAX_EVAL_DAYS = 150;
 
 export interface SizingAdvisorCreateOptions {
-    readonly accountPolicy?: FirmAccountPolicy;
+    readonly accountPolicy?: FirmAccountPolicy | undefined;
     readonly fundedHorizonDays?: number;
     readonly maxEvalDays?: number;
     readonly measuredRebuyLag?: MeasuredRebuyLag | null;

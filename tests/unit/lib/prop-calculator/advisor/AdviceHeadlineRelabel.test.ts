@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     type AccountState,
@@ -27,8 +28,6 @@ import {
     type RulebookParameters,
     RuleSource,
 } from '~/lib/prop-calculator/advisor';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 function registryPlan(id: PlanId): Plan {
     const found = findFirm(id.firm)?.findPlan(id);

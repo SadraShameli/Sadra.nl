@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import {
     buildStressScenarios,
@@ -12,8 +13,6 @@ import {
     type PlanId,
 } from '~/lib/prop-calculator';
 import { findFirm } from '~/lib/prop-calculator/firms';
-
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
 
 function planFor(planId: PlanId): Plan {
     const plan = findFirm(planId.firm)?.findPlan(planId);

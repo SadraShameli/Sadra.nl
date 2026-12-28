@@ -1,5 +1,5 @@
-import { type propToolsInputsMessages } from '~/lib/i18n/messages/en/propTools/inputs';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propToolsInputsMessages } from '~/lib/i18n/messages/en/propTools/inputs';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropToolsInputsMessages: Translated<
     typeof propToolsInputsMessages

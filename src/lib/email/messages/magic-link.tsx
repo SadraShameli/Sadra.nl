@@ -1,18 +1,20 @@
 import type { ReactElement } from 'react';
-
 import { Heading, Text } from 'react-email';
 
-import { EmailLink, emailLinkLifetimeText } from '~/lib/auth/EmailLink';
+import {
+    emailCodeLifetimeText,
+    EmailLink,
+    emailLinkLifetimeText,
+} from '~/lib/auth/EmailLink';
 import { EmailKind } from '~/lib/email/EmailKind';
 import { EmailMessage } from '~/lib/email/message';
 import { BaseEmail } from '~/lib/email/templates/base';
-import { EmailButton } from '~/lib/email/templates/EmailButton';
-import { EmailCode } from '~/lib/email/templates/EmailCode';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { SITE_NAME } from '~/lib/site/siteName';
+import { MailButton } from '~/server/email/mail-button';
+import { MailCode } from '~/server/email/mail-code';
 
 export class MagicLinkEmail extends EmailMessage {
-    readonly kind = EmailKind.MagicLink;
     readonly subject: string;
     readonly to: string;
 
@@ -21,13 +23,14 @@ export class MagicLinkEmail extends EmailMessage {
         to: string,
         private readonly url: string,
         private readonly code: string,
+        readonly kind: EmailKind = EmailKind.MagicLink,
     ) {
         super();
         this.subject = text.t('magicLink.subject', { site: SITE_NAME });
         this.to = to;
     }
 
-    protected content(): ReactElement {
+    content(): ReactElement {
         return (
             <MagicLinkTemplate
                 code={this.code}
@@ -52,6 +55,7 @@ function MagicLinkTemplate({
         <BaseEmail
             preview={t('magicLink.preview', { site: SITE_NAME })}
             text={text}
+            title={t('magicLink.subject', { site: SITE_NAME })}
         >
             <Heading className="m-0 mb-4 font-serif text-3xl font-normal text-ink">
                 {t('magicLink.subject', { site: SITE_NAME })}
@@ -61,11 +65,13 @@ function MagicLinkTemplate({
                     lifetime: emailLinkLifetimeText(format, EmailLink.SignIn),
                 })}
             </Text>
-            <EmailButton href={url}>{t('magicLink.button')}</EmailButton>
-            <EmailCode
+            <MailButton href={url}>{t('magicLink.button')}</MailButton>
+            <MailCode
                 code={code}
+                note={t('layout.codeExpiry', {
+                    lifetime: emailCodeLifetimeText(format),
+                })}
                 prompt={t('magicLink.codePrompt')}
-                text={text}
             />
             <Text className="mt-5 mb-0 text-xs text-ink-muted">
                 {t('layout.ignore')}

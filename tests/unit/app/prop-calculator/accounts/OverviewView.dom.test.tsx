@@ -1,6 +1,11 @@
 import { act, type ReactNode, StrictMode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    infoText,
+    withInfoTexts,
+} from '~tests/unit/app/prop-calculator/infoPopover';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 import { ComputationCache } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/computationCache';
 import { ComputationId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationId';
@@ -16,7 +21,7 @@ import {
     overviewRequestsKey,
     ValueChainStepOutcomeKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
-import { type AccountListAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
+import type { AccountListAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import {
     overviewSectionHref,
     OverviewSectionId,
@@ -61,8 +66,6 @@ import {
 } from '~/lib/schemas/propAccountOutputs';
 import { routes } from '~/lib/site/routes';
 
-import { resolveServerTree } from '../../resolveServerTree';
-import { infoText, withInfoTexts } from '../infoPopover';
 import { calculationNotesText } from './calculationNotes';
 import { openOverviewTab, overviewNavigation } from './overviewTabs';
 
@@ -106,17 +109,14 @@ const harness = vi.hoisted(() => {
     };
 });
 
-vi.mock(
-    '~/components/PendingPage',
-    () => import('../../../../stubs/pendingPage'),
-);
+vi.mock('~/components/PendingPage', () => import('~tests/stubs/pendingPage'));
 
 vi.mock('next/cache', async (importOriginal) => {
-    const stubs = await import('../../nextRequestStubs');
+    const stubs = await import('~tests/unit/app/nextRequestStubs');
     return stubs.nextCacheWithoutCacheComponents(importOriginal);
 });
 vi.mock('next/server', async (importOriginal) => {
-    const stubs = await import('../../nextRequestStubs');
+    const stubs = await import('~tests/unit/app/nextRequestStubs');
     return stubs.nextServerWithoutConnection(importOriginal);
 });
 vi.mock('next/navigation', async () => {
@@ -151,7 +151,7 @@ vi.mock('~/trpc/server', () => {
 });
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {
@@ -769,7 +769,7 @@ describe('OverviewView', () => {
         const region = sectionNamed(
             'Days until a payout',
         )?.querySelector<HTMLElement>(
-            '[role="region"][aria-label="Days per plan"]',
+            '[role="group"][aria-label="Days per plan"]',
         );
         expect(region?.getAttribute('tabindex')).toBe('0');
         expect(region?.textContent).toContain('20 days');

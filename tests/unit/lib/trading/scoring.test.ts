@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Answers } from '~/lib/trading/types';
-
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
 import { readAssessmentText } from '~/lib/trading/AssessmentText';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 import { findCurrentWindow, scoreAssessment } from '~/lib/trading/scoring';
+import type { Answers } from '~/lib/trading/types';
 
 const cleanMental: Answers['mental'] = {
     boredomHunt: false,
@@ -83,6 +82,16 @@ describe('findCurrentWindow', () => {
         expect(findCurrentWindow(DEFAULT_PLAN, nyDateAt(win.start))).toBe(
             win.id,
         );
+    });
+
+    it('reads midnight as 00:00, inside a window that starts the day', () => {
+        const [window] = DEFAULT_PLAN.windows;
+        if (!window) throw new Error('DEFAULT_PLAN must define a first window');
+        const plan = {
+            ...DEFAULT_PLAN,
+            windows: [{ ...window, end: '01:00', start: '00:00' }],
+        };
+        expect(findCurrentWindow(plan, nyDateAt('00:00'))).toBe(window.id);
     });
 
     it('returns null when the time is between two windows', () => {

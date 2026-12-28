@@ -56,7 +56,6 @@ export function RecordingPlayer() {
         isPlaying,
         isRepeat,
         isShuffle,
-        playAudio,
         playbackRate,
         setDuration,
         setTime,
@@ -87,7 +86,9 @@ export function RecordingPlayer() {
                                     : 'emptyTitle',
                             )
                         ) : (
-                            recordingTitle(format, currentRecording)
+                            <bdi>
+                                {recordingTitle(format, currentRecording)}
+                            </bdi>
                         )}
                     </p>
                 </div>
@@ -95,7 +96,7 @@ export function RecordingPlayer() {
                     aria-label={t('download')}
                     className={cn(
                         'app-recording__download',
-                        'size-11 shrink-0 lg:size-9 border border-line-strong text-ink hover:border-line-hover hover:bg-surface-high',
+                        'size-11 shrink-0 border border-line-strong text-ink hover:border-line-hover hover:bg-surface-high lg:size-9',
                     )}
                     disabled={!hasRecordings}
                     onClick={() => {
@@ -167,11 +168,6 @@ export function RecordingPlayer() {
                     aria-label={t('playback')}
                     className={'app-recording__audio'}
                     loop={isRepeat}
-                    onCanPlay={() => {
-                        if (isPlaying && audioRef.current?.paused) {
-                            void playAudio();
-                        }
-                    }}
                     onEnded={handleAudioEnded}
                     onError={(event) => {
                         console.error('Audio error:', event);

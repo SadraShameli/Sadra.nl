@@ -13,14 +13,20 @@ export function VisitorButtons({
 }) {
     const t = useTranslations('navigation.account');
     return (
-        <div className="grid w-full grid-cols-2 gap-2">
+        <div className="flex w-full flex-wrap gap-2 *:flex-1">
             <Button asChild variant="outline">
-                <BlockableLink href={routes.auth.signup} onClick={onChoose}>
+                <BlockableLink
+                    href={routes.auth.signup}
+                    {...(onChoose && { onClick: onChoose })}
+                >
                     {t('signUp')}
                 </BlockableLink>
             </Button>
             <Button asChild>
-                <BlockableLink href={routes.auth.login} onClick={onChoose}>
+                <BlockableLink
+                    href={routes.auth.login}
+                    {...(onChoose && { onClick: onChoose })}
+                >
                     {t('logIn')}
                 </BlockableLink>
             </Button>

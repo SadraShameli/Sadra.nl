@@ -1,4 +1,16 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT, englishPart } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    firmEngagement,
+    ledger,
+    OTHER_FIRM_EVAL_PLAN,
+    type PlanEntry,
+    SAME_FIRM_SECOND_EVAL_PLAN,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import {
     ScaleGateStatus,
@@ -30,6 +42,8 @@ import {
     NextSlotSortKey,
 } from '~/lib/prop-accounts/planning';
 import {
+    type AccountCapPolicy,
+    AccountCapPolicyKind,
     ALL_FIRMS,
     CumulativeAmountTrigger,
     DiscretionaryTrigger,
@@ -48,13 +62,9 @@ import {
     PolicySourceKind,
     PolicyVerification,
     serializePlanId,
+    type SharedPoolPolicy,
     SimAccountEffect,
     TRADING_DAYS_PER_MONTH,
-} from '~/lib/prop-calculator';
-import {
-    type AccountCapPolicy,
-    AccountCapPolicyKind,
-    type SharedPoolPolicy,
 } from '~/lib/prop-calculator';
 import {
     DEFAULT_RULEBOOK,
@@ -67,19 +77,6 @@ import {
     SizingObjective,
 } from '~/lib/prop-calculator/advisor';
 import { batchLossClosedForm } from '~/lib/prop-calculator/economics';
-
-import { ACCOUNTS_TEXT, englishPart } from '../../../../stubs/accountsText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    firmEngagement,
-    ledger,
-    OTHER_FIRM_EVAL_PLAN,
-    type PlanEntry,
-    SAME_FIRM_SECOND_EVAL_PLAN,
-} from '../metrics/ledgerFixtures';
 
 const TODAY = '2026-09-30';
 
@@ -208,7 +205,7 @@ function creditSensitiveSlot(): NextSlotEngineSlot<NextSlotOptimumFigures> {
 
 function documentedFigures(
     overrides: Partial<NextSlotDocumentedFigures> & {
-        readonly monthlyNet?: number;
+        readonly monthlyNet?: number | undefined;
     } = {},
 ): NextSlotDocumentedFigures {
     const { monthlyNet = 300, ...rest } = overrides;

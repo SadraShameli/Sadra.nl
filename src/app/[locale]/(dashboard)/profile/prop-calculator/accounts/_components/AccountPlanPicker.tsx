@@ -52,12 +52,12 @@ export enum AccountPlanPart {
     Size = 'size',
 }
 
-type AccountPlanErrors = Partial<Record<AccountPlanPart, string>>;
+type AccountPlanErrors = Partial<Record<AccountPlanPart, string | undefined>>;
 
 interface AccountPlanPickerProperties {
     readonly disabled?: boolean;
     readonly errors: AccountPlanErrors;
-    readonly intent?: AccountPlanIntent;
+    readonly intent?: AccountPlanIntent | undefined;
     readonly onChange: (next: AccountPlanDraft) => void;
     readonly value: AccountPlanDraft | null;
 }
@@ -348,7 +348,7 @@ function PlanSelect({
     placeholder,
     value,
 }: {
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly disabled?: boolean;
     readonly disabledValues?: readonly string[];
     readonly error: string | undefined;

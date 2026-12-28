@@ -1,4 +1,4 @@
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 import {
     DEFAULT_RULEBOOK,
     rulebookDeviation,

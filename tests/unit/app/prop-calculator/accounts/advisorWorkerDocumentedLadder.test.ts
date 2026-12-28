@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import { advisorRequestOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/advisorJobs';
 import {
     AdvisorRequestOutcomeKind,
-    advisorRequestOutcomeOf,
     advisorWorkerCacheKey,
     type AdvisorWorkerRequest,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/advisorWorkerMessages';

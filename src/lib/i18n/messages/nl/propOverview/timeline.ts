@@ -1,5 +1,5 @@
-import { type propOverviewTimelineMessages } from '~/lib/i18n/messages/en/propOverview/timeline';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewTimelineMessages } from '~/lib/i18n/messages/en/propOverview/timeline';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewTimelineMessages: Translated<
     typeof propOverviewTimelineMessages

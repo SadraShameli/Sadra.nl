@@ -1,5 +1,5 @@
-import { type PayoutGate, type PolicyQuote } from '~/lib/prop-calculator/core';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { PayoutGate, PolicyQuote } from '~/lib/prop-calculator/core';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 export enum LiveTriggerScope {
     Account = 'account',

@@ -30,7 +30,7 @@ import {
     type TakeProfitWhatIfRowView,
     takeProfitWhatIfRowViews,
 } from './takeProfitWhatIfModel';
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 
 const NUMBER = { kind: DataTableColumnKind.Number } as const;
 

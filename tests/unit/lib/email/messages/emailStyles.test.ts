@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { htmlOf } from '~tests/stubs/renderedEmail';
 
 import { EmailKind } from '~/lib/email/EmailKind';
 import { AccountDeletionEmail } from '~/lib/email/messages/account-deletion';
@@ -13,9 +14,9 @@ import { PasswordResetEmail } from '~/lib/email/messages/password-reset';
 import { ReadingCreatedEmail } from '~/lib/email/messages/reading-created';
 import { RecordingCreatedEmail } from '~/lib/email/messages/recording-created';
 import { SignUpNotificationEmail } from '~/lib/email/messages/signup-notification';
-import { EMAIL_COLORS } from '~/lib/email/templates/EmailPalette';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
+import { theme } from '~/server/email/theme';
 
 const TEXT = textIn(Locale.English, 'email');
 const TO = 'a@b.test';
@@ -27,13 +28,25 @@ const LINK_EMAILS = [
     new AccountDeletionEmail(TEXT, TO, URL),
     new EmailChangeConfirmationEmail(TEXT, TO, 'new@b.test', URL),
     new EmailVerificationEmail(TEXT, TO, URL, SIGN_UP),
+    new EmailVerificationEmail(TEXT, TO, URL, SIGN_UP, EmailKind.SpareLink),
     new MagicLinkEmail(TEXT, TO, URL, CODE),
+    new MagicLinkEmail(TEXT, TO, URL, CODE, EmailKind.NewcomerMagicLink),
+    new MagicLinkEmail(TEXT, TO, URL, CODE, EmailKind.SpareLoginLink),
     new PasswordResetEmail(TEXT, TO, URL),
+    new PasswordResetEmail(TEXT, TO, URL, EmailKind.NewcomerPasswordReset),
 ];
 
 const EMAILS = [
     ...LINK_EMAILS,
     new ContactFormEmail(TO, 'Ann', 'ann@b.test', '127.0.0.1', 'Hello'),
+    new ContactFormEmail(
+        TO,
+        'Ann',
+        'ann@b.test',
+        '127.0.0.1',
+        'Hello',
+        EmailKind.SpareContact,
+    ),
     new DeviceCreatedEmail(TEXT, TO, { deviceId: 1, deviceName: 'Hall' }),
     new LocationCreatedEmail(TEXT, TO, { locationId: 1, locationName: 'Home' }),
     new LoudnessAlertEmail(TEXT, TO, { threshold: 70, value: 82 }),
@@ -44,10 +57,14 @@ const EMAILS = [
         durationSeconds: 4,
         fileName: 'a.wav',
     }),
-    new SignUpNotificationEmail(TO, 'ann@b.test', 'Ann'),
+    new SignUpNotificationEmail(TO, 'user-7', 'ann@b.test', 'Ann'),
 ];
 
+const ARABIC_NAME = 'سارة';
+const ARABIC_MESSAGE = 'مرحبا، متى تكون متاحا؟';
+
 const CLASS_ATTRIBUTE = /\sclass="([^"]*)"/gu;
+const NIGHT = /<style>(?<rules>@media[\s\S]*?)<\/style>/u;
 const FONT_FAMILY = /font-family:([^;"]+)/gu;
 const VALID_FONT_NAME = /^(?:'[^']+'|[a-z][\w-]*(?: [a-z][\w-]*)*)$/iu;
 
@@ -58,6 +75,24 @@ function rgb(hex: string): string {
     return `rgb(${channels.join(',')})`;
 }
 
+describe('text in another direction in a mail from the contact form', () => {
+    it('stands apart from the address and reads its own way', async () => {
+        const html = await htmlOf(
+            new ContactFormEmail(
+                TO,
+                ARABIC_NAME,
+                'ann@b.test',
+                '127.0.0.1',
+                ARABIC_MESSAGE,
+            ),
+        );
+        expect(html).toContain(`<span dir="auto">${ARABIC_NAME}</span>`);
+        const [beforeMessage = ''] = html.split(ARABIC_MESSAGE);
+        const paragraph = beforeMessage.slice(beforeMessage.lastIndexOf('<p'));
+        expect(paragraph).toContain('dir="auto"');
+    });
+});
+
 describe('email styles', () => {
     it('covers every kind of email', () => {
         expect(new Set(EMAILS.map(({ kind }) => kind))).toEqual(
@@ -65,20 +100,31 @@ describe('email styles', () => {
         );
     });
 
-    it.each(EMAILS)('turns every class of $kind into styles', async (email) => {
-        const html = await email.render();
-        expect(
-            html
+    it.each(EMAILS)(
+        'gives every colour of $kind one for the night',
+        async (email) => {
+            const html = await htmlOf(email);
+            const night = NIGHT.exec(html)?.groups?.rules ?? '';
+            const names = html
                 .matchAll(CLASS_ATTRIBUTE)
-                .map(([, names]) => names)
-                .toArray(),
-        ).toEqual([]);
+                .flatMap(([, given = '']) => given.split(' '))
+                .toArray();
+            expect(names).toContain('text-ink');
+            for (const name of names) expect(night).toContain(`.${name}{`);
+        },
+    );
+
+    it('shows the subject as the title of the page', async () => {
+        for (const email of EMAILS) {
+            const html = await htmlOf(email);
+            expect(html).toContain(`<title>${email.subject}</title>`);
+        }
     });
 
     it.each(EMAILS)(
         'gives $kind font names a browser accepts',
         async (email) => {
-            const html = await email.render();
+            const html = await htmlOf(email);
             const names = html
                 .replaceAll('&quot;', "'")
                 .matchAll(FONT_FAMILY)
@@ -93,14 +139,15 @@ describe('email styles', () => {
     it.each(LINK_EMAILS)(
         'shows the link of $kind as a filled button',
         async (email) => {
-            const html = await email.render();
+            const html = await htmlOf(email);
             const button = /<a[^>]*token=abc[^>]*>/u.exec(html)?.[0] ?? '';
             const fill =
                 email.kind === EmailKind.AccountDeletion
-                    ? EMAIL_COLORS.danger
-                    : EMAIL_COLORS.camel;
-            expect(button).toContain(`background-color:${rgb(fill)}`);
-            expect(button).toContain(`color:${rgb(EMAIL_COLORS['on-camel'])}`);
+                    ? theme.colors.danger
+                    : theme.colors.camel;
+            const { day } = theme.colors['on-camel'];
+            expect(button).toContain(`background-color:${rgb(fill.day)}`);
+            expect(button).toContain(`color:${rgb(day)}`);
         },
     );
 });

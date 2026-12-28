@@ -4,8 +4,10 @@ import {
     calendarWeeks,
     componentScoreCorrelation,
     computeStreaks,
+    consecutiveTradingDays,
     cumulativeRSeries,
     dayCellGrid,
+    dayOfWeekStats,
     drawdownStats,
     equityCurveFromR,
     expectancyR,
@@ -160,6 +162,28 @@ describe('computeStreaks', () => {
         const s = computeStreaks(rows);
         expect(s.bestWin).toBe(3);
         expect(s.bestLoss).toBe(2);
+    });
+});
+
+describe('consecutiveTradingDays', () => {
+    const FRIDAY_TO_TUESDAY = [2, 5, 6].map((day) => assessment(day, 1));
+
+    it.each([
+        ['on a day with a trade', '2025-01-07T17:00:00Z', 3],
+        ['before the first trade of the day', '2025-01-08T17:00:00Z', 3],
+        ['after a day without a trade', '2025-01-09T17:00:00Z', 0],
+    ])('counts back over the weekend %s', (_moment, now, days) => {
+        const rows = FRIDAY_TO_TUESDAY.map((row) => ({
+            ...row,
+            createdAt: row.createdAt.toString().replace('T00', 'T15'),
+        }));
+        expect(consecutiveTradingDays(rows, new Date(now))).toBe(days);
+    });
+
+    it('counts nothing without results', () => {
+        expect(
+            consecutiveTradingDays([assessment(0, null, null)], new Date(0)),
+        ).toBe(0);
     });
 });
 
@@ -388,5 +412,28 @@ describe('calendarWeeks', () => {
 
     it('leaves out a week that only has an empty weekend', () => {
         expect(calendarWeeks('2026-08', [])).toHaveLength(5);
+    });
+});
+
+describe('the figures of the calendar', () => {
+    it('stay equal with only the fields the calendar gets', () => {
+        const whole = [
+            assessment(0, 2),
+            assessment(1, -1, 'loss'),
+            assessment(1, 0, 'breakeven'),
+            assessment(9, null, null),
+            assessment(9, 1.25),
+        ];
+        const light = whole.map(({ createdAt, grade, outcome, outcomeR }) => ({
+            createdAt,
+            grade,
+            outcome,
+            outcomeR,
+        }));
+        expect(calendarWeeks('2025-01', light)).toStrictEqual(
+            calendarWeeks('2025-01', whole),
+        );
+        expect(computeStreaks(light)).toStrictEqual(computeStreaks(whole));
+        expect(dayOfWeekStats(light)).toStrictEqual(dayOfWeekStats(whole));
     });
 });

@@ -1,3 +1,6 @@
+import { globSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -110,4 +113,14 @@ describe('text in a table cell', () => {
             ),
         ).toBe(false);
     });
+});
+
+it('fixes the columns of no table that cannot grow with its words', () => {
+    const source = path.join(process.cwd(), 'src');
+    const lines = globSync('**/*.{ts,tsx}', { cwd: source }).flatMap((name) =>
+        readFileSync(path.join(source, name), 'utf8')
+            .split('\n')
+            .filter((line) => line.includes('table-fixed')),
+    );
+    expect(lines.filter((line) => !line.includes('min-w-'))).toEqual([]);
 });

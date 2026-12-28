@@ -22,6 +22,7 @@ import {
     tierContextFromProfits,
 } from '~/lib/prop-calculator/core';
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 import { FundedNext } from '~/lib/prop-calculator/firms/fundednext/FundedNext';
 
 import { withSeptemberRules } from './fixtures/septemberRules';
@@ -63,7 +64,7 @@ function legacyFirstPayoutAfterBenchmarkDays(plan: Plan, cycleProfit: number) {
 }
 
 function noteStarting(prefix: string) {
-    const note = firm.notes.find((entry) => entry.startsWith(prefix));
+    const note = firmNotesOf(firm.id).find((entry) => entry.startsWith(prefix));
     if (!note) throw new Error(`no FundedNext note starts with ${prefix}`);
     return note;
 }
@@ -191,7 +192,7 @@ describe('FundedNext Legacy/Rapid Pro contract limits (live-verified 2026-09-14)
     });
 
     it('rewrites the Rapid Daily contract-limit note to the published funded cap, with its source and fetch date (N-82)', () => {
-        const note = firm.notes.find((entry) =>
+        const note = firmNotesOf(firm.id).find((entry) =>
             entry.includes("Rapid Daily's contract limits"),
         );
         expect(note).toBeDefined();
@@ -206,13 +207,15 @@ describe('FundedNext Legacy/Rapid Pro contract limits (live-verified 2026-09-14)
         expect(note).not.toContain('left null');
         expect(note).not.toContain(String.fromCodePoint(0x20_14));
         expect(
-            firm.notes.some((entry) => entry.includes('no funded cap')),
+            firmNotesOf(firm.id).some((entry) =>
+                entry.includes('no funded cap'),
+            ),
         ).toBe(false);
     });
 });
 
 describe('FundedNext Live note discloses the lock-keyed contract cap and the withdrawal floor (N-81)', () => {
-    const liveNote = firm.notes.find((note) =>
+    const liveNote = firmNotesOf(firm.id).find((note) =>
         note.includes('FundedNext Live contract cap and withdrawal floor'),
     );
 
@@ -666,7 +669,7 @@ describe('FundedNext 50K fees are the no-code checkout price (api.fundednext.com
 });
 
 describe('FundedNext fee and coupon notes stay consistent with the no-code checkout prices', () => {
-    const notes = firm.notes;
+    const notes = firmNotesOf(firm.id);
     const feeNote = notes.find((note) =>
         note.includes('FundedNext 50K fees are the no-code checkout price'),
     );
@@ -947,7 +950,7 @@ describe('FundedNext automatic basket discount: 15% off the 5th and 30% off the 
     });
 
     it('notes the basket discount with its source, the 10-account basket, the rounding and the unconfirmed add-on base', () => {
-        const basketNote = firm.notes.find((note) =>
+        const basketNote = firmNotesOf(firm.id).find((note) =>
             note.includes('bundle_list'),
         );
         expect(basketNote).toBeDefined();

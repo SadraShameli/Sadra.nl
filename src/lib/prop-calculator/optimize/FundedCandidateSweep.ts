@@ -6,7 +6,7 @@ import {
     simulate,
 } from '~/lib/prop-calculator/simulator';
 
-import { type FundedCandidate } from './FundedCandidate';
+import type { FundedCandidate } from './FundedCandidate';
 
 export enum FundedSortKey {
     Cycle = 'cycle',

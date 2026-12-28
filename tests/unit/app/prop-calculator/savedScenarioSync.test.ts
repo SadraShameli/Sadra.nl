@@ -1,15 +1,18 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { englishOf } from '~tests/stubs/engineText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import {
     accountScenarioRecords,
     clearAccountScenarios,
     errorMessage,
-    importLocalScenarios,
+    importLocalScenarios as importScenarios,
     isScenarioImportDone,
     markScenarioImportDone,
     planScenarioImport,
     type ScenarioImport,
     scenarioImportNotice,
+    type ScenarioImportRequest,
     type ScenarioImportResult,
     ScenarioImportRuns,
     ScenarioImportStatus,
@@ -20,8 +23,8 @@ import {
     type StoredScenario,
     validateAccountScenario,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/savedScenarioSync';
-import { type SavedScenarioRecord } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/urlState';
-import { type KeyValueStorage } from '~/lib/browserStorage';
+import type { SavedScenarioRecord } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/urlState';
+import type { KeyValueStorage } from '~/lib/browserStorage';
 import { PROP_QUOTA_LIMITS } from '~/lib/prop-accounts/server';
 import {
     MAX_SAVED_SCENARIOS,
@@ -33,9 +36,6 @@ import {
     MAX_SCENARIO_NAME_LENGTH,
     MAX_SCENARIO_QUERY_LENGTH,
 } from '~/lib/schemas/propAccounts';
-
-import { englishOf } from '../../../stubs/engineText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', () => ({ db: {} }));
@@ -52,6 +52,7 @@ class MemoryStorage implements KeyValueStorage {
 
     setItem(key: string, value: string): void {
         this.values.set(key, value);
+        Reflect.set(this, key, value);
     }
 }
 
@@ -68,6 +69,13 @@ function importAll() {
     return vi.fn((scenarios: ScenarioImport[]) =>
         Promise.resolve({ imported: scenarios, skippedNames: [] }),
     );
+}
+
+function importLocalScenarios(
+    request: Omit<ScenarioImportRequest, 'forgetCopied'> &
+        Partial<ScenarioImportRequest>,
+) {
+    return importScenarios({ forgetCopied: vi.fn(), ...request });
 }
 
 function importWithinServerCap() {
@@ -316,9 +324,8 @@ describe('importLocalScenarios', () => {
         expect(storage.values).toEqual(before);
     });
 
-    it('imports every scenario in one call, once, sets the flag and keeps the local scenarios', async () => {
+    it('imports every scenario in one call, once, and sets the flag', async () => {
         const storage = storageWithLocalScenarios(records);
-        const localValue = storage.getItem(LOCAL_SCENARIOS_KEY);
         const importMany = importAll();
         const outcome = await importLocalScenarios({
             importMany,
@@ -341,36 +348,129 @@ describe('importLocalScenarios', () => {
             ],
         ]);
         expect(isScenarioImportDone('user-1', storage)).toBe(true);
-        expect(storage.getItem(LOCAL_SCENARIOS_KEY)).toBe(localValue);
 
         const again = await importLocalScenarios({
             importMany,
             local: records,
-            server: [],
+            server: [
+                stored('Apex', 'firm=apex'),
+                stored('Topstep', 'firm=topstep'),
+            ],
             storage,
             userId: 'user-1',
         });
-        expect(again).toEqual({ status: ScenarioImportStatus.AlreadyImported });
+        expect(again).toEqual({
+            imported: 0,
+            skipped: [],
+            status: ScenarioImportStatus.Imported,
+        });
         expect(importMany).toHaveBeenCalledTimes(1);
     });
 
-    it('imports again for a different user on the same device', async () => {
+    it('forgets only what the account holds now', async () => {
+        const forgetCopied = vi.fn();
+        const held = local('Held', 'firm=held');
+        const huge = local(
+            'Huge',
+            `q=${'a'.repeat(MAX_SCENARIO_QUERY_LENGTH)}`,
+        );
+        const renamed = local('Kept', 'firm=other');
+        await importLocalScenarios({
+            forgetCopied,
+            importMany: (scenarios) =>
+                Promise.resolve({
+                    imported: scenarios.filter(
+                        ({ name }) => name !== 'Topstep',
+                    ),
+                    skippedNames: ['Topstep'],
+                }),
+            local: [...records, held, huge, renamed],
+            server: [stored('Held', 'firm=held'), stored('Kept', 'firm=kept')],
+            storage: new MemoryStorage(),
+            userId: 'user-1',
+        });
+        expect(forgetCopied.mock.calls).toEqual([
+            [[records[0], held, renamed]],
+        ]);
+    });
+
+    it('forgets nothing when the copy fails', async () => {
+        const forgetCopied = vi.fn();
+        await importLocalScenarios({
+            forgetCopied,
+            importMany: () => Promise.reject(new Error('Offline')),
+            local: [...records, local('Held', 'firm=held')],
+            server: [stored('Held', 'firm=held')],
+            storage: new MemoryStorage(),
+            userId: 'user-1',
+        });
+        expect(forgetCopied).not.toHaveBeenCalled();
+    });
+
+    it('takes over what the same person saved later without a login', async () => {
+        const forgetCopied = vi.fn();
+        const importMany = importAll();
         const storage = new MemoryStorage();
         markScenarioImportDone('user-1', storage);
-        const importMany = importAll();
         const outcome = await importLocalScenarios({
+            forgetCopied,
             importMany,
             local: records,
-            server: [],
+            server: [stored('Apex', 'firm=apex')],
+            storage,
+            userId: 'user-1',
+        });
+        expect(outcome).toMatchObject({ imported: 1 });
+        expect(importMany.mock.calls).toEqual([
+            [[{ name: 'Topstep', query: 'firm=topstep' }]],
+        ]);
+        expect(forgetCopied.mock.calls).toEqual([[records]]);
+    });
+
+    it('never hands a browser that one account took over to another', async () => {
+        const storage = new MemoryStorage();
+        const forgetCopied = vi.fn();
+        const importMany = importAll();
+        markScenarioImportDone('user-1', storage);
+        const outcome = await importLocalScenarios({
+            forgetCopied,
+            importMany,
+            local: records,
+            server: [stored('Apex', 'firm=apex')],
             storage,
             userId: 'user-2',
         });
-        expect(outcome.status).toBe(ScenarioImportStatus.Imported);
-        expect(importMany).toHaveBeenCalledTimes(1);
-        expect(isScenarioImportDone('user-2', storage)).toBe(true);
+        expect(outcome).toEqual({
+            status: ScenarioImportStatus.TakenByAnother,
+        });
+        expect(scenarioImportNotice(TOOLS_TEXT, outcome)).toBeNull();
+        expect(importMany).not.toHaveBeenCalled();
+        expect(forgetCopied).not.toHaveBeenCalled();
     });
 
-    it('sets the flag without calling the server when nothing needs importing', async () => {
+    it('keeps them for the account whose first copy failed', async () => {
+        const storage = new MemoryStorage();
+        const importMany = importAll().mockRejectedValueOnce(
+            new Error('Offline'),
+        );
+        const copyFor = async (userId: string) => {
+            const { status } = await importLocalScenarios({
+                importMany,
+                local: records,
+                server: [],
+                storage,
+                userId,
+            });
+            return status;
+        };
+        expect(await copyFor('user-1')).toBe(ScenarioImportStatus.Failed);
+        expect(await copyFor('user-2')).toBe(
+            ScenarioImportStatus.TakenByAnother,
+        );
+        expect(await copyFor('user-1')).toBe(ScenarioImportStatus.Imported);
+    });
+
+    it('takes nothing over for an account that finds no scenarios', async () => {
         const storage = new MemoryStorage();
         const importMany = importAll();
         const outcome = await importLocalScenarios({
@@ -386,7 +486,7 @@ describe('importLocalScenarios', () => {
             status: ScenarioImportStatus.Imported,
         });
         expect(importMany).not.toHaveBeenCalled();
-        expect(isScenarioImportDone('user-1', storage)).toBe(true);
+        expect(storage.values.size).toBe(0);
     });
 
     it('reports skipped scenarios and still sets the flag', async () => {
@@ -701,7 +801,7 @@ describe('scenarioImportNotice', () => {
         ).toBeNull();
         expect(
             scenarioImportNotice(TOOLS_TEXT, {
-                status: ScenarioImportStatus.AlreadyImported,
+                status: ScenarioImportStatus.TakenByAnother,
             }),
         ).toBeNull();
         expect(

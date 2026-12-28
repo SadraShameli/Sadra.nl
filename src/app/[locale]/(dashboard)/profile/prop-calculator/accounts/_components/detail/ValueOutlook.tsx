@@ -12,7 +12,7 @@ import { ToolPanel } from '~/components/ToolPanel';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
 import { useText } from '~/lib/i18n/useText';
 
-import { type OutlookViews } from './accountFigures';
+import type { OutlookViews } from './accountFigures';
 import {
     type ChainPositionView,
     ChainPositionViewKind,

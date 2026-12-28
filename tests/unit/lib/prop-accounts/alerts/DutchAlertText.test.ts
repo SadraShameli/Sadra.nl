@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT, DUTCH_ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { DUTCH_ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { Locale } from '~/lib/i18n/Locale';
 import { messagesIn } from '~/lib/i18n/messages';
@@ -14,12 +16,6 @@ import {
     dollarsPart,
     percentPart,
 } from '~/lib/prop-accounts/core';
-
-import {
-    ACCOUNTS_TEXT,
-    DUTCH_ACCOUNTS_TEXT,
-} from '../../../../stubs/accountsText';
-import { DUTCH_ENGINE_TEXT } from '../../../../stubs/engineText';
 
 const NBSP = /\u{A0}/gu;
 

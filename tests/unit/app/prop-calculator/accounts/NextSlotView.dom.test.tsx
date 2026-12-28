@@ -1,8 +1,17 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { NEXT_SLOT_TEXT } from '~tests/stubs/accountPagesText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import {
+    infoContent,
+    withInfoTexts,
+} from '~tests/unit/app/prop-calculator/infoPopover';
+import { ariaLabelledSelect } from '~tests/unit/app/prop-calculator/labelledControl';
+import { clickColumnHeader } from '~tests/unit/app/prop-calculator/tableSorting';
 
 import {
     type DocumentedRunFigures,
@@ -13,7 +22,7 @@ import {
     OverviewRequestKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
 import { uniformSlotEngine } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/engineSlot';
-import { type OverviewEngine } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import type { OverviewEngine } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import { NextSlotView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/next-slot/NextSlotView';
 import {
     ALL_FIRMS,
@@ -28,11 +37,6 @@ import {
     SizingObjective,
 } from '~/lib/prop-calculator/advisor';
 
-import { NEXT_SLOT_TEXT } from '../../../../stubs/accountPagesText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { infoContent, withInfoTexts } from '../infoPopover';
-import { ariaLabelledSelect } from '../labelledControl';
-import { clickColumnHeader } from '../tableSorting';
 import { pickOption } from './pickOption';
 import { inlineWarningNotes, warningNotes } from './warningNotes';
 
@@ -68,12 +72,12 @@ const harness = vi.hoisted(() => {
     };
 });
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: false }),
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {
@@ -271,7 +275,7 @@ describe('NextSlotView', () => {
 
     function rankedPlans(): string[] {
         const region = container.querySelector(
-            '[role="region"][aria-labelledby="next-slot-ranked"]',
+            '[role="group"][aria-labelledby="next-slot-ranked"]',
         );
         return [...(region?.querySelectorAll(':scope tbody tr') ?? [])].map(
             (row) => row.querySelector(':scope > th')?.textContent ?? '',
@@ -365,7 +369,7 @@ describe('NextSlotView', () => {
         verifyEveryFirm();
         render();
         const region = container.querySelector<HTMLElement>(
-            '[role="region"][aria-labelledby="next-slot-ranked"]',
+            '[role="group"][aria-labelledby="next-slot-ranked"]',
         );
         expect(region).not.toBeNull();
         expect(region?.tabIndex).toBe(0);
@@ -402,7 +406,7 @@ describe('NextSlotView', () => {
         verifyEveryFirm();
         render();
         const region = container.querySelector(
-            '[role="region"][aria-labelledby="next-slot-ranked"]',
+            '[role="group"][aria-labelledby="next-slot-ranked"]',
         );
         if (region === null) throw new Error('no ranked region');
         expect(warningNotes(region).length).toBeGreaterThan(0);
@@ -413,7 +417,7 @@ describe('NextSlotView', () => {
         answerEverything();
         render();
         const region = container.querySelector<HTMLElement>(
-            '[role="region"][aria-labelledby="next-slot-listed"]',
+            '[role="group"][aria-labelledby="next-slot-listed"]',
         );
         expect(region?.tabIndex).toBe(0);
     });
@@ -434,6 +438,17 @@ describe('NextSlotView', () => {
         expect(source).not.toMatch(/<table\b/u);
     });
 
+    it('gives each heading one section, not a second landmark for its table', () => {
+        answerEverything();
+        verifyEveryFirm();
+        render();
+        const names = [
+            ...container.querySelectorAll('section, [role="region"]'),
+        ].map((part) => part.getAttribute('aria-labelledby'));
+        expect(names.length).toBeGreaterThan(1);
+        expect(new Set(names).size).toBe(names.length);
+    });
+
     it('banners the ranking as provisional while engine runs are still pending', () => {
         answerEverything();
         verifyEveryFirm();
@@ -444,12 +459,54 @@ describe('NextSlotView', () => {
         render();
         expect(
             container.querySelector(
-                '[aria-labelledby="next-slot-ranked"][role="region"], #next-slot-ranked',
+                '[aria-labelledby="next-slot-ranked"][role="group"], #next-slot-ranked',
             ),
         ).not.toBeNull();
         expect(
             container.querySelector(':scope section [aria-busy="true"]'),
         ).not.toBeNull();
+    });
+
+    it('keeps every plan in its place until the last figure is there', () => {
+        const answer = gradedAnswer();
+        const order = () =>
+            [
+                ...container.querySelectorAll(
+                    'table[aria-labelledby="next-slot-listed"] tbody tr > th',
+                ),
+            ].map((plan) => plan.textContent);
+        const sortedColumns = () =>
+            container.querySelectorAll(
+                'table[aria-labelledby="next-slot-listed"] [aria-sort="descending"]',
+            );
+        const phoneSort = () =>
+            container
+                .querySelector(
+                    '[data-slot="data-table-toolbar"] [role="combobox"]',
+                )
+                ?.textContent.trim();
+        const orderAfter = (known: number) => {
+            const answered = new Set<string>();
+            harness.answer.current = (request) => {
+                if (request.kind !== OverviewRequestKind.DocumentedRun)
+                    return answer(request);
+                answered.add(request.planSerial);
+                return answered.size > known ? undefined : answer(request);
+            };
+            act(() => root.unmount());
+            root = createRoot(container);
+            render();
+            return order();
+        };
+        answerEverything();
+        const atFirst = orderAfter(0);
+        expect(atFirst.length).toBeGreaterThan(10);
+        expect(orderAfter(5)).toEqual(atFirst);
+        expect(sortedColumns()).toHaveLength(0);
+        expect(phoneSort()).toBe('Sort by');
+        expect(orderAfter(Infinity)).not.toEqual(atFirst);
+        expect(sortedColumns()).toHaveLength(1);
+        expect(phoneSort()).toBe('Net per month');
     });
 
     it('ranks nothing while the journal is loading so the scale gate never uses a zero trade count', () => {
@@ -551,7 +608,7 @@ describe('NextSlotView', () => {
         const ranked = rankedPlans();
         expect(ranked.length).toBeGreaterThan(1);
         const region = container.querySelector(
-            '[role="region"][aria-labelledby="next-slot-ranked"]',
+            '[role="group"][aria-labelledby="next-slot-ranked"]',
         );
         if (region === null) throw new Error('no ranked region');
         clickColumnHeader(region, NEXT_SLOT_TEXT.t('columns.documented-net'));

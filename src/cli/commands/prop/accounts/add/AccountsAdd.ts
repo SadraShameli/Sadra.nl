@@ -1,5 +1,4 @@
 import type { PropAccountsCaller } from '~/cli/commands/prop/accounts/PropAccountsCaller';
-
 import {
     type AccountStage,
     type FeeKind,

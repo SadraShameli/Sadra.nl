@@ -5,7 +5,7 @@ import {
     type SizingAssumption,
 } from '~/lib/prop-calculator/advisor';
 
-import { type AssumptionView } from './adviceViewModel';
+import type { AssumptionView } from './adviceViewModel';
 
 export function AssumptionsList({
     assumptions,

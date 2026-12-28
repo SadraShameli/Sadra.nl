@@ -18,11 +18,12 @@ import {
 } from '~/components/ui/breadcrumb';
 import { Button } from '~/components/ui/button';
 import { useSidebar } from '~/components/ui/sidebar';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import { usePathname } from '~/lib/i18n/navigation';
 import { parseSameOriginRoute, routes } from '~/lib/site/routes';
 import { cn } from '~/lib/utilities';
 
+import { loadMenuDialog, prepareDialog } from './dashboardDialogs';
 import { dashboardLocation } from './navigationItems';
 import { usePublishedCrumb } from './pageCrumbStore';
 
@@ -41,6 +42,8 @@ export function DashboardTopbar() {
                     aria-label={t('openNavigation')}
                     className="-ml-2 size-10 text-ink-muted lg:hidden"
                     onClick={toggleSidebar}
+                    onFocus={() => prepareDialog(loadMenuDialog)}
+                    onPointerEnter={() => prepareDialog(loadMenuDialog)}
                     size="icon"
                     type="button"
                     variant="capsule"
@@ -135,7 +138,7 @@ function CurrentCrumb({
             )}
             <BreadcrumbItem className={cn('min-w-0', visibility)}>
                 <BreadcrumbPage className="truncate font-medium">
-                    {children}
+                    <bdi>{children}</bdi>
                 </BreadcrumbPage>
             </BreadcrumbItem>
         </>
@@ -184,7 +187,7 @@ function ParentCrumb({
             <BreadcrumbItem className="hidden shrink-0 lg:inline-flex">
                 <BreadcrumbLink asChild>
                     <BlockableLink href={crumb.href}>
-                        {crumb.name}
+                        <bdi>{crumb.name}</bdi>
                     </BlockableLink>
                 </BreadcrumbLink>
             </BreadcrumbItem>

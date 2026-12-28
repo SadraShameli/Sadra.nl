@@ -2,14 +2,13 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { stubLocationAssign } from '~tests/unit/app/stubLocationAssign';
 
 import { DeleteAccountDialog } from '~/app/[locale]/(dashboard)/profile/_components/DeleteAccountDialog';
 import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
 import { EmailLink, emailLinkSentText } from '~/lib/auth/EmailLink';
 import { Locale } from '~/lib/i18n/Locale';
 import { textIn } from '~/lib/i18n/textIn';
-
-import { stubLocationAssign } from '../stubLocationAssign';
 
 interface Mounted {
     readonly container: HTMLDivElement;

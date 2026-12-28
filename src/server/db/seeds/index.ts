@@ -1,29 +1,29 @@
-import type { DatabaseSeeder } from '~/server/db/types';
+import type { Seed } from '~/cli/base/seed-group';
 
-import SeedAccountingRules from './accounting/rules';
-import SeedDevice from './iot/device';
-import SeedLocation from './iot/location';
-import SeedReading from './iot/reading';
-import SeedRecording from './iot/recording';
-import SeedSensor from './iot/sensor';
-import SeedSensorsToDevices from './iot/sensorsToDevices';
-import SeedSensorUnit from './iot/sensorUnit';
-import { SeedLiftingExercises } from './lifting/exercises';
-import { SeedLiftingPrograms } from './lifting/programs';
-import { SeedResumeCoverLetters } from './resume/coverLetters';
-import { SeedResumeCvs } from './resume/cvs';
+import { accountingRulesSeed } from './accounting/rules';
+import { deviceSeed } from './iot/device';
+import { locationSeed } from './iot/location';
+import { readingSeed } from './iot/reading';
+import { recordingSeed } from './iot/recording';
+import { sensorSeed } from './iot/sensor';
+import { sensorsToDevicesSeed } from './iot/sensorsToDevices';
+import { sensorUnitSeed } from './iot/sensorUnit';
+import { exercisesSeed } from './lifting/exercises';
+import { programsSeed } from './lifting/programs';
+import { coverLettersSeed } from './resume/coverLetters';
+import { cvsSeed } from './resume/cvs';
 
-export const seeders: DatabaseSeeder[] = [
-    new SeedAccountingRules(),
-    new SeedLocation(),
-    new SeedSensorUnit(),
-    new SeedSensor(),
-    new SeedDevice(),
-    new SeedSensorsToDevices(),
-    new SeedReading(),
-    new SeedRecording(),
-    new SeedLiftingExercises(),
-    new SeedLiftingPrograms(),
-    new SeedResumeCoverLetters(),
-    new SeedResumeCvs(),
+export const SEEDS: readonly Seed[] = [
+    exercisesSeed,
+    programsSeed,
+    locationSeed,
+    coverLettersSeed,
+    cvsSeed,
+    sensorUnitSeed,
+    sensorSeed,
+    deviceSeed,
+    sensorsToDevicesSeed,
+    readingSeed,
+    recordingSeed,
+    accountingRulesSeed,
 ];

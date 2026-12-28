@@ -1,6 +1,6 @@
 'use client';
 
-import { type CSSProperties, type RefObject } from 'react';
+import type { CSSProperties, RefObject } from 'react';
 
 import { DecorativeSeries } from '~/lib/site/DecorativeSeries';
 import { clampUnit, mix } from '~/lib/site/stage/MotionTrack';

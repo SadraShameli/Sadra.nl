@@ -1,6 +1,6 @@
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 
-import { type SimOutputs } from './types';
+import type { SimOutputs } from './types';
 
 export function shareOfFundedText(
     format: LocaleFormat,

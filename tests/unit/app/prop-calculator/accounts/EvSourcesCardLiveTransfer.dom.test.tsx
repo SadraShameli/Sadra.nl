@@ -1,11 +1,13 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    infoContent,
+    withInfoTexts,
+} from '~tests/unit/app/prop-calculator/infoPopover';
 
 import { EvSourcesCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/EvSourcesCard';
-import { type EvSourcesCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
-
-import { infoContent, withInfoTexts } from '../infoPopover';
+import type { EvSourcesCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 
 function modelOf(liveTransferNotes: readonly string[]): EvSourcesCardModel {
     return {

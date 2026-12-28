@@ -1,4 +1,4 @@
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 
 const SHORT_FROM = 1_000_000_000;
 

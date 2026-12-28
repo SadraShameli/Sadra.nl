@@ -1,16 +1,15 @@
-import { type ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 
 import { cn } from '~/lib/utilities';
 
 export function StepList({
     children,
     className,
-}: {
-    readonly children: ReactNode;
-    readonly className?: string;
-}) {
+    ...properties
+}: ComponentProps<'ul'>) {
     return (
         <ul
+            {...properties}
             className={cn(
                 'm-0 list-none divide-y divide-line p-0 md:rounded-lg md:border md:border-line',
                 className,

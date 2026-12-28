@@ -28,7 +28,7 @@ import {
     readAccount,
     withPlanRulesChanged,
 } from '~/lib/prop-accounts/server';
-import { type Plan } from '~/lib/prop-calculator';
+import type { Plan } from '~/lib/prop-calculator';
 import { planRulesFingerprint } from '~/lib/prop-calculator/describe';
 import {
     okOutputSchema,

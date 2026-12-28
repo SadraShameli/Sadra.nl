@@ -1,8 +1,9 @@
 import { useTranslations } from 'next-intl';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
-import InfoPopover, { INFO_ROOM_CLASS } from '~/components/ui/info-popover';
-import { type TitleTag } from '~/components/ui/title-tag';
+import InfoPopover from '~/components/ui/info-popover';
+import { INFO_ROOM_CLASS } from '~/components/ui/info-room';
+import type { TitleTag } from '~/components/ui/title-tag';
 import { cn } from '~/lib/utilities';
 
 export function PanelSubheading({

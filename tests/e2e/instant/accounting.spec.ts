@@ -1,41 +1,38 @@
 import { instant } from '@next/playwright';
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { PRIVATE, rootTest } from '~tests/e2e/support/rootSession';
 
-import { signInAsRoot } from '../support/rootSession';
+rootTest(
+    'accounting dashboard shell commits under instant()',
+    PRIVATE,
+    async ({ baseURL, page }) => {
+        if (baseURL === undefined) throw new TypeError('baseURL is not set');
+        const mainContent = page.locator('#main-content');
+        const start = mainContent.getByRole('button', {
+            exact: true,
+            name: 'Read transactions',
+        });
 
-test('accounting dashboard shell commits under instant()', async ({
-    baseURL,
-    page,
-}) => {
-    if (baseURL === undefined) throw new TypeError('baseURL is not set');
-    await signInAsRoot(page, baseURL);
-    const mainContent = page.locator('#main-content');
-    const newRunPanel = mainContent.getByRole('heading', {
-        exact: true,
-        name: 'Start import',
-    });
+        await instant(
+            page,
+            async () => {
+                await page.goto('/profile/accounting');
+                await expect(
+                    page.getByRole('heading', {
+                        exact: true,
+                        level: 1,
+                        name: 'New import',
+                    }),
+                ).toBeVisible();
+                await expect(start).toBeDisabled();
+            },
+            { baseURL },
+        );
 
-    await instant(
-        page,
-        async () => {
-            await page.goto('/profile/accounting');
-            await expect(
-                page.getByRole('heading', {
-                    exact: true,
-                    level: 1,
-                    name: 'Import',
-                }),
-            ).toBeVisible();
-            await expect(
-                mainContent
-                    .locator('[data-slot="route-subnav"]')
-                    .getByRole('link', { exact: true, name: 'Runs' }),
-            ).toBeVisible();
-            await expect(newRunPanel).toHaveCount(0);
-        },
-        { baseURL },
-    );
-
-    await page.reload();
-    await expect(newRunPanel).toBeVisible();
-});
+        await page.reload();
+        await expect(start).toBeVisible();
+        await expect(
+            mainContent.getByRole('cell', { name: '1', exact: true }),
+        ).toBeVisible();
+    },
+);

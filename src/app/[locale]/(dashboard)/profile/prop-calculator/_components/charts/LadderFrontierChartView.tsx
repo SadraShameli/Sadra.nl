@@ -15,7 +15,7 @@ import { SeriesLook } from '~/components/ui/chart/series-look';
 import { currencyTicks } from '~/components/ui/chart/tick-text';
 import { numberAxisOf, valueScaleOf } from '~/components/ui/chart/value-scale';
 import { useText } from '~/lib/i18n/useText';
-import { type LadderScore } from '~/lib/prop-calculator';
+import type { LadderScore } from '~/lib/prop-calculator';
 
 import { ChartEmptyState } from './ChartEmptyState';
 

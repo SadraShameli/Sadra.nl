@@ -1,4 +1,6 @@
-import { type z } from 'zod';
+import '~/lib/plainZodWords';
+
+import type { z } from 'zod';
 
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';
 import {
@@ -24,7 +26,7 @@ import {
     SnapshotInputKind,
     SnapshotSource,
 } from '~/lib/prop-accounts';
-import { type Plan } from '~/lib/prop-calculator';
+import type { Plan } from '~/lib/prop-calculator';
 import {
     accountTagsSchema,
     snapshotCreateSchema,

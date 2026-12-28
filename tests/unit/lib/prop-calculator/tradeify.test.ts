@@ -24,6 +24,7 @@ import {
     TradeifyVariant,
 } from '~/lib/prop-calculator/core';
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 import { Tradeify } from '~/lib/prop-calculator/firms/tradeify/Tradeify';
 import {
     LossStreak,
@@ -447,7 +448,7 @@ describe('Tradeify scaling funded DLL (help article 10468321 "Rules: Daily Loss 
 
 describe('Tradeify tier notes', () => {
     it('states that the Select contract tiers are cumulative on TierBasis.PeakSessionCloseProfit and cites the payout policy article', () => {
-        const note = firm.notes.find((candidate) =>
+        const note = firmNotesOf(firm.id).find((candidate) =>
             candidate.includes('SELECT_CONTRACT_LIMITS'),
         );
         expect(note).toContain('TierBasis.PeakSessionCloseProfit');
@@ -456,7 +457,7 @@ describe('Tradeify tier notes', () => {
             'once you reach a higher tier, you retain those limits even if your balance fluctuates',
         );
         expect(
-            firm.notes.some((candidate) =>
+            firmNotesOf(firm.id).some((candidate) =>
                 candidate.includes(
                     'set to TierBasis.SessionOpenProfit on both fundedMicros and fundedMinis',
                 ),
@@ -465,7 +466,7 @@ describe('Tradeify tier notes', () => {
     });
 
     it('records the intraday-reach DLL trigger as modeled on TierBasis.PeakIntradayProfit, with no known approximation left', () => {
-        const note = firm.notes.find((candidate) =>
+        const note = firmNotesOf(firm.id).find((candidate) =>
             candidate.includes('SCALING_FUNDED_DLL'),
         );
         expect(note).toContain('10468321');
@@ -485,7 +486,7 @@ describe('Tradeify tier notes', () => {
 
 describe('Tradeify Lightning payout basis note discloses both readings (N-85, U27)', () => {
     it('cites the payout-policy article and the homepage 5-day field, and keeps 0', () => {
-        const note = firm.notes.find((candidate) =>
+        const note = firmNotesOf(firm.id).find((candidate) =>
             candidate.includes('minDaysAfterPassForPayout'),
         );
         expect(note).toContain('10495932');
@@ -497,7 +498,7 @@ describe('Tradeify Lightning payout basis note discloses both readings (N-85, U2
 
 describe('Tradeify Select consistency add-on note cites the pricing reference, not the checkout screenshot as a correction (N-85)', () => {
     it('states $205 eval / $135 reset at 50K and keeps +$200 as a recorded conflicting observation', () => {
-        const note = firm.notes.find((candidate) =>
+        const note = firmNotesOf(firm.id).find((candidate) =>
             candidate.includes('40% consistency rule can be paid-upgraded'),
         );
         expect(note).toContain('14369021');
@@ -512,7 +513,7 @@ describe("Tradeify payout cap notes cite Tradeify's own payout policy article, n
 
     it('cites no third-party comparison site in any note', () => {
         expect(
-            firm.notes.filter((note) => /propfirmmatch/i.test(note)),
+            firmNotesOf(firm.id).filter((note) => /propfirmmatch/i.test(note)),
         ).toEqual([]);
     });
 
@@ -521,7 +522,7 @@ describe("Tradeify payout cap notes cite Tradeify's own payout policy article, n
             "Select Daily's payoutRequestCap",
             "Select Flex's payoutRequestCap",
         ]) {
-            const note = firm.notes.find((candidate) =>
+            const note = firmNotesOf(firm.id).find((candidate) =>
                 candidate.startsWith(start),
             );
 
@@ -533,7 +534,7 @@ describe("Tradeify payout cap notes cite Tradeify's own payout policy article, n
     });
 
     it('cites the policy article for the Select Daily 50K payoutRequestCap and both of its dates', () => {
-        const note = firm.notes.find((candidate) =>
+        const note = firmNotesOf(firm.id).find((candidate) =>
             candidate.startsWith("Select Daily's payoutRequestCap"),
         );
 
@@ -545,7 +546,7 @@ describe("Tradeify payout cap notes cite Tradeify's own payout policy article, n
     });
 
     it('cites the policy article for the Select Flex 50K payoutRequestCap and both of its dates', () => {
-        const note = firm.notes.find((candidate) =>
+        const note = firmNotesOf(firm.id).find((candidate) =>
             candidate.startsWith("Select Flex's payoutRequestCap"),
         );
 

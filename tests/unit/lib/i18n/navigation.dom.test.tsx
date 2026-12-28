@@ -1,14 +1,12 @@
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { expect, it, vi } from 'vitest';
-
-import type * as Navigation from '~/lib/i18n/navigation';
+import { withMessages } from '~tests/stubs/withMessages';
 
 import { Locale } from '~/lib/i18n/Locale';
+import type * as Navigation from '~/lib/i18n/navigation';
 import { homeSectionHref, HomeSectionId } from '~/lib/site/homeSections';
 import { routes, sameOriginRoute } from '~/lib/site/routes';
-
-import { withMessages } from '../../../stubs/withMessages';
 
 const nextRouter = vi.hoisted(() => ({
     prefetch: vi.fn(),
@@ -64,7 +62,10 @@ it('keeps a Dutch reader on Dutch pages and hides the prefix from the app', asyn
         ),
     ).toEqual(['/nl/contact', '/nl#about', 'https://example.com/x']);
     act(() => container.querySelector('button')?.click());
-    expect(nextRouter.push).toHaveBeenCalledWith('/nl/profile?tab=a');
+    expect(nextRouter.push).toHaveBeenCalledWith(
+        '/nl/profiel?tab=a',
+        undefined,
+    );
     expect(nextRouter.replace).toHaveBeenCalledWith('?tab=b', {
         scroll: false,
     });

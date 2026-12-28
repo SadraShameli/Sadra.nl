@@ -8,20 +8,22 @@ import {
 } from 'lucide-react';
 import { useMemo } from 'react';
 
+import { useFreshPlanDay } from '~/app/[locale]/(dashboard)/profile/_components/overview/useFreshPlanDay';
 import { PendingPage, useIsPagePending } from '~/components/PendingPage';
 import { Thing, THING_ICON } from '~/components/thingIcons';
 import { ToolPanel } from '~/components/ToolPanel';
 import { Button } from '~/components/ui/button';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useNow } from '~/components/useNow';
 import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 import {
+    type CalendarAssessment,
     calendarWeeks,
     dateKey,
     hasOutcome,
-    type LightAssessment,
     tradeTotals,
 } from '~/lib/trading/analytics';
 import { cn } from '~/lib/utilities';
@@ -31,7 +33,7 @@ import { DayOfWeekChart } from './calendar/DayOfWeekChart';
 import { StreaksPanel } from './calendar/StreaksPanel';
 
 interface CalendarViewProperties {
-    assessments: LightAssessment[];
+    assessments: CalendarAssessment[];
     month: string;
     today: string;
 }
@@ -43,6 +45,7 @@ export function CalendarView({
 }: CalendarViewProperties) {
     const { format, t } = useText('tradeChecklist');
     const isPending = useIsPagePending();
+    useFreshPlanDay(useNow(), isPending ? undefined : today);
     const weeks = useMemo(
         () => (isPending ? [] : calendarWeeks(month, assessments)),
         [assessments, isPending, month],
@@ -144,7 +147,7 @@ export function CalendarView({
 
             {(isPending || assessments.some((row) => hasOutcome(row))) && (
                 <>
-                    <StreaksPanel assessments={assessments} />
+                    <StreaksPanel assessments={assessments} today={today} />
                     <ToolPanel title={t('calendar.dayOfWeekTitle')}>
                         <DayOfWeekChart assessments={assessments} />
                     </ToolPanel>

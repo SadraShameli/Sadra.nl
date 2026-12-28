@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { render, unmountAll } from '~tests/unit/app/auth/authScreen';
+import { spokenText } from '~tests/unit/components/spokenText';
 
 import {
     DashboardAccountMenu,
@@ -7,8 +9,6 @@ import {
 import { SidebarProvider } from '~/components/ui/sidebar';
 import { ROLE } from '~/lib/auth/roles';
 
-import { render, unmountAll } from '../auth/authScreen';
-
 vi.mock('~/lib/auth/useSignOut', () => ({
     useSignOut: () => ({
         isPending: false,
@@ -16,6 +16,13 @@ vi.mock('~/lib/auth/useSignOut', () => ({
         signOut: vi.fn(),
     }),
 }));
+
+const NORA = {
+    email: 'nora@example.test',
+    name: 'Nora',
+    role: ROLE.USER,
+    shownSession: { refreshAt: null, userId: 'nora' },
+};
 
 beforeEach(() => {
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
@@ -27,26 +34,21 @@ afterEach(async () => {
 });
 
 it('names an account without a name by its address', async () => {
-    const user = { email: 'nora@example.test', name: ' ', role: ROLE.USER };
+    const user = { ...NORA, name: ' ' };
     await render(
         <SidebarProvider>
             <DashboardAccountMenu user={user} />
         </SidebarProvider>,
     );
-    expect(document.querySelector('button')?.getAttribute('aria-label')).toBe(
-        'Account menu for nora@example.test',
+    expect(spokenText(document.querySelector('button'))).toBe(
+        'Account menu for nora@example.test nora@example.test',
     );
 });
 
 it('holds the place of the account with the same row', async () => {
-    const user = {
-        email: 'nora@example.test',
-        name: 'Nora',
-        role: ROLE.USER,
-    };
     await render(
         <SidebarProvider>
-            <DashboardAccountMenu user={user} />
+            <DashboardAccountMenu user={NORA} />
             <DashboardAccountMenuSkeleton />
         </SidebarProvider>,
     );

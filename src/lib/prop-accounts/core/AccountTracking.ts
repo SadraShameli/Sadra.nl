@@ -50,7 +50,7 @@ export class AccountRowShapeError extends Error {
     constructor(
         readonly accountId: string,
         readonly tracking: string,
-        detail: string,
+        readonly detail: string,
     ) {
         super(
             `Account ${accountId} breaks the ${tracking} account shape: ${detail}`,

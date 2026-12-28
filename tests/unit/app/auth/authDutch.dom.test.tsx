@@ -1,5 +1,6 @@
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withPageMessages } from '~tests/stubs/withMessages';
 
 import { OAuthProvider } from '~/app/[locale]/(auth)/_components/OAuthProvider';
 import { savePendingEmail } from '~/app/[locale]/(auth)/_components/pendingEmail';
@@ -11,10 +12,10 @@ import { ResetPasswordScreen } from '~/app/[locale]/(auth)/reset-password/ResetP
 import { SignupForm } from '~/app/[locale]/(auth)/signup/SignupForm';
 import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
 import { EmailLink } from '~/lib/auth/EmailLink';
+import { inOwnWords } from '~/lib/i18n/addressWords';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
 
-import { withPageMessages } from '../../../stubs/withMessages';
 import { render, submitForm, typeInto, unmountAll } from './authScreen';
 
 const auth = vi.hoisted(() => ({
@@ -89,7 +90,7 @@ describe('account screens in Dutch', () => {
             expect(auth.magicLink).toHaveBeenCalledWith({
                 callbackURL: '/nl',
                 email: EMAIL,
-                errorCallbackURL: `/nl${routes.auth.error}`,
+                errorCallbackURL: `/nl${inOwnWords(routes.auth.error, Locale.Dutch)}`,
             });
         });
     });

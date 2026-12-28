@@ -1,6 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
 
 import {
     attemptEconomicsCardModel,
@@ -28,9 +31,6 @@ import {
 } from '~/lib/prop-calculator';
 import { independentBatches } from '~/lib/prop-calculator/economics';
 import { simulateBankrollTimeline } from '~/lib/prop-calculator/portfolioTimeline';
-
-import { ENGINE_TEXT } from '../stubs/engineText';
-import { TOOL_PAGES_TEXT } from '../stubs/toolPagesText';
 
 const SOURCE_ROOTS = [
     'src/app/[locale]/(dashboard)/profile/prop-calculator',

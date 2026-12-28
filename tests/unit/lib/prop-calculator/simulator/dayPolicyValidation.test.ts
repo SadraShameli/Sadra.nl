@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { englishOf } from '~tests/stubs/engineText';
 
 import {
     ApexVariant,
@@ -18,8 +20,6 @@ import {
     simulateLiveAccount,
 } from '~/lib/prop-calculator';
 import { buildApexLivePlan, findFirm } from '~/lib/prop-calculator/firms';
-
-import { englishOf } from '../../../../stubs/engineText';
 
 function apexEod50k(): Plan {
     const found = findFirm(FirmId.Apex)?.findPlan({

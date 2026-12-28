@@ -1,4 +1,4 @@
-.PHONY: help install up down restart reset logs status dev build clean clean-all
+.PHONY: help install up down restart reset pgadmin logs status dev build info clean clean-all
 
 help:
 	@echo "Sadra.nl Docker & Development Commands"
@@ -7,16 +7,20 @@ help:
 	@echo "  make install           - First-time setup: .env, deps, Postgres, schema (db:push)"
 	@echo ""
 	@echo "Docker Commands:"
-	@echo "  make up                - Start containers + dev server"
+	@echo "  make up                - Start the database + dev server"
 	@echo "  make down              - Stop containers"
 	@echo "  make restart           - Restart containers"
-	@echo "  make reset             - Delete database and restart (wipes all data)"
+	@echo "  make reset             - Delete the local database, after a question"
+	@echo "  make pgadmin           - Start pgAdmin beside the database"
 	@echo "  make logs              - View PostgreSQL logs"
 	@echo "  make status            - Show container status"
 	@echo ""
 	@echo "Development Commands:"
 	@echo "  make dev               - Start dev server (bun run dev)"
 	@echo "  make build             - Build for production"
+	@echo "  make info              - Show files, containers and variable names"
+	@echo "  make clean             - Delete the .next folder"
+	@echo "  make clean-all         - reset and clean, after a question"
 	@echo ""
 	@echo "Quick Setup:"
 	@echo "  make install && make dev"
@@ -26,69 +30,56 @@ install:
 	@if [ ! -f .env ]; then cp .env.example .env && echo "Created .env from .env.example"; fi
 	bun install
 	@echo "Starting PostgreSQL..."
-	@if docker ps -a --format '{{.Names}}' | grep -qx sadra-postgres-local; then \
-		docker start sadra-postgres-local; \
-	else \
-		docker-compose up -d postgres; \
-	fi
-	@echo "Waiting for PostgreSQL..."
-	@until docker exec sadra-postgres-local pg_isready -U sadra >/dev/null 2>&1; do sleep 1; done
-	@docker exec sadra-postgres-local psql -U sadra -d postgres -c "ALTER ROLE sadra WITH PASSWORD 'sadra';" >/dev/null 2>&1 || true
+	docker compose up -d --wait postgres
+	@docker compose exec -T postgres psql -U sadra -d postgres -c "ALTER ROLE sadra WITH PASSWORD 'sadra';" >/dev/null 2>&1 || true
 	@set -a && . ./.env && set +a && \
 		url="$${DATABASE_URL%%\?*}" && \
 		db="$${url##*/}" && \
 		db="$${db%%$$'\r'}" && \
-		docker exec sadra-postgres-local psql -U sadra -d postgres -tc "SELECT 1 FROM pg_database WHERE datname = '$$db'" | grep -q 1 || \
-		docker exec sadra-postgres-local psql -U sadra -d postgres -c "CREATE DATABASE \"$$db\";"
+		{ [ -n "$$db" ] || { echo "Set DATABASE_URL in .env first."; exit 1; }; } && \
+		docker compose exec -T postgres psql -U sadra -d postgres -tc "SELECT 1 FROM pg_database WHERE datname = '$$db'" | grep -q 1 || \
+		docker compose exec -T postgres psql -U sadra -d postgres -c "CREATE DATABASE \"$$db\";"
 	@echo "Applying database schema (drizzle push)..."
 	bun run db:push
 	@echo ""
 	@echo "Install complete. DATABASE_URL database is ready. Run: make dev  (or make up for Postgres + dev)"
 
 up:
-	@echo "Starting PostgreSQL and PgAdmin containers..."
-	docker-compose up -d
-	@sleep 3
-	@echo "PostgreSQL is running on localhost:5432"
-	@echo "PgAdmin is available at http://localhost:5050"
-	@echo ""
-	@echo "Login to PgAdmin:"
-	@echo "  Email: admin@example.com"
-	@echo "  Password: admin_password"
-	@echo ""
-	@echo "Database connection:"
-	@echo "  Host: localhost:5432 (or postgres from docker)"
-	@echo "  User: sadra"
-	@echo "  Password: sadra"
-	@echo "  Database: sadra"
-	@echo ""
+	@echo "Starting PostgreSQL..."
+	docker compose up -d --wait postgres
 	@echo "Starting dev server..."
 	bun run dev
 
 down:
 	@echo "Stopping containers..."
-	docker-compose down
+	docker compose --profile pgadmin down
 	@echo "Containers stopped"
 
 restart:
-	@echo "Restarting containers..."
-	docker-compose down
-	docker-compose up -d
-	@sleep 3
-	@echo "Containers restarted"
+	@echo "Restarting PostgreSQL..."
+	docker compose --profile pgadmin down
+	docker compose up -d --wait postgres
+	@echo "PostgreSQL restarted"
 
 reset:
-	@echo "Resetting database (deleting all data)..."
-	docker-compose down -v
-	@echo "Database deleted. Run 'make up' to recreate"
+	@printf 'This deletes the local database and everything in it. Type yes to go on: '
+	@read -r answer; [ "$$answer" = yes ] || { echo "Nothing was deleted."; exit 1; }
+	docker compose --profile pgadmin down --volumes
+	@echo "Database deleted. Run 'make install' to make an empty one"
+
+pgadmin:
+	docker compose up -d pgadmin
+	@echo "pgAdmin is on http://$$(docker compose port pgadmin 80)"
+	@echo "  Login:    admin@example.com / admin_password"
+	@echo "  Database: host postgres, port 5432, user sadra, password sadra"
 
 logs:
 	@echo "PostgreSQL logs (press Ctrl+C to exit):"
-	docker-compose logs -f postgres
+	docker compose logs -f postgres
 
 status:
 	@echo "Container Status:"
-	@docker-compose ps
+	@docker compose --profile pgadmin ps
 
 dev:
 	@echo "Starting dev server..."
@@ -105,7 +96,7 @@ info:
 	@ls -lah docker-compose.yml .env .env.local Makefile 2>/dev/null | awk '{print "  " $$9 " (" $$5 ")"}'
 	@echo ""
 	@echo "Docker Containers:"
-	@docker ps -a --filter "label!=com.docker.compose.project" --format "table {{.Image}}\t{{.Status}}" 2>/dev/null || echo "  Docker not running or no containers found"
+	@docker compose --profile pgadmin ps --all
 	@echo ""
 	@echo "Environment Variables:"
 	@grep -v '^#' .env | grep -v '^$$' | sed 's/=.*/=/g' | sed 's/^/  /'

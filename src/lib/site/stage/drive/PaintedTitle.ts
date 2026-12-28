@@ -14,7 +14,7 @@ import {
     createCanvas,
     type StageContext,
 } from '~/lib/site/stage/StageCanvas';
-import { type StagePalette } from '~/lib/site/stage/StagePalette';
+import type { StagePalette } from '~/lib/site/stage/StagePalette';
 
 const WIDTH = 2048;
 const HEIGHT = 620;

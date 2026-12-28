@@ -1,12 +1,11 @@
-import type { RunStatus } from '~/lib/accounting/runs/types';
-
 import { PausedRunError } from '~/lib/accounting/core/BookingLookup';
+import type { RunStatus } from '~/lib/accounting/runs/types';
 import { errorText } from '~/lib/i18n/ErrorText';
 
 const SECOND_MS = 1000;
 const MINUTE_MS = 60 * SECOND_MS;
 const SEND_FOR_MS = 25 * SECOND_MS;
-const STOP_AFTER_MS = 50 * SECOND_MS;
+export const STOP_AFTER_MS = 50 * SECOND_MS;
 const LEASE_MS = 10 * MINUTE_MS;
 const INTERRUPTED_AFTER_MS = 15 * MINUTE_MS;
 

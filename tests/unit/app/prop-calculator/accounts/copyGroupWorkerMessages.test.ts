@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
+import { englishOf } from '~tests/stubs/engineText';
 
-import { type WorkerTaskRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
+import type { WorkerTaskRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
+import { simulateGroupOutcomeOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/copyGroupJobs';
 import {
     copyGroupRequestCacheKey,
     type CopyGroupWorkerMember,
     CopyGroupWorkerOutcomeKind,
     type CopyGroupWorkerRequest,
-    simulateGroupOutcomeOf,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/copyGroupWorkerMessages';
 import {
     type AccountState,
@@ -33,8 +34,6 @@ import {
     type RulebookParameters,
 } from '~/lib/prop-calculator/advisor';
 import { CopyGroupSimulationRejectionKind } from '~/lib/prop-calculator/simulator';
-
-import { englishOf } from '../../../../stubs/engineText';
 
 const PLAN_ID: PlanId = {
     accountSize: 50_000,

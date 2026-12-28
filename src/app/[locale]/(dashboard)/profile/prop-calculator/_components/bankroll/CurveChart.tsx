@@ -3,7 +3,6 @@
 import { ComposedChart } from 'recharts';
 
 import type { SpendPayoutCurveRow } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
-
 import { type ChartConfig, ChartContainer } from '~/components/ui/chart';
 import {
     CHART_MARGIN,

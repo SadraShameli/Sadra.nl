@@ -23,14 +23,14 @@ import {
     rankRuinFirst,
     RuinFirstFallback,
 } from '~/lib/prop-calculator/economics';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import {
     rulebookOwnerText,
     type RulebookSource,
 } from './bankroll/rulebookSource';
-import { type ToolPagesText } from './ToolPagesText';
-import { type ToolsText } from './ToolsText';
+import type { ToolPagesText } from './ToolPagesText';
+import type { ToolsText } from './ToolsText';
 
 export interface ComparisonRankFigures {
     readonly out: Pick<
@@ -148,20 +148,10 @@ export function rankComparison<Row extends ComparisonRankFigures>(
 ): RankedComparison<Row> {
     switch (request.objective) {
         case SizingObjective.CycleCash: {
-            return rankedBy(
-                engineText,
-                rows,
-                SizingObjective.CycleCash,
-                byCycleNet,
-            );
+            return rankedBy(rows, SizingObjective.CycleCash, byCycleNet);
         }
         case SizingObjective.MonthlyNet: {
-            return rankedBy(
-                engineText,
-                rows,
-                SizingObjective.MonthlyNet,
-                byMonthlyNet,
-            );
+            return rankedBy(rows, SizingObjective.MonthlyNet, byMonthlyNet);
         }
         case SizingObjective.RuinFirst: {
             const ranking = rankRuinFirst(rows, {
@@ -172,7 +162,6 @@ export function rankComparison<Row extends ComparisonRankFigures>(
                 batchLoss: request.batchLoss,
             });
             return rankedAs(
-                engineText,
                 isRankedRuinFirst(ranking.fallback)
                     ? SizingObjective.RuinFirst
                     : SizingObjective.MonthlyNet,
@@ -233,7 +222,6 @@ function isRankedRuinFirst(fallback: null | RuinFirstFallback): boolean {
 }
 
 function rankedAs<Row>(
-    engineText: EngineText,
     effective: SizingObjective,
     note: null | string,
     rows: Row[],
@@ -246,10 +234,9 @@ function rankedAs<Row>(
 }
 
 function rankedBy<Row>(
-    engineText: EngineText,
     rows: readonly Row[],
     effective: SizingObjective,
     compare: (a: Row, b: Row) => number,
 ): RankedComparison<Row> {
-    return rankedAs(engineText, effective, null, rows.toSorted(compare));
+    return rankedAs(effective, null, rows.toSorted(compare));
 }

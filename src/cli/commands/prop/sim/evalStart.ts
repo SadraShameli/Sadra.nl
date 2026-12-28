@@ -9,8 +9,8 @@ import { formatCurrency } from '~/lib/format';
 import { localIsoDate } from '~/lib/localDate';
 import {
     type AccountState,
-    dollars,
     type Dollars,
+    dollars,
     DrawdownKind,
     type DrawdownStrategy,
     ONE_CENT,
@@ -32,12 +32,12 @@ export interface EvalStart {
 }
 
 export interface EvalStartArguments {
-    balance?: string;
-    'elapsed-days'?: string;
-    'eval-best-day'?: string;
-    'highest-balance'?: string;
-    'idle-days'?: string;
-    'trading-days'?: string;
+    balance?: string | undefined;
+    'elapsed-days'?: string | undefined;
+    'eval-best-day'?: string | undefined;
+    'highest-balance'?: string | undefined;
+    'idle-days'?: string | undefined;
+    'trading-days'?: string | undefined;
 }
 
 interface EvalStartFigures {

@@ -6,7 +6,7 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import { simulatorHref } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/simulatorHref';
 import { openInSimulatorActions } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolNavigation';
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 import {
     CENTS_PER_DOLLAR,
     type Dollars,

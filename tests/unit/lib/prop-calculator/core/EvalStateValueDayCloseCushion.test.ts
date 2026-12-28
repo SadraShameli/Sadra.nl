@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { toyPlan } from '~tests/unit/lib/prop-calculator/evalStateValueToy';
 
 import {
     computeEvalStateValue,
@@ -7,8 +8,6 @@ import {
     type EvalStateValueConfig,
     fraction,
 } from '~/lib/prop-calculator/core';
-
-import { toyPlan } from '../evalStateValueToy';
 
 function dayCloseCushionConfig(
     actionAndDllDollars: number,

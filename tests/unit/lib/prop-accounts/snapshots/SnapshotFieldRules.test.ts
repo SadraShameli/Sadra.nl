@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 import * as root from '~/lib/prop-accounts';
 import { AccountStage, compareText } from '~/lib/prop-accounts';
@@ -25,8 +27,6 @@ import {
     StaticDrawdown,
     TradingPhase,
 } from '~/lib/prop-calculator';
-
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
 
 const ALL_PLANS: readonly Plan[] = ALL_FIRMS.flatMap((firm) => firm.plans);
 

@@ -10,11 +10,12 @@ import { zodErrorResponse } from '~/lib/schemas/api';
 import {
     callerMessageOf,
     INTERNAL_ERROR_MESSAGE,
+    isFault,
 } from '~/server/api/callerError';
 
 const inEnglish = errorTextIn(Locale.English);
 
-export const PRIVATE_HEADERS = { 'Cache-Control': 'private, no-store' };
+const PRIVATE_HEADERS = { 'Cache-Control': 'private, no-store' };
 
 export function parseJsonBody(body: Buffer): unknown {
     try {
@@ -26,10 +27,6 @@ export function parseJsonBody(body: Buffer): unknown {
             message: 'The request body is not valid JSON',
         });
     }
-}
-
-export function privateJson(body: unknown, status?: number): NextResponse {
-    return NextResponse.json(body, { headers: PRIVATE_HEADERS, status });
 }
 
 export async function readBodyWithin(
@@ -54,6 +51,7 @@ export async function readBodyWithin(
 export function restErrorResponse(error: unknown, tag: string): NextResponse {
     if (error instanceof ZodError) return zodErrorResponse(error);
     if (error instanceof TRPCError) {
+        if (isFault(error)) captureError(error, { tag });
         return NextResponse.json(
             { error: callerMessageOf(error, inEnglish) },
             {

@@ -1,9 +1,9 @@
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import {
     ledgerOrDateFailure,
     OverviewSectionStatus,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
-import { type Messages } from '~/lib/i18n/messages';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
+import type { Messages } from '~/lib/i18n/messages';
 import {
     type ConsistencyStatus,
     ConsistencyStatusKind,
@@ -16,8 +16,8 @@ import {
     type OrderedSnapshot,
     type PerformanceEventRow,
     type PerformancePayoutRow,
-    performanceSinceSnapshot,
     type PerformanceSinceSnapshot,
+    performanceSinceSnapshot,
     PortfolioLedger,
     type PortfolioLedgerRows,
     type RecordedEvent,

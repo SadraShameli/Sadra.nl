@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module';
 import { availableParallelism } from 'node:os';
 import {
     isMainThread,
@@ -7,7 +8,6 @@ import {
     Worker,
     workerData,
 } from 'node:worker_threads';
-import { require as tsxRequire } from 'tsx/cjs/api';
 
 import type * as FirmsModule from '~/lib/prop-calculator/firms';
 
@@ -33,14 +33,14 @@ import {
     type RungSizing,
     type SizedTrade,
 } from './DayPolicy';
-import { type DpTradeValue, type DpValueReading } from './DpValueReading';
+import type { DpTradeValue, DpValueReading } from './DpValueReading';
 import {
     blendOnCushionGrid,
     isDrawdownDpEligible,
     splitOntoCushionGrid,
     valueOnCushionGrid,
 } from './EvalStateValue';
-import { type CouponDiscounts } from './FeeSchedule';
+import type { CouponDiscounts } from './FeeSchedule';
 import {
     FundedCushionGrid,
     type FundedCushionGridSummary,
@@ -66,7 +66,7 @@ import {
     fundedResetFee,
     fundedResetsBeforeFirstPayout,
 } from './FundedReset';
-import { type ContractCount, dollars, type Dollars } from './lib/units';
+import { type ContractCount, type Dollars, dollars } from './lib/units';
 import {
     awaitWorkerSignal,
     recordHeartbeat,
@@ -75,10 +75,10 @@ import {
 } from './lib/workerSignal';
 import { QualifyingDaysMilestonePayoutCap } from './PayoutCap';
 import { PayoutFloorEffect } from './PayoutFloorEffect';
-import { type PayoutRequestPolicy } from './PayoutRequestPolicy';
-import { type PeakRatchet } from './PeakRatchet';
-import { type Plan } from './Plan';
-import { type PlanId } from './PlanId';
+import type { PayoutRequestPolicy } from './PayoutRequestPolicy';
+import type { PeakRatchet } from './PeakRatchet';
+import type { Plan } from './Plan';
+import type { PlanId } from './PlanId';
 import { NO_PLAN_OPT_INS, type PlanOptIns, withPlanOptIns } from './PlanOptIns';
 import { contractLimitAt, type PositionSizingConfig } from './PositionSizing';
 import { TierBasis } from './TierBasis';
@@ -124,34 +124,34 @@ export interface FundedResolvedCushionGrid extends FundedCushionGridSummary {
 }
 
 export interface FundedStateValueConfig {
-    readonly actionStepMultiple?: number;
+    readonly actionStepMultiple?: number | undefined;
     readonly commission?: Dollars;
     readonly convergenceTolerance?: number;
-    readonly cushionStepMultiple?: number;
-    readonly cycleBaselineFineRangeMultiple?: number;
-    readonly cycleBestDayBucketCount?: number;
+    readonly cushionStepMultiple?: number | undefined;
+    readonly cycleBaselineFineRangeMultiple?: number | undefined;
+    readonly cycleBestDayBucketCount?: number | undefined;
     readonly dayCost?: number;
-    readonly discounts?: CouponDiscounts;
+    readonly discounts?: CouponDiscounts | undefined;
     readonly evalInitialValue: number;
     readonly feePerAttempt: Dollars;
-    readonly maxActionMultiple?: number;
-    readonly maxCushionMultiple?: number;
+    readonly maxActionMultiple?: number | undefined;
+    readonly maxCushionMultiple?: number | undefined;
     readonly maxIterationsPerLevel?: number;
     readonly maxPreLockOffsetMultiple?: number;
-    readonly maxTailCushionMultiple?: number;
-    readonly meanHorizonDays?: number;
+    readonly maxTailCushionMultiple?: number | undefined;
+    readonly meanHorizonDays?: number | undefined;
     readonly minRetainedCushion?: number;
-    readonly payoutRegimeCap?: number;
+    readonly payoutRegimeCap?: number | undefined;
     readonly payoutRequestPolicy?: PayoutRequestPolicy;
-    readonly payoutRequestSize?: Dollars;
+    readonly payoutRequestSize?: Dollars | undefined;
     readonly plan: Plan;
     readonly positionSizing?: null | PositionSizingConfig;
     readonly rrRatio: number;
     readonly rungSizing?: RungSizing;
     readonly stopRule?: DayStopRule;
-    readonly tailCushionStepMultiple?: number;
+    readonly tailCushionStepMultiple?: number | undefined;
     readonly tradesPerDay?: number;
-    readonly warmStartValues?: Float64Array;
+    readonly warmStartValues?: Float64Array | undefined;
     readonly winrate: number;
 }
 
@@ -2174,7 +2174,7 @@ function regimeZeroValuesOf(
 }
 
 function requireFirmsModule(): typeof FirmsModule {
-    return tsxRequire('../firms', import.meta.url) as typeof FirmsModule;
+    return createRequire(import.meta.url)('../firms') as typeof FirmsModule;
 }
 
 function resetLayerContext(
@@ -3234,7 +3234,7 @@ if (!isMainThread) {
 }
 
 interface FundedWorkerSessionOptions {
-    readonly maxWorkers?: number;
+    readonly maxWorkers?: number | undefined;
 }
 
 class FundedWorkerPool {
@@ -3280,7 +3280,6 @@ class FundedWorkerPool {
             try {
                 this.workers.push(
                     new Worker(new URL(import.meta.url), {
-                        execArgv: ['--import', 'tsx'],
                         transferList: [port2],
                         workerData: init,
                     }),

@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import {
     type RebuyLagLine,
     RebuyLagLineKind,
@@ -12,7 +12,7 @@ import { periodTerminated } from '~/app/[locale]/(dashboard)/profile/prop-calcul
 import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
-import { type RouterOutputs } from '~/trpc/react';
+import type { RouterOutputs } from '~/trpc/react';
 
 import { DetailSection, type ListQuery, ListQueryStatus } from './DetailParts';
 
@@ -110,7 +110,9 @@ export function ReplacementChain({
                                                         replacement.id,
                                                     )}
                                                 >
-                                                    {replacement.label}
+                                                    <bdi>
+                                                        {replacement.label}
+                                                    </bdi>
                                                 </Link>
                                             </span>
                                         ),
@@ -161,7 +163,7 @@ function ReplacedAccount({ account }: { readonly account: ListedAccount }) {
                 className="font-medium underline underline-offset-4"
                 href={routes.propCalculator.accounts.detail(account.id)}
             >
-                {chunks}
+                <bdi>{chunks}</bdi>
             </Link>
         ),
         name: account.label,

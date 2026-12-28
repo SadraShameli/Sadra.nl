@@ -1,12 +1,12 @@
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
-import { type TextContext, type Translator } from '~/lib/i18n/Translator';
-import {
-    type MeasurementKind,
-    type MeasurementUnit,
-    type UnitLength,
-    type UnitWeight,
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { TextContext, Translator } from '~/lib/i18n/Translator';
+import type {
+    MeasurementKind,
+    MeasurementUnit,
+    UnitLength,
+    UnitWeight,
 } from '~/lib/lifting/types';
-import { type RouterOutputs } from '~/trpc/react';
+import type { RouterOutputs } from '~/trpc/react';
 
 export type MeasurementRow =
     RouterOutputs['lifting']['measurement']['list'][number];

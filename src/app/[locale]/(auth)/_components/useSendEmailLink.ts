@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 
-import { authClient } from '~/lib/auth/client';
+import { askAuth } from '~/lib/auth/askAuth';
 import { EmailLink } from '~/lib/auth/EmailLink';
 import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
 import { useMailLinkPath } from '~/lib/i18n/useMailLinkPath';
@@ -10,7 +10,7 @@ import { currentCallbackUrl } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 
 import { withCurrentCallbackUrl } from './callbackLinks';
-import { type PendingLink, savePendingEmail } from './pendingEmail';
+import { type PendingLink, savePendingEmail } from './pendingEmailStore';
 
 type EmailLinkSender = (
     link: PendingLink,
@@ -38,27 +38,33 @@ function requestEmail(
 ) {
     switch (link) {
         case EmailLink.PasswordReset: {
-            return authClient.requestPasswordReset({
-                email,
-                redirectTo: mailLinkPath(
-                    withCurrentCallbackUrl(routes.auth.resetPassword),
-                ),
-            });
+            return askAuth((client) =>
+                client.requestPasswordReset({
+                    email,
+                    redirectTo: mailLinkPath(
+                        withCurrentCallbackUrl(routes.auth.resetPassword),
+                    ),
+                }),
+            );
         }
         case EmailLink.SignIn: {
-            return authClient.signIn.magicLink({
-                callbackURL: mailLinkPath(currentCallbackUrl()),
-                email,
-                errorCallbackURL: mailLinkPath(
-                    withCurrentCallbackUrl(routes.auth.error),
-                ),
-            });
+            return askAuth((client) =>
+                client.signIn.magicLink({
+                    callbackURL: mailLinkPath(currentCallbackUrl()),
+                    email,
+                    errorCallbackURL: mailLinkPath(
+                        withCurrentCallbackUrl(routes.auth.error),
+                    ),
+                }),
+            );
         }
         case EmailLink.Verification: {
-            return authClient.sendVerificationEmail({
-                callbackURL: mailLinkPath(currentCallbackUrl()),
-                email,
-            });
+            return askAuth((client) =>
+                client.sendVerificationEmail({
+                    callbackURL: mailLinkPath(currentCallbackUrl()),
+                    email,
+                }),
+            );
         }
     }
 }

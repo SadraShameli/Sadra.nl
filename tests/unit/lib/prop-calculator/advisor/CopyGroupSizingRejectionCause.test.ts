@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { englishOf } from '~tests/stubs/engineText';
 
 import {
     type AccountState,
@@ -29,8 +30,6 @@ import {
     NO_PERSONAL_CAPS,
     type ReconstructedFundedOrEvalAccount,
 } from '~/lib/prop-calculator/advisor';
-
-import { englishOf } from '../../../../stubs/engineText';
 
 const MFF_PRO_ID: PlanId = {
     accountSize: 50_000,

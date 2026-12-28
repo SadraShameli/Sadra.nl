@@ -12,7 +12,8 @@ import {
     type LightAssessment,
 } from '~/lib/trading/analytics';
 
-import { OutcomeBarChart, OutcomeMeasure } from './OutcomeBarChart';
+import { OutcomeChart } from './OutcomeChart';
+import { OutcomeMeasure } from './OutcomeMeasure';
 
 export function GradeCalibrationChart({
     assessments,
@@ -42,7 +43,7 @@ export function GradeCalibrationChart({
             title={t('analytics.cumulativeEmptyTitle')}
         />
     ) : (
-        <OutcomeBarChart
+        <OutcomeChart
             bars={bars}
             className="app-trade-checklist__grade-calibration-chart"
             measure={OutcomeMeasure.AverageR}

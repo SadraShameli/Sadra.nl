@@ -19,11 +19,8 @@ import {
     type AccountFromStateModel,
     AccountFromStateViewKind,
 } from './accountFromStateModel';
-import {
-    type NextPayoutCardModel,
-    type OverviewModel,
-    OverviewSectionStatus,
-} from './overviewModel';
+import type { NextPayoutCardModel, OverviewModel } from './overviewModel';
+import { OverviewSectionStatus } from './portfolioLoad';
 
 export interface LastOverview {
     readonly accounts: Readonly<Record<string, LastAccount>>;

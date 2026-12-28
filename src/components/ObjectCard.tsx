@@ -1,8 +1,8 @@
-import { type ReactNode, type Ref } from 'react';
+import type { ReactNode, Ref } from 'react';
 
 import { AnimatedPageTitle } from '~/components/AnimatedPageTitle';
 import { Card } from '~/components/ui/card';
-import { type EmphasisHeading } from '~/lib/site/content';
+import type { EmphasisHeading } from '~/lib/site/content';
 
 export enum ObjectCardSize {
     Compact = 'compact',
@@ -25,7 +25,7 @@ export function ObjectCard({
     readonly heading: EmphasisHeading;
     readonly lead?: ReactNode;
     readonly object: ReactNode;
-    readonly refusals?: number;
+    readonly refusals?: number | undefined;
     readonly size: ObjectCardSize;
     readonly titleReference?: Ref<HTMLHeadingElement>;
 }) {

@@ -1,12 +1,21 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { OVERVIEW_TEXT } from '~tests/stubs/overviewText';
+import {
+    account,
+    EVAL_PLAN,
+    fee,
+    ledger,
+    transfer,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import {
     type SetupChecklistCardModel,
     setupChecklistCardOf,
     SetupRowStatus,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/hubPortfolio';
 import {
     SetupChecklistCard,
     SetupChecklistCompact,
@@ -14,16 +23,6 @@ import {
 import { BankrollTransferKind, FeeKind } from '~/lib/prop-accounts/core';
 import { setupChecklistOf, SetupStep } from '~/lib/prop-accounts/metrics';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
-
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { OVERVIEW_TEXT } from '../../../../stubs/overviewText';
-import {
-    account,
-    EVAL_PLAN,
-    fee,
-    ledger,
-    transfer,
-} from '../../../lib/prop-accounts/metrics/ledgerFixtures';
 
 function hrefsOf(container: HTMLElement): readonly string[] {
     return [...container.querySelectorAll('a')].map(

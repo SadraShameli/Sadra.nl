@@ -4,10 +4,10 @@ import { useAreStoredValuesPending } from '~/app/[locale]/(dashboard)/profile/pr
 import { ToolPanel } from '~/components/ToolPanel';
 import { Button } from '~/components/ui/button';
 import { useText } from '~/lib/i18n/useText';
-import { type RulebookParameters } from '~/lib/prop-calculator/advisor';
+import type { RulebookParameters } from '~/lib/prop-calculator/advisor';
 
 import { ownSettingsOf } from './ownSettings';
-import { type RulebookFieldName } from './rulebookFormValues';
+import type { RulebookFieldName } from './rulebookFormValues';
 
 export function DeviationCard({
     onOpenField,

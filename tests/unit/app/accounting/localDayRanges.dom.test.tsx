@@ -1,16 +1,16 @@
 import { act, type ReactNode } from 'react';
-import { type DateRange } from 'react-day-picker';
+import type { DateRange } from 'react-day-picker';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { FilterDateRangeProperties } from '~/components/ui/filter-date-range';
 
 import { RuleFormDialog } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RuleFormDialog';
 import { TransactionsBrowser } from '~/app/[locale]/(dashboard)/profile/accounting/_components/TransactionsBrowser';
 import { Dialog } from '~/components/ui/dialog';
+import type { FilterDateRangeProperties } from '~/components/ui/filter-date-range';
 import { LedgerId } from '~/lib/accounting/core/ids';
 
 const harness = vi.hoisted(() => ({
+    backtests: [] as unknown[],
     inputs: [] as unknown[],
     picker: null as FilterDateRangeProperties | null,
     rulePicker: undefined as DateRange | undefined,
@@ -33,7 +33,7 @@ vi.mock('~/components/ui/date-picker', () => ({
     },
 }));
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const empty = {
         query: () => ({ data: [], error: null, isPending: false }),
     };
@@ -61,7 +61,10 @@ vi.mock('~/trpc/react', async () => {
                 ledgers: { list: empty },
                 rules: {
                     backtest: {
-                        query: () => ({ data: undefined, isFetching: false }),
+                        query: (input: unknown) => {
+                            harness.backtests.push(input);
+                            return { data: undefined, isFetching: false };
+                        },
                     },
                     create: mutation,
                     update: mutation,
@@ -98,6 +101,7 @@ describe('accounting date ranges', () => {
     afterEach(() => {
         act(() => root.unmount());
         document.body.replaceChildren();
+        vi.useRealTimers();
         vi.unstubAllGlobals();
         vi.unstubAllEnvs();
     });
@@ -121,6 +125,33 @@ describe('accounting date ranges', () => {
             expect(harness.inputs.at(-1)).toMatchObject({ from, to });
         },
     );
+
+    it('tries a new rule on the last 90 days, also after midnight', () => {
+        vi.stubEnv('TZ', 'Europe/Amsterdam');
+        vi.useFakeTimers({ now: new Date('2026-12-24T23:58:00+01:00') });
+        render(
+            <Dialog open>
+                <RuleFormDialog
+                    credentialId="c1"
+                    ledgerOptions={[]}
+                    mode="new"
+                    onClose={vi.fn()}
+                    sourceCredentialId="c2"
+                />
+            </Dialog>,
+        );
+        expect(harness.backtests.at(-1)).toMatchObject({
+            from: '2026-09-25',
+            to: '2026-12-24',
+        });
+        act(() => {
+            vi.advanceTimersByTime(5 * 60_000);
+        });
+        expect(harness.backtests.at(-1)).toMatchObject({
+            from: '2026-09-26',
+            to: '2026-12-25',
+        });
+    });
 
     it.each(['Europe/Amsterdam', 'America/New_York'])(
         'opens a saved rule in %s on the days it was saved with',

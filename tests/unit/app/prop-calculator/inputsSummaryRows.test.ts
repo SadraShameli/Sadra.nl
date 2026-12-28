@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { TOOL_PAGES_TEXT } from '~tests/stubs/toolPagesText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import {
@@ -29,10 +32,6 @@ import {
     DEFAULT_RUNG_SIZING,
     RungSizing,
 } from '~/lib/prop-calculator';
-
-import { ACCOUNTS_TEXT } from '../../../stubs/accountsText';
-import { TOOL_PAGES_TEXT } from '../../../stubs/toolPagesText';
-import { TOOLS_TEXT } from '../../../stubs/toolsText';
 
 function valueOf(state: CalculatorState, field: InputsSummaryField): string {
     const row = inputsSummaryRows(

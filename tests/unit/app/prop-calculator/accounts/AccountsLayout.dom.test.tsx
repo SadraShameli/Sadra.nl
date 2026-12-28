@@ -1,15 +1,15 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import { type ReactNode } from 'react';
+
+import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { propCalculatorAppDir } from '~tests/unit/app/prop-calculator/appPageFiles';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 import { Locale } from '~/lib/i18n/Locale';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { proxyRedirect } from '~/proxy';
-
-import { resolveServerTree } from '../../resolveServerTree';
-import { propCalculatorAppDir } from '../appPageFiles';
 
 const harness = vi.hoisted(() => ({
     redirect: vi.fn((href: string): never => {
@@ -19,11 +19,11 @@ const harness = vi.hoisted(() => ({
 }));
 
 vi.mock('next/cache', async (importOriginal) => {
-    const stubs = await import('../../nextRequestStubs');
+    const stubs = await import('~tests/unit/app/nextRequestStubs');
     return stubs.nextCacheWithoutCacheComponents(importOriginal);
 });
 vi.mock('next/server', async (importOriginal) => {
-    const stubs = await import('../../nextRequestStubs');
+    const stubs = await import('~tests/unit/app/nextRequestStubs');
     return stubs.nextServerWithoutConnection(importOriginal);
 });
 vi.mock('~/lib/auth/server', () => ({
@@ -118,7 +118,7 @@ describe('the accounts area guard (F-56)', () => {
         expect(unguarded).toEqual([]);
     });
 
-    it('renders the layout shell without reading the session', async () => {
+    it('renders the layout shell without waiting for the session', async () => {
         const tree = await resolveServerTree(
             PropAccountsLayout({
                 children: null,

@@ -16,6 +16,7 @@ import {
     FILTER_CHOICE_TEXT_CLASS,
     FILTER_CONTROL_CLASS,
 } from '~/components/ui/filter-control';
+import { spokenName } from '~/components/ui/spokenName';
 import { cn } from '~/lib/utilities';
 
 export interface FilterMultiSelectOption<T extends string> {
@@ -40,7 +41,7 @@ export function FilterMultiSelect<T extends string>({
     readonly bulkLabels?: { readonly all: string; readonly none: string };
     readonly className?: string;
     readonly countText?: (count: number) => string;
-    readonly disabled?: boolean;
+    readonly disabled?: boolean | undefined;
     readonly id?: string;
     readonly label: string;
     readonly onChange: (selected: T[]) => void;
@@ -70,8 +71,7 @@ export function FilterMultiSelect<T extends string>({
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
                 <Button
-                    aria-description={full}
-                    aria-label={label}
+                    aria-label={spokenName(label, full)}
                     className={cn(
                         FILTER_CONTROL_CLASS,
                         FILTER_CHOICE_HEIGHT_CLASS,
@@ -128,7 +128,7 @@ export function FilterMultiSelect<T extends string>({
                         }
                         onSelect={(event) => event.preventDefault()}
                     >
-                        {option.label}
+                        <bdi>{option.label}</bdi>
                     </DropdownMenuCheckboxItem>
                 ))}
             </DropdownMenuContent>

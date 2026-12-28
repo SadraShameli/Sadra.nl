@@ -1,12 +1,12 @@
 import {
-    placedFundedRisk as enginePlacedFundedRisk,
     type InstrumentSymbol,
     type PlacedFundedRisk,
+    placedFundedRisk as enginePlacedFundedRisk,
     type Plan,
 } from '~/lib/prop-calculator';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 
 export interface PlacedFundedRiskInputs {
     instrument: InstrumentSymbol | undefined;

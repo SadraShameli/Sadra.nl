@@ -1,4 +1,4 @@
-import { type AccountState } from '~/lib/prop-calculator/core/AccountState';
+import type { AccountState } from '~/lib/prop-calculator/core/AccountState';
 import { TRADING_DAYS_PER_MONTH } from '~/lib/prop-calculator/core/constants';
 import { DEFAULT_RUNG_SIZING } from '~/lib/prop-calculator/core/DayPolicy';
 import {
@@ -12,8 +12,8 @@ import {
     retryPath,
 } from '~/lib/prop-calculator/core/FeeSchedule';
 import {
-    dollars,
     type Dollars,
+    dollars,
     fraction,
 } from '~/lib/prop-calculator/core/lib/units';
 import { LifetimeCapScope, type Plan } from '~/lib/prop-calculator/core/Plan';
@@ -24,7 +24,7 @@ import {
 } from '~/lib/prop-calculator/core/Replacement';
 import { totalRoiOnCost } from '~/lib/prop-calculator/core/Roi';
 import { TradingPhase } from '~/lib/prop-calculator/core/TradingPhase';
-import { type ReplayCursor } from '~/lib/prop-calculator/replay';
+import type { ReplayCursor } from '~/lib/prop-calculator/replay';
 import { deriveSubSeed, mulberry32, type Rng } from '~/lib/prop-calculator/rng';
 import {
     binomialStandardError,
@@ -45,6 +45,7 @@ import {
     type LiveTransferSetup,
     resolveLiveTransferSetup,
 } from './LiveTransfer';
+import { FUNDED_PAYOUT_COUNT_TAIL_BUCKET } from './PayoutCountBuckets';
 import { assertReplaySupported } from './replayValidation';
 import { resolveCopyAccounts, SIM_DEFAULTS } from './SimDefaults';
 import { assertPayoutRequestPolicy, simStartIssue } from './simStartValidation';
@@ -75,8 +76,6 @@ import { assertPositiveSafeInteger } from './validation';
 
 const SAMPLE_CURVE_COUNT = 50;
 const MIN_FUNDED_TRIALS_FOR_SE = 2;
-
-export const FUNDED_PAYOUT_COUNT_TAIL_BUCKET = 10;
 
 interface Moments {
     count: number;

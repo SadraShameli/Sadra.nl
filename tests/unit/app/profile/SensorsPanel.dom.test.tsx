@@ -1,22 +1,21 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { DashboardPage } from '~/components/dashboard';
-
 import {
     cancelDialog,
     dialogField,
     discardDialog,
     submitDialog,
     typeInto,
-} from '../../components/formDialog';
+} from '~tests/unit/components/formDialog';
 import {
     chooseRowAction,
     clickRowAction,
     confirmRowAction,
     openRowActions,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
+
+import { DashboardPage } from '~/components/dashboard';
 
 const UNIT_ID = 3;
 
@@ -36,7 +35,7 @@ const harness = vi.hoisted(() => ({
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { query, recorder } = harness;
 
     return trpcDoubleReact({

@@ -1,7 +1,6 @@
-import type * as Recharts from 'recharts';
-
 import { act, cloneElement, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import type * as Recharts from 'recharts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('recharts', async (importOriginal) => {
@@ -107,12 +106,15 @@ describe('PayoutSizesCard', () => {
         ]);
     });
 
-    it('draws the payouts in round steps without a line about the width', () => {
+    it('draws the payouts in round steps without a line about the width', async () => {
         render(model());
         expect(container.textContent).not.toContain('Bucket width');
-        expect(
-            container.querySelectorAll('.recharts-bar-rectangle'),
-        ).toHaveLength(2);
+        await vi.waitFor(async () => {
+            await act(() => Promise.resolve());
+            expect(
+                container.querySelectorAll('.recharts-bar-rectangle'),
+            ).toHaveLength(2);
+        });
     });
 
     it('says no paid payout yet when there is none', () => {

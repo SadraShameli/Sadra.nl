@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { FILTER_ROW_CLASS } from '~/components/ui/filter-control';
 import { cn } from '~/lib/utilities';

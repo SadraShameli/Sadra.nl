@@ -1,9 +1,11 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { englishOf } from '~tests/stubs/engineText';
+import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
 
 import { ComputationCache } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/computationCache';
-import { type LabScenario } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
+import type { LabScenario } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/types';
 import { ComputationCacheContext } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useDebouncedSimulation';
 import { useLabSimulation } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useLabSimulation';
 import { ToolsResponseKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
@@ -15,8 +17,6 @@ import {
     simulatePortfolio,
 } from '~/lib/prop-calculator';
 
-import { englishOf } from '../../../stubs/engineText';
-import { namedCalculatorState } from '../../../stubs/namedCalculatorState';
 import { labResultMessage } from './labWorkerFixtures';
 import { FakeWorker } from './toolsWorkerFixtures';
 

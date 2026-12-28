@@ -1,7 +1,7 @@
 import { Sigma } from 'lucide-react';
 import { memo, useState } from 'react';
 
-import { type ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
+import type { ToolsText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolsText';
 import {
     type FigureColumn,
     figureColumns,
@@ -19,7 +19,7 @@ import { type ExpectedNetCardModel, ExpectedNetStatus } from './overviewModel';
 import { OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
-import { type OverviewText } from './OverviewText';
+import type { OverviewText } from './OverviewText';
 
 enum ExpectedNetCardColumn {
     ActiveFundedSlots = 'active-funded-slots',

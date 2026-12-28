@@ -1,11 +1,11 @@
-import {
-    type Answers,
-    type AssessmentResult,
-    type TimeWindow,
+import type {
+    Answers,
+    AssessmentResult,
+    TimeWindow,
 } from '~/lib/schemas/trading';
-import {
-    type ExecutionDeviation,
-    type TradeAssessmentRow,
+import type {
+    ExecutionDeviation,
+    TradeAssessmentRow,
 } from '~/lib/trading/types';
 
 export interface PartialAssessmentDetails {

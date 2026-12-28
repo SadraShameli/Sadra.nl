@@ -9,7 +9,7 @@ import {
 import { WarningNote } from '~/components/WarningNote';
 import { useText } from '~/lib/i18n/useText';
 
-import { type TiltVarianceCardModel } from './overviewModel';
+import type { TiltVarianceCardModel } from './overviewModel';
 import { OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
@@ -47,7 +47,9 @@ export const TiltVarianceCard = memo(function TiltVarianceCard({
                     {
                         accessorFn: (row) => row.firm,
                         cell: ({ row }) => (
-                            <FigureText text={row.original.firm} />
+                            <bdi>
+                                <FigureText text={row.original.firm} />
+                            </bdi>
                         ),
                         header: t('columns.firm'),
                         id: TiltVarianceCardColumn.Firm,

@@ -1,8 +1,20 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { COPY_GROUPS_TEXT } from '~tests/stubs/accountPagesText';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { infoContentOrNull } from '~tests/unit/app/prop-calculator/infoPopover';
+import {
+    evalReconstructed,
+    fundedReconstructed,
+    mffBuilderPlan,
+    mffProPlan,
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     type CopyGroupAccount,
@@ -30,18 +42,6 @@ import {
     DEFAULT_RULEBOOK,
     type ReconstructedFundedOrEvalAccount,
 } from '~/lib/prop-calculator/advisor';
-
-import { ACCOUNT_DETAIL_TEXT } from '../../../../stubs/accountDetailText';
-import { COPY_GROUPS_TEXT } from '../../../../stubs/accountPagesText';
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import {
-    evalReconstructed,
-    fundedReconstructed,
-    mffBuilderPlan,
-    mffProPlan,
-} from '../../../lib/prop-accounts/reconstructionFixtures';
-import { infoContentOrNull } from '../infoPopover';
 
 const GROUP = {
     id: '30000000-0000-4000-8000-000000000001',

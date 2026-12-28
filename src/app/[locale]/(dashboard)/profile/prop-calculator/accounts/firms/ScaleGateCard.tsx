@@ -1,7 +1,7 @@
 'use client';
 
 import { Circle, CircleCheck } from 'lucide-react';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { PendingBadge } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/PendingBadge';
 import {
@@ -13,7 +13,7 @@ import {
 import { ToolPanel } from '~/components/ToolPanel';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { Link } from '~/lib/i18n/navigation';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     minRateSamples,
@@ -82,7 +82,11 @@ export function ScaleGateCard({
                     })}
                 </p>
             ) : (
-                <StepList>
+                <StepList
+                    aria-busy={
+                        inputs === null || scaleGate === null || undefined
+                    }
+                >
                     {CONDITIONS.map((condition) => (
                         <StepRow
                             detail={

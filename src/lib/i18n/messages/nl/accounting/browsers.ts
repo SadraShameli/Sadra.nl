@@ -1,5 +1,5 @@
-import { type browserMessages } from '~/lib/i18n/messages/en/accounting/browsers';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { browserMessages } from '~/lib/i18n/messages/en/accounting/browsers';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchBrowserMessages: Translated<typeof browserMessages> = {
     ledgers: {

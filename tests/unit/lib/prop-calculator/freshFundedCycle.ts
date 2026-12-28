@@ -1,7 +1,7 @@
-import {
-    type AccountState,
-    type ComputeRisk,
-    type FundedCycleSnapshot,
+import type {
+    AccountState,
+    ComputeRisk,
+    FundedCycleSnapshot,
 } from '~/lib/prop-calculator';
 
 export function withFreshFundedCycle(risk: ComputeRisk): ComputeRisk {

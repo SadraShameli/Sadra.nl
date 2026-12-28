@@ -4,7 +4,7 @@ import {
     DailyLossLimitShape,
     describeDailyLossLimit,
 } from '~/lib/prop-calculator/core';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 export function dailyLossLimitText(
     text: EngineText,

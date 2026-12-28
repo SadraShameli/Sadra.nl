@@ -1,4 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import {
+    account,
+    EVAL_PLAN,
+    event,
+    ledger,
+    payout,
+    SAME_FIRM_SECOND_EVAL_PLAN,
+} from '~tests/unit/lib/prop-accounts/metrics/ledgerFixtures';
 
 import {
     firmPayoutCountOf,
@@ -7,15 +15,6 @@ import {
     ownRequestedPayoutCountOf,
 } from '~/lib/prop-accounts/advice';
 import { AccountEventKind, PayoutStatus } from '~/lib/prop-accounts/core';
-
-import {
-    account,
-    EVAL_PLAN,
-    event,
-    ledger,
-    payout,
-    SAME_FIRM_SECOND_EVAL_PLAN,
-} from '../metrics/ledgerFixtures';
 
 function requestedThenPaid(
     owner: ReturnType<typeof account>,

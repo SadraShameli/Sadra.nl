@@ -1,5 +1,5 @@
-import { type connectionMessages } from '~/lib/i18n/messages/en/accounting/connections';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { connectionMessages } from '~/lib/i18n/messages/en/accounting/connections';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchConnectionMessages: Translated<typeof connectionMessages> = {
     active: {
@@ -44,11 +44,12 @@ export const dutchConnectionMessages: Translated<typeof connectionMessages> = {
         label: 'Naam',
         labelPlaceholder: 'bijv. Hoofdrekening',
         load: 'Laden',
-        loadField: 'Laad de keuzes voor {field}',
+        loadField: 'Laden: keuzes voor {field}',
         loadFirst: 'Laad eerst de keuzes',
         pickOne: 'Kies er een',
         provider: 'Aanbieder',
         refresh: 'Vernieuwen',
+        refreshField: 'Vernieuwen: keuzes voor {field}',
         secretHint: 'Vul alleen iets in als je het wilt vervangen.',
         secretSaved: 'Opgeslagen',
         tokenFirst: 'Vul eerst de sleutel in',

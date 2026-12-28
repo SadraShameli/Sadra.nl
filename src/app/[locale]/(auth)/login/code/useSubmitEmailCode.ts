@@ -2,8 +2,8 @@
 
 import { useTranslations } from 'next-intl';
 
-import { type PendingEmail } from '~/app/[locale]/(auth)/_components/pendingEmail';
-import { authClient } from '~/lib/auth/client';
+import type { PendingEmail } from '~/app/[locale]/(auth)/_components/pendingEmail';
+import { askAuth } from '~/lib/auth/askAuth';
 import { EmailLink } from '~/lib/auth/EmailLink';
 import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
 
@@ -23,8 +23,8 @@ export function useSubmitEmailCode(): EmailCodeSubmitter {
     const authErrorText = useAuthErrorText();
     return async ({ email, link }, otp) => {
         const { error } = await (link === EmailLink.Verification
-            ? authClient.emailOtp.verifyEmail({ email, otp })
-            : authClient.signIn.emailOtp({ email, otp }));
+            ? askAuth((client) => client.emailOtp.verifyEmail({ email, otp }))
+            : askAuth((client) => client.signIn.emailOtp({ email, otp })));
         if (!error) return null;
         return REJECTED_CODES.has(error.code)
             ? t('rejected')

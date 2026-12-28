@@ -63,7 +63,8 @@ export function withoutQueryValues(error: unknown): unknown {
 function changeMessage(error: Error, message: string): void {
     const previous = error.message;
     error.message = message;
-    error.stack = error.stack?.replace(previous, () => message);
+    if (error.stack !== undefined)
+        error.stack = error.stack.replace(previous, () => message);
 }
 
 function functionFrom(value: unknown): Call {

@@ -1,20 +1,19 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { withMessages } from '~tests/stubs/withMessages';
+import {
+    labelledSelect,
+    selectedText,
+} from '~tests/unit/app/prop-calculator/labelledControl';
 
 import { CoverLetters } from '~/app/[locale]/(dashboard)/profile/resume/_components/CoverLetters';
 import { Locale } from '~/lib/i18n/Locale';
 
-import { withMessages } from '../../../stubs/withMessages';
-import {
-    labelledSelect,
-    selectedText,
-} from '../prop-calculator/labelledControl';
-
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const idle = () => ({ isPending: false, mutate: vi.fn() });
     return trpcDoubleReact({
         procedures: {

@@ -1,4 +1,6 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { labelText } from '~tests/stubs/fundedCandidateLabels';
 
 import {
     ApexVariant,
@@ -36,9 +38,6 @@ import {
     ladderRungsBelowOneContractText,
     type RefusedFundedCandidates,
 } from '~/lib/prop-calculator/optimize';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { labelText } from '../../../../stubs/fundedCandidateLabels';
 
 const stopRule = { kind: DayStopRuleKind.DayGreen } as const;
 

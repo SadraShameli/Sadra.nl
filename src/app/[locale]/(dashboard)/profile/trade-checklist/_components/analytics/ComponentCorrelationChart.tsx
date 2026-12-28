@@ -3,8 +3,6 @@
 import { ChartColumn } from 'lucide-react';
 import { useMemo } from 'react';
 
-import type { WeightCategory } from '~/lib/trading/types';
-
 import { ChartSkeleton } from '~/components/ChartSkeleton';
 import { useIsPagePending } from '~/components/PendingPage';
 import { ChartEmpty } from '~/components/ui/chart/chart-empty';
@@ -15,8 +13,10 @@ import {
     type LightAssessment,
 } from '~/lib/trading/analytics';
 import { weightCategories } from '~/lib/trading/defaults';
+import type { WeightCategory } from '~/lib/trading/types';
 
-import { OutcomeBarChart, OutcomeMeasure } from './OutcomeBarChart';
+import { OutcomeChart } from './OutcomeChart';
+import { OutcomeMeasure } from './OutcomeMeasure';
 
 const BUCKET_PERCENT = 20;
 
@@ -50,7 +50,7 @@ export function ComponentCorrelationChart({
             title={t('analytics.correlationEmptyTitle')}
         />
     ) : (
-        <OutcomeBarChart
+        <OutcomeChart
             bars={bars}
             className="app-trade-checklist__correlation-chart"
             measure={OutcomeMeasure.AverageR}

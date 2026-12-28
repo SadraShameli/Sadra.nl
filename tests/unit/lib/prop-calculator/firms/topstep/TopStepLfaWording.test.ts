@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { dayRunOptionsFor } from '~tests/unit/lib/prop-calculator/dayRunOptions';
 
 import {
     DayStopRuleKind,
@@ -19,6 +20,7 @@ import {
 import {
     buildTopStepLivePlan,
     computeTopStepLiveStartingBalance,
+    firmNotesOf,
     LiveApplicabilityKind,
     livePlanApplicability,
     TopStep,
@@ -31,8 +33,6 @@ import {
     newPhaseStats,
     TradeTotals,
 } from '~/lib/prop-calculator/simulator/PhaseStats';
-
-import { dayRunOptionsFor } from '../../dayRunOptions';
 
 const FIRM_IDLE_GRACE_DAYS = 30;
 const LFA_FLOOR = 1000;
@@ -172,14 +172,14 @@ describe('TopStep inactivity: "no trading activity for more than 30 days may be 
     });
 
     it('discloses on the TopStep notes that the firm says "may be closed", so the closure is the tool assumption, and what a day counts', () => {
-        const notes = new TopStep().notes.join('\n');
+        const notes = firmNotesOf(FirmId.TopStep).join('\n');
 
         expect(notes).toContain('may be closed');
         expect(notes).toContain('tool assumption');
     });
 
     it('states the inactivity closure once, as 31 sessions, with no stale 30-day wiring sentence', () => {
-        const notes = new TopStep().notes.join('\n');
+        const notes = firmNotesOf(FirmId.TopStep).join('\n');
 
         expect(notes).not.toContain('maxConsecutiveIdleDays: 30');
         expect(notes).not.toContain('(INACTIVITY_CLOSURE_DAYS)');
@@ -252,7 +252,7 @@ describe('TopStep Trading Combine carries no inactivity rule, N-94 (b) and WP62b
     });
 
     it('states on the TopStep notes that the Combine has no inactivity closure and the eval idle limit is null, with no open-gap sentence', () => {
-        const notes = new TopStep().notes.join('\n');
+        const notes = firmNotesOf(FirmId.TopStep).join('\n');
 
         expect(notes).toContain('evalMaxConsecutiveIdleDays: null');
         expect(notes).not.toContain('This gap stays open');
@@ -358,7 +358,7 @@ describe('TopStep LFA start never sits at or under the $1,000 liquidation floor,
 
 describe('TopStep LFA note cites the 2026-10-01 revision of article 10657969, N-94 (d)', () => {
     it('names the current dateModified and drops the stale one', () => {
-        const notes = new TopStep().notes.join('\n');
+        const notes = firmNotesOf(FirmId.TopStep).join('\n');
 
         expect(notes).toContain('dateModified 2026-10-01');
         expect(notes).not.toContain('dateModified 2026-09-17, re-fetched');
@@ -367,7 +367,7 @@ describe('TopStep LFA note cites the 2026-10-01 revision of article 10657969, N-
 
 describe("TopStep LFA note discloses the liquidation wording conflict and states the start bound as the tool's own", () => {
     it('names the may and will wordings of the same $1,000 trigger and calls the certain liquidation the tool assumption', () => {
-        const notes = new TopStep().notes.join('\n');
+        const notes = firmNotesOf(FirmId.TopStep).join('\n');
 
         expect(notes).toContain("'may be' in the callout");
         expect(notes).toContain("'will be liquidated immediately");
@@ -380,7 +380,7 @@ describe("TopStep LFA note discloses the liquidation wording conflict and states
     });
 
     it('describes the rejected start at or under the floor as a conservative bound, not an LFA the page says opens liquidated', () => {
-        const notes = new TopStep().notes.join('\n');
+        const notes = firmNotesOf(FirmId.TopStep).join('\n');
 
         expect(notes).toContain(
             "rejected by buildTopStepLivePlan as the tool's conservative bound",

@@ -3,12 +3,11 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
+import type { LoadedQuery } from '~/components/LoadedContent';
 import type { ExternalId, RunId } from '~/lib/accounting/core/ids';
 import type { Booking } from '~/lib/accounting/core/types';
 import type { ImportEvent } from '~/lib/accounting/runner-types';
 import type { RunStatus } from '~/lib/accounting/runs/types';
-
-import { type LoadedQuery } from '~/components/LoadedContent';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { apiRoutes } from '~/lib/site/routes';
 import { useTRPC } from '~/trpc/react';
@@ -32,8 +31,8 @@ export enum BookingPostingState {
 }
 
 export interface BookingPosting {
-    readonly externalId?: ExternalId;
-    readonly reason?: string;
+    readonly externalId?: ExternalId | undefined;
+    readonly reason?: string | undefined;
     readonly state: BookingPostingState;
 }
 

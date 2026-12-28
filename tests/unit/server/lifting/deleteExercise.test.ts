@@ -1,16 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
-
-import { errorText } from '~/lib/i18n/ErrorText';
-import { liftingExerciseRouter } from '~/server/api/routers/lifting/exercise';
-import { createCallerFactory } from '~/server/api/trpc';
-
 import {
     createFakeDatabase,
     readTable,
     TransactionStep,
     transactionSteps,
     writeTable,
-} from '../fakeDatabase';
+} from '~tests/unit/server/fakeDatabase';
+
+import { errorText } from '~/lib/i18n/ErrorText';
+import { liftingExerciseRouter } from '~/server/api/routers/lifting/exercise';
+import { createCallerFactory } from '~/server/api/trpc';
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {

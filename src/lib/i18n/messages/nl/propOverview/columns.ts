@@ -1,5 +1,5 @@
-import { type propOverviewColumnsMessages } from '~/lib/i18n/messages/en/propOverview/columns';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewColumnsMessages } from '~/lib/i18n/messages/en/propOverview/columns';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewColumnsMessages: Translated<
     typeof propOverviewColumnsMessages

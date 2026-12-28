@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ShieldCheck } from 'lucide-react';
 import { useId } from 'react';
@@ -12,7 +11,7 @@ import {
     useFollowToday,
     useTodayIsoDate,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import { FormDialog } from '~/components/FormDialog';
 import { LoadNotice } from '~/components/LoadedContent';
 import { MissingValue } from '~/components/MissingValue';
@@ -52,6 +51,7 @@ import {
     ruleViolationKindLabel,
     usdCentsText,
 } from '~/lib/prop-accounts';
+import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import {
@@ -500,7 +500,11 @@ export function ViolationsSection({
                             {
                                 accessorFn: (row) => row.note,
                                 cell: ({ row: { original: row } }) =>
-                                    row.note ?? <MissingValue />,
+                                    row.note === null ? (
+                                        <MissingValue />
+                                    ) : (
+                                        <bdi>{row.note}</bdi>
+                                    ),
                                 header: t('ledgerRecords.note'),
                                 id: ViolationsSectionColumn.Note,
                                 meta: { isLongText: true },

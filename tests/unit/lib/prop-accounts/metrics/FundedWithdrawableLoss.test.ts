@@ -1,6 +1,12 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
+import {
+    fundedReconstructed,
+    mffProPlan,
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
+import { posixPath } from '~tests/unit/posixPath';
 
 import {
     compareText,
@@ -22,9 +28,6 @@ import {
     TradeifyVariant,
 } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
-
-import { posixPath } from '../../../posixPath';
-import { fundedReconstructed, mffProPlan } from '../reconstructionFixtures';
 
 const SOURCE_ROOT = path.join(import.meta.dirname, '../../../../../src');
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { type MouseEvent, type ReactNode } from 'react';
+import type { MouseEvent, ReactNode } from 'react';
 
 import {
     AlertDialog,
@@ -44,14 +44,14 @@ export function ConfirmDialog({
     readonly children?: ReactNode;
     readonly confirmLabel: ReactNode;
     readonly description: ReactNode;
-    readonly isBlocked?: boolean;
+    readonly isBlocked?: boolean | undefined;
     readonly isPending?: boolean;
     readonly onCloseAutoFocus?: (event: Event) => void;
     readonly onConfirm: (event: MouseEvent<HTMLButtonElement>) => void;
     readonly onOpenChange?: (isOpen: boolean) => void;
     readonly open?: boolean;
     readonly title: ReactNode;
-    readonly tone?: ConfirmTone;
+    readonly tone?: ConfirmTone | undefined;
     readonly tooltip?: string;
 }) {
     const t = useTranslations('common.actions');

@@ -1,4 +1,16 @@
 import { describe, expect, it, vi } from 'vitest';
+import { ACCOUNT_DETAIL_TEXT } from '~tests/stubs/accountDetailText';
+import { documentedLiveStartEntry } from '~tests/unit/lib/prop-accounts/liveStartFixtures';
+import {
+    assertInsertedForUser,
+    assertUserScopedWhere,
+    type FakeRow,
+    insertedColumnValues,
+    type IssuedQuery,
+    readTable,
+    TransactionStep,
+    transactionSteps,
+} from '~tests/unit/server/fakeDatabase';
 
 import {
     liveExclusivityPreviewOf,
@@ -32,18 +44,6 @@ import {
     MAX_CONFIRMED_EXCLUSIVITY_ACCOUNTS,
 } from '~/lib/schemas/propAccounts';
 
-import { ACCOUNT_DETAIL_TEXT } from '../../../stubs/accountDetailText';
-import { documentedLiveStartEntry } from '../../lib/prop-accounts/liveStartFixtures';
-import {
-    assertInsertedForUser,
-    assertUserScopedWhere,
-    type FakeRow,
-    insertedColumnValues,
-    type IssuedQuery,
-    readTable,
-    TransactionStep,
-    transactionSteps,
-} from '../fakeDatabase';
 import {
     accountRow,
     callerFor,
@@ -120,19 +120,21 @@ const DORMANT_WHILE_LIVE = new ExclusivityStub(
     CONFIRMED_SOURCE,
 );
 
-function detailOf(query: IssuedQuery) {
-    const [raw] = insertedColumnValues(query, 'detail');
-    const stored: unknown = typeof raw === 'string' ? JSON.parse(raw) : raw;
-    return readAccountEventDetail(stored);
-}
-
 function eventInserts(queries: readonly IssuedQuery[]) {
-    return insertsInto(queries, TABLES.event).map((query) => ({
-        accountId: insertedColumnValues(query, 'account_id')[0],
-        detail: detailOf(query),
-        kind: insertedColumnValues(query, 'kind')[0],
-        query,
-    }));
+    return insertsInto(queries, TABLES.event).flatMap((query) => {
+        const details = insertedColumnValues(query, 'detail');
+        const kinds = insertedColumnValues(query, 'kind');
+        return insertedColumnValues(query, 'account_id').map(
+            (accountId, place) => ({
+                accountId,
+                detail: readAccountEventDetail(
+                    JSON.parse(String(details[place])),
+                ),
+                kind: kinds[place],
+                query,
+            }),
+        );
+    });
 }
 
 function hasOppositeLockOrder(
@@ -397,16 +399,15 @@ describe('propAccounts.event.record with confirmed exclusivity effects', () => {
             new Set([FIRST_SIBLING, IDS.account, SECOND_SIBLING]),
         );
         const updates = updatesOf(queries, TABLES.account);
-        expect(updates).toHaveLength(3);
+        expect(updates).toHaveLength(2);
         for (const update of updates) assertUserScopedWhere(update, USER_ID);
-        for (const id of [FIRST_SIBLING, SECOND_SIBLING]) {
-            const update = defined(
-                updates.find((candidate) => candidate.params.includes(id)),
-            );
-            expect(update.params).toEqual(
-                expect.arrayContaining([AccountStatus.Suspended]),
-            );
-        }
+        expect(updates[1]?.params).toEqual(
+            expect.arrayContaining([
+                AccountStatus.Suspended,
+                FIRST_SIBLING,
+                SECOND_SIBLING,
+            ]),
+        );
         const inserted = eventInserts(queries);
         expect(inserted).toHaveLength(3);
         for (const row of inserted) assertInsertedForUser(row.query, USER_ID);
@@ -477,7 +478,7 @@ describe('propAccounts.event.record with confirmed exclusivity effects', () => {
         await withPolicy(DORMANT_WHILE_LIVE, () =>
             recordMovedLive(caller, [FIRST_SIBLING, SECOND_SIBLING]),
         );
-        expect(insertsInto(queries, TABLES.event)).toHaveLength(3);
+        expect(eventInserts(queries)).toHaveLength(3);
     });
 
     it('rejects the whole transaction when one id is not in the verified Suspend set: a sibling at another firm', async () => {

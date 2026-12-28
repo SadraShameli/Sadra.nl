@@ -14,6 +14,7 @@ import {
     PopoverContent,
     PopoverTrigger,
 } from '~/components/ui/popover';
+import { useOnLeave } from '~/components/useOnLeave';
 import { readTypedDate } from '~/lib/i18n/typedDate';
 import { useText } from '~/lib/i18n/useText';
 import { parseLocalDate } from '~/lib/localDate';
@@ -38,24 +39,25 @@ export function IsoDatePicker({
     value,
     weekStartsOn,
 }: {
-    readonly 'aria-describedby'?: string;
+    readonly 'aria-describedby'?: string | undefined;
     readonly 'aria-invalid'?: boolean;
     readonly 'aria-label'?: string;
     readonly className?: string;
     readonly disabled?: boolean;
     readonly id?: string;
-    readonly max?: string;
-    readonly min?: string;
+    readonly max?: string | undefined;
+    readonly min?: string | undefined;
     readonly name?: string;
     readonly onBlur?: () => void;
     readonly onChange: (isoDate: string) => void;
-    readonly placeholder?: string;
+    readonly placeholder?: string | undefined;
     readonly ref?: React.Ref<HTMLInputElement>;
     readonly value: null | string | undefined;
     readonly weekStartsOn?: CalendarWeekStart;
 }) {
     const { format, t } = useText('common');
     const [isOpen, setIsOpen] = React.useState(false);
+    useOnLeave(() => setIsOpen(false));
     const [typed, setTyped] = React.useState<null | string>(null);
     const stored = value ?? '';
     const selected = parseLocalDate(stored);
@@ -112,9 +114,13 @@ export function IsoDatePicker({
                     </PopoverTrigger>
                 </div>
             </PopoverAnchor>
-            <PopoverContent align="start" className={CALENDAR_POPOVER_CLASS}>
+            <PopoverContent
+                align="start"
+                aria-label={ariaLabel ?? t('datePicker.pickDate')}
+                className={CALENDAR_POPOVER_CLASS}
+            >
                 <Calendar
-                    defaultMonth={selected}
+                    {...(selected && { defaultMonth: selected })}
                     disabled={[
                         ...(minDate === undefined ? [] : [{ before: minDate }]),
                         ...(maxDate === undefined ? [] : [{ after: maxDate }]),

@@ -4,10 +4,8 @@ import { useQuery } from '@tanstack/react-query';
 import { ListChecks } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useCallback, useMemo, useState } from 'react';
-import { type DateRange } from 'react-day-picker';
+import type { DateRange } from 'react-day-picker';
 import { z } from 'zod';
-
-import type { BookingDirection } from '~/lib/accounting/core/types';
 
 import { InfoNote } from '~/components/InfoNote';
 import { LoadNotice } from '~/components/LoadedContent';
@@ -25,6 +23,7 @@ import { FilterSelect } from '~/components/ui/filter-select';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { mutationTitle } from '~/lib/accounting/core/BookingDescription';
 import { moneyDirectionOf } from '~/lib/accounting/core/MutationKind';
+import type { BookingDirection } from '~/lib/accounting/core/types';
 import { CredentialRole } from '~/lib/accounting/credentials/index';
 import {
     MUTATION_TYPE_LABEL,
@@ -155,14 +154,15 @@ export function MutationsBrowser() {
     const columns = useMemo<DataTableColumn<Mutation>[]>(
         () => [
             ...(hasDescriptions
-                ? [
+                ? ([
                       {
                           accessorFn: titleOf,
+                          cell: ({ row }) => <bdi>{titleOf(row.original)}</bdi>,
                           header: t('description'),
                           id: 'description',
                           meta: { isRowHeader: true, isShortened: true },
                       },
-                  ]
+                  ] satisfies DataTableColumn<Mutation>[])
                 : []),
             ...columnWhenAnyRow<Mutation>(
                 allMutations,
@@ -237,7 +237,7 @@ export function MutationsBrowser() {
                             })}
                         />
                     ) : (
-                        <span>{label}</span>
+                        <bdi>{label}</bdi>
                     );
                 },
                 header: t('ledger'),

@@ -1,4 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT, englishPart } from '~tests/stubs/accountsText';
+import {
+    fundedReconstructed,
+    mffProPlan,
+    reconstructedEntry,
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     AlertKind,
@@ -22,8 +28,8 @@ import {
 import {
     ALL_FIRMS,
     DiscretionaryTrigger,
-    dollars,
     type Dollars,
+    dollars,
     FirmAccountPolicy,
     FirmId,
     type LiveTransitionTrigger,
@@ -36,12 +42,6 @@ import {
     type RulebookParameters,
 } from '~/lib/prop-calculator/advisor';
 
-import { ACCOUNTS_TEXT, englishPart } from '../../../../stubs/accountsText';
-import {
-    fundedReconstructed,
-    mffProPlan,
-    reconstructedEntry,
-} from '../reconstructionFixtures';
 import {
     accountFor,
     alertsOf,

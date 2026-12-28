@@ -1,5 +1,5 @@
 import { and, desc, eq, gte } from 'drizzle-orm';
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
 import {
@@ -12,9 +12,12 @@ import {
     PrepView,
 } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/PrepView';
 import { DashboardPage } from '~/components/dashboard';
+import { FreshVisit } from '~/components/FreshVisit';
 import { PageTransition } from '~/components/PageTransition';
+import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
+import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { dateKey } from '~/lib/trading/analytics';
 import { loadActiveTradingPlan } from '~/lib/trading/loadActiveTradingPlan';
@@ -49,7 +52,9 @@ export default async function PreMarketPrepPage() {
 }
 
 async function PreMarketPrepContent() {
-    const user = await requireSessionUser(routes.auth.login);
+    const user = await requireSessionUser(
+        loginRedirectFor(routes.tradeChecklist.prep),
+    );
     const userId = user.id;
 
     const today = dateKey(new Date());
@@ -80,12 +85,17 @@ async function PreMarketPrepContent() {
     const history = recent.map((row) => readStoredPreparation(row));
 
     return (
-        <PrepView
-            activePlanId={activePlan.id}
-            history={history}
-            today={today}
-            windows={readStoredPlan(activePlan).config.windows}
-        />
+        <>
+            <ContentOwnerMark userId={userId} />
+            <FreshVisit>
+                <PrepView
+                    activePlanId={activePlan.id}
+                    history={history}
+                    today={today}
+                    windows={readStoredPlan(activePlan).config.windows}
+                />
+            </FreshVisit>
+        </>
     );
 }
 

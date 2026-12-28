@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import {
+    exactPolicyPassProbability,
+    toyPlan,
+} from '~tests/unit/lib/prop-calculator/evalStateValueToy';
 
 import {
     type AccountState,
@@ -11,8 +15,6 @@ import {
     type Plan,
     StaticDrawdown,
 } from '~/lib/prop-calculator/core';
-
-import { exactPolicyPassProbability, toyPlan } from '../evalStateValueToy';
 
 const ACTION_STEP = 50;
 const CUSHION_STEP = 200;

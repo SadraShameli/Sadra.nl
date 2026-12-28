@@ -14,8 +14,8 @@ import {
     type ValueSection,
     ValueSectionKind,
 } from './adviceValueModel';
-import { type PayoutAdviceViewModel } from './adviceViewModel';
-import { type PayoutPathItem } from './payoutPathItems';
+import type { PayoutAdviceViewModel } from './adviceViewModel';
+import type { PayoutPathItem } from './payoutPathItems';
 
 const CENTS = 2;
 

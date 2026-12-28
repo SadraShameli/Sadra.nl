@@ -1,4 +1,4 @@
-import { type CanvasTexture } from 'three';
+import type { CanvasTexture } from 'three';
 
 export type StageCanvas = HTMLCanvasElement | OffscreenCanvas;
 export type StageContext =

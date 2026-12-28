@@ -1,36 +1,45 @@
 'use client';
 
 import '~/styles/styles.css';
-import { NextIntlClientProvider, useTranslations } from 'next-intl';
-import { useSyncExternalStore } from 'react';
+import { lazy, Suspense, useSyncExternalStore } from 'react';
 
-import { MeshBackground } from '~/components/MeshBackground';
-import { Candle } from '~/components/objects';
-import {
-    ErrorScreen,
-    type SectionErrorProperties,
-} from '~/components/SectionError';
-import { SiteThemeProvider } from '~/components/SiteThemeProvider';
-import { geist, geistMono, newsreader } from '~/fonts';
+import { AnimatedPageTitle } from '~/components/AnimatedPageTitle';
+import type { GlobalErrorScreenProperties } from '~/components/GlobalErrorScreen';
+import { PressesReady } from '~/components/PressesReady';
+import type { SectionErrorProperties } from '~/components/SectionError';
+import { Button } from '~/components/ui/button';
+import { useReportedError } from '~/components/useReportedError';
+import { useTryAgain } from '~/components/useTryAgain';
+import { geist, geistMono } from '~/fonts';
 import { documentLocale } from '~/lib/i18n/documentLocale';
-import { DEFAULT_LOCALE, type Locale } from '~/lib/i18n/Locale';
-import { shellMessagesIn } from '~/lib/i18n/messages/shell';
+import { DEFAULT_LOCALE, Locale } from '~/lib/i18n/Locale';
+import { lastErrorText } from '~/lib/i18n/messages/en/lastError';
+import { dutchLastErrorText } from '~/lib/i18n/messages/nl/lastError';
 import { cn } from '~/lib/utilities';
 
-export default function GlobalError(properties: SectionErrorProperties) {
+const LAST_ERROR_TEXTS = {
+    [Locale.Dutch]: dutchLastErrorText,
+    [Locale.English]: lastErrorText,
+} as const satisfies Readonly<Record<Locale, unknown>>;
+
+const GlobalErrorScreen = lazy(async () => {
+    try {
+        return await import('~/components/GlobalErrorScreen');
+    } catch {
+        return { default: PlainErrorScreen };
+    }
+});
+
+export default function GlobalError({ error, retry }: SectionErrorProperties) {
     const locale = useSyncExternalStore(
         subscribeNever,
         documentLocale,
         defaultLocale,
     );
+    const errorNumber = useReportedError(error);
     return (
         <html
-            className={cn(
-                'antialiased',
-                newsreader.variable,
-                geist.variable,
-                geistMono.variable,
-            )}
+            className={cn('antialiased', geist.variable, geistMono.variable)}
             lang={locale}
             suppressHydrationWarning
         >
@@ -40,12 +49,14 @@ export default function GlobalError(properties: SectionErrorProperties) {
                     'flex min-h-screen flex-col bg-background text-foreground',
                 )}
             >
-                <NextIntlClientProvider
-                    locale={locale}
-                    messages={shellMessagesIn(locale)}
-                >
-                    <GlobalErrorNotice {...properties} />
-                </NextIntlClientProvider>
+                <Suspense fallback={null}>
+                    <GlobalErrorScreen
+                        errorNumber={errorNumber}
+                        locale={locale}
+                        retry={retry}
+                    />
+                </Suspense>
+                <PressesReady />
             </body>
         </html>
     );
@@ -55,25 +66,27 @@ function defaultLocale(): Locale {
     return DEFAULT_LOCALE;
 }
 
-function GlobalErrorNotice({ error, retry }: SectionErrorProperties) {
-    const t = useTranslations('common.error');
+function PlainErrorScreen({
+    errorNumber,
+    locale,
+}: GlobalErrorScreenProperties) {
+    const text = LAST_ERROR_TEXTS[locale];
+    const { isWaiting, tryAgain } = useTryAgain(() => window.location.reload());
     return (
-        <>
-            <title>{t('globalTitle')}</title>
-            <SiteThemeProvider>
-                <MeshBackground />
-                <ErrorScreen
-                    error={error}
-                    heading={{
-                        before: t('globalHeading.before'),
-                        emphasis: t('globalHeading.emphasis'),
-                    }}
-                    lead={t('globalLead')}
-                    object={Candle}
-                    retry={retry}
-                />
-            </SiteThemeProvider>
-        </>
+        <main className="m-auto flex flex-col items-center gap-6 p-6">
+            <AnimatedPageTitle
+                className="type-display-page"
+                heading={text.heading}
+            />
+            {errorNumber === null ? null : (
+                <p className="text-sm text-ink-muted">
+                    {text.number.replace('{number}', errorNumber)}
+                </p>
+            )}
+            <Button onClick={tryAgain} type="button">
+                {isWaiting ? text.waitForConnection : text.tryAgain}
+            </Button>
+        </main>
     );
 }
 

@@ -1,4 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
+import {
+    assertUserScopedWhere,
+    insertedColumnValues,
+    readTable,
+    TransactionStep,
+    transactionSteps,
+} from '~tests/unit/server/fakeDatabase';
 
 import { isWithinRateLimit } from '~/lib/observability/rate-limit';
 import { ReportedPayoutBasis } from '~/lib/prop-accounts';
@@ -10,13 +17,6 @@ import {
     PropQuota,
 } from '~/lib/schemas/propAccountOutputs';
 
-import {
-    assertUserScopedWhere,
-    insertedColumnValues,
-    readTable,
-    TransactionStep,
-    transactionSteps,
-} from '../fakeDatabase';
 import {
     callerFor,
     defined,

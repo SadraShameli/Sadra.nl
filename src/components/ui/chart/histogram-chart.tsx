@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import { BarChart, ReferenceLine, XAxis } from 'recharts';
 
-import { type ChartSize } from '~/components/ChartSkeleton';
+import type { ChartSize } from '~/components/ChartSkeleton';
 import { type ChartConfig, ChartContainer } from '~/components/ui/chart';
 import { useLocaleFormat } from '~/lib/i18n/useText';
 
@@ -16,9 +16,9 @@ import {
 } from './chart-axes';
 import { ChartBar } from './chart-series';
 import { ChartTooltip } from './chart-tooltip';
-import { type RoundBin } from './round-bins';
+import type { RoundBin } from './round-bins';
 import { SeriesLook, SeriesShape } from './series-look';
-import { type TickText } from './tick-text';
+import type { TickText } from './tick-text';
 import { type ValueScale, valueScaleOf } from './value-scale';
 
 interface HistogramChartProperties {
@@ -26,7 +26,7 @@ interface HistogramChartProperties {
     readonly className?: string;
     readonly countLabel: string;
     readonly isDiscrete?: boolean;
-    readonly marks?: readonly HistogramMark[];
+    readonly marks?: readonly HistogramMark[] | undefined;
     readonly maxTicks?: number;
     readonly size?: ChartSize;
     readonly tickTextOf: (scale: ValueScale) => TickText;

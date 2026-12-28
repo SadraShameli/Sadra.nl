@@ -1,4 +1,5 @@
 import { availableParallelism } from 'node:os';
+
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import {
@@ -32,7 +33,7 @@ describe('the funded worker pool reports a heartbeat per worker, which its wait 
     });
 
     it.skipIf(availableParallelism() < 2)(
-        'has every worker of the pool beat at least once by the end of a solve',
+        'has every worker of the pool beat at least once by the end of a solve (needs 2 cores)',
         () => {
             const beats = session.heartbeatCounts();
 

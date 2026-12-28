@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { navigationLabel } from '~tests/unit/app/navigationLabel';
 
-import { type RouteSubnavItem } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
+import type { RouteSubnavItem } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import { subnavHref } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import { withPageStateBlobsOnly } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/pageQuery';
 import {
@@ -15,7 +16,6 @@ import {
     toolNavPage,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolNavItems';
 
-import { navigationLabel } from '../navigationLabel';
 import { hasToolPage } from './toolPageFiles';
 
 const QUERY = 'firm=apex&lab=LAB&pf=PF';
@@ -78,7 +78,6 @@ describe('toolNavItems', () => {
             expect(item.href).toBe(group.tools[0].route);
             expect(item.query).toBe(item.pages?.[0].query);
             expect(item.carriesQuery).toBe(item.pages?.[0].carriesQuery);
-            expect(item.prefetch).toBe(false);
         }
     });
 
@@ -99,13 +98,12 @@ describe('toolNavItems', () => {
         expect(hrefs.filter((href) => !hasToolPage(href))).toEqual([]);
     });
 
-    it('carries the calculator query to every tool page exactly as the flat nav did, without prefetch', () => {
+    it('carries the calculator query to every tool page exactly as the flat nav did', () => {
         for (const entry of LINKED_TOOL_CATALOG) {
             expect(toolNavPage(entry, QUERY)).toEqual({
                 carriesQuery: entry.usesCalculatorInputs,
                 href: entry.route,
                 labelKey: entry.labelKey,
-                prefetch: false,
                 query: withPageStateBlobsOnly(
                     QUERY,
                     pageStateBlobsOf(entry.id),

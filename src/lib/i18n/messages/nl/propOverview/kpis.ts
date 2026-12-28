@@ -1,5 +1,5 @@
-import { type propOverviewKpisMessages } from '~/lib/i18n/messages/en/propOverview/kpis';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewKpisMessages } from '~/lib/i18n/messages/en/propOverview/kpis';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewKpisMessages: Translated<
     typeof propOverviewKpisMessages

@@ -17,10 +17,7 @@ import {
     protectedProcedure,
     publicProcedure,
 } from '~/server/api/trpc';
-import {
-    type GetDeviceProperties,
-    type Result,
-} from '~/server/api/types/types';
+import type { GetDeviceProperties, Result } from '~/server/api/types/types';
 import {
     deviceProperties,
     deviceReadingsProperties,
@@ -33,6 +30,7 @@ import {
 import { device, location, reading, recording } from '~/server/db/schemas/iot';
 import { generateDeviceToken } from '~/server/helpers/device-token';
 
+import { registryAdminProcedure } from './iotAdminProcedures';
 import { findPublicRecordings } from './recording';
 import { getSensor } from './sensor';
 
@@ -66,7 +64,7 @@ function storedDate(value: string): Date | null {
 }
 
 export const deviceRouter = createTRPCRouter({
-    create: adminProcedure
+    create: registryAdminProcedure
         .input(deviceCreateSchema)
         .mutation(async ({ ctx, input }) => {
             const [loc] = await ctx.db
@@ -80,32 +78,33 @@ export const deviceRouter = createTRPCRouter({
                     message: errorText('sensorHub.locationNotFound'),
                 });
             }
-            const [inserted] = await ctx.db
-                .insert(device)
-                .values({
-                    device_id: input.device_id,
-                    location_id: input.location_id,
-                    loudness_threshold: input.loudness_threshold,
-                    name: input.name,
-                    register_interval: input.register_interval,
-                })
-                .returning({ id: device.id });
-
-            scheduleFanOut(
-                'device_created',
-                (text, to) =>
-                    new DeviceCreatedEmail(text, to, {
-                        deviceId: input.device_id,
-                        deviceName: input.name,
-                        locationName: loc.name,
-                    }),
-                'device.notify',
-            );
-
-            return { id: inserted?.id };
+            return await ctx.db.transaction(async (transaction) => {
+                const [inserted] = await transaction
+                    .insert(device)
+                    .values({
+                        device_id: input.device_id,
+                        location_id: input.location_id,
+                        loudness_threshold: input.loudness_threshold,
+                        name: input.name,
+                        register_interval: input.register_interval,
+                    })
+                    .returning({ id: device.id });
+                await scheduleFanOut(
+                    transaction,
+                    'device_created',
+                    (text, to) =>
+                        new DeviceCreatedEmail(text, to, {
+                            deviceId: input.device_id,
+                            deviceName: input.name,
+                            locationName: loc.name,
+                        }),
+                    'device.notify',
+                );
+                return { id: inserted?.id };
+            });
         }),
 
-    delete: adminProcedure
+    delete: registryAdminProcedure
         .input(idInputSchema)
         .mutation(async ({ ctx, input }) => {
             await ctx.db.delete(device).where(eq(device.id, input.id));
@@ -163,7 +162,7 @@ export const deviceRouter = createTRPCRouter({
             return { data: readingsRecord };
         }),
 
-    getDeviceRecordings: protectedProcedure
+    getDeviceRecordings: publicProcedure
         .input(deviceRecordingsProperties)
         .query(async ({ ctx, input }): Promise<Result<PublicRecording[]>> => {
             const device = await getDevice(
@@ -264,7 +263,7 @@ export const deviceRouter = createTRPCRouter({
             return { ok: true };
         }),
 
-    update: adminProcedure
+    update: registryAdminProcedure
         .input(deviceUpdateSchema)
         .mutation(async ({ ctx, input }) => {
             const { id, ...rest } = input;

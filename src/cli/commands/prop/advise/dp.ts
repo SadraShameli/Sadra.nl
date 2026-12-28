@@ -1,8 +1,8 @@
-import { type ArgsDef } from 'citty';
+import type { ArgsDef } from 'citty';
 import { z } from 'zod';
 
-import type { DpAdviceRepo, PropDatabase } from '~/lib/prop-accounts/server';
-
+import { startSpinner } from '~/cli/base/spinner';
+import { ui } from '~/cli/base/ui';
 import { ACCOUNTS_TEXT } from '~/cli/commands/prop/accountsText';
 import {
     ENGINE_TEXT,
@@ -23,7 +23,6 @@ import {
     findUserByEmail,
     readUserEmail,
 } from '~/cli/commands/prop/userByEmail';
-import { ui } from '~/cli/ui';
 import { localIsoDate } from '~/lib/localDate';
 import {
     AccountStateKind,
@@ -36,6 +35,7 @@ import {
     personalMaxRiskOf,
     type PersonalRules,
 } from '~/lib/prop-accounts';
+import type { DpAdviceRepo, PropDatabase } from '~/lib/prop-accounts/server';
 import {
     dollars,
     findFirm,
@@ -84,8 +84,8 @@ import {
     type DpAdviceAccount,
     dpAdviceFor,
     dpConfigKey,
-    dpEligibility,
     type DpEligibility,
+    dpEligibility,
     dpSampleStageOf,
     type DpSolutionView,
     type DpSolveConfig,
@@ -100,7 +100,7 @@ import {
     type DpValuesSolution,
     ineligibleDpAdvice,
 } from '~/lib/prop-calculator/advisor/dp';
-import { type DocumentedPolicySpec } from '~/lib/prop-calculator/advisor/policy';
+import type { DocumentedPolicySpec } from '~/lib/prop-calculator/advisor/policy';
 import {
     type AverageRewardConfig,
     RateSearchStatus,
@@ -153,27 +153,27 @@ enum DpValuesOutput {
 }
 
 export interface AdviseDpArguments {
-    account?: string;
-    'action-step-multiple'?: string;
+    account?: string | undefined;
+    'action-step-multiple'?: string | undefined;
     all?: boolean;
     candidates?: boolean;
     'copy-accounts': string;
-    'cushion-step-multiple'?: string;
+    'cushion-step-multiple'?: string | undefined;
     dp?: boolean;
     'eval-days': string;
     'funded-days': string;
     iterations: string;
-    'max-action-multiple'?: string;
-    'max-cushion-multiple'?: string;
-    'max-plans'?: string;
-    'max-tail-cushion-multiple'?: string;
-    'start-rate'?: string;
+    'max-action-multiple'?: string | undefined;
+    'max-cushion-multiple'?: string | undefined;
+    'max-plans'?: string | undefined;
+    'max-tail-cushion-multiple'?: string | undefined;
+    'start-rate'?: string | undefined;
     store?: boolean;
-    'tail-cushion-step-multiple'?: string;
-    'time-budget-min'?: string;
-    'user-email'?: string;
+    'tail-cushion-step-multiple'?: string | undefined;
+    'time-budget-min'?: string | undefined;
+    'user-email'?: string | undefined;
     values?: boolean;
-    workers?: string;
+    workers?: string | undefined;
 }
 
 export interface DpRequest {
@@ -198,8 +198,8 @@ export interface DpRunInput {
 export interface DpSettingsArguments extends AdviseDpArguments {
     commission: string;
     instrument: InstrumentSymbol;
-    'rebuy-lag-days'?: string;
-    'stop-points'?: string;
+    'rebuy-lag-days'?: string | undefined;
+    'stop-points'?: string | undefined;
 }
 
 export type DpTargetLoad =
@@ -1006,7 +1006,7 @@ async function runDpAdvice(input: DpRunInput): Promise<void> {
 }
 
 const consoleReporter: DpReporter = (() => {
-    let spinner: ReturnType<typeof ui.spinner> | undefined;
+    let spinner: ReturnType<typeof startSpinner> | undefined;
     return {
         emit(label, outcome) {
             ui.heading(label);
@@ -1027,8 +1027,7 @@ const consoleReporter: DpReporter = (() => {
             spinner = undefined;
         },
         solveStarted(label) {
-            spinner = ui.spinner(`solving average-reward DP for ${label}`);
-            spinner.start();
+            spinner = startSpinner(`solving average-reward DP for ${label}`);
         },
     };
 })();

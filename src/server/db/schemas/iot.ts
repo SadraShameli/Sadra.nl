@@ -95,12 +95,19 @@ export const reading = createTable(
         value: real('value').notNull(),
     },
     (table) => [
-        index('reading_sensor_id_idx').on(table.sensor_id),
+        index('reading_sensor_id_created_at_idx').on(
+            table.sensor_id,
+            table.created_at,
+        ),
         index('reading_location_id_created_at_idx').on(
             table.location_id,
             table.created_at,
         ),
-        index('reading_created_at_idx').on(table.created_at),
+        index('reading_location_id_sensor_id_created_at_idx').on(
+            table.location_id,
+            table.sensor_id,
+            table.created_at,
+        ),
         index('reading_device_id_created_at_idx').on(
             table.device_id,
             table.created_at,

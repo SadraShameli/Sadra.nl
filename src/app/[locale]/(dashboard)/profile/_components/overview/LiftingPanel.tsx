@@ -1,8 +1,6 @@
 import { CalendarDays, Dumbbell, Trophy } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import type { UnitWeight } from '~/lib/lifting/types';
-
 import { StartWorkoutButton } from '~/app/[locale]/(dashboard)/profile/lifting/_components/StartWorkoutButton';
 import { DashboardRow } from '~/components/dashboard';
 import { Thing, THING_ICON } from '~/components/thingIcons';
@@ -13,10 +11,11 @@ import {
     type OverviewWorkout,
     SHOWN_WORKOUTS,
 } from '~/lib/dashboard';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { DurationFormat, WeightUnit } from '~/lib/lifting/format';
 import { programName } from '~/lib/lifting/programs/BuiltInProgramText';
+import type { UnitWeight } from '~/lib/lifting/types';
 import { WorkoutDuration } from '~/lib/lifting/workout-duration';
 import { routes } from '~/lib/site/routes';
 
@@ -68,7 +67,9 @@ export function LiftingPanel({
                             end={t('lifting.next')}
                             href={routes.lifting.log}
                             icon={CalendarDays}
-                            title={programName(common, program.name)}
+                            title={
+                                <bdi>{programName(common, program.name)}</bdi>
+                            }
                         />
                     )}
                     {latest.map((workout) => (
@@ -78,7 +79,7 @@ export function LiftingPanel({
                             href={routes.lifting.workout(workout.id)}
                             icon={Dumbbell}
                             key={workout.id}
-                            title={workout.name}
+                            title={<bdi>{workout.name}</bdi>}
                         />
                     ))}
                     {record !== null && (

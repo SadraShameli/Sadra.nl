@@ -3,14 +3,6 @@
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useId } from 'react';
 
-import type { LedgerMovement } from '~/lib/accounting/core/LedgerMovement';
-import type {
-    analyzeLedgerMovements,
-    LedgerPeriod,
-    MutationHistory,
-    ReturnScope,
-} from '~/lib/accounting/visualization';
-
 import { ChartSize } from '~/components/ChartSkeleton';
 import { Button } from '~/components/ui/button';
 import { SeriesLook } from '~/components/ui/chart/series-look';
@@ -22,9 +14,16 @@ import { FilterMultiSelect } from '~/components/ui/filter-multi-select';
 import { Label } from '~/components/ui/label';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { ToolbarSelect } from '~/components/ui/toolbar-select';
+import type { LedgerMovement } from '~/lib/accounting/core/LedgerMovement';
 import { LedgerMovementCategory } from '~/lib/accounting/core/LedgerMovement';
 import { Eur } from '~/lib/accounting/core/money';
-import { type Translator } from '~/lib/i18n/Translator';
+import type {
+    analyzeLedgerMovements,
+    LedgerPeriod,
+    MutationHistory,
+    ReturnScope,
+} from '~/lib/accounting/visualization';
+import type { Translator } from '~/lib/i18n/Translator';
 import { cn } from '~/lib/utilities';
 
 import {

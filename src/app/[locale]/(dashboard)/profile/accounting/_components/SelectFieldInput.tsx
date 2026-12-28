@@ -5,8 +5,6 @@ import { Download, RefreshCw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
 
-import type { CredentialMetaField } from '~/lib/accounting/credentials/index';
-
 import { Button } from '~/components/ui/button';
 import { Field, FieldError, FieldLabel } from '~/components/ui/field';
 import {
@@ -17,6 +15,7 @@ import {
     SelectValue,
 } from '~/components/ui/select';
 import { Spinner } from '~/components/ui/spinner';
+import type { CredentialMetaField } from '~/lib/accounting/credentials/index';
 import { useTRPC } from '~/trpc/react';
 
 interface FieldOption {
@@ -26,9 +25,9 @@ interface FieldOption {
 }
 
 interface Properties {
-    credentialId?: string;
+    credentialId?: string | undefined;
     credentialKind: string;
-    error?: string;
+    error?: string | undefined;
     field: CredentialMetaField;
     meta: Record<string, unknown>;
     onChange: (value?: string) => void;
@@ -167,10 +166,13 @@ export function SelectFieldInput({
                         id={fieldId}
                     >
                         <SelectValue placeholder={placeholderLabel}>
-                            {
-                                choices.find((o) => o.value === selectedValue)
-                                    ?.label
-                            }
+                            <bdi>
+                                {
+                                    choices.find(
+                                        (o) => o.value === selectedValue,
+                                    )?.label
+                                }
+                            </bdi>
                         </SelectValue>
                     </SelectTrigger>
                     <SelectContent>
@@ -182,7 +184,7 @@ export function SelectFieldInput({
                     </SelectContent>
                 </Select>
                 <Button
-                    aria-label={t('loadField', {
+                    aria-label={t(hasOptions ? 'refreshField' : 'loadField', {
                         field: credentialText(field.labelKey),
                     })}
                     disabled={!canLoad}

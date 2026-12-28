@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 
-import { type EmphasisHeading } from '~/lib/site/content';
+import type { EmphasisHeading } from '~/lib/site/content';
 
 import { RevealWord } from './RevealWord';
 

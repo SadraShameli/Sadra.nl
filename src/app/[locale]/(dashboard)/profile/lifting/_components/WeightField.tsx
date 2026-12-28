@@ -1,10 +1,6 @@
 'use client';
 
-import {
-    type Control,
-    type FieldPathByValue,
-    type FieldValues,
-} from 'react-hook-form';
+import type { Control, FieldPathByValue, FieldValues } from 'react-hook-form';
 
 import { FormControlField } from '~/components/FormFields';
 import { TypedNumberInput } from '~/components/TypedNumberInput';

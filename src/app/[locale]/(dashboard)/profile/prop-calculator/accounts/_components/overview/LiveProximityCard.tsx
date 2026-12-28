@@ -4,7 +4,7 @@ import { FigureText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/a
 import { DataTableAlign, DataTableKind } from '~/components/ui/data-table';
 import { useText } from '~/lib/i18n/useText';
 
-import { type LiveProximityCardModel } from './overviewModel';
+import type { LiveProximityCardModel } from './overviewModel';
 import { InfoStack, OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
@@ -63,7 +63,9 @@ export const LiveProximityCard = memo(function LiveProximityCard({
                         {
                             accessorFn: (row) => row.firm,
                             cell: ({ row }) => (
-                                <FigureText text={row.original.firm} />
+                                <bdi>
+                                    <FigureText text={row.original.firm} />
+                                </bdi>
                             ),
                             header: t('columns.firm'),
                             id: FirmWideTriggerColumn.Firm,

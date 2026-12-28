@@ -1,7 +1,6 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
 import {
     chooseRowAction,
     clickRowAction,
@@ -9,7 +8,7 @@ import {
     openRowActions,
     rowActionItem,
     rowActionLabels,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
 
 const ENROLLMENT_ID = '00000000-0000-4000-8000-000000000051';
 const PROGRAM_ID = '00000000-0000-4000-8000-000000000052';
@@ -37,7 +36,7 @@ const harness = vi.hoisted(() => ({
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { mutation } = harness;
     const program = {
         category: 'strength',

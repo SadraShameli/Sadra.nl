@@ -24,6 +24,7 @@ import {
 import { Dialog } from '~/components/ui/dialog';
 import { EmptyState } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useOnLeave } from '~/components/useOnLeave';
 import { useErrorText, useText } from '~/lib/i18n/useText';
 import {
     annualisedRoiOnCost,
@@ -37,7 +38,7 @@ import {
     type TradingFirm,
     withPlanOptIns,
 } from '~/lib/prop-calculator';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import { shareOfTrialsText } from '~/lib/prop-calculator/simulator';
 
 import { ComputationId } from './ComputationId';
@@ -52,8 +53,8 @@ import { outputAt, runSimulation } from './runSimulation';
 import { measuredPassDays } from './simOutputColumns';
 import { partitionBySizing, type SizingRefusal } from './simulationFailure';
 import { SimulationFailureNotice } from './SimulationFailureNotice';
-import { type ToolsText } from './ToolsText';
-import { type PortfolioEntry } from './types';
+import type { ToolsText } from './ToolsText';
+import type { PortfolioEntry } from './types';
 import { useDebouncedComputation } from './useDebouncedSimulation';
 import { ValueOrMissing } from './ValueOrMissing';
 
@@ -171,6 +172,7 @@ export default function PortfolioPanel({
     }, [simmed]);
 
     const [editing, setEditing] = useState<null | PortfolioEntryEdit>(null);
+    useOnLeave(() => setEditing(null));
 
     function saveEntry({ entry, isNew }: PortfolioEntryEdit) {
         onPortfolioChange(

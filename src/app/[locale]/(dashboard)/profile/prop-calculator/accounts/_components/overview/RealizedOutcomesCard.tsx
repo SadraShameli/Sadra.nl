@@ -9,7 +9,7 @@ import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { useText } from '~/lib/i18n/useText';
 
 import { CalculationNotes } from './CalculationNotes';
-import { type OutcomesCardModel } from './overviewModel';
+import type { OutcomesCardModel } from './overviewModel';
 import { OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';

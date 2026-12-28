@@ -7,7 +7,6 @@ import {
 } from '~/lib/trading/types';
 
 import type { OverviewAssessment, ProfileOverview } from './overview';
-
 import {
     isWeeklyPeriod,
     isWithin,

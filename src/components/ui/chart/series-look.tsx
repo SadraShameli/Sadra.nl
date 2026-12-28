@@ -80,8 +80,8 @@ export function SeriesDot({
     look,
     r = 3,
 }: {
-    readonly cx?: number;
-    readonly cy?: number;
+    readonly cx?: number | undefined;
+    readonly cy?: number | undefined;
     readonly look: SeriesLook;
     readonly r?: number;
 }) {

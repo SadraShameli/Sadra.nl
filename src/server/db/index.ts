@@ -2,6 +2,8 @@ import { drizzle } from 'drizzle-orm/node-postgres';
 import pg from 'pg';
 
 import { environment } from '~/environment';
+import { captureError } from '~/lib/observability/logger';
+import { asNobody } from '~/lib/observability/serverReports';
 
 import { databaseConnectionString, databaseTls } from './DatabaseConnection';
 import { databaseSchema } from './databaseSchema';
@@ -62,12 +64,13 @@ function createPool(): pg.Pool {
         idleTimeoutMillis: 30_000,
         keepAlive: true,
         max: 20,
-        maxLifetimeSeconds: 60,
+        min: 10,
+        pipeline: true,
         ssl: databaseUrl ? databaseTls(databaseUrl) : false,
         statement_timeout: 15_000,
     });
     created.on('error', (error) => {
-        console.error('[db.pool] idle client error', error);
+        void asNobody(() => captureError(error, { tag: 'db.pool' }));
     });
     return created;
 }

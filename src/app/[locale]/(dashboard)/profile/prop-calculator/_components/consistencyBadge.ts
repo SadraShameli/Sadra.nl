@@ -1,9 +1,9 @@
-import { type Plan } from '~/lib/prop-calculator';
+import type { Plan } from '~/lib/prop-calculator';
 import { planConsistencyLabels } from '~/lib/prop-calculator/describe';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 import { stagedLabel } from './stagedLabel';
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 
 export function describeConsistencyBadge(
     { t }: ToolsText,

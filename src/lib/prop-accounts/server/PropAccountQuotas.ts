@@ -1,5 +1,5 @@
 import { eq, sql } from 'drizzle-orm';
-import { type PgColumn, type PgTable } from 'drizzle-orm/pg-core';
+import type { PgColumn, PgTable } from 'drizzle-orm/pg-core';
 import 'server-only';
 
 import { errorText } from '~/lib/i18n/ErrorText';
@@ -27,7 +27,7 @@ import {
     propSizingDecision,
 } from '~/server/db/schemas/prop';
 
-import { type PropDatabase } from './PropAccountRepo';
+import type { PropDatabase } from './PropAccountRepo';
 
 export const PROP_QUOTA_LIMITS: Readonly<Record<PropQuota, number>> = {
     [PropQuota.Accounts]: 200,

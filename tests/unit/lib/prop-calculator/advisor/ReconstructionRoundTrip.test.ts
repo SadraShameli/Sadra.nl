@@ -44,8 +44,8 @@ import {
     ALL_FIRMS,
     buildApexLivePlan,
     LiveApplicabilityKind,
-    livePlanApplicability,
     type LivePlanApplicability,
+    livePlanApplicability,
 } from '~/lib/prop-calculator/firms';
 import { mulberry32 } from '~/lib/prop-calculator/rng';
 import {

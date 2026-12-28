@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 
 import {
     type AccountAlert,
@@ -12,11 +13,9 @@ import {
     AlertSubjectKind,
     DEFAULT_ALERT_RULES,
 } from '~/lib/prop-accounts/alerts';
-import { accountsMessage } from '~/lib/prop-accounts/core';
-import { AccountStage } from '~/lib/prop-accounts/core';
-import { type PropAccountRow } from '~/server/db/schemas/prop';
+import { accountsMessage, AccountStage } from '~/lib/prop-accounts/core';
+import type { PropAccountRow } from '~/server/db/schemas/prop';
 
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
 import {
     accountFor,
     alertsOf,

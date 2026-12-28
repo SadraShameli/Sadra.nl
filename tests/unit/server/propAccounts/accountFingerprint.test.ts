@@ -1,4 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
+import {
+    assertUserScopedWhere,
+    insertedColumnValues,
+    type IssuedQuery,
+} from '~tests/unit/server/fakeDatabase';
 
 import { captureError } from '~/lib/observability/logger';
 import {
@@ -17,11 +22,6 @@ import {
 } from '~/lib/prop-calculator';
 import { planRulesFingerprint } from '~/lib/prop-calculator/describe';
 
-import {
-    assertUserScopedWhere,
-    insertedColumnValues,
-    type IssuedQuery,
-} from '../fakeDatabase';
 import {
     accountCreateInput,
     accountRow,

@@ -69,8 +69,8 @@ import {
     type WaitingLimit,
     WaitingLimitKind,
 } from '~/lib/prop-calculator/portfolioTimeline';
-import { type SimOutputs } from '~/lib/prop-calculator/simulator';
-import { type UncertainValue } from '~/lib/prop-calculator/stats';
+import type { SimOutputs } from '~/lib/prop-calculator/simulator';
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
 import { dayPolicySchema, dayStopRuleSchema } from '~/lib/schemas/url';
 
 export enum ToolsRequestKind {
@@ -123,7 +123,7 @@ export type BankrollAttemptOutcomes = Readonly<
 };
 
 export interface BankrollLeverRowSummary {
-    readonly deltaAttemptPaysProbability?: number;
+    readonly deltaAttemptPaysProbability?: number | undefined;
     readonly deltaEvPerAttempt: number;
     readonly deltaLossProbability: null | number;
     readonly deltaMonthlyNet: number;
@@ -145,13 +145,13 @@ export interface BankrollPlanReference {
 
 export interface BankrollPlanVariantInputs {
     readonly base: BankrollBaseInputs;
-    readonly copyAccounts?: number;
-    readonly discounts?: CouponDiscounts;
+    readonly copyAccounts?: number | undefined;
+    readonly discounts?: CouponDiscounts | undefined;
     readonly evalDayPolicy?: DayPolicy | undefined;
     readonly liveTransferHazard?: number | undefined;
     readonly plan: BankrollPlanReference;
     readonly policy: EnginePolicy;
-    readonly rungSizing?: RungSizing;
+    readonly rungSizing?: RungSizing | undefined;
 }
 
 export interface BatchToolsRequest {
@@ -208,16 +208,16 @@ export interface LabRunInputs {
     readonly commissionPerRoundTrip: number;
     readonly discountPercent: number;
     readonly fundedHorizonDays: number;
-    readonly idleDayProbability?: number;
+    readonly idleDayProbability?: number | undefined;
     readonly linkActivationDiscount: boolean;
-    readonly liveTransferHazard?: number;
+    readonly liveTransferHazard?: number | undefined;
     readonly maxEvalDays: number;
-    readonly minRetainedCushion?: number;
+    readonly minRetainedCushion?: number | undefined;
     readonly monthlySubscriptionDiscountPercent: number;
-    readonly payoutRequestSize?: number;
+    readonly payoutRequestSize?: number | undefined;
     readonly plan: BankrollPlanReference;
     readonly resetDiscountPercent: number;
-    readonly rungSizing?: RungSizing;
+    readonly rungSizing?: RungSizing | undefined;
     readonly seed: number;
 }
 
@@ -399,20 +399,20 @@ interface AttemptOutcomesToolsResult {
 }
 
 interface BankrollBaseInputs {
-    readonly commissionPerRoundTrip?: number;
-    readonly dayStop?: z.infer<typeof dayStopRuleSchema>;
+    readonly commissionPerRoundTrip?: number | undefined;
+    readonly dayStop?: z.infer<typeof dayStopRuleSchema> | undefined;
     readonly fundedHorizonDays: number;
-    readonly fundedRiskPerTrade?: number;
-    readonly fundedRrRatio?: number;
-    readonly fundedTradesPerDay?: number;
-    readonly idleDayProbability?: number;
-    readonly instrument?: InstrumentSymbol;
+    readonly fundedRiskPerTrade?: number | undefined;
+    readonly fundedRrRatio?: number | undefined;
+    readonly fundedTradesPerDay?: number | undefined;
+    readonly idleDayProbability?: number | undefined;
+    readonly instrument?: InstrumentSymbol | undefined;
     readonly maxEvalDays: number;
-    readonly minRetainedCushion?: number;
+    readonly minRetainedCushion?: number | undefined;
     readonly riskPerTrade: number;
     readonly rrRatio: number;
     readonly seed: number;
-    readonly stopPoints?: number;
+    readonly stopPoints?: number | undefined;
     readonly tradesPerDay: number;
     readonly trials: number;
     readonly winrate: number;

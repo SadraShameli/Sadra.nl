@@ -1,14 +1,20 @@
 import { act, type ComponentProps } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    clickColumnHeader,
+    columnTexts,
+} from '~tests/unit/app/prop-calculator/tableSorting';
+import {
+    dialogTitled,
+    findDialogTitled,
+} from '~tests/unit/components/formDialog';
+import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
 
 import { AcceptRiskButton } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/advice/AcceptRiskButton';
 import { AccountStage, usdCents } from '~/lib/prop-accounts';
 import { AdviceSource } from '~/lib/prop-calculator/advisor';
 
-import { dialogTitled, findDialogTitled } from '../../../components/formDialog';
-import { chooseRowAction } from '../../../components/rowActionsMenu';
-import { clickColumnHeader, columnTexts } from '../tableSorting';
 import { acceptRisk } from './advicePanels';
 
 vi.mock('sonner', () => ({
@@ -19,7 +25,7 @@ const mutate = vi.hoisted(() => vi.fn());
 const recordActual = vi.hoisted(() => vi.fn());
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             propAccounts: {

@@ -3,7 +3,7 @@ import { Color, Mesh, PlaneGeometry, ShadowMaterial } from 'three';
 import { ColorMode } from '~/lib/theme';
 
 import { MovingPart } from './MovingPart';
-import { type StagePalette } from './StagePalette';
+import type { StagePalette } from './StagePalette';
 
 const GROUND_SIZE = 16;
 

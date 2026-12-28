@@ -1,4 +1,6 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
+import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
+import { englishErrorText } from '~tests/stubs/engineText';
 
 import {
     emptySnapshotFormValues,
@@ -15,7 +17,7 @@ import {
     validateSnapshotDraft,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/snapshotFieldRules';
 import * as snapshotFieldRulesModule from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/snapshotFieldRules';
-import { type SnapshotPlausibilityContext } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/snapshotPlausibilityIssues';
+import type { SnapshotPlausibilityContext } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/snapshotPlausibilityIssues';
 import {
     AccountStage,
     compareText,
@@ -39,9 +41,6 @@ import {
     MAX_ACCOUNT_TAG_LENGTH,
     MAX_ACCOUNT_TAGS,
 } from '~/lib/schemas/propAccounts';
-
-import { ACCOUNTS_TEXT } from '../../../../stubs/accountsText';
-import { englishErrorText } from '../../../../stubs/engineText';
 
 const LEDGER_ONLY_SNAPSHOT_NOTICE =
     'You only keep track of the money here, so this balance is not checked against plan rules.';

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
 
 import {
     DayStopRuleKind,
@@ -16,8 +17,6 @@ import {
     TradeTotals,
 } from '~/lib/prop-calculator/simulator';
 import { simulateTrial } from '~/lib/prop-calculator/simulator/trial';
-
-import { scriptedRng } from '../scriptedRng';
 
 const firm = new TopStep();
 

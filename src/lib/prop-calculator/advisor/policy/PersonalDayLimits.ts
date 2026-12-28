@@ -12,9 +12,9 @@ import {
     placeableMinimumFor,
     type SizingPlacement,
 } from '~/lib/prop-calculator/advisor/PlaceableMinimum';
-import {
-    type DayProgress,
-    type FundedRuleContext,
+import type {
+    DayProgress,
+    FundedRuleContext,
 } from '~/lib/prop-calculator/advisor/RuleContext';
 import { SizingStage } from '~/lib/prop-calculator/advisor/SizingStage';
 import {

@@ -12,10 +12,7 @@ import {
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
 import { useText } from '~/lib/i18n/useText';
 
-import {
-    type DiversificationCardModel,
-    type FirmShareRow,
-} from './overviewModel';
+import type { DiversificationCardModel, FirmShareRow } from './overviewModel';
 import { OverviewEmptyPanel, OverviewPanel } from './OverviewPanel';
 import { OverviewSectionId } from './overviewSections';
 import { OverviewTable } from './OverviewTable';
@@ -88,7 +85,9 @@ function ShareTable({
                         {
                             accessorFn: (row) => row.firm,
                             cell: ({ row }) => (
-                                <FigureText text={row.original.firm} />
+                                <bdi>
+                                    <FigureText text={row.original.firm} />
+                                </bdi>
                             ),
                             header: t('columns.firm'),
                             id: DiversificationCardColumn.Firm,

@@ -4,7 +4,7 @@ import {
     readLastToolQuery,
     writeLastToolQuery,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/lastToolQuery';
-import { type KeyValueStorage } from '~/lib/browserStorage';
+import type { KeyValueStorage } from '~/lib/browserStorage';
 
 class MemoryStorage implements KeyValueStorage {
     readonly values = new Map<string, string>();

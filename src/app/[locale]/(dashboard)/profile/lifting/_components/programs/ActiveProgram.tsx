@@ -16,7 +16,7 @@ import { programName } from '~/lib/lifting/programs/BuiltInProgramText';
 import { dayTitle } from '~/lib/lifting/programs/programLifts';
 import { programProgress } from '~/lib/lifting/programs/programPosition';
 import { readSchedule } from '~/lib/lifting/programs/programWeeks';
-import { type UnitWeight } from '~/lib/lifting/types';
+import type { UnitWeight } from '~/lib/lifting/types';
 import { routes } from '~/lib/site/routes';
 
 import { enrollmentFacts } from './enrollmentFacts';
@@ -66,7 +66,7 @@ export function ActiveProgram({
                                     className="hover:underline"
                                     href={routes.lifting.program(program.slug)}
                                 >
-                                    {name}
+                                    <bdi>{name}</bdi>
                                 </Link>
                             )}
                         </PanelSubheading>

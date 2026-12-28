@@ -6,7 +6,7 @@ import {
     ScreenHourInputs,
     useScreenHourFilters,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ScreenHourFilters';
-import { type ComparisonRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useComparisonView';
+import type { ComparisonRequest } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useComparisonView';
 import { SizingObjective } from '~/lib/prop-calculator/advisor';
 
 type Compared<TableProperties> = Omit<TableProperties, 'request'> &

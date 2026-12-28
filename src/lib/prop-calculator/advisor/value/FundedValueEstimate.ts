@@ -8,7 +8,7 @@ import {
     pricedCumulativeTriggerAssumptionOf,
     toSimInputs,
 } from '~/lib/prop-calculator/advisor/policy';
-import { type Plan } from '~/lib/prop-calculator/core';
+import type { Plan } from '~/lib/prop-calculator/core';
 import {
     type FromStateSimInputs,
     simulateFromState,
@@ -18,14 +18,15 @@ import {
     type UncertainValue,
 } from '~/lib/prop-calculator/stats';
 
-import { startStateOf } from './ValueAtState';
+import { startStateOf } from './StartState';
 import { freshFundedAccount } from './ValueChain';
 
 export interface FundedValueEstimateResult {
-    readonly cumulativePayoutTrigger?: CumulativePayoutTriggerAssumption;
+    readonly cumulativePayoutTrigger?:
+        CumulativePayoutTriggerAssumption | undefined;
     readonly dollarSampleRange: FundedValueSampleRange | null;
     readonly fundedValue: UncertainValue;
-    readonly liveTransfer?: LiveTransferHazardAssumption;
+    readonly liveTransfer?: LiveTransferHazardAssumption | undefined;
     readonly meanPayoutsPerAccount: UncertainValue;
     readonly payoutCountDistribution: readonly number[];
     readonly probabilityZeroPayouts: UncertainValue;

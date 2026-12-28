@@ -9,8 +9,7 @@ import {
     X,
 } from 'lucide-react';
 import { type ComponentProps, useCallback, useMemo, useState } from 'react';
-import { labelDayButton, type Modifiers } from 'react-day-picker';
-import { nl } from 'react-day-picker/locale/nl';
+import type { labelDayButton, Modifiers } from 'react-day-picker';
 
 import { ToolPanel } from '~/components/ToolPanel';
 import { Button } from '~/components/ui/button';
@@ -18,15 +17,15 @@ import {
     Calendar,
     CalendarDayButton,
     type CalendarWeekStart,
+    dayLabelIn,
 } from '~/components/ui/calendar';
 import { SkeletonText } from '~/components/ui/skeleton';
-import { Locale } from '~/lib/i18n/Locale';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { GOAL_STATUS } from '~/lib/lifting/types';
 import { cn } from '~/lib/utilities';
 
-import { type GoalRow } from './goalText';
+import type { GoalRow } from './goalText';
 
 const PENDING_MONTH = new Date(2026, 11, 15);
 const PENDING_TODAY = new Date(0);
@@ -53,7 +52,9 @@ const GOAL_CALENDAR_MARKERS: readonly {
 
 const CALENDAR_CLASS = 'w-full p-0';
 
-const CALENDAR_CLASS_NAMES: ComponentProps<typeof Calendar>['classNames'] = {
+const CALENDAR_CLASS_NAMES: NonNullable<
+    ComponentProps<typeof Calendar>['classNames']
+> = {
     day: 'relative h-12 flex-1 p-0 text-center select-none *:data-[day]:h-full',
     today: 'rounded-md bg-accent text-accent-foreground',
 };
@@ -137,7 +138,7 @@ export function GoalCalendar({
                     labels={{ labelDayButton: labelDay }}
                     mode="single"
                     modifiers={markers}
-                    month={shownMonth}
+                    {...(shownMonth && { month: shownMonth })}
                     onMonthChange={setMonth}
                     selected={undefined}
                     weekStartsOn={weekStartsOn}
@@ -191,13 +192,6 @@ function calendarMarkers(
         ].push(date);
     }
     return markers;
-}
-
-function dayLabelIn(locale: Locale): typeof labelDayButton {
-    const dutchLabel = nl.labels?.labelDayButton;
-    return typeof dutchLabel === 'function' && locale === Locale.Dutch
-        ? dutchLabel
-        : labelDayButton;
 }
 
 function GoalCalendarDayButton({

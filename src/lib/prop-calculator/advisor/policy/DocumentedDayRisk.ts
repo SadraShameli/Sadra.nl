@@ -1,5 +1,5 @@
 import { createDocumentedRule } from '~/lib/prop-calculator/advisor/createDocumentedRule';
-import { type DocumentedDayPlan } from '~/lib/prop-calculator/advisor/DocumentedRule';
+import type { DocumentedDayPlan } from '~/lib/prop-calculator/advisor/DocumentedRule';
 import {
     type NextTrade,
     NextTradeKind,
@@ -8,7 +8,7 @@ import {
 import { fundedConsistencyStatusAt } from '~/lib/prop-calculator/advisor/FundedConsistencyCeiling';
 import { NO_PERSONAL_CAPS } from '~/lib/prop-calculator/advisor/PersonalCaps';
 import { placeableMinimumFor } from '~/lib/prop-calculator/advisor/PlaceableMinimum';
-import { type RulebookParameters } from '~/lib/prop-calculator/advisor/Rulebook';
+import type { RulebookParameters } from '~/lib/prop-calculator/advisor/Rulebook';
 import {
     type DayProgress,
     type EvalRuleContext,
@@ -34,7 +34,7 @@ import {
     TradingPhase,
 } from '~/lib/prop-calculator/core';
 
-import { type EnginePolicy } from './EnginePolicy';
+import type { EnginePolicy } from './EnginePolicy';
 
 export enum DocumentedPolicyDisclosure {
     CommissionCoveredTarget = 'commission-covered-target',

@@ -26,14 +26,14 @@ import {
 import {
     EVENT_LIST_INPUT,
     LEDGER_LIST_INPUT,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import {
     ErrorNoticeTitle,
     QueryErrorNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { Button } from '~/components/ui/button';
-import { type Messages } from '~/lib/i18n/messages';
+import type { Messages } from '~/lib/i18n/messages';
 import { useText } from '~/lib/i18n/useText';
 import {
     type AccountStage,
@@ -55,11 +55,11 @@ import {
     OptimumRowStatus,
     type OptimumRowView,
 } from './adviceViewModel';
-import { type DailyCardEntry } from './DailyPlanCardView';
-import { type DecisionLog, type DecisionSuggestion } from './DecisionLog';
+import type { DailyCardEntry } from './DailyPlanCardView';
+import type { DecisionLog, DecisionSuggestion } from './DecisionLog';
 import { DEFAULT_ENTRY_INSTRUMENT } from './InstrumentStopEntry';
-import { type LastFigures } from './lastFigures';
-import { type DpAdviceQuery } from './OptimaTable';
+import type { LastFigures } from './lastFigures';
+import type { DpAdviceQuery } from './OptimaTable';
 import {
     optimaFiguresSchema,
     type ValueFigures,

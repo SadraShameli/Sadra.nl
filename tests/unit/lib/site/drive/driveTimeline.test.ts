@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { featuredPortfolioProjects } from '~/lib/site/content';
+import { portfolioProjects } from '~/lib/site/content';
 import {
     DriveTimeline,
     INTRO_HEIGHT,
@@ -11,7 +11,7 @@ import {
 import { PARKING, VIEWS } from '~/lib/site/stage/DriveScene';
 
 const STEPS = 2000;
-const STOPS = featuredPortfolioProjects.map((_, stop) => stop);
+const STOPS = portfolioProjects.map((_, stop) => stop);
 const LAST_STOP = STOPS.length - 1;
 const TITLE_PROGRESS =
     108 / (INTRO_HEIGHT + LAST_STOP * STOP_HEIGHT + LAST_STOP_HEIGHT);

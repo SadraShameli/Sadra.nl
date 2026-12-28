@@ -56,8 +56,8 @@ export function isRowActionDisabled(label: string): boolean {
 export function openRowActions(rowLabel: string, index = 0): HTMLButtonElement {
     const trigger = rowActionsTrigger(rowLabel, index);
     lastOpened.element = trigger;
+    act(() => trigger.focus());
     act(() => {
-        trigger.focus();
         if (isSingleAction(trigger)) return;
         trigger.dispatchEvent(
             new KeyboardEvent('keydown', { bubbles: true, key: 'Enter' }),

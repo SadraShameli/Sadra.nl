@@ -45,7 +45,7 @@ import {
     edgePlausibilityNoteText,
     type PlausibilityThresholds,
 } from '~/lib/prop-calculator/economics';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import { simInputsSizingIssue } from '~/lib/prop-calculator/simulator';
 import { CALCULATOR_SCALAR_BOUNDS } from '~/lib/schemas/url';
 
@@ -55,7 +55,7 @@ import DayStopRulePicker from './DayStopRulePicker';
 import { purchaseCouponDiscounts } from './feePreview';
 import { InstrumentSelect } from './InstrumentSelect';
 import { inputHint } from './kpiDescriptions';
-import { type NumberRule } from './numberRule';
+import type { NumberRule } from './numberRule';
 import { describePlacedFundedRisk, placedFundedRisk } from './placedFundedRisk';
 import { describeRetry } from './retryDescription';
 import { riskDollarsToPercent, riskPercentToDollars } from './riskConversion';
@@ -621,6 +621,7 @@ export default function TradingInputs({
                 }}
                 onReset={onResetCoupon}
                 plan={plan}
+                titleAs={isInWindow ? 'h4' : 'h3'}
             />
             {children}
             <FoldedFields label={t('inputs.advanced')}>

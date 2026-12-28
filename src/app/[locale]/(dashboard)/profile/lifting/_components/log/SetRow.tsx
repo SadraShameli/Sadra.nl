@@ -1,6 +1,5 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { Check, ListPlus } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -11,6 +10,7 @@ import {
     type SetUnits,
 } from '~/app/[locale]/(dashboard)/profile/lifting/_components/setText';
 import { NumberStepper } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/NumberStepper';
+import { useHoldUnsaved } from '~/components/NavigationBlocker';
 import {
     deleteRowAction,
     RowActionKind,
@@ -20,9 +20,11 @@ import { TypedNumberInput } from '~/components/TypedNumberInput';
 import { Button } from '~/components/ui/button';
 import { Field, FieldError, FieldLabel } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
+import { useOnDiscard } from '~/components/useOnDiscard';
 import { useErrorText, useText } from '~/lib/i18n/useText';
 import { ClockDuration } from '~/lib/lifting/format';
 import { cn } from '~/lib/utilities';
+import { zodResolver } from '~/lib/zodResolver';
 
 import {
     type LoggedSet,
@@ -82,6 +84,8 @@ export function SetRow({
     });
     const [hasAllFields, setHasAllFields] = useState(false);
     const { defaultValues, errors, isDirty } = form.formState;
+    useHoldUnsaved(isDirty);
+    useOnDiscard(() => form.reset());
     const isUnsaved = isDirty && set.completedAt !== null;
     useEffect(() => {
         onUnsavedChange(set.id, isUnsaved);

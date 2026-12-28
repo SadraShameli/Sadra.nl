@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { PENDING_FIGURE } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/figureValues';
 import { CostCard } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/CostCard';
-import { type CostCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+import type { CostCardModel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
 import { FeeKind, SampleLevel } from '~/lib/prop-accounts';
 
 import { calculationNotesText } from './calculationNotes';

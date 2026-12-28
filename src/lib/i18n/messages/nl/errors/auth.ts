@@ -1,5 +1,5 @@
-import { type authErrorMessages } from '~/lib/i18n/messages/en/errors/auth';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { authErrorMessages } from '~/lib/i18n/messages/en/errors/auth';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchAuthErrorMessages: Translated<typeof authErrorMessages> = {
     codeIncomplete: 'Vul alle {digits, number} cijfers in',
@@ -17,6 +17,8 @@ export const dutchAuthErrorMessages: Translated<typeof authErrorMessages> = {
             'Het e-mailadres of het wachtwoord klopt niet.',
         INVALID_PASSWORD: 'Dit wachtwoord klopt niet.',
         INVALID_TOKEN: 'Deze link werkt niet meer. Vraag een nieuwe aan.',
+        MAIL_UNAVAILABLE:
+            'Deze site kan deze e-mail nu niet versturen. Probeer het later opnieuw. Inloggen kan ook met je wachtwoord, Google of GitHub.',
         PASSWORD_TOO_LONG:
             'Dit wachtwoord is te lang. Gebruik een korter wachtwoord.',
         PASSWORD_TOO_SHORT:
@@ -31,6 +33,8 @@ export const dutchAuthErrorMessages: Translated<typeof authErrorMessages> = {
         TOKEN_EXPIRED: 'Deze link is verlopen. Vraag een nieuwe aan.',
         TOO_MANY_CODES:
             'Te veel codes geprobeerd. Gebruik de link in de e-mail.',
+        TOO_MANY_MAILS:
+            'Er zijn te veel e-mails aangevraagd. Probeer het later opnieuw; binnen een dag kan het weer. Inloggen kan ook met je wachtwoord, Google of GitHub.',
         USER_ALREADY_EXISTS: 'Er is al een account met dit e-mailadres.',
         USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL:
             'Er is al een account met dit e-mailadres. Gebruik een ander adres.',

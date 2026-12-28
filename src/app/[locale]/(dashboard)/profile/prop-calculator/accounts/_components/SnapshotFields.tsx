@@ -27,7 +27,7 @@ import {
 import { snapshotFieldLabel } from '~/lib/prop-accounts/snapshots';
 import { cn } from '~/lib/utilities';
 
-import { type AccountDetailText } from './AccountDetailText';
+import type { AccountDetailText } from './AccountDetailText';
 import { QueryErrorNotice } from './QueryErrorNotice';
 import { RequirementLabel } from './RequirementLabel';
 import {
@@ -58,7 +58,7 @@ interface SnapshotFieldsEntry {
     readonly labelOf?: (field: SnapshotField) => string;
     readonly noteOf?: (field: SnapshotField) => null | string;
     readonly onChange: (field: SnapshotField, value: string) => void;
-    readonly unfoldedFields?: ReadonlySet<SnapshotField>;
+    readonly unfoldedFields?: ReadonlySet<SnapshotField> | undefined;
     readonly values: SnapshotFormValues;
 }
 

@@ -1,14 +1,13 @@
 import { act, type Context, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
 
 import PropCalculatorToolsLayout from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/layout';
 import { readRecentTools } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/hub/recentTools';
 import { ToolId } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
 import { Locale } from '~/lib/i18n/Locale';
 import { routes } from '~/lib/site/routes';
-
-import { resolveServerTree } from '../resolveServerTree';
 
 const harness = vi.hoisted(() => ({
     pathname: '/',
@@ -44,7 +43,7 @@ vi.mock('next/navigation', async () => {
     };
 });
 
-vi.mock('~/lib/auth/client', () => ({
+vi.mock('~/lib/auth/useSession', () => ({
     useSession: () => ({ data: null, error: null, isPending: false }),
 }));
 
@@ -52,6 +51,15 @@ vi.mock(
     '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/LinkParameterNotice',
     () => ({
         LinkParameterNotice: () => null,
+    }),
+);
+
+vi.mock('~/trpc/server', () => ({ prefetch: vi.fn(), trpc: {} }));
+
+vi.mock(
+    '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SignedInData',
+    () => ({
+        SignedInData: () => null,
     }),
 );
 

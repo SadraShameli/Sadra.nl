@@ -1,23 +1,24 @@
 import type { ReactElement } from 'react';
-
 import { Heading, Link, Text } from 'react-email';
 
+import {
+    emailCodeLifetimeText,
+    EmailLink,
+    emailLinkLifetimeText,
+} from '~/lib/auth/EmailLink';
 import type { SignUpProof } from '~/lib/auth/emailLinkOptions';
-
-import { EmailLink, emailLinkLifetimeText } from '~/lib/auth/EmailLink';
 import { EmailKind } from '~/lib/email/EmailKind';
 import { EmailMessage } from '~/lib/email/message';
 import { BaseEmail } from '~/lib/email/templates/base';
-import { EmailButton } from '~/lib/email/templates/EmailButton';
-import { EmailCode } from '~/lib/email/templates/EmailCode';
 import { explicitLocalePath } from '~/lib/i18n/localePath';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { routes } from '~/lib/site/routes';
 import { SITE_NAME } from '~/lib/site/siteName';
 import { getPublicSiteOrigin } from '~/lib/site/url';
+import { MailButton } from '~/server/email/mail-button';
+import { MailCode } from '~/server/email/mail-code';
 
 export class EmailVerificationEmail extends EmailMessage {
-    readonly kind = EmailKind.EmailVerification;
     readonly subject: string;
     readonly to: string;
 
@@ -26,13 +27,14 @@ export class EmailVerificationEmail extends EmailMessage {
         to: string,
         private readonly url: string,
         private readonly signUp: null | SignUpProof,
+        readonly kind: EmailKind = EmailKind.EmailVerification,
     ) {
         super();
         this.subject = text.t('verification.subject');
         this.to = to;
     }
 
-    protected content(): ReactElement {
+    content(): ReactElement {
         return (
             <EmailVerificationTemplate
                 email={this.to}
@@ -60,6 +62,7 @@ function EmailVerificationTemplate({
         <BaseEmail
             preview={t('verification.preview', { site: SITE_NAME })}
             text={text}
+            title={t('verification.subject')}
         >
             <Heading className="m-0 mb-4 font-serif text-3xl font-normal text-ink">
                 {t('verification.subject')}
@@ -86,17 +89,19 @@ function EmailVerificationTemplate({
                     },
                 )}
             </Text>
-            <EmailButton href={url}>{t('verification.button')}</EmailButton>
+            <MailButton href={url}>{t('verification.button')}</MailButton>
             {signUp === null ? (
                 <Text className="mt-5 mb-0 text-xs text-ink-muted">
                     {t('layout.ignore')}
                 </Text>
             ) : (
                 <>
-                    <EmailCode
+                    <MailCode
                         code={signUp.code}
+                        note={t('layout.codeExpiry', {
+                            lifetime: emailCodeLifetimeText(format),
+                        })}
                         prompt={t('verification.codePrompt')}
-                        text={text}
                     />
                     <NotMeNotice text={text} />
                 </>

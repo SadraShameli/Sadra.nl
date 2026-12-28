@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 
+import { IntentLink } from '~/components/IntentLink';
 import { MissingValue } from '~/components/MissingValue';
 import {
     DataTableCardPriority,
@@ -10,11 +11,10 @@ import {
     DataTableColumnKind,
 } from '~/components/ui/data-table';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
-import { type RunSortKey } from '~/lib/accounting/runs/types';
-import { Link } from '~/lib/i18n/navigation';
+import type { RunSortKey } from '~/lib/accounting/runs/types';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
-import { type RouterOutputs } from '~/trpc/react';
+import type { RouterOutputs } from '~/trpc/react';
 
 import { RunStatusBadge, shownStatusOf } from './RunStatusBadge';
 
@@ -40,13 +40,12 @@ export function useRunColumns(): Readonly<
             createdAt: {
                 accessorKey: 'createdAt',
                 cell: ({ row }) => (
-                    <Link
+                    <IntentLink
                         className="text-foreground hover:underline"
                         href={routes.accounting.run(row.original.id)}
-                        prefetch
                     >
                         {formatDateTime(row.original.createdAt)}
-                    </Link>
+                    </IntentLink>
                 ),
                 header: t('created'),
                 meta: { isRowHeader: true, kind: DataTableColumnKind.Date },

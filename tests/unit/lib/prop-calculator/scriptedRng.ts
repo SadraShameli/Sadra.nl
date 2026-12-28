@@ -1,4 +1,4 @@
-import { type Rng } from '~/lib/prop-calculator/rng';
+import type { Rng } from '~/lib/prop-calculator/rng';
 
 export function scriptedRng(draws: readonly number[], fallback?: number): Rng {
     let index = 0;

@@ -1,10 +1,3 @@
-import type {
-    PropAccountEventRow,
-    PropAccountRow,
-    PropAccountSnapshotRow,
-    PropPayoutRow,
-} from '~/server/db/schemas/prop';
-
 import {
     AccountEventKind,
     accountStageOn,
@@ -29,7 +22,7 @@ import {
     weekdaysInRange,
 } from '~/lib/prop-accounts/core';
 import { SnapshotField } from '~/lib/prop-accounts/snapshots';
-import { type Dollars, type Plan } from '~/lib/prop-calculator';
+import type { Dollars, Plan } from '~/lib/prop-calculator';
 import {
     type AccountPendingPayoutCounts,
     type AccountSnapshotInput,
@@ -42,6 +35,12 @@ import {
     SizingStage,
 } from '~/lib/prop-calculator/advisor';
 import { payoutDebitDayOf } from '~/lib/prop-calculator/firms';
+import type {
+    PropAccountEventRow,
+    PropAccountRow,
+    PropAccountSnapshotRow,
+    PropPayoutRow,
+} from '~/server/db/schemas/prop';
 
 import { optionalDollars } from './AdvisorInputsAdapter';
 import {
@@ -76,7 +75,7 @@ export type SnapshotAccountRow = Pick<
     | 'stage'
     | 'tracking'
 > & {
-    readonly personalRules?: null | PropAccountRow['personalRules'];
+    readonly personalRules?: null | PropAccountRow['personalRules'] | undefined;
 };
 
 export interface SnapshotAdapterResult {

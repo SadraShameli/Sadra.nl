@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { formatCurrency, formatPercent } from '~/lib/format';
 import { fraction, TRADING_DAYS_PER_MONTH } from '~/lib/prop-calculator/core';
@@ -14,8 +15,6 @@ import {
     PlausibilityLevel,
     type PlausibilityThresholds,
 } from '~/lib/prop-calculator/economics';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
 
 const plannerThresholds: PlausibilityThresholds = {
     strongMaxExpectancyR: 0.35,

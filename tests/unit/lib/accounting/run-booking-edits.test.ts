@@ -1,16 +1,16 @@
 import { describe, expect, it, vi } from 'vitest';
+import type { IssuedQuery } from '~tests/unit/server/fakeDatabase';
 
 import { RunId, UserId } from '~/lib/accounting/core/ids';
 import { accountingRunRepo } from '~/lib/accounting/runs/repo';
-
-import type { IssuedQuery } from '../../server/fakeDatabase';
 
 const fake = vi.hoisted(() => ({ queries: [] as IssuedQuery[] }));
 
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', async () => {
     const { databaseSchema } = await import('~/server/db/databaseSchema');
-    const { createFakeDatabase } = await import('../../server/fakeDatabase');
+    const { createFakeDatabase } =
+        await import('~tests/unit/server/fakeDatabase');
     const ledger = { id: '1', label: 'Ledger' };
     const booking = (txnId: string) => ({
         amountEur: 10,

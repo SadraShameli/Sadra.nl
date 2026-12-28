@@ -6,6 +6,7 @@ import { useCoverAtmosphere } from '~/components/atmosphere/atmosphereCover';
 import { SidebarProvider } from '~/components/ui/sidebar';
 import { useDoesMediaMatch } from '~/components/useDoesMediaMatch';
 import { useIsClient } from '~/components/useIsClient';
+import { PageMark, usePageMark } from '~/components/usePageMark';
 import { localStorageOrNull } from '~/lib/browserStorage';
 import { cn } from '~/lib/utilities';
 
@@ -23,6 +24,7 @@ enum SidebarPreference {
 
 export function DashboardFrame({ children }: { readonly children: ReactNode }) {
     useCoverAtmosphere();
+    usePageMark(PageMark.Dashboard);
     const stored = useSyncExternalStore(
         subscribeToNothing,
         storedPreference,

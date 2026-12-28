@@ -31,7 +31,7 @@ describe('verify request page', () => {
         {
             left: /^(?:05:00|04:59)$/u,
             link: EmailLink.SignIn,
-            text: 'Open the link in your email to continue.',
+            text: 'Open the link in the email to continue.',
         },
     ] as const)(
         'names $text and counts down its lifetime',

@@ -1,8 +1,9 @@
-import { eq, sql } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 
-import type { BookingDirection } from '~/lib/accounting/core/types';
-
+import type { Seed } from '~/cli/base/seed-group';
+import { ui } from '~/cli/base/ui';
 import { LedgerId } from '~/lib/accounting/core/ids';
+import type { BookingDirection } from '~/lib/accounting/core/types';
 import { CredentialKind } from '~/lib/accounting/credentials/registry';
 import { VatCode } from '~/lib/accounting/providers/eboekhouden/enums';
 import {
@@ -11,9 +12,8 @@ import {
     accountingRule,
     db,
 } from '~/server/db';
-import { DatabaseSeeder } from '~/server/db/types';
 
-import { seedBankAccountsFor } from './bankAccounts';
+import { type SeedBankAccount, seedBankAccountsFor } from './bankAccounts';
 
 interface LedgerReference {
     id: LedgerId;
@@ -36,6 +36,12 @@ const PAYOUTS: LedgerReference = {
     id: LedgerId('48217305'),
     label: '0004 Payouts',
 };
+interface SeedCredential {
+    id: string;
+    label: string;
+    userId: string;
+}
+
 interface SeedRule {
     direction: BookingDirection;
     display: string;
@@ -257,9 +263,9 @@ const RULES: SeedRule[] = [
     },
 ];
 
-export default class SeedAccountingRules extends DatabaseSeeder {
-    readonly name = 'accounting:rules';
-    override readonly priority = 200;
+export const accountingRulesSeed: Seed = {
+    isForLive: true,
+    name: 'accounting:rules',
 
     async run(): Promise<void> {
         const creds = await db
@@ -270,65 +276,138 @@ export default class SeedAccountingRules extends DatabaseSeeder {
             })
             .from(accountingCredential)
             .where(eq(accountingCredential.kind, CredentialKind.EBoekhouden));
-        if (creds.length === 0) return;
-
         for (const cred of creds) {
-            const { accounts, isOverride } = seedBankAccountsFor(cred.label);
-            const bankRows = accounts.map((b) => ({
-                credentialId: cred.id,
-                currency: b.currency,
-                ledgerId: b.ledger.id,
-                ledgerLabel: b.ledger.label,
-                userId: cred.userId,
-            }));
-            const bankInsert = db
-                .insert(accountingBankAccount)
-                .values(bankRows);
-            await (isOverride
-                ? bankInsert.onConflictDoUpdate({
-                      set: {
-                          ledgerId: sql`excluded.ledger_id`,
-                          ledgerLabel: sql`excluded.ledger_label`,
-                          updatedAt: new Date(),
-                      },
-                      target: [
-                          accountingBankAccount.userId,
-                          accountingBankAccount.credentialId,
-                          accountingBankAccount.currency,
-                      ],
-                  })
-                : bankInsert.onConflictDoNothing());
-
-            for (const r of RULES) {
-                const ruleUpsert = db
-                    .insert(accountingRule)
-                    .values({
-                        credentialId: cred.id,
-                        direction: r.direction,
-                        display: r.display,
-                        ledgerId: r.ledger.id,
-                        ledgerLabel: r.ledger.label,
-                        match: r.match,
-                        userId: cred.userId,
-                        vatCode: r.vatCode,
-                    })
-                    .onConflictDoUpdate({
-                        set: {
-                            display: r.display,
-                            ledgerId: r.ledger.id,
-                            ledgerLabel: r.ledger.label,
-                            updatedAt: new Date(),
-                            vatCode: r.vatCode,
-                        },
-                        target: [
-                            accountingRule.userId,
-                            accountingRule.credentialId,
-                            accountingRule.direction,
-                            accountingRule.match,
-                        ],
-                    });
-                await ruleUpsert;
-            }
+            const notAdded = await seedCredential(cred);
+            if (notAdded.length === 0) continue;
+            ui.heading(
+                `Not added to "${cred.label}": deleted or changed there, or new here. Add on the site what you miss`,
+            );
+            for (const line of notAdded) ui.note(line);
         }
-    }
+    },
+};
+
+function bankAccountKey({ currency }: Pick<SeedBankAccount, 'currency'>) {
+    return `bank:${currency}`;
+}
+
+function ruleKey({ direction, match }: Pick<SeedRule, 'direction' | 'match'>) {
+    return `rule:${direction}:${match}`;
+}
+
+async function seedCredential({
+    id,
+    label,
+    userId,
+}: SeedCredential): Promise<readonly string[]> {
+    const accounts = seedBankAccountsFor(label);
+    const isThisCredential = and(
+        eq(accountingCredential.id, id),
+        eq(accountingCredential.userId, userId),
+    );
+    return db.transaction(async (transaction) => {
+        const [credential] = await transaction
+            .select({ seededKeys: accountingCredential.seededKeys })
+            .from(accountingCredential)
+            .where(isThisCredential)
+            .for('update');
+        if (credential === undefined) return [];
+        const storedAccounts = await transaction
+            .select({ currency: accountingBankAccount.currency })
+            .from(accountingBankAccount)
+            .where(
+                and(
+                    eq(accountingBankAccount.credentialId, id),
+                    eq(accountingBankAccount.userId, userId),
+                ),
+            );
+        const storedRules = await transaction
+            .select({
+                direction: accountingRule.direction,
+                match: accountingRule.match,
+                sortOrder: accountingRule.sortOrder,
+            })
+            .from(accountingRule)
+            .where(
+                and(
+                    eq(accountingRule.credentialId, id),
+                    eq(accountingRule.userId, userId),
+                ),
+            );
+
+        const given = credential.seededKeys ?? [];
+        const known = new Set([
+            ...given,
+            ...storedAccounts.map(bankAccountKey),
+            ...storedRules.map(ruleKey),
+        ]);
+        const newAccounts = accounts.filter(
+            (account) => !known.has(bankAccountKey(account)),
+        );
+        const newRules = RULES.filter((rule) => !known.has(ruleKey(rule)));
+        const isGivenUnknown =
+            credential.seededKeys === null &&
+            (storedRules.length > 0 || storedAccounts.length > 0);
+
+        if (!isGivenUnknown && newAccounts.length > 0) {
+            await transaction
+                .insert(accountingBankAccount)
+                .values(
+                    newAccounts.map(({ currency, ledger }) => ({
+                        credentialId: id,
+                        currency,
+                        ledgerId: ledger.id,
+                        ledgerLabel: ledger.label,
+                        userId,
+                    })),
+                )
+                .onConflictDoNothing();
+        }
+        if (!isGivenUnknown && newRules.length > 0) {
+            const firstPlace =
+                Math.max(-1, ...storedRules.map(({ sortOrder }) => sortOrder)) +
+                1;
+            await transaction
+                .insert(accountingRule)
+                .values(
+                    newRules.map((rule, index) => ({
+                        credentialId: id,
+                        direction: rule.direction,
+                        display: rule.display,
+                        ledgerId: rule.ledger.id,
+                        ledgerLabel: rule.ledger.label,
+                        match: rule.match,
+                        sortOrder: firstPlace + index,
+                        userId,
+                        vatCode: rule.vatCode,
+                    })),
+                )
+                .onConflictDoNothing();
+        }
+        await transaction
+            .update(accountingCredential)
+            .set({
+                seededKeys: [
+                    ...new Set([
+                        ...given,
+                        ...accounts.map(bankAccountKey),
+                        ...RULES.map(ruleKey),
+                    ]),
+                ],
+            })
+            .where(isThisCredential);
+
+        return isGivenUnknown
+            ? [
+                  ...newAccounts.map(
+                      ({ currency, ledger }) =>
+                          `bank account ${currency}: ${ledger.label}`,
+                  ),
+                  ...newRules.map(
+                      ({ direction, display, ledger, match, vatCode }) =>
+                          `rule ${direction} "${match}": ${display}, ${ledger.label}, ${vatCode}`,
+                  ),
+              ]
+            : [];
+    });
 }

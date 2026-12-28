@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 
 import { SeriesLook } from '~/components/ui/chart/series-look';
 import { useText } from '~/lib/i18n/useText';
-import { type SimOutputs } from '~/lib/prop-calculator';
+import type { SimOutputs } from '~/lib/prop-calculator';
 
 import { evalEndOf } from './sampledPaths';
 import { SampledPathsChart } from './SampledPathsChart';

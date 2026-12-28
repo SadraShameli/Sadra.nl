@@ -17,9 +17,9 @@ import { HeatTip } from '~/components/ui/heat-tip';
 import InfoPopover from '~/components/ui/info-popover';
 import { Skeleton, SkeletonText } from '~/components/ui/skeleton';
 import { ToolbarSelect } from '~/components/ui/toolbar-select';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import { useText } from '~/lib/i18n/useText';
-import { type SimInputs } from '~/lib/prop-calculator';
+import type { SimInputs } from '~/lib/prop-calculator';
 import { simInputsSizingIssue } from '~/lib/prop-calculator/simulator';
 import { ToolSectionId } from '~/lib/site/toolSectionIds';
 import { cn } from '~/lib/utilities';
@@ -70,7 +70,7 @@ const METRIC_ORDER: readonly SensitivityMetric[] = [
 const HEATMAP_TABLE_CLASS = cn(
     'app-prop-calculator__sensitivity-table',
     'min-w-80 table-fixed text-xs tabular-nums [&_th]:text-xs',
-    '[&_tr>*]:p-0.5!  [&_tr>*:first-child]:w-13 [&_tr>*:first-child]:pl-2!',
+    '[&_tr>*]:p-0.5! [&_tr>*:first-child]:w-13 [&_tr>*:first-child]:pl-2!',
 );
 
 interface HeatLegendProperties {

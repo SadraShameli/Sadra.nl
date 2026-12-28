@@ -9,9 +9,10 @@ import {
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef } from 'react';
 
-import type { LogLevel } from '~/lib/accounting/runner-types';
-
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
+import { SCROLLED_BY_KEYS } from '~/components/ui/scrolledByKeys';
+import { useIsScrollable } from '~/components/useIsScrollable';
+import type { LogLevel } from '~/lib/accounting/runner-types';
 import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
 
@@ -40,7 +41,9 @@ export function EventLog({
     maxHeight = 'max-h-72',
 }: Properties) {
     const { format, t } = useText('accounting.runs.log');
+    const progressText = useTranslations('accounting.runs.progress');
     const scrollReference = useRef<HTMLDivElement>(null);
+    const [isScrollable, watch] = useIsScrollable();
     useEffect(() => {
         const element = scrollReference.current;
         if (element) element.scrollTop = element.scrollHeight;
@@ -58,13 +61,19 @@ export function EventLog({
     }
     return (
         <div
+            aria-label={progressText('log')}
             className={cn(
                 'app-accounting__event-log',
                 'overflow-y-auto rounded-lg border border-line-faint bg-surface-sunken p-4 font-mono text-xs/relaxed',
                 maxHeight,
                 className,
             )}
-            ref={scrollReference}
+            ref={(element) => {
+                scrollReference.current = element;
+                return watch(element);
+            }}
+            role={SCROLLED_BY_KEYS.role}
+            tabIndex={isScrollable ? SCROLLED_BY_KEYS.tabIndex : undefined}
         >
             <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
                 {lines.map((l, index) => (

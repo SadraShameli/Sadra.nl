@@ -1,7 +1,7 @@
 import { TRPCError } from '@trpc/server';
 import { and, eq, isNull } from 'drizzle-orm';
 
-import { type db } from '~/server/db';
+import type { db } from '~/server/db';
 import { device } from '~/server/db/schemas/iot';
 import { hashDeviceToken } from '~/server/helpers/device-token';
 

@@ -4,13 +4,9 @@ import { ArrowUpRight } from 'lucide-react';
 import { startTransition, useCallback, useEffect, useRef } from 'react';
 
 import { RowActionKind, rowActionsColumn } from '~/components/RowActionsMenu';
-import { type DataTableColumn } from '~/components/ui/data-table';
+import type { DataTableColumn } from '~/components/ui/data-table';
 import { usePathname, useRouter } from '~/lib/i18n/navigation';
-import {
-    type Plan,
-    type PlanOptIns,
-    type TradingFirm,
-} from '~/lib/prop-calculator';
+import type { Plan, PlanOptIns, TradingFirm } from '~/lib/prop-calculator';
 import { routes } from '~/lib/site/routes';
 
 import {
@@ -24,8 +20,8 @@ import {
     openInSimulatorActions,
     ToolLinkKind,
 } from './toolNavigation';
-import { type ToolsText } from './ToolsText';
-import { type EncodeStateOptions } from './urlState';
+import type { ToolsText } from './ToolsText';
+import type { EncodeStateOptions } from './urlState';
 
 export type OpenInSimulator = (firm: TradingFirm, plan: Plan) => void;
 

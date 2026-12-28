@@ -5,7 +5,7 @@ import {
     OverviewRequestKind,
     ValueChainStepOutcomeKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/overviewWorkerMessages';
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
 import {
     type AccountStateEventRow,
     AccountStateKind,
@@ -37,11 +37,11 @@ import {
     MilestoneKind,
     valueGap,
 } from '~/lib/prop-calculator/advisor/value';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
-import { type UncertainValue } from '~/lib/prop-calculator/stats';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
 
 import { EngineSlotKind, engineSlotOf, type SlotEngine } from './engineSlot';
-import { type OverviewText } from './OverviewText';
+import type { OverviewText } from './OverviewText';
 import {
     estimateCurrency,
     estimatePercent,

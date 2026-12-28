@@ -1,4 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    assertUserScopedWhere,
+    type FakeRow,
+    insertedColumnValues,
+    type IssuedQuery,
+    readTable,
+    writeTable,
+} from '~tests/unit/server/fakeDatabase';
 
 import { isWithinRateLimit } from '~/lib/observability/rate-limit';
 import {
@@ -9,14 +17,6 @@ import {
 import { PropQuota } from '~/lib/schemas/propAccountOutputs';
 import { MAX_SCENARIO_QUERY_LENGTH } from '~/lib/schemas/propAccounts';
 
-import {
-    assertUserScopedWhere,
-    type FakeRow,
-    insertedColumnValues,
-    type IssuedQuery,
-    readTable,
-    writeTable,
-} from '../fakeDatabase';
 import {
     callerFor,
     defined,

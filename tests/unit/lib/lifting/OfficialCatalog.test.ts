@@ -9,7 +9,7 @@ const { read } = vi.hoisted(() => ({
     read: vi.fn<(query: string) => Promise<{ rows: unknown[] }>>(),
 }));
 
-vi.mock('next/cache', () => ({ cacheLife: vi.fn(), cacheTag: vi.fn() }));
+vi.mock('next/cache', () => ({ cacheLife: vi.fn() }));
 vi.mock('next/server', () => ({ connection: () => Promise.resolve() }));
 
 vi.mock('~/server/db', async () => {

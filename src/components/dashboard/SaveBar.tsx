@@ -1,5 +1,8 @@
-import { type ReactNode } from 'react';
+'use client';
 
+import type { ReactNode } from 'react';
+
+import { PageMark, usePageMark } from '~/components/usePageMark';
 import { cn } from '~/lib/utilities';
 
 export function SaveBar({
@@ -17,6 +20,7 @@ export function SaveBar({
     readonly save: ReactNode;
     readonly start?: ReactNode;
 }) {
+    usePageMark(isInCard ? null : PageMark.SaveBar);
     const hasMessage = Boolean(message);
     return (
         <div
@@ -43,7 +47,7 @@ export function SaveBar({
                     <span className="max-md:sr-only">{note}</span>
                 )}
             </p>
-            <div className="ml-auto flex items-center gap-2">
+            <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
                 {cancel}
                 {save}
             </div>

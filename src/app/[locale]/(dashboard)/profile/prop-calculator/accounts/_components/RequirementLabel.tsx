@@ -3,7 +3,7 @@ export function RequirementLabel({
     requirement,
 }: {
     readonly label: string;
-    readonly requirement?: string;
+    readonly requirement?: string | undefined;
 }) {
     return (
         <span>

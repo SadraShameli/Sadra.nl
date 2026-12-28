@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import {
     AdviceSource,
     AssumptionKind,
+    assumptionText,
     buildEnginePolicy,
     DEFAULT_RULEBOOK,
     type DocumentedPolicySpec,
@@ -12,7 +14,6 @@ import {
     type ReconstructedFundedOrEvalAccount,
     runPayoutSizeSweep,
 } from '~/lib/prop-calculator/advisor';
-import { assumptionText } from '~/lib/prop-calculator/advisor';
 import {
     fundedValueEstimate,
     payoutStakeComparison,
@@ -21,6 +22,7 @@ import {
     valueAtState,
     ValueResultKind,
 } from '~/lib/prop-calculator/advisor/value';
+import type { Fraction0to1 } from '~/lib/prop-calculator/core';
 import {
     type AccountState,
     FirmId,
@@ -30,14 +32,11 @@ import {
     type Plan,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
-import { type Fraction0to1 } from '~/lib/prop-calculator/core';
 import { findFirm } from '~/lib/prop-calculator/firms';
 import {
     LiveTransferContinuationKind,
     liveTransferHazardLines,
 } from '~/lib/prop-calculator/simulator';
-
-import { ENGINE_TEXT } from '../../../../../stubs/engineText';
 
 function fundedAccount(
     plan: Plan,

@@ -2,7 +2,6 @@ import { eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 
 import type { PropDatabase } from '~/lib/prop-accounts/server';
-
 import { user } from '~/server/db/schemas/auth';
 
 export type UserRow = typeof user.$inferSelect;

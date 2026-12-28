@@ -1,5 +1,5 @@
-import { type copyGroupsPageMessages } from '~/lib/i18n/messages/en/propAccountPages/copyGroups';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { copyGroupsPageMessages } from '~/lib/i18n/messages/en/propAccountPages/copyGroups';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchCopyGroupsPageMessages: Translated<
     typeof copyGroupsPageMessages
@@ -30,7 +30,7 @@ export const dutchCopyGroupsPageMessages: Translated<
         account: 'Account',
         addAccountToGroup: '{account} aan een groep toevoegen',
         addAccountToNewGroup: 'Copy group met {account} toevoegen',
-        addTo: 'Account aan {group} toevoegen',
+        addTo: 'Account toevoegen aan {group}',
         addToGroup: 'Aan een groep toevoegen',
         addToNewGroup: 'Copy group met dit account toevoegen',
         choose: 'Kies een account',

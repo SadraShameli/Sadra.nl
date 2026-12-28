@@ -1,5 +1,10 @@
 import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    createFakeDatabase,
+    type FakeRow,
+    type IssuedQuery,
+} from '~tests/unit/server/fakeDatabase';
 
 import { GET as getDeviceReadingsRoute } from '~/app/(app)/api/device/[id]/reading/route';
 import { GET as getLocationReadingsRoute } from '~/app/(app)/api/location/[id]/reading/route';
@@ -8,12 +13,6 @@ import { deviceRouter } from '~/server/api/routers/iot/device';
 import { locationRouter } from '~/server/api/routers/iot/location';
 import { readingRouter } from '~/server/api/routers/iot/reading';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
-
-import {
-    createFakeDatabase,
-    type FakeRow,
-    type IssuedQuery,
-} from '../fakeDatabase';
 
 const current = vi.hoisted(
     (): { api: Record<string, unknown>; caller: null | TestCaller } => ({

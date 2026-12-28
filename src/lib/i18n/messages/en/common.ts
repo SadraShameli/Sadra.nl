@@ -1,3 +1,5 @@
+import { lastErrorText } from '~/lib/i18n/messages/en/lastError';
+
 export const commonMessages = {
     actions: {
         backToHome: 'Go to the homepage',
@@ -8,7 +10,8 @@ export const commonMessages = {
         next: 'Next',
         previous: 'Previous',
         saving: 'Saving…',
-        tryAgain: 'Try again',
+        tryAgain: lastErrorText.tryAgain,
+        waitForConnection: lastErrorText.waitForConnection,
     },
     breadcrumb: {
         label: 'Breadcrumb',
@@ -21,12 +24,6 @@ export const commonMessages = {
         startingStrength: 'Starting Strength',
         strongLifts: 'StrongLifts 5×5',
         upperLower: 'Upper / Lower (4 days)',
-    },
-    carousel: {
-        next: 'Next slide',
-        previous: 'Previous slide',
-        role: 'carousel',
-        slide: 'slide',
     },
     colorMode: {
         toggle: 'Toggle light and dark mode',
@@ -105,11 +102,15 @@ export const commonMessages = {
     },
     error: {
         code: 'Error {code}',
-        globalHeading: { before: 'Something went', emphasis: 'wrong.' },
+        globalHeading: lastErrorText.heading,
         globalLead:
             'The site hit an unexpected error. Your data is safe. Try again, and if it keeps happening, come back in a few minutes.',
         globalTitle: 'Something went wrong',
+        number: lastErrorText.number,
+        page: 'This page',
         panelTitle: '{section} could not load',
+        partMissing:
+            'Part of this page did not load, so some buttons do not work yet.',
         propAccounts: 'Prop accounts',
         propCalculator: 'Prop calculator',
         sectionHeading: { before: '{section} could', emphasis: 'not load.' },
@@ -133,7 +134,7 @@ export const commonMessages = {
             'These figures were still being calculated when this was printed.',
     },
     languagePicker: {
-        current: 'Language: {language}',
+        current: 'Language: {language}, {code}',
     },
     listLimit: {
         assessments: 'Only the newest {limit} assessments are listed.',
@@ -242,6 +243,7 @@ export const commonMessages = {
         filters: 'Filters',
         filtersActive: 'Filters are on',
         hideDetails: 'Hide details',
+        name: 'Table',
         noResults: 'No results',
         pageSize: 'Rows per page',
         range: '{first}-{last}',

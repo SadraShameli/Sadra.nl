@@ -1,6 +1,6 @@
-import { type MarketStatus } from '~/lib/site/NyseBell';
+import type { MarketStatus } from '~/lib/site/NyseBell';
 
-import { type SensorDisplayLine } from './sensor/SensorDisplay';
+import type { SensorDisplayLine } from './sensor/SensorDisplay';
 
 export enum StageKind {
     Drive = 'drive',

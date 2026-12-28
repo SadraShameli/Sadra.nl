@@ -53,6 +53,7 @@ export default function AccountsPassedDistributionChart({
         );
     return (
         <ChartContainer
+            aria-label={caption}
             className="app-prop-calculator__accounts-passed-chart"
             config={chartConfig}
             size={size}

@@ -8,9 +8,9 @@ import { SensorDisplay } from './sensor/SensorDisplay';
 import { activeMetricAt } from './sensor/sensorProgress';
 import { SensorUnit, SensorUnitBuild } from './sensor/SensorUnit';
 import { StageFloor } from './StageFloor';
-import { type StageOptions } from './StageOptions';
-import { type StagePalette } from './StagePalette';
-import { type SensorContent } from './StageRecipe';
+import type { StageOptions } from './StageOptions';
+import type { StagePalette } from './StagePalette';
+import type { SensorContent } from './StageRecipe';
 import { isTallStage, type StageFrame, StageScene } from './StageScene';
 
 const FIELD_OF_VIEW = 26;

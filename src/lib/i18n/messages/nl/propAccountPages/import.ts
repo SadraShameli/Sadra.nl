@@ -1,5 +1,5 @@
-import { type importPageMessages } from '~/lib/i18n/messages/en/propAccountPages/import';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { importPageMessages } from '~/lib/i18n/messages/en/propAccountPages/import';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchImportPageMessages: Translated<typeof importPageMessages> = {
     accountColumn: {

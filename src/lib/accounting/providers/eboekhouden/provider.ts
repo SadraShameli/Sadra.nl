@@ -1,25 +1,5 @@
 import 'server-only';
 
-import type { ExternalId } from '~/lib/accounting/core/ids';
-import type { TaxCodeCatalog } from '~/lib/accounting/core/tax-code';
-import type { Booking } from '~/lib/accounting/core/types';
-import type { DateBounds } from '~/lib/accounting/providers/date-filter';
-import type {
-    LedgerResponse,
-    MutationResponse,
-} from '~/lib/accounting/providers/eboekhouden/schemas';
-import type {
-    AccountingProvider,
-    ListMutationsOptions,
-    MutationDateRange,
-    OpenSessionOptions,
-    PostBookingResult,
-    PostingAttempt,
-    ProviderLedger,
-    ProviderMutation,
-    ProviderMutationHistory,
-} from '~/lib/accounting/providers/provider';
-
 import {
     HeldBookingError,
     lookedUp,
@@ -31,12 +11,19 @@ import {
     shortPaymentReference,
 } from '~/lib/accounting/core/BookingReference';
 import { IsoDate } from '~/lib/accounting/core/date';
-import { ExplainedError } from '~/lib/accounting/core/ExplainedError';
+import {
+    ExplainedError,
+    UnforeseenError,
+} from '~/lib/accounting/core/ExplainedError';
+import type { ExternalId } from '~/lib/accounting/core/ids';
 import {
     type LedgerMovement,
     LedgerMovementCategory,
 } from '~/lib/accounting/core/LedgerMovement';
 import { MutationKind } from '~/lib/accounting/core/MutationKind';
+import type { TaxCodeCatalog } from '~/lib/accounting/core/tax-code';
+import type { Booking } from '~/lib/accounting/core/types';
+import type { DateBounds } from '~/lib/accounting/providers/date-filter';
 import { DateFilter } from '~/lib/accounting/providers/date-filter';
 import { bookingToMutationPayload } from '~/lib/accounting/providers/eboekhouden/booking';
 import { EBoekhoudenClient } from '~/lib/accounting/providers/eboekhouden/client';
@@ -55,6 +42,21 @@ import {
     RelationsResource,
     SessionsResource,
 } from '~/lib/accounting/providers/eboekhouden/resources';
+import type {
+    LedgerResponse,
+    MutationResponse,
+} from '~/lib/accounting/providers/eboekhouden/schemas';
+import type {
+    AccountingProvider,
+    ListMutationsOptions,
+    MutationDateRange,
+    OpenSessionOptions,
+    PostBookingResult,
+    PostingAttempt,
+    ProviderLedger,
+    ProviderMutation,
+    ProviderMutationHistory,
+} from '~/lib/accounting/providers/provider';
 import {
     MutationHistoryCoverage,
     newestMutationFirst,
@@ -112,7 +114,7 @@ interface SharedSession {
     readonly session: Promise<EBoekhoudenSession>;
 }
 
-class DuplicateMutationPageError extends ExplainedError {
+class DuplicateMutationPageError extends UnforeseenError {
     constructor() {
         super(errorText('accounting.duplicateMutationPages'));
     }

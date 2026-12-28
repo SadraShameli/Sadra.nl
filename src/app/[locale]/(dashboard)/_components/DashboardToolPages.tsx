@@ -3,7 +3,6 @@
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef } from 'react';
 
-import { PendingLinkLabel } from '~/app/[locale]/(app)/_components/PendingLinkLabel';
 import { subnavHref } from '~/app/[locale]/(app)/_components/routeSubnavLinks';
 import { useIntentPrefetch } from '~/app/[locale]/(app)/_components/useIntentPrefetch';
 import { BlockableLink } from '~/components/NavigationBlocker';
@@ -15,7 +14,7 @@ import {
 import { cn } from '~/lib/utilities';
 
 import { useCalculatorQuery } from './calculatorQuery';
-import { type DashboardItem, type DashboardPageLink } from './navigationItems';
+import type { DashboardItem, DashboardPageLink } from './navigationItems';
 
 export const NAVIGATION_TEXT_CLASS =
     'text-ink-muted hover:text-ink data-[active=true]:font-medium data-[active=true]:text-ink dark:text-ink/65 dark:hover:text-ink dark:data-[active=true]:text-ink';
@@ -55,13 +54,14 @@ function ToolPageLink({
     onChoose,
     page,
 }: {
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly isActive: boolean;
-    readonly onChoose?: () => void;
+    readonly onChoose?: (() => void) | undefined;
     readonly page: DashboardPageLink;
 }) {
     const t = useTranslations('navigation');
-    const intent = useIntentPrefetch();
+    const href = subnavHref(page, '');
+    const intent = useIntentPrefetch(href);
     const row = useRef<HTMLLIElement>(null);
     useEffect(() => {
         if (isActive) row.current?.scrollIntoView({ block: 'nearest' });
@@ -75,12 +75,11 @@ function ToolPageLink({
             >
                 <BlockableLink
                     aria-current={isActive ? 'page' : undefined}
-                    href={subnavHref(page, '')}
+                    href={href}
                     {...intent}
-                    onClick={onChoose}
-                    prefetch={page.prefetch ?? intent.prefetch}
+                    onClick={() => onChoose?.()}
                 >
-                    <PendingLinkLabel>{t(page.labelKey)}</PendingLinkLabel>
+                    <span>{t(page.labelKey)}</span>
                 </BlockableLink>
             </SidebarMenuSubButton>
         </SidebarMenuSubItem>

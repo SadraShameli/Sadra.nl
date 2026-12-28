@@ -1,7 +1,7 @@
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
 
-import { importSpecifiersOf } from '../../../../importSpecifiers';
+import { describe, expect, it } from 'vitest';
+import { importSpecifiersOf } from '~tests/unit/importSpecifiers';
 
 const FILE = path.join(
     process.cwd(),

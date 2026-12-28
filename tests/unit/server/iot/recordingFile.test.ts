@@ -1,10 +1,12 @@
 import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+    createFakeDatabase,
+    type FakeRow,
+} from '~tests/unit/server/fakeDatabase';
 
 import { GET as getRecordingRoute } from '~/app/(app)/api/recording/[id]/route';
 import { recordingsRouter } from '~/server/api/routers/iot/recording';
-
-import { createFakeDatabase, type FakeRow } from '../fakeDatabase';
 
 const current = vi.hoisted((): { database: object } => ({ database: {} }));
 
@@ -20,7 +22,6 @@ vi.mock('~/server/db', () => ({
 }));
 vi.mock('~/lib/auth/server', () => ({
     auth: { api: { getSession: vi.fn() } },
-    getServerSession: () => Promise.resolve({ user: { id: 'u1' } }),
 }));
 vi.mock('~/lib/email', () => ({}));
 vi.mock('~/lib/notify', () => ({ scheduleFanOut: vi.fn() }));
@@ -30,7 +31,14 @@ vi.mock('~/trpc/server', () => ({ caller: {} }));
 const AUDIO = Buffer.from([1, 2, 3, 4]);
 
 async function download(rows: FakeRow[]): Promise<Response> {
-    current.database = createFakeDatabase(() => rows).database;
+    current.database = createFakeDatabase(() =>
+        rows.map((row) => ({
+            bytes: AUDIO,
+            created_at: new Date('2026-10-01T10:00:00Z'),
+            size: AUDIO.length,
+            ...row,
+        })),
+    ).database;
     return getRecordingRoute(
         new NextRequest('http://localhost/api/recording/7'),
         { params: Promise.resolve({ id: '7' }) },

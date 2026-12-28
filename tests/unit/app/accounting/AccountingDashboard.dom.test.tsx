@@ -3,16 +3,15 @@ import { addDays } from 'date-fns';
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import type { ConversionResult } from '~/lib/accounting/core/types';
-import type { UnreadImport } from '~/lib/accounting/runs/unreadImport';
+import { typeInto } from '~tests/unit/components/formDialog';
 
 import { AccountingDashboard } from '~/app/[locale]/(dashboard)/profile/accounting/_components/AccountingDashboard';
+import { discardShownVisit } from '~/components/pageVisit';
 import { isoDateSchema } from '~/lib/accounting/core/date';
+import type { ConversionResult } from '~/lib/accounting/core/types';
+import type { UnreadImport } from '~/lib/accounting/runs/unreadImport';
 import { formatDisplayDate } from '~/lib/format';
 import { localIsoDate } from '~/lib/localDate';
-
-import { typeInto } from '../../components/formDialog';
 
 const harness = vi.hoisted(() => ({
     credentials: {
@@ -56,7 +55,7 @@ vi.mock('next/link', () => ({
 }));
 
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     return trpcDoubleReact({
         procedures: {
             accounting: {
@@ -316,12 +315,44 @@ describe('the new run start date', () => {
         ]);
         expect(
             container.querySelector(
-                ':scope [data-slot="stepper-indicator"] [role="status"]',
+                ':scope [data-slot="stepper-indicator"] .animate-spin',
             ),
         ).toBeNull();
         expect(container.textContent).toContain(
             'The exchange rates could not be loaded.',
         );
+    });
+
+    it('forgets a chosen file once leaving without it was confirmed', async () => {
+        const { credentials } = harness;
+        harness.credentials = {
+            ...credentials,
+            data: credentials.data.map((credential) =>
+                credential.kind === 'wise'
+                    ? { ...credential, kind: 'rise', label: 'Rise' }
+                    : credential,
+            ),
+        };
+        render();
+        const picker = container.querySelector('input[type="file"]');
+        if (picker === null) throw new Error('no file input');
+        Object.defineProperty(picker, 'files', {
+            value: [
+                {
+                    name: 'march.csv',
+                    text: () => Promise.resolve('date,amount'),
+                    type: 'text/csv',
+                },
+            ],
+        });
+        await act(async () => {
+            picker.dispatchEvent(new Event('change', { bubbles: true }));
+            await Promise.resolve();
+        });
+        expect(container.textContent).toContain('march.csv');
+        act(() => discardShownVisit());
+        expect(container.textContent).not.toContain('march.csv');
+        harness.credentials = credentials;
     });
 
     it('asks for a source instead of a grey button', () => {

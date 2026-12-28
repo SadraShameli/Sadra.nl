@@ -10,8 +10,8 @@ import {
     type LiveCushionPercent,
     MAX_LADDER_SLOTS,
 } from '~/lib/prop-calculator/core';
-import { type PlausibilityThresholds } from '~/lib/prop-calculator/economics';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { PlausibilityThresholds } from '~/lib/prop-calculator/economics';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import { formCentsSchema } from '~/lib/schemas/formDollars';
 import {
     formBoundedNumberSchema,

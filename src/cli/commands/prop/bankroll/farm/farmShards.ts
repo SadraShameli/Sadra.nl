@@ -1,4 +1,4 @@
-import { type FarmCell } from '~/lib/prop-calculator/farm';
+import type { FarmCell } from '~/lib/prop-calculator/farm';
 
 export function farmShards(
     cells: readonly FarmCell[],

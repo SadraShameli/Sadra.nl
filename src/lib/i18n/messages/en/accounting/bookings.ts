@@ -89,7 +89,7 @@ export const bookingMessages = {
     unknowns: {
         anyDate: 'First seen, any date',
         createRule: 'Add rule',
-        createRuleFor: 'Add a rule for {name}',
+        createRuleFor: 'Add rule for {name}',
         dateFilter: 'First seen date',
         directionColumn: 'Direction',
         emptyDescription: 'Every counterpart was recognized by a rule.',

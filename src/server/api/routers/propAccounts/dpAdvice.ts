@@ -19,9 +19,9 @@ import { payoutDebitDayOf } from '~/lib/prop-calculator/firms';
 import { accountIdSchema } from '~/lib/schemas/propAccounts';
 import { propDpAdviceOutputSchema } from '~/lib/schemas/propRecordOutputs';
 import { createTRPCRouter } from '~/server/api/trpc';
-import {
-    type PropAccountSnapshotRow,
-    type PropPayoutRow,
+import type {
+    PropAccountSnapshotRow,
+    PropPayoutRow,
 } from '~/server/db/schemas/prop';
 
 import { propProcedure } from './mutationGuard';

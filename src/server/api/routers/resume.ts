@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server';
 import { and, asc, eq, inArray } from 'drizzle-orm';
 
 import { errorText } from '~/lib/i18n/ErrorText';
-import { type Locale } from '~/lib/i18n/Locale';
+import type { Locale } from '~/lib/i18n/Locale';
 import { localeFromHeaders } from '~/lib/i18n/requestLocale';
 import { textIn } from '~/lib/i18n/textIn';
 import { groupTranslations, ResumePdfKind } from '~/lib/resume';
@@ -388,10 +388,16 @@ const cvsRouter = createTRPCRouter({
             .where(eq(resumeCv.userId, ctx.session.user.id))
             .orderBy(asc(resumeCv.createdAt), asc(resumeCv.id));
         return groupTranslations(
-            rows.map((row) => ({
-                ...row,
-                document: cvDocumentSchema.safeParse(row.document).data ?? null,
-            })),
+            rows.map(({ document, ...row }) => {
+                const readable = cvDocumentSchema.safeParse(document).data;
+                return {
+                    ...row,
+                    document:
+                        readable === undefined
+                            ? null
+                            : { headline: readable.headline },
+                };
+            }),
         );
     }),
     update: rootProcedure

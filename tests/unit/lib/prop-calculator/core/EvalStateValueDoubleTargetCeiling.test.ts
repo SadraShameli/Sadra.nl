@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { toyPlan } from '~tests/unit/lib/prop-calculator/evalStateValueToy';
 
 import {
     type AccountState,
@@ -16,8 +17,6 @@ import {
     resetForNewDay,
     TradingPhase,
 } from '~/lib/prop-calculator/core';
-
-import { toyPlan } from '../evalStateValueToy';
 
 const MAX_EVAL_DAYS = 4;
 const RISK_DOLLARS = 100;

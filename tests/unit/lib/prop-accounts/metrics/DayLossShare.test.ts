@@ -1,4 +1,13 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT, englishPart } from '~tests/stubs/accountsText';
+import {
+    evalReconstructed,
+    fundedReconstructed,
+    liveReconstructed,
+    mffProPlan,
+    notReconstructed,
+    reconstructedEntry,
+} from '~tests/unit/lib/prop-accounts/reconstructionFixtures';
 
 import {
     AccountEventKind,
@@ -27,16 +36,6 @@ import {
     TradeifyVariant,
 } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
-
-import { ACCOUNTS_TEXT, englishPart } from '../../../../stubs/accountsText';
-import {
-    evalReconstructed,
-    fundedReconstructed,
-    liveReconstructed,
-    mffProPlan,
-    notReconstructed,
-    reconstructedEntry,
-} from '../reconstructionFixtures';
 
 const AVAILABLE = usdCents(1_000_000);
 

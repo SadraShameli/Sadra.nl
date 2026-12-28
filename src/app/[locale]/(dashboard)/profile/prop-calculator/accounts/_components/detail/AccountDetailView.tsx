@@ -9,7 +9,7 @@ import { useIntentPrefetch } from '~/app/[locale]/(app)/_components/useIntentPre
 import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { useTodayIsoDate } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
 import { AccountActionsMenu } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountActionsMenu';
-import { type AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import {
     ACCOUNT_LIST_INPUT,
     accountFirmLabel,
@@ -38,14 +38,18 @@ import {
     RebuyLagLineKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/measuredRebuyLag';
 import { AccountFromStateViewKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/accountFromStateModel';
+import type {
+    OverviewAlert,
+    OverviewAlerts,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioAlerts';
 import {
     EVENT_LIST_INPUT,
     LEDGER_LIST_INPUT,
-    type OverviewAlert,
-    type OverviewAlerts,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
+import {
     OverviewSectionStatus,
     PortfolioSource,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioLoad';
 import {
     ErrorNoticeTitle,
     FirmListNotice,
@@ -68,6 +72,7 @@ import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { Badge } from '~/components/ui/badge';
 import { Button } from '~/components/ui/button';
 import { Dialog } from '~/components/ui/dialog';
+import { useOnLeave } from '~/components/useOnLeave';
 import { WarningNote } from '~/components/WarningNote';
 import { errorMessage } from '~/lib/errorMessage';
 import { Link, useRouter } from '~/lib/i18n/navigation';
@@ -104,7 +109,7 @@ import {
     assumptionText,
     PENDING_PAYOUT_COUNTS_NOT_CHECKED,
 } from '~/lib/prop-calculator/advisor';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import {
     propRejectionOf,
     PropStoredRecordRejection,
@@ -114,7 +119,7 @@ import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import { AccountAlertList } from './AccountAlertList';
 import { accountAlerts } from './accountAlerts';
-import { type OutlookViews } from './accountFigures';
+import type { OutlookViews } from './accountFigures';
 import { accountRoomOf } from './accountRoom';
 import { AccountRules } from './AccountRules';
 import {
@@ -123,7 +128,7 @@ import {
     accountTabsOf,
 } from './accountTabs';
 import { BalanceDialog } from './BalanceDialog';
-import { type BalanceRow } from './balanceForm';
+import type { BalanceRow } from './balanceForm';
 import { balancePointsOf } from './balancePoints';
 import { BalancesSection } from './BalancesSection';
 import {
@@ -457,6 +462,7 @@ export function AccountDetailView({
         isOutdatedByPlanRules(advice.input.input.advisor.staleness());
     const balanceDialog = useRecordDialog<BalanceRow>();
     const [isUpgrading, setIsUpgrading] = useState(false);
+    useOnLeave(() => setIsUpgrading(false));
 
     const resolution = useMemo(
         () => (account === undefined ? null : resolvePlanKey(account)),
@@ -1158,12 +1164,12 @@ function AccountHeader({
                         )}
                         {tags.map((tag) => (
                             <span className="text-xs text-ink-muted" key={tag}>
-                                #{tag}
+                                #<bdi>{tag}</bdi>
                             </span>
                         ))}
                     </>
                 }
-                title={account.label}
+                title={<bdi>{account.label}</bdi>}
             />
         </>
     );

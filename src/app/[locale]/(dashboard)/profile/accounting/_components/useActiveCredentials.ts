@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 
-import { type LoadedQuery } from '~/components/LoadedContent';
+import type { LoadedQuery } from '~/components/LoadedContent';
 import {
     CredentialRegistry,
     CredentialRole,

@@ -1,5 +1,5 @@
-import { type propOverviewSectionTitleMessages } from '~/lib/i18n/messages/en/propOverview/sectionTitle';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { propOverviewSectionTitleMessages } from '~/lib/i18n/messages/en/propOverview/sectionTitle';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchPropOverviewSectionTitleMessages: Translated<
     typeof propOverviewSectionTitleMessages

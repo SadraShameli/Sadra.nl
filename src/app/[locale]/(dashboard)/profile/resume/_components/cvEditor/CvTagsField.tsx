@@ -10,9 +10,9 @@ import {
     TagsInputLabel,
     TagsInputList,
 } from '~/components/ui/tags-input';
-import { type CvInput } from '~/lib/schemas/resume';
+import type { CvInput } from '~/lib/schemas/resume';
 
-import { type CvTagsPath } from './cvPaths';
+import type { CvTagsPath } from './cvPaths';
 
 const TAG_DELIMITER = '\n';
 
@@ -48,7 +48,7 @@ export function CvTagsField({
                         <TagsInputList>
                             {field.value.map((item) => (
                                 <TagsInputItem key={item} value={item}>
-                                    {item}
+                                    <bdi>{item}</bdi>
                                 </TagsInputItem>
                             ))}
                             <TagsInputInput

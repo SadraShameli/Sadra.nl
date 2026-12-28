@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
 
 import { dailyLossLimitLabel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/dailyLossLimitLabel';
 import {
@@ -10,8 +11,6 @@ import {
     fraction,
 } from '~/lib/prop-calculator';
 import { dailyLossLimitText } from '~/lib/prop-calculator/describe';
-
-import { ENGINE_TEXT } from '../../../stubs/engineText';
 
 describe('web daily loss limit badge label', () => {
     it('reads the same as the plan rules text, so the two never drift apart', () => {

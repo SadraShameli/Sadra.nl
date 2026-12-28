@@ -1,5 +1,5 @@
-import { type StagePulse } from './StagePulse';
-import { type StageTokens } from './stageTokens';
+import type { StagePulse } from './StagePulse';
+import type { StageTokens } from './stageTokens';
 
 export enum StageMotion {
     Full = 'full',

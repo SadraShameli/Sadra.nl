@@ -8,9 +8,9 @@ import { ACCOUNT_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calc
 import {
     EVENT_LIST_INPUT,
     LEDGER_LIST_INPUT,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import { useIsPagePending } from '~/components/PendingPage';
-import { type StaleCheckQuery } from '~/components/StaleDataNotice';
+import type { StaleCheckQuery } from '~/components/StaleDataNotice';
 import { IsoDateError, PortfolioLedger } from '~/lib/prop-accounts';
 import {
     REALIZED_LOSS_RISK_SEED,
@@ -23,7 +23,7 @@ import {
     type Dollars,
     type Fraction0to1,
 } from '~/lib/prop-calculator';
-import { type SampleThresholds } from '~/lib/prop-calculator/advisor';
+import type { SampleThresholds } from '~/lib/prop-calculator/advisor';
 import { LOSS_RISK_DRAWS } from '~/lib/prop-calculator/economics';
 import { useTRPC } from '~/trpc/react';
 

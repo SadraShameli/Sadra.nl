@@ -21,14 +21,15 @@ import {
     type RungSizing,
     shouldStopDay,
 } from './DayPolicy';
-import { type DrawdownStrategy } from './DrawdownStrategy';
+import type { DrawdownStrategy } from './DrawdownStrategy';
 import {
     remainingEvalSessions,
     subscriptionElapsedDaysIssue,
 } from './EvalStartState';
 import { type CouponDiscounts, monthlySubscriptionFee } from './FeeSchedule';
+import { LADDER_EVAL_PASS_FLOOR, MAX_LADDER_SLOTS } from './LadderLimits';
 import { CENTS_PER_DOLLAR, type ContractCount } from './lib/units';
-import { type Plan } from './Plan';
+import type { Plan } from './Plan';
 import {
     capRiskToContractLimit,
     evalContractLimit,
@@ -87,7 +88,7 @@ export interface LadderScoreConfig {
     commission: number;
     cushion: number;
     cushionBucketDollars?: number;
-    discounts?: CouponDiscounts;
+    discounts?: CouponDiscounts | undefined;
     maxDays: number;
     plan: Plan;
     positionSizing: null | PositionSizingConfig;
@@ -101,7 +102,6 @@ export interface LadderScoreConfig {
     winrate: number;
 }
 
-export const LADDER_EVAL_PASS_FLOOR = 0.02;
 const DEFAULT_CUSHION_BUCKET_DOLLARS = 50;
 const LADDER_TRIAL_SUBSTREAM = 0;
 
@@ -153,13 +153,14 @@ export interface LadderScoreRanking {
 
 export interface LadderSearchOptions {
     grid: LadderGridConfig;
-    maxGridSize?: number;
+    maxGridSize?: number | undefined;
     onProgress?: (progress: LadderSearchProgress) => void;
     progressEvery?: number;
     score: LadderScoreConfig;
     seed: number;
-    topN?: number;
-    transformLadder?: (ladder: readonly number[]) => readonly number[];
+    topN?: number | undefined;
+    transformLadder?:
+        ((ladder: readonly number[]) => readonly number[]) | undefined;
 }
 
 export interface LadderSearchProgress {
@@ -175,8 +176,6 @@ export interface LadderSearchResult extends LadderScoreRanking {
 }
 
 export const MAX_LADDER_GRID_SIZE = 1_000_000;
-
-export const MAX_LADDER_SLOTS = 20;
 
 const DEFAULT_MAX_RUNG_SHARE_OF_CUSHION = 0.4;
 const GRID_VALUE_PRECISION = 12;
@@ -245,7 +244,7 @@ export class LadderGridFieldError extends LadderGridError {
     readonly value: number;
 
     constructor(options: {
-        bound?: keyof LadderGridConfig;
+        bound?: keyof LadderGridConfig | undefined;
         field: keyof LadderGridConfig;
         requirement: LadderGridRequirement;
         value: number;

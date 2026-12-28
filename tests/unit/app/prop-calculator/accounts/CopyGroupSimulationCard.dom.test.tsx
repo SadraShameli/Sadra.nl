@@ -1,6 +1,10 @@
 import { act, Activity } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ENGINE_TEXT } from '~tests/stubs/engineText';
+import { TOOLS_TEXT } from '~tests/stubs/toolsText';
+import { hasSilencedVoice } from '~tests/unit/app/prop-calculator/computingIndicator';
+import { withInfoTexts } from '~tests/unit/app/prop-calculator/infoPopover';
 
 import { WorkerTaskEventKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/workerTaskState';
 import {
@@ -14,6 +18,7 @@ import {
     type CopyGroupSimulationPlan,
     CopyGroupSimulationPlanKind,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/copy-groups/copyGroupSimulationModel';
+import { waits } from '~/components/waits';
 import {
     CumulativeAmountTrigger,
     dollars,
@@ -38,10 +43,6 @@ import {
     type CopyGroupSimulationOutputs,
     CopyGroupSimulationRejectionKind,
 } from '~/lib/prop-calculator/simulator';
-
-import { ENGINE_TEXT } from '../../../../stubs/engineText';
-import { TOOLS_TEXT } from '../../../../stubs/toolsText';
-import { withInfoTexts } from '../infoPopover';
 
 class FakeWorker {
     static instances: FakeWorker[] = [];
@@ -242,6 +243,20 @@ describe('CopyGroupSimulationCard', () => {
         expect(document.activeElement).toBe(button);
         expect(FakeWorker.instances).toHaveLength(1);
         expect(FakeWorker.instances[0]?.posted).toHaveLength(1);
+    });
+
+    it('tells the one voice of the page that it runs, and leaves its own status free for the result', () => {
+        render(READY);
+        expect(waits.get()).toEqual([]);
+        click(runButton());
+        expect(waits.get().map(({ said }) => said)).toEqual(['Simulating…']);
+        expect(container.querySelectorAll('[role="status"]')).toHaveLength(1);
+        expect(container.querySelector('[role="status"]')?.textContent).toBe(
+            '',
+        );
+        expect(hasSilencedVoice(container)).toBe(false);
+        finish(simulated());
+        expect(waits.get()).toEqual([]);
     });
 
     it('announces the finished figures through a polite live region that was already mounted', () => {

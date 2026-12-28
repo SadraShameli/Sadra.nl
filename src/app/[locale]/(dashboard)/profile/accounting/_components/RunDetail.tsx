@@ -5,8 +5,6 @@ import { ReceiptText } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 
-import type { Booking, LedgerReference } from '~/lib/accounting/core/types';
-
 import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { LoadNotice } from '~/components/LoadedContent';
 import { PageHeader } from '~/components/PageHeader';
@@ -17,7 +15,8 @@ import { Badge } from '~/components/ui/badge';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
-import { type RunStatus } from '~/lib/accounting/runs/types';
+import type { Booking, LedgerReference } from '~/lib/accounting/core/types';
+import type { RunStatus } from '~/lib/accounting/runs/types';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';

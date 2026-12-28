@@ -1,5 +1,5 @@
 import { TriangleAlert } from 'lucide-react';
-import { type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 import { RetryFailedLoads } from '~/components/RetryFailedLoads';
 import {
@@ -7,8 +7,8 @@ import {
     StaleDataNotice,
 } from '~/components/StaleDataNotice';
 import { Alert, AlertDescription, AlertTitle } from '~/components/ui/alert';
-import { type TitleTag } from '~/components/ui/title-tag';
-import { type Translator } from '~/lib/i18n/Translator';
+import type { TitleTag } from '~/components/ui/title-tag';
+import type { Translator } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { parseEnum } from '~/lib/utilities';
 
@@ -50,7 +50,7 @@ type ErrorNoticeBodyProperties =
 interface ErrorNoticeFrame {
     readonly actions?: ReactNode;
     readonly canRetry?: boolean;
-    readonly className?: string;
+    readonly className?: string | undefined;
     readonly onRetry?: () => void;
     readonly title?: string;
     readonly titleAs?: TitleTag;

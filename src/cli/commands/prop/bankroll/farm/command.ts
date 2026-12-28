@@ -1,6 +1,3 @@
-import type { ArgsDef } from 'citty';
-
-import { defineCommand } from 'citty';
 import { spawn } from 'node:child_process';
 import {
     appendFileSync,
@@ -10,8 +7,12 @@ import {
 } from 'node:fs';
 import { availableParallelism, freemem, loadavg } from 'node:os';
 import { createInterface } from 'node:readline';
+
+import type { ArgsDef } from 'citty';
+import { defineCommand } from 'citty';
 import { z } from 'zod';
 
+import { ui } from '~/cli/base/ui';
 import { readEngineRef } from '~/cli/commands/prop/engineRef';
 import { failureText } from '~/cli/commands/prop/engineText';
 import { edgeLine } from '~/cli/commands/prop/replayFlags';
@@ -23,7 +24,6 @@ import {
     readPositiveInteger,
     TablePrinter,
 } from '~/cli/commands/prop/shared';
-import { ui } from '~/cli/ui';
 import {
     formatCurrency,
     formatExactPercent,
@@ -36,7 +36,7 @@ import {
     InstrumentSymbol,
     TRADING_DAYS_PER_YEAR,
 } from '~/lib/prop-calculator';
-import { type FarmCell } from '~/lib/prop-calculator/farm';
+import type { FarmCell } from '~/lib/prop-calculator/farm';
 import { DEFAULT_BLOCK_DAYS } from '~/lib/prop-calculator/replay';
 
 import {

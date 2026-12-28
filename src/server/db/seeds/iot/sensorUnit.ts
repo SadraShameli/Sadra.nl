@@ -1,10 +1,9 @@
+import type { Seed } from '~/cli/base/seed-group';
 import { db } from '~/server/db';
 import { sensor, sensorUnit } from '~/server/db/schemas/iot';
-import { DatabaseSeeder } from '~/server/db/types';
 
-export default class SeedSensorUnit extends DatabaseSeeder {
-    readonly name = 'iot:sensor_unit';
-    override readonly priority = 105;
+export const sensorUnitSeed: Seed = {
+    name: 'iot:sensor_unit',
 
     async run(): Promise<void> {
         const [existing, existingFromSensors] = await Promise.all([
@@ -19,5 +18,5 @@ export default class SeedSensorUnit extends DatabaseSeeder {
         if (toInsert.length === 0) return;
         const q = db.insert(sensorUnit).values(toInsert);
         await q;
-    }
-}
+    },
+};

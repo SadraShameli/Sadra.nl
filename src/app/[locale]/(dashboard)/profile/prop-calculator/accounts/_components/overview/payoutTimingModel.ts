@@ -1,11 +1,11 @@
 import { compareText } from '~/lib/prop-accounts/core';
-import {
-    type PayoutTiming,
-    type PlanPayoutTiming,
-    type SampledEstimate,
+import type {
+    PayoutTiming,
+    PlanPayoutTiming,
+    SampledEstimate,
 } from '~/lib/prop-accounts/metrics';
 
-import { type OverviewText } from './OverviewText';
+import type { OverviewText } from './OverviewText';
 
 const DAYS_WITHOUT_DECIMALS = 10;
 

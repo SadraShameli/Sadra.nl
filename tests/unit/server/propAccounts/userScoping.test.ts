@@ -1,4 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
+import {
+    assertInsertedForUser,
+    assertUserScopedWhere,
+    type FakeRow,
+    type IssuedQuery,
+    readTable,
+    writeTable,
+} from '~tests/unit/server/fakeDatabase';
 
 import {
     AccountEventKind,
@@ -17,14 +25,6 @@ import { FirmId } from '~/lib/prop-calculator';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 import { propAccountsRouter } from '~/server/api/routers/propAccounts';
 
-import {
-    assertInsertedForUser,
-    assertUserScopedWhere,
-    type FakeRow,
-    type IssuedQuery,
-    readTable,
-    writeTable,
-} from '../fakeDatabase';
 import {
     accountCreateInput,
     accountUpdateInput,

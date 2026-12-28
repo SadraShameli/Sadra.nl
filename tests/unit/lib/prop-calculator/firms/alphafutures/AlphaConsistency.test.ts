@@ -1,4 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { scriptedRng } from '~tests/unit/lib/prop-calculator/scriptedRng';
+import { memoise } from '~tests/unit/memoise';
 
 import {
     ALL_FIRMS,
@@ -18,10 +20,9 @@ import {
     RungSizing,
     simulate,
 } from '~/lib/prop-calculator';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 import { simulateTrial } from '~/lib/prop-calculator/simulator/trial';
 
-import { memoise } from '../../../../memoise';
-import { scriptedRng } from '../../scriptedRng';
 import {
     alphaFirm,
     alphaPlan,
@@ -357,7 +358,7 @@ describe('no other firm changes consistency behavior', () => {
 });
 
 describe('N-34 notes: Alpha typed coupon codes and the opt-in Qualified Reset', () => {
-    const notes = firm.notes;
+    const notes = firmNotesOf(firm.id);
 
     it('names both typed codes, TRADINGVIEW and the site-wide APP50, and keeps list prices as the fee basis', () => {
         const couponNote = notes.find((note) => note.includes('APP50'));

@@ -17,7 +17,7 @@ import {
     evalTimeText,
     planConsistencyLabels,
 } from '~/lib/prop-calculator/describe';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import { modeledLivePlan } from '~/lib/prop-calculator/firms';
 import { cn } from '~/lib/utilities';
 
@@ -25,7 +25,7 @@ import { describeConsistencyBadge } from './consistencyBadge';
 import { dailyLossLimitLabel } from './dailyLossLimitLabel';
 import { formatPtdd, planPtdd, ptddBench } from './ptddBench';
 import { stagedLabel } from './stagedLabel';
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 
 enum PlanStatId {
     Consistency = 'consistency',
@@ -47,7 +47,7 @@ interface PlanStat {
 interface PlanStatsProperties {
     className?: string;
     plan: Plan;
-    stage?: AccountStage;
+    stage?: AccountStage | undefined;
 }
 
 export default function PlanStats({
@@ -61,7 +61,7 @@ export default function PlanStats({
     return (
         <DetailList
             className={cn(
-                'app-prop-calculator__plan-stats md:grid-cols-2 md:gap-x-4',
+                'app-prop-calculator__plan-stats md:grid-cols-[repeat(auto-fit,minmax(max(min(100%,18rem),50%-0.5rem),1fr))] md:gap-x-4',
                 className,
             )}
             items={stats.map(detailItem)}

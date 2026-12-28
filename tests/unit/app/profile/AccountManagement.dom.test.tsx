@@ -2,16 +2,12 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-
-import { DashboardPage } from '~/components/dashboard';
-import { ROLE, type Role } from '~/lib/auth/roles';
-
 import {
     dialogButton,
     dialogField,
     submitDialog,
     typeInto,
-} from '../../components/formDialog';
+} from '~tests/unit/components/formDialog';
 import {
     chooseRowAction,
     clickRowAction,
@@ -19,7 +15,10 @@ import {
     openRowActions,
     rowActionLabels,
     rowActionsTriggers,
-} from '../../components/rowActionsMenu';
+} from '~tests/unit/components/rowActionsMenu';
+
+import { DashboardPage } from '~/components/dashboard';
+import { ROLE, type Role } from '~/lib/auth/roles';
 
 const JOINED = new Date('2026-08-01T00:00:00Z');
 

@@ -1,5 +1,5 @@
-import { type AppRoute } from '~/lib/i18n/AppRoute';
-import { type MessageKey } from '~/lib/i18n/Translator';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
+import type { MessageKey } from '~/lib/i18n/Translator';
 import { sameOriginRoute } from '~/lib/site/routes';
 
 export enum SubnavMatch {
@@ -18,7 +18,6 @@ export interface SubnavLink {
     href: string;
     match?: SubnavMatch;
     pages?: SubnavPages;
-    prefetch?: boolean;
     query?: string;
 }
 
@@ -26,7 +25,6 @@ export interface SubnavPage {
     readonly carriesQuery?: boolean;
     readonly href: string;
     readonly labelKey: NavigationKey;
-    readonly prefetch?: boolean;
     readonly query?: string;
 }
 

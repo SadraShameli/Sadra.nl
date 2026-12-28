@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Booking } from '~/lib/accounting/core/types';
-
 import { isMutationOf } from '~/lib/accounting/core/BookingReference';
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { LedgerId } from '~/lib/accounting/core/ids';
+import type { Booking } from '~/lib/accounting/core/types';
 import { bookingToMutationPayload } from '~/lib/accounting/providers/eboekhouden/booking';
 import {
     InExVat,

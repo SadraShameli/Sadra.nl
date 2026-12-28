@@ -2,20 +2,19 @@
 
 import { useTranslations } from 'next-intl';
 
-import type { LedgerId } from '~/lib/accounting/core/ids';
-import type {
-    analyzeMutationActivity,
-    MutationHistory,
-    MutationPeriod,
-} from '~/lib/accounting/visualization';
-
 import { ChartSize } from '~/components/ChartSkeleton';
 import { InfoNote } from '~/components/InfoNote';
 import { useIsPagePending } from '~/components/PendingPage';
 import { ToolPanel } from '~/components/ToolPanel';
 import { SeriesLook } from '~/components/ui/chart/series-look';
 import { EmptyState } from '~/components/ui/empty-state';
+import type { LedgerId } from '~/lib/accounting/core/ids';
 import { MutationHistoryCoverage } from '~/lib/accounting/providers/provider';
+import type {
+    analyzeMutationActivity,
+    MutationHistory,
+    MutationPeriod,
+} from '~/lib/accounting/visualization';
 import { useText } from '~/lib/i18n/useText';
 
 import {

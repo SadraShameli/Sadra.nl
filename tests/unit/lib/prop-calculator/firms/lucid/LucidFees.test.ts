@@ -11,6 +11,7 @@ import {
     RetryKind,
     retryPath,
 } from '~/lib/prop-calculator/core';
+import { firmNotesOf } from '~/lib/prop-calculator/firms';
 import { LucidTrading } from '~/lib/prop-calculator/firms/lucid/LucidTrading';
 
 const lucid = new LucidTrading();
@@ -144,7 +145,9 @@ describe('Lucid reset discounts and 100% codes follow the site formula (N-52 rev
 });
 
 describe('the Lucid fee note describes the VAULT pricing the engine now models (N-52)', () => {
-    const feeNote = lucid.notes.find((note) => note.startsWith('Fee basis'));
+    const feeNote = firmNotesOf(lucid.id).find((note) =>
+        note.startsWith('Fee basis'),
+    );
 
     it('says the add-on and promo are an undiscountable component and drops the old gap caveat', () => {
         expect(feeNote).toBeDefined();

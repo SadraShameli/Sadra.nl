@@ -1,5 +1,5 @@
 import { photoDrift } from './photoDrift';
-import { type TurningScroll } from './TurningScroll';
+import type { TurningScroll } from './TurningScroll';
 
 const STEPS_PER_BEND = 24;
 

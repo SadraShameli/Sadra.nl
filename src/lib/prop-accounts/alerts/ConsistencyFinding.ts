@@ -4,7 +4,7 @@ import {
     usdCentsText,
 } from '~/lib/prop-accounts/core';
 import { ConsistencyRule } from '~/lib/prop-calculator';
-import { type EngineText } from '~/lib/prop-calculator/EngineText';
+import type { EngineText } from '~/lib/prop-calculator/EngineText';
 
 export enum ConsistencyFindingKind {
     EvalWarning = 'consistency-eval-warning',

@@ -1,18 +1,17 @@
 import { sql } from 'drizzle-orm';
 
+import type { Seed } from '~/cli/base/seed-group';
 import type {
     Equipment,
     ForceVector,
     Mechanic,
     MuscleGroup,
 } from '~/lib/lifting/types';
-
 import { db } from '~/server/db';
 import {
     liftingExercise,
     liftingExerciseAlias,
 } from '~/server/db/schemas/lifting';
-import { DatabaseSeeder } from '~/server/db/types';
 
 interface SeedExercise {
     aliases: string[];
@@ -594,9 +593,9 @@ const EXERCISES: readonly SeedExercise[] = [
     },
 ];
 
-export class SeedLiftingExercises extends DatabaseSeeder {
-    readonly name = 'lifting:exercises';
-    override readonly priority = 10;
+export const exercisesSeed: Seed = {
+    isForLive: true,
+    name: 'lifting:exercises',
 
     async run(): Promise<void> {
         for (const ex of EXERCISES) {
@@ -634,5 +633,5 @@ export class SeedLiftingExercises extends DatabaseSeeder {
                     .onConflictDoNothing();
             }
         }
-    }
-}
+    },
+};

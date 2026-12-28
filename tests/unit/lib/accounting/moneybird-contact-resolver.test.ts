@@ -1,8 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import type { ContactsResource } from '~/lib/accounting/providers/moneybird/resources';
-
 import { MoneybirdContactResolver } from '~/lib/accounting/providers/moneybird/contact-resolver';
+import type { ContactsResource } from '~/lib/accounting/providers/moneybird/resources';
 
 function fakeContacts(
     existing: null | { companyName: null | string; id: string },

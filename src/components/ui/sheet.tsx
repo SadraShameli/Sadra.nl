@@ -1,11 +1,11 @@
 'use client';
 
-import type * as React from 'react';
-
 import * as SheetPrimitive from '@radix-ui/react-dialog';
 import { XIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import type * as React from 'react';
 
+import { showFocused } from '~/components/ui/show-focused';
 import { cn } from '~/lib/utilities';
 
 enum SheetSide {
@@ -54,11 +54,12 @@ function SheetContent({
             <SheetOverlay />
             <SheetPrimitive.Content
                 className={cn(
-                    'fixed z-50 flex flex-col gap-4 bg-background shadow-lg transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:animate-in data-[state=open]:duration-500',
+                    'fixed z-50 flex flex-col gap-4 overflow-hidden overscroll-contain bg-background shadow-lg transition ease-in-out data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=open]:animate-in data-[state=open]:duration-500',
                     SHEET_SIDE_CLASS[side],
                     className,
                 )}
                 data-slot="sheet-content"
+                onFocus={showFocused}
                 {...properties}
             >
                 {children}

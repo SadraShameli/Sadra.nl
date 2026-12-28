@@ -1,3 +1,5 @@
+import '~/lib/plainZodWords';
+
 import { z } from 'zod';
 
 export const UNSET_SELECT_VALUE = '';

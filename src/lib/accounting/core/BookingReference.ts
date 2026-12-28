@@ -1,8 +1,7 @@
 import { createHash } from 'node:crypto';
 
-import type { Booking } from '~/lib/accounting/core/types';
-
 import { PART_SEPARATOR } from '~/lib/accounting/core/BookingDescription';
+import type { Booking } from '~/lib/accounting/core/types';
 
 const NOTE_SEPARATOR = ' + ';
 const DESCRIPTION_MAX_LENGTH = 255;

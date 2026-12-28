@@ -1,4 +1,5 @@
 import { availableParallelism } from 'node:os';
+
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -173,7 +174,7 @@ describe('funded DP worker dispatch is deterministic and agrees with the single-
     });
 
     it.skipIf(availableParallelism() < POOL_TEST_WORKER_COUNT + 1)(
-        'gives the same TopStep regime-1 value at two different worker counts, bit for bit, because the dispatch order never reaches the values',
+        'gives the same TopStep regime-1 value at two different worker counts, bit for bit, because the dispatch order never reaches the values (needs a core for every worker and one more)',
         async () => {
             const plan = await registryTopStep();
             const smallerSession = new FundedWorkerSession({

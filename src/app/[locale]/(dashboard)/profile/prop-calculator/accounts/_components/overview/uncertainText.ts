@@ -1,7 +1,7 @@
-import { type LocaleFormat } from '~/lib/i18n/LocaleFormat';
-import { type UncertainValue } from '~/lib/prop-calculator/stats';
+import type { LocaleFormat } from '~/lib/i18n/LocaleFormat';
+import type { UncertainValue } from '~/lib/prop-calculator/stats';
 
-import { type OverviewText } from './OverviewText';
+import type { OverviewText } from './OverviewText';
 
 export function estimateCurrency(
     { currency }: LocaleFormat,

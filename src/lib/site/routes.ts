@@ -1,15 +1,12 @@
-import { z } from 'zod';
-
-import { type AppRoute } from '~/lib/i18n/AppRoute';
+import type { AppRoute } from '~/lib/i18n/AppRoute';
 
 const SAME_ORIGIN_PATH = /^\/(?![/\\])[^\\\p{Cc}]*$/u;
 
+const PROBE_ORIGIN = 'https://origin.invalid';
+
 const EMPTY_QUERY_VALUES: ReadonlySet<unknown> = new Set(['', null, undefined]);
 
-export const sameOriginRouteSchema = z.custom<AppRoute>(
-    (value) => typeof value === 'string' && SAME_ORIGIN_PATH.test(value),
-    'Must be a same-origin path',
-);
+export const SAME_ORIGIN_MESSAGE = 'Must be a same-origin path';
 
 export const routes = {
     accounting: {
@@ -161,8 +158,16 @@ export const disallowedCrawlPaths: readonly string[] = [
 
 export type PathWithQuery<P extends string> = `${P}?${string}` | P;
 
+export function isSameOriginRoute(value: unknown): value is AppRoute {
+    if (typeof value !== 'string' || !SAME_ORIGIN_PATH.test(value))
+        return false;
+    const { origin, pathname } = new URL(value, PROBE_ORIGIN);
+    return origin === PROBE_ORIGIN && !pathname.startsWith('//');
+}
+
 export function parseSameOriginRoute(path: string): AppRoute {
-    return sameOriginRouteSchema.parse(path);
+    if (!isSameOriginRoute(path)) throw new TypeError(SAME_ORIGIN_MESSAGE);
+    return path;
 }
 
 export function sameOriginRoute(pathname: string, query: string): AppRoute {

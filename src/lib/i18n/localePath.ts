@@ -1,6 +1,8 @@
+import { inOwnWords, inSharedWords } from './addressWords';
 import { DEFAULT_LOCALE, type Locale, LOCALES } from './Locale';
 
 const DEFAULT_ALTERNATE = 'x-default';
+const HOME_SLASH = /^\/(?=$|[?#])/u;
 
 export interface LocalizedPath {
     readonly locale: Locale | null;
@@ -8,7 +10,14 @@ export interface LocalizedPath {
 }
 
 export function explicitLocalePath(pathname: string, locale: Locale): string {
-    return pathname === '/' ? `/${locale}` : `/${locale}${pathname}`;
+    if (!pathname.startsWith('/')) return pathname;
+    return `/${locale}${inOwnWords(pathname, locale).replace(HOME_SLASH, '')}`;
+}
+
+export function hasOwnWords(pathname: string): boolean {
+    const { locale, pathname: page } = splitLocale(pathname);
+    const words = inOwnWords(page, locale ?? DEFAULT_LOCALE);
+    return words === withoutLocale(pathname, locale);
 }
 
 export function languageAlternates(
@@ -31,7 +40,11 @@ export function localizedPath(pathname: string, locale: Locale): string {
 export function splitLocale(pathname: string): LocalizedPath {
     const segment = pathname.split('/', 2)[1]?.toLowerCase();
     const locale = LOCALES.find((candidate) => candidate === segment) ?? null;
-    if (locale === null) return { locale, pathname };
+    return { locale, pathname: inSharedWords(withoutLocale(pathname, locale)) };
+}
+
+function withoutLocale(pathname: string, locale: Locale | null): string {
+    if (locale === null) return pathname;
     const rest = pathname.slice(locale.length + 1);
-    return { locale, pathname: rest === '' ? '/' : rest };
+    return rest === '' ? '/' : rest;
 }

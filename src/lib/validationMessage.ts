@@ -1,4 +1,4 @@
-import { type ZodError } from 'zod';
+import type { ZodError } from 'zod';
 
 import { errorText, type TranslateErrorText } from '~/lib/i18n/ErrorText';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';

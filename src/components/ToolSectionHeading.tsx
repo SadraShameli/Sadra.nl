@@ -1,6 +1,6 @@
-import { type ReactNode, type Ref } from 'react';
+import type { ReactNode, Ref } from 'react';
 
-import { type TitleTag } from '~/components/ui/title-tag';
+import type { TitleTag } from '~/components/ui/title-tag';
 import { cn } from '~/lib/utilities';
 
 export function ToolSectionHeading({
@@ -13,8 +13,8 @@ export function ToolSectionHeading({
     readonly as?: TitleTag;
     readonly children: ReactNode;
     readonly className?: string;
-    readonly id?: string;
-    readonly ref?: Ref<HTMLHeadingElement>;
+    readonly id?: string | undefined;
+    readonly ref?: Ref<HTMLHeadingElement> | undefined;
 }) {
     return (
         <Tag

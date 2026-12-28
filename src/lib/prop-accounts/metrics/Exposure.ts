@@ -63,10 +63,10 @@ export interface Exposure {
 }
 
 export interface ExposureEntry extends AccountStateEntry {
-    readonly accountPolicy?: FirmAccountPolicy;
+    readonly accountPolicy?: FirmAccountPolicy | undefined;
     readonly copyGroupId: null | string;
     readonly paidPayoutsSinceLastLiveAccount?: null | number;
-    readonly personalCaps?: PersonalCaps;
+    readonly personalCaps?: PersonalCaps | undefined;
     readonly personalDll?: Dollars | null;
 }
 

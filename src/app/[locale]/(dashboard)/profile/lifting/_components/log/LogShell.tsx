@@ -2,7 +2,7 @@
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Flag } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState, useSyncExternalStore } from 'react';
 import { toast } from 'sonner';
 
 import { PENDING_WORKOUT } from '~/app/[locale]/(dashboard)/profile/lifting/_components/pendingRecords';
@@ -33,7 +33,8 @@ type Settings = RouterOutputs['lifting']['settings']['get'];
 
 const NO_SETS: ReadonlySet<string> = new Set();
 
-const FORGOTTEN_AFTER_MS = 4 * 60 * 60 * 1000;
+const MS_PER_SECOND = 1000;
+const FORGOTTEN_AFTER_MS = 4 * 60 * 60 * MS_PER_SECOND;
 
 export function LogShell({
     initialSettings,
@@ -108,7 +109,7 @@ export function LogShell({
     );
 
     return (
-        <div className="flex flex-col gap-6 pb-24">
+        <div className="flex flex-col gap-6 pb-24 [--bars-above:8rem] [--bars-below:6rem] lg:[--bars-above:4.5rem]">
             <LoadNotice noun={t('nouns.activeWorkout')} query={activeWorkout} />
             <WorkoutBar unsavedCount={unsavedSets.size} workout={workout} />
             {workout.exercises.length === 0 ? (
@@ -276,6 +277,16 @@ function lastCompletedAt(
     return times.length === 0 ? undefined : new Date(Math.max(...times));
 }
 
+function subscribeToSeconds(onTick: () => void): () => void {
+    onTick();
+    const tick = setInterval(onTick, MS_PER_SECOND);
+    return () => clearInterval(tick);
+}
+
+function unknownOnServer(): undefined {
+    return;
+}
+
 function WorkoutBar({
     unsavedCount,
     workout,
@@ -286,19 +297,24 @@ function WorkoutBar({
     const { format, t } = useText('lifting');
     const isPending = useIsPagePending();
     const formatDateTime = useDisplayDateTime();
-    const [now, setNow] = useState<number>();
-    useEffect(() => {
-        if (isPending) return;
-        setNow(Date.now());
-        const tick = setInterval(() => setNow(Date.now()), 1000);
-        return () => clearInterval(tick);
-    }, [isPending]);
     const startedAt = workout.startedAt.getTime();
+    const elapsedSeconds = useSyncExternalStore(
+        subscribeToSeconds,
+        () =>
+            isPending
+                ? undefined
+                : Math.round((Date.now() - startedAt) / MS_PER_SECOND),
+        unknownOnServer,
+    );
+    const now =
+        elapsedSeconds === undefined
+            ? undefined
+            : startedAt + elapsedSeconds * MS_PER_SECOND;
     const isForgotten =
         now !== undefined && now - startedAt > FORGOTTEN_AFTER_MS;
     return (
         <div
-            className="sticky top-14 z-10 -mx-4 flex items-center justify-between gap-4 border-y border-line bg-ground px-4 py-3 lg:-top-6 lg:-mx-6 lg:px-6"
+            className="sticky top-14 z-10 -mx-4 flex items-center justify-between gap-4 border-y border-line bg-ground px-4 py-3 [--bars-above:3.5rem] lg:-top-6 lg:-mx-6 lg:px-6 lg:[--bars-above:0px]"
             data-slot="workout-bar"
         >
             <div className="flex min-w-0 flex-col gap-0.5">

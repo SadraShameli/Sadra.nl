@@ -53,7 +53,7 @@ vi.mock('next/navigation', () => ({
     }),
 }));
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { recorded } = harness;
     return trpcDoubleReact({
         procedures: {
@@ -231,6 +231,25 @@ describe('the workout log', () => {
         expect(document.body.textContent).toContain(
             '1 set has changes that are not saved. They will be lost.',
         );
+    });
+
+    it('counts the seconds since the workout started', () => {
+        vi.useFakeTimers({
+            toFake: ['Date', 'clearInterval', 'setInterval'],
+        });
+        try {
+            harness.active = openWorkout([loggedSet(null)]);
+            render();
+            act(() => {
+                vi.advanceTimersByTime(5000);
+            });
+            expect(
+                document.querySelector('[data-slot="workout-bar"]')
+                    ?.textContent,
+            ).toContain('5 s');
+        } finally {
+            vi.useRealTimers();
+        }
     });
 
     it('says how long a forgotten workout without finished sets will count', async () => {

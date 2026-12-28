@@ -1,14 +1,11 @@
 'use client';
 
-import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Building2, Pencil, Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
-
-import type { propFirmEngagementOutputSchema } from '~/lib/schemas/propRecordOutputs';
 
 import { useTodayIsoDate } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
 import { ACCOUNT_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
@@ -20,7 +17,7 @@ import {
 import {
     EVENT_LIST_INPUT,
     LEDGER_LIST_INPUT,
-} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/overviewModel';
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import { PendingBadge } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/PendingBadge';
 import { PendingTwoLines } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/PendingTwoLines';
 import {
@@ -50,10 +47,11 @@ import { Dialog } from '~/components/ui/dialog';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { IsoDatePicker } from '~/components/ui/iso-date-picker';
 import { SkeletonText } from '~/components/ui/skeleton';
-import { useSession } from '~/lib/auth/client';
+import { useOnLeave } from '~/components/useOnLeave';
+import { useSession } from '~/lib/auth/useSession';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { Link } from '~/lib/i18n/navigation';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     type ExternalFirmName,
@@ -80,10 +78,12 @@ import {
     type FirmRosterEntry,
     liveTransferUnavailableText,
 } from '~/lib/prop-accounts/firms';
-import { type SampledEstimate } from '~/lib/prop-accounts/metrics';
+import type { SampledEstimate } from '~/lib/prop-accounts/metrics';
 import { DEFAULT_RULEBOOK } from '~/lib/prop-calculator/advisor';
 import { firmEngagementSetSchema } from '~/lib/schemas/propAccounts';
+import type { propFirmEngagementOutputSchema } from '~/lib/schemas/propRecordOutputs';
 import { routes } from '~/lib/site/routes';
+import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { firmsModelOf } from './firmsModel';
@@ -128,7 +128,7 @@ export function FirmsView() {
     const accountsText = useText('propAccounts');
     const today = useTodayIsoDate();
     const api = useTRPC();
-    const session = useSession();
+    const userId = useSession().data?.user.id;
     const accountsQuery = useQuery(
         api.propAccounts.account.list.queryOptions(ACCOUNT_LIST_INPUT),
     );
@@ -163,11 +163,12 @@ export function FirmsView() {
     const trades = edgeQuery.data?.summary.sampleSize ?? 0;
     const isHeld = useIsPagePending();
     const [editing, setEditing] = useState<FirmRosterEntry | null>(null);
+    useOnLeave(() => setEditing(null));
 
     const model = useMemo(() => {
         if (
             isHeld ||
-            session.data?.user.id === undefined ||
+            userId === undefined ||
             accountsQuery.data === undefined ||
             eventsQuery.data === undefined ||
             feesQuery.data === undefined ||
@@ -175,7 +176,7 @@ export function FirmsView() {
         ) {
             return null;
         }
-        const ledger = PortfolioLedger.fromRows(session.data.user.id, {
+        const ledger = PortfolioLedger.fromRows(userId, {
             accounts: accountsQuery.data,
             events: eventsQuery.data,
             fees: feesQuery.data,
@@ -196,9 +197,9 @@ export function FirmsView() {
         isHeld,
         payoutsQuery.data,
         rulebook,
-        session.data?.user.id,
         today,
         trades,
+        userId,
     ]);
 
     const isRosterLoading =
@@ -285,11 +286,13 @@ export function FirmsView() {
                                 cell: ({ row: { original: entry } }) => (
                                     <>
                                         <div>
-                                            {firmKeyLabel(
-                                                accountsText,
-                                                entry.firmKey,
-                                                externalFirms,
-                                            )}
+                                            <bdi>
+                                                {firmKeyLabel(
+                                                    accountsText,
+                                                    entry.firmKey,
+                                                    externalFirms,
+                                                )}
+                                            </bdi>
                                         </div>
                                         {entry.firstPurchaseOn !== null && (
                                             <div className="text-xs font-normal whitespace-nowrap text-muted-foreground">

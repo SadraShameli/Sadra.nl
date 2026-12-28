@@ -1,5 +1,5 @@
-import { type lifetimeCapMessages } from '~/lib/i18n/messages/en/propAccounts/lifetimeCap';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { lifetimeCapMessages } from '~/lib/i18n/messages/en/propAccounts/lifetimeCap';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchLifetimeCapMessages: Translated<typeof lifetimeCapMessages> =
     {

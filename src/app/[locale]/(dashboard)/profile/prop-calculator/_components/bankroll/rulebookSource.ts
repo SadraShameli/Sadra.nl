@@ -1,4 +1,4 @@
-import { type ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
+import type { ToolPagesText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ToolPagesText';
 import { CopySplitFundedSource } from '~/lib/prop-calculator/advisor/policy';
 
 export enum RulebookOwner {

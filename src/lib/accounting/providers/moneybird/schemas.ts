@@ -124,7 +124,7 @@ export interface CreateContactRequest {
 }
 
 export interface CreateInvoiceRequest {
-    contactId?: string;
+    contactId?: string | undefined;
     date: string;
     detailsAttributes: DetailAttribute[];
     reference: string;

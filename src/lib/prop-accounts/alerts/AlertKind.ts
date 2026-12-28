@@ -1,4 +1,4 @@
-import { type AccountsText } from '~/lib/prop-accounts/core';
+import type { AccountsText } from '~/lib/prop-accounts/core';
 
 export enum AlertKind {
     BankrollLossRiskAboveThreshold = 'bankroll-loss-risk-above-threshold',

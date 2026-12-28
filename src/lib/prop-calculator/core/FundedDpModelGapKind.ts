@@ -1,4 +1,4 @@
-import { type Dollars } from './lib/units';
+import type { Dollars } from './lib/units';
 
 export enum FundedDpModelGapKind {
     CalendarWeekInactivityIgnored = 'calendar-week-inactivity-ignored',

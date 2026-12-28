@@ -1,5 +1,4 @@
 import type { ReactElement } from 'react';
-
 import { Heading, Text } from 'react-email';
 
 import { EmailKind } from '~/lib/email/EmailKind';
@@ -8,12 +7,13 @@ import {
     notificationSettingsUrl,
 } from '~/lib/email/NotificationEmail';
 import { BaseEmail } from '~/lib/email/templates/base';
-import { type TextContext } from '~/lib/i18n/Translator';
+import type { TextContext } from '~/lib/i18n/Translator';
+import { Written } from '~/server/email/written';
 
 interface DeviceCreatedTemplateProperties {
     deviceId: number;
     deviceName: string;
-    locationName?: string;
+    locationName?: string | undefined;
 }
 
 export class DeviceCreatedEmail extends NotificationEmail {
@@ -31,7 +31,7 @@ export class DeviceCreatedEmail extends NotificationEmail {
         this.to = to;
     }
 
-    protected content(): ReactElement {
+    content(): ReactElement {
         return <DeviceCreatedTemplate text={this.text} {...this.parameters} />;
     }
 }
@@ -48,6 +48,7 @@ function DeviceCreatedTemplate({
             notificationSettingsUrl={notificationSettingsUrl()}
             preview={t('device.preview', { device: deviceName })}
             text={text}
+            title={t('device.subject')}
         >
             <Heading className="m-0 mb-4 font-serif text-3xl font-normal text-ink">
                 {t('device.title')}
@@ -55,7 +56,10 @@ function DeviceCreatedTemplate({
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 {t('device.name')}
             </Text>
-            <Text className="m-0 text-sm/snug text-ink-soft">{deviceName}</Text>
+            <Written
+                className="m-0 text-sm/snug text-ink-soft"
+                text={deviceName}
+            />
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 {t('device.id')}
             </Text>
@@ -63,9 +67,10 @@ function DeviceCreatedTemplate({
             <Text className="mt-4 mb-0.5 text-[11px] font-semibold tracking-wide text-ink-muted uppercase">
                 {t('labels.location')}
             </Text>
-            <Text className="m-0 text-sm/snug text-ink-soft">
-                {locationName}
-            </Text>
+            <Written
+                className="m-0 text-sm/snug text-ink-soft"
+                text={locationName}
+            />
         </BaseEmail>
     );
 }

@@ -1,5 +1,5 @@
-import { type liftingLogMessages } from '~/lib/i18n/messages/en/lifting/log';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { liftingLogMessages } from '~/lib/i18n/messages/en/lifting/log';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchLiftingLogMessages: Translated<typeof liftingLogMessages> = {
     addExercise: 'Oefening toevoegen',

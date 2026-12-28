@@ -1,20 +1,19 @@
 import { describe, expect, it } from 'vitest';
+import { ACCOUNTS_TEXT, englishPart } from '~tests/stubs/accountsText';
 
-import { type BustEvidenceItem } from '~/lib/prop-accounts/conduct';
+import type { BustEvidenceItem } from '~/lib/prop-accounts/conduct';
 import {
     BustDiagnosisKind,
     bustDiagnosisOf,
     BustEvidenceKind,
 } from '~/lib/prop-accounts/conduct';
-import { accountsMessage } from '~/lib/prop-accounts/core';
 import {
+    accountsMessage,
     BustCause,
     RuleViolationKind,
     ruleViolationKindLabel,
     usdCents,
 } from '~/lib/prop-accounts/core';
-
-import { ACCOUNTS_TEXT, englishPart } from '../../../../stubs/accountsText';
 
 const NO_DECISIONS: never[] = [];
 const NO_VIOLATIONS: never[] = [];

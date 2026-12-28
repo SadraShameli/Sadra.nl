@@ -1,5 +1,5 @@
-import { type liftingTodayMessages } from '~/lib/i18n/messages/en/lifting/today';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { liftingTodayMessages } from '~/lib/i18n/messages/en/lifting/today';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchLiftingTodayMessages: Translated<
     typeof liftingTodayMessages

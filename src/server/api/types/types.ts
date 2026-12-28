@@ -1,5 +1,5 @@
-import { type PublicDevice, type ReadingsPeriod } from '~/lib/schemas/sensor';
-import { type sensor } from '~/server/db/schemas/iot';
+import type { PublicDevice, ReadingsPeriod } from '~/lib/schemas/sensor';
+import type { sensor } from '~/server/db/schemas/iot';
 
 export type GetDeviceProperties = PublicDevice & {
     sensors: number[];
@@ -21,7 +21,7 @@ export interface ReadingRecord {
 }
 
 export interface Result<DataType> {
-    data?: DataType;
+    data?: DataType | undefined;
     error?: unknown;
-    status?: number;
+    status?: number | undefined;
 }

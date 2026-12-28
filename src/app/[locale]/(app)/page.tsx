@@ -1,10 +1,12 @@
-import { type Metadata } from 'next';
+import type { Metadata } from 'next';
 
 import { PageTransition } from '~/components/PageTransition';
 import { ScopedMessages } from '~/components/ScopedMessages';
+import { SerifPreload } from '~/components/SerifPreload';
 import { serverText } from '~/lib/i18n/serverText';
-import { homepageContent, siteContent } from '~/lib/site/content';
+import { siteContent } from '~/lib/site/content';
 import { emphasisHeading } from '~/lib/site/emphasisHeading';
+import { homepageContent } from '~/lib/site/homepageContent';
 import { HomeSectionId } from '~/lib/site/homeSections';
 import { buildPublicPageMetadata } from '~/lib/site/metadata';
 import { routes } from '~/lib/site/routes';
@@ -17,7 +19,7 @@ import { HeroStage } from './_components/home/hero/HeroStage';
 import { PortfolioDrive } from './_components/home/portfolio/PortfolioDrive';
 import { SectionRail } from './_components/home/rail/SectionRail';
 import { SensorHubSection } from './_components/home/SensorHubSection';
-import ReadingSection from './_components/Reading/Reading';
+import { NearReading } from './_components/Reading/NearReading';
 import { RecordingSection } from './_components/Recording/RecordingSection';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -38,6 +40,7 @@ export default async function HomePage() {
     const text = await serverText('site');
     return (
         <PageTransition>
+            <SerifPreload />
             <ScopedMessages namespaces={['sensorHub', 'site']}>
                 <main className="app-home overflow-x-clip">
                     <HeroStage />
@@ -62,7 +65,7 @@ export default async function HomePage() {
                                 </p>
                             </div>
                             <ConsoleRise>
-                                <ReadingSection />
+                                <NearReading />
                             </ConsoleRise>
                         </ChapterBody>
                     </Chapter>

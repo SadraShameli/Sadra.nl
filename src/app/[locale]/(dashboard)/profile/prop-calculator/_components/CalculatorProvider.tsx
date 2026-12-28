@@ -17,6 +17,10 @@ import {
     type SimInputs,
     type SimOutputs,
 } from '~/lib/prop-calculator';
+import type {
+    BankrollParameters,
+    SizingObjective,
+} from '~/lib/prop-calculator/advisor';
 import { useTRPC } from '~/trpc/react';
 
 import {
@@ -31,7 +35,7 @@ import {
     type LadderSlotEvent,
 } from './ladderResultSlot';
 import { type CalculatorState, ChartType } from './types';
-import { type UnreadLinkField } from './unreadLinkFields';
+import type { UnreadLinkField } from './unreadLinkFields';
 import { encodeState, type EncodeStateOptions } from './urlState';
 import { type BaseSimulationRun, useBaseSimulation } from './useBaseSimulation';
 import {
@@ -96,6 +100,11 @@ export interface CalculatorProviderActions extends CalculatorActions {
 export interface ObjectiveChoice {
     automaticBasis: AutomaticObjectiveBasis | null;
     queryFailure: null | ObjectiveQueryFailure;
+}
+
+interface AutomaticChoice {
+    basis: AutomaticObjectiveBasis;
+    objective: SizingObjective;
 }
 
 interface CalculatorContextValues {
@@ -164,8 +173,6 @@ export function CalculatorProvider({ children }: CalculatorProviderProperties) {
     const { objective } = calculator.state;
     const initialObjective = useRef(objective);
     const hasChosenObjectiveReference = useRef(false);
-    const [automaticBasis, setAutomaticBasis] =
-        useState<AutomaticObjectiveBasis | null>(null);
     const {
         hasSession,
         isQueryError: isRulebookError,
@@ -187,26 +194,18 @@ export function CalculatorProvider({ children }: CalculatorProviderProperties) {
         }),
         [availableCents, hasSession, isSummaryPending],
     );
-    useEffect(() => {
-        if (!hasSession || availableCents === undefined || rulebook === null) {
-            rememberAutomaticObjective(null);
-            setAutomaticBasis(null);
-            return;
-        }
-        const automatic = signedInAutomaticObjective({
-            availableCents,
-            bankroll: rulebook.bankroll,
-        });
-        rememberAutomaticObjective(automatic);
-        setAutomaticBasis(
-            automatic === null
+    const automatic = useMemo(
+        () =>
+            !hasSession || availableCents === undefined || rulebook === null
                 ? null
-                : {
-                      availableCents,
-                      switchCents: rulebook.bankroll.objectiveSwitchCents,
-                  },
-        );
-    }, [availableCents, hasSession, rememberAutomaticObjective, rulebook]);
+                : automaticChoiceOf(availableCents, rulebook.bankroll),
+        [availableCents, hasSession, rulebook],
+    );
+    const automaticObjective = automatic?.objective ?? null;
+    const automaticBasis = automatic?.basis ?? null;
+    useEffect(() => {
+        rememberAutomaticObjective(automaticObjective);
+    }, [automaticObjective, rememberAutomaticObjective]);
     useEffect(() => {
         if (
             !hasSession ||
@@ -363,6 +362,22 @@ export function useLabSlots(): CalculatorLabSlots {
 
 export function useObjectiveChoice(): ObjectiveChoice {
     return useContext(ObjectiveChoiceContext);
+}
+
+function automaticChoiceOf(
+    availableCents: number,
+    bankroll: BankrollParameters,
+): AutomaticChoice | null {
+    const objective = signedInAutomaticObjective({ availableCents, bankroll });
+    return objective === null
+        ? null
+        : {
+              basis: {
+                  availableCents,
+                  switchCents: bankroll.objectiveSwitchCents,
+              },
+              objective,
+          };
 }
 
 function CalculatorContexts({

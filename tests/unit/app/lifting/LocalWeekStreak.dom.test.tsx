@@ -14,7 +14,7 @@ const harness = vi.hoisted(() => ({
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 vi.mock('~/trpc/react', async () => {
-    const { trpcDoubleReact } = await import('../../../stubs/trpcDouble');
+    const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const { volumeAnalyzer } = await import('~/lib/lifting/math/volume');
     const training = () => ({
         lastWorkout: null,
@@ -137,6 +137,20 @@ describe('weekly streaks in the time zone of the lifter', () => {
         expect(textOf(<AnalyticsDashboard now={new Date()} />)).toContain(
             'Weeks in a row3 weeksYour longest so far',
         );
+    });
+
+    it('starts a new week while the page stays open', () => {
+        vi.useFakeTimers({ now: at('2026-06-07T23:58:00+02:00') });
+        harness.sessions = [
+            at('2026-06-02T18:00:00+02:00'),
+            at('2026-06-04T18:00:00+02:00'),
+        ];
+        expect(textOf(<TodayHero />)).toContain('Workouts this week2');
+        act(() => {
+            vi.advanceTimersByTime(5 * 60_000);
+        });
+        expect(container.textContent).toContain('Workouts this week0');
+        expect(container.textContent).toContain('Weeks in a row1 week');
     });
 
     it('leaves the count open in the server markup, which has another time zone', () => {

@@ -1,5 +1,6 @@
 import { defineCommand } from 'citty';
 
+import { ui } from '~/cli/base/ui';
 import { failureText } from '~/cli/commands/prop/engineText';
 import {
     readReplayRun,
@@ -12,7 +13,6 @@ import {
     monteCarloArguments,
     TablePrinter,
 } from '~/cli/commands/prop/shared';
-import { ui } from '~/cli/ui';
 import { formatPercent } from '~/lib/format';
 import { edgeReportsOf } from '~/lib/prop-calculator/replay';
 

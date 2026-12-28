@@ -14,7 +14,7 @@ import {
     type LadderSearchState,
 } from './ladderSearchTypes';
 import { simInputsCacheKey, SimInputsKeyField } from './simInputsCacheKey';
-import { type ToolsText } from './ToolsText';
+import type { ToolsText } from './ToolsText';
 
 export enum LadderSlotEvent {
     Cancelled = 'cancelled',

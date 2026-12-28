@@ -9,11 +9,11 @@ import {
     type CustomProgramInput,
     programCategorySchema,
 } from '~/lib/lifting/schemas';
-import {
-    type ProgramBlock,
-    type ProgramCategory,
-    type ProgramDay,
-    type ProgramSchedule,
+import type {
+    ProgramBlock,
+    ProgramCategory,
+    ProgramDay,
+    ProgramSchedule,
 } from '~/lib/lifting/types';
 import { formBoundedNumberSchema } from '~/lib/schemas/formNumber';
 import { formNameSchema, tooLongText } from '~/lib/schemas/formText';
@@ -76,7 +76,7 @@ export interface ProgramDraft {
 export interface WeekDraft {
     readonly days: readonly DayDraft[];
     readonly id: string;
-    readonly name?: string;
+    readonly name?: string | undefined;
 }
 
 interface StoredProgram {

@@ -1,8 +1,9 @@
 import { globSync, readFileSync } from 'node:fs';
+
 import { describe, expect, it, vi } from 'vitest';
 
+import { generateMetadata as siteNotFound } from '~/app/[locale]/(app)/not-found';
 import { generateMetadata as dashboardNotFound } from '~/app/[locale]/(dashboard)/profile/not-found';
-import { generateMetadata as siteNotFound } from '~/app/[locale]/not-found';
 
 vi.mock('~/app/[locale]/(app)/_components/SiteChrome', () => ({}));
 vi.mock('~/components/StatusScreen', () => ({}));

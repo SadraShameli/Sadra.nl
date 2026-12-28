@@ -1,4 +1,4 @@
-import { type SVGProps } from 'react';
+import type { SVGProps } from 'react';
 
 type GithubIconProperties = SVGProps<SVGSVGElement> & { colored?: boolean };
 

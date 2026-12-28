@@ -3,10 +3,10 @@ import { z } from 'zod';
 export interface AccountState {
     balance: number;
     bestDayProfit: number;
-    calendarWeekSessionsElapsed?: number;
-    calendarWeekSessionsTraded?: number;
+    calendarWeekSessionsElapsed?: number | undefined;
+    calendarWeekSessionsTraded?: number | undefined;
     consecutiveIdleDays: number;
-    elapsedDays?: number;
+    elapsedDays?: number | undefined;
     intradayHighProfit: number;
     peakDayCloseProfit: number;
     peakIntradayProfit: number;

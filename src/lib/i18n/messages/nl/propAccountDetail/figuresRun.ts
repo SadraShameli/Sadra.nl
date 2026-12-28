@@ -1,5 +1,5 @@
-import { type accountDetailFiguresRunMessages } from '~/lib/i18n/messages/en/propAccountDetail/figuresRun';
-import { type Translated } from '~/lib/i18n/messages/Translated';
+import type { accountDetailFiguresRunMessages } from '~/lib/i18n/messages/en/propAccountDetail/figuresRun';
+import type { Translated } from '~/lib/i18n/messages/Translated';
 
 export const dutchAccountDetailFiguresRunMessages: Translated<
     typeof accountDetailFiguresRunMessages

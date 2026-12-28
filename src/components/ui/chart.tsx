@@ -5,6 +5,12 @@ import * as RechartsPrimitive from 'recharts';
 
 import { CHART_SIZE_CLASS, ChartSize } from '~/components/ChartSkeleton';
 import {
+    CHART_FRAME_CLASS,
+    ChartHeader,
+    ChartXAxisLabel,
+} from '~/components/ui/chart/chart-frame';
+import { ChartNameContext } from '~/components/ui/chart/chart-name';
+import {
     type SeriesLook,
     SeriesPatterns,
     SeriesShape,
@@ -40,23 +46,22 @@ export function useChart() {
 
 const INITIAL_DIMENSION = { height: 200, width: 320 } as const;
 
-const FRAME_CLASS = 'flex w-full min-w-0 flex-col gap-2 text-xs text-ink-muted';
-
 const PLOT_CLASS =
     'relative flex min-h-0 w-full flex-1 justify-center [&_.recharts-cartesian-axis-tick-value]:fill-ink-muted! [&_.recharts-cartesian-grid_line[stroke="#ccc"]]:stroke-line-strong [&_.recharts-curve.recharts-tooltip-cursor]:stroke-line-hover [&_.recharts-layer]:outline-none [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-surface-high [&_.recharts-rectangle.recharts-tooltip-cursor]:stroke-none [&_.recharts-sector]:outline-none [&_.recharts-surface]:overflow-visible [&_.recharts-surface]:outline-none';
 
 type ChartContainerProperties = React.ComponentProps<'div'> & {
-    readonly children: React.ComponentProps<
-        typeof RechartsPrimitive.ResponsiveContainer
-    >['children'];
+    readonly children: React.ReactElement<React.AriaAttributes>;
     readonly config: ChartConfig;
     readonly hasLegend?: boolean;
-    readonly size?: ChartSize;
+    readonly size?: ChartSize | undefined;
     readonly xAxisLabel?: string;
     readonly yAxisLabel?: string;
 };
 
 export function ChartContainer({
+    'aria-describedby': describedBy,
+    'aria-label': label,
+    'aria-labelledby': labelledBy,
     children,
     className,
     config,
@@ -71,13 +76,20 @@ export function ChartContainer({
         () => ({ config, patternPrefix }),
         [config, patternPrefix],
     );
+    const panelName = React.use(ChartNameContext);
+    const ownName = { 'aria-label': label, 'aria-labelledby': labelledBy };
+    const hasOwnName = label !== undefined || labelledBy !== undefined;
     const named = Object.entries(config).filter(
         ([, series]) => series.isOutsideLegend !== true,
     );
     return (
         <ChartContext.Provider value={context}>
             <div
-                className={cn(FRAME_CLASS, CHART_SIZE_CLASS[size], className)}
+                className={cn(
+                    CHART_FRAME_CLASS,
+                    CHART_SIZE_CLASS[size],
+                    className,
+                )}
                 data-slot="chart"
                 {...properties}
             >
@@ -112,60 +124,14 @@ export function ChartContainer({
                         minWidth={0}
                         width="100%"
                     >
-                        {children}
+                        {React.cloneElement(children, {
+                            ...(hasOwnName ? ownName : panelName),
+                            'aria-describedby': describedBy,
+                        })}
                     </RechartsPrimitive.ResponsiveContainer>
                 </div>
                 <ChartXAxisLabel>{xAxisLabel}</ChartXAxisLabel>
             </div>
         </ChartContext.Provider>
-    );
-}
-
-export function ChartPlaceholderFrame({
-    children,
-    size = ChartSize.Standard,
-    xAxisLabel,
-    yAxisLabel,
-}: {
-    readonly children: React.ReactNode;
-    readonly size?: ChartSize;
-    readonly xAxisLabel?: string;
-    readonly yAxisLabel?: string;
-}) {
-    return (
-        <div
-            aria-busy="true"
-            className={cn(FRAME_CLASS, CHART_SIZE_CLASS[size])}
-            data-slot="chart"
-        >
-            <ChartHeader yAxisLabel={yAxisLabel} />
-            {children}
-            <ChartXAxisLabel>{xAxisLabel}</ChartXAxisLabel>
-        </div>
-    );
-}
-
-function ChartHeader({
-    children,
-    yAxisLabel,
-}: {
-    readonly children?: React.ReactNode;
-    readonly yAxisLabel?: string;
-}) {
-    return children || yAxisLabel !== undefined ? (
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-            {children}
-            {yAxisLabel !== undefined && (
-                <span className="ml-auto text-right">{yAxisLabel}</span>
-            )}
-        </div>
-    ) : null;
-}
-
-function ChartXAxisLabel({ children }: { readonly children?: string }) {
-    return children === undefined ? null : (
-        <span className="text-center" data-slot="chart-x-label">
-            {children}
-        </span>
     );
 }

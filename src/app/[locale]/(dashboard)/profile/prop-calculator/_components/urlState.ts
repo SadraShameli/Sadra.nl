@@ -1,3 +1,5 @@
+import '~/lib/plainZodWords';
+
 import { z } from 'zod';
 
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';
@@ -30,6 +32,10 @@ import {
     UrlFlag,
 } from '~/lib/schemas/url';
 
+import { clampNumber, clampStateToPlan } from './clamp';
+import { ALL_PAGE_STATE_BLOBS, LAB_URL_PARAMETER } from './pageQuery';
+import { dropScenarioClaims } from './scenarioClaim';
+import { PageStateBlob } from './toolCatalog';
 import type {
     CalculatorState,
     LabLinkOutcome,
@@ -37,10 +43,6 @@ import type {
     LinkParameterOutcomes,
     PortfolioEntry,
 } from './types';
-
-import { clampNumber, clampStateToPlan } from './clamp';
-import { ALL_PAGE_STATE_BLOBS, LAB_URL_PARAMETER } from './pageQuery';
-import { PageStateBlob } from './toolCatalog';
 import { LabLinkStatus, LinkParameter, SizingMode } from './types';
 
 export enum ObjectiveUrlMode {
@@ -678,6 +680,19 @@ const SCENARIOS_KEY = 'propCalc.scenarios.v1';
 
 export type SavedScenarioRecord = SavedScenarioRecordSchema;
 
+export function forgetScenarios(copied: readonly SavedScenarioRecord[]): void {
+    if (copied.length === 0) return;
+    persistScenarios(
+        loadScenarios().filter(
+            ({ name, params }) =>
+                !copied.some(
+                    (scenario) =>
+                        scenario.name === name && scenario.params === params,
+                ),
+        ),
+    );
+}
+
 export function loadScenarios(): SavedScenarioRecord[] {
     if (typeof window === 'undefined') return [];
     try {
@@ -694,6 +709,8 @@ export function loadScenarios(): SavedScenarioRecord[] {
 export function persistScenarios(scenarios: SavedScenarioRecord[]): void {
     if (typeof window === 'undefined') return;
     try {
+        if (scenarios.length === 0 || loadScenarios().length === 0)
+            dropScenarioClaims();
         window.localStorage.setItem(SCENARIOS_KEY, JSON.stringify(scenarios));
     } catch {
         return;

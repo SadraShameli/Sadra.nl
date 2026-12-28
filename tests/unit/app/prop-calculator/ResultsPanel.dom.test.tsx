@@ -1,7 +1,6 @@
-import type * as Recharts from 'recharts';
-
 import { act, cloneElement, type ReactElement, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
+import type * as Recharts from 'recharts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('recharts', async (importOriginal) => {
@@ -12,6 +11,11 @@ vi.mock('recharts', async (importOriginal) => {
             cloneElement(children, { height: 200, width: 400 } as never),
     };
 });
+
+import {
+    mffProLifetimeCapFixture,
+    WINNING_TRADER,
+} from '~tests/unit/lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import ResultsPanel from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ResultsPanel';
@@ -29,11 +33,7 @@ import {
 } from '~/lib/prop-calculator';
 import { mean } from '~/lib/prop-calculator/stats';
 
-import {
-    mffProLifetimeCapFixture,
-    WINNING_TRADER,
-} from '../../lib/prop-calculator/fixtures/mffProLifetimeCapFixture';
-import { hasComputingIndicator } from './computingIndicator';
+import { hasComputingIndicator, hasSilencedVoice } from './computingIndicator';
 import { missingValueText } from './missingValue';
 import {
     statStripCaption,
@@ -186,11 +186,11 @@ describe('ResultsPanel says a recompute is running in words, not by dimming the 
     }
 
     it.each([true, false])(
-        'shows the Computing status and marks the panel busy only while pending (%s), never by opacity',
+        'shows that it computes only while pending (%s), never by opacity, and silences no voice',
         (isPending) => {
             const panel = renderedPanel(isPending);
             expect(hasComputingIndicator(panel)).toBe(isPending);
-            expect(panel?.getAttribute('aria-busy') === 'true').toBe(isPending);
+            expect(hasSilencedVoice(container)).toBe(false);
             expect(panel?.className).not.toMatch(/\bopacity-/);
         },
     );

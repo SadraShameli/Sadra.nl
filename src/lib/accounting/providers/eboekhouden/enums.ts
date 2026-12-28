@@ -85,7 +85,10 @@ export function isVatCode(value: string): value is VatCode {
 
 export function parseVatCode(value: string): VatCode {
     if (!isVatCode(value)) {
-        throw new Error(`Invalid eBoekhouden VAT code: "${value}"`);
+        throw Object.assign(
+            new Error(`Invalid eBoekhouden VAT code: "${value}"`),
+            { input: value },
+        );
     }
     return value;
 }

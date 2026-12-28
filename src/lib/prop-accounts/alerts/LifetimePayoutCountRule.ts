@@ -9,7 +9,7 @@ import {
     PayoutGate,
 } from '~/lib/prop-calculator/core';
 
-import { type AccountAlert } from './AccountAlert';
+import type { AccountAlert } from './AccountAlert';
 import {
     isActive,
     type MonitoredAccount,

@@ -31,7 +31,7 @@ import {
     type UncertainValue,
 } from '~/lib/prop-calculator/stats';
 
-import { type AdviceSource } from './AdviceSource';
+import type { AdviceSource } from './AdviceSource';
 import { applyEnginePolicy } from './EnginePolicyBuilder';
 import { payoutAfterSnapshotReason } from './PayoutBlockReason';
 import { applyPersonalDayLimits, type EnginePolicy } from './policy';

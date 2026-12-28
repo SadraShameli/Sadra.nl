@@ -1,10 +1,10 @@
 # instant-nav rig: sadra.nl
 
-- BUILD: `EXPOSE_TESTING_API=1 bun run build`, then `bun run start -p 3000`. The testing API is compiled in only when `EXPOSE_TESTING_API=1` is set during the build.
-- URL: `http://localhost:3000`. It must match `NEXT_PUBLIC_SERVER_URL`, the only origin better-auth trusts, or the API sign-in returns 403 `INVALID_ORIGIN`. Stop `next dev` first; it holds the same port.
-- TEST: `PLAYWRIGHT_NO_SERVER=1 PLAYWRIGHT_BASE_URL=http://localhost:3000 E2E_ROOT_EMAIL=... E2E_ROOT_PASSWORD=... bunx playwright test tests/e2e/instant`
-- CONTEXT: root routes sign in through `tests/e2e/support/rootSession.ts`, a POST to `/api/auth/sign-in/email` on the page's request context, so no session file is written. Use a root account on the database the server runs against; locally that is the docker-compose Postgres with `DATABASE_URL` pointing at `localhost:5432`.
+- BUILD: `bun run test:e2e` builds the site before it runs the browser tests. The build needs `EXPOSE_TESTING_API=1`, or `instant()` has nothing to talk to, and `NEXT_PUBLIC_SERVER_URL` set to the `baseURL` of `playwright.config.ts`, because Next.js writes that address into the program.
+- URL: `http://localhost` with a port that `playwright.config.ts` derives from the folder of the checkout. It must match the `NEXT_PUBLIC_SERVER_URL` of the build, the only origin better-auth trusts, or the API sign-in returns 403 `INVALID_ORIGIN`. Playwright starts and stops the program itself; `next dev` on port 3200 may keep running.
+- TEST: `E2E_DATABASE_URL=... bun run playwright test --project private instant` on a build made as above.
+- CONTEXT: root routes use `rootTest` of `tests/e2e/support/rootSession.ts` with the tag `PRIVATE`. Each worker logs in once, gives its session to all its tests and logs that one session out at the end; no session file is written. A test that logs out or ends sessions needs a session of its own. The root account and its data come from `tests/e2e/support/makeSiteDatabase.ts`, which makes a database for the run on the local server of `E2E_DATABASE_URL`.
 - DRIFT: an empty local database still renders the accounting dashboard's Run controls card, so the markers do not depend on seeded data.
-- LIMITS: better-auth limits email sign-in to a few attempts per 10 seconds in production builds; back-to-back reruns fail the sign-in with 429. Wait 10 seconds between runs.
+- LIMITS: better-auth allows three email sign-ins per 10 seconds per address and 120 session requests per minute per session. Each worker therefore signs in once, from a test address of its own in `x-real-ip`.
 - KNOWN: after an initial-load `instant()` releases, this app keeps the Suspense fallback until the next navigation, on every route checked. The specs reload before asserting the completed UI.
 - LIVENESS: n/a; local build and start.
