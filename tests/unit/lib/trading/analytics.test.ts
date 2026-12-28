@@ -350,7 +350,7 @@ describe('perWindowStats', () => {
         ];
         const rows = ['gone', 'w2', 'w3', 'w1'].map((windowId, index) => ({
             ...assessment(index, 1),
-            planSnapshotWindows: windows,
+            window: windows.find(({ id }) => id === windowId),
             windowId,
         }));
         expect(perWindowStats(rows).map(({ windowId }) => windowId)).toEqual([

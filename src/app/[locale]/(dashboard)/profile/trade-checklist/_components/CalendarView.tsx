@@ -6,7 +6,6 @@ import {
     ListChecks,
     type LucideIcon,
 } from 'lucide-react';
-import { useMemo } from 'react';
 
 import { useFreshPlanDay } from '~/app/[locale]/(dashboard)/profile/_components/overview/useFreshPlanDay';
 import { PendingPage, useIsPagePending } from '~/components/PendingPage';
@@ -20,10 +19,8 @@ import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 import {
-    type CalendarAssessment,
-    calendarWeeks,
-    dateKey,
-    hasOutcome,
+    type CalendarSummary,
+    monthOf,
     tradeTotals,
 } from '~/lib/trading/analytics';
 import { cn } from '~/lib/utilities';
@@ -33,34 +30,41 @@ import { DayOfWeekChart } from './calendar/DayOfWeekChart';
 import { StreaksPanel } from './calendar/StreaksPanel';
 
 interface CalendarViewProperties {
-    assessments: CalendarAssessment[];
-    month: string;
-    today: string;
+    readonly month: string;
+    readonly summary: CalendarSummary;
+    readonly today: string;
 }
 
+const PENDING_SUMMARY: CalendarSummary = {
+    firstMonth: '',
+    hasOutcomes: false,
+    hasTrades: false,
+    streaks: { bestLoss: 0, bestWin: 0, currentLoss: 0, currentWin: 0 },
+    tradingDays: 0,
+    weekdays: [],
+    weeks: [],
+};
+
 export function CalendarView({
-    assessments,
     month,
+    summary: {
+        firstMonth,
+        hasOutcomes,
+        hasTrades,
+        streaks,
+        tradingDays,
+        weekdays,
+        weeks,
+    },
     today,
 }: CalendarViewProperties) {
     const { format, t } = useText('tradeChecklist');
     const isPending = useIsPagePending();
     useFreshPlanDay(useNow(), isPending ? undefined : today);
-    const weeks = useMemo(
-        () => (isPending ? [] : calendarWeeks(month, assessments)),
-        [assessments, isPending, month],
-    );
     const totals = tradeTotals(weeks.map((week) => week.totals));
     const thisMonth = monthOf(today);
-    const firstMonth = useMemo(
-        () =>
-            assessments
-                .map(({ createdAt }) => monthOf(dateKey(createdAt)))
-                .reduce((a, b) => (a < b ? a : b), thisMonth),
-        [assessments, thisMonth],
-    );
 
-    if (!isPending && assessments.length === 0) {
+    if (!isPending && !hasTrades) {
         return (
             <EmptyStatePanel
                 action={
@@ -145,11 +149,11 @@ export function CalendarView({
                 <CalendarHeatmap today={today} weeks={weeks} />
             </ToolPanel>
 
-            {(isPending || assessments.some((row) => hasOutcome(row))) && (
+            {(isPending || hasOutcomes) && (
                 <>
-                    <StreaksPanel assessments={assessments} today={today} />
+                    <StreaksPanel streaks={streaks} tradingDays={tradingDays} />
                     <ToolPanel title={t('calendar.dayOfWeekTitle')}>
-                        <DayOfWeekChart assessments={assessments} />
+                        <DayOfWeekChart weekdays={weekdays} />
                     </ToolPanel>
                 </>
             )}
@@ -160,7 +164,7 @@ export function CalendarView({
 export function PendingCalendar() {
     return (
         <PendingPage>
-            <CalendarView assessments={[]} month="" today="" />
+            <CalendarView month="" summary={PENDING_SUMMARY} today="" />
         </PendingPage>
     );
 }
@@ -197,10 +201,6 @@ function MonthArrow({
             </Link>
         </Button>
     );
-}
-
-function monthOf(day: string): string {
-    return day.slice(0, 7);
 }
 
 function shiftMonth(month: string, delta: number): string {

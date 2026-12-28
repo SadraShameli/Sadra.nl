@@ -3,12 +3,11 @@ import type { Grade, Outcome, WeightCategory } from '~/lib/trading/types';
 import { wallClockIn } from '~/lib/wallClock';
 
 export type CalendarAssessment = Pick<
-    LightAssessment,
+    AnalyzedAssessment,
     'createdAt' | 'grade' | 'outcome' | 'outcomeR'
 >;
 
-export interface LightAssessment {
-    actualRiskTaken?: null | number;
+export interface AnalyzedAssessment {
     componentScores?: null | Partial<
         Record<WeightCategory, { earned: number; max: number }>
     >;
@@ -16,22 +15,19 @@ export interface LightAssessment {
     executionDeviations?: null | string[];
     followedPlan?: boolean | null;
     grade: string;
-    id: string;
     outcome: null | string;
-    outcomeNotes?: null | string;
     outcomeR: null | number;
     planId: null | string;
-    planSnapshotWindows?:
-        | null
-        | {
-              end: string;
-              id: string;
-              label: string;
-              start: string;
-          }[];
+    window?: null | undefined | { label: string; start: string };
+    windowId?: null | string;
+}
+
+export interface LightAssessment extends AnalyzedAssessment {
+    actualRiskTaken?: null | number;
+    id: string;
+    outcomeNotes?: null | string;
     score: number;
     setupType?: null | string;
-    windowId?: null | string;
 }
 
 export const COUNTED_OUTCOMES = [
@@ -67,6 +63,16 @@ export const GRADE_DISPLAY_ORDER: Grade[] = [
     'D',
     'F',
 ];
+
+export interface CalendarSummary {
+    readonly firstMonth: string;
+    readonly hasOutcomes: boolean;
+    readonly hasTrades: boolean;
+    readonly streaks: StreakStats;
+    readonly tradingDays: number;
+    readonly weekdays: readonly WeekdayStats[];
+    readonly weeks: readonly CalendarWeek[];
+}
 
 export interface CalendarWeek {
     readonly days: readonly DayCell[];
@@ -138,6 +144,13 @@ export interface TradeTotals {
     withR: number;
 }
 
+export interface WeekdayStats {
+    avgR: number;
+    count: number;
+    dow: number;
+    winRate: number;
+}
+
 type OutcomeCount = 'breakevens' | 'losses' | 'noTrades' | 'open' | 'wins';
 
 const COUNT_OF_OUTCOME: ReadonlyMap<null | string, OutcomeCount> = new Map([
@@ -172,6 +185,26 @@ interface ImpactSummary {
     readonly winRate: number;
 }
 
+export function calendarSummary(
+    rows: CalendarAssessment[],
+    { month, today }: { readonly month: string; readonly today: string },
+): CalendarSummary {
+    return {
+        firstMonth: rows
+            .map(({ createdAt }) => monthOf(dateKey(createdAt)))
+            .reduce((a, b) => (a < b ? a : b), monthOf(today)),
+        hasOutcomes: rows.some((row) => hasOutcome(row)),
+        hasTrades: rows.length > 0,
+        streaks: computeStreaks(rows),
+        tradingDays: consecutiveTradingDays(
+            rows,
+            new Date(`${today}T12:00:00Z`),
+        ),
+        weekdays: dayOfWeekStats(rows),
+        weeks: calendarWeeks(month, rows),
+    };
+}
+
 export function calendarWeeks(
     monthIso: string,
     rows: CalendarAssessment[],
@@ -192,7 +225,7 @@ export function calendarWeeks(
 }
 
 export function componentScoreCorrelation(
-    rows: LightAssessment[],
+    rows: AnalyzedAssessment[],
     category: WeightCategory,
 ): { avgR: number; count: number; pctOfMax: number }[] {
     const buckets: { rs: number[] }[] = [];
@@ -294,7 +327,7 @@ export function consecutiveTradingDays(
 }
 
 export function cumulativeRSeries(
-    rows: LightAssessment[],
+    rows: AnalyzedAssessment[],
 ): { cumR: number; date: string; r: number }[] {
     const valid = rows
         .filter((r) => hasOutcomeR(r))
@@ -404,12 +437,7 @@ export function dayOfWeek(d: Date | string, tz = PLAN_TIMEZONE): number {
     return map[weekday] ?? 0;
 }
 
-export function dayOfWeekStats(rows: CalendarAssessment[]): {
-    avgR: number;
-    count: number;
-    dow: number;
-    winRate: number;
-}[] {
+export function dayOfWeekStats(rows: CalendarAssessment[]): WeekdayStats[] {
     const buckets = new Map<
         number,
         { rs: number[]; total: number; wins: number }
@@ -439,7 +467,7 @@ export function dayOfWeekStats(rows: CalendarAssessment[]): {
 }
 
 export function deviationFrequency(
-    rows: LightAssessment[],
+    rows: AnalyzedAssessment[],
 ): { count: number; deviation: string; winRate: number }[] {
     const counts = new Map<string, { total: number; wins: number }>();
     for (const r of rows) {
@@ -542,7 +570,7 @@ export function equityCurveFromR(
     });
 }
 
-export function executionImpactByGrade(rows: LightAssessment[]): {
+export function executionImpactByGrade(rows: AnalyzedAssessment[]): {
     deviated: ImpactSummary;
     followed: ImpactSummary;
 }[] {
@@ -626,7 +654,7 @@ export function filterAssessments<
 }
 
 export function gradeCalibration(
-    rows: LightAssessment[],
+    rows: AnalyzedAssessment[],
 ): { avgR: number; count: number; grade: Grade }[] {
     const buckets = new Map<string, { rs: number[] }>();
     for (const r of rows) {
@@ -649,7 +677,7 @@ export function gradeCalibration(
     });
 }
 
-export function hasOutcome(row: Pick<LightAssessment, 'outcome'>): boolean {
+export function hasOutcome(row: Pick<AnalyzedAssessment, 'outcome'>): boolean {
     return isCountedOutcome(row.outcome);
 }
 
@@ -663,7 +691,11 @@ export function hasOutcomeR<T extends CalendarAssessment>(
     );
 }
 
-export function outcomeDistribution(rows: LightAssessment[]): {
+export function monthOf(day: string): string {
+    return day.slice(0, 7);
+}
+
+export function outcomeDistribution(rows: AnalyzedAssessment[]): {
     count: number;
     outcome: Outcome;
     share: null | number;
@@ -683,7 +715,7 @@ export function outcomeDistribution(rows: LightAssessment[]): {
     );
 }
 
-export function outcomeTally(rows: readonly LightAssessment[]): OutcomeTally {
+export function outcomeTally(rows: readonly AnalyzedAssessment[]): OutcomeTally {
     const outcomes = rows.filter((r) => hasOutcome(r));
     const withR = outcomes.filter((r) => hasOutcomeR(r));
     const wins = winsIn(outcomes);
@@ -701,7 +733,7 @@ export function outcomeTally(rows: readonly LightAssessment[]): OutcomeTally {
     };
 }
 
-export function perWindowStats(rows: LightAssessment[]): {
+export function perWindowStats(rows: AnalyzedAssessment[]): {
     avgR: number;
     count: number;
     label: string;
@@ -720,11 +752,10 @@ export function perWindowStats(rows: LightAssessment[]): {
     >();
     for (const r of rows) {
         if (!r.windowId) continue;
-        const window = r.planSnapshotWindows?.find((w) => w.id === r.windowId);
         const b = buckets.get(r.windowId) ?? {
-            label: window?.label ?? r.windowId,
+            label: r.window?.label ?? r.windowId,
             rs: [],
-            start: window?.start ?? null,
+            start: r.window?.start ?? null,
             total: 0,
             wins: 0,
         };
@@ -776,7 +807,7 @@ export function tradeTotals(parts: readonly TradeTotals[]): TradeTotals {
 }
 
 export function winRateByGrade(
-    rows: LightAssessment[],
+    rows: AnalyzedAssessment[],
 ): { count: number; grade: Grade; winRate: number; wins: number }[] {
     const buckets = new Map<string, { total: number; wins: number }>();
     for (const r of rows) {
@@ -820,6 +851,6 @@ function summarizeImpactBucket(b: ImpactBucket): ImpactSummary {
     };
 }
 
-function winsIn(rows: readonly Pick<LightAssessment, 'outcome'>[]): number {
+function winsIn(rows: readonly Pick<AnalyzedAssessment, 'outcome'>[]): number {
     return rows.filter((r) => r.outcome === 'win').length;
 }

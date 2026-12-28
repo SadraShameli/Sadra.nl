@@ -7,7 +7,7 @@ import { Progress } from '~/components/ui/progress';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useText } from '~/lib/i18n/useText';
 import {
-    type LightAssessment,
+    type AnalyzedAssessment,
     outcomeDistribution,
 } from '~/lib/trading/analytics';
 import { cn } from '~/lib/utilities';
@@ -17,7 +17,7 @@ const FULL_PERCENT = 100;
 export function OutcomeDistribution({
     assessments,
 }: {
-    assessments: LightAssessment[];
+    assessments: AnalyzedAssessment[];
 }) {
     const { format, t } = useText('tradeChecklist');
     const isPending = useIsPagePending();
