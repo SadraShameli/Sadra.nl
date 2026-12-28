@@ -388,20 +388,7 @@ export function dayCellGrid(
 }
 
 export function dayOfWeek(d: Date | string, tz = PLAN_TIMEZONE): number {
-    const weekday = new Intl.DateTimeFormat('en-US', {
-        timeZone: tz,
-        weekday: 'short',
-    }).format(toDate(d));
-    const map: Record<string, number> = {
-        Fri: 5,
-        Mon: 1,
-        Sat: 6,
-        Sun: 0,
-        Thu: 4,
-        Tue: 2,
-        Wed: 3,
-    };
-    return map[weekday] ?? 0;
+    return new Date(dateKey(d, tz)).getUTCDay();
 }
 
 export function dayOfWeekStats(rows: CalendarAssessment[]): {
