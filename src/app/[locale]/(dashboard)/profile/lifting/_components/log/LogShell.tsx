@@ -66,7 +66,7 @@ export function LogShell({
         const started = { seconds, startedAt: Date.now() };
         setRest(started);
         return () =>
-            setRest((current) => (current === started ? null : current));
+            setRest((current) => (current === started ? rest : current));
     };
     const [unsavedSets, setUnsavedSets] = useState(NO_SETS);
     const markUnsaved = useCallback((setId: string, isUnsaved: boolean) => {
@@ -79,7 +79,10 @@ export function LogShell({
         });
     }, []);
 
-    if (!isPagePending && activeWorkout.isPending) {
+    const isWorkoutUnknown =
+        activeWorkout.isPending ||
+        (activeWorkout.data === null && activeWorkout.isFetching);
+    if (!isPagePending && isWorkoutUnknown) {
         return (
             <PendingPage>
                 <LogShell initialSettings={initialSettings} />
@@ -200,9 +203,9 @@ function FinishButton({
     );
     const discard = useMutation(
         api.lifting.workout.discard.mutationOptions({
-            onError: async (error) => {
+            onError: (error) => {
                 toast.error(error.message);
-                await queryClient.invalidateQueries(
+                void queryClient.invalidateQueries(
                     api.lifting.workout.getActive.pathFilter(),
                 );
             },
