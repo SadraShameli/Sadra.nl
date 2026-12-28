@@ -181,8 +181,6 @@ export function CalculatorProvider({ children }: CalculatorProviderProperties) {
     const summaryQuery = useQuery(
         api.propAccounts.bankroll.summary.queryOptions(undefined, {
             enabled: hasSession,
-            refetchOnWindowFocus: false,
-            staleTime: Infinity,
         }),
     );
     const availableCents = summaryQuery.data?.availableCents;

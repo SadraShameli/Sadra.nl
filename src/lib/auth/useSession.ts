@@ -15,6 +15,7 @@ export const SESSION_QUERY = queryOptions({
     queryFn: readKnownSession,
     queryKey: ['auth', 'session'],
     retry: false,
+    staleTime: Infinity,
 });
 
 export function useSession() {
