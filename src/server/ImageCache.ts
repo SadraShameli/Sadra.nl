@@ -67,9 +67,12 @@ function isImage(value: unknown): value is Image {
 
 async function readImage(key: string): Promise<Found> {
     const file = imagePath(key);
-    const stored: unknown = deserialize(await readFile(file));
     const now = new Date();
-    await utimes(file, now, now).catch(() => null);
+    const [bytes] = await Promise.all([
+        readFile(file),
+        utimes(file, now, now).catch(() => null),
+    ]);
+    const stored: unknown = deserialize(bytes);
     const { lastModified, ...image } = storedImageSchema.parse(stored);
     const value: unknown = { ...image, kind: IMAGE_KIND };
     return isImage(value) ? { lastModified, value } : null;
@@ -89,11 +92,11 @@ async function removeUnused(folder: string): Promise<void> {
         .filter((file) => file !== null)
         .toSorted((left, right) => right.usedAt - left.usedAt);
     let total = 0;
-    for (const { file, size, usedAt } of lastUsedFirst) {
+    const unused = lastUsedFirst.filter(({ size, usedAt }) => {
         total += size;
-        if (usedAt < oldest || total > LARGEST_FOLDER_BYTES)
-            await rm(file, { force: true });
-    }
+        return usedAt < oldest || total > LARGEST_FOLDER_BYTES;
+    });
+    await Promise.all(unused.map(({ file }) => rm(file, { force: true })));
 }
 
 async function writeImage(key: string, image: Image): Promise<void> {
