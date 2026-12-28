@@ -56,6 +56,7 @@ import {
     QueryErrorNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import { shownAccountTags } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/shownAccountTags';
+import { useArchivedAccounts } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useAccountLifecycle';
 import { useAccountDetailValues } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useAccountValues';
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { DetailList } from '~/components/DetailList';
@@ -1102,6 +1103,7 @@ function AccountHeader({
     const accountsText = useText('propAccounts');
     const editIntent = useIntentPrefetch();
     const router = useRouter();
+    const isArchived = useArchivedAccounts().isArchived(account);
     const tags = shownAccountTags(account, [
         accountStageLabel(accountsText, account.stage),
         accountStatusLabel(text, account.status),
@@ -1154,7 +1156,7 @@ function AccountHeader({
                         <StatusBadge tone={ACCOUNT_STATUS_TONE[account.status]}>
                             {accountStatusLabel(text, account.status)}
                         </StatusBadge>
-                        {account.archivedAt !== null && (
+                        {isArchived && (
                             <StatusBadge tone={StatusBadgeTone.Quiet}>
                                 {t('accounts.archived')}
                             </StatusBadge>

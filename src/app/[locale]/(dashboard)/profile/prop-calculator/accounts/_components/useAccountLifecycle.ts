@@ -6,120 +6,136 @@ import { toast } from 'sonner';
 import { useText } from '~/lib/i18n/useText';
 import { useTRPC } from '~/trpc/react';
 
-export interface LifecycleAccount {
-    readonly archivedAt: Date | null;
-    readonly id: string;
+import { PropChange, useRefreshAfter } from './useRefreshAfter';
+import { usePendingIds } from './usePendingIds';
+
+export interface LifecycleAccount extends ArchivableAccount {
     readonly label: string;
 }
 
-interface AccountArchiving {
-    readonly isPendingFor: (accountId: string) => boolean;
-    readonly toggle: (account: LifecycleAccount) => void;
+interface AccountArchiving extends ArchivedAccounts {
+    readonly toggle: (account: ArchivableAccount) => void;
 }
 
 interface AccountRemoval {
-    readonly isPendingFor: (accountId: string) => boolean;
-    readonly remove: (account: Pick<LifecycleAccount, 'id' | 'label'>) => void;
+    readonly remove: (accountId: string) => void;
+    readonly removedIds: ReadonlySet<string>;
 }
 
-export function useAccountArchiving(): AccountArchiving {
+interface ArchivableAccount {
+    readonly archivedAt: Date | null;
+    readonly id: string;
+}
+
+interface ArchivedAccounts {
+    readonly isArchived: (account: ArchivableAccount) => boolean;
+    readonly isPendingFor: (accountId: string) => boolean;
+}
+
+export function useAccountArchiving(
+    accounts: readonly LifecycleAccount[],
+): AccountArchiving {
     const { t } = useText('propAccountDetail');
     const api = useTRPC();
-    const queryClient = useQueryClient();
-    const invalidate = () =>
-        queryClient.invalidateQueries(api.propAccounts.account.pathFilter());
+    const refreshAfter = useRefreshAfter();
     const archive = useMutation(
         api.propAccounts.account.archive.mutationOptions({
             onError: reportError,
-            onSuccess: invalidate,
+            onSuccess: (_archived, { id }) => {
+                toast.success(
+                    t('accounts.toast.archived', {
+                        account: labelOf(accounts, id),
+                    }),
+                );
+                return refreshAfter(PropChange.AccountState);
+            },
         }),
     );
     const unarchive = useMutation(
         api.propAccounts.account.unarchive.mutationOptions({
             onError: reportError,
-            onSuccess: invalidate,
+            onSuccess: (_restored, { id }) => {
+                toast.success(
+                    t('accounts.toast.restored', {
+                        account: labelOf(accounts, id),
+                    }),
+                );
+                return refreshAfter(PropChange.AccountState);
+            },
         }),
     );
     return {
-        isPendingFor: (accountId) =>
-            (archive.isPending && archive.variables.id === accountId) ||
-            (unarchive.isPending && unarchive.variables.id === accountId),
-        toggle: (account) => {
-            if (account.archivedAt === null) {
-                archive.mutate(
-                    { id: account.id },
-                    {
-                        onSuccess: () => {
-                            toast.success(
-                                t('accounts.toast.archived', {
-                                    account: account.label,
-                                }),
-                            );
-                        },
-                    },
-                );
-                return;
-            }
-            unarchive.mutate(
-                { id: account.id },
-                {
-                    onSuccess: () => {
-                        toast.success(
-                            t('accounts.toast.restored', {
-                                account: account.label,
-                            }),
-                        );
-                    },
-                },
-            );
+        ...useArchivedAccounts(),
+        toggle: ({ archivedAt, id }) => {
+            if (archivedAt === null) archive.mutate({ id });
+            else unarchive.mutate({ id });
         },
     };
 }
 
-export function useAccountRemoval(onDeleted?: () => void): AccountRemoval {
+export function useAccountRemoval(
+    accounts: readonly LifecycleAccount[],
+    onDeleted?: () => void,
+): AccountRemoval {
     const { t } = useText('propAccountDetail');
     const api = useTRPC();
     const queryClient = useQueryClient();
     const removal = useMutation(
         api.propAccounts.account.remove.mutationOptions({
-            onError: (error) => {
-                toast.error(error.message);
-            },
+            onError: reportError,
             onSuccess: async (_result, { id }) => {
-                const deletedAccount = {
-                    queryKey: api.propAccounts.account.get.queryKey({ id }),
-                };
-                await queryClient.cancelQueries(
+                toast.success(
+                    t('accounts.toast.deleted', {
+                        account: labelOf(accounts, id),
+                    }),
+                );
+                onDeleted?.();
+                const ofDeletedAccount = [
                     api.propAccounts.account.get.queryFilter({ id }),
+                    api.propAccounts.decision.listForAccount.queryFilter({ id }),
+                    api.propAccounts.dpAdvice.listForAccount.queryFilter({ id }),
+                    api.propAccounts.event.listForAccount.queryFilter({ id }),
+                    api.propAccounts.snapshot.listForAccount.queryFilter({ id }),
+                ];
+                await Promise.all(
+                    ofDeletedAccount.map((filter) =>
+                        queryClient.cancelQueries(filter),
+                    ),
                 );
                 await queryClient.invalidateQueries(
                     api.propAccounts.pathFilter({
                         predicate: (query) =>
-                            !matchQuery(deletedAccount, query),
+                            !ofDeletedAccount.some((filter) =>
+                                matchQuery(filter, query),
+                            ),
                     }),
                 );
-                onDeleted?.();
             },
         }),
     );
     return {
-        isPendingFor: (accountId) =>
-            removal.isPending && removal.variables.id === accountId,
-        remove: (account) => {
-            removal.mutate(
-                { id: account.id },
-                {
-                    onSuccess: () => {
-                        toast.success(
-                            t('accounts.toast.deleted', {
-                                account: account.label,
-                            }),
-                        );
-                    },
-                },
-            );
+        remove: (id) => {
+            removal.mutate({ id });
         },
+        removedIds: usePendingIds(api.propAccounts.account.remove),
     };
+}
+
+export function useArchivedAccounts(): ArchivedAccounts {
+    const api = useTRPC();
+    const archivedIds = usePendingIds(api.propAccounts.account.archive);
+    const restoredIds = usePendingIds(api.propAccounts.account.unarchive);
+    return {
+        isArchived: ({ archivedAt, id }) =>
+            archivedIds.has(id) ||
+            (archivedAt !== null && !restoredIds.has(id)),
+        isPendingFor: (accountId) =>
+            archivedIds.has(accountId) || restoredIds.has(accountId),
+    };
+}
+
+function labelOf(accounts: readonly LifecycleAccount[], id: string): string {
+    return accounts.find((account) => account.id === id)?.label ?? '';
 }
 
 function reportError(error: { readonly message: string }): void {

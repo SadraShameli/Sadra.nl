@@ -34,13 +34,13 @@ export function AccountActionsMenu({
 }) {
     const { t } = useText('propAccountDetail');
     const commonText = useText('common');
-    const archiving = useAccountArchiving();
-    const removal = useAccountRemoval(onDeleted);
+    const archiving = useAccountArchiving([account]);
+    const removal = useAccountRemoval([account], onDeleted);
     const [asked, setAsked] = useState<AskedAction | null>(null);
     useOnLeave(() => setAsked(null));
-    const isArchived = account.archivedAt !== null;
+    const isArchived = archiving.isArchived(account);
     const isPending =
-        archiving.isPendingFor(account.id) || removal.isPendingFor(account.id);
+        archiving.isPendingFor(account.id) || removal.removedIds.has(account.id);
     const stopAsking = (isOpen: boolean) => {
         if (!isOpen) setAsked(null);
     };
@@ -106,7 +106,7 @@ export function AccountActionsMenu({
                         : 'accounts.actions.deleteDescription',
                 )}
                 onConfirm={() => {
-                    removal.remove(account);
+                    removal.remove(account.id);
                 }}
                 onOpenChange={stopAsking}
                 open={asked === AskedAction.Delete}
