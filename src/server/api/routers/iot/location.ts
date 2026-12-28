@@ -186,7 +186,7 @@ export const locationRouter = createTRPCRouter({
 
     getLocationsWithReading: publicProcedure.query(async ({ ctx }) => {
         const latestReading = await ctx.db
-            .select()
+            .select({ created_at: reading.created_at })
             .from(reading)
             .orderBy(desc(reading.id))
             .limit(1);

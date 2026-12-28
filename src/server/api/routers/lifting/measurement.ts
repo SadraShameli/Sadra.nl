@@ -92,7 +92,14 @@ export const liftingMeasurementRouter = createTRPCRouter({
                     : []),
             ];
             return ctx.db
-                .select()
+                .select({
+                    id: liftingMeasurement.id,
+                    kind: liftingMeasurement.kind,
+                    notes: liftingMeasurement.notes,
+                    takenAt: liftingMeasurement.takenAt,
+                    unit: liftingMeasurement.unit,
+                    valueNumeric: liftingMeasurement.valueNumeric,
+                })
                 .from(liftingMeasurement)
                 .where(and(...filters))
                 .orderBy(desc(liftingMeasurement.takenAt));

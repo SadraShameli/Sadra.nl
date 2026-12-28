@@ -659,7 +659,13 @@ export const readingRouter = createTRPCRouter({
                     : undefined,
             );
             return await ctx.db
-                .select()
+                .select({
+                    created_at: reading.created_at,
+                    device_id: reading.device_id,
+                    id: reading.id,
+                    sensor_id: reading.sensor_id,
+                    value: reading.value,
+                })
                 .from(reading)
                 .where(where)
                 .orderBy(desc(reading.id))

@@ -27,14 +27,11 @@ it('names the exercise of a recent record', () => {
                 data={[
                     {
                         achievedAt: new Date('2026-12-19T12:00:00Z'),
-                        exerciseId: 'bench',
                         exerciseName: 'Barbell bench press',
                         exerciseSlug: 'barbell-bench-press',
                         id: 'record',
-                        kind: 'estimated_1rm',
+                        kind: 'estimated_1rm' as const,
                         reps: 5,
-                        setId: null,
-                        userId: 'lifter',
                         valueNumeric: 107.9,
                         weightKg: 92.5,
                     },

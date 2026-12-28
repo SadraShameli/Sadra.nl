@@ -65,7 +65,6 @@ export function ReadingsPanel() {
         created_at: Date;
         device_id: number;
         id: number;
-        location_id: number;
         sensor_id: number;
         value: number;
     };
