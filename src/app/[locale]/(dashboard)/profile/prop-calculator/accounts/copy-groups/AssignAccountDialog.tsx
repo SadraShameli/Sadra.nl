@@ -1,13 +1,11 @@
 'use client';
 
 import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
 import { z } from 'zod';
 
 import { FormDialog } from '~/components/FormDialog';
 import { FormSelectField } from '~/components/FormFields';
 import { Dialog } from '~/components/ui/dialog';
-import { errorMessage } from '~/lib/errorMessage';
 import { zodResolver } from '~/lib/zodResolver';
 
 export interface AssignOption {
@@ -29,7 +27,7 @@ export function AssignAccountDialog({
     readonly isOpen: boolean;
     readonly isOutdated: boolean;
     readonly label: string;
-    readonly onAssign: (chosenId: string) => Promise<unknown>;
+    readonly onAssign: (chosenId: string) => void;
     readonly onOpenChange: (isOpen: boolean) => void;
     readonly options: readonly AssignOption[];
     readonly placeholder: string;
@@ -51,13 +49,9 @@ export function AssignAccountDialog({
                 onCancel={() => {
                     onOpenChange(false);
                 }}
-                onSubmit={async (values) => {
-                    try {
-                        await onAssign(values.chosenId);
-                        onOpenChange(false);
-                    } catch (error) {
-                        toast.error(errorMessage(error));
-                    }
+                onSubmit={(values) => {
+                    onAssign(values.chosenId);
+                    onOpenChange(false);
                 }}
                 pending={form.formState.isSubmitting}
                 submitDisabled={isOutdated}
