@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { useId } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -11,6 +11,10 @@ import {
     firmValueSchema,
     optionalMoneyTextSchema,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/recordFieldSchemas';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { FormDialog } from '~/components/FormDialog';
 import {
     FormControlField,
@@ -84,7 +88,7 @@ export function RoundDialog({
 }) {
     const { format, t } = useText('propAccountPages.rounds');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const create = useMutation(api.propAccounts.round.create.mutationOptions());
     const update = useMutation(api.propAccounts.round.update.mutationOptions());
     const { round } = draft;
@@ -141,16 +145,14 @@ export function RoundDialog({
                         toast.success(t('form.saved', { name }));
                     }
                     onDone();
+                    void refreshAfter(PropChange.Round);
                 } catch (error) {
                     toast.error(
                         error instanceof Error
                             ? error.message
                             : t('form.couldNotSave'),
                     );
-                } finally {
-                    await queryClient.invalidateQueries(
-                        api.propAccounts.pathFilter(),
-                    );
+                    void refreshAfter(PropChange.Anything);
                 }
             }}
             pending={form.formState.isSubmitting}
