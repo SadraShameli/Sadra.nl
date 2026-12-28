@@ -358,21 +358,26 @@ export const propAccountRouter = createTRPCRouter({
                         input,
                         ModeledOperation.CopyGroup,
                     );
-                    await assertOwnedCopyGroupAcceptsStages(
-                        repo,
-                        input.copyGroupId,
-                        [stored.stage],
-                        stored.id,
-                    );
                 }
-                await assertExternalFirmOwned(repo, externalFirmIdsOf([input]));
-                if (input.roundId !== stored.roundId) {
-                    await assertRoundAcceptsMembership(
-                        repo,
-                        input.roundId,
-                        input.overrideRoundBudget,
-                    );
-                }
+                await allInOrder([
+                    input.copyGroupId === null ||
+                    input.copyGroupId === stored.copyGroupId
+                        ? Promise.resolve()
+                        : assertOwnedCopyGroupAcceptsStages(
+                              repo,
+                              input.copyGroupId,
+                              [stored.stage],
+                              stored.id,
+                          ),
+                    assertExternalFirmOwned(repo, externalFirmIdsOf([input])),
+                    input.roundId === stored.roundId
+                        ? Promise.resolve()
+                        : assertRoundAcceptsMembership(
+                              repo,
+                              input.roundId,
+                              input.overrideRoundBudget,
+                          ),
+                ]);
                 const isPurchaseMoved =
                     input.purchasedOn !== stored.purchasedOn;
                 if (isPurchaseMoved) {
@@ -399,22 +404,23 @@ export const propAccountRouter = createTRPCRouter({
                     accountChanges(stored, values),
                 );
                 if (changes.length === 0) return stored;
-                if (
-                    changes.some((change) =>
-                        IMPLIED_PASS_FIELDS.has(change.field),
-                    )
-                ) {
-                    await assertFundedBeforeLifecycle(
-                        repo,
-                        {
-                            ...stored,
-                            fundedOn: input.fundedOn,
-                            purchasedOn: input.purchasedOn,
-                        },
-                        plan ?? LEDGER_ONLY_LIFECYCLE_FACTS,
-                    );
-                }
-                await quotas.assertWithin(PropQuota.Events, 1);
+                const canMovePass = changes.some((change) =>
+                    IMPLIED_PASS_FIELDS.has(change.field),
+                );
+                await allInOrder([
+                    canMovePass
+                        ? assertFundedBeforeLifecycle(
+                              repo,
+                              {
+                                  ...stored,
+                                  fundedOn: input.fundedOn,
+                                  purchasedOn: input.purchasedOn,
+                              },
+                              plan ?? LEDGER_ONLY_LIFECYCLE_FACTS,
+                          )
+                        : Promise.resolve(),
+                    quotas.assertWithin(PropQuota.Events, 1),
+                ]);
                 const now = new Date();
                 const hasPlanKeyChange = changes.some((change) =>
                     PLAN_KEY_FIELDS.has(change.field),

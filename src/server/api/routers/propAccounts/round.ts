@@ -83,12 +83,14 @@ export const propRoundRouter = createTRPCRouter({
                     true,
                 );
                 if (input.roundId === stored.roundId) return stored;
-                await assertRoundAcceptsMembership(
-                    repo,
-                    input.roundId,
-                    input.overrideRoundBudget,
-                );
-                await quotas.assertWithin(PropQuota.Events, 1);
+                await allInOrder([
+                    assertRoundAcceptsMembership(
+                        repo,
+                        input.roundId,
+                        input.overrideRoundBudget,
+                    ),
+                    quotas.assertWithin(PropQuota.Events, 1),
+                ]);
                 const now = new Date();
                 const [row] = await tx
                     .update(propAccount)
