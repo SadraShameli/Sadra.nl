@@ -1,6 +1,7 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import { AuthStage } from '~/app/[locale]/(auth)/_components/AuthStage';
 import { DashboardFrame } from '~/app/[locale]/(dashboard)/_components/DashboardFrame';
@@ -44,15 +45,15 @@ describe('the animated background', () => {
     });
 
     async function framesOn(page: ReactNode): Promise<number> {
-        await act(async () => {
+        act(() => {
             root.render(
                 <>
                     <BackdropCanvas />
                     {page}
                 </>,
             );
-            await vi.dynamicImportSettled();
         });
+        await lateWindows();
         renderer.draw.mockClear();
         act(() => {
             vi.advanceTimersByTime(FRAME_MS * 10);

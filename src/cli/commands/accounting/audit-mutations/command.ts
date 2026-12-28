@@ -1,5 +1,5 @@
 import { defineCommand } from 'citty';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 
 import { startSpinner } from '~/cli/base/spinner';
 import { ui } from '~/cli/base/ui';
@@ -92,9 +92,15 @@ const command = defineCommand({
                             .select()
                             .from(accountingBankAccount)
                             .where(
-                                eq(
-                                    accountingBankAccount.credentialId,
-                                    credentialRow.id,
+                                and(
+                                    eq(
+                                        accountingBankAccount.credentialId,
+                                        credentialRow.id,
+                                    ),
+                                    eq(
+                                        accountingBankAccount.userId,
+                                        credentialRow.userId,
+                                    ),
                                 ),
                             ),
                         loadRuleSet(credentialRow.id, credentialRow.userId),

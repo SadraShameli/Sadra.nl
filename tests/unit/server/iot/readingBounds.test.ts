@@ -111,7 +111,6 @@ function readingQueries(queries: IssuedQuery[]): IssuedQuery[] {
 }
 
 function respond(query: IssuedQuery): FakeRow[] {
-    if (query.text.includes('"sadranl_sensors_to_devices"')) return [];
     if (query.text.includes('from "sadranl_location"')) return [LOCATION_ROW];
     return query.text.includes('from "sadranl_device"') ? [DEVICE_ROW] : [];
 }

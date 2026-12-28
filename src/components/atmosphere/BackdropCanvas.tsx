@@ -7,7 +7,7 @@ import { useIsReducedMotion } from '~/components/useIsReducedMotion';
 import { Backdrop } from '~/lib/site/atmosphere/Backdrop';
 import { FrameLoop } from '~/lib/site/atmosphere/FrameLoop';
 import { openRenderer } from '~/lib/site/atmosphere/openRenderer';
-import { ColorMode, parseColorMode } from '~/lib/theme';
+import { parseColorMode } from '~/lib/theme';
 
 import { useShownBackdrop } from './backdropStore';
 
@@ -28,20 +28,12 @@ export function BackdropCanvas() {
         const { signal } = lifetime;
 
         const start = async () => {
-            const { BackdropRenderer } = await import(
-                '~/lib/site/atmosphere/BackdropRenderer'
-            );
-            if (signal.aborted) return;
+            const BackdropRenderer = await loadRenderer();
+            if (signal.aborted || BackdropRenderer === null) return;
             const renderer = openRenderer(
                 canvas,
                 (surface, gl) =>
-                    new BackdropRenderer(
-                        surface,
-                        gl,
-                        backdrop,
-                        colorMode,
-                        colorMode === ColorMode.Dark,
-                    ),
+                    new BackdropRenderer(surface, gl, backdrop, colorMode),
             );
             if (renderer === null) return;
             const frames = new FrameLoop(
@@ -84,4 +76,16 @@ function fadeOf(backdrop: Backdrop): number {
     if (backdrop === Backdrop.Halftone) return 1;
     const screens = window.scrollY / window.innerHeight;
     return Math.max(0, 1 - screens / GONE_AFTER_SCREENS);
+}
+
+async function loadRenderer() {
+    try {
+        const { BackdropRenderer } = await import(
+            '~/lib/site/atmosphere/BackdropRenderer'
+        );
+        return BackdropRenderer;
+    } catch (error) {
+        console.warn('The background could not be loaded:', error);
+        return null;
+    }
 }

@@ -367,6 +367,7 @@ function DeleteGroupDialog({
     const remove = useMutation(
         api.propAccounts.copyGroup.remove.mutationOptions({
             onError: (error) => {
+                isDeletedReference.current = false;
                 toast.error(error.message);
             },
             onSuccess: () => {

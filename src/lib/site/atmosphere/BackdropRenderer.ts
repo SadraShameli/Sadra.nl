@@ -1,4 +1,4 @@
-import type { ColorMode } from '~/lib/theme';
+import { ColorMode } from '~/lib/theme';
 
 import { Backdrop } from './Backdrop';
 import { backdropColors } from './BackdropColors';
@@ -30,7 +30,6 @@ export class BackdropRenderer {
         private readonly gl: WebGL2RenderingContext,
         private readonly backdrop: Backdrop,
         mode: ColorMode,
-        isNight: boolean,
     ) {
         this.program = linkedProgram(
             gl,
@@ -50,7 +49,7 @@ export class BackdropRenderer {
         gl.enableVertexAttribArray(corner);
         gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, 0, 0);
         gl.useProgram(this.program);
-        gl.uniform1f(uniform('uNight'), isNight ? 1 : 0);
+        gl.uniform1f(uniform('uNight'), mode === ColorMode.Dark ? 1 : 0);
         gl.uniform3fv(uniform('uColors'), backdropColors(backdrop, mode));
     }
 

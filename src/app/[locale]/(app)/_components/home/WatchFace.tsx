@@ -29,7 +29,7 @@ export function WatchFace({
                 className,
             )}
         >
-            <div className="relative size-full overflow-hidden rounded-full bg-radial-[circle_at_50%_32%] from-glow to-metal-lo to-72% shadow-[inset_0_0_0_1px_var(--line),inset_0_20px_40px_rgba(0,0,0,0.35)]">
+            <div className="relative size-full overflow-hidden rounded-full bg-radial-[circle_at_50%_32%] from-ground to-metal-lo to-72% shadow-[inset_0_0_0_1px_var(--line),inset_0_20px_40px_rgba(0,0,0,0.35)]">
                 <div aria-hidden className="absolute inset-0">
                     {TICKS.map((tick) => (
                         <span

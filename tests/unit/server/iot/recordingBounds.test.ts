@@ -52,6 +52,7 @@ const PARENT_ROW: FakeRow = {
     loudness_threshold: 80,
     name: 'Home',
     register_interval: 60,
+    sensorsToDevices: [],
 };
 
 function createTestCaller(

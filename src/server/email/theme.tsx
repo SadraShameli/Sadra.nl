@@ -21,7 +21,7 @@ export const DANGER_BUTTON = `${BUTTON} bg-danger`;
 
 export const theme = {
     colors: {
-        camel: { day: '#000000', night: '#e5e5e5' },
+        camel: { day: '#6b5442', night: '#cbb89a' },
         danger: { day: '#c10007', night: '#ff6467' },
         ground: { day: '#ffffff', night: '#000000' },
         ink: { day: '#000000', night: '#fafafa' },
@@ -29,7 +29,7 @@ export const theme = {
         'ink-soft': { day: '#171717', night: '#ededed' },
         line: { day: '#dfdfdf', night: '#262626' },
         'line-faint': { day: '#ebebeb', night: '#262626' },
-        'on-camel': { day: '#ffffff', night: '#171717' },
+        'on-camel': { day: '#ffffff', night: '#100d0a' },
         surface: { day: '#ffffff', night: '#000000' },
         'surface-high': { day: '#f2f2f2', night: '#1d1d1d' },
     },

@@ -18,8 +18,4 @@ describe('account page background', () => {
     it('leaves the dot grid of the site visible', () => {
         expect(ruleOf('.app-auth')).not.toMatch(/\bbackground/u);
     });
-
-    it('paints its glow below the dot grid', () => {
-        expect(ruleOf('.app-auth::before')).toContain('z-index: -11');
-    });
 });

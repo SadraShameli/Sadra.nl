@@ -66,7 +66,7 @@ const SILK = `${HEADER}
 float place(vec2 spot) {
     float across = spot.x * uView.y / uView.x;
     float wave = TURN * uTime / WAVE_SECONDS;
-    float isWide = smoothstep(0.7, 1.15, uView.x / uView.y);
+    float isWide = step(560.0, uView.x) * step(0.9, uView.x / uView.y);
     float center = mix(mix(0.6, 0.72, across), mix(0.06, 0.8, smoothstep(0.2, 1.0, across)), isWide);
     center += 0.055 * sin(spot.x * 3.1 - wave) + 0.02 * sin(spot.x * 6.7 - wave * 1.4 + 1.0);
     return (spot.y - center) / 0.44 + 0.5;

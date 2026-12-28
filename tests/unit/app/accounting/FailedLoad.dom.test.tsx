@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 const harness = vi.hoisted(() => {
     const state = { failing: new Set<string>() };
@@ -337,8 +338,9 @@ describe('an accounting view that could not load what it needs', () => {
         expect(button('Post to eBoekhouden').disabled).toBe(false);
     });
 
-    it('explains the empty ledger and VAT choices inside the rule form', () => {
+    it('explains the empty ledger and VAT choices inside the rule form', async () => {
         render(<RulesManager />, ['ledgers', 'taxCodes']);
+        await lateWindows();
         act(() => {
             button('Add rule').click();
         });

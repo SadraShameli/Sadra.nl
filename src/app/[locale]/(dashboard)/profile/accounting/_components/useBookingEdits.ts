@@ -39,6 +39,9 @@ export function useBookingEdits(saved: Booking[], runId: null | RunId) {
                             },
                     );
                 }
+                void queryClient.invalidateQueries(
+                    api.accounting.runs.list.pathFilter(),
+                );
                 await queryClient.refetchQueries(run);
             },
             scope: { id: scopeId },

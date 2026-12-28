@@ -51,7 +51,11 @@ export function useLoadedOnIntent<Properties>(
     const { isWaiting, tryAgain } = useTryAgain(() => void loadAndShow());
 
     const needPart = async (show: Show) => {
-        if ((await isLoaded()) || (await isLoaded())) return;
+        const isWaited = Part === null;
+        if ((await isLoaded()) || (await isLoaded())) {
+            if (isWaited && isWriting()) show(false);
+            return;
+        }
         show(false);
         failedAsk.current = { pathname: currentPathname(), show };
         toast.error(t('error.globalTitle'), {

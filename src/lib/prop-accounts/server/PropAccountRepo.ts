@@ -110,7 +110,9 @@ const UNREADABLE_EVENT_DETAIL: AccountEventDetail = { changes: [], note: null };
 const LEDGER_EVENT_COLUMNS = {
     accountId: propAccountEvent.accountId,
     createdAt: propAccountEvent.createdAt,
-    detail: sql<unknown>`jsonb_strip_nulls(jsonb_build_object('bustCause', ${propAccountEvent.detail} -> 'bustCause'))`,
+    detail: sql<unknown>`jsonb_strip_nulls(jsonb_build_object('bustCause', ${propAccountEvent.detail} -> 'bustCause'))`.as(
+        'detail',
+    ),
     id: propAccountEvent.id,
     kind: propAccountEvent.kind,
     occurredOn: propAccountEvent.occurredOn,

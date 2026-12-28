@@ -3,6 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { namedCalculatorState } from '~tests/stubs/namedCalculatorState';
 import { submitDialog } from '~tests/unit/components/formDialog';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import { StrategyLabView } from '~/app/[locale]/(dashboard)/profile/prop-calculator/(tools)/strategy-lab/StrategyLabView';
 import { CalculatorProvider } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/CalculatorProvider';
@@ -252,6 +253,7 @@ describe('a shared strategy lab link reaches the rendered lab page (PT-53f)', ()
     it('clears the notice once the user adds a scenario from the add dialog', async () => {
         visit(fullLink(labParameter([{ ...sharedScenario, winrate: 2 }])));
         expect(notice()).toBeDefined();
+        await lateWindows();
         click(buttonNamed('Add scenario'));
         expect(notice()).toBeDefined();
         await submitDialog('Add scenario', () =>

@@ -5,30 +5,40 @@ import { latePart } from '~/components/latePart';
 export function keptPart<Properties extends object>(
     load: () => Promise<ComponentType<Properties>>,
 ): () => ComponentType<Properties> | null {
-    const loadPart = latePart(load);
     const listeners = new Set<() => void>();
-    let part: ComponentType<Properties> | null = null;
-    let isAsked = false;
+    let shown: ComponentType<Properties> | null = null;
+    let isLoading = false;
+    let isLoaded = false;
+
+    const show = (part: ComponentType<Properties>) => {
+        shown = part;
+        for (const tell of listeners) tell();
+    };
+
+    const loadPart = latePart(async () => {
+        const part = await load();
+        isLoaded = true;
+        show(part);
+        return part;
+    });
 
     const start = async () => {
-        const loaded = await loadPart();
-        part = loaded.default;
-        for (const tell of listeners) tell();
+        isLoading = true;
+        const { default: notice } = await loadPart();
+        isLoading = false;
+        if (!isLoaded) show(notice);
     };
 
     const subscribe = (onChange: () => void) => {
         listeners.add(onChange);
-        if (!isAsked) {
-            isAsked = true;
-            void start();
-        }
+        if (!isLoaded && !isLoading) void start();
         return () => {
             listeners.delete(onChange);
         };
     };
 
     return function useKeptPart() {
-        return useSyncExternalStore(subscribe, () => part, nothingYet);
+        return useSyncExternalStore(subscribe, () => shown, nothingYet);
     };
 }
 
