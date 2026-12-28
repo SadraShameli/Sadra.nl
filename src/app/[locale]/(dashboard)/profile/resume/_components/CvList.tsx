@@ -41,7 +41,7 @@ export function CvList({ resumeName }: { resumeName: string }) {
     const languageAdditionMutation = useMutation(
         api.resume.cvs.addLanguage.mutationOptions({
             ...mutationError,
-            onSuccess: refresh,
+            onSuccess: () => void refresh(),
         }),
     );
     const duplicateMutation = useMutation(
