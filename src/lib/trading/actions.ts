@@ -58,7 +58,7 @@ export async function cloneTradingPlan(
     if (userId === null) return ActionRefusal.LoginEnded;
 
     const [source] = await db
-        .select()
+        .select({ config: tradingPlans.config, name: tradingPlans.name })
         .from(tradingPlans)
         .where(
             and(eq(tradingPlans.id, planId), eq(tradingPlans.userId, userId)),
@@ -83,6 +83,7 @@ export async function cloneTradingPlan(
         .returning({ id: tradingPlans.id });
 
     if (!copy) throw new Error('Failed to clone trading plan');
+    refresh();
     redirect({
         href: withQuery(routes.profile.tradingPlans, {
             plan: copy.id,
@@ -132,6 +133,7 @@ export async function createTradingPlan(
     );
 
     if (!created) throw new Error('Failed to create trading plan');
+    refresh();
     redirect({
         href: withQuery(routes.profile.tradingPlans, {
             plan: created.id,
@@ -194,7 +196,7 @@ export async function deletePrep(
 export async function deleteTradingPlan(
     input: PlanIdActionInput,
     owner: PageOwner,
-): Promise<ActionRefusal> {
+): Promise<ActionRefusal | undefined> {
     const { planId } = planIdActionSchema.parse(input);
     const userId = await readUserId(owner);
     if (userId === null) return ActionRefusal.LoginEnded;
@@ -241,12 +243,8 @@ export async function deleteTradingPlan(
         }
     });
 
-    redirect({
-        href: withQuery(routes.profile.tradingPlans, {
-            success: 'plan_deleted',
-        }),
-        locale: await requestLocale(),
-    });
+    refresh();
+    return undefined;
 }
 
 export async function recordAssessmentOutcome(
@@ -408,6 +406,7 @@ export async function updateTradingPlan(
     if (updated.length === 0) {
         return redirectForMissingPlan();
     }
+    refresh();
     redirect({
         href: withQuery(routes.profile.tradingPlans, {
             plan: data.planId,
