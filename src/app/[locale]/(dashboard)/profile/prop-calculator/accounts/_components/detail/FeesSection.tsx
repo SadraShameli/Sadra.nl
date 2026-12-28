@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { Receipt } from 'lucide-react';
 import { useId } from 'react';
 import { Controller, useForm, useFormState } from 'react-hook-form';
@@ -12,6 +12,11 @@ import {
     useTodayIsoDate,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
 import { feeKindLabel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/recordLabels';
+import { usePendingIds } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/usePendingIds';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { FormDialog } from '~/components/FormDialog';
 import { LabelWithInfo } from '~/components/LabelWithInfo';
 import { MissingValue } from '~/components/MissingValue';
@@ -113,15 +118,13 @@ export function FeesSection({
     const accountsText = useText('propAccounts');
     const api = useTRPC();
     const dialog = useRecordDialog<FeeRow>();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const remove = useMutation(
         api.propAccounts.fee.remove.mutationOptions({
             onError: onFailure,
             onSuccess: () => {
                 toast.success(t('ledgerRecords.fees.deleted'));
-                return queryClient.invalidateQueries(
-                    api.propAccounts.pathFilter(),
-                );
+                return refreshAfter(PropChange.Fee);
             },
         }),
     );
@@ -133,7 +136,12 @@ export function FeesSection({
             kind: feeKindLabel(accountsText, row.kind),
         };
     };
-    const rows = query.data;
+    const removedIds = usePendingIds(api.propAccounts.fee.remove);
+    const shown = {
+        ...query,
+        data: query.data?.filter((row) => !removedIds.has(row.id)),
+    };
+    const rows = shown.data;
     return (
         <DetailSection
             actions={
@@ -156,7 +164,7 @@ export function FeesSection({
                     title={t('ledgerRecords.fees.empty')}
                 />
             )}
-            {hasListRows(query) && (
+            {hasListRows(shown) && (
                 <DataTable
                     columns={withoutEmptyColumns<FeeRow>(
                         [
@@ -288,9 +296,6 @@ export function FeesSection({
                                         ),
                                     }),
                                 ],
-                                isPendingOf: (row) =>
-                                    remove.isPending &&
-                                    remove.variables.id === row.id,
                                 labelOf: (row) =>
                                     t('ledgerRecords.fees.row', {
                                         date: format.date(row.paidOn),
@@ -301,7 +306,7 @@ export function FeesSection({
                                     }),
                             }),
                         ],
-                        query,
+                        shown,
                     )}
                     data={[...(rows ?? [])]}
                     initialSorting={NEWEST_FIRST}
@@ -355,7 +360,7 @@ function FeeForm({
     const { t } = useText('propAccountDetail');
     const accountsText = useText('propAccounts');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const create = useMutation(api.propAccounts.fee.create.mutationOptions());
     const update = useMutation(api.propAccounts.fee.update.mutationOptions());
     const schema = feeFormSchema(accountId);
@@ -417,10 +422,10 @@ function FeeForm({
                 toast.success(t('ledgerRecords.fees.saved'));
             }
             onDone();
+            void refreshAfter(PropChange.Fee);
         } catch (error) {
             failure.report(error);
-        } finally {
-            await queryClient.invalidateQueries(api.propAccounts.pathFilter());
+            void refreshAfter(PropChange.Anything);
         }
     };
 

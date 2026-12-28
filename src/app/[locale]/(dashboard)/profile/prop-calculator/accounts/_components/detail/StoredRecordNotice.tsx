@@ -1,11 +1,15 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 import { AccountActionsMenu } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountActionsMenu';
 import { QueryErrorNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import type { LifecycleAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useAccountLifecycle';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import type { Messages } from '~/lib/i18n/messages';
 import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
@@ -59,14 +63,14 @@ function StoredRecordActions({
 }) {
     const api = useTRPC();
     const router = useRouter();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const removed = {
         onError: (error: { readonly message: string }) => {
             toast.error(error.message);
         },
         onSuccess: () => {
             onResolved();
-            return queryClient.invalidateQueries(api.propAccounts.pathFilter());
+            return refreshAfter(PropChange.Anything);
         },
     };
     const payoutRemoval = useMutation(

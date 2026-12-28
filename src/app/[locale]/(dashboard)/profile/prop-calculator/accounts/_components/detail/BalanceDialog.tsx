@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import { toast } from 'sonner';
 
@@ -14,6 +14,10 @@ import {
     type SnapshotFormValues,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/snapshotFieldRules';
 import { SnapshotFields } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/SnapshotFields';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import {
     EditDialogCancel,
     EditDialogContent,
@@ -80,7 +84,7 @@ function BalanceForm({
     const text = useText('propAccountDetail');
     const { format, t } = text;
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const create = useMutation(
         api.propAccounts.snapshot.create.mutationOptions(),
     );
@@ -147,10 +151,14 @@ function BalanceForm({
                 ),
             );
             onClose();
+            void refreshAfter(
+                editing === null
+                    ? PropChange.BalanceAdded
+                    : PropChange.BalanceEdited,
+            );
         } catch (error) {
             failure.report(error);
-        } finally {
-            await queryClient.invalidateQueries(api.propAccounts.pathFilter());
+            void refreshAfter(PropChange.Anything);
         }
     };
     const fields = {

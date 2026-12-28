@@ -1,12 +1,17 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { ChartLine } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 
 import { PRINT_READY_AFTER_MS } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/printReady';
+import { usePendingIds } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/usePendingIds';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { ChartSize, ChartSkeleton } from '~/components/ChartSkeleton';
 import { SegmentedSwitch } from '~/components/dashboard';
 import { latePart } from '~/components/latePart';
@@ -79,7 +84,10 @@ export function BalancesSection({
     readonly query: ListQuery<BalanceRow>;
 }) {
     const { t } = useText('propAccountDetail');
-    const rows = query.data;
+    const removedIds = usePendingIds(
+        useTRPC().propAccounts.snapshot.remove,
+    );
+    const rows = query.data?.filter((row) => !removedIds.has(row.id));
     const isPending = isListPending(query);
     return (
         <DetailSection
@@ -136,15 +144,13 @@ function BalancesTable({
 }) {
     const { format, t } = useText('propAccountDetail');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const remove = useMutation(
         api.propAccounts.snapshot.remove.mutationOptions({
             onError: onFailure,
             onSuccess: () => {
                 toast.success(t('state.history.deleted'));
-                return queryClient.invalidateQueries(
-                    api.propAccounts.pathFilter(),
-                );
+                return refreshAfter(PropChange.BalanceRemoved);
             },
         }),
     );
@@ -234,8 +240,6 @@ function BalancesTable({
                             }),
                         }),
                     ],
-                    isPendingOf: (row) =>
-                        remove.isPending && remove.variables.id === row.id,
                     labelOf: (row) =>
                         t('state.history.row', {
                             date: format.date(row.asOf),

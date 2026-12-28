@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { ShieldCheck } from 'lucide-react';
 import { useId } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
@@ -12,6 +12,11 @@ import {
     useTodayIsoDate,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
 import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import { usePendingIds } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/usePendingIds';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { FormDialog } from '~/components/FormDialog';
 import { LoadNotice } from '~/components/LoadedContent';
 import { MissingValue } from '~/components/MissingValue';
@@ -113,7 +118,7 @@ export function ViolationForm({
     const { t } = text;
     const accountsText = useText('propAccounts');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const create = useMutation(
         api.propAccounts.violation.create.mutationOptions(),
     );
@@ -162,10 +167,10 @@ export function ViolationForm({
                 toast.success(t('ledgerRecords.violations.saved'));
             }
             onDone();
+            void refreshAfter(PropChange.Violation);
         } catch (error) {
             failure.report(error);
-        } finally {
-            await queryClient.invalidateQueries(api.propAccounts.pathFilter());
+            void refreshAfter(PropChange.Anything);
         }
     };
 
@@ -371,7 +376,7 @@ export function ViolationsSection({
     const accountsText = useText('propAccounts');
     const api = useTRPC();
     const dialog = useRecordDialog<ViolationRow>();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const decisionsQuery = useQuery(
         api.propAccounts.decision.listForAccount.queryOptions({
             id: accountId,
@@ -388,13 +393,16 @@ export function ViolationsSection({
             onError: onFailure,
             onSuccess: () => {
                 toast.success(t('ledgerRecords.violations.deleted'));
-                return queryClient.invalidateQueries(
-                    api.propAccounts.pathFilter(),
-                );
+                return refreshAfter(PropChange.Violation);
             },
         }),
     );
-    const rows = query.data;
+    const removedIds = usePendingIds(api.propAccounts.violation.remove);
+    const shown = {
+        ...query,
+        data: query.data?.filter((row) => !removedIds.has(row.id)),
+    };
+    const rows = shown.data;
     return (
         <DetailSection
             actions={
@@ -421,7 +429,7 @@ export function ViolationsSection({
                     title={t('ledgerRecords.violations.empty')}
                 />
             )}
-            {hasListRows(query) && (
+            {hasListRows(shown) && (
                 <DataTable
                     columns={withoutEmptyColumns<ViolationRow>(
                         [
@@ -539,9 +547,6 @@ export function ViolationsSection({
                                         ),
                                     }),
                                 ],
-                                isPendingOf: (row) =>
-                                    remove.isPending &&
-                                    remove.variables.id === row.id,
                                 labelOf: (row) =>
                                     t('ledgerRecords.violations.row', {
                                         date: format.date(row.occurredOn),
@@ -552,7 +557,7 @@ export function ViolationsSection({
                                     }),
                             }),
                         ],
-                        query,
+                        shown,
                     )}
                     data={[...(rows ?? [])]}
                     initialSorting={NEWEST_FIRST}

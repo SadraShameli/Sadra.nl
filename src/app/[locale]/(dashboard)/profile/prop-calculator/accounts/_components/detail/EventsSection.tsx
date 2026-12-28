@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { History } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import {
@@ -24,6 +24,10 @@ import {
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import { accountEventKindLabel } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/recordLabels';
 import { QueryErrorNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { FormDialog } from '~/components/FormDialog';
 import { InfoNote } from '~/components/InfoNote';
 import type { LoadedQuery } from '~/components/LoadedContent';
@@ -301,7 +305,7 @@ function EventForm({
     const accountsText = useText('propAccounts');
     type EventFormValues = z.input<typeof eventFormShape>;
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const record = useMutation(api.propAccounts.event.record.mutationOptions());
     const schema = eventFormSchema(accountId);
     const today = useTodayIsoDate();
@@ -393,10 +397,10 @@ function EventForm({
             );
             onRecorded(parsed.data.kind, parsed.data.occurredOn);
             onDone();
+            void refreshAfter(PropChange.AccountState);
         } catch (error) {
             failure.report(error);
-        } finally {
-            await queryClient.invalidateQueries(api.propAccounts.pathFilter());
+            void refreshAfter(PropChange.Anything);
         }
     };
 
@@ -711,7 +715,7 @@ function MovedLiveSuggestion({
     const { t } = useText('propAccountDetail');
     const accountsText = useText('propAccounts');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const firmLabel = firmKeyLabel(
         accountsText,
         firmKeyOf(firmColumns),
@@ -729,19 +733,17 @@ function MovedLiveSuggestion({
                     }),
                 );
                 onDismiss();
-                return queryClient.invalidateQueries(
-                    api.propAccounts.pathFilter(),
-                );
+                return refreshAfter(PropChange.FirmEngagement);
             },
         }),
     );
 
+    if (engagementMutation.isPending) return null;
     return (
         <StatusRow
             actions={
                 <>
                     <Button
-                        disabled={engagementMutation.isPending}
                         onClick={() => {
                             engagementMutation.mutate({
                                 ...firmColumns,
