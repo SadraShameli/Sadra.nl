@@ -30,7 +30,7 @@ const LINE_PAINT: Readonly<
     [SeriesLook.Dashed]: { stroke: 'var(--ink)', strokeDasharray: '7 4' },
     [SeriesLook.Dotted]: { stroke: 'var(--ink-muted)', strokeDasharray: '2 3' },
     [SeriesLook.Soft]: { stroke: 'var(--chart-3)' },
-    [SeriesLook.Solid]: { stroke: 'var(--ink)' },
+    [SeriesLook.Solid]: { stroke: 'var(--camel)' },
     [SeriesLook.Striped]: {
         stroke: 'var(--ink-muted)',
         strokeDasharray: '9 3 2 3',

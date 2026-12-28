@@ -134,7 +134,7 @@ function fillOf(resultR: number): string | undefined {
     if (resultR === 0) return undefined;
     const strength = Math.min(Math.abs(resultR) / STRONG_DAY_R, 1);
     const share = FAINT_SHARE + strength * (STRONG_SHARE - FAINT_SHARE);
-    const shade = `color-mix(in oklab, var(--ink) ${String(Math.round(share))}%, transparent)`;
+    const shade = `color-mix(in oklab, var(--camel) ${String(Math.round(share))}%, transparent)`;
     return resultR > 0
         ? shade
         : `repeating-linear-gradient(135deg, ${shade} 0 2px, transparent 2px 6px)`;
