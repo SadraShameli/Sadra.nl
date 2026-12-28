@@ -71,7 +71,13 @@ const ROWS: Readonly<Record<string, FakeRow>> = {
         location_id: 3,
         size: AUDIO.length,
     },
-    sadranl_device: { device_id: 42, id: 7, location_id: 3, name: 'Kitchen' },
+    sadranl_device: {
+        device_id: 42,
+        id: 7,
+        location_id: 3,
+        name: 'Kitchen',
+        sensorsToDevices: [],
+    },
     sadranl_location: { id: 3, location_id: 9, name: 'Home' },
 };
 

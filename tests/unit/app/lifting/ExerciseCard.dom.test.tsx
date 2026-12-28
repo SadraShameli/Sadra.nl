@@ -9,7 +9,6 @@ import {
 import type { UnitWeight } from '~/lib/lifting/types';
 
 const harness = vi.hoisted(() => ({
-    completed: [] as unknown[],
     deleted: [] as unknown[],
     recorder: (sink: unknown[]) => () => ({
         isPending: false,
@@ -33,9 +32,6 @@ vi.mock('~/trpc/react', async () => {
         procedures: {
             lifting: {
                 set: {
-                    complete: {
-                        mutation: recorder(harness.completed),
-                    },
                     create: { mutation: recorder([]) },
                     delete: { mutation: recorder(harness.deleted) },
                     update: { mutation: recorder(harness.updated) },
@@ -101,7 +97,6 @@ describe('ExerciseCard', () => {
 
     beforeEach(() => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-        harness.completed.length = 0;
         harness.deleted.length = 0;
         harness.removed.length = 0;
         harness.updated.length = 0;
@@ -170,10 +165,12 @@ describe('ExerciseCard', () => {
         });
 
         expect(harness.updated).toEqual([
-            expect.objectContaining({ notes: 'Belt', type: 'warmup' }),
-        ]);
-        expect(harness.completed).toEqual([
-            expect.objectContaining({ id: PENDING_SET_ID }),
+            expect.objectContaining({
+                id: PENDING_SET_ID,
+                isCompleted: true,
+                notes: 'Belt',
+                type: 'warmup',
+            }),
         ]);
         expect(onRequestRest).toHaveBeenCalledWith(120);
     });
@@ -206,7 +203,9 @@ describe('ExerciseCard', () => {
             container.querySelector('form')?.requestSubmit();
             await Promise.resolve();
         });
-        expect(harness.updated).toHaveLength(1);
+        expect(harness.updated).toEqual([
+            expect.objectContaining({ isCompleted: false }),
+        ]);
         expect(onRequestRest).not.toHaveBeenCalled();
     });
 

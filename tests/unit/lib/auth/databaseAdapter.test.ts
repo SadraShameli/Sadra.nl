@@ -35,3 +35,20 @@ it('undoes a user delete as a whole when one statement is refused', async () => 
         TransactionStep.Rollback,
     ]);
 });
+
+it('reads a login and its person in one question', async () => {
+    const { database, queries } = createFakeDatabase(() => []);
+    const adapter = authDatabaseAdapter(database)({
+        advanced: { database: { joins: true } },
+    });
+
+    await adapter.findOne({
+        join: { user: true },
+        model: 'session',
+        where: [{ field: 'token', value: 'token-1' }],
+    });
+
+    expect(queries).toHaveLength(1);
+    expect(queries[0]?.text).toContain('from "sadranl_session"');
+    expect(queries[0]?.text).toContain('from "sadranl_user"');
+});

@@ -209,9 +209,14 @@ describe('setActiveTradingPlan', () => {
         fake.respond = withPlans(ACTIVE_AND_OTHER_PLAN);
         await setActiveTradingPlan({ planId: OTHER_PLAN_ID }, USER_ID);
         expect(firstLock().text).toMatch(LOCK_IN_ID_ORDER);
-        expect(writes()).toHaveLength(2);
-        for (const write of writes()) assertUserScopedWhere(write, USER_ID);
-        expect(writes().at(1)?.params).toContain(OTHER_PLAN_ID);
+        const [write, ...others] = writes();
+        if (!write) throw new Error('no update issued');
+        expect(others).toEqual([]);
+        assertUserScopedWhere(write, USER_ID);
+        expect(write.text).toContain(
+            'set "is_active" = "sadranl_trading_plan"."id" = $1',
+        );
+        expect(write.params).toEqual([OTHER_PLAN_ID, USER_ID]);
         expect(transactionSteps(fake.queries)).toEqual([
             TransactionStep.Begin,
             TransactionStep.Commit,

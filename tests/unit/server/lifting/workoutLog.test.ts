@@ -188,10 +188,18 @@ it('gives no record to a set that is not done', async () => {
 });
 
 describe('the list of workouts', () => {
-    it('adds the totals of the own workouts that are listed', async () => {
+    it('reads the own workouts and their totals in one question', async () => {
         const { caller, queries } = callerWith((query) =>
             readTable(query) === 'sadranl_lifting_workout'
-                ? [{ id: WORKOUT_ID, started_at: EARLIER }]
+                ? [
+                      {
+                          id: WORKOUT_ID,
+                          record_count: '0',
+                          set_count: 0,
+                          started_at: EARLIER,
+                          volume_kg: 0,
+                      },
+                  ]
                 : [],
         );
         const [workout] = await caller.workout.list({});
@@ -201,12 +209,14 @@ describe('the list of workouts', () => {
             setCount: 0,
             volumeKg: 0,
         });
-        const [list, totals] = queries;
-        if (list === undefined || totals === undefined)
-            throw new Error('expected two queries');
-        assertUserScopedWhere(list, USER_ID);
-        expect(totals.params).toEqual([WORKOUT_ID]);
-        expect(totals.text).toMatch(/group by/i);
+        const [list, ...others] = queries;
+        if (list === undefined) throw new Error('nothing was read');
+        expect(others).toEqual([]);
+        expect(list.params).toContain(USER_ID);
+        expect(list.text).toMatch(/cross join lateral/iu);
+        expect(list.text).toMatch(
+            /"workout_id" = "sadranl_lifting_workout"."id"/u,
+        );
     });
 });
 
@@ -230,7 +240,7 @@ describe('sets that were never ticked off', () => {
                 : [],
         );
         await caller.workout.list({});
-        expect(setQueryOf(queries)).toContain('"completed_at" is not null');
+        expect(queries[0]?.text).toContain('"completed_at" is not null');
     });
 
     it.each([

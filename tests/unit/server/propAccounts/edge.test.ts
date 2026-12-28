@@ -17,6 +17,7 @@ import {
     MAX_EDGE_TRADES,
 } from '~/lib/prop-accounts/edge';
 import {
+    PropAccountRepo,
     PROP_MUTATION_WINDOW_MS,
     PROP_MUTATIONS_PER_WINDOW,
 } from '~/lib/prop-accounts/server';
@@ -199,6 +200,24 @@ describe('propAccounts.edge.summary', () => {
         );
         const shape = errorShapeOf(await rejectionOf(caller.edge.summary({})));
         expect(shape.data.code).toBe('PRECONDITION_FAILED');
+    });
+
+    it('asks for the rulebook and the trades before either is answered', async () => {
+        const rulebook = Promise.withResolvers<null>();
+        vi.spyOn(
+            PropAccountRepo.prototype,
+            'loadRulebookParameters',
+        ).mockReturnValueOnce(rulebook.promise);
+        const { caller, queries } = callerFor(
+            SIGNED_IN,
+            tableResponder({ [TRADE_TABLE]: trades(4, 6) }),
+        );
+        const report = caller.edge.summary({});
+        await vi.waitFor(() => {
+            expect(tradeQuery(queries).params).toContain(USER_ID);
+        });
+        rulebook.resolve(null);
+        await expect(report).resolves.toMatchObject({ truncated: false });
     });
 
     it('only reads: no insert, update or delete reaches the database', async () => {

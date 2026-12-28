@@ -59,6 +59,7 @@ const DEVICE_ROW: FakeRow = {
     loudness_threshold: 80,
     name: 'Kitchen',
     register_interval: 60,
+    sensorsToDevices: [],
     token_created_at: null,
     token_hash: null,
     token_revoked_at: null,

@@ -60,7 +60,6 @@ vi.mock('~/trpc/react', async () => {
             lifting: {
                 exercise: { list: { query: () => ({ data: [] }) } },
                 set: {
-                    complete: recorded([]),
                     create: recorded([]),
                     delete: recorded([]),
                     update: recorded([]),
