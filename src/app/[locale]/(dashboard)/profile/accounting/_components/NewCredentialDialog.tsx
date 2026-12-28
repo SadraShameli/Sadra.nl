@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AlertCircle, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
@@ -26,7 +26,6 @@ import { useTRPC } from '~/trpc/react';
 
 import { CredentialFormFields, defaultMetaFor } from './CredentialFormFields';
 import { DialogMode, useDialogSubmitLabels } from './dialogSubmitLabels';
-import { useRefreshCredentials } from './useRefreshCredentials';
 
 export function NewCredentialDialog() {
     const t = useTranslations('accounting.connections.form');
@@ -70,7 +69,7 @@ function NewCredentialForm({
     const { pendingLabel } = useDialogSubmitLabels(DialogMode.Create);
     const api = useTRPC();
     const descriptors = useMemo(() => CredentialRegistry.instance.list(), []);
-    const onCreated = useRefreshCredentials();
+    const queryClient = useQueryClient();
     const creationMutation = useMutation(
         api.accounting.credentials.create.mutationOptions({ gcTime: 0 }),
     );
@@ -111,7 +110,9 @@ function NewCredentialForm({
         }
         toast.success(t('created'));
         onClose();
-        await onCreated();
+        await queryClient.invalidateQueries(
+            api.accounting.credentials.list.pathFilter(),
+        );
     };
 
     return (

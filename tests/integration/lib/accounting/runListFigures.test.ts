@@ -1,7 +1,9 @@
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
+import { RunId } from '~/lib/accounting/core/ids';
 import type { Booking } from '~/lib/accounting/core/types';
+import { CredentialKind } from '~/lib/accounting/credentials/CredentialKind';
 
 const DATABASE_URL = process.env.FIGURES_DATABASE_URL;
 const RUNS = 40;
@@ -88,7 +90,7 @@ describe.skipIf(!DATABASE_URL)(
             const { accountingRun, db } = await import('~/server/db');
             const { accountingRunRepo } =
                 await import('~/lib/accounting/runs/repo');
-            const { bookingTotals } =
+            const { bookingTotals, totalsOfCents } =
                 await import('~/lib/accounting/core/bookingTotals');
             const { UserId } = await import('~/lib/accounting/core/ids');
             const stored = await db
@@ -111,13 +113,76 @@ describe.skipIf(!DATABASE_URL)(
                     },
                 ]),
             );
-            for (const { amounts, hasUncertainBooking, id } of listed) {
+            for (const { booked, hasUncertainBooking, id } of listed) {
                 expect({
-                    count: amounts.length,
+                    count: booked.count,
                     hasUncertainBooking,
-                    totals: bookingTotals(amounts),
+                    totals: totalsOfCents(booked),
                 }).toStrictEqual(expected.get(String(id)));
             }
+        });
+
+        it('names only the bookings that an earlier import of the same books posted', async () => {
+            const { accountingCredential, accountingRun, db } =
+                await import('~/server/db');
+            const { accountingRunRepo } =
+                await import('~/lib/accounting/runs/repo');
+            const { UserId } = await import('~/lib/accounting/core/ids');
+            const connections = await db
+                .insert(accountingCredential)
+                .values(
+                    ['Books', 'Other books'].map((label) => ({
+                        kind: CredentialKind.EBoekhouden,
+                        label,
+                        userId: USER_ID,
+                    })),
+                )
+                .returning({ id: accountingCredential.id });
+            const [books, otherBooks] = connections.map(({ id }) => id);
+            const importOf = (
+                accountingCredentialId: string | undefined,
+                day: string,
+                outcome: 'failed' | 'posted',
+            ) => ({
+                accountingCredentialId,
+                bookings: [0, 1].map((index) => bookingAt(1, index)),
+                createdAt: new Date(day),
+                outcomes: { 'txn-1-0': { status: outcome } },
+                startDate: '2026-01-01',
+                status: 'partial' as const,
+                summary: {
+                    bookingsCount: 2,
+                    missingBankCurrencies: [],
+                    skippedCurrency: 0,
+                    skippedNoBank: 0,
+                    totalEur: 0,
+                    unknownsCount: 0,
+                },
+                userId: USER_ID,
+            });
+            const stored = await db
+                .insert(accountingRun)
+                .values([
+                    importOf(books, '2025-01-01', 'failed'),
+                    importOf(otherBooks, '2025-01-02', 'posted'),
+                    importOf(books, '2025-01-03', 'posted'),
+                    importOf(books, '2025-01-04', 'posted'),
+                    importOf(books, '2025-01-05', 'failed'),
+                    importOf(books, '2025-01-06', 'posted'),
+                ])
+                .returning({ id: accountingRun.id });
+            const run = await accountingRunRepo.get(
+                RunId(stored[4]?.id ?? ''),
+                UserId(USER_ID),
+            );
+            if (run === null) throw new Error('no import');
+            expect(await accountingRunRepo.postedBefore(run)).toEqual(
+                ['2025-01-03', '2025-01-04'].map((day) => ({
+                    importedAt: new Date(day),
+                    ledger: 'Costs',
+                    txnId: 'txn-1-0',
+                })),
+            );
         });
     },
 );

@@ -236,12 +236,8 @@ describe('the page of one import', () => {
         const postedRow = {
             ...runRow('posted', 0, { 'txn-a': { status: 'posted' } }),
             accounting_credential_id: OTHER_RUN_ID,
-            bookings: [
-                {
-                    counterpartLedger: { id: '1', label: '4600' },
-                    txnId: 'txn-a',
-                },
-            ],
+            ledger: '4600',
+            txn_id: 'txn-a',
         };
         fake.rows = [postedRow];
 
@@ -254,7 +250,8 @@ describe('the page of one import', () => {
         expect(earlier?.text).toContain('"created_at" < ');
         expect(earlier?.text).toContain('"accounting_credential_id" = ');
         expect(earlier?.params).toEqual(
-            expect.arrayContaining(['user-1', OTHER_RUN_ID]),
+            expect.arrayContaining(['user-1', OTHER_RUN_ID, 'posted']),
         );
+        expect(earlier?.params).toContainEqual(['txn-a', 'txn-b']);
     });
 });

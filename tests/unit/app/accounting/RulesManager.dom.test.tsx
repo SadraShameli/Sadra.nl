@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -127,6 +128,14 @@ vi.mock(
     }),
 );
 
+function rulesManager(key?: string) {
+    return (
+        <QueryClientProvider client={new QueryClient()} key={key}>
+            <RulesManager />
+        </QueryClientProvider>
+    );
+}
+
 function mutationHook(mutate: (input: unknown) => void) {
     return {
         mutation: () => ({
@@ -147,7 +156,7 @@ describe('the rules manager rows', () => {
         document.body.append(container);
         root = createRoot(container);
         act(() => {
-            root.render(<RulesManager />);
+            root.render(rulesManager());
         });
         await lateWindows();
     });
@@ -179,7 +188,7 @@ describe('the rules manager rows', () => {
         if (rule === undefined) throw new Error('no rule');
         rule.matchType = 'regex';
         act(() => {
-            root.render(<RulesManager key="regex" />);
+            root.render(rulesManager('regex'));
         });
         await lateWindows();
         chooseRowAction('amazon', 'Edit');
@@ -229,7 +238,7 @@ describe('the rules manager rows', () => {
             if (refused === undefined) throw new Error('no rule');
             refused.patternProblem = REASON;
             act(() => {
-                root.render(<RulesManager key="refused" />);
+                root.render(rulesManager('refused'));
             });
             await lateWindows();
         });
@@ -347,7 +356,7 @@ describe('the rules manager rows', () => {
             }));
             backend.taxCodes = undefined;
             act(() => {
-                root.render(<RulesManager key="late" />);
+                root.render(rulesManager('late'));
             });
             await lateWindows();
         });
@@ -363,7 +372,7 @@ describe('the rules manager rows', () => {
                 { code: VAT[1], label: 'High rate' },
             ];
             act(() => {
-                root.render(<RulesManager key="late" />);
+                root.render(rulesManager('late'));
             });
             await lateWindows();
         }
@@ -442,7 +451,7 @@ describe('the rules manager rows', () => {
         };
         backend.isBacktestFetching = true;
         act(() => {
-            root.render(<RulesManager />);
+            root.render(rulesManager());
         });
         await lateWindows();
         chooseRowAction('amazon', 'Edit');

@@ -59,10 +59,11 @@ import {
 } from '~/lib/schemas/accounting';
 import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import { CredentialFormFields } from './CredentialFormFields';
 import { DialogMode, useDialogSubmitLabels } from './dialogSubmitLabels';
-import { useRefreshCredentials } from './useRefreshCredentials';
+import { toastError } from './toastError';
 
 interface ConnectionTest {
     readonly detail: string;
@@ -103,24 +104,35 @@ export function ConnectionsManager() {
     const formatDateTime = useDisplayDateTime();
     const api = useTRPC();
     const queryClient = useQueryClient();
-    const refresh = useRefreshCredentials();
     const credentialsQ = useQuery(
         api.accounting.credentials.list.queryOptions(),
     );
     const testMut = useMutation(
         api.accounting.credentials.test.mutationOptions(),
     );
+    const activated = usePendingInputs(api.accounting.credentials.setActive);
     const activationMutation = useMutation(
         api.accounting.credentials.setActive.mutationOptions({
+            onError: toastError,
             onSuccess: () =>
                 queryClient.invalidateQueries(
                     api.accounting.credentials.list.pathFilter(),
                 ),
+            scope: { id: 'accounting-active-connection' },
         }),
     );
     const deletionMutation = useMutation(
         api.accounting.credentials.delete.mutationOptions({
-            onSuccess: refresh,
+            onError: toastError,
+            onSuccess: () =>
+                Promise.all([
+                    queryClient.invalidateQueries(
+                        api.accounting.credentials.list.pathFilter(),
+                    ),
+                    queryClient.invalidateQueries(
+                        api.accounting.runs.pathFilter(),
+                    ),
+                ]),
         }),
     );
 
@@ -179,15 +191,11 @@ export function ConnectionsManager() {
         const isDeleting =
             deletionMutation.isPending &&
             deletionMutation.variables.id === cred.id;
-        const isActivating =
-            activationMutation.isPending &&
-            activationMutation.variables.id === cred.id;
         const actions: RowAction[] = [
             ...(canSetActive && !isActive
                 ? [
                       {
                           icon: Star,
-                          isDisabled: isActivating,
                           kind: RowActionKind.Select,
                           label: t('setActive'),
                           onSelect: () => activate(cred),
@@ -255,9 +263,7 @@ export function ConnectionsManager() {
                         >
                             {t(isActive ? 'active' : 'inactive')}
                         </StatusBadge>
-                        {(isActivating || isDeleting) && (
-                            <Spinner className="size-3" />
-                        )}
+                        {isDeleting && <Spinner className="size-3" />}
                     </>
                 }
                 test={
@@ -308,8 +314,13 @@ export function ConnectionsManager() {
             {ROLE_ORDER.map((role) => {
                 const group = grouped[role];
                 if (!credentialsQ.isPending && group.length === 0) return null;
+                const chosen = activated.findLast(({ id }) =>
+                    group.some((c) => c.id === id),
+                );
                 const activeId =
-                    group.find((c) => c.isActive)?.id ?? group[0]?.id;
+                    chosen?.id ??
+                    group.find((c) => c.isActive)?.id ??
+                    group[0]?.id;
                 return (
                     <ToolPanel
                         description={t(`sectionDescription.${role}`)}
@@ -361,7 +372,9 @@ export function ConnectionsManager() {
             <EditCredentialDialog
                 credential={editing}
                 onClose={() => setEditing(null)}
-                onSaved={refresh}
+                onSaved={() =>
+                    queryClient.invalidateQueries(api.accounting.pathFilter())
+                }
             />
         </div>
     );
@@ -519,8 +532,8 @@ function EditCredentialFields({
             return;
         }
         toast.success(t('updated'));
-        await onSaved();
         onClose();
+        await onSaved();
     };
 
     return (

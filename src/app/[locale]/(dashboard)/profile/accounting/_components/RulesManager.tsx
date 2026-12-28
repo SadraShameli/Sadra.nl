@@ -30,6 +30,7 @@ import { CredentialRole } from '~/lib/accounting/credentials/CredentialKind';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
 import { useErrorText, useText } from '~/lib/i18n/useText';
 import { useTRPC } from '~/trpc/react';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import type { BankAccountView } from './BankAccountFormDialog';
 import { useDirectionLabel } from './DirectionBadge';
@@ -39,6 +40,7 @@ import { RuleSearchText, useRuleSearchText } from './RuleSearchText';
 import { labelledColumn } from './tableColumns';
 import { toastError } from './toastError';
 import { useActiveCredentials } from './useActiveCredentials';
+import { useRefreshRules } from './useRefreshRules';
 import { useTaxCodes } from './useTaxCodes';
 
 const PLACEHOLDER_BANK_ACCOUNTS = 3;
@@ -121,11 +123,12 @@ function BankAccountsCard({
             { enabled: !!credentialId },
         ),
     );
-    const del = useMutation(
+    const removed = usePendingInputs(api.accounting.bankAccounts.delete);
+    const { mutate: remove } = useMutation(
         api.accounting.bankAccounts.delete.mutationOptions({
             onError: toastError,
             onSuccess: () =>
-                void queryClient.invalidateQueries(
+                queryClient.invalidateQueries(
                     api.accounting.bankAccounts.list.queryFilter({
                         credentialId,
                     }),
@@ -142,8 +145,11 @@ function BankAccountsCard({
     );
 
     const allAccounts = useMemo(
-        () => (banksQ.data ?? []) as BankAccountView[],
-        [banksQ.data],
+        () =>
+            ((banksQ.data ?? []) as BankAccountView[]).filter(
+                (account) => !removed.some(({ id }) => id === account.id),
+            ),
+        [banksQ.data, removed],
     );
 
     const columns = useMemo<DataTableColumn<BankAccountView>[]>(
@@ -166,16 +172,14 @@ function BankAccountsCard({
                     editRowAction(() => setForm(account)),
                     deleteRowAction({
                         description: t('deleteDescription'),
-                        onDelete: () => del.mutate({ id: account.id }),
+                        onDelete: () => remove({ id: account.id }),
                         title: t('deleteTitle', { currency: account.currency }),
                     }),
                 ],
-                isPendingOf: (account) =>
-                    del.isPending && del.variables.id === account.id,
                 labelOf: (account) => t('row', { currency: account.currency }),
             }),
         ],
-        [del, t],
+        [remove, t],
     );
 
     return (
@@ -241,6 +245,16 @@ function BankAccountsCard({
     );
 }
 
+function inOrder(
+    rules: RuleView[],
+    orderedIds: readonly string[] | undefined,
+): RuleView[] {
+    if (orderedIds === undefined) return rules;
+    const places = new Map(orderedIds.map((id, index) => [id, index]));
+    const placeOf = ({ id }: RuleView) => places.get(id) ?? places.size;
+    return rules.toSorted((a, b) => placeOf(a) - placeOf(b));
+}
+
 function RulesCard({
     credentialId,
     ledgerOptions,
@@ -257,20 +271,26 @@ function RulesCard({
     const api = useTRPC();
     const { labelOf } = useTaxCodes(credentialId);
     const searchTextOf = useRuleSearchText();
-    const queryClient = useQueryClient();
+    const refreshRules = useRefreshRules(credentialId);
     const rulesQ = useQuery(
         api.accounting.rules.list.queryOptions(
             { credentialId },
             { enabled: !!credentialId },
         ),
     );
-    const del = useMutation(
+    const removed = usePendingInputs(api.accounting.rules.delete);
+    const { mutate: remove } = useMutation(
         api.accounting.rules.delete.mutationOptions({
             onError: toastError,
-            onSuccess: () =>
-                void queryClient.invalidateQueries(
-                    api.accounting.rules.list.queryFilter({ credentialId }),
-                ),
+            onSuccess: refreshRules,
+        }),
+    );
+    const reordered = usePendingInputs(api.accounting.rules.reorder);
+    const { mutate: reorder } = useMutation(
+        api.accounting.rules.reorder.mutationOptions({
+            onError: toastError,
+            onSuccess: refreshRules,
+            scope: { id: 'accounting-rule-order' },
         }),
     );
     const [isOrdering, setIsOrdering] = useState(false);
@@ -291,8 +311,16 @@ function RulesCard({
     );
 
     const allRules = useMemo(
-        () => (rulesQ.data ?? []) as RuleView[],
-        [rulesQ.data],
+        () =>
+            inOrder(
+                ((rulesQ.data ?? []) as RuleView[]).filter(
+                    (rule) => !removed.some(({ id }) => id === rule.id),
+                ),
+                reordered.findLast(
+                    (order) => order.credentialId === credentialId,
+                )?.orderedIds,
+            ),
+        [credentialId, removed, reordered, rulesQ.data],
     );
     const placeById = useMemo(
         () => new Map(allRules.map(({ id }, index) => [id, index + 1])),
@@ -352,18 +380,16 @@ function RulesCard({
                     editRowAction(() => setForm(rule)),
                     deleteRowAction({
                         description: t('deleteDescription'),
-                        onDelete: () => del.mutate({ id: rule.id }),
+                        onDelete: () => remove({ id: rule.id }),
                         title: t('deleteTitle', {
                             match: searchTextOf(rule),
                         }),
                     }),
                 ],
-                isPendingOf: (rule) =>
-                    del.isPending && del.variables.id === rule.id,
                 labelOf: searchTextOf,
             }),
         ],
-        [del, directionLabel, format, labelOf, placeById, searchTextOf, t],
+        [directionLabel, format, labelOf, placeById, remove, searchTextOf, t],
     );
 
     return (
@@ -452,8 +478,10 @@ function RulesCard({
             <Dialog onOpenChange={setIsOrdering} open={isOrdering}>
                 {isOrdering && RuleOrderDialog !== null && (
                     <RuleOrderDialog
-                        credentialId={credentialId}
                         onClose={() => setIsOrdering(false)}
+                        onSave={(orderedIds) =>
+                            reorder({ credentialId, orderedIds })
+                        }
                         rules={allRules}
                     />
                 )}

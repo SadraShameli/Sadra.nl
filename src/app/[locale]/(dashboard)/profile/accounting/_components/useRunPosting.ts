@@ -175,15 +175,15 @@ export function useRunPosting({
             method: 'POST',
             url: apiRoutes.accounting.post,
         });
-        await queryClient.invalidateQueries({
-            ...api.accounting.runs.pathFilter(),
-            refetchType: 'all',
-        });
-        await queryClient.refetchQueries(
-            api.accounting.mutations.latestDate.queryFilter({
-                credentialId: accountingCredentialId,
+        const { mutations, runs, visualizations } = api.accounting;
+        await Promise.all([
+            queryClient.invalidateQueries({
+                ...runs.pathFilter(),
+                refetchType: 'all',
             }),
-        );
+            queryClient.invalidateQueries(mutations.pathFilter()),
+            queryClient.invalidateQueries(visualizations.pathFilter()),
+        ]);
     };
 
     return {
