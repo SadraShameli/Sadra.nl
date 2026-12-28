@@ -9,8 +9,8 @@ import { ChartEmpty } from '~/components/ui/chart/chart-empty';
 import { ToolbarSelect } from '~/components/ui/toolbar-select';
 import { useText } from '~/lib/i18n/useText';
 import {
+    type AnalyzedAssessment,
     componentScoreCorrelation,
-    type LightAssessment,
 } from '~/lib/trading/analytics';
 import { weightCategories } from '~/lib/trading/defaults';
 import type { WeightCategory } from '~/lib/trading/types';
@@ -24,7 +24,7 @@ export function ComponentCorrelationChart({
     assessments,
     category,
 }: {
-    readonly assessments: LightAssessment[];
+    readonly assessments: AnalyzedAssessment[];
     readonly category: WeightCategory;
 }) {
     const { t } = useText('tradeChecklist');

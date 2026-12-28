@@ -23,8 +23,9 @@ export class PrSyncService {
         workoutExerciseId: string,
     ): Promise<null | string> {
         const row = await this.database.query.liftingWorkoutExercise.findFirst({
+            columns: { exerciseId: true },
             where: (w, { eq: equals }) => equals(w.id, workoutExerciseId),
-            with: { workout: true },
+            with: { workout: { columns: { userId: true } } },
         });
         return row?.workout.userId === userId ? row.exerciseId : null;
     }
@@ -135,14 +136,13 @@ export class PrSyncService {
             if (allIds.length > 0) {
                 await transaction
                     .update(liftingSet)
-                    .set({ isPr: false })
+                    .set({
+                        isPr:
+                            prSetIds.size === 0
+                                ? false
+                                : inArray(liftingSet.id, [...prSetIds]),
+                    })
                     .where(inArray(liftingSet.id, allIds));
-            }
-            if (prSetIds.size > 0) {
-                await transaction
-                    .update(liftingSet)
-                    .set({ isPr: true })
-                    .where(inArray(liftingSet.id, [...prSetIds]));
             }
         });
     }

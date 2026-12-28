@@ -18,9 +18,10 @@ export const sensorSeed: Seed = {
 
     async run(): Promise<void> {
         const requiredUnits = [...new Set(SENSORS.map((s) => s.unit))];
-        const existingUnits = await db
-            .select({ value: sensorUnit.value })
-            .from(sensorUnit);
+        const [existingUnits, existing] = await Promise.all([
+            db.select({ value: sensorUnit.value }).from(sensorUnit),
+            db.select({ name: sensor.name }).from(sensor),
+        ]);
         const knownUnits = new Set(existingUnits.map((u) => u.value));
         const unitsToInsert = requiredUnits
             .filter((v) => !knownUnits.has(v))
@@ -30,7 +31,6 @@ export const sensorSeed: Seed = {
             await q1;
         }
 
-        const existing = await db.select({ name: sensor.name }).from(sensor);
         const existingNames = new Set(existing.map((s) => s.name));
         const toInsert = SENSORS.filter((s) => !existingNames.has(s.name));
         if (toInsert.length === 0) return;

@@ -91,8 +91,8 @@ export class WatchMaterials {
         this.brushed.color.copy(new Color(isNight ? '#a0a0a0' : '#6b6b6b'));
         this.gilt.color.copy(
             isNight
-                ? new Color('#afafaf').lerp(palette.camel, 0.45)
-                : new Color('#606060'),
+                ? new Color('#c8ab7d').lerp(palette.camel, 0.45)
+                : new Color('#705d49'),
         );
         this.hand.color.copy(isNight ? palette.ink : palette.camel);
         this.dark.color
@@ -100,9 +100,9 @@ export class WatchMaterials {
             .multiplyScalar(0.6);
         this.bridge.color.copy(new Color(isNight ? '#6c6c6c' : '#cecece'));
         this.plate.color.copy(this.bridge.color).multiplyScalar(0.8);
-        this.dial.color.copy(new Color(isNight ? '#3a3a3a' : '#e2e2e2'));
+        this.dial.color.copy(new Color(isNight ? '#241c13' : '#e9e1d4'));
         this.dial.metalness = isNight ? 0.8 : 0.2;
-        this.jewel.color.copy(new Color('#555555')).lerp(palette.camel, 0.12);
+        this.jewel.color.copy(new Color('#8a3f1d')).lerp(palette.camel, 0.12);
         this.crystalShine = isNight ? 0.6 : 0.3;
     }
 

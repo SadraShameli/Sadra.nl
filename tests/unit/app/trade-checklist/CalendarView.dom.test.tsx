@@ -6,7 +6,7 @@ import { statStripValue } from '~tests/unit/app/prop-calculator/statStripValue';
 
 import { CalendarView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/CalendarView';
 import { coverPage, uncoverPage } from '~/lib/auth/pageCover';
-import type { LightAssessment } from '~/lib/trading/analytics';
+import { calendarSummary, type LightAssessment } from '~/lib/trading/analytics';
 
 const TODAY = '2026-12-24';
 
@@ -68,8 +68,8 @@ describe('the trade calendar', () => {
         act(() => {
             root.render(
                 <CalendarView
-                    assessments={assessments}
                     month={month}
+                    summary={calendarSummary(assessments, { month, today })}
                     today={today}
                 />,
             );

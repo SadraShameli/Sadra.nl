@@ -10,6 +10,7 @@ import {
     chooseRowAction,
     confirmRowAction,
 } from '~tests/unit/components/rowActionsMenu';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import { AccountingDashboard } from '~/app/[locale]/(dashboard)/profile/accounting/_components/AccountingDashboard';
 import type { ConversionResult } from '~/lib/accounting/core/types';
@@ -76,6 +77,7 @@ const EVENTS = [
 ];
 
 async function renameBooking(): Promise<void> {
+    await lateWindows();
     chooseRowAction('Topstep, 8 Oct 2026', 'Edit');
     typeInto(dialogField('Counterpart'), 'Tradeify');
     await submitDialog('Save', () => Promise.resolve());

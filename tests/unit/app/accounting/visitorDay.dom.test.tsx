@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, type ReactElement } from 'react';
 import { hydrateRoot, type Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
@@ -66,7 +67,11 @@ describe('accounting default dates at 00:30 on New Year in Amsterdam', () => {
     let reported: unknown[];
     let root: null | Root = null;
 
-    function hydrateInAmsterdam(view: () => ReactElement) {
+    function hydrateInAmsterdam(page: () => ReactElement) {
+        const client = new QueryClient();
+        const view = () => (
+            <QueryClientProvider client={client}>{page()}</QueryClientProvider>
+        );
         vi.stubEnv('TZ', 'UTC');
         container.innerHTML = renderToString(view());
         harness.transactionInputs.length = 0;

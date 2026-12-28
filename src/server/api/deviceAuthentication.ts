@@ -2,7 +2,7 @@ import { TRPCError } from '@trpc/server';
 import { and, eq, isNull } from 'drizzle-orm';
 
 import type { db } from '~/server/db';
-import { device } from '~/server/db/schemas/iot';
+import { device, location } from '~/server/db/schemas/iot';
 import { hashDeviceToken } from '~/server/helpers/device-token';
 
 export const DEVICE_MISMATCH_MESSAGE =
@@ -30,10 +30,12 @@ export async function authenticateDevice({
             device_id: device.device_id,
             id: device.id,
             location_id: device.location_id,
+            location_name: location.name,
             loudness_threshold: device.loudness_threshold,
             name: device.name,
         })
         .from(device)
+        .innerJoin(location, eq(location.id, device.location_id))
         .where(
             and(
                 eq(device.token_hash, tokenHash),

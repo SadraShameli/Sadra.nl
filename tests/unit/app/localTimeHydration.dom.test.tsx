@@ -16,7 +16,7 @@ import { DatePicker, DateRangePicker } from '~/components/ui/date-picker';
 import { Locale } from '~/lib/i18n/Locale';
 import { localeFormat } from '~/lib/i18n/LocaleFormat';
 
-import { assessment } from './trade-checklist/assessmentFixture';
+import { assessment, journalEntry } from './trade-checklist/assessmentFixture';
 
 const LATE_EVENING = new Date('2026-12-22T03:30:00Z');
 const NOW = new Date('2026-12-24T02:00:00Z');
@@ -166,9 +166,9 @@ const PAGES: readonly [string, () => ReactElement][] = [
         () => (
             <HistoryPanel
                 history={[ROW]}
-                isDeletePending={false}
                 onDelete={vi.fn()}
                 onDeleteAll={vi.fn()}
+                onIntent={vi.fn()}
                 onSelect={vi.fn()}
                 total={1}
             />
@@ -192,7 +192,16 @@ const PAGES: readonly [string, () => ReactElement][] = [
             />
         ),
     ],
-    ['the journal', () => <JournalView history={[ROW]} plans={[]} />],
+    [
+        'the journal',
+        () => (
+            <JournalView
+                history={[journalEntry(ROW)]}
+                plans={[]}
+                windows={[]}
+            />
+        ),
+    ],
     [
         'a date field that starts today',
         () => <DatePicker onChange={vi.fn()} value={new Date()} />,

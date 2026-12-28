@@ -8,6 +8,7 @@ export const tradeChecklistJournalMessages = {
     assessments: 'Trades',
     componentScores: 'Scores per part',
     count: '{shown, number} of {total, number} trades',
+    details: 'the details of this trade',
     deviatedFromPlan: 'Deviated from plan',
     editOutcome: 'Edit result',
     emptyDescription: 'Setups you grade appear here.',

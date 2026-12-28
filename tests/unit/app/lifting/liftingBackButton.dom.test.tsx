@@ -25,13 +25,7 @@ async function settle(): Promise<void> {
 }
 
 describe.each<[string, ReactNode]>([
-    [
-        'the page of a workout',
-        <WorkoutDetailView
-            initial={{ ...PENDING_WORKOUT, name: 'Old name' }}
-            key="detail"
-        />,
-    ],
+    ['the page of a workout', <WorkoutDetailView id="workout" key="detail" />],
     ['another lifting query', <ActiveWorkoutName key="active" />],
 ])('%s, opened again with the back button', (_name, page) => {
     const workout = { name: 'Old name' };

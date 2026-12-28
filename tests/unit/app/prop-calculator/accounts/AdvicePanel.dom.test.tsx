@@ -139,7 +139,7 @@ vi.mock('~/trpc/react', async () => {
                 },
                 decision: {
                     create: harness.mutation('decision.create'),
-                    listForAccount: harness.query('decision.listForAccount'),
+                    list: harness.query('decision.list'),
                     recordActual: harness.mutation('decision.recordActual'),
                 },
                 dpAdvice: {
@@ -298,7 +298,7 @@ function answerEverything(overrides: Record<string, FakeQuery> = {}) {
     harness.queries.set('event.listForAccount', answer([]));
     harness.queries.set('payout.list', answer([]));
     harness.queries.set('rulebook.get', answer(DEFAULT_RULEBOOK));
-    harness.queries.set('decision.listForAccount', answer([]));
+    harness.queries.set('decision.list', answer([]));
     harness.queries.set('violation.list', answer([]));
     for (const [name, query] of Object.entries(overrides)) {
         harness.queries.set(name, query);
@@ -949,7 +949,7 @@ describe('AdvicePanel (PT-34, F-131, F-132)', () => {
 
     it('calls decision.recordActual when the actual risk is recorded from the row menu', async () => {
         answerEverything({
-            'decision.listForAccount': answer([
+            'decision.list': answer([
                 {
                     acceptedRiskCents: 50_000,
                     acceptedRungsCents: [50_000],
@@ -1263,7 +1263,7 @@ describe('AdvicePanel (PT-34, F-131, F-132)', () => {
 
         it('says so when the decision log could not be loaded instead of showing an empty log', () => {
             answerEverything({
-                'decision.listForAccount': failed('decisions exploded'),
+                'decision.list': failed('decisions exploded'),
             });
             adviceBox.state = {
                 advice: realFundedAdvice(),
@@ -1961,9 +1961,7 @@ describe('AdvicePanel (PT-34, F-131, F-132)', () => {
         it('flags a proposed risk above the documented rung after a loss without offering to log a violation for a trade not placed', () => {
             const risk = documentedRisk();
             answerEverything({
-                'decision.listForAccount': answer([
-                    decisionOf('decision-1', null),
-                ]),
+                'decision.list': answer([decisionOf('decision-1', null)]),
             });
             readyWith(valuesFor(risk));
 
@@ -1979,7 +1977,7 @@ describe('AdvicePanel (PT-34, F-131, F-132)', () => {
         it('logs a ForcedRecovery violation against the decision that holds the recorded actual risk, not the latest decision of the day', () => {
             const risk = documentedRisk();
             answerEverything({
-                'decision.listForAccount': answer([
+                'decision.list': answer([
                     decisionOf('decision-later', null),
                     decisionOf('decision-recorded', 10_000_000),
                 ]),
@@ -2006,7 +2004,7 @@ describe('AdvicePanel (PT-34, F-131, F-132)', () => {
         it('shows Violation recorded instead of the button for a decision that already has a violation of that kind, after a remount too', () => {
             const risk = documentedRisk();
             answerEverything({
-                'decision.listForAccount': answer([
+                'decision.list': answer([
                     decisionOf('decision-recorded', 10_000_000),
                 ]),
                 'violation.list': answer([
@@ -2031,7 +2029,7 @@ describe('AdvicePanel (PT-34, F-131, F-132)', () => {
         it('says what day progress the recorded risk was judged against', () => {
             const risk = documentedRisk();
             answerEverything({
-                'decision.listForAccount': answer([
+                'decision.list': answer([
                     decisionOf('decision-recorded', 10_000_000),
                 ]),
             });
@@ -2051,7 +2049,7 @@ describe('AdvicePanel (PT-34, F-131, F-132)', () => {
         it('shows the verdict for the recorded actual risk of a decision made today', () => {
             const risk = documentedRisk();
             answerEverything({
-                'decision.listForAccount': answer([
+                'decision.list': answer([
                     {
                         acceptedRiskCents: 50_000,
                         acceptedRungsCents: [50_000],

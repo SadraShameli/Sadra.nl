@@ -16,8 +16,7 @@ import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { loginRedirectForPage } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
-import type { CalendarAssessment } from '~/lib/trading/analytics';
-import { dateKey } from '~/lib/trading/analytics';
+import { calendarSummary, dateKey } from '~/lib/trading/analytics';
 import { db, tradeAssessments } from '~/server/db';
 
 export const generateMetadata = () =>
@@ -65,7 +64,7 @@ async function TradeCalendarContent({
             ? requestedMonth
             : today.slice(0, 7);
 
-    const assessments: CalendarAssessment[] = await db
+    const trades = await db
         .select({
             createdAt: tradeAssessments.createdAt,
             grade: tradeAssessments.grade,
@@ -80,8 +79,8 @@ async function TradeCalendarContent({
         <>
             <ContentOwnerMark userId={userId} />
             <CalendarView
-                assessments={assessments}
                 month={month}
+                summary={calendarSummary(trades, { month, today })}
                 today={today}
             />
         </>

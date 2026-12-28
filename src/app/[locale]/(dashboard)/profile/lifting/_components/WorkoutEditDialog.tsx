@@ -63,10 +63,10 @@ export function WorkoutEditDialog({
     const update = useMutation(
         api.lifting.workout.update.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('history.edit.saved'));
                 onClose();
-                await queryClient.invalidateQueries(
+                return queryClient.invalidateQueries(
                     api.lifting.workout.pathFilter(),
                 );
             },

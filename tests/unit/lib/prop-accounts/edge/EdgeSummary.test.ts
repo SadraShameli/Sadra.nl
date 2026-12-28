@@ -40,6 +40,7 @@ const EDGE_IMPORTERS = [
     'src/app/[locale]/(dashboard)/profile/prop-calculator/accounts/next-slot/NextSlotView.tsx',
     'src/app/[locale]/(dashboard)/profile/prop-calculator/accounts/next-slot/page.tsx',
     'src/app/[locale]/(dashboard)/profile/prop-calculator/accounts/rounds/RoundsView.tsx',
+    'src/app/[locale]/(dashboard)/profile/prop-calculator/accounts/rounds/page.tsx',
     'src/server/api/routers/propAccounts/edge.ts',
 ];
 

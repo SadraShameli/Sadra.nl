@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { ChevronDown, Dumbbell, Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -10,6 +10,7 @@ import {
     type SetUnits,
 } from '~/app/[locale]/(dashboard)/profile/lifting/_components/setText';
 import { PlateVisualizer } from '~/app/[locale]/(dashboard)/profile/lifting/_components/shared/PlateVisualizer';
+import { useTrainingRefresh } from '~/app/[locale]/(dashboard)/profile/lifting/_components/useTrainingRefresh';
 import { useIsPagePending } from '~/components/PendingPage';
 import { RowActionKind, RowActionsMenu } from '~/components/RowActionsMenu';
 import { ToolPanel } from '~/components/ToolPanel';
@@ -22,14 +23,13 @@ import {
 } from '~/components/ui/tooltip';
 import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
-import { type RouterOutputs, useTRPC } from '~/trpc/react';
+import { useTRPC } from '~/trpc/react';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
+import type { ActiveExercise } from './pendingWorkout';
 import type { LoggedSet, SetValues } from './setForm';
 import { SET_GRID_CLASS, SetRow } from './SetRow';
-
-type WorkoutExercise = NonNullable<
-    RouterOutputs['lifting']['workout']['getActive']
->['exercises'][number];
+import { WORKOUT_LOG_SCOPE } from './workoutLogScope';
 
 export function ExerciseCard({
     availablePlatesKg,
@@ -44,31 +44,26 @@ export function ExerciseCard({
     readonly availablePlatesKg: readonly number[];
     readonly barWeightKg: number;
     readonly defaultRestSeconds: number;
-    readonly onRequestRest: (seconds: number) => void;
+    readonly onRequestRest: (seconds: number) => () => void;
     readonly onUnsavedChange: (setId: string, isUnsaved: boolean) => void;
-    readonly workoutExercise: WorkoutExercise;
+    readonly workoutExercise: ActiveExercise;
 }) {
     const text = useText('lifting');
     const { t } = text;
     const isPending = useIsPagePending();
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const { refreshSets } = useTrainingRefresh();
     const [arePlatesOpen, setArePlatesOpen] = useState(false);
     const [isFolded, setIsFolded] = useState(false);
     const settled = {
         onError: (error: { readonly message: string }) =>
             toast.error(error.message),
-        onSuccess: () =>
-            queryClient.invalidateQueries(
-                api.lifting.workout.getActive.pathFilter(),
-            ),
+        onSuccess: refreshSets,
+        scope: WORKOUT_LOG_SCOPE,
     };
     const addSet = useMutation(api.lifting.set.create.mutationOptions(settled));
     const updateSet = useMutation(
         api.lifting.set.update.mutationOptions(settled),
-    );
-    const completeSet = useMutation(
-        api.lifting.set.complete.mutationOptions(settled),
     );
     const deleteSet = useMutation(
         api.lifting.set.delete.mutationOptions(settled),
@@ -76,6 +71,7 @@ export function ExerciseCard({
     const removeExercise = useMutation(
         api.lifting.workout.removeExercise.mutationOptions(settled),
     );
+    const savedSets = usePendingInputs(api.lifting.set.update);
 
     const isCardio = exercise.equipment === 'cardio';
     const doneSets = sets.filter(({ completedAt }) => completedAt !== null);
@@ -92,21 +88,21 @@ export function ExerciseCard({
         set: LoggedSet,
         values: SetValues,
     ): Promise<boolean> => {
+        const isFirstTime = set.completedAt === null;
+        const stopRest = isFirstTime
+            ? onRequestRest(exercise.defaultRestSeconds ?? defaultRestSeconds)
+            : undefined;
         try {
             await updateSet.mutateAsync({
                 ...values,
                 id: set.id,
+                isCompleted: isFirstTime,
                 notes: set.notes,
                 type: set.type,
             });
-            if (set.completedAt === null) {
-                await completeSet.mutateAsync({ id: set.id });
-                onRequestRest(
-                    exercise.defaultRestSeconds ?? defaultRestSeconds,
-                );
-            }
             return true;
         } catch {
+            stopRest?.();
             return false;
         }
     };
@@ -145,7 +141,6 @@ export function ExerciseCard({
                                 onSelect: () => removeExercise.mutate({ id }),
                             },
                         ]}
-                        isPending={removeExercise.isPending}
                         label={exercise.name}
                     />
                     <IconToggle
@@ -223,10 +218,9 @@ export function ExerciseCard({
                             <li key={set.id}>
                                 <SetRow
                                     exerciseName={exercise.name}
-                                    isBusy={
-                                        updateSet.isPending ||
-                                        completeSet.isPending
-                                    }
+                                    isBusy={savedSets.some(
+                                        ({ id: savedId }) => savedId === set.id,
+                                    )}
                                     isCardio={isCardio}
                                     key={`${unitDistance}-${unitWeight}`}
                                     onDelete={() =>
@@ -247,11 +241,11 @@ export function ExerciseCard({
             )}
             <Button
                 className="self-start"
-                disabled={addSet.isPending}
                 onClick={() =>
                     addSet.mutate({
                         distanceM: lastSet?.distanceM,
                         durationS: lastSet?.durationS,
+                        id: crypto.randomUUID(),
                         reps: lastSet?.reps,
                         type: 'working',
                         weightKg: lastSet?.weightKg,

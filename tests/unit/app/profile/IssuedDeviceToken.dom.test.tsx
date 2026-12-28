@@ -38,10 +38,12 @@ vi.mock('~/trpc/react', () => {
             queryKey: [key],
         }),
     });
-    const mutation = (result: unknown) => ({
+    const mutation = (name: string) => ({
+        mutationKey: () => [name],
         mutationOptions: (options: object = {}) => ({
             ...options,
-            mutationFn: () => Promise.resolve(result),
+            mutationFn: () => Promise.resolve({}),
+            mutationKey: [name],
         }),
     });
     const device = {
@@ -61,8 +63,8 @@ vi.mock('~/trpc/react', () => {
     return {
         useTRPC: () => ({
             device: {
-                create: mutation({}),
-                delete: mutation({}),
+                create: mutation('create'),
+                delete: mutation('delete'),
                 issueToken: {
                     mutationOptions: (options: object = {}) => ({
                         ...options,
@@ -73,8 +75,8 @@ vi.mock('~/trpc/react', () => {
                     device,
                     { ...device, device_id: 13, id: 3, name: 'Attic board' },
                 ]),
-                revokeToken: mutation({}),
-                update: mutation({}),
+                revokeToken: mutation('revokeToken'),
+                update: mutation('update'),
             },
             location: {
                 listAdmin: list('locations', [{ id: 7, name: 'Home' }]),

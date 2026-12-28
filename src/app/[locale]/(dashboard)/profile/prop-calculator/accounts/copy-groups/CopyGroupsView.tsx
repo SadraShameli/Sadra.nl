@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { Pencil, Plus, Trash2, UserMinus, UserPlus } from 'lucide-react';
 import {
     Fragment,
@@ -16,6 +16,7 @@ import { useTodayIsoDate } from '~/app/[locale]/(dashboard)/profile/prop-calcula
 import { ACCOUNT_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import { AccountsPageHeader } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountsPageHeader';
 import {
+    changedCopyGroupRows,
     type CopyGroupMember,
     type CopyGroupRow,
     copyGroupRows,
@@ -27,6 +28,11 @@ import {
     LEDGER_LIST_INPUT,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
 import { LoadFailuresNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
+import { usePendingIds } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/usePendingIds';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { useIsPagePending } from '~/components/PendingPage';
 import {
@@ -45,7 +51,6 @@ import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useOnLeave } from '~/components/useOnLeave';
 import { WarningNote } from '~/components/WarningNote';
-import { errorMessage } from '~/lib/errorMessage';
 import { Link } from '~/lib/i18n/navigation';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
 import { useText } from '~/lib/i18n/useText';
@@ -53,6 +58,7 @@ import type { AccountsText } from '~/lib/prop-accounts/core';
 import { routes } from '~/lib/site/routes';
 import { cn } from '~/lib/utilities';
 import { useTRPC } from '~/trpc/react';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import { AssignAccountDialog } from './AssignAccountDialog';
 import type { CopyGroupsText } from './copyGroupSimulationModel';
@@ -118,20 +124,44 @@ export function CopyGroupsView({
         [accountsText, detailText, groups, accounts, isHeld],
     );
     const isOutdated = groupsQuery.isError || accountsQuery.isError;
-    const queryClient = useQueryClient();
+    const moved = usePendingInputs(api.propAccounts.copyGroup.assign);
+    const removedGroupIds = usePendingIds(api.propAccounts.copyGroup.remove);
+    const shown = useMemo(
+        () =>
+            overview === null ||
+            groups === undefined ||
+            accounts === undefined ||
+            (moved.length === 0 && removedGroupIds.size === 0)
+                ? overview
+                : changedCopyGroupRows(
+                      detailText,
+                      accountsText,
+                      groups,
+                      accounts,
+                      { moved, removedGroupIds },
+                  ),
+        [
+            accounts,
+            accountsText,
+            detailText,
+            groups,
+            moved,
+            overview,
+            removedGroupIds,
+        ],
+    );
+    const refreshAfter = useRefreshAfter();
     const [isAdding, setIsAdding] = useState(false);
     useOnLeave(() => setIsAdding(false));
     const create = useMutation(
         api.propAccounts.copyGroup.create.mutationOptions({
             onSuccess: (_group, variables) => {
                 toast.success(t('create.created', { name: variables.name }));
-                return queryClient.invalidateQueries(
-                    api.propAccounts.pathFilter(),
-                );
+                void refreshAfter(PropChange.CopyGroup);
             },
         }),
     );
-    const isEmpty = overview?.groups.length === 0;
+    const isEmpty = shown?.groups.length === 0;
     const hasNoAccounts = accounts?.length === 0;
     const addButton = (
         <Button
@@ -253,7 +283,7 @@ export function CopyGroupsView({
                         <PendingGroupSection />
                     </>
                 )}
-                {overview !== null && (
+                {shown !== null && (
                     <>
                         {isEmpty ? (
                             <EmptyStatePanel
@@ -283,24 +313,30 @@ export function CopyGroupsView({
                                 title={t('emptyTitle')}
                             />
                         ) : (
-                            overview.groups.map((row) => (
+                            shown.groups.map((row) => (
                                 <GroupSection
-                                    candidates={overview.unassigned}
+                                    candidates={shown.unassigned}
                                     isOutdated={isOutdated}
                                     key={row.group.id}
                                     onDeleted={() => {
                                         headingReference.current?.focus();
                                     }}
                                     row={row}
+                                    sizedRow={
+                                        overview?.groups.find(
+                                            ({ group }) =>
+                                                group.id === row.group.id,
+                                        ) ?? row
+                                    }
                                     sizing={sizingViewFor(row.group.id)}
                                 />
                             ))
                         )}
-                        {overview.unassigned.length > 0 && (
+                        {shown.unassigned.length > 0 && (
                             <UnassignedSection
-                                groups={overview.groups}
+                                groups={shown.groups}
                                 isOutdated={isOutdated}
-                                members={overview.unassigned}
+                                members={shown.unassigned}
                                 onCreate={(name) =>
                                     create.mutateAsync({ name })
                                 }
@@ -323,20 +359,20 @@ function DeleteGroupDialog({
     readonly row: CopyGroupRow;
 }) {
     const { t } = useText('propAccountPages.copyGroups');
+    const api = useTRPC();
+    const refreshAfter = useRefreshAfter();
     const isDeletedReference = useRef(false);
-    const [isOpen, setIsOpen] = useState(false);
     const { group } = row;
     const memberCount = row.members.length + row.otherMembers.length;
-    const remove = useRemoveGroup({
-        onFailed: () => {
-            setIsOpen(false);
-        },
-        onRemoved: () => {
-            isDeletedReference.current = true;
-            setIsOpen(false);
-            toast.success(t('delete.deleted', { name: group.name }));
-        },
-    });
+    const remove = useMutation(
+        api.propAccounts.copyGroup.remove.mutationOptions({
+            onError: (error) => toast.error(error.message),
+            onSuccess: () => {
+                toast.success(t('delete.deleted', { name: group.name }));
+                return refreshAfter(PropChange.CopyGroupRemoved);
+            },
+        }),
+    );
 
     return (
         <ConfirmDialog
@@ -345,27 +381,27 @@ function DeleteGroupDialog({
                 count: memberCount,
                 members: String(memberCount),
             })}
-            isPending={remove.isPending}
             onCloseAutoFocus={(event) => {
                 if (!isDeletedReference.current) return;
                 event.preventDefault();
                 onDeleted();
             }}
-            onConfirm={(event) => {
-                event.preventDefault();
-                remove.mutate({ id: group.id });
+            onConfirm={() => {
+                isDeletedReference.current = true;
+                remove.mutate(
+                    { id: group.id },
+                    {
+                        onError: () => {
+                            isDeletedReference.current = false;
+                        },
+                    },
+                );
             }}
-            onOpenChange={(open) => {
-                if (remove.isPending) return;
-                if (open) isDeletedReference.current = false;
-                setIsOpen(open);
-            }}
-            open={isOpen}
             title={t('delete.title', { name: group.name })}
         >
             <Button
                 aria-label={t('delete.button', { name: group.name })}
-                disabled={remove.isPending || isOutdated}
+                disabled={isOutdated}
                 size="icon-sm"
                 type="button"
                 variant="destructive-ghost"
@@ -395,19 +431,21 @@ function GroupSection({
     isOutdated,
     onDeleted,
     row,
+    sizedRow,
     sizing,
 }: {
     readonly candidates: readonly CopyGroupMember[];
     readonly isOutdated: boolean;
     readonly onDeleted: () => void;
     readonly row: CopyGroupRow;
+    readonly sizedRow: CopyGroupRow;
     readonly sizing: GroupSizingView;
 }) {
     const text = useText('propAccountPages.copyGroups');
     const { t } = text;
     const accountsText = useText('propAccounts');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const headingId = useId();
     const headingReference = useRef<HTMLHeadingElement>(null);
     const [isRenaming, setIsRenaming] = useState(false);
@@ -420,23 +458,15 @@ function GroupSection({
     const assign = useAssignAccount();
     const update = useMutation(
         api.propAccounts.copyGroup.update.mutationOptions({
-            onSuccess: () =>
-                queryClient.invalidateQueries(api.propAccounts.pathFilter()),
+            onSuccess: () => {
+                void refreshAfter(PropChange.CopyGroup);
+            },
         }),
     );
     const fitting = candidates.filter((candidate) => doesFit(row, candidate));
     const removeMember = (member: CopyGroupMember) => {
-        assign.mutate(
-            { accountId: member.id, copyGroupId: null },
-            {
-                onError: (error) => {
-                    toast.error(error.message);
-                },
-                onSuccess: () => {
-                    headingReference.current?.focus();
-                },
-            },
-        );
+        assign.mutate({ accountId: member.id, copyGroupId: null });
+        headingReference.current?.focus();
     };
     const notes =
         sizing.kind === GroupSizingViewKind.Ready
@@ -454,7 +484,7 @@ function GroupSection({
                                     group: group.name,
                                 })}
                                 className={ADD_ACCOUNT_CLASS}
-                                disabled={assign.isPending || isOutdated}
+                                disabled={isOutdated}
                                 onClick={() => {
                                     setIsAdding(true);
                                 }}
@@ -514,12 +544,9 @@ function GroupSection({
                     isOpen={isAdding}
                     isOutdated={isOutdated}
                     label={t('members.account')}
-                    onAssign={(accountId) =>
-                        assign.mutateAsync({
-                            accountId,
-                            copyGroupId: group.id,
-                        })
-                    }
+                    onAssign={(accountId) => {
+                        assign.mutate({ accountId, copyGroupId: group.id });
+                    }}
                     onOpenChange={setIsAdding}
                     options={fitting.map((candidate) => ({
                         label: t('members.option', {
@@ -541,7 +568,7 @@ function GroupSection({
                 )}
                 {row.members.length > 0 && (
                     <RemovableMembers
-                        isPending={assign.isPending || isOutdated}
+                        isOutdated={isOutdated}
                         members={row.members}
                         notes={notes}
                         onRemove={removeMember}
@@ -550,7 +577,7 @@ function GroupSection({
                 )}
                 {row.members.length === 0 && <GroupNote note={group.notes} />}
                 {row.members.length > 0 && (
-                    <GroupSizingSection row={row} sizing={sizing} />
+                    <GroupSizingSection row={sizedRow} sizing={sizing} />
                 )}
                 {row.otherMembers.length > 0 && (
                     <div className="flex flex-col gap-2 border-t border-line pt-4">
@@ -558,7 +585,7 @@ function GroupSection({
                             {t('members.inactive')}
                         </PanelSubheading>
                         <RemovableMembers
-                            isPending={assign.isPending || isOutdated}
+                            isOutdated={isOutdated}
                             members={row.otherMembers}
                             notes={notes}
                             onRemove={removeMember}
@@ -763,19 +790,20 @@ function PendingMembers({ rows }: { readonly rows: number }) {
 }
 
 function RemovableMembers({
-    isPending,
+    isOutdated,
     members,
     notes,
     onRemove,
     row,
 }: {
-    readonly isPending: boolean;
+    readonly isOutdated: boolean;
     readonly members: readonly CopyGroupMember[];
     readonly notes: ReadonlyMap<string, MemberNote>;
     readonly onRemove: (member: CopyGroupMember) => void;
     readonly row: CopyGroupRow;
 }) {
     const { t } = useText('propAccountPages.copyGroups');
+    const movingIds = useMovingMembers();
     return (
         <MemberList>
             {members.map((member) => (
@@ -790,7 +818,7 @@ function RemovableMembers({
                             onRemove(member);
                         },
                     }}
-                    isPending={isPending}
+                    isPending={isOutdated || movingIds.has(member.id)}
                     isStageShown={row.isMixedStage}
                     key={member.id}
                     member={member}
@@ -815,6 +843,7 @@ function UnassignedSection({
     const { t } = useText('propAccountPages.copyGroups');
     const headingId = useId();
     const assign = useAssignAccount();
+    const movingIds = useMovingMembers();
     const [opened, setOpened] = useState<null | {
         readonly hasGroups: boolean;
         readonly memberId: string;
@@ -850,7 +879,9 @@ function UnassignedSection({
                                             });
                                         },
                                     }}
-                                    isPending={assign.isPending || isOutdated}
+                                    isPending={
+                                        isOutdated || movingIds.has(member.id)
+                                    }
                                     isStageShown
                                     member={member}
                                 />
@@ -860,14 +891,10 @@ function UnassignedSection({
                                     onOpenChange={closeUnless}
                                     onSave={async (name) => {
                                         const group = await onCreate(name);
-                                        try {
-                                            await assign.mutateAsync({
-                                                accountId: member.id,
-                                                copyGroupId: group.id,
-                                            });
-                                        } catch (error) {
-                                            toast.error(errorMessage(error));
-                                        }
+                                        assign.mutate({
+                                            accountId: member.id,
+                                            copyGroupId: group.id,
+                                        });
                                     }}
                                     submitLabel={t('create.submit')}
                                     title={t('members.addAccountToNewGroup', {
@@ -878,12 +905,12 @@ function UnassignedSection({
                                     isOpen={isOpened && opened.hasGroups}
                                     isOutdated={isOutdated}
                                     label={t('members.group')}
-                                    onAssign={(copyGroupId) =>
-                                        assign.mutateAsync({
+                                    onAssign={(copyGroupId) => {
+                                        assign.mutate({
                                             accountId: member.id,
                                             copyGroupId,
-                                        })
-                                    }
+                                        });
+                                    }}
                                     onOpenChange={closeUnless}
                                     options={fitting.map(({ group }) => ({
                                         label: group.name,
@@ -906,36 +933,18 @@ function UnassignedSection({
 
 function useAssignAccount() {
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     return useMutation(
         api.propAccounts.copyGroup.assign.mutationOptions({
-            onSuccess: () =>
-                queryClient.invalidateQueries(api.propAccounts.pathFilter()),
+            onError: (error) => {
+                toast.error(error.message);
+            },
+            onSuccess: () => refreshAfter(PropChange.CopyGroupMember),
         }),
     );
 }
 
-function useRemoveGroup({
-    onFailed,
-    onRemoved,
-}: {
-    readonly onFailed: () => void;
-    readonly onRemoved: () => void;
-}) {
-    const api = useTRPC();
-    const queryClient = useQueryClient();
-    return useMutation(
-        api.propAccounts.copyGroup.remove.mutationOptions({
-            onError: (error) => {
-                onFailed();
-                toast.error(error.message);
-            },
-            onSuccess: () => {
-                onRemoved();
-                return queryClient.invalidateQueries(
-                    api.propAccounts.pathFilter(),
-                );
-            },
-        }),
-    );
+function useMovingMembers(): ReadonlySet<string> {
+    const { assign } = useTRPC().propAccounts.copyGroup;
+    return new Set(usePendingInputs(assign).map(({ accountId }) => accountId));
 }

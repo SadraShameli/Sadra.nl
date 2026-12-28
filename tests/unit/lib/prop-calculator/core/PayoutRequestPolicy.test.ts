@@ -488,7 +488,7 @@ describe('one payout request size rule for the funded engine and the live plan',
         );
     });
 
-    it('defines the schema once in src, in core/lib/units.ts', () => {
+    it('defines the schema once in src, in core/lib/unitSchemas.ts', () => {
         const definitions = readdirSync(path.join(REPO_ROOT, 'src'), {
             recursive: true,
         })
@@ -507,7 +507,7 @@ describe('one payout request size rule for the funded engine and the live plan',
                 'prop-calculator',
                 'core',
                 'lib',
-                'units.ts',
+                'unitSchemas.ts',
             ),
         ]);
     });

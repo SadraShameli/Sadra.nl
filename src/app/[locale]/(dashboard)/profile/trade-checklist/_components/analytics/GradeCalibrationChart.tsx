@@ -8,8 +8,8 @@ import { useIsPagePending } from '~/components/PendingPage';
 import { ChartEmpty } from '~/components/ui/chart/chart-empty';
 import { useText } from '~/lib/i18n/useText';
 import {
+    type AnalyzedAssessment,
     gradeCalibration,
-    type LightAssessment,
 } from '~/lib/trading/analytics';
 
 import { OutcomeChart } from './OutcomeChart';
@@ -18,7 +18,7 @@ import { OutcomeMeasure } from './OutcomeMeasure';
 export function GradeCalibrationChart({
     assessments,
 }: {
-    assessments: LightAssessment[];
+    assessments: AnalyzedAssessment[];
 }) {
     const { t } = useText('tradeChecklist');
     const isPending = useIsPagePending();

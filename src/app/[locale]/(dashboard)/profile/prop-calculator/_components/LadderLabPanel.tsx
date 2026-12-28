@@ -19,8 +19,8 @@ import {
     type DataTableColumn,
     DataTableKind,
 } from '~/components/ui/data-table';
+import { DataTableAlign } from '~/components/ui/data-table-align';
 import {
-    DataTableAlign,
     DataTableCardPriority,
     DataTableColumnKind,
 } from '~/components/ui/data-table.features';

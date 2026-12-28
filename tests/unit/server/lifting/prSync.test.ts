@@ -116,21 +116,7 @@ describe('workout deletions resynchronize personal records', () => {
                       {
                           exercise_id: EXERCISE_ID,
                           id: WORKOUT_EXERCISE_ID,
-                          workout: [
-                              null,
-                              '2026-10-01T10:00:00Z',
-                              null,
-                              WORKOUT_ID,
-                              null,
-                              'Leg day',
-                              null,
-                              null,
-                              null,
-                              null,
-                              '2026-10-01T10:00:00Z',
-                              '2026-10-01T10:00:00Z',
-                              USER_ID,
-                          ],
+                          workout: [USER_ID],
                           workout_id: WORKOUT_ID,
                       },
                   ]

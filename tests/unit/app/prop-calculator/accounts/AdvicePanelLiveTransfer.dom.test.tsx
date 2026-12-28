@@ -133,7 +133,7 @@ vi.mock('~/trpc/react', async () => {
                 },
                 decision: {
                     create: harness.mutation('decision.create'),
-                    listForAccount: harness.query('decision.listForAccount'),
+                    list: harness.query('decision.list'),
                     recordActual: harness.mutation('decision.recordActual'),
                 },
                 dpAdvice: {
@@ -272,7 +272,7 @@ function answerEverything(overrides: Record<string, FakeQuery> = {}) {
     harness.queries.set('event.listForAccount', answer([]));
     harness.queries.set('payout.list', answer([]));
     harness.queries.set('rulebook.get', answer(DEFAULT_RULEBOOK));
-    harness.queries.set('decision.listForAccount', answer([]));
+    harness.queries.set('decision.list', answer([]));
     harness.queries.set('violation.list', answer([]));
     for (const [name, query] of Object.entries(overrides)) {
         harness.queries.set(name, query);

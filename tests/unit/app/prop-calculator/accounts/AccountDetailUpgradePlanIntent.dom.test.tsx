@@ -130,7 +130,6 @@ vi.mock('~/trpc/react', async () => {
                 decision: {
                     latestForAll: harness.query('decision.latestForAll'),
                     list: harness.query('decision.list'),
-                    listForAccount: harness.query('decision.listForAccount'),
                 },
                 event: {
                     list: harness.query('event.list'),

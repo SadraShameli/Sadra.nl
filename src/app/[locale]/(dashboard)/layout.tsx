@@ -9,6 +9,7 @@ import { DashboardFrame } from './_components/DashboardFrame';
 import { DashboardNavigation } from './_components/DashboardNavigation';
 import { DashboardTopbar } from './_components/DashboardTopbar';
 import { readDashboardUser } from './_components/readDashboardUser';
+import { UnsentSetsWarning } from './_components/UnsentSetsWarning';
 
 export default async function DashboardLayout({
     children,
@@ -18,6 +19,7 @@ export default async function DashboardLayout({
     return (
         <ScopedMessages namespaces={['profile']}>
             <TRPCReactProvider>
+                <UnsentSetsWarning />
                 <NavigationBlockerProvider>
                     <a className="skip-link" href={`#${MAIN_CONTENT_ID}`}>
                         {t('skipToContent')}

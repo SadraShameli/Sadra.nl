@@ -18,8 +18,10 @@ export async function forgetMailTo({
     readonly id: string;
 }): Promise<void> {
     try {
-        await db.delete(mails).where(eq(mails.id, signUpNoticeId(id)));
-        await mailList(db).forgetReceiver(email);
+        await Promise.all([
+            db.delete(mails).where(eq(mails.id, signUpNoticeId(id))),
+            mailList(db).forgetReceiver(email),
+        ]);
     } catch (error) {
         captureError(error, { fields: { userId: id }, tag: 'auth.mail' });
     }

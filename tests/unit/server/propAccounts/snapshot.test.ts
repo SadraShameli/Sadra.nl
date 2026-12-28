@@ -365,7 +365,6 @@ describe('propAccounts.snapshot', () => {
             accountId: _accountId,
             createdAt: _createdAt,
             source: _source,
-            updatedAt: _updatedAt,
             userId: _userId,
             ...unchanged
         } = defined(stored);

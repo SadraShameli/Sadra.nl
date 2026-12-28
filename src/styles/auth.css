@@ -10,19 +10,6 @@
     line-height: 1.5;
 }
 
-.app-auth::before {
-    background: radial-gradient(
-        70vw 60vh at 50% 0,
-        var(--glow),
-        transparent 75%
-    );
-    content: '';
-    inset: 0;
-    pointer-events: none;
-    position: fixed;
-    z-index: -11;
-}
-
 :where(html:not([data-auth='false']))
     body:has(.app-auth)
     .app-shell__mesh

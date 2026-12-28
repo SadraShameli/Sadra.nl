@@ -1,4 +1,4 @@
-import { count, desc, eq } from 'drizzle-orm';
+import { count, eq } from 'drizzle-orm';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
@@ -15,9 +15,9 @@ import { serverText } from '~/lib/i18n/serverText';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { loadGradeTallies } from '~/lib/trading/loadGradeTallies';
+import { loadRecentTrades } from '~/lib/trading/loadTrades';
 import { loadTradingPlans } from '~/lib/trading/loadTradingPlans';
-import { shownAssessment, shownPlan } from '~/lib/trading/planText';
-import { readStoredAssessment } from '~/lib/trading/readStoredRecords';
+import { shownPlan } from '~/lib/trading/planText';
 import { db, tradeAssessments } from '~/server/db';
 
 import { ChecklistShell, PendingChecklist } from './_components/ChecklistShell';
@@ -55,26 +55,17 @@ async function TradeChecklistContent() {
     const userId = user.id;
 
     const text = await serverText('tradeChecklist');
-    const [storedPlans, gradeTallies, historyRows, [counted]] =
-        await Promise.all([
-            loadTradingPlans(userId),
-            loadGradeTallies(userId),
-            db
-                .select()
-                .from(tradeAssessments)
-                .where(eq(tradeAssessments.userId, userId))
-                .orderBy(desc(tradeAssessments.createdAt))
-                .limit(RECENT_ASSESSMENT_LIMIT),
-            db
-                .select({ total: count().as('total') })
-                .from(tradeAssessments)
-                .where(eq(tradeAssessments.userId, userId)),
-        ]);
+    const [storedPlans, gradeTallies, history, [counted]] = await Promise.all([
+        loadTradingPlans(userId),
+        loadGradeTallies(userId),
+        loadRecentTrades(userId, RECENT_ASSESSMENT_LIMIT),
+        db
+            .select({ total: count().as('total') })
+            .from(tradeAssessments)
+            .where(eq(tradeAssessments.userId, userId)),
+    ]);
 
     const plans = storedPlans.map((plan) => shownPlan(text, plan));
-    const history = historyRows.map((row) =>
-        shownAssessment(text, readStoredAssessment(row)),
-    );
 
     const active = plans.find((p) => p.isActive) ?? plans[0];
     return active ? (

@@ -13,6 +13,7 @@ import {
     isRowActionDisabled,
     openRowActions,
 } from '~tests/unit/components/rowActionsMenu';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import { BookingsTable } from '~/app/[locale]/(dashboard)/profile/accounting/_components/BookingsTable';
 import { UnknownsTable } from '~/app/[locale]/(dashboard)/profile/accounting/_components/ResultTables';
@@ -130,6 +131,7 @@ describe('the run result rows', () => {
                 />,
             );
         });
+        await lateWindows();
         expect(
             container.querySelector(':scope tbody th[scope="row"]')
                 ?.textContent,
@@ -152,7 +154,7 @@ describe('the run result rows', () => {
         });
     });
 
-    it('keeps each conversion and reference in the row detail, read as a sentence with the fee on its own line', () => {
+    it('keeps each conversion and reference in the row detail, read as a sentence with the fee on its own line', async () => {
         act(() => {
             root.render(
                 <BookingsTable
@@ -167,6 +169,7 @@ describe('the run result rows', () => {
                 />,
             );
         });
+        await lateWindows();
         expect(container.querySelector('tbody')?.textContent).not.toContain(
             'EUR, no conversion',
         );
@@ -186,7 +189,7 @@ describe('the run result rows', () => {
         expect(body).not.toContain('+fee');
     });
 
-    it('starts a rule for an unknown counterpart from the button in its row', () => {
+    it('starts a rule for an unknown counterpart from the button in its row', async () => {
         act(() => {
             root.render(
                 <UnknownsTable
@@ -196,6 +199,7 @@ describe('the run result rows', () => {
                 />,
             );
         });
+        await lateWindows();
         act(() => {
             container
                 .querySelector<HTMLButtonElement>(
@@ -216,10 +220,11 @@ describe('the run result rows', () => {
         ).toContain('In');
     });
 
-    it('offers no rule button on unknowns when no rule can be created', () => {
+    it('offers no rule button on unknowns when no rule can be created', async () => {
         act(() => {
             root.render(<UnknownsTable result={RESULT} />);
         });
+        await lateWindows();
         expect(
             container.querySelector(
                 ':scope button[aria-label^="Create a rule for"]',
@@ -227,7 +232,7 @@ describe('the run result rows', () => {
         ).toBeNull();
     });
 
-    it('changes only the ledger of a booking from its row, and not on a locked one', () => {
+    it('changes only the ledger of a booking from its row, and not on a locked one', async () => {
         const onEdit = vi.fn();
         const hardware = { id: LedgerId('100'), label: 'Hardware' };
         act(() => {
@@ -249,6 +254,7 @@ describe('the run result rows', () => {
                 />,
             );
         });
+        await lateWindows();
         const pickers = container.querySelectorAll<HTMLButtonElement>(
             ':scope button[aria-label^="Ledger of"]',
         );
@@ -269,7 +275,7 @@ describe('the run result rows', () => {
         ]);
     });
 
-    it('keeps a locked booking from being edited and says why', () => {
+    it('keeps a locked booking from being edited and says why', async () => {
         const reason = 'This booking is already posted.';
         act(() => {
             root.render(
@@ -290,6 +296,7 @@ describe('the run result rows', () => {
                 />,
             );
         });
+        await lateWindows();
         expect(
             container.querySelectorAll(
                 `:scope [aria-label="${CSS.escape(reason)}"]`,

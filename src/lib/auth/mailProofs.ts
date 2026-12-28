@@ -117,11 +117,13 @@ export async function retireCodes(
     store: VerificationStore,
     email: string,
 ): Promise<void> {
-    for (const type of Object.values(EMAIL_CODE_TYPE)) {
-        await store.deleteVerificationByIdentifier(
-            `${type}-otp-${email.toLowerCase()}`,
-        );
-    }
+    await Promise.all(
+        Object.values(EMAIL_CODE_TYPE).map((type) =>
+            store.deleteVerificationByIdentifier(
+                `${type}-otp-${email.toLowerCase()}`,
+            ),
+        ),
+    );
 }
 
 export async function retireSignInLinks(

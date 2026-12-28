@@ -1,7 +1,6 @@
 import { Locale } from '~/lib/i18n/Locale';
 import { type LocaleFormat, localeFormat } from '~/lib/i18n/LocaleFormat';
 import { CENTS_PER_DOLLAR, type Dollars, dollars } from '~/lib/prop-calculator';
-import { formCentsSchema } from '~/lib/schemas/formDollars';
 
 export type UsdCents = number & { readonly __brand: 'UsdCents' };
 
@@ -16,21 +15,6 @@ const SHORTEST_DECIMAL_PATTERN = /^(\d+)(?:\.(\d+))?(?:e([+-]\d+))?$/;
 function brand(value: number): UsdCents {
     return value as UsdCents;
 }
-
-export const usdCentsSchema = formCentsSchema({
-    max: INT4_MAX,
-    min: INT4_MIN,
-}).transform(brand);
-
-export const nonNegativeUsdCentsSchema = formCentsSchema({
-    max: INT4_MAX,
-    min: 0,
-}).transform(brand);
-
-export const positiveUsdCentsSchema = formCentsSchema({
-    max: INT4_MAX,
-    min: 1,
-}).transform(brand);
 
 export function formatUsdCents(cents: UsdCents): string {
     return usdCentsText(localeFormat(Locale.English), cents);

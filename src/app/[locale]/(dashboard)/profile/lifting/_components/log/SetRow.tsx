@@ -106,13 +106,12 @@ export function SetRow({
         .join(', ');
 
     const save = form.handleSubmit(async (values) => {
-        if (!(await onSave(setValuesOf(values, set, units)))) return;
-        const typed = form.getValues();
         form.reset(values);
-        for (const name of ALL_FIELDS) {
-            if (typed[name] !== values[name])
-                form.setValue(name, typed[name], { shouldDirty: true });
-        }
+        if (await onSave(setValuesOf(values, set, units))) return;
+        const typed = form.getValues();
+        form.reset(setFormValuesOf(set, units));
+        for (const name of ALL_FIELDS)
+            form.setValue(name, typed[name], { shouldDirty: true });
     });
 
     const fieldLabels: Readonly<Record<SetField, string>> = {

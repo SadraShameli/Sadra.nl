@@ -8,15 +8,6 @@ import {
 } from '~/lib/trading/types';
 import { cn } from '~/lib/utilities';
 
-export const MENTAL_FLAGS = [
-    'hesitation',
-    'distracted',
-    'revengeOrFomo',
-    'boredomHunt',
-] as const;
-
-export type MentalFlag = (typeof MENTAL_FLAGS)[number];
-
 export function assessmentLabel(
     { format, t }: TextContext<'tradeChecklist'>,
     {

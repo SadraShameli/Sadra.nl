@@ -1,6 +1,7 @@
 import 'server-only';
 import { z } from 'zod';
 
+import { allInOrder } from '~/lib/allInOrder';
 import {
     AccountStage,
     accountStageOn,
@@ -158,20 +159,17 @@ export const propReviewRouter = createTRPCRouter({
                 const snapshotEntries: StagedSnapshotEntry[] = staged.map(
                     (entry) => entry.snapshot,
                 );
-                await assertNotStored(
-                    tx,
-                    ctx.userId,
-                    snapshotEntries,
-                    accounts,
-                );
-                await quotas.assertWithin(
-                    PropQuota.Snapshots,
-                    input.snapshots.length,
-                );
-                await quotas.assertWithin(
-                    PropQuota.Decisions,
-                    input.decisions.length,
-                );
+                await allInOrder([
+                    assertNotStored(tx, ctx.userId, snapshotEntries, accounts),
+                    quotas.assertWithin(
+                        PropQuota.Snapshots,
+                        input.snapshots.length,
+                    ),
+                    quotas.assertWithin(
+                        PropQuota.Decisions,
+                        input.decisions.length,
+                    ),
+                ]);
                 const insertedSnapshots =
                     input.snapshots.length === 0
                         ? []

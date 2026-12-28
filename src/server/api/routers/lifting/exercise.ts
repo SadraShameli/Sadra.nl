@@ -22,6 +22,22 @@ import { type db, liftingExercise, liftingWorkoutExercise } from '~/server/db';
 import { exerciseVisibleTo } from './visibility';
 
 const SLUG_NAME_LENGTH = 90;
+const LISTED_COLUMNS = {
+    defaultRestSeconds: liftingExercise.defaultRestSeconds,
+    equipment: liftingExercise.equipment,
+    force: liftingExercise.force,
+    id: liftingExercise.id,
+    instructions: liftingExercise.instructions,
+    isCustom: liftingExercise.isCustom,
+    mechanic: liftingExercise.mechanic,
+    name: liftingExercise.name,
+    primaryMuscle: liftingExercise.primaryMuscle,
+    secondaryMuscles: liftingExercise.secondaryMuscles,
+    slug: liftingExercise.slug,
+    tags: liftingExercise.tags,
+};
+
+type ListedRow = Pick<ExerciseRow, keyof typeof LISTED_COLUMNS>;
 
 async function freeSlug(
     database: typeof db,
@@ -43,6 +59,28 @@ async function freeSlug(
     let copy = 2;
     while (taken.has(`${wanted}-${String(copy)}`)) copy += 1;
     return `${wanted}-${String(copy)}`;
+}
+
+function listedExercise({
+    force,
+    instructions,
+    mechanic,
+    secondaryMuscles,
+    tags,
+    ...row
+}: ListedRow) {
+    return {
+        defaultRestSeconds: row.defaultRestSeconds,
+        equipment: row.equipment,
+        id: row.id,
+        isCustom: row.isCustom,
+        name: row.name,
+        own: row.isCustom
+            ? { force, instructions, mechanic, secondaryMuscles, tags }
+            : null,
+        primaryMuscle: row.primaryMuscle,
+        slug: row.slug,
+    };
 }
 
 function slugify(value: string): string {
@@ -142,16 +180,18 @@ export const liftingExerciseRouter = createTRPCRouter({
     list: protectedProcedure
         .input(listExercisesInputSchema)
         .query(async ({ ctx, input }) => {
-            const { aliases, rows: officialRows } =
-                await loadOfficialExercises();
-            const customRows: ExerciseRow[] = input.includeCustom
-                ? await ctx.db
-                      .select()
-                      .from(liftingExercise)
-                      .where(eq(liftingExercise.ownerId, ctx.userId))
-                : [];
+            const [{ aliases, rows: officialRows }, customRows] =
+                await Promise.all([
+                    loadOfficialExercises(),
+                    input.includeCustom
+                        ? ctx.db
+                              .select(LISTED_COLUMNS)
+                              .from(liftingExercise)
+                              .where(eq(liftingExercise.ownerId, ctx.userId))
+                        : [],
+                ]);
 
-            const merged: ExerciseRow[] = [...officialRows, ...customRows];
+            const merged: ListedRow[] = [...officialRows, ...customRows];
             const term = input.search?.trim().toLowerCase();
             const { t } = textIn(localeFromHeaders(ctx.headers), 'lifting');
             const filtered = merged.filter((row) => {
@@ -179,7 +219,9 @@ export const liftingExerciseRouter = createTRPCRouter({
                 return a.name.localeCompare(b.name);
             });
 
-            return filtered.slice(input.offset, input.offset + input.limit);
+            return filtered
+                .slice(input.offset, input.offset + input.limit)
+                .map((row) => listedExercise(row));
         }),
 
     updateCustom: protectedProcedure

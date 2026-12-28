@@ -2,6 +2,7 @@ import 'server-only';
 import { TRPCError } from '@trpc/server';
 import {
     and,
+    asc,
     count,
     desc,
     eq,
@@ -16,6 +17,7 @@ import {
     sql,
 } from 'drizzle-orm';
 
+import { allInOrder } from '~/lib/allInOrder';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { rangeEnd } from '~/lib/lifting/date-range';
 import {
@@ -52,32 +54,60 @@ interface RoutineExercise {
     readonly slug: string;
 }
 
-interface WorkoutTotals {
-    readonly recordCount: number;
-    readonly setCount: number;
-    readonly volumeKg: number;
-}
-
-const NO_TOTALS: WorkoutTotals = { recordCount: 0, setCount: 0, volumeKg: 0 };
+const SHOWN_WORKOUT = {
+    columns: {
+        bodyweightKg: true,
+        endedAt: true,
+        id: true,
+        name: true,
+        notes: true,
+        startedAt: true,
+    },
+    with: {
+        exercises: {
+            columns: { id: true },
+            orderBy: asc(liftingWorkoutExercise.order),
+            with: {
+                exercise: {
+                    columns: {
+                        defaultRestSeconds: true,
+                        equipment: true,
+                        isCustom: true,
+                        name: true,
+                        slug: true,
+                    },
+                },
+                sets: {
+                    columns: {
+                        completedAt: true,
+                        distanceM: true,
+                        durationS: true,
+                        id: true,
+                        isPr: true,
+                        notes: true,
+                        order: true,
+                        reps: true,
+                        rir: true,
+                        rpe: true,
+                        tempo: true,
+                        type: true,
+                        weightKg: true,
+                    },
+                    orderBy: asc(liftingSet.order),
+                },
+            },
+        },
+    },
+} as const;
 
 export const liftingWorkoutRouter = createTRPCRouter({
     addExercise: protectedProcedure
         .input(exerciseToWorkoutInputSchema)
         .mutation(async ({ ctx, input }) => {
-            const workout = await ctx.db.query.liftingWorkout.findFirst({
-                where: (w, { and: a, eq: equals }) =>
-                    a(
-                        equals(w.id, input.workoutId),
-                        equals(w.userId, ctx.userId),
-                    ),
-            });
-            if (!workout) {
-                throw new TRPCError({
-                    code: 'NOT_FOUND',
-                    message: errorText('lifting.workoutNotFound'),
-                });
-            }
-            await assertExerciseVisible(ctx.db, ctx.userId, input.exerciseId);
+            await allInOrder([
+                assertOwnWorkout(ctx.db, ctx.userId, input.workoutId),
+                assertExerciseVisible(ctx.db, ctx.userId, input.exerciseId),
+            ]);
             const row = await retryOnUniqueViolation(async () => {
                 const [previous] = await ctx.db
                     .select({ next: max(liftingWorkoutExercise.order) })
@@ -90,6 +120,7 @@ export const liftingWorkoutRouter = createTRPCRouter({
                     .insert(liftingWorkoutExercise)
                     .values({
                         exerciseId: input.exerciseId,
+                        id: input.id,
                         order: next + 1,
                         supersetGroup: input.supersetGroup ?? null,
                         workoutId: input.workoutId,
@@ -285,17 +316,9 @@ export const liftingWorkoutRouter = createTRPCRouter({
         .input(idActionSchema)
         .query(async ({ ctx, input }) => {
             const row = await ctx.db.query.liftingWorkout.findFirst({
+                ...SHOWN_WORKOUT,
                 where: (w, { and: a, eq: equals }) =>
                     a(equals(w.id, input.id), equals(w.userId, ctx.userId)),
-                with: {
-                    exercises: {
-                        orderBy: (exercise, { asc: a }) => [a(exercise.order)],
-                        with: {
-                            exercise: true,
-                            sets: { orderBy: (s, { asc: a }) => [a(s.order)] },
-                        },
-                    },
-                },
             });
             if (!row) {
                 throw new TRPCError({
@@ -308,17 +331,9 @@ export const liftingWorkoutRouter = createTRPCRouter({
 
     getActive: protectedProcedure.query(async ({ ctx }) => {
         const row = await ctx.db.query.liftingWorkout.findFirst({
+            ...SHOWN_WORKOUT,
             where: (w, { and: a, eq: equals, isNull: n }) =>
                 a(equals(w.userId, ctx.userId), n(w.endedAt)),
-            with: {
-                exercises: {
-                    orderBy: (exercise, { asc: a }) => [a(exercise.order)],
-                    with: {
-                        exercise: true,
-                        sets: { orderBy: (s, { asc: a }) => [a(s.order)] },
-                    },
-                },
-            },
         });
         return row ?? null;
     }),
@@ -335,29 +350,34 @@ export const liftingWorkoutRouter = createTRPCRouter({
                     ? [lt(liftingWorkout.startedAt, rangeEnd(input.to))]
                     : []),
             ];
-            const workouts = await ctx.db
-                .select()
+            const totals = workoutTotals(ctx.db);
+            return ctx.db
+                .select({
+                    bodyweightKg: liftingWorkout.bodyweightKg,
+                    endedAt: liftingWorkout.endedAt,
+                    id: liftingWorkout.id,
+                    name: liftingWorkout.name,
+                    notes: liftingWorkout.notes,
+                    recordCount: totals.recordCount,
+                    setCount: totals.setCount,
+                    startedAt: liftingWorkout.startedAt,
+                    volumeKg: totals.volumeKg,
+                })
                 .from(liftingWorkout)
+                .crossJoinLateral(totals)
                 .where(and(...filters))
                 .orderBy(desc(liftingWorkout.startedAt))
                 .limit(input.limit)
                 .offset(input.offset);
-            const totals = await loadWorkoutTotals(
-                ctx.db,
-                workouts.map(({ id }) => id),
-            );
-            return workouts.map((workout) => ({
-                ...workout,
-                ...(totals.get(workout.id) ?? NO_TOTALS),
-            }));
         }),
 
     removeExercise: protectedProcedure
         .input(idActionSchema)
         .mutation(async ({ ctx, input }) => {
             const wex = await ctx.db.query.liftingWorkoutExercise.findFirst({
+                columns: { exerciseId: true },
                 where: (w, { eq: equals }) => equals(w.id, input.id),
-                with: { workout: true },
+                with: { workout: { columns: { userId: true } } },
             });
             if (wex?.workout.userId !== ctx.userId) {
                 throw new TRPCError({
@@ -378,19 +398,7 @@ export const liftingWorkoutRouter = createTRPCRouter({
     reorderExercises: protectedProcedure
         .input(reorderWorkoutExercisesInputSchema)
         .mutation(async ({ ctx, input }) => {
-            const workout = await ctx.db.query.liftingWorkout.findFirst({
-                where: (w, { and: a, eq: equals }) =>
-                    a(
-                        equals(w.id, input.workoutId),
-                        equals(w.userId, ctx.userId),
-                    ),
-            });
-            if (!workout) {
-                throw new TRPCError({
-                    code: 'NOT_FOUND',
-                    message: errorText('lifting.workoutNotFound'),
-                });
-            }
+            await assertOwnWorkout(ctx.db, ctx.userId, input.workoutId);
             await ctx.db.transaction(async (tx) => {
                 const ownWorkout = tx
                     .select({ id: liftingWorkout.id })
@@ -514,6 +522,24 @@ export const liftingWorkoutRouter = createTRPCRouter({
         }),
 });
 
+async function assertOwnWorkout(
+    database: typeof db,
+    userId: string,
+    workoutId: string,
+): Promise<void> {
+    const workout = await database.query.liftingWorkout.findFirst({
+        columns: { id: true },
+        where: (w, { and: a, eq: equals }) =>
+            a(equals(w.id, workoutId), equals(w.userId, userId)),
+    });
+    if (!workout) {
+        throw new TRPCError({
+            code: 'NOT_FOUND',
+            message: errorText('lifting.workoutNotFound'),
+        });
+    }
+}
+
 function invalidEndError(): TRPCError {
     return new TRPCError({
         code: 'BAD_REQUEST',
@@ -527,6 +553,7 @@ async function loadRoutineExerciseIds(
     routineId: string,
 ): Promise<{ exerciseId: string; order: number }[]> {
     const routine = await database.query.liftingRoutine.findFirst({
+        columns: { blocks: true },
         where: (r, { and: a, eq: equals }) =>
             a(equals(r.id, routineId), equals(r.userId, userId)),
     });
@@ -558,39 +585,6 @@ async function loadRoutineExerciseIds(
     return added;
 }
 
-async function loadWorkoutTotals(
-    database: typeof db,
-    workoutIds: readonly string[],
-): Promise<ReadonlyMap<string, WorkoutTotals>> {
-    if (workoutIds.length === 0) return new Map();
-    const rows = await database
-        .select({
-            recordCount:
-                sql<number>`count(*) filter (where ${liftingSet.isPr})`.mapWith(
-                    Number,
-                ),
-            setCount: count(),
-            volumeKg:
-                sql<number>`coalesce(sum(${liftingSet.weightKg}::double precision * ${liftingSet.reps}), 0)`.mapWith(
-                    Number,
-                ),
-            workoutId: liftingWorkoutExercise.workoutId,
-        })
-        .from(liftingSet)
-        .innerJoin(
-            liftingWorkoutExercise,
-            eq(liftingWorkoutExercise.id, liftingSet.workoutExerciseId),
-        )
-        .where(
-            and(
-                inArray(liftingWorkoutExercise.workoutId, [...workoutIds]),
-                isNotNull(liftingSet.completedAt),
-            ),
-        )
-        .groupBy(liftingWorkoutExercise.workoutId);
-    return new Map(rows.map(({ workoutId, ...totals }) => [workoutId, totals]));
-}
-
 function routineExerciseId(
     block: RoutineBlock,
     exercises: readonly RoutineExercise[],
@@ -601,4 +595,30 @@ function routineExerciseId(
             exercise.slug === block.exerciseSlug &&
             exercise.isCustom === isCustom,
     )?.id;
+}
+
+function workoutTotals(database: typeof db) {
+    return database
+        .select({
+            recordCount: sql<number>`count(*) filter (where ${liftingSet.isPr})`
+                .mapWith(Number)
+                .as('record_count'),
+            setCount: count().as('set_count'),
+            volumeKg:
+                sql<number>`coalesce(sum(${liftingSet.weightKg}::double precision * ${liftingSet.reps}), 0)`
+                    .mapWith(Number)
+                    .as('volume_kg'),
+        })
+        .from(liftingSet)
+        .innerJoin(
+            liftingWorkoutExercise,
+            eq(liftingWorkoutExercise.id, liftingSet.workoutExerciseId),
+        )
+        .where(
+            and(
+                eq(liftingWorkoutExercise.workoutId, liftingWorkout.id),
+                isNotNull(liftingSet.completedAt),
+            ),
+        )
+        .as('totals');
 }

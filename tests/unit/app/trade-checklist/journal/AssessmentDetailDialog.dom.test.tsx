@@ -2,6 +2,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { assessment } from '~tests/unit/app/trade-checklist/assessmentFixture';
+import { withTrades } from '~tests/unit/app/trade-checklist/withTrades';
 
 import { AssessmentDetailDialog } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/journal/AssessmentDetailDialog';
 import { scoreAssessment } from '~/lib/trading/scoring';
@@ -65,9 +66,22 @@ describe('the assessment detail dialog', () => {
         vi.unstubAllGlobals();
     });
 
-    function renderRow(row: TradeAssessmentRow): string {
+    function renderRow(row: TradeAssessmentRow, planName?: string): string {
+        act(() => root.unmount());
+        root = createRoot(container);
         act(() => {
-            root.render(<AssessmentDetailDialog onClose={vi.fn()} row={row} />);
+            root.render(
+                withTrades(
+                    <AssessmentDetailDialog
+                        onClose={vi.fn()}
+                        onOutcome={vi.fn()}
+                        planName={planName}
+                        stored={row}
+                        trade={row}
+                    />,
+                    [row],
+                ),
+            );
         });
         return (
             document.body.querySelector(':scope [role="dialog"]')
@@ -123,21 +137,15 @@ describe('the assessment detail dialog', () => {
 
     it('shows the note before the scores, the New York time and the plan', () => {
         const { answers } = assessment();
-        act(() => {
-            root.render(
-                <AssessmentDetailDialog
-                    onClose={vi.fn()}
-                    planName="Funded plan"
-                    row={assessment({
-                        answers: {
-                            ...answers,
-                            finals: { ...answers.finals, notes: 'My own note' },
-                        },
-                    })}
-                />,
-            );
-        });
-        const text = document.body.textContent;
+        const text = renderRow(
+            assessment({
+                answers: {
+                    ...answers,
+                    finals: { ...answers.finals, notes: 'My own note' },
+                },
+            }),
+            'Funded plan',
+        );
         expect(text).toContain('10 Sep 2026, 10:00 ET');
         expect(text).toContain('Funded plan');
         expect(text).toContain('Open');
@@ -172,6 +180,27 @@ describe('the assessment detail dialog', () => {
         const text = renderRow(knockedOut());
         expect(text).toContain('How to make this setup better');
         expect(renderRow(assessment())).toContain('Clear head');
+    });
+
+    it('shows the grade and the result while the rest is on its way', () => {
+        const row = assessment({ outcome: 'win', outcomeR: 2 });
+        act(() => {
+            root.render(
+                withTrades(
+                    <AssessmentDetailDialog
+                        onClose={vi.fn()}
+                        onOutcome={vi.fn()}
+                        stored={row}
+                        trade={row}
+                    />,
+                ),
+            );
+        });
+        const dialog = document.body.querySelector('[role="dialog"]');
+        expect(dialog?.textContent).toContain(row.grade);
+        expect(dialog?.textContent).toContain('+2R');
+        expect(dialog?.textContent).not.toContain('Scores per part');
+        expect(dialog?.querySelector('[data-slot="skeleton"]')).not.toBeNull();
     });
 
     it('states whether the plan was followed with an icon instead of a text glyph', () => {

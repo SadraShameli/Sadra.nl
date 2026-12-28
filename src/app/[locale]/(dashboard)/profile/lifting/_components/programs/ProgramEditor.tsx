@@ -32,6 +32,7 @@ import { Switch } from '~/components/ui/switch';
 import { Tabs, TabsList, TabsTrigger } from '~/components/ui/tabs';
 import { Textarea } from '~/components/ui/textarea';
 import { useOnLeave } from '~/components/useOnLeave';
+import { currentPathname } from '~/lib/i18n/currentPathname';
 import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { programWeekName } from '~/lib/lifting/programs/BuiltInProgramText';
@@ -481,7 +482,12 @@ function useSaveProgram(
         onError: (error: { readonly message: string }) => {
             toast.error(error.message);
         },
-        onSuccess: async () => {
+        onMutate: currentPathname,
+        onSuccess: (
+            { slug }: { readonly slug: string },
+            _input: unknown,
+            pressedOn: string,
+        ) => {
             onSaved();
             toast.success(
                 t(
@@ -490,16 +496,12 @@ function useSaveProgram(
                         : 'programs.updatedToast',
                 ),
             );
-            await queryClient.invalidateQueries(
-                api.lifting.program.listMine.pathFilter(),
+            if (pressedOn === currentPathname())
+                router.push(routes.lifting.program(slug));
+            router.refresh();
+            void queryClient.invalidateQueries(
+                api.lifting.program.pathFilter(),
             );
-            router.refresh();
-        },
-    };
-    const openSaved = {
-        onSuccess: ({ slug }: { readonly slug: string }) => {
-            router.push(routes.lifting.program(slug));
-            router.refresh();
         },
     };
     const create = useMutation(
@@ -511,8 +513,8 @@ function useSaveProgram(
     return {
         isPending: create.isPending || update.isPending,
         run: (input: Parameters<typeof create.mutate>[0]) => {
-            if (program === undefined) create.mutate(input, openSaved);
-            else update.mutate({ ...input, id: program.id }, openSaved);
+            if (program === undefined) create.mutate(input);
+            else update.mutate({ ...input, id: program.id });
         },
     };
 }

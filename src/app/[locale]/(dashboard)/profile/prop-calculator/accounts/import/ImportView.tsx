@@ -3,7 +3,7 @@
 import { LoadingStatus } from '~/components/LoadingStatus';
 import '~/lib/plainZodWords';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { CircleCheck, FileUp } from 'lucide-react';
 import {
     type ReactNode,
@@ -25,6 +25,10 @@ import {
     QueryErrorNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import { messageWithConsequence } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { useHoldUnsaved } from '~/components/NavigationBlocker';
 import { useIsPagePending } from '~/components/PendingPage';
 import { RetryFailedLoads } from '~/components/RetryFailedLoads';
@@ -308,7 +312,7 @@ function AccountImport({
     const api = useTRPC();
     const { clearCommitted, markCommitted, setText, text } = useImportText();
     const deferredText = useDeferredValue(text);
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const importMany = useMutation(
         api.propAccounts.account.importMany.mutationOptions({
             onSuccess: (created) => {
@@ -319,9 +323,7 @@ function AccountImport({
                     }),
                 );
                 clearCommitted();
-                return queryClient.invalidateQueries(
-                    api.propAccounts.pathFilter(),
-                );
+                return refreshAfter(PropChange.Anything);
             },
         }),
     );
@@ -853,7 +855,7 @@ function SnapshotImport({
     const api = useTRPC();
     const { clearCommitted, markCommitted, setText, text } = useImportText();
     const deferredText = useDeferredValue(text);
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const storedQuery = useQuery(
         api.propAccounts.snapshot.latestForAll.queryOptions(),
     );
@@ -868,9 +870,7 @@ function SnapshotImport({
                     }),
                 );
                 clearCommitted();
-                return queryClient.invalidateQueries(
-                    api.propAccounts.pathFilter(),
-                );
+                return refreshAfter(PropChange.BalanceAdded);
             },
         }),
     );

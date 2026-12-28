@@ -1,19 +1,14 @@
-import { z } from 'zod';
-
 import {
     CredentialKind,
-    CredentialRegistry,
     CredentialRole,
-} from '~/lib/accounting/credentials/registry';
-
-const metaSchema = z.object({}).strict();
+} from '~/lib/accounting/credentials/CredentialKind';
+import { CredentialRegistry } from '~/lib/accounting/credentials/registry';
 
 CredentialRegistry.instance.register({
     descriptionKey: 'riseDescription',
     id: CredentialKind.Rise,
     label: 'Rise (CSV)',
     metaFields: [],
-    metaSchema,
     requiresSecret: false,
     role: CredentialRole.Transactions,
     transactionSourceId: 'rise-csv',

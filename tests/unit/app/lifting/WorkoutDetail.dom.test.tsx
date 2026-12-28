@@ -65,59 +65,58 @@ describe('the page of a workout', () => {
         if (PENDING_EXERCISE === undefined || PENDING_SET === undefined)
             throw new Error('no sample set');
         const { exercise } = PENDING_EXERCISE;
+        harness.read = {
+            ...PENDING_WORKOUT,
+            endedAt: null,
+            exercises: [
+                {
+                    ...PENDING_EXERCISE,
+                    exercise: { ...exercise, name: 'Deadlift' },
+                    id: 'deadlift',
+                    sets: [
+                        {
+                            ...PENDING_SET,
+                            completedAt: new Date(0),
+                            id: 'one',
+                            isPr: true,
+                            reps: 4,
+                            rir: 2,
+                            rpe: 7.5,
+                            tempo: '3-1-1-0',
+                            type: 'topset',
+                            weightKg: 162.5,
+                        },
+                    ],
+                },
+                {
+                    ...PENDING_EXERCISE,
+                    exercise: { ...exercise, name: 'Rower' },
+                    id: 'rower',
+                    sets: [
+                        {
+                            ...PENDING_SET,
+                            distanceM: 2350,
+                            durationS: 720,
+                            id: 'two',
+                            reps: null,
+                            weightKg: null,
+                        },
+                    ],
+                },
+                {
+                    ...PENDING_EXERCISE,
+                    exercise: { ...exercise, name: 'Curl' },
+                    id: 'curl',
+                    sets: [],
+                },
+            ],
+            name: 'Pull day',
+            notes: 'Straps from set 4',
+        };
         act(() => {
             root.render(
                 <TooltipProvider>
-                    <WorkoutDetailView
-                        initial={{
-                            ...PENDING_WORKOUT,
-                            endedAt: null,
-                            exercises: [
-                                {
-                                    ...PENDING_EXERCISE,
-                                    exercise: { ...exercise, name: 'Deadlift' },
-                                    id: 'deadlift',
-                                    sets: [
-                                        {
-                                            ...PENDING_SET,
-                                            completedAt: new Date(0),
-                                            id: 'one',
-                                            isPr: true,
-                                            reps: 4,
-                                            rir: 2,
-                                            rpe: 7.5,
-                                            tempo: '3-1-1-0',
-                                            type: 'topset',
-                                            weightKg: 162.5,
-                                        },
-                                    ],
-                                },
-                                {
-                                    ...PENDING_EXERCISE,
-                                    exercise: { ...exercise, name: 'Rower' },
-                                    id: 'rower',
-                                    sets: [
-                                        {
-                                            ...PENDING_SET,
-                                            distanceM: 2350,
-                                            durationS: 720,
-                                            id: 'two',
-                                            reps: null,
-                                            weightKg: null,
-                                        },
-                                    ],
-                                },
-                                {
-                                    ...PENDING_EXERCISE,
-                                    exercise: { ...exercise, name: 'Curl' },
-                                    id: 'curl',
-                                    sets: [],
-                                },
-                            ],
-                            name: 'Pull day',
-                            notes: 'Straps from set 4',
-                        }}
-                    />
+                    <WorkoutDetailView id={PENDING_WORKOUT.id} />
                 </TooltipProvider>,
             );
         });

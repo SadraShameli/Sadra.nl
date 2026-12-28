@@ -64,11 +64,11 @@ vi.mock('~/trpc/react', async () => {
                 },
                 measurement: { create: idle, delete: idle, list: failed },
                 program: {
-                    advance: idle,
                     cloneToCustom: idle,
                     deleteCustom: idle,
                     enroll: idle,
                     listMine: failed,
+                    schedules: failed,
                     unenroll: idle,
                     updateEnrollment: idle,
                 },

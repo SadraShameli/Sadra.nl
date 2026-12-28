@@ -71,7 +71,6 @@ function decisionOf(overrides: Partial<DecisionRow> = {}): DecisionRow {
         snapshotId: 'snap-1',
         source: AdviceSource.LadderSearchFresh,
         stage: AccountStage.Eval,
-        updatedAt: new Date('2026-09-26T12:00:00Z'),
         userId: 'user-a',
         ...overrides,
     };

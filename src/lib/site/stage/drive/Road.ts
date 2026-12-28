@@ -100,9 +100,9 @@ export class Road {
     applyPalette(palette: StagePalette): void {
         const isNight = palette.mode === ColorMode.Dark;
         const context = context2d(this.canvas);
-        context.fillStyle = isNight ? '#080808' : '#8c8c8c';
+        context.fillStyle = isNight ? '#0a0807' : '#8f8b87';
         context.fillRect(0, 0, MAP_WIDTH, MAP_LENGTH);
-        context.fillStyle = isNight ? '#acacac' : '#f0f0f0';
+        context.fillStyle = isNight ? '#bfa983' : '#f6efe2';
         for (const x of [16, MAP_WIDTH - 24])
             context.fillRect(x, 0, 8, MAP_LENGTH);
         context.fillRect(MAP_WIDTH / 2 - 5, 0, 10, MAP_LENGTH * 0.42);

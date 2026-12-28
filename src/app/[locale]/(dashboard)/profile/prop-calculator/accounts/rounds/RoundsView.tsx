@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { CircleCheck, Plus } from 'lucide-react';
 import { useCallback, useMemo, useState } from 'react';
 import { toast } from 'sonner';
@@ -26,6 +26,11 @@ import {
     RulebookErrorNotice,
     UnlistedFirmsErrorNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
+import { usePendingIds } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/usePendingIds';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { useIsPagePending } from '~/components/PendingPage';
 import {
@@ -155,7 +160,7 @@ export function RoundsView({ title }: { readonly title: string }) {
     const edgeQuery = useQuery(
         api.propAccounts.edge.summary.queryOptions(ALL_JOURNAL_DAYS),
     );
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const [draft, setDraft] = useState<null | RoundDraft>(null);
     const [closing, setClosing] = useState<null | StoredRound>(null);
     useOnLeave(() => {
@@ -166,11 +171,21 @@ export function RoundsView({ title }: { readonly title: string }) {
         api.propAccounts.round.remove.mutationOptions({
             onError: (error) => {
                 toast.error(error.message);
+                void refreshAfter(PropChange.Anything);
             },
-            onSettled: () =>
-                queryClient.invalidateQueries(api.propAccounts.pathFilter()),
+            onSuccess: (_result, { id }) => {
+                toast.success(
+                    t('delete.deleted', {
+                        name:
+                            roundsQuery.data?.find((round) => round.id === id)
+                                ?.label ?? '',
+                    }),
+                );
+                return refreshAfter(PropChange.Round);
+            },
         }),
     );
+    const removedIds = usePendingIds(api.propAccounts.round.remove);
 
     const externalFirms = externalFirmsQuery.data ?? EMPTY_EXTERNAL_FIRMS;
     const isRulebookLoading = rulebookQuery.isPending;
@@ -305,7 +320,8 @@ export function RoundsView({ title }: { readonly title: string }) {
             : null;
 
     const hasPerFirmRows = model === null || model.perFirm.length > 0;
-    const isEmpty = model?.rounds.length === 0;
+    const shownRounds = model?.rounds.filter(({ id }) => !removedIds.has(id));
+    const isEmpty = shownRounds?.length === 0;
     const accounts = accountsQuery.data ?? [];
     const rounds = roundsQuery.data ?? [];
     const hasNoAccounts = model !== null && accounts.length === 0;
@@ -383,25 +399,12 @@ export function RoundsView({ title }: { readonly title: string }) {
                     }),
                     isDisabled: isOutdated,
                     onDelete: () => {
-                        remove.mutate(
-                            { id: round.id },
-                            {
-                                onSuccess: () => {
-                                    toast.success(
-                                        t('delete.deleted', {
-                                            name: round.label,
-                                        }),
-                                    );
-                                },
-                            },
-                        );
+                        remove.mutate({ id: round.id });
                     },
                     title: t('delete.title', { name: round.label }),
                 }),
             ];
         },
-        isPendingOf: (row) =>
-            remove.isPending && remove.variables.id === row.id,
         labelOf: (row) => row.label,
     });
 
@@ -493,7 +496,7 @@ export function RoundsView({ title }: { readonly title: string }) {
                                 ),
                                 actionsColumn,
                             ]}
-                            data={[...(model?.rounds ?? [])]}
+                            data={[...(shownRounds ?? [])]}
                             initialSorting={NEWEST_ROUND_FIRST}
                             isLoading={model === null}
                             onRowOpen={(row) => {

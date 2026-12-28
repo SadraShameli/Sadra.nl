@@ -23,6 +23,7 @@ import {
     openRowActions,
     rowActionLabels,
 } from '~tests/unit/components/rowActionsMenu';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
 import { buildSimInputs } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorSimInputs';
@@ -105,6 +106,7 @@ describe('the planner rows end in a row menu with an edit dialog', () => {
                 />,
             );
         });
+        await lateWindows();
         await flush();
     }
 
@@ -314,7 +316,7 @@ describe('a planner row waiting for its first run', () => {
         stopPoints: 20,
     };
 
-    function render(portfolio: PortfolioEntry[]) {
+    async function render(portfolio: PortfolioEntry[]) {
         act(() => {
             root.render(
                 <PortfolioPanel
@@ -328,6 +330,7 @@ describe('a planner row waiting for its first run', () => {
                 />,
             );
         });
+        await lateWindows();
     }
 
     function evalPassCells(): HTMLTableCellElement[] {
@@ -365,9 +368,9 @@ describe('a planner row waiting for its first run', () => {
     });
 
     it('shows a just-added row as loading, not as not simulated, before its debounced run starts', async () => {
-        render([entry]);
+        await render([entry]);
         await flush();
-        render([entry, added]);
+        await render([entry, added]);
         const addedCell = evalPassCells()[1];
         expect(
             addedCell?.querySelector('[data-slot="skeleton"]'),
@@ -380,7 +383,7 @@ describe('a planner row waiting for its first run', () => {
     });
 
     it('keeps a row without a result last in both sort directions', async () => {
-        render([refused, entry]);
+        await render([refused, entry]);
         await flush();
         for (let click = 0; click < 2; click++) {
             clickColumnHeader(container, 'Passed');
@@ -391,9 +394,9 @@ describe('a planner row waiting for its first run', () => {
     });
 
     it('keeps a refused row not simulated, with its reason, before and after the run', async () => {
-        render([entry]);
+        await render([entry]);
         await flush();
-        render([entry, refused]);
+        await render([entry, refused]);
         expect(
             evalPassCells()[1]?.querySelector(MISSING_REASON_IN_TABLE_SELECTOR),
         ).not.toBeNull();

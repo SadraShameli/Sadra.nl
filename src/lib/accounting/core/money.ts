@@ -1,7 +1,7 @@
 import { add, type Dinero, dinero, subtract, toDecimal } from 'dinero.js';
 import { EUR } from 'dinero.js/currencies';
 
-import { currencyCodeSchema, EUR_CODE } from '~/lib/accounting/core/currency';
+import { EUR_CODE, isCurrencyCode } from '~/lib/accounting/core/CurrencyCode';
 import type { CurrencyCode, RawTransaction } from '~/lib/accounting/core/types';
 import type { RateProvider } from '~/lib/accounting/rates/provider';
 import type { TextContext } from '~/lib/i18n/Translator';
@@ -37,8 +37,9 @@ export function toCents(amount: number): number {
 }
 export const Eur = {
     add: (a: Eur, b: Eur): Eur => add(a, b),
+    fromCents: (amount: number): Eur => dinero({ amount, currency: EUR }),
     fromNumber: (n: number): Eur =>
-        dinero({ amount: Math.round(n * 10 ** EUR.exponent), currency: EUR }),
+        Eur.fromCents(Math.round(n * 10 ** EUR.exponent)),
     subtract: (a: Eur, b: Eur): Eur => subtract(a, b),
     toNumber: (value: Eur): number => Number(toDecimal(value)),
     zero: (): Eur => dinero({ amount: 0, currency: EUR }),
@@ -63,8 +64,9 @@ class EcbConversionNote extends ConversionNoteBase {
         const match = this.PATTERN.exec(note);
         if (!match) return null;
         const [, code, rate] = match;
-        const currency = currencyCodeSchema.safeParse(code);
-        return currency.success ? new this(currency.data, Number(rate)) : null;
+        return code !== undefined && isCurrencyCode(code)
+            ? new this(code, Number(rate))
+            : null;
     }
 
     constructor(

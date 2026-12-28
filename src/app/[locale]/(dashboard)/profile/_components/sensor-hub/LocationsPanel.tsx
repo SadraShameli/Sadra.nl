@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { MapPin } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
@@ -38,6 +38,8 @@ import {
 } from '~/lib/schemas/sensor-hub';
 import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
+import { useInvalidate } from '~/trpc/useInvalidate';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import { NewItemAction } from './NewItemAction';
 import { useLocationNames } from './useHubNames';
@@ -56,51 +58,54 @@ const editLocationSchema = locationUpdateSchema.omit({ id: true });
 export function LocationsPanel() {
     const t = useTranslations('sensorHub.locations');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const invalidate = useInvalidate();
     const locs = useQuery(api.location.listAdmin.queryOptions());
     const devices = useQuery(api.device.listAdmin.queryOptions());
+    const [newOpen, setNewOpen] = useState(false);
+    const [editing, setEditing] = useState<LocationRow | null>(null);
     const create = useMutation(
         api.location.create.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('created'));
-                await queryClient.invalidateQueries(
-                    api.location.listAdmin.pathFilter(),
-                );
+                setNewOpen(false);
+                return invalidate(api.location.pathFilter());
             },
         }),
     );
     const update = useMutation(
         api.location.update.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('updated'));
-                await queryClient.invalidateQueries(
-                    api.location.listAdmin.pathFilter(),
-                );
+                setEditing(null);
+                return invalidate(api.location.pathFilter());
             },
         }),
     );
     const del = useMutation(
         api.location.delete.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('deleted'));
-                await queryClient.invalidateQueries(
-                    api.location.listAdmin.pathFilter(),
-                );
+                return invalidate(api.location.pathFilter());
             },
         }),
     );
 
-    const [newOpen, setNewOpen] = useState(false);
-    const [editing, setEditing] = useState<LocationRow | null>(null);
+    const removed = usePendingInputs(api.location.delete);
     useOnLeave(() => {
         setNewOpen(false);
         setEditing(null);
     });
 
-    const rows = useMemo(() => locs.data ?? [], [locs.data]);
+    const rows = useMemo(
+        () =>
+            (locs.data ?? []).filter(
+                (location) => !removed.some(({ id }) => id === location.id),
+            ),
+        [locs.data, removed],
+    );
 
     const locationNames = useLocationNames(locs.data);
     const deviceRows = useMemo(() => devices.data ?? [], [devices.data]);
@@ -171,8 +176,6 @@ export function LocationsPanel() {
                         title: t('deleteTitle', { name: location.name }),
                     }),
                 ],
-                isPendingOf: (location) =>
-                    del.isPending && del.variables.id === location.id,
                 labelOf: (location) => location.name,
             }),
         ];
@@ -210,11 +213,7 @@ export function LocationsPanel() {
                 {newOpen && (
                     <NewLocationDialog
                         onClose={() => setNewOpen(false)}
-                        onSubmit={(v) =>
-                            create.mutate(v, {
-                                onSuccess: () => setNewOpen(false),
-                            })
-                        }
+                        onSubmit={(v) => create.mutate(v)}
                         pending={create.isPending}
                     />
                 )}
@@ -229,10 +228,7 @@ export function LocationsPanel() {
                         initial={editing}
                         onClose={() => setEditing(null)}
                         onSubmit={(v) =>
-                            update.mutate(
-                                { ...v, id: editing.id },
-                                { onSuccess: () => setEditing(null) },
-                            )
+                            update.mutate({ ...v, id: editing.id })
                         }
                         pending={update.isPending}
                     />

@@ -24,6 +24,7 @@ import {
 import { Dialog } from '~/components/ui/dialog';
 import { EmptyState } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useLateWindow } from '~/components/useLateWindow';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useErrorText, useText } from '~/lib/i18n/useText';
 import {
@@ -42,13 +43,9 @@ import type { EngineText } from '~/lib/prop-calculator/EngineText';
 import { shareOfTrialsText } from '~/lib/prop-calculator/simulator';
 
 import { ComputationId } from './ComputationId';
-import { toCouponDiscounts } from './couponDiscounts';
+import { hasCouponDiscount, toCouponDiscounts } from './couponDiscounts';
 import { panelDescription } from './kpiDescriptions';
 import { portfolioCacheKey } from './portfolioCacheKey';
-import {
-    hasCouponDiscount,
-    PortfolioEntryDialog,
-} from './PortfolioEntryDialog';
 import { outputAt, runSimulation } from './runSimulation';
 import { measuredPassDays } from './simOutputColumns';
 import { partitionBySizing, type SizingRefusal } from './simulationFailure';
@@ -94,6 +91,11 @@ interface SimulatableEntry {
 const DEBOUNCE_MS = 600;
 const EMPTY_SIMMED: SimmedEntry[] = [];
 const NO_AWAITED_IDS: ReadonlySet<string> = new Set();
+
+async function loadPortfolioEntryDialog() {
+    const dialog = await import('./PortfolioEntryDialog');
+    return dialog.PortfolioEntryDialog;
+}
 
 export default function PortfolioPanel({
     baseInputs,
@@ -173,6 +175,12 @@ export default function PortfolioPanel({
 
     const [editing, setEditing] = useState<null | PortfolioEntryEdit>(null);
     useOnLeave(() => setEditing(null));
+    const { Part: PortfolioEntryDialog } = useLateWindow(
+        loadPortfolioEntryDialog,
+        editing,
+        setEditing,
+        null,
+    );
 
     function saveEntry({ entry, isNew }: PortfolioEntryEdit) {
         onPortfolioChange(
@@ -360,7 +368,7 @@ export default function PortfolioPanel({
                 }}
                 open={editing !== null}
             >
-                {editing !== null && (
+                {editing !== null && PortfolioEntryDialog !== null && (
                     <PortfolioEntryDialog
                         firms={firms}
                         globalStopPoints={baseInputs.stopPoints ?? null}

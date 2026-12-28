@@ -1,17 +1,19 @@
 'use client';
 
+import { noop, useQueryClient } from '@tanstack/react-query';
 import { useState, useTransition } from 'react';
 
 import { DefaultedPlanNotice } from '~/components/DefaultedPlanNotice';
 import { PendingPage } from '~/components/PendingPage';
 import { reportActionFailure } from '~/components/reportActionFailure';
+import { useLateWindow } from '~/components/useLateWindow';
 import { pageOwner } from '~/lib/auth/pageOwner';
 import { answerOf } from '~/lib/auth/refusedLogin';
 import { useText } from '~/lib/i18n/useText';
 import { deleteAllAssessments, deleteAssessment } from '~/lib/trading/actions';
 import { type GradeTallies, outcomeTally } from '~/lib/trading/analytics';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
+import type { TradeSummary } from '~/lib/trading/JournalEntry';
 import type {
     Answers,
     AssessmentResult,
@@ -21,7 +23,10 @@ import type {
 import { ActivePlanRow } from './ActivePlanRow';
 import { AnalysisReport, type ReportPlan } from './AnalysisReport';
 import { HistoryPanel } from './HistoryPanel';
-import { AssessmentDetailDialog } from './journal/AssessmentDetailDialog';
+import { useTradeDetails } from './journal/useTradeDetails';
+import { loadDetailDialog } from './loadDetailDialog';
+import { useShownTrades } from './useShownTrades';
+import { useTradesChanged } from './useTradesChanged';
 import { WizardStepper } from './WizardStepper';
 
 const NO_OUTCOMES = outcomeTally([]);
@@ -69,20 +74,39 @@ export function ChecklistShell({
 }: {
     readonly activePlan: TradingPlanRow;
     readonly gradeTallies: GradeTallies;
-    readonly history: readonly StoredAssessment[];
+    readonly history: readonly TradeSummary[];
     readonly historyTotal: number;
     readonly plans: readonly TradingPlanRow[];
 }) {
     const { t } = useText('tradeChecklist');
     const [checklist, setChecklist] = useState(NEW_CHECKLIST);
     const [openedId, setOpenedId] = useState<null | string>(null);
-    const [isDeletePending, startDelete] = useTransition();
+    const [, startDelete] = useTransition();
+    const {
+        change: changeTrades,
+        shown,
+        showOutcome,
+    } = useShownTrades({ history, total: historyTotal });
+    const queryClient = useQueryClient();
+    const detailsOf = useTradeDetails();
+    const tellTradesChanged = useTradesChanged();
     const opened = history.find(({ id }) => id === openedId) ?? null;
+    const { Part: DetailDialog } = useLateWindow(
+        loadDetailDialog,
+        openedId,
+        setOpenedId,
+        null,
+    );
 
     const handleDelete = (id: string) => {
         startDelete(async () => {
+            changeTrades((trades) => ({
+                history: trades.history.filter((trade) => trade.id !== id),
+                total: trades.total - 1,
+            }));
             try {
                 await answerOf(deleteAssessment({ id }, pageOwner()));
+                tellTradesChanged();
                 setChecklist((current) =>
                     current.stage === ChecklistStage.Graded &&
                     current.savedId === id
@@ -97,8 +121,10 @@ export function ChecklistShell({
 
     const handleDeleteAll = () => {
         startDelete(async () => {
+            changeTrades(() => ({ history: [], total: 0 }));
             try {
                 await answerOf(deleteAllAssessments(pageOwner()));
+                tellTradesChanged();
                 setChecklist((current) =>
                     current.stage === ChecklistStage.Graded &&
                     current.savedId !== null
@@ -113,12 +139,14 @@ export function ChecklistShell({
 
     const recent = (
         <HistoryPanel
-            history={history}
-            isDeletePending={isDeletePending}
+            history={shown.history}
             onDelete={handleDelete}
             onDeleteAll={handleDeleteAll}
+            onIntent={({ id }) =>
+                void queryClient.query(detailsOf(id)).catch(noop)
+            }
             onSelect={({ id }) => setOpenedId(id)}
-            total={historyTotal}
+            total={shown.total}
         />
     );
 
@@ -156,6 +184,7 @@ export function ChecklistShell({
                             stage: ChecklistStage.Answering,
                         })
                     }
+                    onOutcome={showOutcome}
                     onRestart={() => setChecklist(NEW_CHECKLIST)}
                     onSaved={(savedId) =>
                         setChecklist((current) =>
@@ -169,14 +198,20 @@ export function ChecklistShell({
                     savedId={checklist.savedId}
                 />
             )}
-            <AssessmentDetailDialog
-                onClose={() => setOpenedId(null)}
-                planName={
-                    plans.find(({ id }) => id === opened?.planId)?.name ??
-                    t('history.unlistedPlan')
-                }
-                row={opened}
-            />
+            {DetailDialog !== null && (
+                <DetailDialog
+                    onClose={() => setOpenedId(null)}
+                    onOutcome={showOutcome}
+                    planName={
+                        plans.find(({ id }) => id === opened?.planId)?.name ??
+                        t('history.unlistedPlan')
+                    }
+                    stored={opened}
+                    trade={
+                        shown.history.find(({ id }) => id === openedId) ?? null
+                    }
+                />
+            )}
         </div>
     );
 }

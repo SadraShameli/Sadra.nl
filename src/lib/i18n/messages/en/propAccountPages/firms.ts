@@ -18,7 +18,6 @@ export const firmsPageMessages = {
     form: {
         changeStatus: 'Change status',
         chooseReason: 'Choose a reason',
-        couldNotSave: 'Could not save',
         description: 'Whether you still buy accounts at this firm.',
         reason: 'Reason',
         save: 'Save',

@@ -5,7 +5,6 @@ import { ListChecks } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useCallback, useMemo, useState } from 'react';
 import type { DateRange } from 'react-day-picker';
-import { z } from 'zod';
 
 import { InfoNote } from '~/components/InfoNote';
 import { LoadNotice } from '~/components/LoadedContent';
@@ -24,13 +23,14 @@ import { SkeletonText } from '~/components/ui/skeleton';
 import { mutationTitle } from '~/lib/accounting/core/BookingDescription';
 import { moneyDirectionOf } from '~/lib/accounting/core/MutationKind';
 import type { BookingDirection } from '~/lib/accounting/core/types';
-import { CredentialRole } from '~/lib/accounting/credentials/index';
+import { CredentialRole } from '~/lib/accounting/credentials/CredentialKind';
 import {
     MUTATION_TYPE_LABEL,
     MutationType,
 } from '~/lib/accounting/providers/eboekhouden/enums';
 import { useText } from '~/lib/i18n/useText';
 import { localIsoDate } from '~/lib/localDate';
+import { parseEnum } from '~/lib/utilities';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import { ActiveConnectionNote } from './ActiveConnectionNote';
@@ -54,10 +54,8 @@ export function MutationsBrowser() {
     const kindText = useTranslations('accounting.labels.mutationKinds');
     const mutationTypeLabel = useCallback(
         (type: string): string => {
-            const known = z.enum(MutationType).safeParse(type);
-            return known.success
-                ? kindText(MUTATION_TYPE_LABEL[known.data])
-                : type;
+            const known = parseEnum(MutationType, type);
+            return known === null ? type : kindText(MUTATION_TYPE_LABEL[known]);
         },
         [kindText],
     );
@@ -377,8 +375,6 @@ export function MutationsBrowser() {
 }
 
 function directionOf(type: string): BookingDirection | null {
-    const known = z.enum(MutationType).safeParse(type);
-    return known.success
-        ? moneyDirectionOf(MUTATION_TYPE_LABEL[known.data])
-        : null;
+    const known = parseEnum(MutationType, type);
+    return known === null ? null : moneyDirectionOf(MUTATION_TYPE_LABEL[known]);
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
@@ -12,6 +12,10 @@ import {
     firmValueSchema,
     requiredMoneyTextSchema,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/recordFieldSchemas';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { DetailList } from '~/components/DetailList';
 import { FormDialog } from '~/components/FormDialog';
 import { FormControlField, FormSelectField } from '~/components/FormFields';
@@ -66,7 +70,7 @@ export function StatementForm({
     const { format, t } = useText('propAccountPages.ledger');
     const accountsText = useText('propAccounts');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const create = useMutation(
         api.propAccounts.firmStatement.create.mutationOptions(),
     );
@@ -99,16 +103,14 @@ export function StatementForm({
                         toast.success(t('statement.saved'));
                     }
                     onDone();
+                    void refreshAfter(PropChange.FirmStatement);
                 } catch (error) {
                     toast.error(
                         error instanceof Error
                             ? error.message
                             : t('couldNotSave'),
                     );
-                } finally {
-                    await queryClient.invalidateQueries(
-                        api.propAccounts.pathFilter(),
-                    );
+                    void refreshAfter(PropChange.Anything);
                 }
             }}
             pending={form.formState.isSubmitting}

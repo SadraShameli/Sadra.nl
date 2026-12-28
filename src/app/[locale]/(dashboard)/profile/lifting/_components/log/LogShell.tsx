@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 
 import { PENDING_WORKOUT } from '~/app/[locale]/(dashboard)/profile/lifting/_components/pendingRecords';
 import { StartWorkoutButton } from '~/app/[locale]/(dashboard)/profile/lifting/_components/StartWorkoutButton';
+import { useTrainingRefresh } from '~/app/[locale]/(dashboard)/profile/lifting/_components/useTrainingRefresh';
 import { LoadNotice } from '~/components/LoadedContent';
 import { PendingPage, useIsPagePending } from '~/components/PendingPage';
 import { Thing, THING_ICON } from '~/components/thingIcons';
@@ -15,6 +16,7 @@ import { ConfirmDialog, ConfirmTone } from '~/components/ui/confirm-dialog';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
+import { currentPathname } from '~/lib/i18n/currentPathname';
 import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { DurationFormat } from '~/lib/lifting/format';
@@ -24,11 +26,11 @@ import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import { AddExerciseSheet } from './AddExerciseSheet';
 import { ExerciseCard } from './ExerciseCard';
+import type { ActiveWorkout } from './pendingWorkout';
 import { type Rest, RestTimer } from './RestTimer';
+import { useShownWorkout } from './useShownWorkout';
+import { WORKOUT_LOG_SCOPE } from './workoutLogScope';
 
-type ActiveWorkout = NonNullable<
-    RouterOutputs['lifting']['workout']['getActive']
->;
 type Settings = RouterOutputs['lifting']['settings']['get'];
 
 const NO_SETS: ReadonlySet<string> = new Set();
@@ -55,10 +57,18 @@ export function LogShell({
                 queryClient.invalidateQueries(
                     api.lifting.workout.getActive.pathFilter(),
                 ),
+            scope: WORKOUT_LOG_SCOPE,
         }),
     );
+    const shown = useShownWorkout(activeWorkout.data);
     const [rest, setRest] = useState<null | Rest>(null);
     const closeRest = useCallback(() => setRest(null), []);
+    const startRest = (seconds: number) => {
+        const started = { seconds, startedAt: Date.now() };
+        setRest(started);
+        return () =>
+            setRest((current) => (current === started ? rest : current));
+    };
     const [unsavedSets, setUnsavedSets] = useState(NO_SETS);
     const markUnsaved = useCallback((setId: string, isUnsaved: boolean) => {
         setUnsavedSets((current) => {
@@ -70,7 +80,10 @@ export function LogShell({
         });
     }, []);
 
-    if (!isPagePending && activeWorkout.isPending) {
+    const isWorkoutUnknown =
+        activeWorkout.isPending ||
+        (activeWorkout.data === null && activeWorkout.isFetching);
+    if (!isPagePending && isWorkoutUnknown) {
         return (
             <PendingPage>
                 <LogShell initialSettings={initialSettings} />
@@ -78,7 +91,7 @@ export function LogShell({
         );
     }
 
-    const workout = isPagePending ? PENDING_WORKOUT : activeWorkout.data;
+    const workout = isPagePending ? PENDING_WORKOUT : shown.workout;
 
     if (!workout && activeWorkout.isError) {
         return (
@@ -89,7 +102,7 @@ export function LogShell({
     if (!workout) {
         return (
             <EmptyStatePanel
-                action={<StartWorkoutButton />}
+                action={<StartWorkoutButton isOnLog />}
                 description={t('log.emptyDescription')}
                 icon={THING_ICON[Thing.Workout]}
                 title={t('log.emptyTitle')}
@@ -99,19 +112,26 @@ export function LogShell({
 
     const exercisePicker = (
         <AddExerciseSheet
-            onAdd={(exercise) =>
+            onAdd={(exercise) => {
+                const id = crypto.randomUUID();
+                shown.showPicked({ exercise, id, sets: [] });
                 addExercise.mutate({
                     exerciseId: exercise.id,
+                    id,
                     workoutId: workout.id,
-                })
-            }
+                });
+            }}
         />
     );
 
     return (
         <div className="flex flex-col gap-6 pb-24 [--bars-above:8rem] [--bars-below:6rem] lg:[--bars-above:4.5rem]">
             <LoadNotice noun={t('nouns.activeWorkout')} query={activeWorkout} />
-            <WorkoutBar unsavedCount={unsavedSets.size} workout={workout} />
+            <WorkoutBar
+                isCompletingSet={shown.isCompletingSet}
+                unsavedCount={unsavedSets.size}
+                workout={workout}
+            />
             {workout.exercises.length === 0 ? (
                 <EmptyStatePanel
                     action={exercisePicker}
@@ -132,12 +152,7 @@ export function LogShell({
                                     defaultRestSeconds={
                                         initialSettings.defaultRestSeconds
                                     }
-                                    onRequestRest={(seconds) =>
-                                        setRest({
-                                            seconds,
-                                            startedAt: Date.now(),
-                                        })
-                                    }
+                                    onRequestRest={startRest}
                                     onUnsavedChange={markUnsaved}
                                     unitDistance={initialSettings.unitDistance}
                                     unitWeight={initialSettings.unitWeight}
@@ -164,10 +179,12 @@ export function LogShell({
 
 function FinishButton({
     forgottenFor,
+    isCompletingSet,
     unsavedCount,
     workout,
 }: {
     readonly forgottenFor: null | string;
+    readonly isCompletingSet: boolean;
     readonly unsavedCount: number;
     readonly workout: ActiveWorkout;
 }) {
@@ -176,28 +193,33 @@ function FinishButton({
     const api = useTRPC();
     const router = useRouter();
     const queryClient = useQueryClient();
+    const { refreshSets, refreshWorkouts } = useTrainingRefresh();
     const [isAsking, setIsAsking] = useState(false);
     const finish = useMutation(
         api.lifting.workout.end.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
-                router.push(routes.lifting.history);
-                await queryClient.invalidateQueries(api.lifting.pathFilter());
+            onMutate: currentPathname,
+            onSuccess: (_ended, _input, pressedOn) => {
+                if (pressedOn === currentPathname())
+                    router.push(routes.lifting.history);
+                return refreshSets();
             },
+            scope: WORKOUT_LOG_SCOPE,
         }),
     );
     const discard = useMutation(
         api.lifting.workout.discard.mutationOptions({
-            onError: async (error) => {
+            onError: (error) => {
                 toast.error(error.message);
-                await queryClient.invalidateQueries(
+                void queryClient.invalidateQueries(
                     api.lifting.workout.getActive.pathFilter(),
                 );
             },
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('shared.workoutDeleted'));
-                await queryClient.invalidateQueries(api.lifting.pathFilter());
+                return refreshWorkouts();
             },
+            scope: WORKOUT_LOG_SCOPE,
         }),
     );
     const name = workoutName({ t }, workout);
@@ -208,11 +230,10 @@ function FinishButton({
                 cancelLabel={t('log.keepWorkout')}
                 confirmLabel={t('shared.delete')}
                 description={t('log.discardDescription')}
-                isPending={discard.isPending}
                 onConfirm={() => discard.mutate({ id: workout.id })}
                 title={t('log.discardTitle', { name })}
             >
-                <Button disabled={discard.isPending} type="button">
+                <Button type="button">
                     <Flag />
                     {t('log.finish')}
                 </Button>
@@ -220,7 +241,10 @@ function FinishButton({
         );
     }
     const openSets = sets.filter(({ completedAt }) => completedAt === null);
-    const lastSetAt = forgottenFor === null ? undefined : lastCompletedAt(sets);
+    const lastSetAt =
+        forgottenFor === null || isCompletingSet
+            ? undefined
+            : lastCompletedAt(sets);
     const end = () => finish.mutate({ endedAt: lastSetAt, id: workout.id });
     return (
         <>
@@ -288,9 +312,11 @@ function unknownOnServer(): undefined {
 }
 
 function WorkoutBar({
+    isCompletingSet,
     unsavedCount,
     workout,
 }: {
+    readonly isCompletingSet: boolean;
     readonly unsavedCount: number;
     readonly workout: ActiveWorkout;
 }) {
@@ -343,6 +369,7 @@ function WorkoutBar({
                         ? DurationFormat.elapsedSince(format, startedAt, now)
                         : null
                 }
+                isCompletingSet={isCompletingSet}
                 unsavedCount={unsavedCount}
                 workout={workout}
             />

@@ -139,17 +139,10 @@ export function deleteDocumentRowActions(
 
 export function duplicateRowAction(
     { t }: TextContext<'resume'>,
-    {
-        isDisabled,
-        onDuplicate,
-    }: {
-        isDisabled: boolean;
-        onDuplicate: () => void;
-    },
+    onDuplicate: () => void,
 ): RowSelectAction {
     return {
         icon: Copy,
-        isDisabled,
         kind: RowActionKind.Select,
         label: t('documents.duplicate'),
         onSelect: onDuplicate,

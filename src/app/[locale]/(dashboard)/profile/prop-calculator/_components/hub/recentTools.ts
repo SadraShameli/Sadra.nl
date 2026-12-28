@@ -1,5 +1,3 @@
-import { z } from 'zod';
-
 import {
     LINKED_TOOL_CATALOG,
     type ToolCatalogEntry,
@@ -7,21 +5,11 @@ import {
     ToolId,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/toolCatalog';
 import { type KeyValueStorage, localStorageOrNull } from '~/lib/browserStorage';
+import { parseEnum } from '~/lib/utilities';
 
 export const RECENT_TOOLS_LIMIT = 5;
 
 const RECENT_TOOLS_KEY = 'propCalc.recentTools.v1';
-
-const toolIdSchema = z.enum(ToolId);
-
-const storedRecentToolsSchema = z.array(z.unknown()).transform((entries) =>
-    entries.reduce<readonly ToolId[]>((recent, entry) => {
-        const parsed = toolIdSchema.safeParse(entry);
-        return parsed.success && !recent.includes(parsed.data)
-            ? [...recent, parsed.data]
-            : recent;
-    }, []),
-);
 
 export function readRecentTools(
     storage: KeyValueStorage | null = localStorageOrNull(),
@@ -30,8 +18,10 @@ export function readRecentTools(
     try {
         const raw = storage.getItem(RECENT_TOOLS_KEY);
         if (raw === null) return [];
-        const parsed = storedRecentToolsSchema.safeParse(JSON.parse(raw));
-        return parsed.success ? parsed.data.slice(0, RECENT_TOOLS_LIMIT) : [];
+        const stored: unknown = JSON.parse(raw);
+        return Array.isArray(stored)
+            ? knownTools(stored).slice(0, RECENT_TOOLS_LIMIT)
+            : [];
     } catch {
         return [];
     }
@@ -72,4 +62,13 @@ export function withRecentTool(
         0,
         RECENT_TOOLS_LIMIT,
     );
+}
+
+function knownTools(entries: readonly unknown[]): readonly ToolId[] {
+    const known = entries.flatMap((entry) => {
+        const tool =
+            typeof entry === 'string' ? parseEnum(ToolId, entry) : null;
+        return tool === null ? [] : [tool];
+    });
+    return [...new Set(known)];
 }

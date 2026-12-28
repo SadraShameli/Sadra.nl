@@ -19,7 +19,7 @@ interface FailedAsk {
 
 interface LoadedOnIntent<Properties> {
     readonly loadPart: () => void;
-    readonly needPart: (show: Show) => void;
+    readonly needPart: (show: Show, isStillWanted?: () => boolean) => void;
     readonly Part: ComponentType<Properties> | null;
 }
 
@@ -50,8 +50,12 @@ export function useLoadedOnIntent<Properties>(
 
     const { isWaiting, tryAgain } = useTryAgain(() => void loadAndShow());
 
-    const needPart = async (show: Show) => {
-        if ((await isLoaded()) || (await isLoaded())) return;
+    const needPart = async (show: Show, isStillWanted: () => boolean) => {
+        const isWaited = Part === null;
+        if ((await isLoaded()) || (await isLoaded())) {
+            if (isWaited && !isStillWanted()) show(false);
+            return;
+        }
         show(false);
         failedAsk.current = { pathname: currentPathname(), show };
         toast.error(t('error.globalTitle'), {
@@ -68,9 +72,14 @@ export function useLoadedOnIntent<Properties>(
 
     return {
         loadPart: () => void isLoaded(),
-        needPart: (show) => void needPart(show),
+        needPart: (show, isStillWanted = always) =>
+            void needPart(show, isStillWanted),
         Part,
     };
+}
+
+function always(): boolean {
+    return true;
 }
 
 async function partOrNull<Properties>(

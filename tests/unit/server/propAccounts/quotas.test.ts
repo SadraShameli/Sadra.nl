@@ -306,9 +306,9 @@ const LIST_CASES: readonly ListCase[] = [
         table: TABLES.fee,
     },
     {
-        call: (caller) => caller.decision.listForAccount({ id: IDS.account }),
+        call: (caller) => caller.decision.list({ accountId: IDS.account }),
         limit: PROP_QUOTA_LIMITS[PropQuota.Decisions],
-        name: 'decision.listForAccount',
+        name: 'decision.list',
         record: PropRecord.Decision,
         row: decisionRow,
         table: TABLES.decision,

@@ -1,9 +1,14 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
+import { LEDGER_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { LoadNotice } from '~/components/LoadedContent';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { TypedNumberInput } from '~/components/TypedNumberInput';
@@ -14,6 +19,7 @@ import { useText } from '~/lib/i18n/useText';
 import { RuleViolationKind } from '~/lib/prop-accounts';
 import { NextTradeRiskVerdict } from '~/lib/prop-calculator/advisor';
 import { useTRPC } from '~/trpc/react';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import {
     hasViolationForDecision,
@@ -67,7 +73,7 @@ export function ProposedRiskCheck({
 }) {
     const { format, t } = useText('propAccountDetail');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const create = useMutation(
         api.propAccounts.violation.create.mutationOptions({
             onError: (error) => {
@@ -75,18 +81,14 @@ export function ProposedRiskCheck({
             },
             onSuccess: () => {
                 toast.success(t('riskCheck.violationRecorded'));
-                return queryClient.invalidateQueries(
-                    api.propAccounts.pathFilter(),
-                );
+                return refreshAfter(PropChange.Violation);
             },
         }),
     );
     const violations = useQuery(
-        api.propAccounts.violation.list.queryOptions({ accountId }),
+        api.propAccounts.violation.list.queryOptions(LEDGER_LIST_INPUT),
     );
-    const loggedDecisionId = create.isSuccess
-        ? create.variables.decisionId
-        : null;
+    const logged = usePendingInputs(api.propAccounts.violation.create);
     const logViolation = (decisionId: string) => {
         create.mutate({
             accountId,
@@ -160,16 +162,18 @@ export function ProposedRiskCheck({
                         view={recorded.view}
                         violation={{
                             isLogged:
-                                loggedDecisionId === recorded.decisionId ||
+                                logged.some(
+                                    ({ decisionId, kind }) =>
+                                        decisionId === recorded.decisionId &&
+                                        kind === VIOLATION_KIND,
+                                ) ||
                                 hasViolationForDecision(
                                     violations.data ?? [],
                                     recorded.decisionId,
                                     VIOLATION_KIND,
                                 ),
                             isPending:
-                                create.isPending ||
-                                violations.isPending ||
-                                violations.isError,
+                                violations.isPending || violations.isError,
                             onLog: () => {
                                 logViolation(recorded.decisionId);
                             },

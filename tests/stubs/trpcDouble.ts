@@ -86,6 +86,10 @@ export function trpcDoubleQuery<TModule extends object>(
                         : original(...args);
                 };
             }
+            if (key === 'useMutationState' && isCallable(original)) {
+                return (...args: unknown[]) =>
+                    withQueryClient(() => original(...args)) ?? [];
+            }
             if (key === 'useQueryClient' && isCallable(original)) {
                 return (...args: unknown[]) =>
                     doubleQueryClient(realQueryClient(original, args));
@@ -157,7 +161,7 @@ function doubleQueryClient(real: unknown): unknown {
                     const rest = restArguments(operation, args);
                     return callMethod(
                         utils,
-                        operation.path,
+                        nearestPath(utils, operation.path, utilsMethod),
                         utilsMethod,
                         input,
                         ...rest,
@@ -179,10 +183,23 @@ function isRecord(value: unknown): value is Record<string, unknown> {
     );
 }
 
+function nearestPath(
+    utils: unknown,
+    path: readonly string[],
+    method: string,
+): readonly string[] {
+    const node = descend(utils, path);
+    return path.length === 0 || (isRecord(node) && isCallable(node[method]))
+        ? path
+        : nearestPath(utils, path.slice(0, -1), method);
+}
+
 function operationOf(value: unknown): DoubleOperation | undefined {
-    return typeof value === 'object' && value !== null
-        ? operationsByTarget.get(value)
-        : undefined;
+    if (typeof value !== 'object' || value === null) return undefined;
+    return (
+        operationsByTarget.get(value) ??
+        operationOf(Reflect.get(value, 'queryKey'))
+    );
 }
 
 function operationProxy(path: readonly string[]): unknown {
@@ -203,6 +220,7 @@ function operationProxy(path: readonly string[]): unknown {
                         { kind: 'mutation', options, path },
                     );
             }
+            if (key === 'mutationKey') return () => [path];
             if (KEY_METHODS.has(key)) {
                 return (input?: unknown) =>
                     tag([path, input], {
@@ -215,14 +233,15 @@ function operationProxy(path: readonly string[]): unknown {
                 return (...args: unknown[]) => {
                     const isPathFilter = key === 'pathFilter';
                     const input = isPathFilter ? undefined : args[0];
+                    const operation: DoubleOperation = {
+                        filters: isPathFilter ? args[0] : args[1],
+                        input,
+                        kind: 'filter',
+                        path,
+                    };
                     return tag(
-                        { queryKey: [path, input] },
-                        {
-                            filters: isPathFilter ? args[0] : args[1],
-                            input,
-                            kind: 'filter',
-                            path,
-                        },
+                        { queryKey: tag([path, input], operation) },
+                        operation,
                     );
                 };
             }
@@ -236,17 +255,7 @@ function proxyTarget(): void {
 }
 
 function realQueryClient(readClient: Callable, args: unknown[]): unknown {
-    try {
-        return readClient(...args);
-    } catch (error) {
-        if (
-            error instanceof Error &&
-            error.message.startsWith(MISSING_QUERY_CLIENT_MESSAGE)
-        ) {
-            return undefined;
-        }
-        throw error;
-    }
+    return withQueryClient(() => readClient(...args));
 }
 
 function restArguments(
@@ -275,4 +284,18 @@ function tag<TTarget extends object>(
 ): TTarget {
     operationsByTarget.set(target, operation);
     return target;
+}
+
+function withQueryClient(read: () => unknown): unknown {
+    try {
+        return read();
+    } catch (error) {
+        if (
+            error instanceof Error &&
+            error.message.startsWith(MISSING_QUERY_CLIENT_MESSAGE)
+        ) {
+            return undefined;
+        }
+        throw error;
+    }
 }

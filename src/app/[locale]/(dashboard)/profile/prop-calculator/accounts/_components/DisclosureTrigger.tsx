@@ -16,7 +16,7 @@ export function DisclosureTrigger({
         <CollapsibleTrigger asChild>
             <Button
                 className={cn(
-                    'group/disclosure -ml-2.5 h-auto min-h-8 self-start text-left whitespace-normal text-muted-foreground',
+                    'group/disclosure -ml-2.5 h-auto min-h-8 self-start rounded-md text-left whitespace-normal text-muted-foreground',
                     className,
                 )}
                 size="sm"

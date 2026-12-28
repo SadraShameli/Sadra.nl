@@ -1,4 +1,4 @@
-import { desc, eq } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import { Suspense } from 'react';
 
 import {
@@ -16,10 +16,9 @@ import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { loginRedirectForPage } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
-import { shownAssessment, shownPlanName } from '~/lib/trading/planText';
-import { readStoredAssessment } from '~/lib/trading/readStoredRecords';
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
-import { db, tradeAssessments, tradingPlans } from '~/server/db';
+import { loadJournal } from '~/lib/trading/loadTrades';
+import { shownPlanName } from '~/lib/trading/planText';
+import { db, tradingPlans } from '~/server/db';
 
 type TradeJournalProperties = Pick<
     PageProps<'/[locale]/profile/trade-checklist/journal'>,
@@ -55,42 +54,23 @@ async function TradeJournalContent({ searchParams }: TradeJournalProperties) {
     );
 
     const text = await serverText('tradeChecklist');
-    const [storedPlans, rawRows] = await Promise.all([
+    const [storedPlans, { history, windows }] = await Promise.all([
         db
             .select({ id: tradingPlans.id, name: tradingPlans.name })
             .from(tradingPlans)
             .where(eq(tradingPlans.userId, userId)),
-        db
-            .select()
-            .from(tradeAssessments)
-            .where(eq(tradeAssessments.userId, userId))
-            .orderBy(desc(tradeAssessments.createdAt)),
+        loadJournal(text, userId),
     ]);
 
     const plans = storedPlans.map(({ id, name }) => ({
         id,
         name: shownPlanName(text, name),
     }));
-    const history = withSharedPlans(
-        rawRows.map((row) => shownAssessment(text, readStoredAssessment(row))),
-    );
 
     return (
         <>
             <ContentOwnerMark userId={userId} />
-            <JournalView history={history} plans={plans} />
+            <JournalView history={history} plans={plans} windows={windows} />
         </>
     );
-}
-
-function withSharedPlans(
-    assessments: readonly StoredAssessment[],
-): StoredAssessment[] {
-    const plans = new Map<string, StoredAssessment['planSnapshot']>();
-    return assessments.map((assessment) => {
-        const key = JSON.stringify(assessment.planSnapshot);
-        const planSnapshot = plans.get(key) ?? assessment.planSnapshot;
-        plans.set(key, planSnapshot);
-        return Object.assign(assessment, { planSnapshot });
-    });
 }

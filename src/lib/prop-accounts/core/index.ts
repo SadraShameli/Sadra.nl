@@ -6,6 +6,7 @@ export {
     AccountEventKind,
     type ImpliedEvalPass,
     impliedEvalPassOn,
+    ledgerEventDetailSchema,
     MAX_EVENT_CHANGES,
     MAX_EVENT_FIELD_LENGTH,
     MAX_EVENT_NOTE_LENGTH,
@@ -296,17 +297,19 @@ export {
     formatUsdCents,
     INT4_MAX,
     INT4_MIN,
-    nonNegativeUsdCentsSchema,
     parseUsdCents,
-    positiveUsdCentsSchema,
     signedUsdCentsText,
     sumUsdCents,
     usdCents,
     type UsdCents,
     usdCentsFromDollars,
-    usdCentsSchema,
     usdCentsText,
     usdCentsToDollars,
     usdCentsToText,
 } from './UsdCents';
+export {
+    nonNegativeUsdCentsSchema,
+    positiveUsdCentsSchema,
+    usdCentsSchema,
+} from './UsdCentsSchemas';
 export { ViolationSource, violationSourceLabel } from './ViolationSource';

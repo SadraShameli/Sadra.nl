@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { Building2, Pencil, Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
@@ -28,6 +28,10 @@ import {
     UnlistedFirmsErrorNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import { sentenceOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { FormDialog } from '~/components/FormDialog';
 import { FormControlField, FormSelectField } from '~/components/FormFields';
@@ -85,6 +89,7 @@ import type { propFirmEngagementOutputSchema } from '~/lib/schemas/propRecordOut
 import { routes } from '~/lib/site/routes';
 import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import { firmsModelOf } from './firmsModel';
 import { ScaleGateCard } from './ScaleGateCard';
@@ -100,6 +105,17 @@ enum FirmRosterColumn {
 }
 
 type FirmEngagementRow = z.infer<typeof propFirmEngagementOutputSchema>;
+
+type ShownEngagement = Pick<
+    FirmEngagementRow,
+    | 'externalFirmId'
+    | 'firmId'
+    | 'note'
+    | 'reason'
+    | 'sentLiveOn'
+    | 'sinceOn'
+    | 'status'
+>;
 
 const EMPTY_EXTERNAL_FIRMS: readonly ExternalFirmName[] = [];
 const EMPTY_ENGAGEMENTS: readonly FirmEngagementRow[] = [];
@@ -156,6 +172,17 @@ export function FirmsView() {
 
     const externalFirms = externalFirmsQuery.data ?? EMPTY_EXTERNAL_FIRMS;
     const engagements = engagementsQuery.data ?? EMPTY_ENGAGEMENTS;
+    const changedEngagements = usePendingInputs(
+        api.propAccounts.firmEngagement.set,
+    )
+        .map((changed) => firmEngagementSetSchema.parse(changed))
+        .toReversed();
+    const shownEngagements: readonly ShownEngagement[] = [
+        ...changedEngagements,
+        ...engagements,
+    ];
+    const isChanging = (entry: FirmRosterEntry) =>
+        firmEngagementFor(entry.firmKey, changedEngagements) !== null;
     const areEngagementsLoading = engagementsQuery.isPending;
     const canEditEngagement =
         !engagementsQuery.isError && !areEngagementsLoading;
@@ -319,7 +346,7 @@ export function FirmsView() {
                                         firmStatusOf(
                                             firmEngagementFor(
                                                 entry.firmKey,
-                                                engagements,
+                                                shownEngagements,
                                             ),
                                         ),
                                     ),
@@ -327,7 +354,7 @@ export function FirmsView() {
                                     <FirmStatusCell
                                         existingEngagement={firmEngagementFor(
                                             entry.firmKey,
-                                            engagements,
+                                            shownEngagements,
                                         )}
                                     />
                                 ),
@@ -421,6 +448,7 @@ export function FirmsView() {
                                         },
                                     },
                                 ],
+                                isPendingOf: isChanging,
                                 labelOf: (entry) =>
                                     firmKeyLabel(
                                         accountsText,
@@ -432,7 +460,9 @@ export function FirmsView() {
                         data={[...(model?.roster.firms ?? [])]}
                         initialSorting={FIRM_ORDER}
                         isLoading={isRosterLoading}
-                        onRowOpen={setEditing}
+                        onRowOpen={(entry) => {
+                            if (!isChanging(entry)) setEditing(entry);
+                        }}
                         rowId={(entry) => firmKeyId(entry.firmKey)}
                         searchSubject={DataTableSubject.Firms}
                         skeletonRows={PENDING_FIRMS}
@@ -494,7 +524,7 @@ function firmColumnsFromKey(key: FirmKey): FirmColumns {
 function FirmStatusCell({
     existingEngagement,
 }: {
-    readonly existingEngagement: FirmEngagementRow | null;
+    readonly existingEngagement: null | ShownEngagement;
 }) {
     const accountsText = useText('propAccounts');
     const { format, t } = useText('propAccountPages.firms');
@@ -531,7 +561,7 @@ function FirmStatusForm({
 }: {
     readonly canEditEngagement: boolean;
     readonly entry: FirmRosterEntry;
-    readonly existingEngagement: FirmEngagementRow | null;
+    readonly existingEngagement: null | ShownEngagement;
     readonly firmLabel: string;
     readonly onClose: () => void;
     readonly today: string;
@@ -540,9 +570,25 @@ function FirmStatusForm({
     const { t } = useText('propAccountPages.firms');
     type FirmStatusFormValues = z.infer<typeof firmStatusFormShape>;
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const set = useMutation(
-        api.propAccounts.firmEngagement.set.mutationOptions(),
+        api.propAccounts.firmEngagement.set.mutationOptions({
+            onError: (error) => {
+                toast.error(error.message);
+                void refreshAfter(PropChange.Anything);
+            },
+            onSuccess: (saved) => {
+                toast.success(
+                    t('form.saved', {
+                        status: firmEngagementStatusLabel(
+                            accountsText,
+                            saved.status,
+                        ),
+                    }),
+                );
+                return refreshAfter(PropChange.FirmEngagement);
+            },
+        }),
     );
     const schema = firmStatusSchema(
         entry.firmKey,
@@ -561,28 +607,12 @@ function FirmStatusForm({
     const status = useWatch({ control: form.control, name: 'status' });
     const reason = useWatch({ control: form.control, name: 'reason' });
 
-    const save = async (values: FirmStatusFormValues) => {
+    const save = (values: FirmStatusFormValues) => {
         if (!canEditEngagement) return;
         const parsed = schema.safeParse(values);
         if (!parsed.success) return;
-        try {
-            await set.mutateAsync(parsed.data);
-            toast.success(
-                t('form.saved', {
-                    status: firmEngagementStatusLabel(
-                        accountsText,
-                        parsed.data.status,
-                    ),
-                }),
-            );
-            onClose();
-        } catch (error) {
-            toast.error(
-                error instanceof Error ? error.message : t('form.couldNotSave'),
-            );
-        } finally {
-            await queryClient.invalidateQueries(api.propAccounts.pathFilter());
-        }
+        set.mutate(parsed.data);
+        onClose();
     };
 
     return (
@@ -591,7 +621,7 @@ function FirmStatusForm({
             form={form}
             onCancel={onClose}
             onSubmit={save}
-            pending={set.isPending || form.formState.isSubmitting}
+            pending={form.formState.isSubmitting}
             submitDisabled={!canEditEngagement}
             submitLabel={t('form.save')}
             title={t('form.title', { firm: firmLabel })}
@@ -661,7 +691,7 @@ function FirmStatusForm({
 }
 
 function firmStatusOf(
-    engagement: FirmEngagementRow | null,
+    engagement: null | Pick<ShownEngagement, 'status'>,
 ): FirmEngagementStatus {
     return engagement?.status ?? FirmEngagementStatus.Active;
 }

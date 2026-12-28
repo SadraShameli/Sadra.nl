@@ -19,19 +19,26 @@ const harness = vi.hoisted(() => ({
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 vi.mock('~/trpc/react', () => {
-    const mutation = (mutationFn: () => Promise<unknown>) => ({
-        mutationOptions: (options: object = {}) => ({ ...options, mutationFn }),
+    const mutation = (
+        name: string,
+        mutationFn: () => Promise<unknown> = () => Promise.resolve([]),
+    ) => ({
+        mutationKey: () => [name],
+        mutationOptions: (options: object = {}) => ({
+            ...options,
+            mutationFn,
+            mutationKey: [name],
+        }),
     });
-    const idle = mutation(() => Promise.resolve([]));
     return {
         useTRPC: () => ({
             resume: {
                 coverLetters: {
-                    addLanguage: mutation(harness.addLanguage),
-                    create: idle,
-                    delete: idle,
-                    deleteLanguage: idle,
-                    duplicate: idle,
+                    addLanguage: mutation('addLanguage', harness.addLanguage),
+                    create: mutation('create'),
+                    delete: mutation('delete'),
+                    deleteLanguage: mutation('deleteLanguage'),
+                    duplicate: mutation('duplicate'),
                     list: {
                         pathFilter: () => ({ queryKey: ['letters'] }),
                         queryOptions: () => ({
@@ -40,7 +47,7 @@ vi.mock('~/trpc/react', () => {
                             queryKey: ['letters'],
                         }),
                     },
-                    update: idle,
+                    update: mutation('update'),
                 },
             },
         }),

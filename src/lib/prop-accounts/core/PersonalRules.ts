@@ -3,11 +3,8 @@ import { z } from 'zod';
 import type { Dollars } from '~/lib/prop-calculator';
 import { formBoundedNumberSchema } from '~/lib/schemas/formNumber';
 
-import {
-    positiveUsdCentsSchema,
-    type UsdCents,
-    usdCentsToDollars,
-} from './UsdCents';
+import { type UsdCents, usdCentsToDollars } from './UsdCents';
+import { positiveUsdCentsSchema } from './UsdCentsSchemas';
 
 export const MAX_PERSONAL_TRADES_PER_DAY = 20;
 

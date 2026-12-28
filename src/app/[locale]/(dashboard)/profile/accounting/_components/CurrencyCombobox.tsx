@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 
-import { CURRENCY_CODES } from '~/lib/accounting/core/currency';
+import { CURRENCY_CODES } from '~/lib/accounting/core/CurrencyCode';
 
 import { SearchCombobox, type SearchComboboxField } from './SearchCombobox';
 

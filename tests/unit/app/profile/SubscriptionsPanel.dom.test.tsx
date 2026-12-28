@@ -1,6 +1,8 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { addPendingMutation } from '~tests/stubs/pendingMutation';
 import { withPageMessages } from '~tests/stubs/withMessages';
 
 import { Locale } from '~/lib/i18n/Locale';
@@ -81,6 +83,28 @@ describe('SubscriptionsPanel', () => {
         expect(switchOf('New device').getAttribute('aria-checked')).toBe(
             'false',
         );
+    });
+
+    it('shows a switched event at once and locks only that switch', () => {
+        const client = new QueryClient();
+        addPendingMutation(client, ['user', 'notification', 'setPref'], {
+            enabled: true,
+            eventType: 'device_created',
+        });
+        act(() => root.unmount());
+        root = createRoot(container);
+        act(() => {
+            root.render(
+                <QueryClientProvider client={client}>
+                    <SubscriptionsPanel />
+                </QueryClientProvider>,
+            );
+        });
+        expect(switchOf('New device').getAttribute('aria-checked')).toBe(
+            'true',
+        );
+        expect(switchOf('New device').disabled).toBe(true);
+        expect(switchOf(LOUDNESS_ALERT).disabled).toBe(false);
     });
 
     it('reads in Dutch on the Dutch site', () => {

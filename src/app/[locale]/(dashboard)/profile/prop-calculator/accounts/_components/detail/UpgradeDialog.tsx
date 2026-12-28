@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';
 import { toast } from 'sonner';
 
@@ -10,6 +10,10 @@ import {
     completePlanSelection,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountPlanOptions';
 import { AccountPlanPicker } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountPlanPicker';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import {
     EditDialogCancel,
     EditDialogContent,
@@ -50,7 +54,7 @@ export function UpgradeDialog({
     const { t } = useText('propAccountDetail');
     const accountsText = useText('propAccounts');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const upgrade = useMutation(
         api.propAccounts.account.upgradeToModeled.mutationOptions(),
     );
@@ -78,7 +82,7 @@ export function UpgradeDialog({
             });
             toast.success(t('state.upgrade.done', { account: account.label }));
             onDone();
-            await queryClient.invalidateQueries(api.propAccounts.pathFilter());
+            void refreshAfter(PropChange.Anything);
         } catch (error) {
             setFailure(errorMessage(error));
         }

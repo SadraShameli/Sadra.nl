@@ -30,12 +30,14 @@ vi.mock('~/trpc/react', () => ({
                     }),
                 },
                 revoke: {
+                    mutationKey: () => ['revoke'],
                     mutationOptions: (options: object) => ({
                         ...options,
                         mutationFn: async (input: unknown) => {
                             if (harness.isFailing) throw new Error('offline');
                             harness.revoked.push(input);
                         },
+                        mutationKey: ['revoke'],
                     }),
                 },
             },

@@ -15,6 +15,7 @@ import {
     FeeKind,
     FirmEngagementReason,
     FirmEngagementStatus,
+    ledgerEventDetailSchema,
     nonNegativeUsdCentsSchema,
     PayoutStatus,
     personalRulesSchema,
@@ -62,6 +63,8 @@ function storedFirmIdOf(column: z.ZodString) {
     return column.min(1).pipe(z.custom<StoredFirmId>());
 }
 
+const UNREAD_TIMES = { createdAt: true, updatedAt: true } as const;
+
 const nullableCents = usdCentsSchema.nullable();
 const nullableNonNegativeCents = nonNegativeUsdCentsSchema.nullable();
 
@@ -97,12 +100,14 @@ const propAccountStoredSchema = createSelectSchema(propAccount, {
     status: z.enum(AccountStatus),
     tags: z.array(z.string()),
     tracking: z.enum(AccountTracking),
-}).extend({
-    currentPlanRulesFingerprint: z.string().nullable().default(null),
-    hasCorruptTags: z.boolean().optional(),
-    planRulesChanged: z.boolean().nullable().default(null),
-    readIssues: z.array(accountReadIssueSchema).readonly(),
-});
+})
+    .omit(UNREAD_TIMES)
+    .extend({
+        currentPlanRulesFingerprint: z.string().nullable().default(null),
+        hasCorruptTags: z.boolean().optional(),
+        planRulesChanged: z.boolean().nullable().default(null),
+        readIssues: z.array(accountReadIssueSchema).readonly(),
+    });
 
 export const propAccountOutputSchema =
     propAccountStoredSchema.superRefine(refineTrackedShape);
@@ -130,18 +135,18 @@ export const propAccountSnapshotOutputSchema = createSelectSchema(
         highestIntradayBalanceCents: nullableCents,
         source: z.enum(SnapshotSource),
     },
-);
+).omit({ updatedAt: true });
 
 export const propPayoutOutputSchema = createSelectSchema(propPayout, {
     grossCents: positiveUsdCentsSchema,
     netCents: nullableNonNegativeCents,
     status: z.enum(PayoutStatus),
-});
+}).omit(UNREAD_TIMES);
 
 export const propFeeOutputSchema = createSelectSchema(propFee, {
     amountCents: nonNegativeUsdCentsSchema,
     kind: z.enum(FeeKind),
-});
+}).omit(UNREAD_TIMES);
 
 export const propAccountEventOutputSchema = createSelectSchema(
     propAccountEvent,
@@ -149,9 +154,14 @@ export const propAccountEventOutputSchema = createSelectSchema(
         detail: accountEventDetailSchema,
         kind: z.enum(AccountEventKind),
     },
-);
+).omit({ updatedAt: true });
 
-export const propCopyGroupOutputSchema = createSelectSchema(propCopyGroup);
+export const propLedgerEventOutputSchema = propAccountEventOutputSchema.extend({
+    detail: ledgerEventDetailSchema,
+});
+
+export const propCopyGroupOutputSchema =
+    createSelectSchema(propCopyGroup).omit(UNREAD_TIMES);
 
 export const propSizingDecisionOutputSchema = createSelectSchema(
     propSizingDecision,
@@ -163,7 +173,7 @@ export const propSizingDecisionOutputSchema = createSelectSchema(
         source: z.enum(AdviceSource),
         stage: z.enum(AccountStage),
     },
-);
+).omit({ updatedAt: true });
 
 export const propDpAdviceOutputSchema = createSelectSchema(propDpAdvice, {
     assumedInstrument: z.enum(InstrumentSymbol).nullable(),
@@ -175,8 +185,9 @@ export const propDpAdviceOutputSchema = createSelectSchema(propDpAdvice, {
     valueSamples: dpValueSamplesSchema,
 }).extend({ staleness: z.array(z.enum(DpAdviceStalenessReason)) });
 
-export const propSavedScenarioOutputSchema =
-    createSelectSchema(propSavedScenario);
+export const propSavedScenarioOutputSchema = createSelectSchema(
+    propSavedScenario,
+).omit({ createdAt: true });
 
 export const propBankrollTransferOutputSchema = createSelectSchema(
     propBankrollTransfer,
@@ -184,16 +195,16 @@ export const propBankrollTransferOutputSchema = createSelectSchema(
         amountCents: positiveUsdCentsSchema,
         kind: z.enum(BankrollTransferKind),
     },
-);
+).omit(UNREAD_TIMES);
 
 export const propExternalFirmOutputSchema =
-    createSelectSchema(propExternalFirm);
+    createSelectSchema(propExternalFirm).omit(UNREAD_TIMES);
 
 export const propRoundOutputSchema = createSelectSchema(propRound, {
     budgetCents: positiveUsdCentsSchema.nullable(),
     firmId: storedFirmIdOf,
     status: z.enum(RoundStatus),
-});
+}).omit(UNREAD_TIMES);
 
 export const propFirmEngagementOutputSchema = createSelectSchema(
     propFirmEngagement,
@@ -202,7 +213,7 @@ export const propFirmEngagementOutputSchema = createSelectSchema(
         reason: z.enum(FirmEngagementReason).nullable(),
         status: z.enum(FirmEngagementStatus),
     },
-);
+).omit(UNREAD_TIMES);
 
 export const propFirmStatementOutputSchema = createSelectSchema(
     propFirmStatement,
@@ -211,7 +222,7 @@ export const propFirmStatementOutputSchema = createSelectSchema(
         firmId: storedFirmIdOf,
         reportedPayoutCents: nonNegativeUsdCentsSchema,
     },
-);
+).omit(UNREAD_TIMES);
 
 export const propRuleViolationOutputSchema = createSelectSchema(
     propRuleViolation,
@@ -220,4 +231,4 @@ export const propRuleViolationOutputSchema = createSelectSchema(
         kind: z.enum(RuleViolationKind),
         source: z.enum(ViolationSource),
     },
-);
+).omit(UNREAD_TIMES);

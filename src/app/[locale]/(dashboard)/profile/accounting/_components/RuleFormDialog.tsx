@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { parseISO, subDays } from 'date-fns';
 import { ChevronDown } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -62,6 +62,7 @@ import { dialogModeOf, useDialogSubmitLabels } from './dialogSubmitLabels';
 import { useDirectionOptions } from './DirectionBadge';
 import { LedgerCombobox } from './LedgerCombobox';
 import { toastError } from './toastError';
+import { useRefreshRules } from './useRefreshRules';
 import { useSettledValue } from './useSettledValue';
 import { useTaxCodes } from './useTaxCodes';
 
@@ -173,11 +174,9 @@ export function RuleFormDialog({
     const patternProblemId = useId();
     const isPrefill = mode !== 'new' && !('id' in mode);
     const { options: taxCodeOptions } = useTaxCodes(credentialId);
-    const queryClient = useQueryClient();
+    const refreshRules = useRefreshRules(credentialId);
     const settled = () => {
-        void queryClient.invalidateQueries(
-            api.accounting.rules.list.queryFilter({ credentialId }),
-        );
+        void refreshRules();
         onClose();
     };
     const create = useMutation(

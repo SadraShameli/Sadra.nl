@@ -115,7 +115,7 @@ vi.mock('~/trpc/react', async () => {
         procedures: {
             propAccounts: {
                 decision: {
-                    listForAccount: harness.query('decision.listForAccount'),
+                    list: harness.query('decision.list'),
                 },
                 violation: {
                     create: harness.mutation('violation.create'),
@@ -191,14 +191,12 @@ function violation(): ViolationRow {
     return {
         accountId: ACCOUNT_ID,
         costCents: usdCents(5000),
-        createdAt: new Date('2026-09-12T12:00:00Z'),
         decisionId: null,
         id: VIOLATION_ID,
         kind: RuleViolationKind.Oversize,
         note: 'sized up after a loss',
         occurredOn: '2026-09-12',
         source: ViolationSource.Manual,
-        updatedAt: new Date('2026-09-12T12:00:00Z'),
         userId: 'user-a',
     };
 }
@@ -210,7 +208,7 @@ describe('ViolationsSection', () => {
     beforeEach(() => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         harness.reset();
-        harness.queries.set('decision.listForAccount', answer([decision()]));
+        harness.queries.set('decision.list', answer([decision()]));
         container = document.createElement('div');
         document.body.append(container);
         root = createRoot(container);

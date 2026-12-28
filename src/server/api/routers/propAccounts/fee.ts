@@ -2,6 +2,7 @@ import { and, eq } from 'drizzle-orm';
 import 'server-only';
 import { z } from 'zod';
 
+import { allInOrder } from '~/lib/allInOrder';
 import { PropAccountRepo, PropQuotaGuard } from '~/lib/prop-accounts/server';
 import {
     okOutputSchema,
@@ -35,8 +36,10 @@ export const propFeeRouter = createTRPCRouter({
             ctx.db.transaction(async (tx) => {
                 const quotas = await PropQuotaGuard.acquire(tx, ctx.userId);
                 const repo = new PropAccountRepo(tx, ctx.userId);
-                await repo.loadOwnedAccountOrThrow(input.accountId);
-                await quotas.assertWithin(PropQuota.Fees, 1);
+                await allInOrder([
+                    repo.loadOwnedAccountOrThrow(input.accountId),
+                    quotas.assertWithin(PropQuota.Fees, 1),
+                ]);
                 const [row] = await tx
                     .insert(propFee)
                     .values({ ...input, userId: ctx.userId })

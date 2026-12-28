@@ -23,6 +23,7 @@ import {
     findUserByEmail,
     readUserEmail,
 } from '~/cli/commands/prop/userByEmail';
+import { allInOrder } from '~/lib/allInOrder';
 import { localIsoDate } from '~/lib/localDate';
 import {
     AccountStateKind,
@@ -738,105 +739,97 @@ async function loadDpDatabaseTargets(input: {
             ? account.archivedAt === null
             : account.id === accountId,
     );
-    const loads: DpTargetLoad[] = [];
-    for (const account of selected) {
-        const label = account.label;
-        if (
-            account.status !== AccountStatus.Active &&
-            account.status !== AccountStatus.Suspended
-        ) {
-            loads.push(skippedLoad(label, DpSkipReason.NotActive));
-            continue;
-        }
-        if (hasUnreadablePersonalRules(account)) {
-            loads.push(
-                skippedLoad(label, DpSkipReason.PersonalRulesUnreadable),
+    return allInOrder(
+        selected.map(async (account): Promise<DpTargetLoad> => {
+            const label = account.label;
+            if (
+                account.status !== AccountStatus.Active &&
+                account.status !== AccountStatus.Suspended
+            ) {
+                return skippedLoad(label, DpSkipReason.NotActive);
+            }
+            if (hasUnreadablePersonalRules(account)) {
+                return skippedLoad(label, DpSkipReason.PersonalRulesUnreadable);
+            }
+            const entry = states.find(
+                (state) => state.accountId === account.id,
             );
-            continue;
-        }
-        const entry = states.find((state) => state.accountId === account.id);
-        if (entry === undefined) {
-            loads.push(
-                skippedLoad(label, DpSkipReason.StateUnavailable, 'archived'),
-            );
-            continue;
-        }
-        if (entry.state.kind === AccountStateKind.Unavailable) {
-            loads.push(
-                skippedLoad(
+            if (entry === undefined) {
+                return skippedLoad(
+                    label,
+                    DpSkipReason.StateUnavailable,
+                    'archived',
+                );
+            }
+            if (entry.state.kind === AccountStateKind.Unavailable) {
+                return skippedLoad(
                     label,
                     DpSkipReason.StateUnavailable,
                     entry.state.reason.kind,
+                );
+            }
+            const { latest } = entry.state;
+            const { reconstructed } = latest;
+            const labelled = `${label} (${entry.state.plan.label})`;
+            if (reconstructed.kind === ReconstructedLiveKind.Live) {
+                return skippedLoad(labelled, DpSkipReason.LiveNotModeled);
+            }
+            const newest = latestTwoSnapshots(
+                snapshots.filter(
+                    (snapshot) =>
+                        snapshot.accountId === account.id &&
+                        snapshot.userId === userId,
                 ),
-            );
-            continue;
-        }
-        const { latest } = entry.state;
-        const { reconstructed } = latest;
-        const labelled = `${label} (${entry.state.plan.label})`;
-        if (reconstructed.kind === ReconstructedLiveKind.Live) {
-            loads.push(skippedLoad(labelled, DpSkipReason.LiveNotModeled));
-            continue;
-        }
-        const newest = latestTwoSnapshots(
-            snapshots.filter(
-                (snapshot) =>
-                    snapshot.accountId === account.id &&
-                    snapshot.userId === userId,
-            ),
-        ).latest;
-        if (newest === null) {
-            loads.push(
-                skippedLoad(
+            ).latest;
+            if (newest === null) {
+                return skippedLoad(
                     labelled,
                     DpSkipReason.StateUnavailable,
                     'no-snapshot',
-                ),
+                );
+            }
+            const owned = await repo.loadOwnedSnapshotOrThrow(
+                newest.id,
+                account.id,
             );
-            continue;
-        }
-        const owned = await repo.loadOwnedSnapshotOrThrow(
-            newest.id,
-            account.id,
-        );
-        const personalRules: null | PersonalRules = account.personalRules;
-        const options = databaseAdvisorOptions({
-            accountStatus: account.status,
-            asOf: latest.asOf,
-            personalRules,
-            plan: reconstructed.plan,
-            rulebook,
-            settings,
-            today,
-        });
-        loads.push({
-            label: labelled,
-            skip: null,
-            target: {
-                account: reconstructed,
-                accountPolicy: options.accountPolicy,
-                documented: documentedSizingOf(reconstructed, options),
-                label: labelled,
-                optIns: account.optIns,
-                personalPayoutRequest:
-                    optionalDollars(
-                        personalRules?.payoutRequestOverrideCents,
-                    ) ?? null,
-                personalRetainedCushion:
-                    optionalDollars(personalRules?.retainedCushionCents) ??
-                    null,
+            const personalRules: null | PersonalRules = account.personalRules;
+            const options = databaseAdvisorOptions({
+                accountStatus: account.status,
+                asOf: latest.asOf,
+                personalRules,
+                plan: reconstructed.plan,
                 rulebook,
-                store: store
-                    ? {
-                          accountId: account.id,
-                          snapshotId: owned.id,
-                          snapshotUpdatedAt: newest.updatedAt,
-                      }
-                    : null,
-            },
-        });
-    }
-    return loads;
+                settings,
+                today,
+            });
+            return {
+                label: labelled,
+                skip: null,
+                target: {
+                    account: reconstructed,
+                    accountPolicy: options.accountPolicy,
+                    documented: documentedSizingOf(reconstructed, options),
+                    label: labelled,
+                    optIns: account.optIns,
+                    personalPayoutRequest:
+                        optionalDollars(
+                            personalRules?.payoutRequestOverrideCents,
+                        ) ?? null,
+                    personalRetainedCushion:
+                        optionalDollars(personalRules?.retainedCushionCents) ??
+                        null,
+                    rulebook,
+                    store: store
+                        ? {
+                              accountId: account.id,
+                              snapshotId: owned.id,
+                              snapshotUpdatedAt: newest.updatedAt,
+                          }
+                        : null,
+                },
+            };
+        }),
+    );
 }
 
 function readDpSettings(arguments_: DpSettingsArguments): DpSettings {
@@ -1240,19 +1233,18 @@ async function notYetStored(
     sink: DpStoreSink | null,
 ): Promise<DpPlanned[]> {
     if (sink === null) return [...group.members];
-    const pending: DpPlanned[] = [];
-    for (const member of group.members) {
-        const { store } = member.target;
-        const isStored =
-            store !== null &&
-            (await sink.isStored(
-                store,
-                dpConfigKey(member.config),
-                DP_ADVICE_SOLVER_VERSION,
-            ));
-        if (!isStored) pending.push(member);
-    }
-    return pending;
+    const stored = await allInOrder(
+        group.members.map(async ({ config, target: { store } }) =>
+            store === null
+                ? false
+                : sink.isStored(
+                      store,
+                      dpConfigKey(config),
+                      DP_ADVICE_SOLVER_VERSION,
+                  ),
+        ),
+    );
+    return group.members.filter((_, index) => stored[index] !== true);
 }
 
 function offsetLine(offset: number, samples: readonly DpRiskSample[]): string {

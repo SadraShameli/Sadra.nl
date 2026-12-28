@@ -3,6 +3,7 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { DataTableAlign } from '~/components/ui/data-table-align';
 import {
     cardPartsOf,
     cellTextClassOf,
@@ -10,7 +11,6 @@ import {
     isNumberColumn,
 } from '~/components/ui/data-table-layout';
 import {
-    DataTableAlign,
     DataTableCardPriority,
     type DataTableColumn,
     DataTableColumnKind,

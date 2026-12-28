@@ -1,10 +1,14 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
 
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { FormDialog } from '~/components/FormDialog';
 import { FormControlField } from '~/components/FormFields';
 import { IsoDatePicker } from '~/components/ui/iso-date-picker';
@@ -27,7 +31,7 @@ export function CloseRoundDialog({
 }) {
     const { format, t } = useText('propAccountPages.rounds');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const close = useMutation(api.propAccounts.round.close.mutationOptions());
     const name = round.label;
     const earliest = format.date(round.openedOn);
@@ -49,16 +53,14 @@ export function CloseRoundDialog({
                     await close.mutateAsync({ closedOn, id: round.id });
                     toast.success(t('close.closed', { name }));
                     onDone();
+                    void refreshAfter(PropChange.RoundClosed);
                 } catch (error) {
                     toast.error(
                         error instanceof Error
                             ? error.message
                             : t('form.couldNotSave'),
                     );
-                } finally {
-                    await queryClient.invalidateQueries(
-                        api.propAccounts.pathFilter(),
-                    );
+                    void refreshAfter(PropChange.Anything);
                 }
             }}
             pending={form.formState.isSubmitting}

@@ -17,11 +17,11 @@ export const liftingErrorMessages = {
     measurementNotSaved: 'The measurement could not be saved. Try again.',
     percentBetween: 'Enter a percentage from 1 to {max, number}',
     programDaysIncomplete: 'Give every day at least one exercise',
+    programMoved:
+        'The program was changed somewhere else. The page shows how it stands now.',
     programNotCloned: 'The program could not be duplicated. Try again.',
     programNotCreated: 'The program could not be added. Try again.',
     programNotFound: 'This program was not found. Reload the page.',
-    programWeekInvalid:
-        'The program does not have this week. Choose another week.',
     repsFormat: 'Enter a number, or a range like 8-12',
     rirRange: 'Enter a number from 0 to 10',
     routineNotCreated: 'The routine could not be added. Try again.',

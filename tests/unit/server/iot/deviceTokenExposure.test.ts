@@ -29,6 +29,7 @@ const DEVICE_ROW: FakeRow = {
     loudness_threshold: 80,
     name: 'Kitchen',
     register_interval: 60,
+    sensorsToDevices: [[1]],
     token_created_at: new Date('2026-02-01T00:00:00Z'),
     token_hash: TOKEN_HASH,
     token_revoked_at: null,
@@ -65,9 +66,6 @@ function deviceQueries(queries: IssuedQuery[]): IssuedQuery[] {
 }
 
 function respond(query: IssuedQuery): FakeRow[] {
-    if (query.text.includes('"sadranl_sensors_to_devices"')) {
-        return [{ device_id: 7, sensor_id: 1 }];
-    }
     if (query.text.includes('from "sadranl_location"')) return [LOCATION_ROW];
     return query.text.includes('from "sadranl_device"') ? [DEVICE_ROW] : [];
 }

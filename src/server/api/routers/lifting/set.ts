@@ -4,7 +4,6 @@ import { eq, max } from 'drizzle-orm';
 
 import { errorText } from '~/lib/i18n/ErrorText';
 import {
-    completeSetInputSchema,
     idActionSchema,
     updateSetInputSchema,
     workoutSetInputSchema,
@@ -16,37 +15,6 @@ import { retryOnUniqueViolation } from '~/server/helpers/pg-errors';
 import { PrSyncService } from './pr-sync';
 
 export const liftingSetRouter = createTRPCRouter({
-    complete: protectedProcedure
-        .input(completeSetInputSchema)
-        .mutation(async ({ ctx, input }) => {
-            const sync = new PrSyncService(ctx.db);
-            const set = await ctx.db.query.liftingSet.findFirst({
-                where: (s, { eq: equals }) => equals(s.id, input.id),
-            });
-            if (!set) {
-                throw new TRPCError({
-                    code: 'NOT_FOUND',
-                    message: errorText('lifting.setNotFound'),
-                });
-            }
-            const exerciseId = await sync.resolveExerciseId(
-                ctx.userId,
-                set.workoutExerciseId,
-            );
-            if (!exerciseId) {
-                throw new TRPCError({
-                    code: 'FORBIDDEN',
-                    message: errorText('lifting.setNotYours'),
-                });
-            }
-            await ctx.db
-                .update(liftingSet)
-                .set({ completedAt: input.completedAt ?? new Date() })
-                .where(eq(liftingSet.id, input.id));
-            await sync.syncExercise(ctx.userId, exerciseId);
-            return { ok: true };
-        }),
-
     create: protectedProcedure
         .input(workoutSetInputSchema)
         .mutation(async ({ ctx, input }) => {
@@ -77,6 +45,7 @@ export const liftingSetRouter = createTRPCRouter({
                     .values({
                         distanceM: input.distanceM ?? null,
                         durationS: input.durationS ?? null,
+                        id: input.id,
                         notes: input.notes ?? null,
                         order: next + 1,
                         reps: input.reps ?? null,
@@ -105,9 +74,13 @@ export const liftingSetRouter = createTRPCRouter({
         .mutation(async ({ ctx, input }) => {
             const sync = new PrSyncService(ctx.db);
             const set = await ctx.db.query.liftingSet.findFirst({
+                columns: { id: true },
                 where: (s, { eq: equals }) => equals(s.id, input.id),
                 with: {
-                    workoutExercise: { with: { workout: true } },
+                    workoutExercise: {
+                        columns: { exerciseId: true },
+                        with: { workout: { columns: { userId: true } } },
+                    },
                 },
             });
             if (!set) return { ok: true };
@@ -148,9 +121,13 @@ export const liftingSetRouter = createTRPCRouter({
         .mutation(async ({ ctx, input }) => {
             const sync = new PrSyncService(ctx.db);
             const set = await ctx.db.query.liftingSet.findFirst({
+                columns: { id: true },
                 where: (s, { eq: equals }) => equals(s.id, input.id),
                 with: {
-                    workoutExercise: { with: { workout: true } },
+                    workoutExercise: {
+                        columns: { exerciseId: true },
+                        with: { workout: { columns: { userId: true } } },
+                    },
                 },
             });
             if (!set) {
@@ -165,10 +142,11 @@ export const liftingSetRouter = createTRPCRouter({
                     message: errorText('lifting.setNotYours'),
                 });
             }
-            const { id, ...rest } = input;
+            const { id, isCompleted, ...rest } = input;
             await ctx.db
                 .update(liftingSet)
                 .set({
+                    ...(isCompleted && { completedAt: new Date() }),
                     distanceM: rest.distanceM ?? null,
                     durationS: rest.durationS ?? null,
                     notes: rest.notes ?? null,

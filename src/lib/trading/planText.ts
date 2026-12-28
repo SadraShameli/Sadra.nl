@@ -3,7 +3,7 @@ import type { TextContext } from '~/lib/i18n/Translator';
 import { DEFAULT_PLAN_NAME, DEFAULT_WINDOWS } from './defaults';
 import type { TimeWindow, TradingPlanConfig, TradingPlanRow } from './types';
 
-type PlanText = Pick<TextContext<'tradeChecklist'>, 't'>;
+export type PlanText = Pick<TextContext<'tradeChecklist'>, 't'>;
 
 type PlanWindows = Readonly<Pick<TradingPlanConfig, 'windows'>>;
 

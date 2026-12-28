@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { expect, it, vi } from 'vitest';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import {
     AccountingChart,
@@ -63,7 +64,7 @@ const RETURN = {
     value: (point: ReturnPoint) => point.rate,
 };
 
-it('keeps the data and the chosen series when bars become lines', () => {
+it('keeps the data and the chosen series when bars become lines', async () => {
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
     const container = document.createElement('div');
     document.body.append(container);
@@ -94,6 +95,7 @@ it('keeps the data and the chosen series when bars become lines', () => {
                 />,
             );
         });
+        await lateWindows();
         expect(chartType()).toBe('bar');
         const toggle = click('View data');
         expect(toggle.textContent).toBe('Hide data');

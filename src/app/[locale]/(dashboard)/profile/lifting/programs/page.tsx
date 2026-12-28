@@ -7,6 +7,7 @@ import {
     readPageName,
 } from '~/app/[locale]/(dashboard)/_components/readPageName';
 import { PROGRAM_LIST_CLASS } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/ProgramRow';
+import type { ListedProgram } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/useEnrollment';
 import { ProgramsLibrary } from '~/app/[locale]/(dashboard)/profile/lifting/_components/ProgramsLibrary';
 import { DashboardPage } from '~/components/dashboard';
 import { PageTransition } from '~/components/PageTransition';
@@ -21,10 +22,7 @@ import {
     loadExerciseNames,
     loadOfficialExerciseNames,
 } from '~/lib/lifting/loadExerciseNames';
-import {
-    loadOfficialPrograms,
-    type ProgramRow,
-} from '~/lib/lifting/OfficialCatalog';
+import { loadOfficialPrograms } from '~/lib/lifting/OfficialCatalog';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { HydrateClient, prefetch, trpc } from '~/trpc/server';
@@ -66,10 +64,31 @@ export default async function LiftingProgramsPage() {
 }
 
 async function LiftingPrograms() {
-    const [officialPrograms, exerciseNames] = await Promise.all([
+    const [programs, exerciseNames] = await Promise.all([
         loadOfficialPrograms(),
         loadOfficialExerciseNames(),
     ]);
+    const officialPrograms = programs.map(
+        ({
+            category,
+            daysPerWeek,
+            description,
+            id,
+            isOfficial,
+            lengthWeeks,
+            name,
+            slug,
+        }) => ({
+            category,
+            daysPerWeek,
+            description,
+            id,
+            isOfficial,
+            lengthWeeks,
+            name,
+            slug,
+        }),
+    );
     return (
         <Suspense
             fallback={
@@ -77,6 +96,7 @@ async function LiftingPrograms() {
                     <ProgramsLibrary
                         exerciseNames={exerciseNames}
                         officialPrograms={officialPrograms}
+                        pendingSchedule={programs[0]?.schedule}
                     />
                 </PendingPage>
             }
@@ -89,12 +109,13 @@ async function LiftingPrograms() {
 async function LiftingProgramsContent({
     officialPrograms,
 }: {
-    readonly officialPrograms: ProgramRow[];
+    readonly officialPrograms: readonly ListedProgram[];
 }) {
     await requireSessionUser(loginRedirectFor(routes.lifting.programs));
     const [exerciseNames] = await Promise.all([
         loadExerciseNames(),
         prefetch(trpc.lifting.program.listMine.queryOptions()),
+        prefetch(trpc.lifting.program.schedules.queryOptions()),
         prefetch(trpc.lifting.settings.get.queryOptions()),
     ]);
     return (

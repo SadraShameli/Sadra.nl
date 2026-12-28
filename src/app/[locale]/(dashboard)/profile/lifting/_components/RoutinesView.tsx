@@ -18,6 +18,7 @@ import { Button } from '~/components/ui/button';
 import { Card, CardContent } from '~/components/ui/card';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
+import { useLateWindow } from '~/components/useLateWindow';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useText } from '~/lib/i18n/useText';
 import {
@@ -25,9 +26,11 @@ import {
     type ExerciseNames,
 } from '~/lib/lifting/exerciseNames';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
+import { loadRoutineDialog } from './loadRoutineDialog';
 import { PENDING_ROUTINES } from './pendingRecords';
-import { type EditedRoutine, RoutineDialog } from './RoutineDialog';
+import type { EditedRoutine } from './RoutineDialog';
 import { StartWorkoutButton } from './StartWorkoutButton';
 
 type Routine = RouterOutputs['lifting']['routine']['list'][number];
@@ -43,11 +46,20 @@ export function RoutinesView({
     const api = useTRPC();
     const [editing, setEditing] = useState<EditedRoutine | null>(null);
     useOnLeave(() => setEditing(null));
+    const { Part: RoutineDialog } = useLateWindow(
+        loadRoutineDialog,
+        editing,
+        setEditing,
+        null,
+    );
     const routines = useQuery(api.lifting.routine.list.queryOptions());
+    const removed = usePendingInputs(api.lifting.routine.delete);
     if (routines.isError && routines.data === undefined) {
         return <LoadNotice noun={t('nouns.routines')} query={routines} />;
     }
-    const rows = routines.data ?? PENDING_ROUTINES;
+    const rows = (routines.data ?? PENDING_ROUTINES).filter(
+        (routine) => !removed.some(({ id }) => id === routine.id),
+    );
     return (
         <div className="flex flex-col gap-6">
             <LoadNotice noun={t('nouns.routines')} query={routines} />
@@ -74,7 +86,7 @@ export function RoutinesView({
                     </CardContent>
                 </Card>
             )}
-            {editing !== null && (
+            {editing !== null && RoutineDialog !== null && (
                 <RoutineDialog
                     names={exerciseNames}
                     onClose={() => setEditing(null)}
@@ -102,9 +114,9 @@ function RoutineRow({
     const remove = useMutation(
         api.lifting.routine.delete.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('routines.deleted'));
-                await queryClient.invalidateQueries(
+                return queryClient.invalidateQueries(
                     api.lifting.routine.list.pathFilter(),
                 );
             },
@@ -176,7 +188,6 @@ function RoutineRow({
                             title: t('routines.deleteTitle', { name }),
                         }),
                     ]}
-                    isPending={remove.isPending}
                     label={name}
                 />
             </div>

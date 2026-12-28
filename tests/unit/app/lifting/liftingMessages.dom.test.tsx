@@ -7,7 +7,7 @@ import { useProgramActions } from '~/app/[locale]/(dashboard)/profile/lifting/_c
 import { useStartWorkout } from '~/app/[locale]/(dashboard)/profile/lifting/_components/useStartWorkout';
 import type { UserProgramStatus } from '~/lib/lifting/types';
 
-const harness = vi.hoisted(() => ({ resumed: false, status: 'active' }));
+const harness = vi.hoisted(() => ({ resumed: false }));
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('sonner', () => ({
@@ -28,7 +28,7 @@ vi.mock('~/trpc/react', async () => {
         procedures: {
             lifting: {
                 program: {
-                    advance: answering(() => ({ status: harness.status })),
+                    updateEnrollment: answering(() => ({ ok: true })),
                 },
                 workout: {
                     start: answering(() => ({ resumed: harness.resumed })),
@@ -62,10 +62,9 @@ it.each<[UserProgramStatus, string]>([
     ['active', 'On to the next day.'],
     ['completed', 'Program completed.'],
 ])('says what happened to a program that is %s now', (status, message) => {
-    harness.status = status;
     press(() => {
         const { advance } = useProgramActions();
-        return () => advance.mutate({ id: 'enrollment' });
+        return () => advance.mutate({ id: 'enrollment', status });
     });
     expect(toast.success).toHaveBeenCalledWith(message);
 });
@@ -79,7 +78,7 @@ it.each([
     (isResumed, routineId, times) => {
         harness.resumed = isResumed;
         press(() => {
-            const start = useStartWorkout();
+            const start = useStartWorkout(false);
             return () => start.mutate({ routineId });
         });
         expect(toast.info).toHaveBeenCalledTimes(times);

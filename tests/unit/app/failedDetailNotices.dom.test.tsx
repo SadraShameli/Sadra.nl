@@ -6,8 +6,30 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { RunDetail } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RunDetail';
 import { WorkoutDetailView } from '~/app/[locale]/(dashboard)/profile/lifting/_components/WorkoutDetail';
 import { ViolationsSection } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/ViolationsSection';
+import { RunId } from '~/lib/accounting/core/ids';
 
-const AT = new Date('2026-10-01T09:00:00Z');
+const { AT, RUN } = vi.hoisted(() => {
+    const at = new Date('2026-10-01T09:00:00Z');
+    return {
+        AT: at,
+        RUN: {
+            accountingCredentialId: null,
+            apiCredentialIds: [],
+            bookingLocks: {},
+            bookings: [],
+            createdAt: at,
+            errorMessage: null,
+            id: 'run-1',
+            isInterrupted: false,
+            outcomes: {},
+            startDate: '2026-09-01',
+            status: 'planned',
+            summary: null,
+            updatedAt: at,
+            userId: 'owner',
+        },
+    };
+});
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('~/trpc/react', async () => {
@@ -29,39 +51,30 @@ vi.mock('~/trpc/react', async () => {
                 ledgers: { list: failed },
                 mutations: { latestDate: failed },
                 rules: { list: failed },
-                runs: { get: failed, updateBooking: idle },
+                runs: {
+                    get: { query: () => ({ ...failed.query({}), data: RUN }) },
+                    updateBooking: idle,
+                },
                 taxCodes: { list: failed },
             },
             lifting: {
                 routine: { create: idle },
                 settings: { get: failed },
-                workout: { delete: idle, get: failed },
+                workout: {
+                    delete: idle,
+                    get: {
+                        query: () => ({ ...failed.query({}), data: WORKOUT }),
+                    },
+                },
             },
             propAccounts: {
-                decision: { listForAccount: failed },
+                decision: { list: failed },
                 violation: { create: idle, remove: idle, update: idle },
             },
             queryClient: () => ({}),
         },
     });
 });
-
-const RUN = {
-    accountingCredentialId: null,
-    apiCredentialIds: [],
-    bookingLocks: {},
-    bookings: [],
-    createdAt: AT,
-    errorMessage: null,
-    id: 'run-1',
-    isInterrupted: false,
-    outcomes: {},
-    startDate: '2026-09-01',
-    status: 'planned',
-    summary: null,
-    updatedAt: AT,
-    userId: 'owner',
-} as unknown as Parameters<typeof RunDetail>[0]['initial'];
 
 const WORKOUT = {
     bodyweightKg: null,
@@ -71,13 +84,13 @@ const WORKOUT = {
     name: 'Leg day',
     notes: null,
     startedAt: AT,
-} as unknown as Parameters<typeof WorkoutDetailView>[0]['initial'];
+};
 
 const CASES: readonly [string, ReactNode, readonly string[]][] = [
     [
         'run without readable totals',
         <QueryClientProvider client={new QueryClient()} key="run">
-            <RunDetail initial={RUN} />
+            <RunDetail id={RunId(RUN.id)} />
         </QueryClientProvider>,
         [
             'Could not refresh this import.',
@@ -87,7 +100,7 @@ const CASES: readonly [string, ReactNode, readonly string[]][] = [
     ],
     [
         'workout',
-        <WorkoutDetailView initial={WORKOUT} key="workout" />,
+        <WorkoutDetailView id={WORKOUT.id} key="workout" />,
         [
             'Leg day',
             'Could not refresh the workout.',

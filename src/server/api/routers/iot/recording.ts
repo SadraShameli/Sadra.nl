@@ -23,7 +23,7 @@ import {
     recordingsPageProperties,
     serialIdSchema,
 } from '~/server/api/types/zod';
-import { location, recording } from '~/server/db/schemas/iot';
+import { recording } from '~/server/db/schemas/iot';
 import { applyAudioFilters, WavFormatError } from '~/server/helpers/audio';
 
 const idInputSchema = z.object({ id: serialIdSchema });
@@ -154,12 +154,6 @@ export const recordingsRouter = createTRPCRouter({
             );
             const fileName = getRecordingFileName(new Date());
 
-            const [loc] = await ctx.db
-                .select({ name: location.name })
-                .from(location)
-                .where(eq(location.id, ctx.device.location_id))
-                .limit(1);
-
             await ctx.db.transaction(async (transaction) => {
                 await transaction.insert(recording).values({
                     device_id: ctx.device.id,
@@ -176,7 +170,7 @@ export const recordingsRouter = createTRPCRouter({
                             deviceName: ctx.device.name,
                             durationSeconds,
                             fileName,
-                            locationName: loc?.name ?? undefined,
+                            locationName: ctx.device.location_name,
                         }),
                     'recording.notify',
                 );

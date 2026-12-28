@@ -5,6 +5,7 @@ import {
     pageMetadata,
     readPageName,
 } from '~/app/[locale]/(dashboard)/_components/readPageName';
+import { SessionHydrator } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SessionHydrator';
 import { ACCOUNT_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import { AccountsPageHeader } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountsPageHeader';
 import { PageTransition } from '~/components/PageTransition';
@@ -47,7 +48,7 @@ export default async function PropAccountsLedgerPage() {
 }
 
 async function PropAccountsLedgerContent() {
-    await requireSessionUser(
+    const user = await requireSessionUser(
         loginRedirectFor(routes.propCalculator.accounts.ledger),
     );
     await Promise.all([
@@ -62,6 +63,7 @@ async function PropAccountsLedgerContent() {
     ]);
     return (
         <HydrateClient>
+            <SessionHydrator session={{ user: { id: user.id } }} />
             <LedgerView />
         </HydrateClient>
     );

@@ -31,6 +31,7 @@ import {
     ErrorNoticeTitle,
     QueryErrorNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
+import { useRowsOfAccount } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRowsOfAccount';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { Button } from '~/components/ui/button';
 import type { Messages } from '~/lib/i18n/messages';
@@ -306,8 +307,9 @@ function useAdviceModel(id: string, userId: string): AdviceModel {
         api.propAccounts.dpAdvice.listForAccount.queryOptions({ id }),
     );
     const decisionsQuery = useQuery(
-        api.propAccounts.decision.listForAccount.queryOptions({ id }),
+        api.propAccounts.decision.list.queryOptions(LEDGER_LIST_INPUT),
     );
+    const decisions = useRowsOfAccount(decisionsQuery.data, id);
 
     const account = useMemo(
         () =>
@@ -436,7 +438,6 @@ function useAdviceModel(id: string, userId: string): AdviceModel {
     const input = built.kind === AdviceInputKind.Ready ? built : null;
     const state = useAccountAdvice(input?.input ?? null);
     const views = useAdviceViews({ adviceState: state, input });
-    const decisions = decisionsQuery.data;
     const riskCheck = useRiskCheck({
         advisor: input?.input.advisor ?? null,
         decisions: decisions ?? EMPTY_DECISIONS,

@@ -6,6 +6,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 
 import { ProfileFormFooter } from '~/app/[locale]/(dashboard)/profile/_components/ProfileFormFooter';
+import { USERS_QUERY_KEY } from '~/app/[locale]/(dashboard)/profile/_components/userList';
 import { FormPasswordField } from '~/components/FormFields';
 import { useBlockNavigationWhile } from '~/components/NavigationBlocker';
 import { PanelSubheading } from '~/components/PanelSubheading';
@@ -94,9 +95,7 @@ export function AccountDetailsForm({
         });
         if (error) return authErrorText(error, t('passwordFailed'));
         forgetPasswords();
-        await queryClient.invalidateQueries(
-            api.user.sessions.list.pathFilter(),
-        );
+        void queryClient.invalidateQueries(api.user.sessions.list.pathFilter());
         return null;
     };
 
@@ -104,6 +103,7 @@ export function AccountDetailsForm({
         const { error } = await authClient.updateUser({ name });
         if (error) return authErrorText(error, t('nameFailed'));
         setSaved((current) => ({ ...current, name }));
+        void queryClient.invalidateQueries({ queryKey: USERS_QUERY_KEY });
         form.resetField('name', { defaultValue: name });
         return null;
     };

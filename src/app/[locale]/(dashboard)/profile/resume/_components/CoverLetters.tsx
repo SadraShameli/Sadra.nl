@@ -30,6 +30,7 @@ import {
 import { plainRichTextDocument } from '~/lib/schemas/richText';
 import { cn } from '~/lib/utilities';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import {
     deleteDocumentRowActions,
@@ -38,6 +39,7 @@ import {
     ResumePdfParameter,
 } from './ResumeDocumentList';
 import { useResumeEditorFormat } from './useResumeEditorFormat';
+import { withPendingChanges } from './withPendingChanges';
 
 const RichTextEditor = dynamic(
     latePart(async () => {
@@ -72,6 +74,7 @@ export function CoverLetters({ resumeName }: { resumeName: string }) {
     const locale = useLocale();
     const text = useText('resume');
     const { t } = text;
+    const documentText = useText('resume.documents');
     const refresh = () =>
         queryClient.invalidateQueries(
             api.resume.coverLetters.list.pathFilter(),
@@ -82,19 +85,19 @@ export function CoverLetters({ resumeName }: { resumeName: string }) {
     const languageAdditionMutation = useMutation(
         api.resume.coverLetters.addLanguage.mutationOptions({
             ...mutationError,
-            onSuccess: refresh,
+            onSuccess: () => void refresh(),
         }),
     );
     const duplicateMutation = useMutation(
         api.resume.coverLetters.duplicate.mutationOptions({
             ...mutationError,
-            onSuccess: async ([letter]) => {
-                await refresh();
+            onSuccess: ([letter]) => {
                 if (letter !== undefined) {
                     toast.success(
                         t('documents.copied', { title: letter.title }),
                     );
                 }
+                return refresh();
             },
         }),
     );
@@ -110,12 +113,31 @@ export function CoverLetters({ resumeName }: { resumeName: string }) {
             onSuccess: refresh,
         }),
     );
-    const letters = lettersQuery.data ?? [];
-    const isPendingFor = (ids: readonly string[]) =>
-        [deletionMutation, languageDeletionMutation].some(
-            (mutation) =>
-                mutation.isPending && ids.includes(mutation.variables.id),
-        );
+    const deleted = usePendingInputs(api.resume.coverLetters.delete);
+    const deletedLanguages = usePendingInputs(
+        api.resume.coverLetters.deleteLanguage,
+    );
+    const duplicated = usePendingInputs(api.resume.coverLetters.duplicate);
+    const updated = usePendingInputs(api.resume.coverLetters.update);
+    const written = (lettersQuery.data ?? []).map(({ id, versions }) => ({
+        id,
+        versions: versions.map((letter) => {
+            const edit = updated.findLast((input) => input.id === letter.id);
+            return edit === undefined
+                ? letter
+                : {
+                      ...letter,
+                      body: edit.body,
+                      company: edit.company || null,
+                      title: edit.title,
+                  };
+        }),
+    }));
+    const letters = withPendingChanges(documentText, written, {
+        deleted,
+        deletedLanguages,
+        duplicated,
+    });
 
     return (
         <ToolPanel
@@ -132,7 +154,7 @@ export function CoverLetters({ resumeName }: { resumeName: string }) {
                     emptyTitle={t('coverLetters.emptyTitle')}
                     isAddingLanguage={languageAdditionMutation.isPending}
                     isLoading={lettersQuery.isPending}
-                    items={letters.map(({ id, versions }) => ({
+                    items={letters.map(({ id, isPending, versions }) => ({
                         actionsOf: ({
                             languageAddition,
                             version,
@@ -161,14 +183,11 @@ export function CoverLetters({ resumeName }: { resumeName: string }) {
                                 : [languageAddition]),
                             ...(version.isReadable
                                 ? [
-                                      duplicateRowAction(text, {
-                                          isDisabled:
-                                              duplicateMutation.isPending,
-                                          onDuplicate: () =>
-                                              duplicateMutation.mutate({
-                                                  id: version.id,
-                                              }),
-                                      }),
+                                      duplicateRowAction(text, () =>
+                                          duplicateMutation.mutate({
+                                              id: version.id,
+                                          }),
+                                      ),
                                   ]
                                 : []),
                             ...deleteDocumentRowActions(text, {
@@ -184,9 +203,7 @@ export function CoverLetters({ resumeName }: { resumeName: string }) {
                             }),
                         ],
                         id,
-                        isPending: isPendingFor(
-                            versions.map((letter) => letter.id),
-                        ),
+                        isPending,
                         versions: versions.map((letter) => ({
                             id: letter.id,
                             isReadable: letter.body !== null,
@@ -255,10 +272,10 @@ function CoverLetterForm({
     });
     const mutationCallbacks = {
         onError: (error: { message: string }) => toast.error(error.message),
-        onSuccess: async () => {
-            await onSaved();
+        onSuccess: () => {
             toast.success(t('coverLetters.saved'));
             onClose();
+            return onSaved();
         },
     };
     const creationMutation = useMutation(

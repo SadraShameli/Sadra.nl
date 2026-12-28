@@ -47,6 +47,7 @@ import {
 import { SkeletonText } from '~/components/ui/skeleton';
 import { Textarea } from '~/components/ui/textarea';
 import { errorMessage } from '~/lib/errorMessage';
+import { currentPathname } from '~/lib/i18n/currentPathname';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { useRouter } from '~/lib/i18n/navigation';
 import { TypedNumberUnit } from '~/lib/i18n/typedNumber';
@@ -154,6 +155,7 @@ import {
     StoredSelectValue,
     useAreStoredValuesPending,
 } from './StoredFormValues';
+import { PropChange, useRefreshAfter } from './useRefreshAfter';
 
 type AccountDraft = z.output<typeof accountCreateSchema>;
 
@@ -2042,7 +2044,7 @@ function useAccountFormSubmit({
     const api = useTRPC();
     const router = useRouter();
     const endVisit = useEndVisit();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const create = useMutation(
         api.propAccounts.account.create.mutationOptions(),
     );
@@ -2156,6 +2158,7 @@ function useAccountFormSubmit({
             onWrong();
             return;
         }
+        const pressedOn = currentPathname();
         try {
             if (stored === null) {
                 const created = await create.mutateAsync(
@@ -2175,10 +2178,11 @@ function useAccountFormSubmit({
             toast.error(errorMessage(error));
             return;
         } finally {
-            await queryClient.invalidateQueries(api.propAccounts.pathFilter());
+            void refreshAfter(PropChange.Anything);
         }
         form.reset(values);
         endVisit();
+        if (pressedOn !== currentPathname()) return;
         router.push(
             stored === null
                 ? routes.propCalculator.accounts.index

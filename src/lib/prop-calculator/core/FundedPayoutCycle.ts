@@ -11,11 +11,10 @@ import type { FundedCycleSnapshot } from './DayPolicy';
 import {
     type Dollars,
     dollars,
-    dollarsSchema,
     type Fraction0to1,
     isAtOrBelowWithinCentTolerance,
-    nonNegativeDollarsSchema,
 } from './lib/units';
+import { dollarsSchema, nonNegativeDollarsSchema } from './lib/unitSchemas';
 import { PayoutProfitPool } from './PayoutCap';
 import { PayoutFloorEffect } from './PayoutFloorEffect';
 import { type AccountConclusionGate, PayoutGate } from './PayoutGate';

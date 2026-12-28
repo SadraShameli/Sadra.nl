@@ -5,7 +5,7 @@ import {
     pageMetadata,
     readPageName,
 } from '~/app/[locale]/(dashboard)/_components/readPageName';
-import { AddExerciseButton } from '~/app/[locale]/(dashboard)/profile/lifting/_components/ExerciseDialog';
+import { AddExerciseButton } from '~/app/[locale]/(dashboard)/profile/lifting/_components/AddExerciseButton';
 import { ExercisesBrowser } from '~/app/[locale]/(dashboard)/profile/lifting/_components/ExercisesBrowser';
 import { INITIAL_EXERCISES } from '~/app/[locale]/(dashboard)/profile/lifting/_components/initialQueries';
 import { DashboardPage } from '~/components/dashboard';

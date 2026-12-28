@@ -53,14 +53,14 @@ import { useIsClient } from '~/components/useIsClient';
 import { useOnLeave } from '~/components/useOnLeave';
 import { pageOwner } from '~/lib/auth/pageOwner';
 import { type ActionRefusal, answerOf } from '~/lib/auth/refusedLogin';
-import { Link, usePathname, useRouter } from '~/lib/i18n/navigation';
+import { Link } from '~/lib/i18n/navigation';
 import type { MessageKey } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
     type CreateTradingPlanInput,
     tradingPlanCreationSchema,
 } from '~/lib/schemas/trading';
-import { routes, sameOriginRoute, withQuery } from '~/lib/site/routes';
+import { routes, withQuery } from '~/lib/site/routes';
 import {
     cloneTradingPlan,
     createTradingPlan,
@@ -80,7 +80,6 @@ const PLAN_SUCCESSES: Readonly<
     plan_activated: 'plan_activated',
     plan_cloned: 'plan_cloned',
     plan_created: 'plan_created',
-    plan_deleted: 'plan_deleted',
     plan_saved: 'plan_saved',
 };
 
@@ -102,17 +101,22 @@ interface PageTexts {
 interface PlanActions {
     readonly onActivate: (planId: string) => void;
     readonly onDelete: (planId: string) => void;
-    readonly onDuplicate: (planId: string) => void;
+    readonly onDuplicate: (plan: TradingPlanRow) => void;
     readonly onReorder: (orderedIds: string[]) => void;
-    readonly pendingId: null | string;
 }
+
+interface ShownPlan extends TradingPlanRow {
+    readonly isCopy?: true;
+    readonly isWaiting?: true;
+}
+
+type PlanListChange = (plans: ShownPlan[]) => ShownPlan[];
 
 const NO_ACTIONS: PlanActions = {
     onActivate: () => undefined,
     onDelete: () => undefined,
     onDuplicate: () => undefined,
     onReorder: () => undefined,
-    pendingId: null,
 };
 
 export function PendingTradingPlans(page: PageTexts) {
@@ -167,11 +171,12 @@ export function TradingPlanTab({
     );
 }
 
-function activatePlan(
-    plans: TradingPlanRow[],
-    planId: string,
-): TradingPlanRow[] {
-    return plans.map((plan) => ({ ...plan, isActive: plan.id === planId }));
+function activatePlan(plans: ShownPlan[], planId: string): ShownPlan[] {
+    return plans.map((plan) => ({
+        ...plan,
+        isActive: plan.id === planId,
+        ...(plan.id === planId && { isWaiting: true }),
+    }));
 }
 
 function ChecklistLink() {
@@ -244,12 +249,11 @@ function PlanListPage({
     plans,
     ...page
 }: PageTexts & { readonly plans: TradingPlanRow[] }) {
-    type PlanListChange = (plans: TradingPlanRow[]) => TradingPlanRow[];
     const { t } = useText('profile.plans');
     const checklist = useText('tradeChecklist');
     const [displayedPlans, applyOptimisticChange] = useOptimistic(
         plans,
-        (current: TradingPlanRow[], change: PlanListChange) => change(current),
+        (current: ShownPlan[], change: PlanListChange) => change(current),
     );
     const [isAdding, setIsAdding] = useState(false);
     useOnLeave(() => setIsAdding(false));
@@ -258,23 +262,22 @@ function PlanListPage({
         resolver: zodResolver(tradingPlanCreationSchema),
     });
     const [isCreating, startCreate] = useTransition();
-    const [actedId, setActedId] = useState<null | string>(null);
-    const [isActing, startPlanAction] = useTransition();
+    const [, startPlanAction] = useTransition();
     const starter = displayedPlans.find(
         (plan) => plan.isActive && isStarterPlan(checklist, plan),
     );
 
     const act = (
-        planId: null | string,
+        change: PlanListChange,
         run: () => Promise<ActionRefusal | undefined>,
         failure: MessageKey<'profile.plans.requestFailures'>,
-        change?: PlanListChange,
+        onDone?: () => void,
     ) => {
-        setActedId(planId);
         startPlanAction(async () => {
-            if (change !== undefined) applyOptimisticChange(change);
+            applyOptimisticChange(change);
             try {
                 await answerOf(run());
+                onDone?.();
             } catch (error) {
                 reportActionFailure(error, t(`requestFailures.${failure}`));
             }
@@ -284,31 +287,40 @@ function PlanListPage({
     const actions: PlanActions = {
         onActivate: (planId) =>
             act(
-                planId,
+                (current) => activatePlan(current, planId),
                 () => setActiveTradingPlan({ planId }, pageOwner()),
                 'activate',
-                (current) => activatePlan(current, planId),
             ),
         onDelete: (planId) =>
             act(
-                planId,
+                (current) => withoutPlan(current, planId),
                 () => deleteTradingPlan({ planId }, pageOwner()),
                 'delete',
+                () => toast.success(t('successes.plan_deleted')),
             ),
-        onDuplicate: (planId) =>
+        onDuplicate: (plan) => {
+            const copy: ShownPlan = {
+                ...plan,
+                createdAt: new Date(),
+                id: crypto.randomUUID(),
+                isActive: false,
+                isCopy: true,
+                name: checklist.t('plan.copyName', { name: plan.name }),
+                sortOrder: 0,
+                updatedAt: new Date(),
+            };
             act(
-                planId,
-                () => cloneTradingPlan({ planId }, pageOwner()),
+                (current) => [copy, ...current],
+                () => cloneTradingPlan({ planId: plan.id }, pageOwner()),
                 'duplicate',
-            ),
+            );
+        },
         onReorder: (orderedIds) =>
             act(
-                null,
+                (current) => reorderPlans(current, orderedIds),
                 () => reorderTradingPlans({ orderedIds }, pageOwner()),
                 'reorder',
-                (current) => reorderPlans(current, orderedIds),
             ),
-        pendingId: isActing ? actedId : null,
     };
 
     const create = ({ name }: CreateTradingPlanInput) => {
@@ -388,11 +400,11 @@ function PlanRow({
 }: {
     readonly actions: PlanActions;
     readonly isOnly: boolean;
-    readonly plan: TradingPlanRow;
+    readonly plan: ShownPlan;
 }) {
     const { format, t } = useText('profile.plans');
     const href = planHref(plan);
-    const isBusy = actions.pendingId === plan.id;
+    const isBusy = plan.isWaiting === true;
     const isClient = useIsClient();
     const updated = isClient ? (
         format.dateTime(plan.updatedAt)
@@ -401,7 +413,7 @@ function PlanRow({
     );
 
     return (
-        <SortableItem asChild value={plan.id}>
+        <SortableItem asChild disabled={plan.isCopy === true} value={plan.id}>
             <TableRow
                 className="app-profile__plan-row relative bg-card data-dragging:z-10"
                 data-state={plan.isActive ? 'active' : undefined}
@@ -416,12 +428,18 @@ function PlanRow({
                     </TableCell>
                 )}
                 <TableCell>
-                    <Link
-                        className="font-medium wrap-anywhere text-ink after:absolute after:inset-0"
-                        href={href}
-                    >
-                        <bdi>{plan.name}</bdi>
-                    </Link>
+                    {plan.isCopy === true ? (
+                        <span className="font-medium wrap-anywhere text-ink">
+                            <bdi>{plan.name}</bdi>
+                        </span>
+                    ) : (
+                        <Link
+                            className="font-medium wrap-anywhere text-ink after:absolute after:inset-0"
+                            href={href}
+                        >
+                            <bdi>{plan.name}</bdi>
+                        </Link>
+                    )}
                     <p className="m-0 text-xs text-ink-muted tabular-nums md:hidden">
                         {updated}
                     </p>
@@ -463,8 +481,7 @@ function PlanRow({
                                     isDisabled: isBusy,
                                     kind: RowActionKind.Select,
                                     label: t('duplicate'),
-                                    onSelect: () =>
-                                        actions.onDuplicate(plan.id),
+                                    onSelect: () => actions.onDuplicate(plan),
                                 },
                                 ...(isOnly
                                     ? []
@@ -481,6 +498,7 @@ function PlanRow({
                                           }),
                                       ]),
                             ]}
+                            isPending={plan.isCopy === true}
                             label={plan.name}
                         />
                     </div>
@@ -495,7 +513,7 @@ function PlanTable({
     plans,
 }: {
     readonly actions: PlanActions;
-    readonly plans: TradingPlanRow[];
+    readonly plans: ShownPlan[];
 }) {
     const { t } = useText('profile.plans');
     const isPending = useIsPagePending();
@@ -571,22 +589,18 @@ function PlanTable({
     );
 }
 
-function reorderPlans(
-    plans: TradingPlanRow[],
-    orderedIds: string[],
-): TradingPlanRow[] {
+function reorderPlans(plans: ShownPlan[], orderedIds: string[]): ShownPlan[] {
     const position = new Map(orderedIds.map((id, index) => [id, index]));
-    return plans.toSorted(
-        (a, b) =>
-            (position.get(a.id) ?? plans.length) -
-            (position.get(b.id) ?? plans.length),
-    );
+    return plans
+        .map((plan) => ({
+            ...plan,
+            sortOrder: position.get(plan.id) ?? plan.sortOrder,
+        }))
+        .toSorted((a, b) => a.sortOrder - b.sortOrder);
 }
 
 function usePlanToast(): void {
     const { t } = useText('profile.plans');
-    const router = useRouter();
-    const pathname = usePathname();
     const searchParameters = useSearchParams();
     const toastedReference = useRef<null | string>(null);
 
@@ -610,8 +624,25 @@ function usePlanToast(): void {
         const sp = new URLSearchParams(key);
         if (successKey) sp.delete('success');
         if (failureKey) sp.delete('error');
-        router.replace(sameOriginRoute(pathname, sp.toString()), {
-            scroll: false,
-        });
-    }, [searchParameters, router, pathname, t]);
+        window.history.replaceState(
+            null,
+            '',
+            sp.size === 0 ? window.location.pathname : `?${sp.toString()}`,
+        );
+    }, [searchParameters, t]);
+}
+
+function withoutPlan(plans: ShownPlan[], planId: string): ShownPlan[] {
+    const left = plans.filter(({ id }) => id !== planId);
+    const [next] = left
+        .filter(({ isCopy }) => isCopy !== true)
+        .toSorted(
+            (a, b) => a.sortOrder - b.sortOrder || (a.id < b.id ? -1 : 1),
+        );
+    const isActiveGone = plans.some(
+        ({ id, isActive }) => id === planId && isActive,
+    );
+    return isActiveGone && next !== undefined
+        ? left.map((plan) => ({ ...plan, isActive: plan.id === next.id }))
+        : left;
 }

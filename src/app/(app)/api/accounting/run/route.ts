@@ -23,6 +23,7 @@ import type {
     UnavailableSource,
 } from '~/lib/accounting/runner-types';
 import { asSseResponse } from '~/lib/accounting/sse';
+import { allInOrder } from '~/lib/allInOrder';
 import { isRoot } from '~/lib/auth/roles';
 import { getServerSession } from '~/lib/auth/server';
 import { openSecret } from '~/lib/crypto/secrets';
@@ -86,17 +87,21 @@ export async function POST(request: NextRequest) {
         ...input.apiCredentialIds,
         ...input.files.map(({ credentialId }) => credentialId),
     ];
-    const sources = await loadSources(sourceIds, userId);
+    const [sources, { bankAccounts, ruleSet }] = await allInOrder([
+        loadSources(sourceIds, userId),
+        loadRoutingConfig(input.accountingCredentialId, userId),
+    ]);
 
+    const opened = await Promise.allSettled(
+        input.apiCredentialIds.map((credentialId) =>
+            apiCredentialOf(sources.get(credentialId)),
+        ),
+    );
     const apiCredentials: DecryptedCredential[] = [];
-    for (const credentialId of input.apiCredentialIds) {
-        try {
-            apiCredentials.push(
-                await apiCredentialOf(sources.get(credentialId)),
-            );
-        } catch (error) {
-            reportUnavailable(credentialId, error);
-        }
+    for (const [index, credentialId] of input.apiCredentialIds.entries()) {
+        const outcome = opened[index];
+        if (outcome?.status === 'fulfilled') apiCredentials.push(outcome.value);
+        else reportUnavailable(credentialId, outcome?.reason);
     }
 
     const fileInputs: FileInput[] = [];
@@ -108,11 +113,6 @@ export async function POST(request: NextRequest) {
             reportUnavailable(credentialId, error);
         }
     }
-
-    const { bankAccounts, ruleSet } = await loadRoutingConfig(
-        input.accountingCredentialId,
-        userId,
-    );
 
     const stream = runPlan({
         accountingCredentialId: input.accountingCredentialId,
@@ -200,12 +200,21 @@ async function loadRoutingConfig(
     );
     const [ruleSet, bankRows] = await Promise.all([
         loadRuleSet(credentialId, userId),
-        db.select().from(accountingBankAccount).where(bankAccountFilter),
+        db
+            .select({
+                currency: accountingBankAccount.currency,
+                ledger: {
+                    id: accountingBankAccount.ledgerId,
+                    label: accountingBankAccount.ledgerLabel,
+                },
+            })
+            .from(accountingBankAccount)
+            .where(bankAccountFilter),
     ]);
     return {
-        bankAccounts: bankRows.map((b) => ({
-            currency: currencyCodeSchema.parse(b.currency),
-            ledger: { id: b.ledgerId, label: b.ledgerLabel },
+        bankAccounts: bankRows.map(({ currency, ledger }) => ({
+            currency: currencyCodeSchema.parse(currency),
+            ledger,
         })),
         ruleSet,
     };

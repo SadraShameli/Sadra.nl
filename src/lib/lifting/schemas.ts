@@ -304,6 +304,7 @@ export type ListWorkoutsInput = z.infer<typeof listWorkoutsInputSchema>;
 
 export const exerciseToWorkoutInputSchema = z.object({
     exerciseId: z.uuid(),
+    id: z.uuid(),
     supersetGroup: z.number().int().min(1).max(99).nullable().optional(),
     workoutId: z.uuid(),
 });
@@ -322,6 +323,7 @@ export type ReorderWorkoutExercisesInput = z.infer<
 export const workoutSetInputSchema = z.object({
     distanceM: z.number().nonnegative().max(100_000).nullable().optional(),
     durationS: z.number().int().nonnegative().max(86_400).nullable().optional(),
+    id: z.uuid(),
     notes: z.string().max(1024).nullable().optional(),
     reps: z.number().int().nonnegative().max(1000).nullable().optional(),
     rir: z.number().min(0).max(10).nullable().optional(),
@@ -339,14 +341,8 @@ export type CreateSetInput = z.infer<typeof workoutSetInputSchema>;
 
 export const updateSetInputSchema = workoutSetInputSchema
     .omit({ workoutExerciseId: true })
-    .extend({ id: z.uuid() });
+    .extend({ isCompleted: z.boolean().default(false) });
 export type UpdateSetInput = z.infer<typeof updateSetInputSchema>;
-
-export const completeSetInputSchema = z.object({
-    completedAt: z.date().optional(),
-    id: z.uuid(),
-});
-export type CompleteSetInput = z.infer<typeof completeSetInputSchema>;
 
 export const oneRmKgSchema = z.number().positive().max(1500);
 export const enrollProgramInputSchema = z.object({
@@ -359,6 +355,9 @@ export type EnrollProgramInput = z.infer<typeof enrollProgramInputSchema>;
 export const updateUserProgramInputSchema = z.object({
     currentDay: z.number().int().min(1).max(7).optional(),
     currentWeek: z.number().int().min(1).max(52).optional(),
+    from: z
+        .object({ day: z.number().int(), week: z.number().int() })
+        .optional(),
     id: z.uuid(),
     oneRepMaxes: z
         .record(z.string(), z.number().positive().max(1500))

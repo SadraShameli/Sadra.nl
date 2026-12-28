@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useMutationState, useQuery } from '@tanstack/react-query';
 import { endOfDay, startOfDay } from 'date-fns';
 import { useMemo, useState } from 'react';
 import type { DateRange } from 'react-day-picker';
@@ -30,6 +30,7 @@ import { EmptyStatePanel, NoMatchesState } from '~/components/ui/empty-state';
 import { FilterDateRange } from '~/components/ui/filter-date-range';
 import { FilterSelect } from '~/components/ui/filter-select';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
+import { useLateWindow } from '~/components/useLateWindow';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useToday } from '~/components/useToday';
 import { useText } from '~/lib/i18n/useText';
@@ -38,14 +39,20 @@ import { calendarWeekStart } from '~/lib/lifting/localWeek';
 import { WorkoutDuration } from '~/lib/lifting/workout-duration';
 import { workoutName } from '~/lib/lifting/workout-name';
 import { routes } from '~/lib/site/routes';
-import { type RouterOutputs, useTRPC } from '~/trpc/react';
+import { type RouterInputs, type RouterOutputs, useTRPC } from '~/trpc/react';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import { HISTORY_LIMIT } from './initialQueries';
 import { StartWorkoutButton } from './StartWorkoutButton';
-import { WorkoutEditDialog } from './WorkoutEditDialog';
+import { useTrainingRefresh } from './useTrainingRefresh';
 
 const COLUMN_WIDTHS_CLASS =
     'md:min-w-200 md:table-fixed md:[&_th:nth-child(1)]:w-[23%] md:[&_th:nth-child(2)]:w-[19%] md:[&_th:nth-child(3)]:w-[14%] md:[&_th:nth-child(4)]:w-[9%] md:[&_th:nth-child(5)]:w-[17%] md:[&_th:nth-child(6)]:w-[11%] md:[&_th:nth-child(7)]:w-[7%]';
+
+async function loadWorkoutEditDialog() {
+    const dialog = await import('./WorkoutEditDialog');
+    return dialog.WorkoutEditDialog;
+}
 
 export function HistoryView() {
     type WorkoutRow = RouterOutputs['lifting']['workout']['list'][number];
@@ -53,10 +60,16 @@ export function HistoryView() {
     const { format, t } = useText('lifting');
     const today = useToday();
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const { refreshWorkouts } = useTrainingRefresh();
     const [dateRange, setDateRange] = useState<DateRange | undefined>();
     const [editing, setEditing] = useState<null | WorkoutRow>(null);
     useOnLeave(() => setEditing(null));
+    const { Part: WorkoutEditDialog } = useLateWindow(
+        loadWorkoutEditDialog,
+        editing,
+        setEditing,
+        null,
+    );
     const settings = useQuery(api.lifting.settings.get.queryOptions());
     const unitWeight = settings.data?.unitWeight ?? 'kg';
     const workouts = useQuery(
@@ -70,13 +83,29 @@ export function HistoryView() {
     const remove = useMutation(
         api.lifting.workout.delete.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('shared.workoutDeleted'));
-                await queryClient.invalidateQueries(api.lifting.pathFilter());
+                return refreshWorkouts();
             },
         }),
     );
-    const rows = useMemo(() => workouts.data ?? [], [workouts.data]);
+    const ended = useEndingWorkouts();
+    const removed = usePendingInputs(api.lifting.workout.delete);
+    const rows = useMemo(
+        () =>
+            (workouts.data ?? [])
+                .filter(
+                    (workout) => !removed.some(({ id }) => id === workout.id),
+                )
+                .map((workout) => ({
+                    ...workout,
+                    endedAt:
+                        workout.endedAt ??
+                        ended.find(({ id }) => id === workout.id)?.endedAt ??
+                        null,
+                })),
+        [ended, removed, workouts.data],
+    );
 
     const columns = useMemo<DataTableColumn<WorkoutRow>[]>(
         () => [
@@ -172,8 +201,6 @@ export function HistoryView() {
                         }),
                     }),
                 ],
-                isPendingOf: ({ id }) =>
-                    remove.isPending && remove.variables.id === id,
                 labelOf: (workout) => workoutName({ t }, workout),
             }),
         ],
@@ -256,7 +283,7 @@ export function HistoryView() {
                     noun="workouts"
                 />
             </CardContent>
-            {editing !== null && (
+            {editing !== null && WorkoutEditDialog !== null && (
                 <WorkoutEditDialog
                     onClose={() => setEditing(null)}
                     unitWeight={unitWeight}
@@ -265,4 +292,19 @@ export function HistoryView() {
             )}
         </Card>
     );
+}
+
+function useEndingWorkouts() {
+    const api = useTRPC();
+    return useMutationState({
+        filters: {
+            mutationKey: api.lifting.workout.end.mutationKey(),
+            status: 'pending',
+        },
+        select: ({ state }) => {
+            const { endedAt, id } =
+                state.variables as RouterInputs['lifting']['workout']['end'];
+            return { endedAt: endedAt ?? new Date(state.submittedAt), id };
+        },
+    });
 }

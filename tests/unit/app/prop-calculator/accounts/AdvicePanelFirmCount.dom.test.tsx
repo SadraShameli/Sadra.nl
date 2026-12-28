@@ -111,7 +111,7 @@ vi.mock('~/trpc/react', async () => {
                 },
                 decision: {
                     create: harness.mutation(),
-                    listForAccount: harness.query('decision.listForAccount'),
+                    list: harness.query('decision.list'),
                     recordActual: harness.mutation(),
                 },
                 dpAdvice: {
@@ -260,7 +260,7 @@ function answerEverything(ledgerPayouts: readonly Record<string, unknown>[]) {
     harness.queries.set('payout.list', answer([]));
     harness.queries.set('payout.list.ledger', answer(ledgerPayouts));
     harness.queries.set('rulebook.get', answer(DEFAULT_RULEBOOK));
-    harness.queries.set('decision.listForAccount', answer([]));
+    harness.queries.set('decision.list', answer([]));
     harness.queries.set('violation.list', answer([]));
 }
 

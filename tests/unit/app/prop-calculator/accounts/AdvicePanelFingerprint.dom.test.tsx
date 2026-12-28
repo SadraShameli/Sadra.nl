@@ -82,7 +82,7 @@ vi.mock('~/trpc/react', async () => {
                 },
                 decision: {
                     create: harness.mutation(),
-                    listForAccount: harness.query('decision.listForAccount'),
+                    list: harness.query('decision.list'),
                     recordActual: harness.mutation(),
                 },
                 dpAdvice: {
@@ -182,7 +182,7 @@ function answerWith(row: ReturnType<typeof account>) {
     harness.queries.set('event.listForAccount', answer([]));
     harness.queries.set('payout.list', answer([]));
     harness.queries.set('rulebook.get', answer(DEFAULT_RULEBOOK));
-    harness.queries.set('decision.listForAccount', answer([]));
+    harness.queries.set('decision.list', answer([]));
     harness.queries.set('violation.list', answer([]));
 }
 

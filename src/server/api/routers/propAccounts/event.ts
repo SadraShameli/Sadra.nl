@@ -2,6 +2,7 @@ import { and, eq, inArray } from 'drizzle-orm';
 import 'server-only';
 import { z } from 'zod';
 
+import { allInOrder } from '~/lib/allInOrder';
 import { errorText } from '~/lib/i18n/ErrorText';
 import {
     type AccountEventChange,
@@ -40,7 +41,10 @@ import {
     eventListSchema,
     eventRecordSchema,
 } from '~/lib/schemas/propAccounts';
-import { propAccountEventOutputSchema } from '~/lib/schemas/propRecordOutputs';
+import {
+    propAccountEventOutputSchema,
+    propLedgerEventOutputSchema,
+} from '~/lib/schemas/propRecordOutputs';
 import { createTRPCRouter } from '~/server/api/trpc';
 import { propAccount, propAccountEvent } from '~/server/db/schemas/prop';
 
@@ -61,7 +65,7 @@ const mutation = propMutationProcedure(PropRouterBucket.Event);
 export const propEventRouter = createTRPCRouter({
     list: propProcedure
         .input(eventListSchema)
-        .output(z.array(propAccountEventOutputSchema))
+        .output(z.array(propLedgerEventOutputSchema))
         .query(({ ctx, input }) =>
             new PropAccountRepo(ctx.db, ctx.userId).listEvents(input),
         ),
@@ -119,10 +123,14 @@ export const propEventRouter = createTRPCRouter({
                         { account: stored, label: stored.label, plan },
                     ]);
                 }
+                const [latestEventOn, impliedPassOn] = await allInOrder([
+                    repo.latestLifecycleEventOn(stored.id),
+                    impliedPassBound(repo, stored, facts),
+                ]);
                 assertInOrder(
                     stored,
-                    await repo.latestLifecycleEventOn(stored.id),
-                    await impliedPassBound(repo, stored, facts),
+                    latestEventOn,
+                    impliedPassOn,
                     input.occurredOn,
                 );
                 const movedLive: MovedLiveAccount = {
@@ -463,13 +471,14 @@ async function suspensionsOf({
             );
         }
     }
-    for (const sibling of siblings) {
-        assertInOrder(
-            sibling.account,
-            await repo.latestLifecycleEventOn(sibling.account.id),
-            await impliedPassBound(repo, sibling.account, sibling.facts),
-            occurredOn,
-        );
-    }
+    await allInOrder(
+        siblings.map(async ({ account, facts }) => {
+            const [latestEventOn, impliedPassOn] = await allInOrder([
+                repo.latestLifecycleEventOn(account.id),
+                impliedPassBound(repo, account, facts),
+            ]);
+            assertInOrder(account, latestEventOn, impliedPassOn, occurredOn);
+        }),
+    );
     return siblings.map((sibling) => ({ account: sibling.account }));
 }

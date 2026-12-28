@@ -62,6 +62,10 @@ export const accountEventDetailSchema = z.object({
     note: z.string().max(MAX_EVENT_NOTE_LENGTH).nullable().default(null),
 }) satisfies z.ZodType<AccountEventDetail>;
 
+export const ledgerEventDetailSchema = accountEventDetailSchema.pick({
+    bustCause: true,
+});
+
 export interface ImpliedEvalPass {
     readonly dateKnown: boolean;
     readonly on: string;

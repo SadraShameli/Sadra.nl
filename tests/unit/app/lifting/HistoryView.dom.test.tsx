@@ -1,10 +1,13 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { addPendingMutation } from '~tests/stubs/pendingMutation';
 import {
     chooseRowAction,
     confirmRowAction,
 } from '~tests/unit/components/rowActionsMenu';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 const WORKOUT_ID = '00000000-0000-4000-8000-000000000061';
 
@@ -107,7 +110,7 @@ describe('HistoryView row menu', () => {
     let container: HTMLDivElement;
     let root: Root;
 
-    beforeEach(() => {
+    beforeEach(async () => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         harness.deleted.length = 0;
         harness.updated.length = 0;
@@ -117,6 +120,7 @@ describe('HistoryView row menu', () => {
         act(() => {
             root.render(<HistoryView />);
         });
+        await lateWindows();
     });
 
     afterEach(() => {
@@ -139,6 +143,23 @@ describe('HistoryView row menu', () => {
         expect(
             [...(row?.children ?? [])].slice(2, 6).map((x) => x.textContent),
         ).toEqual(['1 h', '19', '13,863 kg', '2']);
+    });
+
+    it('leaves out a workout that is still being deleted', () => {
+        const client = new QueryClient();
+        addPendingMutation(client, ['lifting', 'workout', 'delete'], {
+            id: WORKOUT_ID,
+        });
+        act(() => root.unmount());
+        root = createRoot(container);
+        act(() => {
+            root.render(
+                <QueryClientProvider client={client}>
+                    <HistoryView />
+                </QueryClientProvider>,
+            );
+        });
+        expect(container.textContent).not.toContain('13,863 kg');
     });
 
     it('deletes a workout only after the delete is confirmed', () => {

@@ -16,14 +16,12 @@ vi.mock('~/trpc/react', async () => {
         id: 'program',
         lengthWeeks: 1,
         name: 'Damaged plan',
-        schedule: {},
         slug: 'damaged-plan',
     };
     return trpcDoubleReact({
         procedures: {
             lifting: {
                 program: {
-                    advance: idle,
                     deleteCustom: idle,
                     listMine: loaded({
                         enrollments: [
@@ -38,6 +36,7 @@ vi.mock('~/trpc/react', async () => {
                         ],
                         owned: [program],
                     }),
+                    schedules: loaded([{ programId: 'program', schedule: {} }]),
                     unenroll: idle,
                     updateEnrollment: idle,
                 },

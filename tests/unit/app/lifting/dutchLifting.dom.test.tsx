@@ -80,7 +80,6 @@ describe('lifting in Dutch', () => {
                         tempo: null,
                         type: 'warmup',
                         weightKg: 82.5,
-                        workoutExerciseId: 'exercise',
                     }}
                     unitDistance="m"
                     unitWeight="kg"

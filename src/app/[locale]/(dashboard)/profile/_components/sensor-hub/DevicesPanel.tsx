@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { Copy, Cpu, Key, Radio, ShieldOff, Sliders } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
@@ -78,6 +78,8 @@ import { DeviceSignal } from '~/lib/sensors/DeviceSignal';
 import { useSensorText } from '~/lib/sensors/useSensorText';
 import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
+import { useInvalidate } from '~/trpc/useInvalidate';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import { issuedDeviceToken, useIssuedDeviceToken } from './issuedDeviceToken';
 import { NewItemAction } from './NewItemAction';
@@ -106,16 +108,20 @@ export function DevicesPanel() {
     const t = useTranslations('sensorHub');
     const format = useLocaleFormat();
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const invalidate = useInvalidate();
     const devices = useQuery(api.device.listAdmin.queryOptions());
     const locations = useQuery(api.location.listAdmin.queryOptions());
+    const [newOpen, setNewOpen] = useState(false);
+    const [editing, setEditing] = useState<DeviceRow | null>(null);
     const create = useMutation(
         api.device.create.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('devices.created'));
-                await queryClient.invalidateQueries(
-                    api.device.listAdmin.pathFilter(),
+                setNewOpen(false);
+                return invalidate(
+                    api.device.pathFilter(),
+                    api.location.getLocationDevices.pathFilter(),
                 );
             },
         }),
@@ -123,10 +129,12 @@ export function DevicesPanel() {
     const update = useMutation(
         api.device.update.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('devices.updated'));
-                await queryClient.invalidateQueries(
-                    api.device.listAdmin.pathFilter(),
+                setEditing(null);
+                return invalidate(
+                    api.device.pathFilter(),
+                    api.location.getLocationDevices.pathFilter(),
                 );
             },
         }),
@@ -134,10 +142,12 @@ export function DevicesPanel() {
     const del = useMutation(
         api.device.delete.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('devices.deleted'));
-                await queryClient.invalidateQueries(
-                    api.device.listAdmin.pathFilter(),
+                return invalidate(
+                    api.device.pathFilter(),
+                    api.sensor.listDeviceMappings.pathFilter(),
+                    api.location.getLocationDevices.pathFilter(),
                 );
             },
         }),
@@ -146,28 +156,24 @@ export function DevicesPanel() {
         api.device.issueToken.mutationOptions({
             gcTime: 0,
             onError: (error) => toast.error(error.message),
-            onSuccess: async ({ token }, { id }) => {
+            onSuccess: ({ token }, { id }) => {
                 issuedDeviceToken.set({ deviceId: id, token });
-                await queryClient.invalidateQueries(
-                    api.device.listAdmin.pathFilter(),
-                );
+                return invalidate(api.device.listAdmin.pathFilter());
             },
         }),
     );
     const revoke = useMutation(
         api.device.revokeToken.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('devices.tokenRevoked'));
-                await queryClient.invalidateQueries(
-                    api.device.listAdmin.pathFilter(),
-                );
+                return invalidate(api.device.listAdmin.pathFilter());
             },
         }),
     );
 
-    const [newOpen, setNewOpen] = useState(false);
-    const [editing, setEditing] = useState<DeviceRow | null>(null);
+    const removed = usePendingInputs(api.device.delete);
+    const revoked = usePendingInputs(api.device.revokeToken);
     const [managingSensorsFor, setManagingSensorsFor] = useState<null | number>(
         null,
     );
@@ -184,7 +190,13 @@ export function DevicesPanel() {
         setManagingSensorsFor(null);
     });
 
-    const allRows = useMemo(() => devices.data ?? [], [devices.data]);
+    const allRows = useMemo(
+        () =>
+            (devices.data ?? []).filter(
+                (device) => !removed.some(({ id }) => id === device.id),
+            ),
+        [devices.data, removed],
+    );
     const locOptions = useMemo(() => locations.data ?? [], [locations.data]);
     const deviceNames = useDeviceNames(devices.data);
     const locationNames = useLocationNames(locations.data);
@@ -319,7 +331,9 @@ export function DevicesPanel() {
                                   },
                                   icon: ShieldOff,
                                   isDestructive: true,
-                                  isDisabled: revoke.isPending,
+                                  isDisabled: revoked.some(
+                                      ({ id }) => id === device.id,
+                                  ),
                                   kind: RowActionKind.Select,
                                   label: t('devices.revokeToken'),
                                   onSelect: () =>
@@ -345,12 +359,10 @@ export function DevicesPanel() {
                         title: t('devices.deleteTitle', { name: device.name }),
                     }),
                 ],
-                isPendingOf: (device) =>
-                    del.isPending && del.variables.id === device.id,
                 labelOf: (device) => device.name,
             }),
         ],
-        [del, deviceNames, format, issue, locationNames, revoke, t],
+        [del, deviceNames, format, issue, locationNames, revoke, revoked, t],
     );
 
     return (
@@ -403,11 +415,7 @@ export function DevicesPanel() {
                         locations={locOptions}
                         locationsQuery={locations}
                         onClose={() => setNewOpen(false)}
-                        onSubmit={(v) =>
-                            create.mutate(v, {
-                                onSuccess: () => setNewOpen(false),
-                            })
-                        }
+                        onSubmit={(v) => create.mutate(v)}
                         pending={create.isPending}
                     />
                 )}
@@ -425,16 +433,13 @@ export function DevicesPanel() {
                         locationsQuery={locations}
                         onClose={() => setEditing(null)}
                         onSubmit={(v) =>
-                            update.mutate(
-                                {
-                                    id: editing.id,
-                                    location_id: v.location_id,
-                                    loudness_threshold: v.loudness_threshold,
-                                    name: v.name,
-                                    register_interval: v.register_interval,
-                                },
-                                { onSuccess: () => setEditing(null) },
-                            )
+                            update.mutate({
+                                id: editing.id,
+                                location_id: v.location_id,
+                                loudness_threshold: v.loudness_threshold,
+                                name: v.name,
+                                register_interval: v.register_interval,
+                            })
                         }
                         pending={update.isPending}
                     />
@@ -618,7 +623,7 @@ function ManageSensorsDialog({
     const hub = useTranslations('sensorHub');
     const sensorText = useSensorText();
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const invalidate = useInvalidate();
     const allSensors = useQuery(api.sensor.listAdmin.queryOptions());
     const devices = useQuery(api.device.listAdmin.queryOptions());
     const device = devices.data?.find((d) => d.id === deviceId);
@@ -640,17 +645,13 @@ function ManageSensorsDialog({
     const save = useMutation(
         api.sensor.setDeviceSensors.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('sensorsUpdated'));
-                await Promise.all([
-                    queryClient.invalidateQueries(
-                        api.device.getDevice.pathFilter(),
-                    ),
-                    queryClient.invalidateQueries(
-                        api.sensor.listDeviceMappings.pathFilter(),
-                    ),
-                ]);
                 onClose();
+                return invalidate(
+                    api.device.getDevice.pathFilter(),
+                    api.sensor.listDeviceMappings.pathFilter(),
+                );
             },
         }),
     );

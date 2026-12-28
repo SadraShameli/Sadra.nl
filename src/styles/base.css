@@ -39,12 +39,6 @@
         }
     }
 
-    iframe,
-    img,
-    video {
-        filter: grayscale(1);
-    }
-
     body {
         @apply bg-background text-foreground;
     }

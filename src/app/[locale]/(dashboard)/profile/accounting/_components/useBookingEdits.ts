@@ -10,7 +10,6 @@ import { toast } from 'sonner';
 
 import type { RunId } from '~/lib/accounting/core/ids';
 import type { Booking } from '~/lib/accounting/core/types';
-import { errorMessage } from '~/lib/errorMessage';
 import { useTRPC } from '~/trpc/react';
 
 interface BookingEdit {
@@ -25,7 +24,7 @@ export function useBookingEdits(saved: Booking[], runId: null | RunId) {
 
     const { mutate: updateBooking } = useMutation(
         api.accounting.runs.updateBooking.mutationOptions({
-            onError: (error) => toast.error(errorMessage(error)),
+            onError: (error) => toast.error(error.message),
             onSettled: async (_data, error, { patch, runId: id, txnId }) => {
                 const run = api.accounting.runs.get.queryFilter({ id });
                 await queryClient.cancelQueries(run);
@@ -40,6 +39,9 @@ export function useBookingEdits(saved: Booking[], runId: null | RunId) {
                             },
                     );
                 }
+                void queryClient.invalidateQueries(
+                    api.accounting.runs.list.pathFilter(),
+                );
                 await queryClient.refetchQueries(run);
             },
             scope: { id: scopeId },

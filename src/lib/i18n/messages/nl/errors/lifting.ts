@@ -26,13 +26,13 @@ export const dutchLiftingErrorMessages: Translated<
         'De meting kon niet worden opgeslagen. Probeer het opnieuw.',
     percentBetween: 'Vul een percentage in van 1 tot {max, number}',
     programDaysIncomplete: 'Geef elke dag minstens één oefening',
+    programMoved:
+        'Het programma is ergens anders veranderd. De pagina toont hoe het er nu voor staat.',
     programNotCloned:
         'Het programma kon niet worden gedupliceerd. Probeer het opnieuw.',
     programNotCreated:
         'Het programma kon niet worden toegevoegd. Probeer het opnieuw.',
     programNotFound: 'Dit programma is niet gevonden. Herlaad de pagina.',
-    programWeekInvalid:
-        'Het programma heeft deze week niet. Kies een andere week.',
     repsFormat: 'Vul een getal in, of een bereik zoals 8-12',
     rirRange: 'Vul een getal van 0 tot 10 in',
     routineNotCreated:

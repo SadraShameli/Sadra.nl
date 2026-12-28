@@ -64,7 +64,7 @@ export function DayHeatmap({
                             >
                                 <div
                                     className={cn(
-                                        'aspect-square rounded-sm',
+                                        'aspect-square rounded-[4px]',
                                         HEAT_LEVEL_CLASS[cell.level],
                                     )}
                                     data-date={cell.date}
@@ -128,7 +128,7 @@ export function PendingDayHeatmap({
                     {WEEKDAYS_FROM[weekStart].map((day) => (
                         <div
                             className={cn(
-                                'aspect-square rounded-sm',
+                                'aspect-square rounded-[4px]',
                                 HEAT_LEVEL_CLASS[0],
                             )}
                             key={day}
@@ -205,7 +205,7 @@ function HeatmapFrame({
                     <span>{t('shared.less')}</span>
                     {HEAT_LEVEL_CLASS.map((c, index) => (
                         <span
-                            className={cn('size-3 rounded-sm', c)}
+                            className={cn('size-3 rounded-[4px]', c)}
                             data-slot="heatmap-step"
                             key={index}
                         />

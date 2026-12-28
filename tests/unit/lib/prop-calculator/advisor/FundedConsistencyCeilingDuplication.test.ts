@@ -100,7 +100,7 @@ const NON_NEGATIVE_DOLLARS_SCHEMA_HOME = path.join(
     'prop-calculator',
     'core',
     'lib',
-    'units.ts',
+    'unitSchemas.ts',
 );
 
 function sourceFilesUnder(relativeDirectory: string): string[] {
@@ -112,7 +112,7 @@ function sourceFilesUnder(relativeDirectory: string): string[] {
 }
 
 describe('one non-negative dollars schema (PT-105 step 8, F-103)', () => {
-    it('defines nonNegativeDollarsSchema once in src/lib, in core/lib/units.ts', async () => {
+    it('defines nonNegativeDollarsSchema once in src/lib, in core/lib/unitSchemas.ts', async () => {
         const files = sourceFilesUnder(path.join('src', 'lib'));
         const texts = await Promise.all(
             files.map((file) => readFile(path.join(REPO_ROOT, file), 'utf8')),

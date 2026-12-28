@@ -36,6 +36,7 @@ import {
     programName,
 } from '~/lib/lifting/programs/BuiltInProgramText';
 import { oneRepMaxSlugsOf } from '~/lib/lifting/programs/programLifts';
+import { positionAfter } from '~/lib/lifting/programs/programPosition';
 import { readSchedule } from '~/lib/lifting/programs/programWeeks';
 import {
     type OneRepMaxMap,
@@ -135,9 +136,6 @@ export function ProgramDetail({
             : undefined;
     const followed = active ?? paused;
     const isBlocked = !isPagePending && mine.data === undefined;
-    const isBusy = [advance, enroll, resume, saveMaxes].some(
-        ({ isPending }) => isPending,
-    );
 
     const maxesOf = (typed: MaxesForm['oneRepMaxes']): OneRepMaxMap =>
         Object.fromEntries(
@@ -183,7 +181,11 @@ export function ProgramDetail({
                         )}
                         {active === undefined ? (
                             <Button
-                                disabled={isBlocked || isBusy}
+                                disabled={
+                                    isBlocked ||
+                                    enroll.isPending ||
+                                    advance.isPending
+                                }
                                 onClick={() => void submit()}
                                 type="button"
                             >
@@ -196,10 +198,17 @@ export function ProgramDetail({
                             </Button>
                         ) : (
                             <Button
-                                disabled={isBusy}
-                                onClick={() =>
-                                    advance.mutate({ id: active.id })
-                                }
+                                disabled={schedule === null}
+                                onClick={() => {
+                                    if (schedule === null) return;
+                                    advance.mutate({
+                                        ...positionAfter(schedule, {
+                                            day: active.currentDay,
+                                            week: active.currentWeek,
+                                        }),
+                                        id: active.id,
+                                    });
+                                }}
                                 type="button"
                             >
                                 <Check />
@@ -269,7 +278,11 @@ export function ProgramDetail({
                     {active !== undefined && (
                         <Button
                             className="self-end"
-                            disabled={!form.formState.isDirty || isBusy}
+                            disabled={
+                                !form.formState.isDirty ||
+                                resume.isPending ||
+                                saveMaxes.isPending
+                            }
                             onClick={() => void submit()}
                             type="button"
                         >
@@ -290,9 +303,9 @@ function CopyButton({ id }: { readonly id: string }) {
     const copy = useMutation(
         api.lifting.program.cloneToCustom.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('programs.cloned'));
-                await queryClient.invalidateQueries(
+                void queryClient.invalidateQueries(
                     api.lifting.program.listMine.pathFilter(),
                 );
             },

@@ -24,7 +24,7 @@ import { saveAssessment } from '~/lib/trading/actions';
 import type { OutcomeTally } from '~/lib/trading/analytics';
 import { readAssessmentText } from '~/lib/trading/AssessmentText';
 import { weightCategories } from '~/lib/trading/defaults';
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
+import type { TradeSummary } from '~/lib/trading/JournalEntry';
 import type {
     Answers,
     AssessmentResult,
@@ -36,6 +36,7 @@ import { ChecklistFrame } from './ChecklistFrame';
 import { ComponentScoreMeter, hasScoredComponents } from './ComponentScores';
 import { OutcomeDialog } from './OutcomeDialog';
 import { ReasonKind, ReasonList, ReasonListPanel } from './ReasonListPanel';
+import type { ShowOutcome } from './useShownTrades';
 
 export interface ReportPlan {
     readonly config: TradingPlanConfig;
@@ -51,6 +52,7 @@ export function AnalysisReport({
     comparable,
     history,
     onChangeAnswers,
+    onOutcome,
     onRestart,
     onSaved,
     plan,
@@ -60,8 +62,9 @@ export function AnalysisReport({
     readonly answers: Answers;
     readonly aside?: ReactNode;
     readonly comparable: OutcomeTally;
-    readonly history: readonly StoredAssessment[];
+    readonly history: readonly TradeSummary[];
     readonly onChangeAnswers: () => void;
+    readonly onOutcome: ShowOutcome;
     readonly onRestart: () => void;
     readonly onSaved: (id: string) => void;
     readonly plan: ReportPlan;
@@ -325,6 +328,7 @@ export function AnalysisReport({
                 <OutcomeDialog
                     assessmentId={savedId}
                     onOpenChange={setIsOutcomeOpen}
+                    onOutcome={onOutcome}
                     open={isOutcomeOpen}
                     saved={saved}
                 />

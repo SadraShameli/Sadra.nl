@@ -16,6 +16,7 @@ import { DataTableFacetSelect } from '~/components/ui/data-table-facet-select';
 import { Dialog } from '~/components/ui/dialog';
 import { EmptyState, NoMatchesState } from '~/components/ui/empty-state';
 import { FilterDateRange } from '~/components/ui/filter-date-range';
+import { useLateWindow } from '~/components/useLateWindow';
 import { useOnLeave } from '~/components/useOnLeave';
 import { Eur } from '~/lib/accounting/core/money';
 import type {
@@ -30,7 +31,8 @@ import { isIsoDateInRange } from '~/lib/localDate';
 
 import { directedAmount, useDirectionLabel } from './DirectionBadge';
 import { DirectionFacet } from './DirectionFacet';
-import { RuleFormDialog, type RuleFormDialogPrefill } from './RuleFormDialog';
+import { loadRuleFormDialog } from './loadRuleFormDialog';
+import type { RuleFormDialogPrefill } from './RuleFormDialog';
 import { labelledColumn } from './tableColumns';
 
 interface PerCounterpartRow {
@@ -221,6 +223,12 @@ export function UnknownsTable({
         null,
     );
     useOnLeave(() => setRuleDialog(null));
+    const { Part: RuleFormDialog } = useLateWindow(
+        loadRuleFormDialog,
+        ruleDialog,
+        setRuleDialog,
+        null,
+    );
 
     const rows = useMemo(
         () =>
@@ -335,14 +343,17 @@ export function UnknownsTable({
                 }}
                 open={ruleDialog !== null}
             >
-                {ruleDialog !== null && credentialId && ledgerOptions && (
-                    <RuleFormDialog
-                        credentialId={credentialId}
-                        ledgerOptions={ledgerOptions}
-                        mode={ruleDialog}
-                        onClose={() => setRuleDialog(null)}
-                    />
-                )}
+                {ruleDialog !== null &&
+                    RuleFormDialog !== null &&
+                    credentialId &&
+                    ledgerOptions && (
+                        <RuleFormDialog
+                            credentialId={credentialId}
+                            ledgerOptions={ledgerOptions}
+                            mode={ruleDialog}
+                            onClose={() => setRuleDialog(null)}
+                        />
+                    )}
             </Dialog>
         </>
     );

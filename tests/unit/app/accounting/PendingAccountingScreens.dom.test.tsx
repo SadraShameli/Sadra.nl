@@ -37,7 +37,7 @@ const SCREENS: readonly {
         headings: ['Bookings'],
         known: ['Transactions from', 'Unknown names', 'All VAT codes'],
         name: 'run detail',
-        view: <RunDetail initial={undefined} />,
+        view: <RunDetail id={undefined} />,
     },
     {
         headings: [],

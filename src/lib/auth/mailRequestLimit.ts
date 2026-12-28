@@ -79,18 +79,22 @@ export function mailRequestLimit({
             return admitLink(asker, await fullKinds(), isWithin);
         }
         const kind = OWN_KIND_OF_PATH.get(path);
-        const userId =
-            kind === undefined
-                ? await approverOf(context)
-                : await accountOf(context);
-        return userId === null
-            ? null
-            : admitOwn(
-                  kind ?? EmailKind.EmailChange,
-                  userId,
-                  await fullKinds(),
-                  isWithin,
-              );
+        if (kind === undefined) {
+            const approverId = await approverOf(context);
+            return approverId === null
+                ? null
+                : admitOwn(
+                      EmailKind.EmailChange,
+                      approverId,
+                      await fullKinds(),
+                      isWithin,
+                  );
+        }
+        const [userId, full] = await Promise.all([
+            accountOf(context),
+            fullKinds(),
+        ]);
+        return userId === null ? null : admitOwn(kind, userId, full, isWithin);
     };
     return {
         hooks: {

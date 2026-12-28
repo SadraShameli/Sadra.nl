@@ -95,6 +95,7 @@ export interface AccountListRow {
     readonly cushionCents: null | UsdCents;
     readonly cushionMissingReason: null | string;
     readonly expectedValueDollars: null | number;
+    readonly isArchived: boolean;
     readonly isLedgerOnly: boolean;
     readonly isReadOnly: boolean;
     readonly latestSnapshot: AccountListSnapshot | null;
@@ -250,6 +251,7 @@ export function buildAccountListRows(
             cushionCents: cushion.cents,
             cushionMissingReason: cushion.missingReason,
             expectedValueDollars: expectedValues.get(account.id) ?? null,
+            isArchived: account.archivedAt !== null,
             isLedgerOnly: account.tracking === AccountTracking.LedgerOnly,
             isReadOnly: issues.length > 0,
             latestSnapshot,
@@ -300,9 +302,9 @@ export function filterAccountRows(
     rows: readonly AccountListRow[],
     filters: AccountListFilters,
 ): readonly AccountListRow[] {
-    return rows.filter(({ account }) =>
+    return rows.filter(({ account, isArchived }) =>
         [
-            filters.includeArchived || account.archivedAt === null,
+            filters.includeArchived || !isArchived,
             filters.firmKey === null ||
                 firmKeyId(firmKeyOf(account)) === firmKeyId(filters.firmKey),
             filters.stage === null || account.stage === filters.stage,

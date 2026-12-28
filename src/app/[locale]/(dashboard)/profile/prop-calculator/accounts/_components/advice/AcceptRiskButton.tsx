@@ -1,9 +1,13 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 import { riskAmountText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/riskAmountText';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { Button } from '~/components/ui/button';
 import { ConfirmDialog, ConfirmTone } from '~/components/ui/confirm-dialog';
 import { errorMessage } from '~/lib/errorMessage';
@@ -27,7 +31,7 @@ export function AcceptRiskButton({
 }) {
     const { format, t } = useText('propAccountDetail');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const create = useMutation(
         api.propAccounts.decision.create.mutationOptions({
             onError: (error) => {
@@ -35,17 +39,16 @@ export function AcceptRiskButton({
             },
             onSuccess: () => {
                 toast.success(t('advicePanel.decisions.accepted'));
-                return queryClient.invalidateQueries(
-                    api.propAccounts.decision.pathFilter(),
-                );
+                return refreshAfter(PropChange.Decision);
             },
         }),
     );
     if (risk === null || risk <= 0) return null;
     const amount = riskAmountText(format, risk);
     const isAccepted =
-        suggestion !== null &&
-        isSuggestionAccepted(suggestion, decisions ?? []);
+        create.isPending ||
+        (suggestion !== null &&
+            isSuggestionAccepted(suggestion, decisions ?? []));
     return (
         <ConfirmDialog
             confirmLabel={t('advicePanel.decisions.accept', { risk: amount })}
@@ -69,10 +72,7 @@ export function AcceptRiskButton({
         >
             <Button
                 disabled={
-                    suggestion === null ||
-                    decisions === undefined ||
-                    isAccepted ||
-                    create.isPending
+                    suggestion === null || decisions === undefined || isAccepted
                 }
                 size="sm"
                 type="button"

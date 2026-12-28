@@ -85,6 +85,7 @@ vi.mock('~/lib/auth/client', () => ({
                         ? { data: null, error: { message: 'down' } }
                         : {
                               data: {
+                                  total: harness.users.length,
                                   users: harness.users.slice(
                                       query.offset,
                                       query.offset + query.limit,

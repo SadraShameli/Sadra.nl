@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { toast } from 'sonner';
@@ -12,11 +13,22 @@ interface DiscardOptions {
     readonly onError: (error: { readonly message: string }) => Promise<void>;
 }
 
+interface EndOptions {
+    readonly onMutate: () => string;
+    readonly onSuccess: (
+        data: unknown,
+        input: unknown,
+        pressedOn: string,
+    ) => unknown;
+}
+
 interface Harness {
     active: unknown;
+    readonly answer: PromiseWithResolvers<undefined>[];
     readonly discarded: unknown[];
     readonly ended: unknown[];
     readonly invalidate: () => Promise<void>;
+    isFetching: boolean;
     readonly pushed: unknown[];
     readonly recorded: (sink: unknown[]) => { mutation: () => object };
 }
@@ -30,9 +42,11 @@ interface StartOptions {
 
 const harness = vi.hoisted((): Harness => ({
     active: undefined,
+    answer: [],
     discarded: [],
     ended: [],
     invalidate: vi.fn(() => Promise.resolve()),
+    isFetching: false,
     pushed: [],
     recorded: (sink: unknown[]) => ({
         mutation: () => ({
@@ -60,7 +74,6 @@ vi.mock('~/trpc/react', async () => {
             lifting: {
                 exercise: { list: { query: () => ({ data: [] }) } },
                 set: {
-                    complete: recorded([]),
                     create: recorded([]),
                     delete: recorded([]),
                     update: recorded([]),
@@ -76,12 +89,27 @@ vi.mock('~/trpc/react', async () => {
                             },
                         }),
                     },
-                    end: recorded(harness.ended),
+                    end: {
+                        mutation: (options: EndOptions) => ({
+                            isPending: false,
+                            mutate: (input: unknown) => {
+                                harness.ended.push(input);
+                                const pressedOn = options.onMutate();
+                                const answer =
+                                    Promise.withResolvers<undefined>();
+                                harness.answer.push(answer);
+                                void answer.promise.then(() =>
+                                    options.onSuccess({}, input, pressedOn),
+                                );
+                            },
+                        }),
+                    },
                     getActive: {
                         invalidate: harness.invalidate,
                         query: () => ({
                             data: harness.active,
                             isError: false,
+                            isFetching: harness.isFetching,
                             isPending: false,
                         }),
                     },
@@ -100,7 +128,7 @@ vi.mock('~/trpc/react', async () => {
                 lifting: {
                     workout: {
                         getActive: { invalidate: harness.invalidate },
-                        invalidate: vi.fn(),
+                        invalidate: harness.invalidate,
                     },
                 },
             }),
@@ -155,19 +183,30 @@ async function press(label: string): Promise<void> {
     });
 }
 
+async function answerFinish(): Promise<void> {
+    await act(async () => {
+        harness.answer[0]?.resolve(undefined);
+        await Promise.resolve();
+    });
+}
+
 describe('the workout log', () => {
     let container: HTMLDivElement;
+    let client: QueryClient;
     let root: Root;
 
     beforeEach(() => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         harness.active = undefined;
+        harness.isFetching = false;
         harness.discarded.length = 0;
         vi.mocked(harness.invalidate).mockClear();
+        harness.answer.length = 0;
         harness.ended.length = 0;
         harness.pushed.length = 0;
         container = document.createElement('div');
         document.body.append(container);
+        client = new QueryClient();
         root = createRoot(container);
     });
 
@@ -180,19 +219,51 @@ describe('the workout log', () => {
     function render(): void {
         act(() =>
             root.render(
-                <TooltipProvider>
-                    <LogShell initialSettings={PENDING_SETTINGS} />
-                </TooltipProvider>,
+                <QueryClientProvider client={client}>
+                    <TooltipProvider>
+                        <LogShell initialSettings={PENDING_SETTINGS} />
+                    </TooltipProvider>
+                </QueryClientProvider>,
             ),
         );
     }
 
-    it('starts a workout at once and opens the log', async () => {
+    it('says that no workout is open only once that is certain', () => {
+        harness.active = null;
+        harness.isFetching = true;
+        render();
+        expect(document.body.textContent).not.toContain('No active workout');
+        harness.isFetching = false;
+        render();
+        expect(document.body.textContent).toContain('No active workout');
+    });
+
+    it('starts a workout at once and stays on the log', async () => {
         render();
         await press('Start workout');
-        await vi.waitFor(() =>
-            expect(harness.pushed).toEqual([routes.lifting.log]),
-        );
+        await vi.waitFor(() => expect(harness.invalidate).toHaveBeenCalled());
+        expect(harness.pushed).toEqual([]);
+    });
+
+    it('goes to the history once the server has finished the workout', async () => {
+        harness.active = openWorkout([loggedSet(new Date())]);
+        render();
+        await press('Finish');
+        expect(harness.ended).toEqual([{ endedAt: undefined, id: WORKOUT_ID }]);
+        expect(harness.pushed).toEqual([]);
+        await answerFinish();
+        expect(harness.pushed).toEqual([routes.lifting.history]);
+    });
+
+    it('leaves somebody alone who went elsewhere before the server finished it', async () => {
+        harness.active = openWorkout([loggedSet(new Date())]);
+        render();
+        await press('Finish');
+        window.history.replaceState(null, '', routes.contact);
+        await answerFinish();
+        window.history.replaceState(null, '', '/');
+        expect(harness.pushed).toEqual([]);
+        expect(harness.invalidate).toHaveBeenCalled();
     });
 
     it('asks to delete a workout without sets instead of keeping it', async () => {

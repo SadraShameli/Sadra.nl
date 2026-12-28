@@ -5,6 +5,7 @@ import {
     pageMetadata,
     readPageName,
 } from '~/app/[locale]/(dashboard)/_components/readPageName';
+import { SessionHydrator } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SessionHydrator';
 import { ACCOUNT_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import {
     EVENT_LIST_INPUT,
@@ -15,6 +16,7 @@ import { PendingPage } from '~/components/PendingPage';
 import { ScopedMessages } from '~/components/ScopedMessages';
 import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
+import { ALL_JOURNAL_DAYS } from '~/lib/prop-accounts/edge';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { HydrateClient, prefetch, trpc } from '~/trpc/server';
@@ -52,7 +54,7 @@ async function PropAccountsRoundsContent({
 }: {
     readonly title: string;
 }) {
-    await requireSessionUser(
+    const user = await requireSessionUser(
         loginRedirectFor(routes.propCalculator.accounts.rounds),
     );
     await Promise.all([
@@ -65,9 +67,12 @@ async function PropAccountsRoundsContent({
         prefetch(trpc.propAccounts.round.list.queryOptions()),
         prefetch(trpc.propAccounts.externalFirm.list.queryOptions()),
         prefetch(trpc.propAccounts.rulebook.get.queryOptions()),
+        prefetch(trpc.propAccounts.bankroll.summary.queryOptions()),
+        prefetch(trpc.propAccounts.edge.summary.queryOptions(ALL_JOURNAL_DAYS)),
     ]);
     return (
         <HydrateClient>
+            <SessionHydrator session={{ user: { id: user.id } }} />
             <RoundsView title={title} />
         </HydrateClient>
     );

@@ -64,18 +64,13 @@ export const propDpAdviceRouter = createTRPCRouter({
         .query(async ({ ctx, input }) => {
             const repo = new PropAccountRepo(ctx.db, ctx.userId);
             const account = await repo.loadListedAccountOrThrow(input.id);
-            const records = await new DpAdviceRepo(
-                ctx.db,
-                ctx.userId,
-            ).listForAccount(account.id);
-            return records.length === 0
-                ? []
-                : withStaleness(
-                      records,
-                      await repo.latestSnapshots(),
-                      await repo.listPayouts(account.id),
-                      await withPlanRulesChanged([account]),
-                  );
+            const [records, snapshots, payouts, accounts] = await Promise.all([
+                new DpAdviceRepo(ctx.db, ctx.userId).listForAccount(account.id),
+                repo.latestSnapshots(),
+                repo.listPayouts(account.id),
+                withPlanRulesChanged([account]),
+            ]);
+            return withStaleness(records, snapshots, payouts, accounts);
         }),
 });
 

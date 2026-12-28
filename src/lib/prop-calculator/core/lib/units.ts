@@ -1,5 +1,3 @@
-import { z } from 'zod';
-
 export type ContractCount = number & { readonly __brand: 'ContractCount' };
 export type Dollars = number & { readonly __brand: 'Dollars' };
 export type Fraction0to1 = number & { readonly __brand: 'Fraction0to1' };
@@ -63,24 +61,3 @@ export function isAtOrBelowWithinCentTolerance(
         bound * CENTS_PER_DOLLAR + CENT_ROUNDING_TOLERANCE_IN_CENTS
     );
 }
-
-export const contractCountSchema = z
-    .number()
-    .int()
-    .positive()
-    .transform(contracts);
-
-export const dollarsSchema = z.number().transform(dollars);
-
-export const nonNegativeDollarsSchema = z
-    .number()
-    .nonnegative()
-    .transform(dollars);
-
-export const payoutRequestSizeSchema = z.number().positive();
-
-export const fractionSchema = z.number().min(0).max(1).transform(fraction);
-
-export const percentSchema = z.number().min(0).max(100).transform(percent);
-
-export const pointsSchema = z.number().positive().transform(points);

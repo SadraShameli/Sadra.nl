@@ -88,7 +88,7 @@ export default function PercentileBar({
                     <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-border" />
                     <div
                         className={cn(
-                            'absolute inset-y-1 rounded-sm bg-primary/30',
+                            'absolute inset-y-1 rounded-[4px] bg-primary/30',
                             percentiles === null && 'animate-pulse',
                         )}
                         style={{

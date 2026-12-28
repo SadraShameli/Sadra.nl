@@ -79,6 +79,7 @@ export const auth = betterAuth({
     advanced: {
         backgroundTasks: authBackgroundTasks,
         cookiePrefix: authCookiePrefix,
+        database: { joins: true },
         ipAddress: authIpAddressOptions,
         useSecureCookies: getPublicSiteOrigin().startsWith('https://'),
     },

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { Download, Plus, Receipt, Scale, Wallet } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
@@ -24,6 +24,11 @@ import {
     ErrorNoticeTitle,
     QueryErrorNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
+import { usePendingIds } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/usePendingIds';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { MissingValue } from '~/components/MissingValue';
 import {
     deleteRowAction,
@@ -425,7 +430,7 @@ function DepositsWithdrawalsSection() {
     const { format, t } = useText('propAccountPages.ledger');
     const accountsText = useText('propAccounts');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const transfersQuery = useQuery(
         api.propAccounts.bankroll.list.queryOptions(),
     );
@@ -438,13 +443,12 @@ function DepositsWithdrawalsSection() {
             },
             onSuccess: () => {
                 toast.success(t('transfer.deleted'));
-                return queryClient.invalidateQueries(
-                    api.propAccounts.pathFilter(),
-                );
+                return refreshAfter(PropChange.Transfer);
             },
         }),
     );
-    const rows = transfersQuery.data;
+    const removedIds = usePendingIds(api.propAccounts.bankroll.remove);
+    const rows = transfersQuery.data?.filter((row) => !removedIds.has(row.id));
     const isEmpty = rows?.length === 0;
     const addButton = (
         <AddRecordButton
@@ -474,7 +478,7 @@ function DepositsWithdrawalsSection() {
                         title={t('transfer.emptyTitle')}
                     />
                 )}
-                {hasListRows(transfersQuery) && (
+                {!isEmpty && hasListRows(transfersQuery) && (
                     <DataTable
                         columns={[
                             {
@@ -550,9 +554,6 @@ function DepositsWithdrawalsSection() {
                                         }),
                                     }),
                                 ],
-                                isPendingOf: (row) =>
-                                    remove.isPending &&
-                                    remove.variables.id === row.id,
                                 labelOf: (row) =>
                                     t('transfer.row', {
                                         date: format.date(row.occurredOn),
@@ -570,8 +571,8 @@ function DepositsWithdrawalsSection() {
                         searchSubject={DataTableSubject.Transfers}
                     />
                 )}
-                {hasListRows(transfersQuery) && (
-                    <TransferTotals rows={rows ?? null} />
+                {!isEmpty && hasListRows(transfersQuery) && (
+                    <TransferTotals rows={transfersQuery.data ?? null} />
                 )}
                 <Dialog onOpenChange={dialog.onOpenChange} open={dialog.isOpen}>
                     {dialog.isOpen && (
@@ -692,7 +693,7 @@ function FirmReconciliationSection({
     const statementsQuery = useQuery(
         api.propAccounts.firmStatement.list.queryOptions(),
     );
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const today = useTodayIsoDate();
     const dialog = useRecordDialog<StatementRow>();
     const remove = useMutation(
@@ -702,9 +703,7 @@ function FirmReconciliationSection({
             },
             onSuccess: () => {
                 toast.success(t('statement.deleted'));
-                return queryClient.invalidateQueries(
-                    api.propAccounts.pathFilter(),
-                );
+                return refreshAfter(PropChange.FirmStatement);
             },
         }),
     );
@@ -743,7 +742,9 @@ function FirmReconciliationSection({
             (query) => query.error === null,
         );
 
-    const isEmpty = statementsQuery.data?.length === 0;
+    const removedIds = usePendingIds(api.propAccounts.firmStatement.remove);
+    const shownEntries = entries?.filter(({ id }) => !removedIds.has(id));
+    const isEmpty = statementsQuery.data?.every(({ id }) => removedIds.has(id));
     const addButton = (
         <AddRecordButton
             isDisabled={statementsQuery.isError}
@@ -786,7 +787,9 @@ function FirmReconciliationSection({
                         title={t('statement.emptyTitle')}
                     />
                 )}
-                {(isPending || (entries !== null && entries.length > 0)) && (
+                {(isPending ||
+                    (shownEntries !== undefined &&
+                        shownEntries.length > 0)) && (
                     <DataTable
                         columns={[
                             {
@@ -937,9 +940,6 @@ function FirmReconciliationSection({
                                         }),
                                     ];
                                 },
-                                isPendingOf: (entry) =>
-                                    remove.isPending &&
-                                    remove.variables.id === entry.id,
                                 labelOf: (entry) =>
                                     t('statement.row', {
                                         date: format.date(entry.asOf),
@@ -951,7 +951,7 @@ function FirmReconciliationSection({
                                     }),
                             }),
                         ]}
-                        data={[...(entries ?? [])]}
+                        data={[...(shownEntries ?? [])]}
                         initialSorting={NEWEST_STATEMENT_FIRST}
                         isLoading={isPending}
                         rowId={(entry) => entry.id}

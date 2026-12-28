@@ -89,6 +89,7 @@ describe('lifting exercise references', () => {
         await expect(
             caller.workout.addExercise({
                 exerciseId: FOREIGN_EXERCISE_ID,
+                id: crypto.randomUUID(),
                 workoutId: WORKOUT_ID,
             }),
         ).rejects.toMatchObject({ code: 'NOT_FOUND' });

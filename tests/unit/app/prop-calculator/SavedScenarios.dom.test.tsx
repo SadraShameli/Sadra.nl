@@ -110,6 +110,7 @@ vi.mock('~/trpc/react', async () => {
                     remove: {
                         mutation: () => ({
                             isPending: false,
+                            mutate: scenarioApi.remove,
                             mutateAsync: scenarioApi.remove,
                         }),
                     },
@@ -122,6 +123,7 @@ vi.mock('~/trpc/react', async () => {
                     save: {
                         mutation: () => ({
                             isPending: false,
+                            mutate: scenarioApi.save,
                             mutateAsync: scenarioApi.save,
                         }),
                     },

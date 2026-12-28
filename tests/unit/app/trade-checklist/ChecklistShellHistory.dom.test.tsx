@@ -5,6 +5,7 @@ import {
     chooseRowAction,
     confirmButton,
 } from '~tests/unit/components/rowActionsMenu';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import { assessmentLabel } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/AssessmentBadges';
 import { ChecklistShell } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/ChecklistShell';
@@ -15,6 +16,7 @@ import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 import type { TradeAssessmentRow, TradingPlanRow } from '~/lib/trading/types';
 
 import { assessment, ASSESSMENT_ID } from './assessmentFixture';
+import { withTrades } from './withTrades';
 
 const actions = vi.hoisted(() => ({
     deleteAllAssessments: vi.fn(() => Promise.resolve()),
@@ -33,6 +35,7 @@ vi.mock('next/link', () => ({
     default: ({ children }: { children: unknown }) => children,
 }));
 vi.mock('next/navigation', () => ({
+    unstable_rethrow: vi.fn(),
     useRouter: () => ({ refresh: vi.fn() }),
 }));
 
@@ -58,6 +61,14 @@ function buttonNamed(name: string): HTMLButtonElement {
     return button;
 }
 
+function rowLabel(row: TradeAssessmentRow): string {
+    return assessmentLabel(
+        textIn(Locale.English, 'tradeChecklist'),
+        row,
+        () => '10 Sep 2026, 10:00 ET',
+    );
+}
+
 describe('ChecklistShell history', () => {
     let container: HTMLDivElement;
     let root: Root;
@@ -79,23 +90,27 @@ describe('ChecklistShell history', () => {
         vi.unstubAllGlobals();
     });
 
-    function render(
+    async function render(
         history: TradeAssessmentRow[],
         historyTotal = history.length,
-    ): void {
+    ): Promise<void> {
         act(() => {
             root.render(
                 <NavigationBlockerProvider>
-                    <ChecklistShell
-                        activePlan={ACTIVE_PLAN}
-                        gradeTallies={{}}
-                        history={history}
-                        historyTotal={historyTotal}
-                        plans={[ACTIVE_PLAN]}
-                    />
+                    {withTrades(
+                        <ChecklistShell
+                            activePlan={ACTIVE_PLAN}
+                            gradeTallies={{}}
+                            history={history}
+                            historyTotal={historyTotal}
+                            plans={[ACTIVE_PLAN]}
+                        />,
+                        history,
+                    )}
                 </NavigationBlockerProvider>,
             );
         });
+        await lateWindows();
     }
 
     function selectFirst(): void {
@@ -108,8 +123,8 @@ describe('ChecklistShell history', () => {
         });
     }
 
-    it('says how many of all assessments the list shows', () => {
-        render(
+    it('says how many of all assessments the list shows', async () => {
+        await render(
             Array.from({ length: 5 }, (_, index) =>
                 assessment({ id: `row-${String(index)}` }),
             ),
@@ -119,8 +134,8 @@ describe('ChecklistShell history', () => {
         expect(container.textContent).not.toContain('5 assessments');
     });
 
-    it('opens a past assessment as the saved trade, with its plan and result, not as fresh advice', () => {
-        render([assessment({ outcome: 'loss', outcomeR: -1.2 })]);
+    it('opens a past assessment as the saved trade, with its plan and result, not as fresh advice', async () => {
+        await render([assessment({ outcome: 'loss', outcomeR: -1.2 })]);
         selectFirst();
         const dialog = document.body.querySelector('[role="dialog"]');
         expect(dialog?.textContent).toContain('10 Sep 2026');
@@ -131,7 +146,7 @@ describe('ChecklistShell history', () => {
     });
 
     it('opens the outcome of a saved loss as that loss, not a blank win', async () => {
-        render([
+        await render([
             assessment({
                 outcome: 'loss',
                 outcomeNotes: 'stopped out',
@@ -167,15 +182,8 @@ describe('ChecklistShell history', () => {
 
     it('deletes a past assessment only after confirming in its row menu', async () => {
         const row = assessment();
-        render([row]);
-        chooseRowAction(
-            assessmentLabel(
-                textIn(Locale.English, 'tradeChecklist'),
-                row,
-                () => '10 Sep 2026, 10:00 ET',
-            ),
-            'Delete',
-        );
+        await render([row]);
+        chooseRowAction(rowLabel(row), 'Delete');
         expect(actions.deleteAssessment).not.toHaveBeenCalled();
         expect(document.body.textContent).toContain(
             'Delete the trade of 10 Sep 2026, 10:00 ET?',
@@ -188,5 +196,27 @@ describe('ChecklistShell history', () => {
             { id: ASSESSMENT_ID },
             undefined,
         );
+    });
+
+    it('takes a deleted assessment away at once and brings it back when the server refuses', async () => {
+        const answer = Promise.withResolvers<undefined>();
+        actions.deleteAssessment.mockReturnValueOnce(answer.promise);
+        const row = assessment();
+        await render([row, assessment({ id: 'other' })]);
+        const shown = () =>
+            container.querySelectorAll('.app-trade-checklist__history-item')
+                .length;
+        expect(shown()).toBe(2);
+        chooseRowAction(rowLabel(row), 'Delete');
+        await act(async () => {
+            confirmButton('Delete').click();
+            await Promise.resolve();
+        });
+        expect(shown()).toBe(1);
+        await act(async () => {
+            answer.reject(new Error('down'));
+            await new Promise((resolve) => setTimeout(resolve, 0));
+        });
+        expect(shown()).toBe(2);
     });
 });

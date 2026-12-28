@@ -38,6 +38,7 @@ import { MAX_SCENARIO_NAME_LENGTH } from '~/lib/schemas/propAccounts';
 import { cn } from '~/lib/utilities';
 import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import type { ScenarioImportOutcome } from './savedScenarioSync';
 import {
@@ -70,6 +71,8 @@ const savedScenarioFormSchema = z.object({
 
 const NO_SCENARIOS: readonly SavedScenarioRecord[] = [];
 
+const NO_NAMES: ReadonlySet<string> = new Set();
+
 const SCENARIO_SKELETON_ROWS = ['first', 'second', 'third'] as const;
 
 const scenarioImportRuns = new ScenarioImportRuns();
@@ -99,6 +102,7 @@ interface ScenarioPanelProperties<TRecord extends SavedScenarioRecord> {
     onLoad: (record: TRecord) => void;
     onReplace: (record: TRecord) => void;
     onSave: (name: string) => Promise<null | string>;
+    savingNames: ReadonlySet<string>;
     scenarios: null | readonly TRecord[];
 }
 
@@ -123,21 +127,35 @@ function AccountScenarios({
     const { t } = toolsText;
     const api = useTRPC();
     const queryClient = useQueryClient();
-    const listQuery = useQuery(
-        api.propAccounts.scenario.list.queryOptions(undefined, {
-            refetchOnMount: true,
-        }),
-    );
-    const { isPending: isSaving, mutateAsync: saveScenario } = useMutation(
+    const listQuery = useQuery(api.propAccounts.scenario.list.queryOptions());
+    const refresh = () =>
+        queryClient.invalidateQueries(
+            api.propAccounts.scenario.list.pathFilter(),
+        );
+    const atOnce = {
+        onError: (error: { readonly message: string }) => {
+            toast.error(error.message);
+            void refresh();
+        },
+        onSuccess: refresh,
+    };
+    const { mutateAsync: saveScenario } = useMutation(
         api.propAccounts.scenario.save.mutationOptions(),
     );
-    const { isPending: isRemoving, mutateAsync: removeScenario } = useMutation(
-        api.propAccounts.scenario.remove.mutationOptions(),
+    const { mutate: replaceScenario } = useMutation(
+        api.propAccounts.scenario.save.mutationOptions(atOnce),
+    );
+    const { mutate: removeScenario } = useMutation(
+        api.propAccounts.scenario.remove.mutationOptions(atOnce),
     );
     const { isPending: isImportingMany, mutateAsync: importScenarios } =
         useMutation(api.propAccounts.scenario.importMany.mutationOptions());
     const { isPending: isClearing, mutateAsync: removeAllScenarios } =
-        useMutation(api.propAccounts.scenario.removeAll.mutationOptions());
+        useMutation(
+            api.propAccounts.scenario.removeAll.mutationOptions({
+                onSuccess: refresh,
+            }),
+        );
     const isImporting = useSyncExternalStore(
         subscribeToImportRuns,
         () => scenarioImportRuns.isRunning(userId),
@@ -194,15 +212,24 @@ function AccountScenarios({
         });
     }, [api, importScenarios, queryClient, userId]);
 
-    const refresh = () =>
-        queryClient.invalidateQueries(
-            api.propAccounts.scenario.list.pathFilter(),
-        );
-
-    const records =
+    const saving = usePendingInputs(api.propAccounts.scenario.save);
+    const removing = usePendingInputs(api.propAccounts.scenario.remove);
+    const storedRecords =
         serverRows === undefined
             ? null
             : accountScenarioRecords(serverRows, userId);
+    const records =
+        storedRecords
+            ?.filter(
+                (record) =>
+                    !isClearing && !removing.some(({ id }) => id === record.id),
+            )
+            .map((record) => ({
+                ...record,
+                params:
+                    saving.findLast(({ name }) => name === record.name)
+                        ?.query ?? record.params,
+            })) ?? null;
     const writeError = useErrorText();
 
     const handleSave = async (name: string) => {
@@ -216,31 +243,17 @@ function AccountScenarios({
         } catch (error) {
             return errorMessage(error);
         }
-        await refresh();
+        void refresh();
         return null;
     };
 
-    const handleReplace = async (record: AccountScenarioRecord) => {
+    const handleReplace = (record: AccountScenarioRecord) => {
         const validation = validateAccountScenario(record.name, query);
         if (!validation.ok) {
             toast.error(writeError(validation.error));
             return;
         }
-        try {
-            await saveScenario(validation.scenario);
-        } catch (error) {
-            toast.error(errorMessage(error));
-        }
-        await refresh();
-    };
-
-    const handleDelete = async (record: AccountScenarioRecord) => {
-        try {
-            await removeScenario({ id: record.id });
-        } catch (error) {
-            toast.error(errorMessage(error));
-        }
-        await refresh();
+        replaceScenario(validation.scenario);
     };
 
     const handleClearAll = async (
@@ -250,8 +263,9 @@ function AccountScenarios({
             removeAllScenarios(),
         );
         const notice = scenarioRemovalNotice(toolsText, outcome);
-        if (notice !== null) toast.error(notice);
-        await refresh();
+        if (notice === null) return;
+        toast.error(notice);
+        void refresh();
     };
 
     const scenarios =
@@ -259,13 +273,7 @@ function AccountScenarios({
 
     return (
         <ScenarioPanel
-            busy={
-                isImporting ||
-                isImportingMany ||
-                isSaving ||
-                isRemoving ||
-                isClearing
-            }
+            busy={isImporting || isImportingMany || isClearing}
             clearAllConfirmation={t('savedScenarios.clearWarning')}
             heading={t('savedScenarios.accountHeading')}
             loadError={
@@ -280,10 +288,11 @@ function AccountScenarios({
             }
             note={hasOthersScenarios ? t('savedScenarios.ofAnother') : null}
             onClearAll={() => void handleClearAll(records ?? [])}
-            onDelete={(record) => void handleDelete(record)}
+            onDelete={({ id }) => removeScenario({ id })}
             onLoad={onLoad}
-            onReplace={(record) => void handleReplace(record)}
+            onReplace={handleReplace}
             onSave={handleSave}
+            savingNames={new Set(saving.map(({ name }) => name))}
             scenarios={scenarios}
         />
     );
@@ -396,6 +405,7 @@ function LocalScenarios({ onLoad, query, tool }: ScenarioStoreProperties) {
             onLoad={onLoad}
             onReplace={handleReplace}
             onSave={handleSave}
+            savingNames={NO_NAMES}
             scenarios={scenarios.filter((record) => isScenarioOf(record, tool))}
         />
     );
@@ -412,6 +422,7 @@ function ScenarioPanel<TRecord extends SavedScenarioRecord>({
     onLoad,
     onReplace,
     onSave,
+    savingNames,
     scenarios,
 }: ScenarioPanelProperties<TRecord>) {
     const t = useTranslations('propTools.savedScenarios');
@@ -454,7 +465,10 @@ function ScenarioPanel<TRecord extends SavedScenarioRecord>({
                         </Field>
                     )}
                 />
-                <Button disabled={busy} type="submit">
+                <Button
+                    disabled={busy || form.formState.isSubmitting}
+                    type="submit"
+                >
                     {t('save')}
                 </Button>
             </form>
@@ -527,7 +541,7 @@ function ScenarioPanel<TRecord extends SavedScenarioRecord>({
                                             }),
                                         }),
                                     ]}
-                                    isPending={busy}
+                                    isPending={busy || savingNames.has(s.name)}
                                     label={s.name}
                                 />
                             </li>

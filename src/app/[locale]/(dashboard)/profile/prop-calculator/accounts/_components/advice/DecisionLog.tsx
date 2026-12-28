@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { PencilLine } from 'lucide-react';
 import { useId, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -9,6 +9,10 @@ import { z } from 'zod';
 
 import type { AccountDetailText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountDetailText';
 import { SaveFailureNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/detail/SaveFailureNotice';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { FormDialog } from '~/components/FormDialog';
 import { MissingValue } from '~/components/MissingValue';
 import { RowActionKind, rowActionsColumn } from '~/components/RowActionsMenu';
@@ -72,7 +76,7 @@ const actualRiskSchema = actualRiskFormShape.transform((values, context) => {
 });
 
 export type DecisionRow =
-    RouterOutputs['propAccounts']['decision']['listForAccount'][number];
+    RouterOutputs['propAccounts']['decision']['list'][number];
 
 export interface DecisionSuggestion {
     readonly acceptedRiskCents: number;
@@ -93,7 +97,7 @@ export function DecisionLog({
     const text = useText('propAccountDetail');
     const { format, t } = text;
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const [recording, setRecording] = useState<DecisionRow | null>(null);
     useOnLeave(() => setRecording(null));
     const [failure, setFailure] = useState<null | string>(null);
@@ -105,9 +109,7 @@ export function DecisionLog({
             onSuccess: () => {
                 toast.success(t('advicePanel.decisions.actualRecorded'));
                 setRecording(null);
-                return queryClient.invalidateQueries(
-                    api.propAccounts.decision.pathFilter(),
-                );
+                return refreshAfter(PropChange.Decision);
             },
         }),
     );

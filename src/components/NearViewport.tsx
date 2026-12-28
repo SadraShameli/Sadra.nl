@@ -3,6 +3,8 @@
 import { type ReactNode, Suspense, useRef } from 'react';
 
 import { IsFarFromView } from '~/components/LoadingStatus';
+import { useIsClient } from '~/components/useIsClient';
+import { cn } from '~/lib/utilities';
 
 import {
     type NearViewportOptions,
@@ -25,8 +27,16 @@ export function NearViewport({
         idleAfterMs,
         margin,
     });
+    const isFar = useIsClient() && !ready;
     return (
-        <div className="min-w-0" ref={container}>
+        <div
+            className={cn(
+                'min-w-0',
+                isFar &&
+                    '[&_[data-slot=skeleton]]:[animation-play-state:paused]',
+            )}
+            ref={container}
+        >
             {ready ? (
                 <Suspense fallback={fallback}>{children}</Suspense>
             ) : (

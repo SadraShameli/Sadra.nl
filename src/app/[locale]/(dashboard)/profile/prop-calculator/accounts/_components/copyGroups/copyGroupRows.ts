@@ -74,10 +74,50 @@ export interface CopyGroupStageRoster {
     readonly stageLabel: string;
 }
 
+interface CopyGroupChanges {
+    readonly moved: readonly {
+        readonly accountId: string;
+        readonly copyGroupId: null | string;
+    }[];
+    readonly removedGroupIds: ReadonlySet<string>;
+}
+
 interface CopyGroupEntry {
     readonly copyGroupId: null | string;
     readonly isActive: boolean;
     readonly member: CopyGroupMember;
+}
+
+export function changedCopyGroupRows(
+    text: AccountDetailText,
+    accountsText: AccountsText,
+    groups: readonly CopyGroupRecord[],
+    accounts: readonly CopyGroupAccount[],
+    { moved, removedGroupIds }: CopyGroupChanges,
+): CopyGroupOverview {
+    const left = groups.filter(({ id }) => !removedGroupIds.has(id));
+    const leftIds = new Set(left.map(({ id }) => id));
+    const targets = new Map(
+        moved.map(({ accountId, copyGroupId }) => [accountId, copyGroupId]),
+    );
+    return copyGroupRows(
+        text,
+        accountsText,
+        left,
+        accounts.map((account) => {
+            const target = targets.get(account.id);
+            const copyGroupId =
+                target === null || leftIds.has(target ?? '')
+                    ? (target ?? null)
+                    : account.copyGroupId;
+            return {
+                ...account,
+                copyGroupId: removedGroupIds.has(copyGroupId ?? '')
+                    ? null
+                    : copyGroupId,
+            };
+        }),
+    );
 }
 
 export function copyGroupNameError(name: string): null | string {

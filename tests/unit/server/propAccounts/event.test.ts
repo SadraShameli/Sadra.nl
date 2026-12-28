@@ -959,6 +959,14 @@ describe('propAccounts.event.list', () => {
         );
     });
 
+    it('reads only the cause of a bust from the detail, not the edited fields and notes', async () => {
+        const { caller, queries } = callerFor(SIGNED_IN, tableResponder());
+        await caller.event.list({ from: '2026-01-01', to: '2026-09-30' });
+        const { text } = defined(queries[0]);
+        expect(text).toContain("jsonb_build_object('bustCause'");
+        expect(text).not.toMatch(/"updated_at"/);
+    });
+
     it('rejects a range longer than 3 years before touching the database', async () => {
         const { caller, queries } = callerFor(SIGNED_IN, tableResponder());
         await expect(
@@ -1008,15 +1016,17 @@ describe('propAccounts.event.list', () => {
             call: (caller: ReturnType<typeof callerFor>['caller']) =>
                 caller.event.listForAccount({ id: IDS.account }),
             name: 'listForAccount',
+            unreadable: { changes: [], note: null },
         },
         {
             call: (caller: ReturnType<typeof callerFor>['caller']) =>
                 caller.event.list({ from: '2026-01-01', to: '2026-09-30' }),
             name: 'list',
+            unreadable: {},
         },
     ])(
         '$name keeps an event whose stored detail is corrupt, with its kind and date, leaves out only the detail and reports it',
-        async ({ call }) => {
+        async ({ call, unreadable }) => {
             captureErrorMock.mockClear();
             const { caller } = callerFor(
                 SIGNED_IN,
@@ -1024,7 +1034,7 @@ describe('propAccounts.event.list', () => {
                     [TABLES.event]: [
                         eventRow(),
                         eventRow({
-                            detail: { changes: 'none', note: 'kept?' },
+                            detail: { bustCause: 42, changes: 'none' },
                             id: IDS.otherAccount,
                             kind: AccountEventKind.Busted,
                             occurred_on: '2026-09-10',
@@ -1045,13 +1055,13 @@ describe('propAccounts.event.list', () => {
                     IDS.event,
                     AccountEventKind.Purchased,
                     '2026-09-01',
-                    { changes: [], note: null },
+                    unreadable,
                 ],
                 [
                     IDS.otherAccount,
                     AccountEventKind.Busted,
                     '2026-09-10',
-                    { changes: [], note: null },
+                    unreadable,
                 ],
             ]);
             expect(captureErrorMock).toHaveBeenCalledTimes(1);

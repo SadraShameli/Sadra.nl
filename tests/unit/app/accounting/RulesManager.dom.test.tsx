@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -15,6 +16,7 @@ import {
     confirmRowAction,
     openRowActions,
 } from '~tests/unit/components/rowActionsMenu';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import { RulesManager } from '~/app/[locale]/(dashboard)/profile/accounting/_components/RulesManager';
 import { waits } from '~/components/waits';
@@ -126,6 +128,14 @@ vi.mock(
     }),
 );
 
+function rulesManager(key?: string) {
+    return (
+        <QueryClientProvider client={new QueryClient()} key={key}>
+            <RulesManager />
+        </QueryClientProvider>
+    );
+}
+
 function mutationHook(mutate: (input: unknown) => void) {
     return {
         mutation: () => ({
@@ -140,14 +150,15 @@ describe('the rules manager rows', () => {
     let container: HTMLDivElement;
     let root: Root;
 
-    beforeEach(() => {
+    beforeEach(async () => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         container = document.createElement('div');
         document.body.append(container);
         root = createRoot(container);
         act(() => {
-            root.render(<RulesManager />);
+            root.render(rulesManager());
         });
+        await lateWindows();
     });
 
     afterEach(() => {
@@ -177,8 +188,9 @@ describe('the rules manager rows', () => {
         if (rule === undefined) throw new Error('no rule');
         rule.matchType = 'regex';
         act(() => {
-            root.render(<RulesManager key="regex" />);
+            root.render(rulesManager('regex'));
         });
+        await lateWindows();
         chooseRowAction('amazon', 'Edit');
         const dialog = dialogTitled('Edit rule');
         const match = dialog.querySelector<HTMLInputElement>(
@@ -221,13 +233,14 @@ describe('the rules manager rows', () => {
     describe('a rule whose stored pattern is refused', () => {
         const REASON = 'The pattern can take too long to check.';
 
-        beforeEach(() => {
+        beforeEach(async () => {
             const [refused] = backend.rules;
             if (refused === undefined) throw new Error('no rule');
             refused.patternProblem = REASON;
             act(() => {
-                root.render(<RulesManager key="refused" />);
+                root.render(rulesManager('refused'));
             });
+            await lateWindows();
         });
 
         it('is marked with the reason in the list, and only that rule', () => {
@@ -336,15 +349,16 @@ describe('the rules manager rows', () => {
         const [firstRules, firstCodes] = [backend.rules, backend.taxCodes];
         const VAT = ['4100', '4200'] as const;
 
-        beforeEach(() => {
+        beforeEach(async () => {
             backend.rules = Array.from({ length: 12 }, (_, index) => ({
                 ...backend.rule(`late-${index}`, `shop ${index}`, index),
                 taxCode: index < 6 ? VAT[1] : VAT[0],
             }));
             backend.taxCodes = undefined;
             act(() => {
-                root.render(<RulesManager key="late" />);
+                root.render(rulesManager('late'));
             });
+            await lateWindows();
         });
 
         afterEach(() => {
@@ -352,18 +366,19 @@ describe('the rules manager rows', () => {
             backend.taxCodes = firstCodes;
         });
 
-        function receiveCodes(): void {
+        async function receiveCodes(): Promise<void> {
             backend.taxCodes = [
                 { code: VAT[0], label: 'Zero rate' },
                 { code: VAT[1], label: 'High rate' },
             ];
             act(() => {
-                root.render(<RulesManager key="late" />);
+                root.render(rulesManager('late'));
             });
+            await lateWindows();
         }
 
-        it('finds and sorts the rules by the VAT label', () => {
-            receiveCodes();
+        it('finds and sorts the rules by the VAT label', async () => {
+            await receiveCodes();
             search('high rate');
             expect(matches()).toHaveLength(6);
             search('');
@@ -371,12 +386,12 @@ describe('the rules manager rows', () => {
             expect(matches()[0]).toBe('shop 0');
         });
 
-        it('applies a search and an order that were already on', () => {
+        it('applies a search and an order that were already on', async () => {
             sortByVat();
             expect(matches()[0]).toBe('shop 6');
             search('high rate');
             expect(matches()).toEqual([]);
-            receiveCodes();
+            await receiveCodes();
             expect(matches()).toHaveLength(6);
             search('');
             expect(matches()[0]).toBe('shop 0');
@@ -427,7 +442,7 @@ describe('the rules manager rows', () => {
         expect(document.activeElement).toBe(trigger);
     });
 
-    it('announces the running backtest to assistive technology', () => {
+    it('announces the running backtest to assistive technology', async () => {
         backend.source = {
             id: 'wise',
             isActive: true,
@@ -436,8 +451,9 @@ describe('the rules manager rows', () => {
         };
         backend.isBacktestFetching = true;
         act(() => {
-            root.render(<RulesManager />);
+            root.render(rulesManager());
         });
+        await lateWindows();
         chooseRowAction('amazon', 'Edit');
         expect(waits.get()).toContainEqual({
             said: 'Checking the last 90 days',

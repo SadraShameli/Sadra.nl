@@ -11,11 +11,11 @@ import {
     ConfirmDialog,
     type ConfirmTone,
 } from '~/components/ui/confirm-dialog';
-import {
-    DataTableAlign,
-    type DataTableColumn,
-    type DataTableCore,
+import type {
+    DataTableColumn,
+    DataTableCore,
 } from '~/components/ui/data-table';
+import { DataTableAlign } from '~/components/ui/data-table-align';
 import {
     DropdownMenu,
     DropdownMenuContent,

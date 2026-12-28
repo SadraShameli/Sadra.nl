@@ -44,8 +44,8 @@ export function CvEditor({
     const creationMutation = useMutation(
         api.resume.cvs.create.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async (cv) => {
-                await refreshList();
+            onSuccess: (cv) => {
+                void refreshList();
                 toast.success(t('saved', { title: cv.title }));
                 endVisit();
             },
@@ -54,8 +54,8 @@ export function CvEditor({
     const updateMutation = useMutation(
         api.resume.cvs.update.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async (cv) => {
-                await refreshList();
+            onSuccess: (cv) => {
+                void refreshList();
                 toast.success(t('saved', { title: cv.title }));
                 form.reset({
                     document: cv.document,

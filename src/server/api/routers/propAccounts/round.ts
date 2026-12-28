@@ -2,6 +2,7 @@ import { and, eq, inArray } from 'drizzle-orm';
 import 'server-only';
 import { z } from 'zod';
 
+import { allInOrder } from '~/lib/allInOrder';
 import { errorText } from '~/lib/i18n/ErrorText';
 import {
     compareText,
@@ -82,12 +83,14 @@ export const propRoundRouter = createTRPCRouter({
                     true,
                 );
                 if (input.roundId === stored.roundId) return stored;
-                await assertRoundAcceptsMembership(
-                    repo,
-                    input.roundId,
-                    input.overrideRoundBudget,
-                );
-                await quotas.assertWithin(PropQuota.Events, 1);
+                await allInOrder([
+                    assertRoundAcceptsMembership(
+                        repo,
+                        input.roundId,
+                        input.overrideRoundBudget,
+                    ),
+                    quotas.assertWithin(PropQuota.Events, 1),
+                ]);
                 const now = new Date();
                 const [row] = await tx
                     .update(propAccount)
@@ -151,8 +154,10 @@ export const propRoundRouter = createTRPCRouter({
             ctx.db.transaction(async (tx) => {
                 const quotas = await PropQuotaGuard.acquire(tx, ctx.userId);
                 const repo = new PropAccountRepo(tx, ctx.userId);
-                await assertExternalFirmOwned(repo, input.externalFirmId);
-                await quotas.assertWithin(PropQuota.Rounds, 1);
+                await allInOrder([
+                    assertExternalFirmOwned(repo, input.externalFirmId),
+                    quotas.assertWithin(PropQuota.Rounds, 1),
+                ]);
                 const { accountIds, overrideRoundBudget, ...values } = input;
                 const [row] = await tx
                     .insert(propRound)
@@ -330,11 +335,11 @@ async function moveRoundMembers(
     const leaving = [...current.difference(wanted)];
     const joining = [...wanted.difference(current)];
     if (leaving.length + joining.length === 0) return;
-    const accounts = await repo.loadOwnedAccountsOrThrow([
-        ...leaving,
-        ...joining,
+    const movedIds = [...leaving, ...joining];
+    const [accounts] = await allInOrder([
+        repo.loadOwnedAccountsOrThrow(movedIds),
+        quotas.assertWithin(PropQuota.Events, movedIds.length),
     ]);
-    await quotas.assertWithin(PropQuota.Events, accounts.size);
     if (joining.length > 0) assertRoundOpen(round);
     const now = new Date();
     if (leaving.length > 0) {

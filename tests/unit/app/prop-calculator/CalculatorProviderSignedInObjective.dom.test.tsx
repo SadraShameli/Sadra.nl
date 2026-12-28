@@ -157,16 +157,12 @@ describe('CalculatorProvider signed-in default objective (PT-63b, F-V15, QV-5)',
         expect(shown()).toBe(SizingObjective.RuinFirst);
     });
 
-    it('reads the bankroll once: the summary query never goes stale or refetches on focus', () => {
+    it('reads the bankroll with the freshness of every other question', () => {
         harness.userId = 'user-1';
         harness.rulebook = withSwitch(SWITCH_CENTS);
         harness.availableCents = 100_000;
         open('');
-        expect(harness.queryOptions).toMatchObject({
-            enabled: true,
-            refetchOnWindowFocus: false,
-            staleTime: Infinity,
-        });
+        expect(harness.queryOptions).toEqual({ enabled: true });
     });
 
     it('keeps MonthlyNet at or above the threshold', () => {

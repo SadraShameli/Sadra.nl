@@ -1,4 +1,5 @@
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
+import type { JournalEntry } from '~/lib/trading/JournalEntry';
 import { scoreAssessment } from '~/lib/trading/scoring';
 import type { Answers, TradeAssessmentRow } from '~/lib/trading/types';
 
@@ -63,6 +64,25 @@ export function assessment(
         result,
         score: result.score,
         userId: 'trader',
+        ...overrides,
+    };
+}
+
+export function journalEntry(
+    row: TradeAssessmentRow = assessment(),
+    overrides: Partial<JournalEntry> = {},
+): JournalEntry {
+    const { windowId } = row.answers.context;
+    return {
+        ...row,
+        mentalFlags: [],
+        notes: row.answers.finals.notes,
+        setupType: row.answers.state.setupType,
+        unreadable: [],
+        windowId,
+        windowLabel:
+            row.planSnapshot.windows.find(({ id }) => id === windowId)?.label ??
+            null,
         ...overrides,
     };
 }

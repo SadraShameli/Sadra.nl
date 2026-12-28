@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
@@ -81,12 +82,20 @@ vi.mock('~/trpc/react', async () => {
             queryClient: () => ({
                 accounting: {
                     credentials: { list: { invalidate: vi.fn() } },
-                    summary: { invalidate: vi.fn() },
+                    invalidate: vi.fn(),
                 },
             }),
         },
     });
 });
+
+function connectionsManager() {
+    return (
+        <QueryClientProvider client={new QueryClient()}>
+            <ConnectionsManager />
+        </QueryClientProvider>
+    );
+}
 
 async function flush(): Promise<void> {
     await act(async () => {
@@ -116,7 +125,7 @@ describe('the connections manager rows', () => {
         document.body.append(container);
         root = createRoot(container);
         act(() => {
-            root.render(<ConnectionsManager />);
+            root.render(connectionsManager());
         });
     });
 
@@ -130,7 +139,7 @@ describe('the connections manager rows', () => {
     });
 
     it('uses the Dutch date during hydration and the local date afterwards', () => {
-        const html = renderToString(<ConnectionsManager />);
+        const html = renderToString(connectionsManager());
         expect(html).toContain('2 Oct 2026');
         expect(container.textContent).toContain(
             `Added ${formatDisplayDate('2026-10-01T23:30:00Z')}`,

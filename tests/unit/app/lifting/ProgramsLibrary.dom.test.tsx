@@ -1,6 +1,8 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { addPendingMutation } from '~tests/stubs/pendingMutation';
 import {
     chooseRowAction,
     clickRowAction,
@@ -16,17 +18,18 @@ const PROGRAM_NAME = 'Two day plan';
 const PROGRAM_HREF = '/profile/lifting/programs/two-day-plan';
 
 const harness = vi.hoisted(() => ({
-    advanced: [] as unknown[],
     deleted: [] as unknown[],
     enrollments: [] as unknown[],
     listMineInvalidate: vi.fn(() => Promise.resolve()),
     mutation:
-        (sink: unknown[], answer?: unknown) =>
-        (options?: { onSuccess?: (data: unknown) => unknown }) => ({
+        (sink: unknown[]) =>
+        (options?: {
+            onSuccess?: (data: unknown, input: unknown) => unknown;
+        }) => ({
             isPending: false,
             mutate: (input: unknown) => {
                 sink.push(input);
-                void options?.onSuccess?.(answer);
+                void options?.onSuccess?.({ ok: true }, input);
             },
         }),
     unenrolled: [] as unknown[],
@@ -84,11 +87,6 @@ vi.mock('~/trpc/react', async () => {
         procedures: {
             lifting: {
                 program: {
-                    advance: {
-                        mutation: mutation(harness.advanced, {
-                            status: 'active',
-                        }),
-                    },
                     deleteCustom: {
                         mutation: mutation(harness.deleted),
                     },
@@ -99,6 +97,16 @@ vi.mock('~/trpc/react', async () => {
                                 owned: [program],
                             },
                             isLoading: false,
+                        }),
+                    },
+                    schedules: {
+                        query: () => ({
+                            data: [
+                                {
+                                    programId: program.id,
+                                    schedule: program.schedule,
+                                },
+                            ],
                         }),
                     },
                     unenroll: {
@@ -144,7 +152,6 @@ describe('ProgramsLibrary active enrollment', () => {
 
     beforeEach(() => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-        harness.advanced.length = 0;
         harness.deleted.length = 0;
         harness.enrollments = [ACTIVE];
         harness.listMineInvalidate.mockClear();
@@ -173,7 +180,14 @@ describe('ProgramsLibrary active enrollment', () => {
             (candidate) => candidate.textContent.includes('Mark day done'),
         );
         act(() => button?.click());
-        expect(harness.advanced).toEqual([{ id: ENROLLMENT_ID }]);
+        expect(harness.updated).toEqual([
+            {
+                currentDay: 2,
+                currentWeek: 1,
+                from: { day: 1, week: 1 },
+                id: ENROLLMENT_ID,
+            },
+        ]);
         expect(harness.listMineInvalidate).toHaveBeenCalledOnce();
         expect(container.textContent).toContain('Day 1: Upper');
         expect(container.textContent).toContain('3 × 5');
@@ -243,6 +257,27 @@ describe('ProgramsLibrary active enrollment', () => {
         );
         confirmRowAction('Unenroll');
         expect(harness.unenrolled).toEqual([{ id: ENROLLMENT_ID }]);
+    });
+
+    it('shows a resumed program as active and pauses the other one before the server answers', () => {
+        harness.enrollments = [
+            ACTIVE,
+            { ...ACTIVE, id: 'other', programId: 'other', status: 'paused' },
+        ];
+        const client = new QueryClient();
+        addPendingMutation(client, ['lifting', 'program', 'updateEnrollment'], {
+            id: 'other',
+            status: 'active',
+        });
+        act(() => {
+            root.render(
+                <QueryClientProvider client={client}>
+                    <ProgramsLibrary exerciseNames={{}} officialPrograms={[]} />
+                </QueryClientProvider>,
+            );
+        });
+        expect(container.textContent).toContain('Paused');
+        expect(container.textContent).not.toContain('Mark day done');
     });
 
     it.each(['Europe/Amsterdam', 'America/New_York'])(

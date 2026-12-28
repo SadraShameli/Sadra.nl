@@ -7,14 +7,18 @@ import { MissingValue } from '~/components/MissingValue';
 import { StatStrip } from '~/components/StatStrip';
 import { useText } from '~/lib/i18n/useText';
 import {
+    type AnalyzedAssessment,
     computeStreaks,
-    type LightAssessment,
     outcomeTally,
 } from '~/lib/trading/analytics';
 
 import { outcomeCount } from './outcomeStats';
 
-export function KpiStrip({ assessments }: { assessments: LightAssessment[] }) {
+export function KpiStrip({
+    assessments,
+}: {
+    assessments: AnalyzedAssessment[];
+}) {
     const { format, t } = useText('tradeChecklist');
     const { streaks, tally } = useMemo(
         () => ({

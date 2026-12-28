@@ -131,7 +131,10 @@ interface OutputCase {
     readonly row: Record<string, unknown>;
     readonly schema: z.ZodObject;
     readonly table: Table;
+    readonly unread: readonly string[];
 }
+
+const UNREAD_TIMES = ['createdAt', 'updatedAt'] as const;
 
 const ACCOUNT_ID = VIDEO_IDS.account;
 const EXTERNAL_FIRM_ID = VIDEO_IDS.externalFirm;
@@ -167,6 +170,7 @@ const CASES: readonly OutputCase[] = [
         }),
         schema: propAccountOutputSchema,
         table: propAccount,
+        unread: UNREAD_TIMES,
     },
     {
         derived: {
@@ -186,6 +190,7 @@ const CASES: readonly OutputCase[] = [
         }),
         schema: propAccountListedOutputSchema,
         table: propAccount,
+        unread: UNREAD_TIMES,
     },
     {
         enumColumns: ['source'],
@@ -194,6 +199,7 @@ const CASES: readonly OutputCase[] = [
         row: snapshotRow(),
         schema: propAccountSnapshotOutputSchema,
         table: propAccountSnapshot,
+        unread: ['updatedAt'],
     },
     {
         enumColumns: ['status'],
@@ -202,6 +208,7 @@ const CASES: readonly OutputCase[] = [
         row: payoutRow(),
         schema: propPayoutOutputSchema,
         table: propPayout,
+        unread: UNREAD_TIMES,
     },
     {
         enumColumns: ['kind'],
@@ -210,6 +217,7 @@ const CASES: readonly OutputCase[] = [
         row: feeRow(),
         schema: propFeeOutputSchema,
         table: propFee,
+        unread: UNREAD_TIMES,
     },
     {
         enumColumns: ['kind'],
@@ -218,6 +226,7 @@ const CASES: readonly OutputCase[] = [
         row: eventRow(),
         schema: propAccountEventOutputSchema,
         table: propAccountEvent,
+        unread: ['updatedAt'],
     },
     {
         enumColumns: [],
@@ -226,6 +235,7 @@ const CASES: readonly OutputCase[] = [
         row: copyGroupRow(),
         schema: propCopyGroupOutputSchema,
         table: propCopyGroup,
+        unread: UNREAD_TIMES,
     },
     {
         enumColumns: ['source', 'stage'],
@@ -234,6 +244,7 @@ const CASES: readonly OutputCase[] = [
         row: decisionRow(),
         schema: propSizingDecisionOutputSchema,
         table: propSizingDecision,
+        unread: ['updatedAt'],
     },
     {
         derived: { staleness: [] },
@@ -243,6 +254,7 @@ const CASES: readonly OutputCase[] = [
         row: dpAdviceRow(),
         schema: propDpAdviceOutputSchema,
         table: propDpAdvice,
+        unread: [],
     },
     {
         enumColumns: ['kind'],
@@ -251,6 +263,7 @@ const CASES: readonly OutputCase[] = [
         row: bankrollTransferRow(),
         schema: propBankrollTransferOutputSchema,
         table: propBankrollTransfer,
+        unread: UNREAD_TIMES,
     },
     {
         enumColumns: [],
@@ -259,6 +272,7 @@ const CASES: readonly OutputCase[] = [
         row: externalFirmRow(),
         schema: propExternalFirmOutputSchema,
         table: propExternalFirm,
+        unread: UNREAD_TIMES,
     },
     {
         enumColumns: ['status'],
@@ -267,6 +281,7 @@ const CASES: readonly OutputCase[] = [
         row: roundRow(),
         schema: propRoundOutputSchema,
         table: propRound,
+        unread: UNREAD_TIMES,
     },
     {
         enumColumns: ['reason', 'status'],
@@ -275,6 +290,7 @@ const CASES: readonly OutputCase[] = [
         row: firmEngagementRow(),
         schema: propFirmEngagementOutputSchema,
         table: propFirmEngagement,
+        unread: UNREAD_TIMES,
     },
     {
         enumColumns: ['basis'],
@@ -283,6 +299,7 @@ const CASES: readonly OutputCase[] = [
         row: firmStatementRow(),
         schema: propFirmStatementOutputSchema,
         table: propFirmStatement,
+        unread: UNREAD_TIMES,
     },
     {
         enumColumns: ['kind', 'source'],
@@ -291,6 +308,7 @@ const CASES: readonly OutputCase[] = [
         row: violationRow(),
         schema: propRuleViolationOutputSchema,
         table: propRuleViolation,
+        unread: UNREAD_TIMES,
     },
     {
         enumColumns: [],
@@ -299,14 +317,17 @@ const CASES: readonly OutputCase[] = [
         row: scenarioRow(),
         schema: propSavedScenarioOutputSchema,
         table: propSavedScenario,
+        unread: ['createdAt'],
     },
 ];
 
 describe('propAccounts output schemas', () => {
     it.each(CASES)(
-        'the $name output schema has exactly the table columns and its derived fields',
-        ({ derived = {}, schema, table }) => {
-            const columns = Object.keys(getTableColumns(table));
+        'the $name output schema has the table columns that are read and its derived fields',
+        ({ derived = {}, schema, table, unread }) => {
+            const columns = Object.keys(getTableColumns(table)).filter(
+                (column) => !unread.includes(column),
+            );
             expect(Object.keys(schema.shape).toSorted(compareText)).toEqual(
                 [...columns, ...Object.keys(derived)].toSorted(compareText),
             );
@@ -501,51 +522,53 @@ describe('propAccounts output schemas', () => {
         expectTypeOf<
             PropAccountRow['firmId']
         >().toEqualTypeOf<null | StoredFirmId>();
-        expectTypeOf<
-            z.infer<typeof propAccountOutputSchema>
-        >().toExtend<PropAccountRow>();
+        expectTypeOf<z.infer<typeof propAccountOutputSchema>>().toExtend<
+            Omit<PropAccountRow, 'createdAt' | 'updatedAt'>
+        >();
         expectTypeOf<
             z.infer<typeof propAccountSnapshotOutputSchema>
-        >().toExtend<PropAccountSnapshotRow>();
-        expectTypeOf<
-            z.infer<typeof propPayoutOutputSchema>
-        >().toExtend<PropPayoutRow>();
-        expectTypeOf<
-            z.infer<typeof propFeeOutputSchema>
-        >().toExtend<PropFeeRow>();
-        expectTypeOf<
-            z.infer<typeof propAccountEventOutputSchema>
-        >().toExtend<PropAccountEventRow>();
-        expectTypeOf<
-            z.infer<typeof propCopyGroupOutputSchema>
-        >().toExtend<PropCopyGroupRow>();
-        expectTypeOf<
-            z.infer<typeof propSizingDecisionOutputSchema>
-        >().toExtend<PropSizingDecisionRow>();
+        >().toExtend<Omit<PropAccountSnapshotRow, 'updatedAt'>>();
+        expectTypeOf<z.infer<typeof propPayoutOutputSchema>>().toExtend<
+            Omit<PropPayoutRow, 'createdAt' | 'updatedAt'>
+        >();
+        expectTypeOf<z.infer<typeof propFeeOutputSchema>>().toExtend<
+            Omit<PropFeeRow, 'createdAt' | 'updatedAt'>
+        >();
+        expectTypeOf<z.infer<typeof propAccountEventOutputSchema>>().toExtend<
+            Omit<PropAccountEventRow, 'updatedAt'>
+        >();
+        expectTypeOf<z.infer<typeof propCopyGroupOutputSchema>>().toExtend<
+            Omit<PropCopyGroupRow, 'createdAt' | 'updatedAt'>
+        >();
+        expectTypeOf<z.infer<typeof propSizingDecisionOutputSchema>>().toExtend<
+            Omit<PropSizingDecisionRow, 'updatedAt'>
+        >();
         expectTypeOf<
             z.infer<typeof propDpAdviceOutputSchema>
         >().toExtend<PropDpAdviceRow>();
-        expectTypeOf<
-            z.infer<typeof propSavedScenarioOutputSchema>
-        >().toExtend<PropSavedScenarioRow>();
+        expectTypeOf<z.infer<typeof propSavedScenarioOutputSchema>>().toExtend<
+            Omit<PropSavedScenarioRow, 'createdAt'>
+        >();
         expectTypeOf<
             z.infer<typeof propBankrollTransferOutputSchema>
-        >().toExtend<PropBankrollTransferRow>();
-        expectTypeOf<
-            z.infer<typeof propExternalFirmOutputSchema>
-        >().toExtend<PropExternalFirmRow>();
-        expectTypeOf<
-            z.infer<typeof propRoundOutputSchema>
-        >().toExtend<PropRoundRow>();
-        expectTypeOf<
-            z.infer<typeof propFirmEngagementOutputSchema>
-        >().toExtend<PropFirmEngagementRow>();
-        expectTypeOf<
-            z.infer<typeof propFirmStatementOutputSchema>
-        >().toExtend<PropFirmStatementRow>();
-        expectTypeOf<
-            z.infer<typeof propRuleViolationOutputSchema>
-        >().toExtend<PropRuleViolationRow>();
+        >().toExtend<
+            Omit<PropBankrollTransferRow, 'createdAt' | 'updatedAt'>
+        >();
+        expectTypeOf<z.infer<typeof propExternalFirmOutputSchema>>().toExtend<
+            Omit<PropExternalFirmRow, 'createdAt' | 'updatedAt'>
+        >();
+        expectTypeOf<z.infer<typeof propRoundOutputSchema>>().toExtend<
+            Omit<PropRoundRow, 'createdAt' | 'updatedAt'>
+        >();
+        expectTypeOf<z.infer<typeof propFirmEngagementOutputSchema>>().toExtend<
+            Omit<PropFirmEngagementRow, 'createdAt' | 'updatedAt'>
+        >();
+        expectTypeOf<z.infer<typeof propFirmStatementOutputSchema>>().toExtend<
+            Omit<PropFirmStatementRow, 'createdAt' | 'updatedAt'>
+        >();
+        expectTypeOf<z.infer<typeof propRuleViolationOutputSchema>>().toExtend<
+            Omit<PropRuleViolationRow, 'createdAt' | 'updatedAt'>
+        >();
     });
 
     it('bounds the money columns of the video records', () => {

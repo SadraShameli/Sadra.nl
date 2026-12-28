@@ -61,6 +61,7 @@ import {
     TableRow,
 } from '~/components/ui/table';
 import { useFixedColumnRoom } from '~/components/useFixedColumnRoom';
+import { useIntent } from '~/components/useIntent';
 import { useScrollStrip } from '~/components/useScrollStrip';
 import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
@@ -103,6 +104,7 @@ export type DataTableProperties<TData extends RowData> = {
     labelledBy?: string;
     narrowLayout?: DataTableNarrowLayout;
     onResetFilters?: () => void;
+    onRowIntent?: (row: TData) => void;
     onRowOpen?: (row: TData) => void;
     onRowSelectionChange?: (rows: TData[]) => void;
     onSortingChange?: (sorting: SortingState) => void;
@@ -148,6 +150,7 @@ export function DataTable<TData extends RowData>({
     labelledBy,
     narrowLayout = DataTableNarrowLayout.Cards,
     onResetFilters,
+    onRowIntent,
     onRowOpen,
     onRowSelectionChange,
     onSortingChange,
@@ -175,6 +178,7 @@ export function DataTable<TData extends RowData>({
         activeKey: undefined,
         activeSelector: '',
     });
+    const intentOf = useIntent((row: TData) => onRowIntent?.(row));
     const isWiderThanFrame = edges.hasMoreLeft || edges.hasMoreRight;
     useFixedColumnRoom(scrollerReference, isWiderThanFrame);
     const firstSorting = initialSorting ?? NO_SORTING;
@@ -534,6 +538,10 @@ export function DataTable<TData extends RowData>({
                                         groupHeading={rowGroupHeading?.(
                                             row.original,
                                         )}
+                                        intent={
+                                            onRowIntent &&
+                                            intentOf(row.original)
+                                        }
                                         isCards={isCards}
                                         isCurrent={
                                             isCurrentRow?.(row.original) ===
@@ -639,8 +647,8 @@ function withMissingLast<TData extends RowData>(
 }
 
 export { dataTableExpanderColumn } from '~/components/ui/data-table-cells';
+export { DataTableAlign } from '~/components/ui/data-table-align';
 export {
-    DataTableAlign,
     DataTableCardPriority,
     type DataTableColumn,
     DataTableColumnKind,

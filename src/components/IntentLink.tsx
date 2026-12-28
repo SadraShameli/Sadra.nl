@@ -15,7 +15,11 @@ export function IntentLink({ href, ...properties }: IntentLinkProperties) {
     const { prefetch, ...intent } = useIntentPrefetch(href);
     return (
         <Slot {...intent}>
-            <BlockableLink {...properties} href={href} prefetch={prefetch} />
+            <BlockableLink
+                {...properties}
+                href={href}
+                prefetch={prefetch || 'auto'}
+            />
         </Slot>
     );
 }

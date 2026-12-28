@@ -5,7 +5,6 @@ import {
     skipToken,
     useMutation,
     useQuery,
-    useQueryClient,
 } from '@tanstack/react-query';
 import {
     Check,
@@ -47,6 +46,10 @@ import {
     SnapshotFields,
     SnapshotHintDisplay,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/SnapshotFields';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { SaveBar } from '~/components/dashboard';
 import { DetailList } from '~/components/DetailList';
 import { InfoNote } from '~/components/InfoNote';
@@ -156,7 +159,7 @@ export function WeeklyReviewView() {
         api.propAccounts.rulebook.get.queryOptions(),
     );
     const today = useTodayIsoDate();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const submission = useMutation(
         api.propAccounts.review.submit.mutationOptions(),
     );
@@ -553,8 +556,8 @@ export function WeeklyReviewView() {
                 toast.error(errorTextOf(t, error));
             }
             try {
-                await queryClient.invalidateQueries(
-                    api.propAccounts.pathFilter(),
+                await refreshAfter(
+                    isSaved ? PropChange.Review : PropChange.Anything,
                 );
             } catch (error) {
                 toast.error(errorTextOf(t, error));
@@ -1728,7 +1731,7 @@ function ReviewAccountNav({
                                 <Button
                                     aria-current={isActive ? 'step' : undefined}
                                     className={cn(
-                                        'h-auto w-full items-start justify-start gap-2 px-3 py-2 text-left',
+                                        'h-auto w-full items-start justify-start gap-2 rounded-md px-3 py-2 text-left',
                                         isActive && 'bg-muted',
                                     )}
                                     onClick={() => {

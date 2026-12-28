@@ -44,9 +44,9 @@ export class SensorDisplay {
         if (frame === this.drawn) return;
         this.drawn = frame;
         const context = context2d(this.canvas);
-        context.fillStyle = '#050505';
+        context.fillStyle = '#060504';
         context.fillRect(0, 0, this.canvas.width, this.canvas.height);
-        context.fillStyle = '#e5e5e5';
+        context.fillStyle = '#f0e4cd';
         const plot = (x: number, y: number): void => {
             context.fillRect(x * PIXEL, y * PIXEL, LIT, LIT);
         };

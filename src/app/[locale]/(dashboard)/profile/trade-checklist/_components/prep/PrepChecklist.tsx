@@ -1,7 +1,7 @@
 'use client';
 
 import { Save, Trash2 } from 'lucide-react';
-import { type ReactNode, useEffect, useTransition } from 'react';
+import { type ReactNode, useEffect, useOptimistic, useTransition } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -18,15 +18,24 @@ import { SkeletonText } from '~/components/ui/skeleton';
 import { Textarea } from '~/components/ui/textarea';
 import { pageOwner } from '~/lib/auth/pageOwner';
 import { answerOf } from '~/lib/auth/refusedLogin';
-import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { prepChecksSchema } from '~/lib/schemas/trading';
+import type { DailyPreparation } from '~/lib/schemas/tradingRows';
 import { deletePrep, savePrep } from '~/lib/trading/actions';
+import { prepScore } from '~/lib/trading/prepScore';
 import type { PrepCheckKey, PrepChecks } from '~/lib/trading/types';
 import { PREP_CHECK_KEYS } from '~/lib/trading/types';
 import { zodResolver } from '~/lib/zodResolver';
 
-const FULL_PERCENT = 100;
+const NO_CHECKS: PrepChecks = {
+    accountRiskReset: false,
+    economicEventsChecked: false,
+    htfBiasConfirmed: false,
+    journalReviewed: false,
+    keyLevelsMarked: false,
+    mentalCheckIn: false,
+    setupPlanWritten: false,
+};
 
 const prepFormSchema = z.object({
     checks: prepChecksSchema,
@@ -35,27 +44,28 @@ const prepFormSchema = z.object({
 
 export function PrepChecklist({
     date,
-    initialChecks,
-    initialNotes,
     isDayOver,
-    isSaved,
+    onChange,
     onUnsavedChange,
     planId,
+    saved,
 }: {
     readonly date: string;
-    readonly initialChecks: PrepChecks;
-    readonly initialNotes: string;
     readonly isDayOver: boolean;
-    readonly isSaved: boolean;
+    readonly onChange: (row: DailyPreparation | null) => void;
     readonly onUnsavedChange: (isUnsaved: boolean) => void;
     readonly planId: null | string;
+    readonly saved: DailyPreparation | null;
 }) {
     const { format, t } = useText('tradeChecklist');
-    const router = useRouter();
     const isPagePending = useIsPagePending();
     const [isBusy, startAction] = useTransition();
+    const [isDeleted, setIsDeleted] = useOptimistic(false);
     const form = useForm<z.infer<typeof prepFormSchema>>({
-        defaultValues: { checks: initialChecks, notes: initialNotes },
+        defaultValues: {
+            checks: saved?.checks ?? NO_CHECKS,
+            notes: saved?.notes ?? '',
+        },
         resolver: zodResolver(prepFormSchema),
     });
     const { isDirty } = form.formState;
@@ -64,25 +74,21 @@ export function PrepChecklist({
         onUnsavedChange(isDirty);
         return () => onUnsavedChange(false);
     }, [isDirty, onUnsavedChange]);
-    const checks = useWatch({ control: form.control, name: 'checks' });
+    const written = useWatch({ control: form.control, name: 'checks' });
+    const checks = isDeleted ? NO_CHECKS : written;
     const done = PREP_CHECK_KEYS.filter((key) => checks[key]).length;
 
     const save = form.handleSubmit((values) => {
+        const row = {
+            checks: values.checks,
+            date,
+            notes: values.notes.trim() || null,
+        };
         startAction(async () => {
+            onChange({ ...row, score: prepScore(row.checks) });
             try {
-                await answerOf(
-                    savePrep(
-                        {
-                            checks: values.checks,
-                            date,
-                            notes: values.notes.trim() || null,
-                            planId,
-                        },
-                        pageOwner(),
-                    ),
-                );
+                await answerOf(savePrep({ ...row, planId }, pageOwner()));
                 form.reset(values);
-                router.refresh();
             } catch (error) {
                 reportActionFailure(error, t('prep.saveFailed'));
             }
@@ -91,9 +97,10 @@ export function PrepChecklist({
 
     const remove = () => {
         startAction(async () => {
+            setIsDeleted(true);
+            onChange(null);
             try {
                 await answerOf(deletePrep({ date }, pageOwner()));
-                router.refresh();
             } catch (error) {
                 reportActionFailure(error, t('prep.deleteFailed'));
             }
@@ -116,7 +123,7 @@ export function PrepChecklist({
                 </p>
                 <Progress
                     aria-label={t('prep.today')}
-                    value={(done / PREP_CHECK_KEYS.length) * FULL_PERCENT}
+                    value={prepScore(checks)}
                 />
             </div>
 
@@ -130,7 +137,7 @@ export function PrepChecklist({
                                 render={({ field }) => (
                                     <Checkbox
                                         aria-describedby={`prep-${key}-hint`}
-                                        checked={field.value}
+                                        checked={!isDeleted && field.value}
                                         disabled={isBusy}
                                         id={`prep-${key}`}
                                         onBlur={field.onBlur}
@@ -162,6 +169,7 @@ export function PrepChecklist({
                         placeholder={t('prep.notesPlaceholder')}
                         rows={3}
                         {...field}
+                        value={isDeleted ? '' : field.value}
                     />
                 )}
             </FormControlField>
@@ -169,10 +177,10 @@ export function PrepChecklist({
             <div className="flex items-center justify-end gap-2">
                 <p className="m-0 mr-auto text-sm text-ink-muted" role="status">
                     <span className="max-md:sr-only">
-                        {isDirty && t('prep.unsaved')}
+                        {isDirty && !isDeleted && t('prep.unsaved')}
                     </span>
                 </p>
-                {isSaved && !isDayOver && (
+                {saved !== null && !isDeleted && !isDayOver && (
                     <ConfirmDialog
                         confirmLabel={t('prep.delete')}
                         description={t('prep.deleteDescription')}

@@ -2,6 +2,7 @@ import { and, eq } from 'drizzle-orm';
 import 'server-only';
 import { z } from 'zod';
 
+import { allInOrder } from '~/lib/allInOrder';
 import {
     type AccountEventChange,
     accountStageOn,
@@ -76,13 +77,11 @@ export async function assertStoredSnapshotsFit(
     account: OwnedAccount,
     plan: Plan,
 ): Promise<void> {
-    const snapshots = await repo.listSnapshotsForAccount(account.id);
+    const [snapshots, recorded] = await allInOrder([
+        repo.listSnapshotsForAccount(account.id),
+        loadStageStarts(database, userId, new Map([[account.id, account]])),
+    ]);
     if (snapshots.length === 0) return;
-    const recorded = await loadStageStarts(
-        database,
-        userId,
-        new Map([[account.id, account]]),
-    );
     const stageStarts = recorded.get(account.id) ?? NO_RECORDED_STAGE_STARTS;
     const staged = snapshots.map((snapshot): StagedSnapshot => ({
         account,
@@ -173,9 +172,11 @@ export const propSnapshotRouter = createTRPCRouter({
                 const accounts = await repo.loadOwnedAccountsOrThrow(
                     input.map((snapshot) => snapshot.accountId),
                 );
-                await assertStorable(tx, ctx.userId, input, accounts);
-                await assertNotStored(tx, ctx.userId, input, accounts);
-                await quotas.assertWithin(PropQuota.Snapshots, input.length);
+                await allInOrder([
+                    assertStorable(tx, ctx.userId, input, accounts),
+                    assertNotStored(tx, ctx.userId, input, accounts),
+                    quotas.assertWithin(PropQuota.Snapshots, input.length),
+                ]);
                 return tx
                     .insert(propAccountSnapshot)
                     .values(
@@ -198,13 +199,15 @@ export const propSnapshotRouter = createTRPCRouter({
                 const account = await repo.loadOwnedAccountOrThrow(
                     input.accountId,
                 );
-                await assertStorable(
-                    tx,
-                    ctx.userId,
-                    [input],
-                    new Map([[account.id, account]]),
-                );
-                await quotas.assertWithin(PropQuota.Snapshots, 1);
+                await allInOrder([
+                    assertStorable(
+                        tx,
+                        ctx.userId,
+                        [input],
+                        new Map([[account.id, account]]),
+                    ),
+                    quotas.assertWithin(PropQuota.Snapshots, 1),
+                ]);
                 const [row] = await tx
                     .insert(propAccountSnapshot)
                     .values({ ...input, userId: ctx.userId })
@@ -242,10 +245,10 @@ export const propSnapshotRouter = createTRPCRouter({
                 const quotas = await PropQuotaGuard.acquire(tx, ctx.userId);
                 const repo = new PropAccountRepo(tx, ctx.userId);
                 const snapshot = await repo.loadOwnedSnapshotOrThrow(input.id);
-                const account = await repo.loadOwnedAccountOrThrow(
-                    snapshot.accountId,
-                );
-                await quotas.assertWithin(PropQuota.Events, 1);
+                const [account] = await allInOrder([
+                    repo.loadOwnedAccountOrThrow(snapshot.accountId),
+                    quotas.assertWithin(PropQuota.Events, 1),
+                ]);
                 const now = new Date();
                 await tx
                     .update(propSizingDecision)

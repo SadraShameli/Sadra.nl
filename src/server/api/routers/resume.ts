@@ -5,7 +5,7 @@ import { errorText } from '~/lib/i18n/ErrorText';
 import type { Locale } from '~/lib/i18n/Locale';
 import { localeFromHeaders } from '~/lib/i18n/requestLocale';
 import { textIn } from '~/lib/i18n/textIn';
-import { groupTranslations, ResumePdfKind } from '~/lib/resume';
+import { copyTitle, groupTranslations, ResumePdfKind } from '~/lib/resume';
 import {
     coverLetterBodySchema,
     type CoverLetterInput,
@@ -14,7 +14,6 @@ import {
     cvDocumentSchema,
     cvInputSchema,
     cvUpdateSchema,
-    RESUME_TITLE_MAX,
     resumeDocumentIdSchema,
     resumeTranslateSchema,
 } from '~/lib/schemas/resume';
@@ -68,17 +67,6 @@ async function assertLanguageFree(
         )
         .limit(1);
     if (taken !== undefined) languageTaken(document, locale);
-}
-
-function copyTitle(title: string, locale: Locale): string {
-    const suffix = ` ${textIn(locale, 'resume.documents').t('copySuffix')}`;
-    const room = RESUME_TITLE_MAX - suffix.length;
-    let base = '';
-    for (const character of title) {
-        if (base.length + character.length > room) break;
-        base += character;
-    }
-    return `${base.trimEnd()}${suffix}`;
 }
 
 function coverLetterValues(input: Omit<CoverLetterInput, 'locale'>) {
@@ -181,8 +169,8 @@ const coverLettersRouter = createTRPCRouter({
                     locale: input.locale,
                     userId: ctx.session.user.id,
                 })
-                .returning(coverLetterColumns);
-            return parsedCoverLetter(row);
+                .returning({ id: resumeCoverLetter.id });
+            return row ?? notFound(ResumePdfKind.CoverLetter);
         }),
     delete: rootProcedure
         .input(resumeDocumentIdSchema)
@@ -231,8 +219,11 @@ const coverLettersRouter = createTRPCRouter({
                 notFound(ResumePdfKind.CoverLetter);
             }
             const translationGroupId = crypto.randomUUID();
-            const siteLocale = localeFromHeaders(ctx.headers);
-            const rows = await ctx.db
+            const text = textIn(
+                localeFromHeaders(ctx.headers),
+                'resume.documents',
+            );
+            return ctx.db
                 .insert(resumeCoverLetter)
                 .values(
                     sources.map((source) => {
@@ -241,14 +232,16 @@ const coverLettersRouter = createTRPCRouter({
                             body: letter.body,
                             company: letter.company,
                             locale: letter.locale,
-                            title: copyTitle(letter.title, siteLocale),
+                            title: copyTitle(text, letter.title),
                             translationGroupId,
                             userId,
                         };
                     }),
                 )
-                .returning(coverLetterColumns);
-            return rows.map((row) => parsedCoverLetter(row));
+                .returning({
+                    id: resumeCoverLetter.id,
+                    title: resumeCoverLetter.title,
+                });
         }),
     list: rootProcedure.query(async ({ ctx }) => {
         const rows = await ctx.db
@@ -275,8 +268,8 @@ const coverLettersRouter = createTRPCRouter({
                 .where(
                     ownedBy(resumeCoverLetter, input.id, ctx.session.user.id),
                 )
-                .returning(coverLetterColumns);
-            return parsedCoverLetter(row);
+                .returning({ id: resumeCoverLetter.id });
+            return row ?? notFound(ResumePdfKind.CoverLetter);
         }),
 });
 
@@ -305,8 +298,8 @@ const cvsRouter = createTRPCRouter({
                     translationGroupId: cv.translationGroupId,
                     userId,
                 })
-                .returning(cvColumns);
-            return parsedCv(row);
+                .returning({ id: resumeCv.id });
+            return row ?? notFound(ResumePdfKind.Cv);
         }),
     create: rootProcedure
         .input(cvInputSchema)
@@ -314,8 +307,8 @@ const cvsRouter = createTRPCRouter({
             const [row] = await ctx.db
                 .insert(resumeCv)
                 .values({ ...input, userId: ctx.session.user.id })
-                .returning(cvColumns);
-            return parsedCv(row);
+                .returning({ id: resumeCv.id, title: resumeCv.title });
+            return row ?? notFound(ResumePdfKind.Cv);
         }),
     delete: rootProcedure
         .input(resumeDocumentIdSchema)
@@ -353,8 +346,11 @@ const cvsRouter = createTRPCRouter({
                 .orderBy(asc(resumeCv.createdAt), asc(resumeCv.id));
             if (sources.length === 0) notFound(ResumePdfKind.Cv);
             const translationGroupId = crypto.randomUUID();
-            const siteLocale = localeFromHeaders(ctx.headers);
-            const rows = await ctx.db
+            const text = textIn(
+                localeFromHeaders(ctx.headers),
+                'resume.documents',
+            );
+            return ctx.db
                 .insert(resumeCv)
                 .values(
                     sources.map((source) => {
@@ -362,14 +358,13 @@ const cvsRouter = createTRPCRouter({
                         return {
                             document: cv.document,
                             locale: cv.locale,
-                            title: copyTitle(cv.title, siteLocale),
+                            title: copyTitle(text, cv.title),
                             translationGroupId,
                             userId,
                         };
                     }),
                 )
-                .returning(cvColumns);
-            return rows.map((row) => parsedCv(row));
+                .returning({ id: resumeCv.id, title: resumeCv.title });
         }),
     get: rootProcedure
         .input(resumeDocumentIdSchema)

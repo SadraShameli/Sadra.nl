@@ -1,5 +1,6 @@
 import { relations } from 'drizzle-orm';
 
+import { account, session, user } from './schemas/auth';
 import {
     device,
     location,
@@ -18,6 +19,25 @@ import {
     liftingWorkout,
     liftingWorkoutExercise,
 } from './schemas/lifting';
+
+export const accountRelations = relations(account, ({ one }) => ({
+    user: one(user, {
+        fields: [account.userId],
+        references: [user.id],
+    }),
+}));
+
+export const sessionRelations = relations(session, ({ one }) => ({
+    user: one(user, {
+        fields: [session.userId],
+        references: [user.id],
+    }),
+}));
+
+export const userRelations = relations(user, ({ many }) => ({
+    accounts: many(account),
+    sessions: many(session),
+}));
 
 export const deviceRelations = relations(device, ({ many, one }) => ({
     location: one(location, {

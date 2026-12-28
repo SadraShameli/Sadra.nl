@@ -3,26 +3,22 @@
 import { useQuery } from '@tanstack/react-query';
 
 import type { LoadedQuery } from '~/components/LoadedContent';
-import {
-    CredentialRegistry,
-    CredentialRole,
-} from '~/lib/accounting/credentials/index';
+import { CredentialRole } from '~/lib/accounting/credentials/index';
 import { useTRPC } from '~/trpc/react';
 
+import {
+    activeConnection,
+    type Connection,
+    connectionsByRole,
+} from './connectionsByRole';
+
 export interface ActiveCredentials {
-    accounting: ActiveCredential | undefined;
+    accounting: Connection | undefined;
     connections: LoadedQuery;
     isError: boolean;
     isLoading: boolean;
-    source: ActiveCredential | undefined;
-    sources: ActiveCredential[];
-}
-
-interface ActiveCredential {
-    id: string;
-    isActive: boolean;
-    kind: string;
-    label: string;
+    source: Connection | undefined;
+    sources: Connection[];
 }
 
 export function useActiveCredentials(): ActiveCredentials {
@@ -31,26 +27,15 @@ export function useActiveCredentials(): ActiveCredentials {
         api.accounting.credentials.list.queryOptions(),
     );
     const all = credentialsQ.data ?? [];
-
-    const listByRole = (role: CredentialRole): ActiveCredential[] =>
-        all.filter(
-            (c) => CredentialRegistry.instance.get(c.kind)?.role === role,
-        );
-    const sources = listByRole(CredentialRole.Transactions);
+    const sources = connectionsByRole(all, CredentialRole.Transactions);
     return {
-        accounting: resolveActive(listByRole(CredentialRole.Accounting)),
+        accounting: activeConnection(
+            connectionsByRole(all, CredentialRole.Accounting),
+        ),
         connections: credentialsQ,
         isError: credentialsQ.isError && credentialsQ.data === undefined,
         isLoading: credentialsQ.isPending,
-        source: resolveActive(sources),
+        source: activeConnection(sources),
         sources,
     };
-}
-
-function resolveActive(
-    connections: ActiveCredential[],
-): ActiveCredential | undefined {
-    return (
-        connections.find((connection) => connection.isActive) ?? connections[0]
-    );
 }

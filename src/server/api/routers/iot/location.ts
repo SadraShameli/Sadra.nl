@@ -119,20 +119,19 @@ export const locationRouter = createTRPCRouter({
     getLocationReadings: publicProcedure
         .input(locationReadingsProperties)
         .query(async ({ ctx, input }) => {
-            const location = await getLocation(
-                { location_id: input.location.location_id },
-                ctx,
-            );
+            const [location, sensor] = await Promise.all([
+                getLocation({ location_id: input.location.location_id }, ctx),
+                input.sensor_id
+                    ? getSensor({ id: input.sensor_id }, ctx)
+                    : null,
+            ]);
 
             if (!location.data) {
                 return location;
             }
 
-            if (input.sensor_id) {
-                const sensor = await getSensor({ id: input.sensor_id }, ctx);
-                if (!sensor.data) {
-                    return { error: sensor.error, status: sensor.status };
-                }
+            if (sensor !== null && !sensor.data) {
+                return { error: sensor.error, status: sensor.status };
             }
 
             const readings = await ctx.db.query.reading.findMany({
@@ -187,7 +186,7 @@ export const locationRouter = createTRPCRouter({
 
     getLocationsWithReading: publicProcedure.query(async ({ ctx }) => {
         const latestReading = await ctx.db
-            .select()
+            .select({ created_at: reading.created_at })
             .from(reading)
             .orderBy(desc(reading.id))
             .limit(1);

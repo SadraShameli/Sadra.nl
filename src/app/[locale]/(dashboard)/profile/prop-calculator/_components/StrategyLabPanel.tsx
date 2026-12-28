@@ -27,6 +27,7 @@ import {
 } from '~/components/ui/data-table.features';
 import { Dialog } from '~/components/ui/dialog';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { useLateWindow } from '~/components/useLateWindow';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useErrorText, useLocaleFormat, useText } from '~/lib/i18n/useText';
 import {
@@ -52,7 +53,6 @@ import { nextLabScenario } from './calculatorReducer';
 import { DayStopRuleStyle, describeDayStopRule } from './describeDayStopRule';
 import { labVerdictOf } from './lab/labVerdict';
 import { LabVerdictLines } from './lab/LabVerdictLines';
-import { LabScenarioDialog } from './LabScenarioDialog';
 import { labScenarioLabel } from './labScenarioLabel';
 import { SimulationFailureNotice } from './SimulationFailureNotice';
 import type { ToolsText } from './ToolsText';
@@ -141,6 +141,11 @@ interface StrategyLabRow {
     scenario: LabScenario;
 }
 
+async function loadLabScenarioDialog() {
+    const dialog = await import('./LabScenarioDialog');
+    return dialog.LabScenarioDialog;
+}
+
 export default function StrategyLabPanel({
     activationDiscountPercent,
     commissionPerRoundTrip,
@@ -202,6 +207,12 @@ export default function StrategyLabPanel({
         .find((gap) => gap !== null);
     const [editing, setEditing] = useState<LabScenarioEdit | null>(null);
     useOnLeave(() => setEditing(null));
+    const { Part: LabScenarioDialog } = useLateWindow(
+        loadLabScenarioDialog,
+        editing,
+        setEditing,
+        null,
+    );
     const [columnsPlace, setColumnsPlace] = useState<HTMLElement | null>(null);
 
     return (
@@ -324,7 +335,7 @@ export default function StrategyLabPanel({
                 }}
                 open={editing !== null}
             >
-                {editing !== null && (
+                {editing !== null && LabScenarioDialog !== null && (
                     <LabScenarioDialog
                         initial={editing.scenario}
                         key={editing.scenario.id}

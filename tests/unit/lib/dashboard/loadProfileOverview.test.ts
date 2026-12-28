@@ -104,10 +104,7 @@ describe('loadProfileOverview', () => {
     it('still knows the newest trades and workouts after a long break', async () => {
         const at = new Date('2026-05-01T14:00:00Z');
         fake.respond = (query) => {
-            const isLimited =
-                query.text.includes('"created_at" >=') ||
-                query.text.includes('"started_at" >=');
-            if (isLimited) return [];
+            if (query.text.includes('"started_at" >=')) return [];
             if (query.text.includes('from "sadranl_trade_assessment"'))
                 return [
                     {

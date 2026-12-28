@@ -16,10 +16,14 @@ import { requireSessionUser } from '~/lib/auth/guards';
 import { serverText } from '~/lib/i18n/serverText';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
-import type { LightAssessment } from '~/lib/trading/analytics';
+import type { AnalyzedAssessment } from '~/lib/trading/analytics';
 import { shownPlanName, shownWindows } from '~/lib/trading/planText';
 import { readAssessmentDetails } from '~/lib/trading/readStoredRecords';
 import { hasUnreadableDetails } from '~/lib/trading/storedAssessment';
+import {
+    type AssessmentResult,
+    WEIGHT_CATEGORY_VALUES,
+} from '~/lib/trading/types';
 import { db, tradeAssessments, tradingPlans } from '~/server/db';
 
 export const generateMetadata = () =>
@@ -58,19 +62,16 @@ async function TradeAnalyticsContent() {
             .where(eq(tradingPlans.userId, userId)),
         db
             .select({
-                actualRiskTaken: tradeAssessments.actualRiskTaken,
                 answers: tradeAssessments.answers,
                 createdAt: tradeAssessments.createdAt,
                 executionDeviations: tradeAssessments.executionDeviations,
                 followedPlan: tradeAssessments.followedPlan,
                 grade: tradeAssessments.grade,
-                id: tradeAssessments.id,
                 outcome: tradeAssessments.outcome,
                 outcomeR: tradeAssessments.outcomeR,
                 planId: tradeAssessments.planId,
                 planSnapshot: tradeAssessments.planSnapshot,
                 result: tradeAssessments.result,
-                score: tradeAssessments.score,
             })
             .from(tradeAssessments)
             .where(eq(tradeAssessments.userId, userId))
@@ -85,22 +86,24 @@ async function TradeAnalyticsContent() {
         details: readAssessmentDetails(row),
         row,
     }));
-    const assessments: LightAssessment[] = stored.map(({ details, row }) => ({
-        actualRiskTaken: row.actualRiskTaken,
-        componentScores: details.result.componentScores,
-        createdAt: row.createdAt,
-        executionDeviations: details.executionDeviations,
-        followedPlan: row.followedPlan,
-        grade: row.grade,
-        id: row.id,
-        outcome: row.outcome,
-        outcomeR: row.outcomeR,
-        planId: row.planId,
-        planSnapshotWindows: shownWindows(text, details.planSnapshot.windows),
-        score: row.score,
-        setupType: details.answers.state?.setupType ?? null,
-        windowId: details.answers.context?.windowId ?? null,
-    }));
+    const assessments = stored.map(({ details, row }): AnalyzedAssessment => {
+        const windowId = details.answers.context?.windowId ?? null;
+        const window = shownWindows(text, details.planSnapshot.windows).find(
+            ({ id }) => id === windowId,
+        );
+        return {
+            componentScores: pointsOf(details.result.componentScores),
+            createdAt: row.createdAt,
+            executionDeviations: details.executionDeviations,
+            followedPlan: row.followedPlan,
+            grade: row.grade,
+            outcome: row.outcome,
+            outcomeR: row.outcomeR,
+            planId: row.planId,
+            window: window && { label: window.label, start: window.start },
+            windowId,
+        };
+    });
 
     return (
         <>
@@ -115,5 +118,18 @@ async function TradeAnalyticsContent() {
                 }
             />
         </>
+    );
+}
+
+function pointsOf(
+    scores: Partial<AssessmentResult['componentScores']>,
+): NonNullable<AnalyzedAssessment['componentScores']> {
+    return Object.fromEntries(
+        WEIGHT_CATEGORY_VALUES.flatMap((category) => {
+            const score = scores[category];
+            return score === undefined || score.max <= 0
+                ? []
+                : [[category, { earned: score.earned, max: score.max }]];
+        }),
     );
 }

@@ -1,3 +1,4 @@
+import { eq } from 'drizzle-orm';
 import 'server-only';
 
 import {
@@ -7,11 +8,22 @@ import {
 import { createTRPCRouter, protectedProcedure } from '~/server/api/trpc';
 import { liftingSettings } from '~/server/db';
 
+const SHOWN_SETTINGS = {
+    availablePlatesKg: liftingSettings.availablePlatesKg,
+    barWeightKg: liftingSettings.barWeightKg,
+    defaultRestSeconds: liftingSettings.defaultRestSeconds,
+    unitDistance: liftingSettings.unitDistance,
+    unitLength: liftingSettings.unitLength,
+    unitWeight: liftingSettings.unitWeight,
+    weekStart: liftingSettings.weekStart,
+};
+
 export const liftingSettingsRouter = createTRPCRouter({
     get: protectedProcedure.query(async ({ ctx }) => {
-        const existing = await ctx.db.query.liftingSettings.findFirst({
-            where: (s, { eq: equals }) => equals(s.userId, ctx.userId),
-        });
+        const [existing] = await ctx.db
+            .select(SHOWN_SETTINGS)
+            .from(liftingSettings)
+            .where(eq(liftingSettings.userId, ctx.userId));
         if (existing) {
             return {
                 ...existing,
@@ -28,7 +40,7 @@ export const liftingSettingsRouter = createTRPCRouter({
                 set: { userId: ctx.userId },
                 target: liftingSettings.userId,
             })
-            .returning();
+            .returning(SHOWN_SETTINGS);
         if (!created) {
             throw new Error('Failed to initialize lifting settings');
         }

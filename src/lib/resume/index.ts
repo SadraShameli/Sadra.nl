@@ -1,3 +1,4 @@
+export { copyTitle } from './copyTitle';
 export {
     createCvSection,
     defaultCvSections,

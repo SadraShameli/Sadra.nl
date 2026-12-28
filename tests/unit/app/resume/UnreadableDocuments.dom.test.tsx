@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -83,7 +84,11 @@ describe('a stored resume document that cannot be read', () => {
         (_noun, list) => {
             expect(Locale.English).toBe('en');
             act(() => {
-                root.render(list);
+                root.render(
+                    <QueryClientProvider client={new QueryClient()}>
+                        {list}
+                    </QueryClientProvider>,
+                );
             });
             expect(container.textContent).toContain('Damaged');
             expect(container.textContent).toContain(

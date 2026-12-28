@@ -30,7 +30,6 @@ function loggedSet(changes: Partial<LoggedSet> = {}): LoggedSet {
         tempo: null,
         type: 'working',
         weightKg: 147.5,
-        workoutExerciseId: 'exercise',
         ...changes,
     };
 }
@@ -180,9 +179,26 @@ describe('SetRow', () => {
         render(loggedSet({ completedAt: DONE_AT }));
         type('reps', '6');
         await submit();
+        expect(input('reps').value).toBe('6');
         expect(
             container.querySelector('button[type="submit"]')?.textContent,
         ).toBe('Save');
+    });
+
+    it('holds nothing while a changed set is still being saved', async () => {
+        const { promise, resolve } = Promise.withResolvers<boolean>();
+        onSave.mockReturnValue(promise);
+        render(loggedSet({ completedAt: DONE_AT }));
+        type('weight', '150');
+        await submit();
+        expect(input('weight').value).toBe('150');
+        expect(
+            container.querySelector('[data-slot="set-done"]'),
+        ).not.toBeNull();
+        await act(async () => {
+            resolve(true);
+            await promise;
+        });
     });
 
     it('says what is wrong with an RPE of 12 and does not save it', async () => {

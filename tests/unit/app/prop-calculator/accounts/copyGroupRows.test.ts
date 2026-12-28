@@ -4,6 +4,7 @@ import { ACCOUNTS_TEXT } from '~tests/stubs/accountsText';
 import { englishErrorText, englishOf } from '~tests/stubs/engineText';
 
 import {
+    changedCopyGroupRows,
     type CopyGroupAccount,
     copyGroupNameError,
     copyGroupRows,
@@ -523,5 +524,57 @@ describe('copyGroupNameError', () => {
         expect(englishErrorText(copyGroupNameError('Main‮copy') ?? '')).toMatch(
             /^The name of the group must be one line/,
         );
+    });
+});
+
+describe('changedCopyGroupRows', () => {
+    const rowsAfter = (changes: Parameters<typeof changedCopyGroupRows>[4]) => {
+        const { groups, unassigned } = changedCopyGroupRows(
+            ACCOUNT_DETAIL_TEXT,
+            ACCOUNTS_TEXT,
+            [MAIN, SPARE],
+            [account('a', { copyGroupId: MAIN.id }), account('b')],
+            changes,
+        );
+        return {
+            groups: groups.map(({ group, members }) => [
+                group.id,
+                members.map(({ id }) => id),
+            ]),
+            unassigned: unassigned.map(({ id }) => id),
+        };
+    };
+
+    it('moves a member before the server has answered', () => {
+        expect(
+            rowsAfter({
+                moved: [
+                    { accountId: 'a', copyGroupId: null },
+                    { accountId: 'b', copyGroupId: SPARE.id },
+                ],
+                removedGroupIds: new Set(),
+            }),
+        ).toEqual({
+            groups: [
+                [MAIN.id, []],
+                [SPARE.id, ['b']],
+            ],
+            unassigned: ['a'],
+        });
+    });
+
+    it('frees the members of a group that is being deleted', () => {
+        expect(
+            rowsAfter({ moved: [], removedGroupIds: new Set([MAIN.id]) }),
+        ).toEqual({ groups: [[SPARE.id, []]], unassigned: ['a', 'b'] });
+    });
+
+    it('leaves an account where it is while its new group is not in the list yet', () => {
+        expect(
+            rowsAfter({
+                moved: [{ accountId: 'b', copyGroupId: 'group-new' }],
+                removedGroupIds: new Set(),
+            }).unassigned,
+        ).toEqual(['b']);
     });
 });

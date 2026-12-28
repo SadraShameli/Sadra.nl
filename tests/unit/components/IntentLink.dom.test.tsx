@@ -15,7 +15,7 @@ vi.mock('next/link', () => ({
         children,
         prefetch,
         ...properties
-    }: ComponentProps<'a'> & { prefetch: boolean }) => (
+    }: ComponentProps<'a'> & { prefetch: 'auto' | boolean }) => (
         <a data-ahead={prefetch} {...properties}>
             {children}
         </a>
@@ -70,6 +70,11 @@ describe('a page that is loaded ahead', () => {
         container.remove();
         vi.useRealTimers();
         vi.unstubAllGlobals();
+    });
+
+    it('has its frame loaded ahead before anybody reaches it', () => {
+        render(<ContactLink />);
+        expect(link().dataset.ahead).toBe('auto');
     });
 
     it.each([

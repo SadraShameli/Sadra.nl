@@ -1,6 +1,6 @@
 'use client';
 
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useIsMutating, useQuery, useQueryClient } from '@tanstack/react-query';
 import { addDays } from 'date-fns';
 import { AlertCircle, ChevronDown, Download, StopCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -168,6 +168,17 @@ export function AccountingDashboard() {
     const accountingCredentialId = accounting?.id ?? '';
     const api = useTRPC();
     const queryClient = useQueryClient();
+    const savingRules = useIsMutating({
+        mutationKey: api.accounting.rules.pathKey(),
+    });
+    const savingBankAccounts = useIsMutating({
+        mutationKey: api.accounting.bankAccounts.pathKey(),
+    });
+    const savingConnection = useIsMutating({
+        mutationKey: api.accounting.credentials.setActive.mutationKey(),
+    });
+    const isSavingSettings =
+        savingRules + savingBankAccounts + savingConnection > 0;
     const startDateId = useId();
     const startDateNoteId = useId();
     const todayDate = useToday();
@@ -350,9 +361,14 @@ export function AccountingDashboard() {
             method: 'POST',
             url: apiRoutes.accounting.run,
         });
-        await queryClient.refetchQueries(
-            api.accounting.runs.unread.pathFilter(),
-        );
+        await Promise.all([
+            queryClient.invalidateQueries(
+                api.accounting.runs.list.pathFilter(),
+            ),
+            queryClient.invalidateQueries(
+                api.accounting.runs.unread.pathFilter(),
+            ),
+        ]);
     };
     const hasStarted = stream.running || stream.events.length > 0;
 
@@ -493,7 +509,11 @@ export function AccountingDashboard() {
                             </Button>
                         ) : null}
                         <Button
-                            disabled={stream.running || isStartDateResolving}
+                            disabled={
+                                stream.running ||
+                                isStartDateResolving ||
+                                isSavingSettings
+                            }
                             onClick={handleRun}
                         >
                             <Download /> {t('run')}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
@@ -13,6 +13,10 @@ import {
     choiceSchema,
     requiredMoneyTextSchema,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/recordFieldSchemas';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { FormDialog } from '~/components/FormDialog';
 import {
     FormControlField,
@@ -63,7 +67,7 @@ export function TransferForm({
     const { t } = useText('propAccountPages.ledger');
     const accountsText = useText('propAccounts');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const create = useMutation(
         api.propAccounts.bankroll.create.mutationOptions(),
     );
@@ -91,16 +95,14 @@ export function TransferForm({
                         toast.success(t('transfer.saved'));
                     }
                     onDone();
+                    void refreshAfter(PropChange.Transfer);
                 } catch (error) {
                     toast.error(
                         error instanceof Error
                             ? error.message
                             : t('couldNotSave'),
                     );
-                } finally {
-                    await queryClient.invalidateQueries(
-                        api.propAccounts.pathFilter(),
-                    );
+                    void refreshAfter(PropChange.Anything);
                 }
             }}
             pending={form.formState.isSubmitting}

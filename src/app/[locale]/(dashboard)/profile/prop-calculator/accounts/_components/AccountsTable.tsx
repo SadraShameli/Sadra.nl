@@ -163,13 +163,13 @@ export function AccountsTableWithValues({
     const [filters, setFilters] = useState<AccountListFilters>(
         DEFAULT_ACCOUNT_LIST_FILTERS,
     );
-    const archiving = useAccountArchiving();
-    const removal = useAccountRemoval();
 
     const isPending = useIsPagePending() || accountsQuery.isPending;
     const accounts = accountsQuery.data;
+    const archiving = useAccountArchiving(accounts ?? []);
+    const removal = useAccountRemoval(accounts ?? []);
     const snapshots = snapshotsQuery.data;
-    const rows = useMemo(
+    const storedRows = useMemo(
         () =>
             accounts === undefined
                 ? []
@@ -183,12 +183,14 @@ export function AccountsTableWithValues({
                   ),
         [accountsText, accounts, snapshots, text, values],
     );
-    const visible = useMemo(
-        () =>
-            filterAccountRows(rows, filters).toSorted((left, right) =>
-                compareAccountRows(format, left, right),
-            ),
-        [format, rows, filters],
+    const rows = storedRows
+        .filter(({ account }) => !removal.removedIds.has(account.id))
+        .map((row) => ({
+            ...row,
+            isArchived: archiving.isArchived(row.account),
+        }));
+    const visible = filterAccountRows(rows, filters).toSorted((left, right) =>
+        compareAccountRows(format, left, right),
     );
     const groupNames = useMemo(
         () =>
@@ -207,7 +209,7 @@ export function AccountsTableWithValues({
             />
         );
     }
-    if (!isPending && accounts?.length === 0) {
+    if (!isPending && rows.length === 0) {
         return (
             <EmptyStatePanel
                 action={<FirstSteps />}
@@ -221,9 +223,7 @@ export function AccountsTableWithValues({
     const ownFirmKeys = new Set(
         rows.map(({ account }) => firmKeyId(firmKeyOf(account))),
     );
-    const hasArchived = (accounts ?? []).some(
-        (account) => account.archivedAt !== null,
-    );
+    const hasArchived = rows.some(({ isArchived }) => isArchived);
     const listedRows = filterAccountRows(rows, {
         ...DEFAULT_ACCOUNT_LIST_FILTERS,
         includeArchived: filters.includeArchived,
@@ -331,12 +331,11 @@ export function AccountsTableWithValues({
                                         archiving.toggle(row.account);
                                     },
                                     onDelete: () => {
-                                        removal.remove(row.account);
+                                        removal.remove(row.account.id);
                                     },
                                 }),
                             isPendingOf: ({ account }) =>
-                                archiving.isPendingFor(account.id) ||
-                                removal.isPendingFor(account.id),
+                                archiving.isPendingFor(account.id),
                             labelOf: ({ account }) => account.label,
                         }),
                     ]}
@@ -657,18 +656,17 @@ function AccountNameCell({
     const accountsText = useText('propAccounts');
     const { t } = text;
     const { account } = row;
-    const status =
-        account.archivedAt === null
-            ? account.status === AccountStatus.Active
-                ? null
-                : {
-                      label: accountStatusLabel(text, account.status),
-                      tone: ACCOUNT_STATUS_TONE[account.status],
-                  }
-            : {
-                  label: t('accounts.archived'),
-                  tone: ACCOUNT_STATUS_TONE[AccountStatus.Closed],
-              };
+    const status = row.isArchived
+        ? {
+              label: t('accounts.archived'),
+              tone: ACCOUNT_STATUS_TONE[AccountStatus.Closed],
+          }
+        : account.status === AccountStatus.Active
+          ? null
+          : {
+                label: accountStatusLabel(text, account.status),
+                tone: ACCOUNT_STATUS_TONE[account.status],
+            };
     const details = [
         accountStageLabel(accountsText, account.stage),
         accountFirmLabel(accountsText, account, externalFirms),
@@ -724,7 +722,7 @@ function AccountNameCell({
 
 function accountRowActions(
     { t }: AccountDetailText,
-    { account, isReadOnly }: AccountListRow,
+    { account, isArchived, isReadOnly }: AccountListRow,
     {
         onArchiveToggle,
         onDelete,
@@ -745,8 +743,14 @@ function accountRowActions(
             isDisabled: isReadOnly,
             label: { standard: StandardRowAction.Edit },
         }),
-        account.archivedAt === null
+        isArchived
             ? {
+                  icon: ArchiveRestore,
+                  kind: RowActionKind.Select,
+                  label: t('accounts.actions.restore'),
+                  onSelect: onArchiveToggle,
+              }
+            : {
                   confirm: {
                       confirmLabel: t('accounts.actions.archive'),
                       description: t('accounts.actions.archiveDescription'),
@@ -757,12 +761,6 @@ function accountRowActions(
                   icon: Archive,
                   kind: RowActionKind.Select,
                   label: t('accounts.actions.archive'),
-                  onSelect: onArchiveToggle,
-              }
-            : {
-                  icon: ArchiveRestore,
-                  kind: RowActionKind.Select,
-                  label: t('accounts.actions.restore'),
                   onSelect: onArchiveToggle,
               },
         deleteRowAction({
