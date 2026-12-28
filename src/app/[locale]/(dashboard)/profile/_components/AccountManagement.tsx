@@ -434,20 +434,27 @@ function CreateUserDialog({
 }
 
 async function loadUsers(): Promise<UserRow[]> {
-    const users: UserRow[] = [];
-    for (;;) {
-        const { data, error } = await authClient.admin.listUsers({
-            query: {
-                limit: USERS_PAGE_SIZE,
-                offset: users.length,
-                sortBy: 'email',
-                sortDirection: 'asc',
-            },
-        });
-        if (error) throw new UserListError(error.message);
-        users.push(...data.users);
-        if (data.users.length < USERS_PAGE_SIZE) return users;
-    }
+    const { total, users } = await loadUsersFrom(0);
+    const pageCount = Math.ceil(total / USERS_PAGE_SIZE);
+    const otherPages = await Promise.all(
+        Array.from({ length: Math.max(0, pageCount - 1) }, (_, index) =>
+            loadUsersFrom((index + 1) * USERS_PAGE_SIZE),
+        ),
+    );
+    return [...users, ...otherPages.flatMap((page) => page.users)];
+}
+
+async function loadUsersFrom(offset: number) {
+    const { data, error } = await authClient.admin.listUsers({
+        query: {
+            limit: USERS_PAGE_SIZE,
+            offset,
+            sortBy: 'email',
+            sortDirection: 'asc',
+        },
+    });
+    if (error) throw new UserListError(error.message);
+    return data;
 }
 
 function RoleBadge({ role }: { role: string }) {
