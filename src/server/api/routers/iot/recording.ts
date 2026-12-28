@@ -13,7 +13,7 @@ import {
     type ContextType,
     createTRPCRouter,
     deviceProcedure,
-    protectedProcedure,
+    publicProcedure,
 } from '~/server/api/trpc';
 import {
     type PublicRecording,
@@ -192,19 +192,19 @@ export const recordingsRouter = createTRPCRouter({
             return { ok: true };
         }),
 
-    getRecordingNoFile: protectedProcedure
+    getRecordingNoFile: publicProcedure
         .input(recordingProperties)
         .query(async ({ ctx, input }) => {
             return await getRecordingNoFile(input, ctx);
         }),
 
-    getRecordings: protectedProcedure
+    getRecordings: publicProcedure
         .input(recordingsPageProperties.prefault({}))
         .query(async ({ ctx, input }) => {
             return { data: await findPublicRecordings(ctx, input) };
         }),
 
-    getRecordingsNoFile: protectedProcedure
+    getRecordingsNoFile: publicProcedure
         .input(recordingsPageProperties.prefault({}))
         .query(async ({ ctx, input }) => {
             return await getRecordingsNoFile(input, ctx);

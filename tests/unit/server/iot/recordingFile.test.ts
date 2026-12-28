@@ -22,7 +22,6 @@ vi.mock('~/server/db', () => ({
 }));
 vi.mock('~/lib/auth/server', () => ({
     auth: { api: { getSession: vi.fn() } },
-    getServerSession: () => Promise.resolve({ user: { id: 'u1' } }),
 }));
 vi.mock('~/lib/email', () => ({}));
 vi.mock('~/lib/notify', () => ({ scheduleFanOut: vi.fn() }));

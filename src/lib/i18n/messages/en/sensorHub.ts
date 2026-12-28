@@ -96,8 +96,6 @@ export const sensorHubMessages = {
         download: 'Download recording',
         emptyTitle: 'No recordings yet',
         loading: 'Loading recordings',
-        logIn: 'Log in',
-        loginNeeded: 'Log in to listen to the recordings.',
         next: 'Next',
         noMatches: 'No recordings found',
         nowPlaying: 'Now playing',

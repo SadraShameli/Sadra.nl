@@ -1,12 +1,9 @@
-import { TRPCError } from '@trpc/server';
 import { type NextRequest, NextResponse } from 'next/server';
 
-import { getServerSession } from '~/lib/auth/server';
 import {
     contentDisposition,
     ContentDispositionType,
 } from '~/lib/contentDisposition';
-import { errorText } from '~/lib/i18n/ErrorText';
 import {
     idPathParameterSchema,
     MAX_RECORDING_BYTES,
@@ -18,17 +15,10 @@ import {
     authenticateDevice,
     DEVICE_MISMATCH_MESSAGE,
 } from '~/server/api/deviceAuthentication';
-import {
-    privateJson,
-    readBodyWithin,
-    restErrorResponse,
-} from '~/server/api/restRequest';
+import { readBodyWithin, restErrorResponse } from '~/server/api/restRequest';
 import { db } from '~/server/db';
-import {
-    type ByteRange,
-    findRecordingFile,
-    readRecordingBytes,
-} from '~/server/iot/RecordingFile';
+import { type ByteRange, findRecordingFile } from '~/server/iot/RecordingFile';
+import { recordingStream } from '~/server/iot/recordingStream';
 import { caller } from '~/trpc/server';
 
 export async function GET(
@@ -38,16 +28,6 @@ export async function GET(
     const parsed = parseRouteParameters(idPathParameterSchema, await params);
     if (parsed.response) return parsed.response;
 
-    if ((await getServerSession()) === null) {
-        return restErrorResponse(
-            new TRPCError({
-                code: 'UNAUTHORIZED',
-                message: errorText('trpc.unauthorized'),
-            }),
-            'iot.recording.read',
-        );
-    }
-
     const { id } = parsed.data;
     const recording = await findRecordingFile(id);
     if (recording === null) return recordingMissing(id);
@@ -56,7 +36,7 @@ export async function GET(
     const etag = `"${id}-${size}-${recording.createdAt.getTime()}"`;
     const baseHeaders = {
         'Accept-Ranges': 'bytes',
-        'Cache-Control': 'private, no-cache',
+        'Cache-Control': 'no-cache',
         'Content-Disposition': contentDisposition(
             ContentDispositionType.Attachment,
             recordingFileName(recording.fileName),
@@ -76,22 +56,17 @@ export async function GET(
             status: 416,
         });
     }
-    const bytes = await readRecordingBytes(
-        id,
-        range ?? { end: size - 1, start: 0 },
-    );
-    return bytes === null
-        ? recordingMissing(id)
-        : new Response(new Uint8Array(bytes), {
-              headers: {
-                  ...baseHeaders,
-                  'Content-Length': bytes.length.toString(),
-                  ...(range !== null && {
-                      'Content-Range': `bytes ${range.start}-${range.end}/${size}`,
-                  }),
-              },
-              status: range === null ? 200 : 206,
-          });
+    const sent = range ?? { end: size - 1, start: 0 };
+    return new Response(recordingStream(id, sent), {
+        headers: {
+            ...baseHeaders,
+            'Content-Length': String(sent.end - sent.start + 1),
+            ...(range !== null && {
+                'Content-Range': `bytes ${range.start}-${range.end}/${size}`,
+            }),
+        },
+        status: range === null ? 200 : 206,
+    });
 }
 
 export async function POST(
@@ -158,9 +133,9 @@ function parseRangeHeader(
 }
 
 function recordingMissing(id: number): Response {
-    return privateJson(
+    return NextResponse.json(
         { error: `Recording id ${id} not found`, status: 404 },
-        404,
+        { status: 404 },
     );
 }
 

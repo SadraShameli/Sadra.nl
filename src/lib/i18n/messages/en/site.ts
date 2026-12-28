@@ -172,7 +172,7 @@ export const siteMessages = {
             },
             sensorHub: {
                 name: 'Sensor Hub',
-                text: 'IoT devices submit sensor readings and audio recordings, some of them made at home. Readings are public: anyone can view them on this site. Only people who are logged in can play the recordings.',
+                text: 'IoT devices submit sensor readings and audio recordings, some of them made at home. Both are public: anyone can view the readings and play the recordings on this site.',
             },
             session: {
                 name: 'Session data',

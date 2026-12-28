@@ -31,9 +31,7 @@ describe('recording.getRecordings', () => {
         )({
             db: database,
             headers: new Headers(),
-            session: {
-                user: { email: 'someone@example.com', id: 'u1', role: 'user' },
-            } as never,
+            session: null,
         });
 
         const result = await caller.recording.getRecordings();

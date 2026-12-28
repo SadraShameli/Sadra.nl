@@ -12,7 +12,6 @@ vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', () => ({ db: {} }));
 vi.mock('~/lib/auth/server', () => ({
     auth: { api: { getSession: vi.fn() } },
-    getServerSession: () => Promise.resolve({ user: { id: 'u1' } }),
 }));
 vi.mock('~/lib/email', () => ({}));
 vi.mock('~/lib/notify', () => ({ scheduleFanOut: vi.fn() }));
@@ -22,6 +21,7 @@ vi.mock('~/server/iot/RecordingFile', () => ({
     readRecordingBytes: mocks.readRecordingBytes,
 }));
 
+const PART_BYTES = 1024 * 1024;
 const PARTIAL_CONTENT = 206;
 const RANGE_NOT_SATISFIABLE = 416;
 const NOT_MODIFIED = 304;
@@ -82,6 +82,29 @@ describe('GET /api/recording/[id] ranges', () => {
         const response = await requestWith({ 'if-none-match': ETAG });
         expect(response.status).toBe(NOT_MODIFIED);
         expect(mocks.readRecordingBytes).not.toHaveBeenCalled();
+    });
+
+    it('reads a large file in parts, one after the other', async () => {
+        const size = 2.5 * PART_BYTES;
+        mocks.findRecordingFile.mockResolvedValue({
+            createdAt: CREATED_AT,
+            fileName: 'clip.wav',
+            size,
+        });
+        const response = await requestWith({});
+        const body = await response.arrayBuffer();
+        expect(body.byteLength).toBe(size);
+        expect(mocks.readRecordingBytes.mock.calls).toEqual([
+            [7, { end: PART_BYTES - 1, start: 0 }],
+            [7, { end: 2 * PART_BYTES - 1, start: PART_BYTES }],
+            [7, { end: size - 1, start: 2 * PART_BYTES }],
+        ]);
+    });
+
+    it('breaks off when the recording is deleted while it is sent', async () => {
+        mocks.readRecordingBytes.mockResolvedValue(null);
+        const response = await requestWith({});
+        await expect(response.arrayBuffer()).rejects.toThrow('was deleted');
     });
 
     it('sends the whole file when the kept part is of another file', async () => {

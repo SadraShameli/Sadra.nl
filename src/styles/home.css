@@ -488,30 +488,6 @@
         }
     }
 
-    @media (prefers-reduced-motion: no-preference) and (width >= 1024px) and (height >= 700px) {
-        .recordings:has(.recording-login):not(:has(.app-recording__video)) {
-            --shared-scroll: calc(110svh + 12.5rem);
-
-            .recordings__intro {
-                margin-bottom: calc(-1 * var(--shared-scroll));
-                pointer-events: none;
-                position: relative;
-                z-index: 1;
-            }
-
-            .recordings__intro::after {
-                content: '';
-                display: block;
-                height: var(--shared-scroll);
-            }
-
-            .recordings__words {
-                position: sticky;
-                top: calc(50svh - 15rem);
-            }
-        }
-    }
-
     .flat-record {
         --record-size: min(64vw, 40svh);
 

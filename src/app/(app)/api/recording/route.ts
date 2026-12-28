@@ -1,10 +1,10 @@
-import type { NextRequest } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 
 import {
     parseSearchParameters,
     recordingsPageQuerySchema,
 } from '~/lib/schemas/api';
-import { privateJson, restErrorResponse } from '~/server/api/restRequest';
+import { restErrorResponse } from '~/server/api/restRequest';
 import { caller } from '~/trpc/server';
 
 export async function GET(request: NextRequest) {
@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
 
     try {
         const result = await caller.recording.getRecordings(page.data);
-        return privateJson(result.data);
+        return NextResponse.json(result.data);
     } catch (error) {
         return restErrorResponse(error, 'iot.recording.list');
     }

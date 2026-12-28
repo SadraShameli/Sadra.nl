@@ -22,7 +22,6 @@ import {
     adminProcedure,
     type ContextType,
     createTRPCRouter,
-    protectedProcedure,
     publicProcedure,
 } from '~/server/api/trpc';
 import type { Result } from '~/server/api/types/types';
@@ -157,7 +156,7 @@ export const locationRouter = createTRPCRouter({
             };
         }),
 
-    getLocationRecordings: protectedProcedure
+    getLocationRecordings: publicProcedure
         .input(locationRecordingsProperties)
         .query(async ({ ctx, input }): Promise<Result<PublicRecording[]>> => {
             const location = await getLocation(

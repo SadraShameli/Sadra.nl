@@ -101,8 +101,6 @@ export const dutchSensorHubMessages: Translated<typeof sensorHubMessages> = {
         download: 'Opname downloaden',
         emptyTitle: 'Nog geen opnames',
         loading: 'Opnames laden',
-        logIn: 'Inloggen',
-        loginNeeded: 'Log in om de opnames te beluisteren.',
         next: 'Volgende',
         noMatches: 'Geen opnames gevonden',
         nowPlaying: 'Speelt nu',

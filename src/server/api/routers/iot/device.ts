@@ -162,7 +162,7 @@ export const deviceRouter = createTRPCRouter({
             return { data: readingsRecord };
         }),
 
-    getDeviceRecordings: protectedProcedure
+    getDeviceRecordings: publicProcedure
         .input(deviceRecordingsProperties)
         .query(async ({ ctx, input }): Promise<Result<PublicRecording[]>> => {
             const device = await getDevice(

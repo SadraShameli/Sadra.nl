@@ -153,20 +153,51 @@ const PROCEDURES: [
 ];
 
 describe.each(PROCEDURES)('%s', (_name, read) => {
-    it('refuses a visitor before it looks up a recording', async () => {
+    it('answers a visitor the same as anyone who is logged in', async () => {
+        const visitor = setup(VISITOR);
+        const answer = await read(visitor.caller);
+        expect(recordingQueries(visitor.queries)).toHaveLength(1);
+        expect(answer).toEqual(await read(setup(MEMBER).caller));
+    });
+
+    it('sends no audio, key or person along', async () => {
         const { caller, queries } = setup(VISITOR);
-        await expect(read(caller)).rejects.toMatchObject({
+        await read(caller);
+        for (const { text } of queries) {
+            expect(text).not.toMatch(/"(?:file|token_hash|user_id|email)"/u);
+        }
+    });
+});
+
+const REFUSED: [
+    string,
+    (caller: ReturnType<typeof createTestCaller>) => Promise<unknown>,
+][] = [
+    ['recording.listAdmin', (c) => c.recording.listAdmin()],
+    ['recording.delete', (c) => c.recording.delete({ id: 11 })],
+    [
+        'recording.rename',
+        (c) => c.recording.rename({ file_name: 'a.wav', id: 11 }),
+    ],
+    [
+        'recording.createAdmin',
+        (c) => c.recording.createAdmin({ deviceId: 7, fileBase64: 'AQID' }),
+    ],
+    ['device.getDevices', (c) => c.device.getDevices()],
+    ['device.listAdmin', (c) => c.device.listAdmin()],
+    ['location.listAdmin', (c) => c.location.listAdmin()],
+];
+
+it.each(REFUSED)(
+    '%s still refuses a visitor before it asks the database',
+    async (_name, ask) => {
+        const { caller, queries } = setup(VISITOR);
+        await expect(ask(caller)).rejects.toMatchObject({
             code: 'UNAUTHORIZED',
         });
         expect(queries).toHaveLength(0);
-    });
-
-    it('answers anyone who is logged in', async () => {
-        const { caller, queries } = setup(MEMBER);
-        await expect(read(caller)).resolves.toBeDefined();
-        expect(recordingQueries(queries)).toHaveLength(1);
-    });
-});
+    },
+);
 
 function request(path: string, headers: Record<string, string> = {}) {
     return new NextRequest(`http://localhost${path}`, { headers });
@@ -186,7 +217,9 @@ const ROUTES: [string, () => Promise<Response>, number][] = [
         () =>
             getRecordingRoute(
                 request('/api/recording/11', { range: 'bytes=0-1' }),
-                { params: Promise.resolve({ id: '11' }) },
+                {
+                    params: Promise.resolve({ id: '11' }),
+                },
             ),
         206,
     ],
@@ -195,7 +228,9 @@ const ROUTES: [string, () => Promise<Response>, number][] = [
         () =>
             getRecordingRoute(
                 request('/api/recording/11', { range: 'bytes=900-' }),
-                { params: Promise.resolve({ id: '11' }) },
+                {
+                    params: Promise.resolve({ id: '11' }),
+                },
             ),
         416,
     ],
@@ -223,21 +258,13 @@ const ROUTES: [string, () => Promise<Response>, number][] = [
 ];
 
 describe.each(ROUTES)('GET %s', (_name, get, status) => {
-    it('answers 401 to a visitor before it looks up a recording', async () => {
-        const { queries } = setup(VISITOR);
-        const response = await get();
-        expect(response.status).toBe(401);
-        expect(await response.json()).toEqual({ error: 'Log in to continue' });
-        expect(queries).toHaveLength(0);
-    });
-
-    it('answers anyone who is logged in, and is never stored by a shared cache', async () => {
-        setup(MEMBER);
+    it.each([
+        ['a visitor', VISITOR],
+        ['anyone who is logged in', MEMBER],
+    ])('answers %s', async (_who, session) => {
+        setup(session);
         const response = await get();
         expect(response.status).toBe(status);
-        expect(response.headers.get('Cache-Control')).toMatch(
-            /^private, no-(?:cache|store)$/u,
-        );
     });
 });
 
@@ -256,6 +283,14 @@ it('still stores the upload of a device that has a key but no login', async () =
     expect(
         queries.filter((query) => writeTable(query) === RECORDING_TABLE),
     ).toHaveLength(1);
+});
+
+it('lets a browser keep the audio only as long as the recording is there', async () => {
+    setup(VISITOR);
+    const response = await getRecordingRoute(request('/api/recording/11'), {
+        params: Promise.resolve({ id: '11' }),
+    });
+    expect(response.headers.get('Cache-Control')).toBe('no-cache');
 });
 
 it('keeps the sensor readings public', async () => {

@@ -1,11 +1,7 @@
-import { Suspense } from 'react';
-
-import { getServerSession } from '~/lib/auth/server';
 import type { LoopingVideo } from '~/lib/site/content';
 
 import { HeadphoneStage } from './HeadphoneStage';
-import { LoadedRecordingPlayer } from './LoadedRecordingPlayer';
-import { RecordingLogin } from './RecordingLogin';
+import { NearRecordingPlayer } from './NearRecordingPlayer';
 
 export function RecordingSection({
     decorVideo,
@@ -14,14 +10,7 @@ export function RecordingSection({
 }) {
     return (
         <HeadphoneStage video={decorVideo}>
-            <Suspense fallback={<RecordingLogin />}>
-                <SessionRecordings />
-            </Suspense>
+            <NearRecordingPlayer />
         </HeadphoneStage>
     );
-}
-
-export async function SessionRecordings() {
-    const session = await getServerSession();
-    return session === null ? <RecordingLogin /> : <LoadedRecordingPlayer />;
 }

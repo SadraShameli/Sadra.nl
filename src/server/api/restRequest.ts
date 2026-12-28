@@ -29,10 +29,6 @@ export function parseJsonBody(body: Buffer): unknown {
     }
 }
 
-export function privateJson(body: unknown, status = 200): NextResponse {
-    return NextResponse.json(body, { headers: PRIVATE_HEADERS, status });
-}
-
 export async function readBodyWithin(
     request: NextRequest,
     maxBytes: number,

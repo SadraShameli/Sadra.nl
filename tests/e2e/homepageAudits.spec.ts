@@ -1,7 +1,6 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
 
 import { resting } from './support/resting';
-import { PRIVATE, rootTest } from './support/rootSession';
 
 const MAX_POSTER_BYTES = 64 * 1024;
 const MAX_POSTER_WIDTH = 1200;
@@ -725,25 +724,23 @@ test('the record player keeps a plain Spotify card when its script is blocked', 
     ).toBeInViewport({ timeout: 10_000 });
 });
 
-rootTest(
-    'recording controls expose distinct accessible slider names',
-    PRIVATE,
-    async ({ page }) => {
-        await page.goto('/#recordings');
-        await expect(page.locator('.app-recording')).toBeVisible({
-            timeout: 10_000,
-        });
-        await expect(
-            page.getByRole('slider', {
-                exact: true,
-                name: 'Playback position',
-            }),
-        ).toBeVisible();
-        await expect(
-            page.getByRole('slider', { exact: true, name: 'Playback volume' }),
-        ).toBeVisible();
-    },
-);
+test('recording controls expose distinct accessible slider names', async ({
+    page,
+}) => {
+    await page.goto('/#recordings');
+    await expect(page.locator('.app-recording')).toBeVisible({
+        timeout: 10_000,
+    });
+    await expect(
+        page.getByRole('slider', {
+            exact: true,
+            name: 'Playback position',
+        }),
+    ).toBeVisible();
+    await expect(
+        page.getByRole('slider', { exact: true, name: 'Playback volume' }),
+    ).toBeVisible();
+});
 
 test('video posters stay within the homepage image delivery budget', async ({
     page,
@@ -811,12 +808,11 @@ test('sensor data waits for the visitor to approach the panels', async ({
     await expect(page.locator('.app-recording')).toBeVisible({
         timeout: 10_000,
     });
-    await expect(
-        page.getByText('Log in to listen to the recordings.'),
-    ).toBeVisible();
-    expect(requests.some((path) => path.includes('getRecordingsNoFile'))).toBe(
-        false,
-    );
+    await expect
+        .poll(() =>
+            requests.some((path) => path.includes('getRecordingsNoFile')),
+        )
+        .toBe(true);
 });
 
 test('nothing on the page is wider than a phone screen, so the hero stays pinned', async ({
@@ -951,58 +947,54 @@ for (const viewport of [
     { height: 768, width: 1024 },
     { height: 900, width: 1440 },
 ]) {
-    rootTest(
-        `the recording player stays usable while the headphones come apart at ${viewport.width}x${viewport.height}`,
-        PRIVATE,
-        async ({ page }) => {
-            await page.setViewportSize(viewport);
-            await page.goto('/#recordings');
-            const recorder = page.locator('.app-recording');
-            await expect(recorder.locator('canvas')).toBeAttached({
-                timeout: 10_000,
-            });
-            const bounds = await recorder.boundingBox();
-            expect(bounds?.height).toBeGreaterThan(viewport.height * 1.5);
-            for (const share of [0.05, 0.5, 0.95]) {
-                await scrollThrough(recorder, share);
-                await expect(
-                    recorder.getByRole('button', {
-                        name: 'Download recording',
-                    }),
-                ).toBeInViewport({ ratio: 1 });
-                await expect(recorder.getByRole('searchbox')).toBeInViewport({
-                    ratio: 1,
-                });
-                await recorder.getByRole('searchbox').click();
-            }
-        },
-    );
-}
-
-rootTest(
-    'a long recording list scrolls inside the pinned player on a short screen',
-    PRIVATE,
-    async ({ page }) => {
-        await page.setViewportSize({ height: 650, width: 1366 });
+    test(`the recording player stays usable while the headphones come apart at ${viewport.width}x${viewport.height}`, async ({
+        page,
+    }) => {
+        await page.setViewportSize(viewport);
         await page.goto('/#recordings');
         const recorder = page.locator('.app-recording');
-        const items = recorder.locator('.app-recording__list-items');
-        await expect(items).toBeVisible({ timeout: 10_000 });
-        await items.evaluate((list) => {
-            const [first] = list.children;
-            if (!first) throw new Error('The recording list is empty');
-            for (let count = 0; count < 12; count++)
-                list.append(first.cloneNode(true));
+        await expect(recorder.locator('canvas')).toBeAttached({
+            timeout: 10_000,
         });
-        await scrollThrough(recorder, 0.5);
-        await expect(
-            recorder.getByRole('button', { name: 'Download recording' }),
-        ).toBeInViewport({ ratio: 1 });
-        await expect(recorder.locator('.app-recording__list')).toBeInViewport({
-            ratio: 1,
-        });
-    },
-);
+        const bounds = await recorder.boundingBox();
+        expect(bounds?.height).toBeGreaterThan(viewport.height * 1.5);
+        for (const share of [0.05, 0.5, 0.95]) {
+            await scrollThrough(recorder, share);
+            await expect(
+                recorder.getByRole('button', {
+                    name: 'Download recording',
+                }),
+            ).toBeInViewport({ ratio: 1 });
+            await expect(recorder.getByRole('searchbox')).toBeInViewport({
+                ratio: 1,
+            });
+            await recorder.getByRole('searchbox').click();
+        }
+    });
+}
+
+test('a long recording list scrolls inside the pinned player on a short screen', async ({
+    page,
+}) => {
+    await page.setViewportSize({ height: 650, width: 1366 });
+    await page.goto('/#recordings');
+    const recorder = page.locator('.app-recording');
+    const items = recorder.locator('.app-recording__list-items');
+    await expect(items).toBeVisible({ timeout: 10_000 });
+    await items.evaluate((list) => {
+        const [first] = list.children;
+        if (!first) throw new Error('The recording list is empty');
+        for (let count = 0; count < 12; count++)
+            list.append(first.cloneNode(true));
+    });
+    await scrollThrough(recorder, 0.5);
+    await expect(
+        recorder.getByRole('button', { name: 'Download recording' }),
+    ).toBeInViewport({ ratio: 1 });
+    await expect(recorder.locator('.app-recording__list')).toBeInViewport({
+        ratio: 1,
+    });
+});
 
 test('the recorder shows its video beside the player without WebGL', async ({
     page,

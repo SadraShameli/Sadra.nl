@@ -176,7 +176,7 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
             },
             sensorHub: {
                 name: 'Sensor Hub',
-                text: 'IoT-apparaten sturen sensormetingen en geluidsopnames in, waarvan sommige thuis zijn gemaakt. Metingen zijn openbaar: iedereen kan ze op deze site bekijken. Alleen wie is ingelogd, kan de opnames afspelen.',
+                text: 'IoT-apparaten sturen sensormetingen en geluidsopnames in, waarvan sommige thuis zijn gemaakt. Beide zijn openbaar: iedereen kan op deze site de metingen bekijken en de opnames afspelen.',
             },
             session: {
                 name: 'Sessiegegevens',
