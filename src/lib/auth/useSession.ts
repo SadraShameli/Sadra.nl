@@ -1,16 +1,13 @@
 'use client';
 
 import { queryOptions, useQuery } from '@tanstack/react-query';
-import { z } from 'zod';
+import type { z } from 'zod';
 
 import { useIsClient } from '~/components/useIsClient';
+import type { knownSessionSchema } from '~/lib/auth/knownSession';
 import { errorText } from '~/lib/i18n/ErrorText';
 
 const SESSION_URL = '/api/auth/get-session?disableRefresh=true';
-
-const knownSessionSchema = z
-    .object({ user: z.object({ id: z.string() }) })
-    .nullable();
 
 export type KnownSession = z.infer<typeof knownSessionSchema>;
 
@@ -39,8 +36,11 @@ async function readKnownSession({
     readonly signal: AbortSignal;
 }): Promise<KnownSession> {
     try {
-        const response = await fetch(SESSION_URL, { signal });
-        return knownSessionSchema.parse(await response.json());
+        const [response, shapes] = await Promise.all([
+            fetch(SESSION_URL, { signal }),
+            import('~/lib/auth/knownSession'),
+        ]);
+        return shapes.knownSessionSchema.parse(await response.json());
     } catch (error) {
         throw new Error(errorText('trpc.unreachable'), { cause: error });
     }
