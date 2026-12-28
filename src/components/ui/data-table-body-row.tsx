@@ -30,6 +30,7 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from '~/components/ui/tooltip';
+import type { IntentHandlers } from '~/components/useIntent';
 import { cn } from '~/lib/utilities';
 
 const CURRENT_ROW_CLASS =
@@ -50,6 +51,7 @@ interface BodyRowProperties<TData extends RowData> {
     readonly cells: ReturnType<DataTableRow<TData>['getVisibleCells']>;
     readonly className: string | undefined;
     readonly groupHeading: ReactNode;
+    readonly intent: IntentHandlers | undefined;
     readonly isCards: boolean;
     readonly isCurrent: boolean;
     readonly isExpandable: boolean;
@@ -69,6 +71,7 @@ export function DataTableBodyRow<TData extends RowData>({
     cells,
     className,
     groupHeading,
+    intent,
     isCards,
     isCurrent,
     isExpandable,
@@ -125,6 +128,7 @@ export function DataTableBodyRow<TData extends RowData>({
     return (
         <>
             <TableRow
+                {...intent}
                 aria-current={isCurrent ? 'true' : undefined}
                 className={cn(
                     DATA_TABLE_ROW_TONE_CLASS,

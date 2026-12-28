@@ -68,7 +68,12 @@ async function PreMarketPrepContent() {
     const [activePlan, recent] = await Promise.all([
         loadActiveTradingPlan(userId),
         db
-            .select()
+            .select({
+                checks: dailyPreparations.checks,
+                date: dailyPreparations.date,
+                notes: dailyPreparations.notes,
+                score: dailyPreparations.score,
+            })
             .from(dailyPreparations)
             .where(recentPrepCondition)
             .orderBy(desc(dailyPreparations.date)),

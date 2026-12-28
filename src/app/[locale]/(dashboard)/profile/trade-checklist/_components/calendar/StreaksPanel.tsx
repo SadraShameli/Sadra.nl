@@ -1,30 +1,18 @@
 'use client';
 
-import { useMemo } from 'react';
-
 import { streakText } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/tradeText';
 import { StatStrip } from '~/components/StatStrip';
 import { useText } from '~/lib/i18n/useText';
-import {
-    type CalendarAssessment,
-    computeStreaks,
-    consecutiveTradingDays,
-} from '~/lib/trading/analytics';
+import type { StreakStats } from '~/lib/trading/analytics';
 
 export function StreaksPanel({
-    assessments,
-    today,
+    streaks,
+    tradingDays,
 }: {
-    assessments: CalendarAssessment[];
-    today: string;
+    readonly streaks: StreakStats;
+    readonly tradingDays: number;
 }) {
     const { format, t } = useText('tradeChecklist');
-    const stats = useMemo(() => computeStreaks(assessments), [assessments]);
-    const tradingDays = useMemo(
-        () =>
-            consecutiveTradingDays(assessments, new Date(`${today}T12:00:00Z`)),
-        [assessments, today],
-    );
 
     return (
         <StatStrip
@@ -33,17 +21,17 @@ export function StreaksPanel({
                 {
                     id: 'current-streak',
                     label: t('calendar.currentStreak'),
-                    value: streakText({ t }, stats),
+                    value: streakText({ t }, streaks),
                 },
                 {
                     id: 'longest-win',
                     label: t('calendar.longestWin'),
-                    value: format.count(stats.bestWin),
+                    value: format.count(streaks.bestWin),
                 },
                 {
                     id: 'longest-loss',
                     label: t('calendar.longestLoss'),
-                    value: format.count(stats.bestLoss),
+                    value: format.count(streaks.bestLoss),
                 },
                 {
                     id: 'trading-days',

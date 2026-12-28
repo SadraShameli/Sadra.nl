@@ -10,7 +10,7 @@ import {
 import { HeatTip } from '~/components/ui/heat-tip';
 import { Skeleton } from '~/components/ui/skeleton';
 import { useText } from '~/lib/i18n/useText';
-import type { DailyPreparationRow } from '~/lib/schemas/tradingRows';
+import type { DailyPreparation } from '~/lib/schemas/tradingRows';
 import { dayOfWeek } from '~/lib/trading/analytics';
 import { PREP_CHECK_KEYS } from '~/lib/trading/types';
 import { cn } from '~/lib/utilities';
@@ -37,7 +37,7 @@ export function PrepHistoryStrip({
     selectedDate,
     today,
 }: {
-    readonly history: readonly DailyPreparationRow[];
+    readonly history: readonly DailyPreparation[];
     readonly onSelect: (date: string) => void;
     readonly selectedDate: string;
     readonly today: string;

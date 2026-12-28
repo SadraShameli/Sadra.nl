@@ -11,6 +11,7 @@ export const tradingErrorMessages = {
     negativeRisk: 'Enter the risk without a minus sign',
     planNameRequired: 'Give the plan a name',
     timeFormat: 'Enter a time like 09:30',
+    tradeNotFound: 'This trade was not found.',
     winBelowZero: 'A win needs 0 or a positive number, such as 2',
     windowOrder: 'Choose a start before the end',
 } as const;

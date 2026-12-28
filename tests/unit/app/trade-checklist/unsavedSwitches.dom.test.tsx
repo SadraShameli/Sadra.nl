@@ -8,11 +8,12 @@ import { lateWindows } from '~tests/unit/lateWindows';
 import { ChecklistShell } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/ChecklistShell';
 import { PrepView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/PrepView';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
-import type { DailyPreparationRow } from '~/lib/schemas/tradingRows';
+import type { DailyPreparation } from '~/lib/schemas/tradingRows';
 import { DEFAULT_PLAN, DEFAULT_WINDOWS } from '~/lib/trading/defaults';
 import type { TradingPlanRow } from '~/lib/trading/types';
 
 import { assessment } from './assessmentFixture';
+import { withTrades } from './withTrades';
 
 const actions = vi.hoisted(() => ({
     setActiveTradingPlan: vi.fn(() => Promise.resolve()),
@@ -33,7 +34,7 @@ vi.mock('~/lib/trading/actions', () => actions);
 
 const AT = new Date('2026-10-01T00:00:00Z');
 const TODAY = '2026-10-15';
-const PAST_PREP: DailyPreparationRow = {
+const PAST_PREP: DailyPreparation = {
     checks: {
         accountRiskReset: true,
         economicEventsChecked: true,
@@ -43,14 +44,9 @@ const PAST_PREP: DailyPreparationRow = {
         mentalCheckIn: false,
         setupPlanWritten: false,
     },
-    createdAt: AT,
     date: '2026-10-14',
-    id: 'prep',
     notes: 'Stay out until the open',
-    planId: 'one',
     score: 57.142857,
-    updatedAt: AT,
-    userId: 'trader',
 };
 
 function answer(label: string) {
@@ -124,13 +120,16 @@ describe('switching what a changed checklist form belongs to', () => {
 
     async function renderChecklist() {
         await render(
-            <ChecklistShell
-                activePlan={plan('one', 'Funded')}
-                gradeTallies={{}}
-                history={[assessment()]}
-                historyTotal={1}
-                plans={[plan('one', 'Funded'), plan('two', 'Scalping')]}
-            />,
+            withTrades(
+                <ChecklistShell
+                    activePlan={plan('one', 'Funded')}
+                    gradeTallies={{}}
+                    history={[assessment()]}
+                    historyTotal={1}
+                    plans={[plan('one', 'Funded'), plan('two', 'Scalping')]}
+                />,
+                [assessment()],
+            ),
         );
     }
 

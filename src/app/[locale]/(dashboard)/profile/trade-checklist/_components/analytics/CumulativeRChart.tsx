@@ -12,14 +12,14 @@ import { dayTime } from '~/components/ui/chart/time-axis';
 import { useText } from '~/lib/i18n/useText';
 import {
     cumulativeRSeries,
-    type LightAssessment,
+    type AnalyzedAssessment,
 } from '~/lib/trading/analytics';
 import { planDateTime } from '~/lib/trading/planTime';
 
 export function CumulativeRChart({
     assessments,
 }: {
-    assessments: LightAssessment[];
+    assessments: AnalyzedAssessment[];
 }) {
     const { format, t } = useText('tradeChecklist');
     const isPending = useIsPagePending();

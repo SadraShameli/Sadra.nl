@@ -17,6 +17,7 @@ import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 import type { Answers, TradingPlanRow } from '~/lib/trading/types';
 
 import { ANSWERS } from './assessmentFixture';
+import { withTrades } from './withTrades';
 
 const actions = vi.hoisted(() => ({
     recordAssessmentOutcome: vi.fn((_input: unknown) => Promise.resolve()),
@@ -246,19 +247,22 @@ describe('the answers of the checklist', () => {
     it('record no deviations when the plan was followed', async () => {
         act(() => {
             root.render(
-                <OutcomeDialog
-                    assessmentId="trade"
-                    onOpenChange={vi.fn()}
-                    open
-                    saved={{
-                        actualRiskTaken: 250,
-                        executionDeviations: ['entered-late'],
-                        followedPlan: false,
-                        outcome: 'win',
-                        outcomeNotes: null,
-                        outcomeR: 2,
-                    }}
-                />,
+                withTrades(
+                    <OutcomeDialog
+                        assessmentId="trade"
+                        onOpenChange={vi.fn()}
+                        onOutcome={vi.fn()}
+                        open
+                        saved={{
+                            actualRiskTaken: 250,
+                            executionDeviations: ['entered-late'],
+                            followedPlan: false,
+                            outcome: 'win',
+                            outcomeNotes: null,
+                            outcomeR: 2,
+                        }}
+                    />,
+                ),
             );
         });
         expect(dialogTitled('Edit result').textContent).toContain(
@@ -281,20 +285,23 @@ describe('the answers of the checklist', () => {
     ) {
         act(() => {
             root.render(
-                <OutcomeDialog
-                    assessmentId="trade"
-                    onOpenChange={vi.fn()}
-                    open
-                    saved={{
-                        actualRiskTaken: null,
-                        executionDeviations: null,
-                        followedPlan: null,
-                        outcome: null,
-                        outcomeNotes: null,
-                        outcomeR: null,
-                        ...saved,
-                    }}
-                />,
+                withTrades(
+                    <OutcomeDialog
+                        assessmentId="trade"
+                        onOpenChange={vi.fn()}
+                        onOutcome={vi.fn()}
+                        open
+                        saved={{
+                            actualRiskTaken: null,
+                            executionDeviations: null,
+                            followedPlan: null,
+                            outcome: null,
+                            outcomeNotes: null,
+                            outcomeR: null,
+                            ...saved,
+                        }}
+                    />,
+                ),
             );
         });
     }
@@ -335,12 +342,15 @@ describe('the answers of the checklist', () => {
     it('ask for the result instead of assuming a win', async () => {
         act(() => {
             root.render(
-                <OutcomeDialog
-                    assessmentId="trade"
-                    onOpenChange={vi.fn()}
-                    open
-                    saved={null}
-                />,
+                withTrades(
+                    <OutcomeDialog
+                        assessmentId="trade"
+                        onOpenChange={vi.fn()}
+                        onOutcome={vi.fn()}
+                        open
+                        saved={null}
+                    />,
+                ),
             );
         });
         expect(dialogTitled('Record result')).not.toBeNull();

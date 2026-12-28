@@ -15,10 +15,11 @@ import { ToolPanel } from '~/components/ToolPanel';
 import { Button } from '~/components/ui/button';
 import { EmptyState } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
+import { type IntentHandlers, useIntent } from '~/components/useIntent';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
+import type { TradeSummary } from '~/lib/trading/JournalEntry';
 import { planDateTime } from '~/lib/trading/planTime';
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
 
 import { assessmentLabel, GradeTile, OutcomeBadge } from './AssessmentBadges';
 import { RECENT_ASSESSMENT_LIMIT } from './recentAssessments';
@@ -28,21 +29,22 @@ const ROW_CLASS =
 
 export function HistoryPanel({
     history,
-    isDeletePending,
     onDelete,
     onDeleteAll,
+    onIntent,
     onSelect,
     total,
 }: {
-    readonly history: readonly StoredAssessment[];
-    readonly isDeletePending: boolean;
+    readonly history: readonly TradeSummary[];
     readonly onDelete: (id: string) => void;
     readonly onDeleteAll: () => void;
-    readonly onSelect: (row: StoredAssessment) => void;
+    readonly onIntent: (row: TradeSummary) => void;
+    readonly onSelect: (row: TradeSummary) => void;
     readonly total: number;
 }) {
     const { t } = useText('tradeChecklist');
     const isPending = useIsPagePending();
+    const intentOf = useIntent(onIntent);
     const isEmpty = !isPending && history.length === 0;
 
     return (
@@ -80,7 +82,6 @@ export function HistoryPanel({
                                 onSelect: onDeleteAll,
                             },
                         ]}
-                        isPending={isDeletePending}
                         label={t('history.manage')}
                     />
                 )
@@ -113,6 +114,7 @@ export function HistoryPanel({
                             )}
                         {history.map((row) => (
                             <HistoryRow
+                                intent={intentOf(row)}
                                 key={row.id}
                                 onDelete={onDelete}
                                 onSelect={onSelect}
@@ -139,13 +141,15 @@ export function HistoryPanel({
 }
 
 function HistoryRow({
+    intent,
     onDelete,
     onSelect,
     row,
 }: {
+    readonly intent: IntentHandlers;
     readonly onDelete: (id: string) => void;
-    readonly onSelect: (row: StoredAssessment) => void;
-    readonly row: StoredAssessment;
+    readonly onSelect: (row: TradeSummary) => void;
+    readonly row: TradeSummary;
 }) {
     const { format, t } = useText('tradeChecklist');
     const time = planDateTime(format, row.createdAt);
@@ -154,6 +158,7 @@ function HistoryRow({
             <GradeTile grade={row.grade} />
             <div className="flex min-h-10.5 min-w-0 flex-1 flex-col items-start justify-center gap-1">
                 <Button
+                    {...intent}
                     className="app-trade-checklist__history-item min-w-0 flex-wrap justify-start text-left tabular-nums after:absolute after:inset-0"
                     onClick={() => onSelect(row)}
                     size={null}

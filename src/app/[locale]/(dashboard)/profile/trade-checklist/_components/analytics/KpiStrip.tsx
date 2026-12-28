@@ -8,13 +8,13 @@ import { StatStrip } from '~/components/StatStrip';
 import { useText } from '~/lib/i18n/useText';
 import {
     computeStreaks,
-    type LightAssessment,
+    type AnalyzedAssessment,
     outcomeTally,
 } from '~/lib/trading/analytics';
 
 import { outcomeCount } from './outcomeStats';
 
-export function KpiStrip({ assessments }: { assessments: LightAssessment[] }) {
+export function KpiStrip({ assessments }: { assessments: AnalyzedAssessment[] }) {
     const { format, t } = useText('tradeChecklist');
     const { streaks, tally } = useMemo(
         () => ({

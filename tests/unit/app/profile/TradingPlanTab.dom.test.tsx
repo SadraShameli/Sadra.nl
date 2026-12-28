@@ -33,11 +33,7 @@ const toasts = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn() }));
 vi.mock('sonner', () => ({ toast: toasts }));
 vi.mock('next/navigation', () => ({
     usePathname: () => '/profile/trading-plans',
-    useRouter: () => ({
-        replace: (href: string) => {
-            harness.replaced.push(href);
-        },
-    }),
+    useRouter: () => ({ replace: vi.fn() }),
     useSearchParams: () => new URLSearchParams(harness.query),
 }));
 vi.mock('~/app/[locale]/(dashboard)/profile/_components/PlanEditor', () => ({
@@ -122,6 +118,11 @@ describe('TradingPlanTab row menu', () => {
         harness.deleted.length = 0;
         harness.replaced.length = 0;
         harness.query = '';
+        vi.spyOn(history, 'replaceState').mockImplementation(
+            (_state, _title, href) => {
+                harness.replaced.push(String(href));
+            },
+        );
         vi.clearAllMocks();
         container = document.createElement('div');
         document.body.append(container);
@@ -134,6 +135,7 @@ describe('TradingPlanTab row menu', () => {
         });
         document.body.replaceChildren();
         vi.unstubAllGlobals();
+        vi.restoreAllMocks();
     });
 
     it('forgets the name of a new plan that was cancelled', () => {
@@ -222,8 +224,8 @@ describe('TradingPlanTab row menu', () => {
         }
         expect(toasts.success).toHaveBeenCalledTimes(2);
         expect(harness.replaced).toEqual([
-            '/profile/trading-plans?plan=plan-a',
-            '/profile/trading-plans?plan=plan-a',
+            '?plan=plan-a',
+            '?plan=plan-a',
         ]);
     });
 
@@ -237,6 +239,7 @@ describe('TradingPlanTab row menu', () => {
         confirmRowAction('Delete');
         await act(settle);
         expect(harness.deleted).toEqual([{ planId: 'plan-b' }]);
+        expect(toasts.success).toHaveBeenCalledWith('Plan deleted.');
 
         renderPlans([plan('plan-a', 'Funded', true)]);
         openRowActions('Funded');

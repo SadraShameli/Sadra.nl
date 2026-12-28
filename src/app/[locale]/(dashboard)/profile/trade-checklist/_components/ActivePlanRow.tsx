@@ -1,7 +1,7 @@
 'use client';
 
 import { ChevronDown, ListChecks, Pencil } from 'lucide-react';
-import { useTransition } from 'react';
+import { useOptimistic, useTransition } from 'react';
 
 import {
     BlockableLink,
@@ -37,13 +37,16 @@ export function ActivePlanRow({
 }) {
     const { t } = useText('tradeChecklist');
     const isPagePending = useIsPagePending();
-    const [isSwitching, startSwitch] = useTransition();
+    const [, startSwitch] = useTransition();
+    const [shownPlan, showPlan] = useOptimistic(activePlan);
     const askBeforeLosing = useAskBeforeLosingChanges();
 
     const switchPlan = (planId: string) => {
-        if (planId === activePlan.id) return;
+        const chosen = plans.find(({ id }) => id === planId);
+        if (chosen === undefined || planId === shownPlan.id) return;
         askBeforeLosing(() =>
             startSwitch(async () => {
+                showPlan(chosen);
                 try {
                     await answerOf(
                         setActiveTradingPlan({ planId }, pageOwner()),
@@ -60,7 +63,7 @@ export function ActivePlanRow({
             <div className="min-w-0 flex-1 basis-60">
                 <p className="m-0 text-xs text-ink-muted">
                     {t(
-                        !isPagePending && isStarterPlan({ t }, activePlan)
+                        !isPagePending && isStarterPlan({ t }, shownPlan)
                             ? 'history.starterPlan'
                             : 'history.activePlan',
                     )}
@@ -69,7 +72,7 @@ export function ActivePlanRow({
                     {isPagePending ? (
                         <SkeletonText className="w-40" />
                     ) : (
-                        <bdi>{activePlan.name}</bdi>
+                        <bdi>{shownPlan.name}</bdi>
                     )}
                 </p>
             </div>
@@ -77,7 +80,7 @@ export function ActivePlanRow({
                 <Button asChild variant="outline">
                     <BlockableLink
                         href={withQuery(routes.profile.tradingPlans, {
-                            plan: activePlan.id,
+                            plan: shownPlan.id,
                         })}
                     >
                         <Pencil />
@@ -86,7 +89,7 @@ export function ActivePlanRow({
                 </Button>
                 <DropdownMenu modal={false}>
                     <DropdownMenuTrigger asChild>
-                        <Button disabled={isSwitching} variant="outline">
+                        <Button variant="outline">
                             {t('history.switchPlan')}
                             <ChevronDown />
                         </Button>
@@ -97,7 +100,7 @@ export function ActivePlanRow({
                     >
                         <DropdownMenuRadioGroup
                             onValueChange={switchPlan}
-                            value={activePlan.id}
+                            value={shownPlan.id}
                         >
                             {plans.map((plan) => (
                                 <DropdownMenuRadioItem

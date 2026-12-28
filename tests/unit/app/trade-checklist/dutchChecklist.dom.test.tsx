@@ -38,6 +38,7 @@ describe('the trade checklist in Dutch', () => {
                             comparable={outcomeTally([])}
                             history={[]}
                             onChangeAnswers={vi.fn()}
+                            onOutcome={vi.fn()}
                             onRestart={vi.fn()}
                             onSaved={vi.fn()}
                             plan={{

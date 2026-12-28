@@ -14,6 +14,7 @@ import { useText } from '~/lib/i18n/useText';
 import { ResumePdfKind } from '~/lib/resume';
 import { routes } from '~/lib/site/routes';
 import { useTRPC } from '~/trpc/react';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import {
     deleteDocumentRowActions,
@@ -21,6 +22,7 @@ import {
     ResumeDocumentList,
     ResumePdfParameter,
 } from './ResumeDocumentList';
+import { withPendingChanges } from './withPendingChanges';
 
 export function CvList({ resumeName }: { resumeName: string }) {
     const api = useTRPC();
@@ -29,6 +31,7 @@ export function CvList({ resumeName }: { resumeName: string }) {
     const locale = useLocale();
     const text = useText('resume');
     const { t } = text;
+    const documentText = useText('resume.documents');
     const cvsQuery = useQuery(api.resume.cvs.list.queryOptions());
     const refresh = () =>
         queryClient.invalidateQueries(api.resume.cvs.list.pathFilter());
@@ -38,17 +41,17 @@ export function CvList({ resumeName }: { resumeName: string }) {
     const languageAdditionMutation = useMutation(
         api.resume.cvs.addLanguage.mutationOptions({
             ...mutationError,
-            onSuccess: refresh,
+            onSuccess: () => void refresh(),
         }),
     );
     const duplicateMutation = useMutation(
         api.resume.cvs.duplicate.mutationOptions({
             ...mutationError,
-            onSuccess: async ([cv]) => {
-                await refresh();
+            onSuccess: ([cv]) => {
                 if (cv !== undefined) {
                     toast.success(t('documents.copied', { title: cv.title }));
                 }
+                return refresh();
             },
         }),
     );
@@ -64,12 +67,14 @@ export function CvList({ resumeName }: { resumeName: string }) {
             onSuccess: refresh,
         }),
     );
-    const cvs = cvsQuery.data ?? [];
-    const isPendingFor = (ids: readonly string[]) =>
-        [deletionMutation, languageDeletionMutation].some(
-            (mutation) =>
-                mutation.isPending && ids.includes(mutation.variables.id),
-        );
+    const deleted = usePendingInputs(api.resume.cvs.delete);
+    const deletedLanguages = usePendingInputs(api.resume.cvs.deleteLanguage);
+    const duplicated = usePendingInputs(api.resume.cvs.duplicate);
+    const cvs = withPendingChanges(documentText, cvsQuery.data ?? [], {
+        deleted,
+        deletedLanguages,
+        duplicated,
+    });
 
     return (
         <ToolPanel
@@ -88,7 +93,7 @@ export function CvList({ resumeName }: { resumeName: string }) {
                     emptyTitle={t('cvs.emptyTitle')}
                     isAddingLanguage={languageAdditionMutation.isPending}
                     isLoading={cvsQuery.isPending}
-                    items={cvs.map(({ id, versions }) => ({
+                    items={cvs.map(({ id, isPending, versions }) => ({
                         actionsOf: ({
                             languageAddition,
                             version,
@@ -108,14 +113,11 @@ export function CvList({ resumeName }: { resumeName: string }) {
                                 : [languageAddition]),
                             ...(version.isReadable
                                 ? [
-                                      duplicateRowAction(text, {
-                                          isDisabled:
-                                              duplicateMutation.isPending,
-                                          onDuplicate: () =>
-                                              duplicateMutation.mutate({
-                                                  id: version.id,
-                                              }),
-                                      }),
+                                      duplicateRowAction(text, () =>
+                                          duplicateMutation.mutate({
+                                              id: version.id,
+                                          }),
+                                      ),
                                   ]
                                 : []),
                             ...deleteDocumentRowActions(text, {
@@ -131,7 +133,7 @@ export function CvList({ resumeName }: { resumeName: string }) {
                             }),
                         ],
                         id,
-                        isPending: isPendingFor(versions.map((cv) => cv.id)),
+                        isPending,
                         versions: versions.map((cv) => ({
                             id: cv.id,
                             isReadable: cv.document !== null,

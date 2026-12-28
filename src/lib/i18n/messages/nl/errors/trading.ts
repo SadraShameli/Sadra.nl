@@ -16,6 +16,7 @@ export const dutchTradingErrorMessages: Translated<
     negativeRisk: 'Vul het risico in zonder minteken',
     planNameRequired: 'Geef het plan een naam',
     timeFormat: 'Vul een tijd in, bijvoorbeeld 09:30',
+    tradeNotFound: 'Deze trade is niet gevonden.',
     winBelowZero: 'Bij winst hoort 0 of een positief getal, zoals 2',
     windowOrder: 'Kies een begin voor het einde',
 };

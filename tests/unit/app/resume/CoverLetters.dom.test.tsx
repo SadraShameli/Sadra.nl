@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -65,7 +66,12 @@ describe('CoverLetters', () => {
     it('starts a new letter in the language of the site', async () => {
         await act(async () =>
             root.render(
-                withMessages(Locale.Dutch, <CoverLetters resumeName="sadra" />),
+                withMessages(
+                    Locale.Dutch,
+                    <QueryClientProvider client={new QueryClient()}>
+                        <CoverLetters resumeName="sadra" />
+                    </QueryClientProvider>,
+                ),
             ),
         );
 

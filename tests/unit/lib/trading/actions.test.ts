@@ -139,9 +139,7 @@ describe('deleteTradingPlan', () => {
 
     it('hands the active mark to another plan of the same user only', async () => {
         fake.respond = withPlans(ACTIVE_AND_OTHER_PLAN);
-        await expect(
-            deleteTradingPlan({ planId: PLAN_ID }, USER_ID),
-        ).rejects.toThrow('NEXT_REDIRECT');
+        await deleteTradingPlan({ planId: PLAN_ID }, USER_ID);
         expect(writes()).toHaveLength(2);
         for (const write of writes()) assertUserScopedWhere(write, USER_ID);
         expect(writes().at(1)?.params).toContain(OTHER_PLAN_ID);
@@ -149,11 +147,7 @@ describe('deleteTradingPlan', () => {
 
     it('locks the plans, then deletes and hands over in one transaction', async () => {
         fake.respond = withPlans(ACTIVE_AND_OTHER_PLAN);
-        expect(
-            await redirectDigest(
-                deleteTradingPlan({ planId: PLAN_ID }, USER_ID),
-            ),
-        ).toContain('success=plan_deleted');
+        await deleteTradingPlan({ planId: PLAN_ID }, USER_ID);
         expect(firstLock().text).toMatch(LOCK_IN_ID_ORDER);
         expect(fake.queries.at(-1)?.text).toBe(TransactionStep.Commit);
         expect(transactionSteps(fake.queries)).toEqual([
@@ -168,7 +162,7 @@ describe('deleteTradingPlan', () => {
             { id: PLAN_ID, is_active: true, sort_order: 0 },
             { id: OTHER_PLAN_ID, is_active: false, sort_order: 1 },
         ]);
-        await redirectDigest(deleteTradingPlan({ planId: PLAN_ID }, USER_ID));
+        await deleteTradingPlan({ planId: PLAN_ID }, USER_ID);
         expect(writes().at(1)?.params).toContain(OTHER_PLAN_ID);
     });
 

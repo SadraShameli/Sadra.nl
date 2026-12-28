@@ -23,7 +23,7 @@ import { useText } from '~/lib/i18n/useText';
 import {
     deviationFrequency,
     executionImpactByGrade,
-    type LightAssessment,
+    type AnalyzedAssessment,
 } from '~/lib/trading/analytics';
 import { cn } from '~/lib/utilities';
 
@@ -43,7 +43,7 @@ type Cohort = ReturnType<typeof executionImpactByGrade>[number]['followed'];
 export function ExecutionImpactPanel({
     assessments,
 }: {
-    assessments: LightAssessment[];
+    assessments: AnalyzedAssessment[];
 }) {
     const text = useText('tradeChecklist');
     const { format, t } = text;

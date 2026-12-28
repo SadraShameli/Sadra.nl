@@ -70,24 +70,14 @@ vi.mock('~/trpc/react', async () => {
 });
 
 const AT = new Date('2026-10-01T00:00:00Z');
-const NO_CHECKS = {
-    accountRiskReset: false,
-    economicEventsChecked: false,
-    htfBiasConfirmed: false,
-    journalReviewed: false,
-    keyLevelsMarked: false,
-    mentalCheckIn: false,
-    setupPlanWritten: false,
-};
 const PREP = (
     <PrepChecklist
         date="2026-10-01"
-        initialChecks={NO_CHECKS}
-        initialNotes=""
         isDayOver={false}
-        isSaved={false}
+        onChange={vi.fn()}
         onUnsavedChange={vi.fn()}
         planId={null}
+        saved={null}
     />
 );
 
