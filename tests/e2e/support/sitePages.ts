@@ -38,9 +38,11 @@ interface RecordKind {
 
 const BOTH_WIDTHS = [PHONE_WIDTH, COMPUTER_WIDTH];
 const LANGUAGE_BUTTON = /^Language: /u;
-const LIVE_PAGE = ['auth', 'dashboard', 'own-scrollbar']
-    .map((mark) => `html[data-${mark}="true"]`)
-    .join(', ');
+const LIVE_PAGE = [
+    'html[data-auth="true"]',
+    'html[data-dashboard="true"]:has([data-starting="false"])',
+    'html[data-own-scrollbar="true"]',
+].join(', ');
 const MISSING_TITLE = /^(?:Page not found|Pagina niet gevonden)/u;
 const REVEALING_KEY = 'Control+f';
 const SETTLED_WITHIN_MS = 25_000;
