@@ -6,6 +6,7 @@ import {
 
 import { locationRouter } from '~/server/api/routers/iot/location';
 import { readingRouter } from '~/server/api/routers/iot/reading';
+import { sensorRouter } from '~/server/api/routers/iot/sensor';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 import { IotCacheTag } from '~/server/iot/iotCache';
 
@@ -27,7 +28,11 @@ const AT_ONCE = { expire: 0 };
 
 function adminCaller(respond: () => never[] = () => []) {
     return createCallerFactory(
-        createTRPCRouter({ location: locationRouter, reading: readingRouter }),
+        createTRPCRouter({
+            location: locationRouter,
+            reading: readingRouter,
+            sensor: sensorRouter,
+        }),
     )({
         db: createFakeDatabase(respond).database,
         headers: new Headers(),
@@ -50,6 +55,17 @@ describe('the public sensor cache after a change by an admin', () => {
 
     it('drops the cached places and devices at once when a location is deleted', async () => {
         await adminCaller().location.delete({ id: 5 });
+        expect(revalidateTag).toHaveBeenCalledExactlyOnceWith(
+            IotCacheTag.Registry,
+            AT_ONCE,
+        );
+    });
+
+    it('drops the cached devices at once when a device gets other sensors', async () => {
+        await adminCaller().sensor.setDeviceSensors({
+            deviceId: 5,
+            sensorIds: [1],
+        });
         expect(revalidateTag).toHaveBeenCalledExactlyOnceWith(
             IotCacheTag.Registry,
             AT_ONCE,

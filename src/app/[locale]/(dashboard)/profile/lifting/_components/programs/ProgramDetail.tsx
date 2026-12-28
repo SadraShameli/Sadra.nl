@@ -36,6 +36,7 @@ import {
     programName,
 } from '~/lib/lifting/programs/BuiltInProgramText';
 import { oneRepMaxSlugsOf } from '~/lib/lifting/programs/programLifts';
+import { positionAfter } from '~/lib/lifting/programs/programPosition';
 import { readSchedule } from '~/lib/lifting/programs/programWeeks';
 import {
     type OneRepMaxMap,
@@ -135,9 +136,6 @@ export function ProgramDetail({
             : undefined;
     const followed = active ?? paused;
     const isBlocked = !isPagePending && mine.data === undefined;
-    const isBusy = [advance, enroll, resume, saveMaxes].some(
-        ({ isPending }) => isPending,
-    );
 
     const maxesOf = (typed: MaxesForm['oneRepMaxes']): OneRepMaxMap =>
         Object.fromEntries(
@@ -183,7 +181,7 @@ export function ProgramDetail({
                         )}
                         {active === undefined ? (
                             <Button
-                                disabled={isBlocked || isBusy}
+                                disabled={isBlocked || enroll.isPending}
                                 onClick={() => void submit()}
                                 type="button"
                             >
@@ -196,10 +194,17 @@ export function ProgramDetail({
                             </Button>
                         ) : (
                             <Button
-                                disabled={isBusy}
-                                onClick={() =>
-                                    advance.mutate({ id: active.id })
-                                }
+                                disabled={schedule === null}
+                                onClick={() => {
+                                    if (schedule === null) return;
+                                    advance.mutate({
+                                        ...positionAfter(schedule, {
+                                            day: active.currentDay,
+                                            week: active.currentWeek,
+                                        }),
+                                        id: active.id,
+                                    });
+                                }}
                                 type="button"
                             >
                                 <Check />
@@ -269,7 +274,11 @@ export function ProgramDetail({
                     {active !== undefined && (
                         <Button
                             className="self-end"
-                            disabled={!form.formState.isDirty || isBusy}
+                            disabled={
+                                !form.formState.isDirty ||
+                                resume.isPending ||
+                                saveMaxes.isPending
+                            }
                             onClick={() => void submit()}
                             type="button"
                         >
@@ -290,9 +299,10 @@ function CopyButton({ id }: { readonly id: string }) {
     const copy = useMutation(
         api.lifting.program.cloneToCustom.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: ({ slug }) => {
                 toast.success(t('programs.cloned'));
-                await queryClient.invalidateQueries(
+                router.push(routes.lifting.programEdit(slug));
+                return queryClient.invalidateQueries(
                     api.lifting.program.listMine.pathFilter(),
                 );
             },
@@ -303,15 +313,7 @@ function CopyButton({ id }: { readonly id: string }) {
         <Button
             disabled={copy.isPending}
             onClick={() =>
-                askBeforeLosing(() =>
-                    copy.mutate(
-                        { id },
-                        {
-                            onSuccess: ({ slug }) =>
-                                router.push(routes.lifting.programEdit(slug)),
-                        },
-                    ),
-                )
+                askBeforeLosing(() => copy.mutate({ id }))
             }
             type="button"
             variant="outline"
@@ -335,13 +337,10 @@ function DeleteButton({
         <ConfirmDialog
             confirmLabel={common.t('actions.delete')}
             description={t('programs.deleteDescription')}
-            isPending={remove.isPending}
-            onConfirm={() =>
-                remove.mutate(
-                    { id },
-                    { onSuccess: () => router.push(routes.lifting.programs) },
-                )
-            }
+            onConfirm={() => {
+                remove.mutate({ id });
+                router.push(routes.lifting.programs);
+            }}
             title={t('programs.deleteTitle', { name })}
         >
             <Button type="button" variant="destructive">

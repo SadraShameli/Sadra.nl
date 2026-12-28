@@ -58,7 +58,6 @@ vi.mock('~/trpc/react', async () => {
         procedures: {
             lifting: {
                 program: {
-                    advance: recorded([]),
                     cloneToCustom: recorded([]),
                     deleteCustom: recorded([]),
                     enroll: recorded(harness.enrolled),

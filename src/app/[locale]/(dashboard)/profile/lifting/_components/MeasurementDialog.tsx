@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -31,6 +31,7 @@ import { zodResolver } from '~/lib/zodResolver';
 import { useTRPC } from '~/trpc/react';
 
 import { measurementKindName, measurementUnitFor } from './measurementText';
+import { useMeasurementRefresh } from './useMeasurementRefresh';
 
 const EXAMPLE_VALUES: Readonly<Record<MeasurementUnit, number>> = {
     '%': 18,
@@ -43,7 +44,7 @@ const EXAMPLE_VALUES: Readonly<Record<MeasurementUnit, number>> = {
 export function MeasurementDialog({ onClose }: { readonly onClose: () => void }) {
     const { t } = useText('lifting');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshMeasurements = useMeasurementRefresh();
     const today = useToday();
     const settings = useQuery(api.lifting.settings.get.queryOptions());
     const [openedAt] = useState(() => new Date());
@@ -68,10 +69,10 @@ export function MeasurementDialog({ onClose }: { readonly onClose: () => void })
     const create = useMutation(
         api.lifting.measurement.create.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('body.saved'));
                 onClose();
-                await queryClient.invalidateQueries(api.lifting.pathFilter());
+                return refreshMeasurements();
             },
         }),
     );

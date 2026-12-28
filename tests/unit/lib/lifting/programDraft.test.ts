@@ -11,7 +11,10 @@ import {
     programInputOf,
     repsOf,
 } from '~/lib/lifting/programs/ProgramDraft';
-import { positionWithin } from '~/lib/lifting/programs/programPosition';
+import {
+    positionAfter,
+    positionWithin,
+} from '~/lib/lifting/programs/programPosition';
 import { isEveryWeekTheSame } from '~/lib/lifting/programs/programWeeks';
 import { customProgramInputSchema } from '~/lib/lifting/schemas';
 import type { ProgramSchedule } from '~/lib/lifting/types';
@@ -217,6 +220,27 @@ describe('the weeks of a program', () => {
             ).map(({ slug }) => slug),
         ).toEqual(['531-bbb']);
         expect(isEveryWeekTheSame(MIXED)).toBe(false);
+    });
+
+    it('goes on to the next day, the next week and then the end', () => {
+        const [week] = MIXED.weeks;
+        if (week === undefined) throw new Error('no week');
+        const schedule = {
+            weeks: [{ days: [...week.days, ...week.days] }, week],
+        };
+        expect(positionAfter(schedule, { day: 1, week: 1 })).toEqual({
+            currentDay: 2,
+            currentWeek: 1,
+        });
+        expect(positionAfter(schedule, { day: 2, week: 1 })).toEqual({
+            currentDay: 1,
+            currentWeek: 2,
+        });
+        expect(positionAfter(schedule, { day: 1, week: 2 })).toEqual({
+            currentDay: 1,
+            currentWeek: 2,
+            status: 'completed',
+        });
     });
 
     it('keeps a position inside a shorter program', () => {

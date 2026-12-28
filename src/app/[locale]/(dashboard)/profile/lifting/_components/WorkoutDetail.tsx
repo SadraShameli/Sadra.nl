@@ -12,10 +12,10 @@ import { RoutineDraft } from '~/app/[locale]/(dashboard)/profile/lifting/_compon
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { FormDialog } from '~/components/FormDialog';
 import { FormTextField } from '~/components/FormFields';
-import { LoadNotice } from '~/components/LoadedContent';
+import { type LoadedQuery, LoadNotice } from '~/components/LoadedContent';
 import { MissingValue } from '~/components/MissingValue';
 import { PageHeader } from '~/components/PageHeader';
-import { useIsPagePending } from '~/components/PendingPage';
+import { PendingPage, useIsPagePending } from '~/components/PendingPage';
 import { StatStrip } from '~/components/StatStrip';
 import { Thing, THING_ICON } from '~/components/thingIcons';
 import { ToolPanel } from '~/components/ToolPanel';
@@ -45,8 +45,10 @@ import { routes } from '~/lib/site/routes';
 import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
+import { PENDING_WORKOUT } from './pendingRecords';
 import { setResultText, setTypeText, type SetUnits } from './setText';
 import { UnbrokenFacts } from './shared/UnbrokenFacts';
+import { useTrainingRefresh } from './useTrainingRefresh';
 
 type LoggedSet = WorkoutExercise['sets'][number];
 type WorkoutDetail = RouterOutputs['lifting']['workout']['get'];
@@ -63,20 +65,108 @@ const PENDING_SETS = 5;
 
 const routineNameSchema = routineInputSchema.pick({ name: true });
 
-export function WorkoutDetailView({
-    initial,
+export function WorkoutDetailView({ id }: { readonly id: string | undefined }) {
+    const { t } = useText('lifting');
+    const isPending = useIsPagePending();
+    const api = useTRPC();
+    const query = useQuery(
+        api.lifting.workout.get.queryOptions(
+            { id: id ?? '' },
+            { enabled: id !== undefined },
+        ),
+    );
+    const workout = isPending ? PENDING_WORKOUT : query.data;
+    if (workout !== undefined)
+        return <ShownWorkout query={query} workout={workout} />;
+    return query.isError ? (
+        <LoadNotice noun={t('nouns.workout')} query={query} />
+    ) : (
+        <PendingPage>
+            <WorkoutDetailView id={undefined} />
+        </PendingPage>
+    );
+}
+
+function SaveAsRoutineButton({ workout }: { readonly workout: WorkoutDetail }) {
+    const { t } = useText('lifting');
+    const isPending = useIsPagePending();
+    type RoutineNameValues = z.infer<typeof routineNameSchema>;
+    const api = useTRPC();
+    const [isOpen, setIsOpen] = useState(false);
+    useOnLeave(() => setIsOpen(false));
+    const queryClient = useQueryClient();
+    const blocks = useMemo(
+        () => RoutineDraft.blocksOf(workout.exercises),
+        [workout.exercises],
+    );
+    const form = useForm<RoutineNameValues>({
+        defaultValues: { name: workoutName({ t }, workout) },
+        resolver: zodResolver(routineNameSchema),
+    });
+    const create = useMutation(
+        api.lifting.routine.create.mutationOptions({
+            onError: (error) => toast.error(error.message),
+            onSuccess: () => {
+                toast.success(t('workout.routineSaved'));
+                setIsOpen(false);
+                return queryClient.invalidateQueries(
+                    api.lifting.routine.list.pathFilter(),
+                );
+            },
+        }),
+    );
+
+    return (
+        <Dialog
+            onOpenChange={(open) => {
+                if (open) form.reset({ name: workoutName({ t }, workout) });
+                setIsOpen(open);
+            }}
+            open={isOpen}
+        >
+            <DialogTrigger asChild>
+                <Button
+                    disabled={!isPending && blocks.length === 0}
+                    type="button"
+                    variant="outline"
+                >
+                    <BookmarkPlus />
+                    {t('workout.saveAsRoutine')}
+                </Button>
+            </DialogTrigger>
+            <FormDialog
+                description={t('workout.routineDescription')}
+                form={form}
+                onCancel={() => setIsOpen(false)}
+                onSubmit={(values) =>
+                    create.mutate({ blocks, name: values.name })
+                }
+                pending={create.isPending}
+                submitLabel={t('workout.saveRoutine')}
+                title={t('workout.saveAsRoutine')}
+            >
+                <FormTextField
+                    control={form.control}
+                    label={t('workout.routineName')}
+                    name="name"
+                />
+            </FormDialog>
+        </Dialog>
+    );
+}
+
+function ShownWorkout({
+    query,
+    workout,
 }: {
-    readonly initial: WorkoutDetail;
+    readonly query: LoadedQuery;
+    readonly workout: WorkoutDetail;
 }) {
     const { format, t } = useText('lifting');
     const isPending = useIsPagePending();
     const api = useTRPC();
-    const workoutQuery = useQuery(
-        api.lifting.workout.get.queryOptions({ id: initial.id }),
-    );
     const settings = useQuery(api.lifting.settings.get.queryOptions());
     const unitWeight = settings.data?.unitWeight ?? 'kg';
-    const workout = workoutQuery.data ?? initial;
     const name = workoutName({ t }, workout);
     const totals = useMemo(
         () => totalsOf(workout.exercises),
@@ -119,10 +209,7 @@ export function WorkoutDetailView({
             />
             <div className="flex flex-col gap-6">
                 <LoadNotice noun={t('nouns.unitSettings')} query={settings} />
-                <LoadNotice
-                    noun={t('nouns.workout')}
-                    query={{ ...workoutQuery, data: workout }}
-                />
+                <LoadNotice noun={t('nouns.workout')} query={query} />
                 <StatStrip
                     isLoading={settings.isPending}
                     items={[
@@ -190,74 +277,6 @@ export function WorkoutDetailView({
     );
 }
 
-function SaveAsRoutineButton({ workout }: { readonly workout: WorkoutDetail }) {
-    const { t } = useText('lifting');
-    const isPending = useIsPagePending();
-    type RoutineNameValues = z.infer<typeof routineNameSchema>;
-    const api = useTRPC();
-    const [isOpen, setIsOpen] = useState(false);
-    useOnLeave(() => setIsOpen(false));
-    const queryClient = useQueryClient();
-    const blocks = useMemo(
-        () => RoutineDraft.blocksOf(workout.exercises),
-        [workout.exercises],
-    );
-    const form = useForm<RoutineNameValues>({
-        defaultValues: { name: workoutName({ t }, workout) },
-        resolver: zodResolver(routineNameSchema),
-    });
-    const create = useMutation(
-        api.lifting.routine.create.mutationOptions({
-            onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
-                toast.success(t('workout.routineSaved'));
-                setIsOpen(false);
-                await queryClient.invalidateQueries(
-                    api.lifting.routine.list.pathFilter(),
-                );
-            },
-        }),
-    );
-
-    return (
-        <Dialog
-            onOpenChange={(open) => {
-                if (open) form.reset({ name: workoutName({ t }, workout) });
-                setIsOpen(open);
-            }}
-            open={isOpen}
-        >
-            <DialogTrigger asChild>
-                <Button
-                    disabled={!isPending && blocks.length === 0}
-                    type="button"
-                    variant="outline"
-                >
-                    <BookmarkPlus />
-                    {t('workout.saveAsRoutine')}
-                </Button>
-            </DialogTrigger>
-            <FormDialog
-                description={t('workout.routineDescription')}
-                form={form}
-                onCancel={() => setIsOpen(false)}
-                onSubmit={(values) =>
-                    create.mutate({ blocks, name: values.name })
-                }
-                pending={create.isPending}
-                submitLabel={t('workout.saveRoutine')}
-                title={t('workout.saveAsRoutine')}
-            >
-                <FormTextField
-                    control={form.control}
-                    label={t('workout.routineName')}
-                    name="name"
-                />
-            </FormDialog>
-        </Dialog>
-    );
-}
-
 function totalsOf(exercises: readonly WorkoutExercise[]) {
     const sets = exercises
         .flatMap((exercise) => exercise.sets)
@@ -276,17 +295,13 @@ function WorkoutActions({ workout }: { readonly workout: WorkoutDetail }) {
     const { format, t } = useText('lifting');
     const api = useTRPC();
     const router = useRouter();
-    const queryClient = useQueryClient();
+    const { refreshWorkouts } = useTrainingRefresh();
     const remove = useMutation(
         api.lifting.workout.delete.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('shared.workoutDeleted'));
-                await queryClient.invalidateQueries({
-                    ...api.lifting.pathFilter(),
-                    refetchType: 'none',
-                });
-                router.push(routes.lifting.history);
+                return refreshWorkouts();
             },
         }),
     );
@@ -297,7 +312,10 @@ function WorkoutActions({ workout }: { readonly workout: WorkoutDetail }) {
                 confirmLabel={t('shared.delete')}
                 description={t('shared.deleteWorkoutDescription')}
                 isPending={remove.isPending}
-                onConfirm={() => remove.mutate({ id: workout.id })}
+                onConfirm={() => {
+                    remove.mutate({ id: workout.id });
+                    router.push(routes.lifting.history);
+                }}
                 title={t('shared.deleteWorkoutTitle', {
                     date: format.date(workout.startedAt),
                     name: workoutName({ t }, workout),

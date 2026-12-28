@@ -2,10 +2,10 @@ import 'server-only';
 import { TRPCError } from '@trpc/server';
 import {
     and,
+    asc,
     count,
     desc,
     eq,
-    getTableColumns,
     gte,
     inArray,
     isNotNull,
@@ -54,6 +54,52 @@ interface RoutineExercise {
     readonly slug: string;
 }
 
+const SHOWN_WORKOUT = {
+    columns: {
+        bodyweightKg: true,
+        endedAt: true,
+        id: true,
+        name: true,
+        notes: true,
+        startedAt: true,
+    },
+    with: {
+        exercises: {
+            columns: { id: true },
+            orderBy: asc(liftingWorkoutExercise.order),
+            with: {
+                exercise: {
+                    columns: {
+                        defaultRestSeconds: true,
+                        equipment: true,
+                        isCustom: true,
+                        name: true,
+                        slug: true,
+                    },
+                },
+                sets: {
+                    columns: {
+                        completedAt: true,
+                        distanceM: true,
+                        durationS: true,
+                        id: true,
+                        isPr: true,
+                        notes: true,
+                        order: true,
+                        reps: true,
+                        rir: true,
+                        rpe: true,
+                        tempo: true,
+                        type: true,
+                        weightKg: true,
+                    },
+                    orderBy: asc(liftingSet.order),
+                },
+            },
+        },
+    },
+} as const;
+
 export const liftingWorkoutRouter = createTRPCRouter({
     addExercise: protectedProcedure
         .input(exerciseToWorkoutInputSchema)
@@ -74,6 +120,7 @@ export const liftingWorkoutRouter = createTRPCRouter({
                     .insert(liftingWorkoutExercise)
                     .values({
                         exerciseId: input.exerciseId,
+                        id: input.id,
                         order: next + 1,
                         supersetGroup: input.supersetGroup ?? null,
                         workoutId: input.workoutId,
@@ -269,17 +316,9 @@ export const liftingWorkoutRouter = createTRPCRouter({
         .input(idActionSchema)
         .query(async ({ ctx, input }) => {
             const row = await ctx.db.query.liftingWorkout.findFirst({
+                ...SHOWN_WORKOUT,
                 where: (w, { and: a, eq: equals }) =>
                     a(equals(w.id, input.id), equals(w.userId, ctx.userId)),
-                with: {
-                    exercises: {
-                        orderBy: (exercise, { asc: a }) => [a(exercise.order)],
-                        with: {
-                            exercise: true,
-                            sets: { orderBy: (s, { asc: a }) => [a(s.order)] },
-                        },
-                    },
-                },
             });
             if (!row) {
                 throw new TRPCError({
@@ -292,17 +331,9 @@ export const liftingWorkoutRouter = createTRPCRouter({
 
     getActive: protectedProcedure.query(async ({ ctx }) => {
         const row = await ctx.db.query.liftingWorkout.findFirst({
+            ...SHOWN_WORKOUT,
             where: (w, { and: a, eq: equals, isNull: n }) =>
                 a(equals(w.userId, ctx.userId), n(w.endedAt)),
-            with: {
-                exercises: {
-                    orderBy: (exercise, { asc: a }) => [a(exercise.order)],
-                    with: {
-                        exercise: true,
-                        sets: { orderBy: (s, { asc: a }) => [a(s.order)] },
-                    },
-                },
-            },
         });
         return row ?? null;
     }),
@@ -322,9 +353,14 @@ export const liftingWorkoutRouter = createTRPCRouter({
             const totals = workoutTotals(ctx.db);
             return ctx.db
                 .select({
-                    ...getTableColumns(liftingWorkout),
+                    bodyweightKg: liftingWorkout.bodyweightKg,
+                    endedAt: liftingWorkout.endedAt,
+                    id: liftingWorkout.id,
+                    name: liftingWorkout.name,
+                    notes: liftingWorkout.notes,
                     recordCount: totals.recordCount,
                     setCount: totals.setCount,
+                    startedAt: liftingWorkout.startedAt,
                     volumeKg: totals.volumeKg,
                 })
                 .from(liftingWorkout)
@@ -339,8 +375,9 @@ export const liftingWorkoutRouter = createTRPCRouter({
         .input(idActionSchema)
         .mutation(async ({ ctx, input }) => {
             const wex = await ctx.db.query.liftingWorkoutExercise.findFirst({
+                columns: { exerciseId: true },
                 where: (w, { eq: equals }) => equals(w.id, input.id),
-                with: { workout: true },
+                with: { workout: { columns: { userId: true } } },
             });
             if (wex?.workout.userId !== ctx.userId) {
                 throw new TRPCError({
@@ -516,6 +553,7 @@ async function loadRoutineExerciseIds(
     routineId: string,
 ): Promise<{ exerciseId: string; order: number }[]> {
     const routine = await database.query.liftingRoutine.findFirst({
+        columns: { blocks: true },
         where: (r, { and: a, eq: equals }) =>
             a(equals(r.id, routineId), equals(r.userId, userId)),
     });

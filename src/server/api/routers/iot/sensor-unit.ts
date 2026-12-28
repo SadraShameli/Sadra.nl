@@ -73,6 +73,7 @@ export const sensorUnitRouter = createTRPCRouter({
 
     list: protectedProcedure.query(async ({ ctx }) => {
         return ctx.db.query.sensorUnit.findMany({
+            columns: { id: true, value: true },
             orderBy: (u, { asc }) => [asc(u.value)],
         });
     }),
@@ -83,6 +84,7 @@ export const sensorUnitRouter = createTRPCRouter({
             return ctx.db.transaction(async (tx) => {
                 const [existing, conflict] = await Promise.all([
                     tx.query.sensorUnit.findFirst({
+                        columns: { value: true },
                         where: (u, { eq: equals }) => equals(u.id, input.id),
                     }),
                     tx.query.sensorUnit.findFirst({

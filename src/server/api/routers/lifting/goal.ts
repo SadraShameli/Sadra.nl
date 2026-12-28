@@ -86,7 +86,6 @@ export const liftingGoalRouter = createTRPCRouter({
                     status: liftingGoal.status,
                     targetDate: liftingGoal.targetDate,
                     targetValue: liftingGoal.targetValue,
-                    userId: liftingGoal.userId,
                 })
                 .from(liftingGoal)
                 .leftJoin(

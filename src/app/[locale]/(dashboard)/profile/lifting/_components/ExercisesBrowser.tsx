@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useMemo, useState } from 'react';
@@ -37,9 +37,12 @@ import { useOnLeave } from '~/components/useOnLeave';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
+import { useInvalidate } from '~/trpc/useInvalidate';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
-import { loadExerciseDialog } from './loadExerciseDialog';
+import type { EditedExercise } from './ExerciseDialog';
 import { INITIAL_EXERCISES } from './initialQueries';
+import { loadExerciseDialog } from './loadExerciseDialog';
 
 const SEARCH_DELAY_MS = 250;
 
@@ -54,8 +57,8 @@ export function ExercisesBrowser() {
     const { format, t } = useText('lifting');
     const waitText = useTranslations('common.status');
     const api = useTRPC();
-    const queryClient = useQueryClient();
-    const [editing, setEditing] = useState<Exercise | null>(null);
+    const invalidate = useInvalidate();
+    const [editing, setEditing] = useState<EditedExercise | null>(null);
     useOnLeave(() => setEditing(null));
     const ExerciseDialog = useLateWindow(
         loadExerciseDialog,
@@ -86,21 +89,25 @@ export function ExercisesBrowser() {
     const remove = useMutation(
         api.lifting.exercise.deleteCustom.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('exercises.deleted'));
-                await queryClient.invalidateQueries(
+                return invalidate(
                     api.lifting.exercise.list.pathFilter(),
+                    api.lifting.goal.list.pathFilter(),
                 );
             },
         }),
     );
+    const removed = usePendingInputs(api.lifting.exercise.deleteCustom);
 
     const rows = useMemo(
         () =>
             (found.data ?? []).filter(
-                (exercise) => !isOnlyOwn || exercise.isCustom,
+                (exercise) =>
+                    (!isOnlyOwn || exercise.isCustom) &&
+                    !removed.some(({ id }) => id === exercise.id),
             ),
-        [found.data, isOnlyOwn],
+        [found.data, isOnlyOwn, removed],
     );
     const hasOwn = library.data?.some(({ isCustom }) => isCustom) === true;
 
@@ -173,10 +180,13 @@ export function ExercisesBrowser() {
                 meta: { isHiddenInCards: true },
             },
             rowActionsColumn<Exercise>({
-                actionsOf: (exercise) =>
-                    exercise.isCustom
-                        ? [
-                              editRowAction(() => setEditing(exercise)),
+                actionsOf: ({ own, ...exercise }) =>
+                    own === null
+                        ? []
+                        : [
+                              editRowAction(() =>
+                                  setEditing({ ...exercise, own }),
+                              ),
                               deleteRowAction({
                                   description: t('exercises.deleteDescription'),
                                   onDelete: () =>
@@ -185,10 +195,7 @@ export function ExercisesBrowser() {
                                       name: exercise.name,
                                   }),
                               }),
-                          ]
-                        : [],
-                isPendingOf: (exercise) =>
-                    remove.isPending && remove.variables.id === exercise.id,
+                          ],
                 labelOf: (exercise) => exercise.name,
             }),
         ],

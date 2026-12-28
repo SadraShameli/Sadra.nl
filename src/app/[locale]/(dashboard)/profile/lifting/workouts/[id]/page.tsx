@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { cache, Suspense } from 'react';
 
-import { PENDING_WORKOUT } from '~/app/[locale]/(dashboard)/profile/lifting/_components/pendingRecords';
 import { WorkoutDetailView } from '~/app/[locale]/(dashboard)/profile/lifting/_components/WorkoutDetail';
 import { PageTransition } from '~/components/PageTransition';
 import { PendingPage } from '~/components/PendingPage';
@@ -43,7 +42,7 @@ export default function LiftingWorkoutDetailPage({
             <Suspense
                 fallback={
                     <PendingPage>
-                        <WorkoutDetailView initial={PENDING_WORKOUT} />
+                        <WorkoutDetailView id={undefined} />
                     </PendingPage>
                 }
             >
@@ -64,7 +63,7 @@ async function LiftingWorkoutDetailContent({
     ]);
     return (
         <HydrateClient>
-            <WorkoutDetailView initial={workout} />
+            <WorkoutDetailView id={workout.id} />
         </HydrateClient>
     );
 }

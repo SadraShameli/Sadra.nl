@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { AudioLines, Download, Pause, Pencil, Play } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useCallback, useId, useMemo, useState } from 'react';
@@ -63,14 +63,16 @@ import {
 import { apiRoutes } from '~/lib/site/routes';
 import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
+import { useInvalidate } from '~/trpc/useInvalidate';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
+import { RECORDING_LIMIT } from './hubLimits';
 import { NewItemAction } from './NewItemAction';
 import { RecordingTimeline } from './RecordingTimeline';
 import { SensorHubScopeFilters, useSensorHubScope } from './SensorHubScope';
 import { useDeviceNames, useLocationNames } from './useHubNames';
 import { useRecordingPlayer } from './useRecordingPlayer';
 
-const RECORDING_LIMIT = 200;
 const MAX_AUDIO_BYTES = 10 * 1024 * 1024;
 
 type RecordingRow = RouterOutputs['recording']['listAdmin'][number];
@@ -79,7 +81,7 @@ export function RecordingsPanel() {
     const t = useTranslations('sensorHub');
     const format = useLocaleFormat();
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const invalidate = useInvalidate();
     const locations = useQuery(api.location.listAdmin.queryOptions());
     const devices = useQuery(api.device.listAdmin.queryOptions());
 
@@ -93,13 +95,18 @@ export function RecordingsPanel() {
         }),
     );
 
+    const [newOpen, setNewOpen] = useState(false);
+    const [renaming, setRenaming] = useState<null | RecordingRow>(null);
+    const removed = usePendingInputs(api.recording.delete);
     const del = useMutation(
         api.recording.delete.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('recordings.deleted'));
-                await queryClient.invalidateQueries(
-                    api.recording.listAdmin.pathFilter(),
+                return invalidate(
+                    api.recording.pathFilter(),
+                    api.device.listAdmin.pathFilter(),
+                    api.location.listAdmin.pathFilter(),
                 );
             },
         }),
@@ -107,34 +114,40 @@ export function RecordingsPanel() {
     const recordingCreateMutation = useMutation(
         api.recording.createAdmin.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('recordings.created'));
-                await queryClient.invalidateQueries(
-                    api.recording.listAdmin.pathFilter(),
+                setNewOpen(false);
+                return invalidate(
+                    api.recording.pathFilter(),
+                    api.device.listAdmin.pathFilter(),
+                    api.location.listAdmin.pathFilter(),
                 );
             },
         }),
     );
-    const [newOpen, setNewOpen] = useState(false);
     const rename = useMutation(
         api.recording.rename.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('recordings.renamed'));
-                await queryClient.invalidateQueries(
-                    api.recording.listAdmin.pathFilter(),
-                );
+                setRenaming(null);
+                return invalidate(api.recording.pathFilter());
             },
         }),
     );
 
-    const [renaming, setRenaming] = useState<null | RecordingRow>(null);
     useOnLeave(() => {
         setNewOpen(false);
         setRenaming(null);
     });
 
-    const rows = recordings.data ?? [];
+    const rows = useMemo(
+        () =>
+            (recordings.data ?? []).filter(
+                (recording) => !removed.some(({ id }) => id === recording.id),
+            ),
+        [recordings.data, removed],
+    );
     const deviceNames = useDeviceNames(devices.data);
     const locationNames = useLocationNames(locations.data);
     const onPlayError = useCallback(
@@ -264,8 +277,6 @@ export function RecordingsPanel() {
                         }),
                     }),
                 ],
-                isPendingOf: (recording) =>
-                    del.isPending && del.variables.id === recording.id,
                 labelOf: titleOf,
             }),
         ],
@@ -356,11 +367,7 @@ export function RecordingsPanel() {
                         }))}
                         devicesQuery={devices}
                         onClose={() => setNewOpen(false)}
-                        onSubmit={(v) =>
-                            recordingCreateMutation.mutate(v, {
-                                onSuccess: () => setNewOpen(false),
-                            })
-                        }
+                        onSubmit={(v) => recordingCreateMutation.mutate(v)}
                         pending={recordingCreateMutation.isPending}
                     />
                 )}
@@ -375,11 +382,7 @@ export function RecordingsPanel() {
                         initial={renaming}
                         listedName={deviceOf(renaming)}
                         onClose={() => setRenaming(null)}
-                        onSubmit={(v) =>
-                            rename.mutate(v, {
-                                onSuccess: () => setRenaming(null),
-                            })
-                        }
+                        onSubmit={(v) => rename.mutate(v)}
                         pending={rename.isPending}
                     />
                 )}

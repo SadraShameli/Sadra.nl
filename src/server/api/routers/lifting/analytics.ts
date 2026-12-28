@@ -4,7 +4,6 @@ import {
     asc,
     desc,
     eq,
-    getTableColumns,
     gte,
     isNotNull,
     lt,
@@ -32,6 +31,14 @@ import {
 
 const TRAINING_SESSIONS_MAX = 5000;
 const RECENT_RECORDS = 5;
+const SHOWN_RECORD = {
+    achievedAt: liftingPersonalRecord.achievedAt,
+    id: liftingPersonalRecord.id,
+    kind: liftingPersonalRecord.kind,
+    reps: liftingPersonalRecord.reps,
+    valueNumeric: liftingPersonalRecord.valueNumeric,
+    weightKg: liftingPersonalRecord.weightKg,
+};
 
 async function getUserWeekStart(context: {
     db: typeof Database;
@@ -173,7 +180,7 @@ export const liftingAnalyticsRouter = createTRPCRouter({
         .input(idActionSchema)
         .query(async ({ ctx, input }) => {
             return ctx.db
-                .select()
+                .select(SHOWN_RECORD)
                 .from(liftingPersonalRecord)
                 .where(
                     and(
@@ -199,7 +206,7 @@ export const liftingAnalyticsRouter = createTRPCRouter({
                 .limit(1),
             ctx.db
                 .select({
-                    ...getTableColumns(liftingPersonalRecord),
+                    ...SHOWN_RECORD,
                     exerciseName: liftingExercise.name,
                     exerciseSlug: liftingExercise.slug,
                 })

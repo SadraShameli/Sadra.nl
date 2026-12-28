@@ -1,4 +1,5 @@
-import type { ProgramSchedule } from '~/lib/lifting/types';
+import type { UpdateUserProgramInput } from '~/lib/lifting/schemas';
+import { type ProgramSchedule, USER_PROGRAM_STATUS } from '~/lib/lifting/types';
 
 export interface ProgramPosition {
     readonly day: number;
@@ -9,6 +10,22 @@ export interface ProgramProgress {
     readonly completedDays: number;
     readonly percent: number;
     readonly totalDays: number;
+}
+
+export function positionAfter(
+    schedule: ProgramSchedule,
+    position: ProgramPosition,
+): Pick<UpdateUserProgramInput, 'currentDay' | 'currentWeek' | 'status'> {
+    const { day, week } = positionWithin(schedule, position);
+    const days = schedule.weeks[week - 1]?.days.length ?? 0;
+    if (day < days) return { currentDay: day + 1, currentWeek: week };
+    return week < schedule.weeks.length
+        ? { currentDay: 1, currentWeek: week + 1 }
+        : {
+              currentDay: day,
+              currentWeek: week,
+              status: USER_PROGRAM_STATUS.COMPLETED,
+          };
 }
 
 export function positionWithin(

@@ -17,6 +17,7 @@ interface Harness {
     readonly discarded: unknown[];
     readonly ended: unknown[];
     readonly invalidate: () => Promise<void>;
+    isFetching: boolean;
     readonly pushed: unknown[];
     readonly recorded: (sink: unknown[]) => { mutation: () => object };
 }
@@ -33,6 +34,7 @@ const harness = vi.hoisted((): Harness => ({
     discarded: [],
     ended: [],
     invalidate: vi.fn(() => Promise.resolve()),
+    isFetching: false,
     pushed: [],
     recorded: (sink: unknown[]) => ({
         mutation: () => ({
@@ -81,6 +83,7 @@ vi.mock('~/trpc/react', async () => {
                         query: () => ({
                             data: harness.active,
                             isError: false,
+                            isFetching: harness.isFetching,
                             isPending: false,
                         }),
                     },
@@ -99,7 +102,7 @@ vi.mock('~/trpc/react', async () => {
                 lifting: {
                     workout: {
                         getActive: { invalidate: harness.invalidate },
-                        invalidate: vi.fn(),
+                        invalidate: harness.invalidate,
                     },
                 },
             }),
@@ -161,6 +164,7 @@ describe('the workout log', () => {
     beforeEach(() => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         harness.active = undefined;
+        harness.isFetching = false;
         harness.discarded.length = 0;
         vi.mocked(harness.invalidate).mockClear();
         harness.ended.length = 0;
@@ -186,12 +190,31 @@ describe('the workout log', () => {
         );
     }
 
-    it('starts a workout at once and opens the log', async () => {
+    it('says that no workout is open only once that is certain', () => {
+        harness.active = null;
+        harness.isFetching = true;
+        render();
+        expect(document.body.textContent).not.toContain('No active workout');
+        harness.isFetching = false;
+        render();
+        expect(document.body.textContent).toContain('No active workout');
+    });
+
+    it('starts a workout at once and stays on the log', async () => {
         render();
         await press('Start workout');
-        await vi.waitFor(() =>
-            expect(harness.pushed).toEqual([routes.lifting.log]),
-        );
+        await vi.waitFor(() => expect(harness.invalidate).toHaveBeenCalled());
+        expect(harness.pushed).toEqual([]);
+    });
+
+    it('goes to the history at once when a workout is finished', async () => {
+        harness.active = openWorkout([loggedSet(new Date())]);
+        render();
+        await press('Finish');
+        expect(harness.ended).toEqual([
+            { endedAt: undefined, id: WORKOUT_ID },
+        ]);
+        expect(harness.pushed).toEqual([routes.lifting.history]);
     });
 
     it('asks to delete a workout without sets instead of keeping it', async () => {

@@ -1,27 +1,34 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
 import { useTRPC } from '~/trpc/react';
+import { useInvalidate } from '~/trpc/useInvalidate';
 
-export function useStartWorkout() {
+import { WORKOUT_LOG_SCOPE } from './log/workoutLogScope';
+
+export function useStartWorkout(isOnLog: boolean) {
     const { t } = useText('lifting');
-    const api = useTRPC();
+    const { lifting } = useTRPC();
     const router = useRouter();
-    const queryClient = useQueryClient();
+    const invalidate = useInvalidate();
     return useMutation(
-        api.lifting.workout.start.mutationOptions({
+        lifting.workout.start.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async ({ resumed }, { routineId }) => {
+            onSuccess: ({ resumed }, { routineId }) => {
                 if (resumed && routineId !== undefined)
                     toast.info(t('log.stillOpen'));
-                await queryClient.invalidateQueries(
-                    api.lifting.workout.pathFilter(),
+                if (!isOnLog) router.push(routes.lifting.log);
+                const refetchType = isOnLog ? 'active' : 'none';
+                return invalidate(
+                    { ...lifting.workout.pathFilter(), refetchType },
+                    { ...lifting.analytics.pathFilter(), refetchType },
+                    { ...lifting.routine.list.pathFilter(), refetchType },
                 );
-                router.push(routes.lifting.log);
             },
+            scope: WORKOUT_LOG_SCOPE,
         }),
     );
 }

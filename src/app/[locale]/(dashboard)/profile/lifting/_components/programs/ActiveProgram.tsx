@@ -14,9 +14,12 @@ import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { programName } from '~/lib/lifting/programs/BuiltInProgramText';
 import { dayTitle } from '~/lib/lifting/programs/programLifts';
-import { programProgress } from '~/lib/lifting/programs/programPosition';
+import {
+    positionAfter,
+    programProgress,
+} from '~/lib/lifting/programs/programPosition';
 import { readSchedule } from '~/lib/lifting/programs/programWeeks';
-import type { UnitWeight } from '~/lib/lifting/types';
+import type { ProgramSchedule, UnitWeight } from '~/lib/lifting/types';
 import { routes } from '~/lib/site/routes';
 
 import { enrollmentFacts } from './enrollmentFacts';
@@ -24,7 +27,7 @@ import { LiftList, type LiftListContext } from './LiftList';
 import { enrollmentActions } from './programRowActions';
 import {
     type Enrollment,
-    type Program,
+    type ListedProgram,
     useProgramActions,
 } from './useEnrollment';
 
@@ -32,11 +35,13 @@ export function ActiveProgram({
     enrollment,
     names,
     program,
+    schedule: stored,
     unitWeight,
 }: {
     readonly enrollment: Enrollment;
     readonly names: LiftListContext['names'];
-    readonly program: Program;
+    readonly program: ListedProgram;
+    readonly schedule: ProgramSchedule | undefined;
     readonly unitWeight: UnitWeight;
 }) {
     const isPending = useIsPagePending();
@@ -44,7 +49,7 @@ export function ActiveProgram({
     const { t } = text;
     const common = useText('common');
     const actions = useProgramActions();
-    const schedule = readSchedule(program.schedule);
+    const schedule = stored && readSchedule(stored);
     const name = programName(common.t, program.name);
     const { currentDay, currentWeek } = enrollment;
     const upcoming = schedule?.weeks[currentWeek - 1]?.days[currentDay - 1];
@@ -86,7 +91,6 @@ export function ActiveProgram({
                                 enrollment,
                                 name,
                             )}
-                            isPending={actions.unenroll.isPending}
                             label={name}
                         />
                     </div>
@@ -97,25 +101,32 @@ export function ActiveProgram({
                         tone={StatusTone.Warn}
                     />
                 ) : (
-                    <>
-                        <ProgramProgressBar
-                            position={{ day: currentDay, week: currentWeek }}
-                            schedule={schedule}
-                        />
-                        <Button
-                            className="w-fit"
-                            disabled={actions.advance.isPending}
-                            onClick={() =>
-                                actions.advance.mutate({ id: enrollment.id })
-                            }
-                            size="sm"
-                            type="button"
-                            variant="outline"
-                        >
-                            <Check />
-                            {t('programs.markDayDone')}
-                        </Button>
-                    </>
+                    schedule && (
+                        <>
+                            <ProgramProgressBar
+                                position={{ day: currentDay, week: currentWeek }}
+                                schedule={schedule}
+                            />
+                            <Button
+                                className="w-fit"
+                                onClick={() =>
+                                    actions.advance.mutate({
+                                        ...positionAfter(schedule, {
+                                            day: currentDay,
+                                            week: currentWeek,
+                                        }),
+                                        id: enrollment.id,
+                                    })
+                                }
+                                size="sm"
+                                type="button"
+                                variant="outline"
+                            >
+                                <Check />
+                                {t('programs.markDayDone')}
+                            </Button>
+                        </>
+                    )
                 )}
             </div>
             {upcoming !== undefined && (

@@ -60,7 +60,12 @@ vi.mock('~/trpc/react', async () => {
             lifting: {
                 routine: { create: idle },
                 settings: { get: failed },
-                workout: { delete: idle, get: failed },
+                workout: {
+                    delete: idle,
+                    get: {
+                        query: () => ({ ...failed.query({}), data: WORKOUT }),
+                    },
+                },
             },
             propAccounts: {
                 decision: { list: failed },
@@ -79,7 +84,7 @@ const WORKOUT = {
     name: 'Leg day',
     notes: null,
     startedAt: AT,
-} as unknown as Parameters<typeof WorkoutDetailView>[0]['initial'];
+};
 
 const CASES: readonly [string, ReactNode, readonly string[]][] = [
     [
@@ -95,7 +100,7 @@ const CASES: readonly [string, ReactNode, readonly string[]][] = [
     ],
     [
         'workout',
-        <WorkoutDetailView initial={WORKOUT} key="workout" />,
+        <WorkoutDetailView id={WORKOUT.id} key="workout" />,
         [
             'Leg day',
             'Could not refresh the workout.',

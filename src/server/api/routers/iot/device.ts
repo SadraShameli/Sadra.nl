@@ -27,7 +27,13 @@ import {
     type PublicRecording,
     serialIdSchema,
 } from '~/server/api/types/zod';
-import { device, location, reading, recording } from '~/server/db/schemas/iot';
+import {
+    device,
+    location,
+    reading,
+    recording,
+    sensorsToDevices,
+} from '~/server/db/schemas/iot';
 import { generateDeviceToken } from '~/server/helpers/device-token';
 
 import { registryAdminProcedure } from './iotAdminProcedures';
@@ -106,7 +112,12 @@ export const deviceRouter = createTRPCRouter({
     delete: registryAdminProcedure
         .input(idInputSchema)
         .mutation(async ({ ctx, input }) => {
-            await ctx.db.delete(device).where(eq(device.id, input.id));
+            await ctx.db.transaction(async (transaction) => {
+                await transaction
+                    .delete(sensorsToDevices)
+                    .where(eq(sensorsToDevices.device_id, input.id));
+                await transaction.delete(device).where(eq(device.id, input.id));
+            });
             return { ok: true };
         }),
 

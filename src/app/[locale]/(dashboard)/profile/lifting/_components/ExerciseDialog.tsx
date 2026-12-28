@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { type Control, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
@@ -27,8 +27,13 @@ import {
 import { formNameSchema, tooLongText } from '~/lib/schemas/formText';
 import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
+import { useInvalidate } from '~/trpc/useInvalidate';
 
-type Exercise = RouterOutputs['lifting']['exercise']['list'][number];
+export type EditedExercise = Omit<ListedExercise, 'own'> & {
+    readonly own: NonNullable<ListedExercise['own']>;
+};
+
+type ListedExercise = RouterOutputs['lifting']['exercise']['list'][number];
 
 const INSTRUCTIONS_LIMIT = 4000;
 const NAME_LIMIT = 128;
@@ -62,16 +67,16 @@ export function ExerciseDialog({
     exercise,
     onClose,
 }: {
-    readonly exercise?: Exercise;
+    readonly exercise?: EditedExercise;
     readonly onClose: () => void;
 }) {
     const { format, t } = useText('lifting');
     const form = useForm<ExerciseInput, unknown, ExerciseValues>({
         defaultValues: {
             equipment: exercise?.equipment ?? '',
-            force: exercise?.force ?? '',
-            instructions: exercise?.instructions ?? '',
-            mechanic: exercise?.mechanic ?? '',
+            force: exercise?.own.force ?? '',
+            instructions: exercise?.own.instructions ?? '',
+            mechanic: exercise?.own.mechanic ?? '',
             name: exercise?.name ?? '',
             primaryMuscle: exercise?.primaryMuscle ?? '',
         },
@@ -203,7 +208,7 @@ function ChoiceField({
 }
 
 function useSaveExercise(
-    exercise: Exercise | undefined,
+    exercise: EditedExercise | undefined,
     onSaved: () => void,
 ): {
     readonly isPending: boolean;
@@ -211,12 +216,12 @@ function useSaveExercise(
 } {
     const { t } = useText('lifting');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const invalidate = useInvalidate();
     const options = {
         onError: (error: { readonly message: string }) => {
             toast.error(error.message);
         },
-        onSuccess: async () => {
+        onSuccess: () => {
             toast.success(
                 t(
                     exercise === undefined
@@ -225,8 +230,17 @@ function useSaveExercise(
                 ),
             );
             onSaved();
-            await queryClient.invalidateQueries(
-                api.lifting.exercise.list.pathFilter(),
+            const { analytics, exercise: exercises, goal, workout } = api.lifting;
+            return invalidate(
+                exercises.list.pathFilter(),
+                ...(exercise === undefined
+                    ? []
+                    : [
+                          analytics.summaryHero.pathFilter(),
+                          goal.list.pathFilter(),
+                          workout.get.pathFilter(),
+                          workout.getActive.pathFilter(),
+                      ]),
             );
         },
     };
@@ -244,8 +258,8 @@ function useSaveExercise(
                 update.mutate({
                     ...values,
                     id: exercise.id,
-                    secondaryMuscles: exercise.secondaryMuscles,
-                    tags: exercise.tags,
+                    secondaryMuscles: exercise.own.secondaryMuscles,
+                    tags: exercise.own.tags,
                 });
         },
     };

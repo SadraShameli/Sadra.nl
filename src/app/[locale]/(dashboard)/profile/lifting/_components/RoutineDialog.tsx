@@ -79,12 +79,12 @@ export function RoutineDialog({
         onError: (error: { readonly message: string }) => {
             toast.error(error.message);
         },
-        onSuccess: async () => {
+        onSuccess: () => {
             toast.success(
                 t(routine === undefined ? 'routines.added' : 'routines.saved'),
             );
             onClose();
-            await queryClient.invalidateQueries(
+            return queryClient.invalidateQueries(
                 api.lifting.routine.list.pathFilter(),
             );
         },

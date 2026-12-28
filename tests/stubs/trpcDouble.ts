@@ -195,9 +195,11 @@ function nearestPath(
 }
 
 function operationOf(value: unknown): DoubleOperation | undefined {
-    return typeof value === 'object' && value !== null
-        ? operationsByTarget.get(value)
-        : undefined;
+    if (typeof value !== 'object' || value === null) return undefined;
+    return (
+        operationsByTarget.get(value) ??
+        operationOf(Reflect.get(value, 'queryKey'))
+    );
 }
 
 function operationProxy(path: readonly string[]): unknown {
@@ -230,14 +232,15 @@ function operationProxy(path: readonly string[]): unknown {
                 return (...args: unknown[]) => {
                     const isPathFilter = key === 'pathFilter';
                     const input = isPathFilter ? undefined : args[0];
+                    const operation: DoubleOperation = {
+                        filters: isPathFilter ? args[0] : args[1],
+                        input,
+                        kind: 'filter',
+                        path,
+                    };
                     return tag(
-                        { queryKey: [path, input] },
-                        {
-                            filters: isPathFilter ? args[0] : args[1],
-                            input,
-                            kind: 'filter',
-                            path,
-                        },
+                        { queryKey: tag([path, input], operation) },
+                        operation,
                     );
                 };
             }
