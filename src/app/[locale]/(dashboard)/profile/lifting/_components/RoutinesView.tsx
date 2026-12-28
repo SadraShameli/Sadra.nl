@@ -26,6 +26,7 @@ import {
     type ExerciseNames,
 } from '~/lib/lifting/exerciseNames';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import { loadRoutineDialog } from './loadRoutineDialog';
 import { PENDING_ROUTINES } from './pendingRecords';
@@ -51,10 +52,13 @@ export function RoutinesView({
         () => setEditing(null),
     );
     const routines = useQuery(api.lifting.routine.list.queryOptions());
+    const removed = usePendingInputs(api.lifting.routine.delete);
     if (routines.isError && routines.data === undefined) {
         return <LoadNotice noun={t('nouns.routines')} query={routines} />;
     }
-    const rows = routines.data ?? PENDING_ROUTINES;
+    const rows = (routines.data ?? PENDING_ROUTINES).filter(
+        (routine) => !removed.some(({ id }) => id === routine.id),
+    );
     return (
         <div className="flex flex-col gap-6">
             <LoadNotice noun={t('nouns.routines')} query={routines} />
@@ -109,9 +113,9 @@ function RoutineRow({
     const remove = useMutation(
         api.lifting.routine.delete.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('routines.deleted'));
-                await queryClient.invalidateQueries(
+                return queryClient.invalidateQueries(
                     api.lifting.routine.list.pathFilter(),
                 );
             },
@@ -183,7 +187,6 @@ function RoutineRow({
                             title: t('routines.deleteTitle', { name }),
                         }),
                     ]}
-                    isPending={remove.isPending}
                     label={name}
                 />
             </div>

@@ -72,10 +72,10 @@ export function GoalDialog({ onClose }: { readonly onClose: () => void }) {
     const create = useMutation(
         api.lifting.goal.create.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onSuccess: () => {
                 toast.success(t('goals.created'));
                 onClose();
-                await queryClient.invalidateQueries(
+                return queryClient.invalidateQueries(
                     api.lifting.goal.pathFilter(),
                 );
             },

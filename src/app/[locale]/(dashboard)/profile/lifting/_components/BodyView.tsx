@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { subDays } from 'date-fns';
 import { Ruler } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -43,6 +43,7 @@ import {
     type WeekStart,
 } from '~/lib/lifting/types';
 import { useTRPC } from '~/trpc/react';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import {
     measurementKindName,
@@ -51,6 +52,7 @@ import {
     measurementUnitFor,
     measurementValue,
 } from './measurementText';
+import { useMeasurementRefresh } from './useMeasurementRefresh';
 
 const CHANGE_DAYS = 30;
 const EXPECTED_MEASUREMENTS = 6;
@@ -68,7 +70,14 @@ export function BodyView() {
     const measurements = useQuery(
         api.lifting.measurement.list.queryOptions({}),
     );
-    const rows = useMemo(() => measurements.data ?? [], [measurements.data]);
+    const removed = usePendingInputs(api.lifting.measurement.delete);
+    const rows = useMemo(
+        () =>
+            (measurements.data ?? []).filter(
+                (row) => !removed.some(({ id }) => id === row.id),
+            ),
+        [measurements.data, removed],
+    );
     const isLoading = measurements.isPending || settings.isPending;
     const isUnavailable =
         measurements.isError && measurements.data === undefined;
@@ -176,12 +185,11 @@ function MeasurementsTable({
     const { format, t } = useText('lifting');
     const today = useToday();
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshMeasurements = useMeasurementRefresh();
     const remove = useMutation(
         api.lifting.measurement.delete.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: () =>
-                queryClient.invalidateQueries(api.lifting.pathFilter()),
+            onSuccess: refreshMeasurements,
         }),
     );
     const columns = useMemo<DataTableColumn<MeasurementRow>[]>(
@@ -246,8 +254,6 @@ function MeasurementsTable({
                         }),
                     }),
                 ],
-                isPendingOf: ({ id }) =>
-                    remove.isPending && remove.variables.id === id,
                 labelOf: (measurement) =>
                     measurementLabel({ format, t }, measurement),
             }),

@@ -28,7 +28,11 @@ import { formNameSchema, tooLongText } from '~/lib/schemas/formText';
 import { zodResolver } from '~/lib/zodResolver';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
-type Exercise = RouterOutputs['lifting']['exercise']['list'][number];
+export type EditedExercise = Omit<ListedExercise, 'own'> & {
+    readonly own: NonNullable<ListedExercise['own']>;
+};
+
+type ListedExercise = RouterOutputs['lifting']['exercise']['list'][number];
 
 const INSTRUCTIONS_LIMIT = 4000;
 const NAME_LIMIT = 128;
@@ -62,16 +66,16 @@ export function ExerciseDialog({
     exercise,
     onClose,
 }: {
-    readonly exercise?: Exercise;
+    readonly exercise?: EditedExercise;
     readonly onClose: () => void;
 }) {
     const { format, t } = useText('lifting');
     const form = useForm<ExerciseInput, unknown, ExerciseValues>({
         defaultValues: {
             equipment: exercise?.equipment ?? '',
-            force: exercise?.force ?? '',
-            instructions: exercise?.instructions ?? '',
-            mechanic: exercise?.mechanic ?? '',
+            force: exercise?.own.force ?? '',
+            instructions: exercise?.own.instructions ?? '',
+            mechanic: exercise?.own.mechanic ?? '',
             name: exercise?.name ?? '',
             primaryMuscle: exercise?.primaryMuscle ?? '',
         },
@@ -203,7 +207,7 @@ function ChoiceField({
 }
 
 function useSaveExercise(
-    exercise: Exercise | undefined,
+    exercise: EditedExercise | undefined,
     onSaved: () => void,
 ): {
     readonly isPending: boolean;
@@ -216,7 +220,7 @@ function useSaveExercise(
         onError: (error: { readonly message: string }) => {
             toast.error(error.message);
         },
-        onSuccess: async () => {
+        onSuccess: () => {
             toast.success(
                 t(
                     exercise === undefined
@@ -225,8 +229,19 @@ function useSaveExercise(
                 ),
             );
             onSaved();
-            await queryClient.invalidateQueries(
-                api.lifting.exercise.list.pathFilter(),
+            const { analytics, exercise: exercises, goal, workout } = api.lifting;
+            return Promise.all(
+                [
+                    exercises.list.pathFilter(),
+                    ...(exercise === undefined
+                        ? []
+                        : [
+                              analytics.summaryHero.pathFilter(),
+                              goal.list.pathFilter(),
+                              workout.get.pathFilter(),
+                              workout.getActive.pathFilter(),
+                          ]),
+                ].map((filter) => queryClient.invalidateQueries(filter)),
             );
         },
     };
@@ -244,8 +259,8 @@ function useSaveExercise(
                 update.mutate({
                     ...values,
                     id: exercise.id,
-                    secondaryMuscles: exercise.secondaryMuscles,
-                    tags: exercise.tags,
+                    secondaryMuscles: exercise.own.secondaryMuscles,
+                    tags: exercise.own.tags,
                 });
         },
     };
