@@ -3,7 +3,6 @@
 import { ListChecks } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { z } from 'zod';
 
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { MissingValue } from '~/components/MissingValue';
@@ -29,8 +28,10 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from '~/components/ui/tooltip';
+import { useLateWindow } from '~/components/useLateWindow';
 import { Link } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
+import { parseLocalDate } from '~/lib/localDate';
 import { routes } from '~/lib/site/routes';
 import { filterAssessments } from '~/lib/trading/analytics';
 import { planDateTime } from '~/lib/trading/planTime';
@@ -43,7 +44,6 @@ import {
     type MentalFlag,
     OutcomeBadge,
 } from './AssessmentBadges';
-import { AssessmentDetailDialog } from './journal/AssessmentDetailDialog';
 import {
     GRADES,
     isJournalFiltered,
@@ -69,8 +69,6 @@ const UNFILTERED_JOURNAL: JournalFilterState = {
     windowIds: [],
 };
 
-const DATE_SCHEMA = z.iso.date();
-
 interface JournalViewProperties {
     history: StoredAssessment[];
     plans: { id: string; name: string }[];
@@ -89,6 +87,11 @@ interface Row {
     outcomeR: null | number;
     score: number;
     windowLabel: null | string;
+}
+
+async function loadDetailDialog() {
+    const dialog = await import('./journal/AssessmentDetailDialog');
+    return dialog.AssessmentDetailDialog;
 }
 
 export function JournalView(properties: JournalViewProperties) {
@@ -169,8 +172,8 @@ function buildSearchParameters(state: JournalFilterState): URLSearchParams {
 }
 
 function dateParameter(sp: URLSearchParams, key: string): null | string {
-    const parsed = DATE_SCHEMA.safeParse(sp.get(key));
-    return parsed.success ? parsed.data : null;
+    const written = sp.get(key);
+    return parseLocalDate(written) === undefined ? null : written;
 }
 
 function ignoreChange(): void {
@@ -189,6 +192,12 @@ function JournalScreen({
     const { format, t } = useText('tradeChecklist');
     const isPending = useIsPagePending();
     const [selectedId, setSelectedId] = useState<null | string>(null);
+    const selected = history.find(({ id }) => id === selectedId) ?? null;
+    const DetailDialog = useLateWindow(
+        loadDetailDialog,
+        selected !== null,
+        () => setSelectedId(null),
+    );
 
     const projected = useMemo(
         () =>
@@ -392,7 +401,6 @@ function JournalScreen({
         [format, t],
     );
 
-    const selected = history.find(({ id }) => id === selectedId) ?? null;
 
     if (!isPending && history.length === 0) {
         return (
@@ -468,11 +476,15 @@ function JournalScreen({
                 totalRows={history.length}
             />
 
-            <AssessmentDetailDialog
-                onClose={() => setSelectedId(null)}
-                planName={plans.find(({ id }) => id === selected?.planId)?.name}
-                row={selected}
-            />
+            {DetailDialog !== null && (
+                <DetailDialog
+                    onClose={() => setSelectedId(null)}
+                    planName={
+                        plans.find(({ id }) => id === selected?.planId)?.name
+                    }
+                    row={selected}
+                />
+            )}
         </ToolPanel>
     );
 }

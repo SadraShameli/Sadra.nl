@@ -5,6 +5,7 @@ import { useState, useTransition } from 'react';
 import { DefaultedPlanNotice } from '~/components/DefaultedPlanNotice';
 import { PendingPage } from '~/components/PendingPage';
 import { reportActionFailure } from '~/components/reportActionFailure';
+import { useLateWindow } from '~/components/useLateWindow';
 import { pageOwner } from '~/lib/auth/pageOwner';
 import { answerOf } from '~/lib/auth/refusedLogin';
 import { useText } from '~/lib/i18n/useText';
@@ -21,7 +22,6 @@ import type {
 import { ActivePlanRow } from './ActivePlanRow';
 import { AnalysisReport, type ReportPlan } from './AnalysisReport';
 import { HistoryPanel } from './HistoryPanel';
-import { AssessmentDetailDialog } from './journal/AssessmentDetailDialog';
 import { WizardStepper } from './WizardStepper';
 
 const NO_OUTCOMES = outcomeTally([]);
@@ -60,6 +60,11 @@ const NEW_CHECKLIST: ChecklistState = {
     stage: ChecklistStage.Answering,
 };
 
+async function loadDetailDialog() {
+    const dialog = await import('./journal/AssessmentDetailDialog');
+    return dialog.AssessmentDetailDialog;
+}
+
 export function ChecklistShell({
     activePlan,
     gradeTallies,
@@ -78,6 +83,9 @@ export function ChecklistShell({
     const [openedId, setOpenedId] = useState<null | string>(null);
     const [isDeletePending, startDelete] = useTransition();
     const opened = history.find(({ id }) => id === openedId) ?? null;
+    const DetailDialog = useLateWindow(loadDetailDialog, opened !== null, () =>
+        setOpenedId(null),
+    );
 
     const handleDelete = (id: string) => {
         startDelete(async () => {
@@ -169,14 +177,16 @@ export function ChecklistShell({
                     savedId={checklist.savedId}
                 />
             )}
-            <AssessmentDetailDialog
-                onClose={() => setOpenedId(null)}
-                planName={
-                    plans.find(({ id }) => id === opened?.planId)?.name ??
-                    t('history.unlistedPlan')
-                }
-                row={opened}
-            />
+            {DetailDialog !== null && (
+                <DetailDialog
+                    onClose={() => setOpenedId(null)}
+                    planName={
+                        plans.find(({ id }) => id === opened?.planId)?.name ??
+                        t('history.unlistedPlan')
+                    }
+                    row={opened}
+                />
+            )}
         </div>
     );
 }
