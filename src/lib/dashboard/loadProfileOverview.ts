@@ -1,5 +1,16 @@
 import { subDays } from 'date-fns';
-import { and, count, desc, eq, gte, isNull, type SQL, sql } from 'drizzle-orm';
+import {
+    and,
+    count,
+    desc,
+    eq,
+    gte,
+    inArray,
+    isNull,
+    or,
+    type SQL,
+    sql,
+} from 'drizzle-orm';
 import 'server-only';
 
 import type { TextContext } from '~/lib/i18n/Translator';
@@ -123,28 +134,34 @@ async function loadAssessments(
     userId: string,
     since: Date,
 ): Promise<OverviewAssessment[]> {
-    const newestFirst = (isListed: SQL | undefined) =>
-        db
-            .select({
-                createdAt: tradeAssessments.createdAt,
-                executionDeviations: tradeAssessments.executionDeviations,
-                followedPlan: tradeAssessments.followedPlan,
-                grade: tradeAssessments.grade,
-                id: tradeAssessments.id,
-                outcome: tradeAssessments.outcome,
-                outcomeR: tradeAssessments.outcomeR,
-            })
-            .from(tradeAssessments)
-            .where(isListed)
-            .orderBy(desc(tradeAssessments.createdAt));
     const isOwn = eq(tradeAssessments.userId, userId);
-    const recent = await newestFirst(
-        and(isOwn, gte(tradeAssessments.createdAt, since)),
-    );
-    const rows =
-        recent.length < SHOWN_TRADES
-            ? await newestFirst(isOwn).limit(SHOWN_TRADES)
-            : recent;
+    const newest = db
+        .select({ id: tradeAssessments.id })
+        .from(tradeAssessments)
+        .where(isOwn)
+        .orderBy(desc(tradeAssessments.createdAt))
+        .limit(SHOWN_TRADES);
+    const rows = await db
+        .select({
+            createdAt: tradeAssessments.createdAt,
+            executionDeviations: tradeAssessments.executionDeviations,
+            followedPlan: tradeAssessments.followedPlan,
+            grade: tradeAssessments.grade,
+            id: tradeAssessments.id,
+            outcome: tradeAssessments.outcome,
+            outcomeR: tradeAssessments.outcomeR,
+        })
+        .from(tradeAssessments)
+        .where(
+            and(
+                isOwn,
+                or(
+                    gte(tradeAssessments.createdAt, since),
+                    inArray(tradeAssessments.id, newest),
+                ),
+            ),
+        )
+        .orderBy(desc(tradeAssessments.createdAt));
     return rows.map((row) => ({
         ...row,
         executionDeviations:
