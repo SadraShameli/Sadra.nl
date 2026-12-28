@@ -50,7 +50,7 @@ import {
     CredentialRole,
     MetaFieldType,
 } from '~/lib/accounting/credentials/index';
-import type { CredentialKind } from '~/lib/accounting/credentials/registry';
+import type { CredentialKind } from '~/lib/accounting/credentials/CredentialKind';
 import { errorMessage } from '~/lib/errorMessage';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
 import {

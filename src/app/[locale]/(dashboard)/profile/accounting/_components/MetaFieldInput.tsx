@@ -12,7 +12,7 @@ import {
 } from '~/components/ui/field';
 import { Input } from '~/components/ui/input';
 import type { CredentialMetaField } from '~/lib/accounting/credentials/index';
-import { MetaFieldType } from '~/lib/accounting/credentials/index';
+import { MetaFieldType } from '~/lib/accounting/credentials/CredentialKind';
 
 import { SelectFieldInput } from './SelectFieldInput';
 import { SwitchField } from './SwitchField';

@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useRef, useState } from 'react';
-import { z } from 'zod';
 
 import { namePageOwner } from '~/lib/auth/pageOwner';
 import { tellRefusedLogin } from '~/lib/auth/refusedLogin';
@@ -19,8 +18,6 @@ const TOO_MANY_REQUESTS = 429;
 const INTERNAL_SERVER_ERROR = 500;
 
 const CREDENTIAL_REFUSAL = '"error":"credential_';
-
-const serverErrorSchema = z.object({ message: z.string() });
 
 enum StreamEnding {
     Done = 'done',
@@ -109,8 +106,7 @@ export function useImportStream<TEvent extends { kind: string }>(
                             if (eventName === SERVER_ERROR_EVENT) {
                                 found = StreamEnding.Failed;
                                 setError(
-                                    serverErrorSchema.safeParse(parsed).data
-                                        ?.message ??
+                                    serverMessage(parsed) ??
                                         errorText('accounting.importFailed'),
                                 );
                                 continue;
@@ -195,4 +191,13 @@ async function refusalText(response: Response): Promise<string> {
             return errorText('accounting.streamOpenFailed');
         }
     }
+}
+
+function serverMessage(answer: unknown): null | string {
+    return typeof answer === 'object' &&
+        answer !== null &&
+        'message' in answer &&
+        typeof answer.message === 'string'
+        ? answer.message
+        : null;
 }

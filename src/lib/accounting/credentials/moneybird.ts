@@ -1,17 +1,9 @@
-import { z } from 'zod';
-
 import {
     CredentialKind,
-    CredentialRegistry,
     CredentialRole,
     MetaFieldType,
-} from '~/lib/accounting/credentials/registry';
-
-const metaSchema = z
-    .object({
-        administrationId: z.string().min(1),
-    })
-    .strict();
+} from '~/lib/accounting/credentials/CredentialKind';
+import { CredentialRegistry } from '~/lib/accounting/credentials/registry';
 
 CredentialRegistry.instance.register({
     accountingProviderId: 'moneybird',
@@ -25,7 +17,6 @@ CredentialRegistry.instance.register({
             type: MetaFieldType.Select,
         },
     ],
-    metaSchema,
     role: CredentialRole.Accounting,
     secret: {
         labelKey: 'moneybirdSecret',

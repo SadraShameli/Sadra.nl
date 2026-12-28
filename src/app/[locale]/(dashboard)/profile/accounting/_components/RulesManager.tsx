@@ -33,7 +33,7 @@ import { EmptyState, NoMatchesState } from '~/components/ui/empty-state';
 import { useOnLeave } from '~/components/useOnLeave';
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import type { LedgerReference } from '~/lib/accounting/core/types';
-import { CredentialRole } from '~/lib/accounting/credentials/index';
+import { CredentialRole } from '~/lib/accounting/credentials/CredentialKind';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
 import { useErrorText, useText } from '~/lib/i18n/useText';

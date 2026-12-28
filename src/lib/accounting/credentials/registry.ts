@@ -1,26 +1,10 @@
-import { z } from 'zod';
-
+import {
+    CredentialKind,
+    type CredentialRole,
+    type MetaFieldType,
+} from '~/lib/accounting/credentials/CredentialKind';
 import type { MessageKey } from '~/lib/i18n/Translator';
-
-export enum CredentialKind {
-    EBoekhouden = 'eboekhouden',
-    Moneybird = 'moneybird',
-    Plane = 'plane',
-    Rise = 'rise',
-    Wise = 'wise',
-}
-
-export enum CredentialRole {
-    Accounting = 'accounting',
-    Transactions = 'transactions',
-}
-
-export enum MetaFieldType {
-    Boolean = 'boolean',
-    Number = 'number',
-    Select = 'select',
-    Text = 'text',
-}
+import { parseEnum } from '~/lib/utilities';
 
 export interface CredentialDescriptor {
     readonly accountingProviderId?: string;
@@ -28,7 +12,6 @@ export interface CredentialDescriptor {
     readonly id: CredentialKind;
     readonly label: string;
     readonly metaFields: readonly CredentialMetaField[];
-    readonly metaSchema: z.ZodType<Record<string, unknown>>;
     readonly requiresPayer?: boolean;
     readonly requiresSecret?: boolean;
     readonly role: CredentialRole;
@@ -69,8 +52,8 @@ export class CredentialRegistry {
     }
 
     get(id: string): CredentialDescriptor | undefined {
-        const kind = z.enum(CredentialKind).safeParse(id);
-        return kind.success ? this.descriptors.get(kind.data) : undefined;
+        const kind = parseEnum(CredentialKind, id);
+        return kind === null ? undefined : this.descriptors.get(kind);
     }
 
     list(): CredentialDescriptor[] {
@@ -88,3 +71,5 @@ export class CredentialRegistry {
         this.descriptors.set(d.id, d);
     }
 }
+
+export * from '~/lib/accounting/credentials/CredentialKind';

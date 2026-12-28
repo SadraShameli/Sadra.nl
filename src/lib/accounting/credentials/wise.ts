@@ -1,19 +1,9 @@
-import { z } from 'zod';
-
 import {
     CredentialKind,
-    CredentialRegistry,
     CredentialRole,
     MetaFieldType,
-} from '~/lib/accounting/credentials/registry';
-
-const metaSchema = z
-    .object({
-        includeIncoming: z.boolean().optional(),
-        profileId: z.coerce.number().int().positive(),
-        sandbox: z.boolean().optional(),
-    })
-    .strict();
+} from '~/lib/accounting/credentials/CredentialKind';
+import { CredentialRegistry } from '~/lib/accounting/credentials/registry';
 
 CredentialRegistry.instance.register({
     id: CredentialKind.Wise,
@@ -39,7 +29,6 @@ CredentialRegistry.instance.register({
             type: MetaFieldType.Select,
         },
     ],
-    metaSchema,
     role: CredentialRole.Transactions,
     secret: {
         labelKey: 'wiseSecret',

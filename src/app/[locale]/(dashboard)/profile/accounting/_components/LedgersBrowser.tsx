@@ -4,7 +4,6 @@ import { useQuery } from '@tanstack/react-query';
 import { BookOpen } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useCallback, useMemo } from 'react';
-import { z } from 'zod';
 
 import { LoadNotice } from '~/components/LoadedContent';
 import { MissingValue } from '~/components/MissingValue';
@@ -16,9 +15,10 @@ import {
 } from '~/components/ui/data-table';
 import { DataTableFacetSelect } from '~/components/ui/data-table-facet-select';
 import { EmptyState, NoMatchesState } from '~/components/ui/empty-state';
-import { CredentialRole } from '~/lib/accounting/credentials/index';
+import { CredentialRole } from '~/lib/accounting/credentials/CredentialKind';
 import { LedgerCategory } from '~/lib/accounting/providers/eboekhouden/enums';
 import { useText } from '~/lib/i18n/useText';
+import { parseEnum } from '~/lib/utilities';
 import { type RouterOutputs, useTRPC } from '~/trpc/react';
 
 import { ActiveConnectionNote } from './ActiveConnectionNote';
@@ -39,8 +39,8 @@ export function LedgersBrowser() {
     const categoryText = useTranslations('accounting.labels.ledgerCategories');
     const ledgerCategoryLabel = useCallback(
         (category: string): string => {
-            const known = z.enum(LedgerCategory).safeParse(category);
-            return known.success ? categoryText(known.data) : category;
+            const known = parseEnum(LedgerCategory, category);
+            return known === null ? category : categoryText(known);
         },
         [categoryText],
     );

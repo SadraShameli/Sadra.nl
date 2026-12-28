@@ -1,11 +1,10 @@
-import { z } from 'zod';
-
 import { MutationKind } from '~/lib/accounting/core/MutationKind';
 import {
     BaseTaxCodeCatalog,
     TaxCode,
     type TaxCodeOption,
 } from '~/lib/accounting/core/tax-code';
+import { parseEnum } from '~/lib/utilities';
 
 export enum VatCode {
     AfstVerk = 'AFST_VERK',
@@ -80,7 +79,7 @@ export function isReverseChargeVat(code: VatCode): boolean {
 }
 
 export function isVatCode(value: string): value is VatCode {
-    return z.enum(VatCode).safeParse(value).success;
+    return parseEnum(VatCode, value) !== null;
 }
 
 export function parseVatCode(value: string): VatCode {
@@ -153,8 +152,6 @@ export const MUTATION_TYPE_LABEL: Readonly<Record<MutationType, MutationKind>> =
         [MutationType.MoneyReceived]: MutationKind.MoneyReceived,
         [MutationType.MoneySent]: MutationKind.MoneySent,
     };
-
-export const mutationTypeSchema = z.enum(MutationType);
 
 export enum RelationType {
     Business = 'B',
