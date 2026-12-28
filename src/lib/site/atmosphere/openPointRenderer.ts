@@ -1,6 +1,6 @@
-import { DrawingUnavailableError } from './glProgram';
+import { PointCloudUnavailableError } from './PointCloud';
 
-export function openRenderer<Renderer>(
+export function openPointRenderer<Renderer>(
     canvas: HTMLCanvasElement | null,
     create: (canvas: HTMLCanvasElement, gl: WebGL2RenderingContext) => Renderer,
 ): null | Renderer {
@@ -12,7 +12,7 @@ export function openRenderer<Renderer>(
     try {
         return create(canvas, gl);
     } catch (error) {
-        if (!(error instanceof DrawingUnavailableError)) throw error;
+        if (!(error instanceof PointCloudUnavailableError)) throw error;
         console.warn(error.message);
         return null;
     }

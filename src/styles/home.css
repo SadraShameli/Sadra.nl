@@ -125,6 +125,14 @@
         font-weight: inherit;
         transition: color 600ms ease;
     }
+
+    .hero-glow {
+        background: radial-gradient(
+            46svh circle at 70% 50%,
+            var(--ground),
+            transparent
+        );
+    }
 }
 
 @keyframes hero-watch {

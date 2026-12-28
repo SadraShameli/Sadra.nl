@@ -10,6 +10,17 @@
     line-height: 1.5;
 }
 
+:where(html:not([data-auth='false']))
+    body:has(.app-auth)
+    .app-shell__mesh
+    canvas {
+    visibility: hidden;
+}
+
+:where(html:not([data-auth='false'])) body:has(.app-auth) .mesh-dots {
+    background-image: radial-gradient(var(--ink-muted) 1px, transparent 1px);
+}
+
 .app-auth__page {
     display: grid;
     gap: 14px;

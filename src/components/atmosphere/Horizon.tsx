@@ -9,7 +9,7 @@ import {
     HORIZON_RADIUS_SHARE,
     HorizonRenderer,
 } from '~/lib/site/atmosphere/HorizonRenderer';
-import { openRenderer } from '~/lib/site/atmosphere/openRenderer';
+import { openPointRenderer } from '~/lib/site/atmosphere/openPointRenderer';
 import { ColorMode, parseColorMode } from '~/lib/theme';
 
 const STILL_SECONDS = 0;
@@ -27,7 +27,7 @@ export function Horizon() {
 
     useEffect(() => {
         const canvas = reference.current;
-        const renderer = openRenderer(
+        const renderer = openPointRenderer(
             canvas,
             (surface, gl) => new HorizonRenderer(surface, gl),
         );

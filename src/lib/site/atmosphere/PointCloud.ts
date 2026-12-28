@@ -1,5 +1,4 @@
 import { POINT_FRAGMENT_SHADER } from './AtmosphereShaders';
-import { linkedProgram } from './glProgram';
 
 const MAX_PIXEL_RATIO = 2;
 
@@ -25,11 +24,7 @@ export class PointCloud<Uniform extends string> {
         options: PointCloudOptions<Uniform>,
     ) {
         const { attribute, points, size, uniforms, vertexShader } = options;
-        this.program = linkedProgram(
-            gl,
-            vertexShader,
-            POINT_FRAGMENT_SHADER,
-        );
+        this.program = linkedProgram(gl, vertexShader);
         this.buffer = gl.createBuffer();
         this.shape = gl.createVertexArray();
         this.count = points.length / size;
@@ -68,13 +63,19 @@ export class PointCloud<Uniform extends string> {
     }
 }
 
+export class PointCloudUnavailableError extends Error {
+    constructor(reason: string) {
+        super(`The points cannot be drawn: ${reason}`);
+        this.name = 'PointCloudUnavailableError';
+    }
+}
+
 export function clearCanvas(
     canvas: HTMLCanvasElement,
     gl: WebGL2RenderingContext,
-    ratio = pixelRatio(),
 ): void {
-    const width = Math.round(canvas.clientWidth * ratio);
-    const height = Math.round(canvas.clientHeight * ratio);
+    const width = Math.round(canvas.clientWidth * pixelRatio());
+    const height = Math.round(canvas.clientHeight * pixelRatio());
     if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
@@ -86,4 +87,28 @@ export function clearCanvas(
 
 export function pixelRatio(): number {
     return Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO);
+}
+
+function linkedProgram(
+    gl: WebGL2RenderingContext,
+    vertexShader: string,
+): WebGLProgram {
+    const program = gl.createProgram();
+    for (const [type, source] of [
+        [gl.VERTEX_SHADER, vertexShader],
+        [gl.FRAGMENT_SHADER, POINT_FRAGMENT_SHADER],
+    ] as const) {
+        const shader = gl.createShader(type);
+        if (shader === null) throw new PointCloudUnavailableError('no shader');
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        gl.attachShader(program, shader);
+        gl.deleteShader(shader);
+    }
+    gl.linkProgram(program);
+    if (gl.getProgramParameter(program, gl.LINK_STATUS) !== true)
+        throw new PointCloudUnavailableError(
+            gl.getProgramInfoLog(program) ?? 'no program',
+        );
+    return program;
 }

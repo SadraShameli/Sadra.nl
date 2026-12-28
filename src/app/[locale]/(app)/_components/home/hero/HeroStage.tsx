@@ -90,6 +90,10 @@ export function HeroStage() {
             ref={section}
         >
             <div className="sticky top-0 box-content h-svh min-h-150 overflow-clip pb-(--stage-overhang) wide-stage:min-h-80">
+                <div
+                    aria-hidden
+                    className="hero-glow pointer-events-none absolute inset-0"
+                />
                 <div className="pointer-events-none absolute inset-0">
                     <canvas
                         aria-hidden

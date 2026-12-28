@@ -41,8 +41,7 @@ const BROWSER_CANNOT_PLAY_OR_DRAW = [
     'app/[locale]/(app)/_components/home/stage/useStage.ts',
     'components/AutoplayVideo.tsx',
     'components/SmoothScroll.tsx',
-    'components/atmosphere/BackdropCanvas.tsx',
-    'lib/site/atmosphere/openRenderer.ts',
+    'lib/site/atmosphere/openPointRenderer.ts',
 ];
 const EXPECTED_ANSWERS = [
     'lib/accounting/core/tellFailure.ts',
