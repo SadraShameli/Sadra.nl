@@ -88,10 +88,11 @@ function emailCodeGuard(consume: typeof isWithinRateLimit) {
                         const email = context.context.newSession?.user.email;
                         if (email === undefined) return;
                         const store = context.context.internalAdapter;
-                        await retireSignInLinks(store, email);
-                        if (EMAIL_CODE_PATHS.has(context.path)) {
-                            await retireCodes(store, email);
-                        }
+                        await Promise.all([
+                            retireSignInLinks(store, email),
+                            EMAIL_CODE_PATHS.has(context.path) &&
+                                retireCodes(store, email),
+                        ]);
                     }),
                     matcher: ({ path = '' }) =>
                         EMAIL_CODE_PATHS.has(path) || LINK_OF_PATH.has(path),
