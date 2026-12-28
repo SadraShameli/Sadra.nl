@@ -108,7 +108,7 @@ export function RecordingList({
                                         <Button
                                             className={cn(
                                                 'app-recording__list-item',
-                                                'group h-auto w-full justify-start gap-3 rounded-md px-2 py-1.5 text-left font-normal',
+                                                'group h-auto w-full justify-start gap-3 rounded-md px-2 py-1.5 text-left font-normal focus-visible:-outline-offset-2!',
                                                 isCurrent
                                                     ? 'text-foreground'
                                                     : 'text-muted-foreground hover:bg-foreground/3 hover:text-foreground',
