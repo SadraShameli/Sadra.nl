@@ -70,7 +70,7 @@ describe('legal pages', () => {
     it('dates both pages and names where the database is', async () => {
         await render(await PrivacyPage());
         const text = document.body.textContent;
-        expect(text).toContain('Last updated: 27 Dec 2026');
+        expect(text).toContain('Last updated: 28 Dec 2026');
         expect(text).toContain(
             'The site and its database run on a server in the EU that I rent and manage myself.',
         );

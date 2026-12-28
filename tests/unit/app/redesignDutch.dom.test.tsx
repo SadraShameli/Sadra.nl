@@ -67,7 +67,7 @@ it('translates the whole privacy policy', async () => {
     await renderDutch(await PrivacyPage());
     expect(title()).toBe('Privacybeleid');
     expect(document.querySelectorAll('.legal-list > li')).toHaveLength(10);
-    expect(pageText()).toContain('Laatst bijgewerkt: 27 dec 2026');
+    expect(pageText()).toContain('Laatst bijgewerkt: 28 dec 2026');
     expect(pageText()).toContain('Een inloglink werkt 5 minuten;');
     expect(pageText()).toContain(
         'De site en de database draaien op een server in de EU die ik huur en zelf beheer.',
