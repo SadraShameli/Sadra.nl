@@ -56,11 +56,11 @@ const SCREEN_SCREWS = [
 ] as const;
 const SCREEN_CENTER = [-0.45, -0.02] as const;
 const BUTTONS = [
-    { color: '#5d5d5d', y: 0.27 },
-    { color: '#d7d7d7', y: -0.27 },
+    { color: '#7d5526', y: 0.27 },
+    { color: '#e4d6bd', y: -0.27 },
 ] as const;
 const BUTTON_X = 0.32;
-const LIGHTS = ['#929292', '#ababab', '#d4d4d4'] as const;
+const LIGHTS = ['#c9832a', '#dba047', '#f2d08f'] as const;
 const LIGHT_X = 0.72;
 const LIGHT_PITCH = 0.2;
 const LENS_RADIUS = 0.052;
@@ -177,7 +177,7 @@ export class SensorUnit {
             [0, 0, -BODY_HEIGHT / 2 + 0.03],
             this.body,
         );
-        const vent = new MeshBasicMaterial({ color: 0x03_03_03 });
+        const vent = new MeshBasicMaterial({ color: 0x03_03_02 });
         const vents = Array.from({ length: 7 }, (_, index) => {
             const slot = new Mesh(
                 new RoundedBoxGeometry(0.05, 0.02, 0.34, 2, 0.01),
@@ -332,10 +332,10 @@ function createCarbonWeave(): StageTexture {
                       (column + 1) * cell,
                       0,
                   );
-            const peak = isWarp ? '#393939' : '#1a1a1a';
-            gradient.addColorStop(0, '#0b0b0b');
+            const peak = isWarp ? '#3d3932' : '#1d1a17';
+            gradient.addColorStop(0, '#0c0b09');
             gradient.addColorStop(0.5, peak);
-            gradient.addColorStop(1, '#0b0b0b');
+            gradient.addColorStop(1, '#0c0b09');
             context.fillStyle = gradient;
             context.fillRect(column * cell, row * cell, cell, cell);
         }
