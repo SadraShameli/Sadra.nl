@@ -11,11 +11,11 @@ import {
     splitLocale,
 } from '~/lib/i18n/localePath';
 import { routing } from '~/lib/i18n/routing';
-import { keptPagesOf } from '~/lib/site/keptPages';
 import { MISSING_SEGMENT } from '~/lib/site/missingPage';
 import { isPrivatePath, loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 
+const ASKED_EACH_TIME = 'public, max-age=0, must-revalidate';
 const TEMPORARY_REDIRECT_STATUS = 307;
 
 const localize = createIntlMiddleware({
@@ -45,11 +45,8 @@ export default function proxy(request: NextRequest) {
                   new URL(redirect.location, request.url),
                   redirect.status,
               );
-    const isPrivate = isPrivatePath(splitLocale(pathname).pathname);
-    for (const [name, value] of Object.entries(
-        keptPagesOf(request, isPrivate),
-    )) {
-        response.headers.set(name, value);
+    if (!isPrivatePath(splitLocale(pathname).pathname)) {
+        response.headers.set('Cache-Control', ASKED_EACH_TIME);
     }
     return response;
 }
