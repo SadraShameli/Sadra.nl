@@ -5,6 +5,7 @@ import {
     chooseRowAction,
     confirmButton,
 } from '~tests/unit/components/rowActionsMenu';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import { assessmentLabel } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/AssessmentBadges';
 import { ChecklistShell } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/ChecklistShell';
@@ -79,10 +80,10 @@ describe('ChecklistShell history', () => {
         vi.unstubAllGlobals();
     });
 
-    function render(
+    async function render(
         history: TradeAssessmentRow[],
         historyTotal = history.length,
-    ): void {
+    ): Promise<void> {
         act(() => {
             root.render(
                 <NavigationBlockerProvider>
@@ -96,6 +97,7 @@ describe('ChecklistShell history', () => {
                 </NavigationBlockerProvider>,
             );
         });
+        await lateWindows();
     }
 
     function selectFirst(): void {
@@ -108,8 +110,8 @@ describe('ChecklistShell history', () => {
         });
     }
 
-    it('says how many of all assessments the list shows', () => {
-        render(
+    it('says how many of all assessments the list shows', async () => {
+        await render(
             Array.from({ length: 5 }, (_, index) =>
                 assessment({ id: `row-${String(index)}` }),
             ),
@@ -119,8 +121,8 @@ describe('ChecklistShell history', () => {
         expect(container.textContent).not.toContain('5 assessments');
     });
 
-    it('opens a past assessment as the saved trade, with its plan and result, not as fresh advice', () => {
-        render([assessment({ outcome: 'loss', outcomeR: -1.2 })]);
+    it('opens a past assessment as the saved trade, with its plan and result, not as fresh advice', async () => {
+        await render([assessment({ outcome: 'loss', outcomeR: -1.2 })]);
         selectFirst();
         const dialog = document.body.querySelector('[role="dialog"]');
         expect(dialog?.textContent).toContain('10 Sep 2026');
@@ -131,7 +133,7 @@ describe('ChecklistShell history', () => {
     });
 
     it('opens the outcome of a saved loss as that loss, not a blank win', async () => {
-        render([
+        await render([
             assessment({
                 outcome: 'loss',
                 outcomeNotes: 'stopped out',
@@ -167,7 +169,7 @@ describe('ChecklistShell history', () => {
 
     it('deletes a past assessment only after confirming in its row menu', async () => {
         const row = assessment();
-        render([row]);
+        await render([row]);
         chooseRowAction(
             assessmentLabel(
                 textIn(Locale.English, 'tradeChecklist'),

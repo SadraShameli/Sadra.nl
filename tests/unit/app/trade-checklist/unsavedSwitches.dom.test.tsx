@@ -3,6 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { lazyPartsLoaded } from '~tests/stubs/lazyParts';
 import { typeInto } from '~tests/unit/components/formDialog';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import { ChecklistShell } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/ChecklistShell';
 import { PrepView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/PrepView';
@@ -112,16 +113,17 @@ describe('switching what a changed checklist form belongs to', () => {
     let container: HTMLDivElement;
     let root: Root;
 
-    function render(view: ReactNode) {
+    async function render(view: ReactNode) {
         act(() => {
             root.render(
                 <NavigationBlockerProvider>{view}</NavigationBlockerProvider>,
             );
         });
+        await lateWindows();
     }
 
-    function renderChecklist() {
-        render(
+    async function renderChecklist() {
+        await render(
             <ChecklistShell
                 activePlan={plan('one', 'Funded')}
                 gradeTallies={{}}
@@ -155,7 +157,7 @@ describe('switching what a changed checklist form belongs to', () => {
     });
 
     it('asks before another prep day drops the notes of today', async () => {
-        render(
+        await render(
             <PrepView
                 activePlanId="one"
                 history={[PAST_PREP]}
@@ -178,7 +180,7 @@ describe('switching what a changed checklist form belongs to', () => {
         expect(isAsking()).toBe(false);
     });
 
-    it('starts a new preparation when the New York day changes', () => {
+    it('starts a new preparation when the New York day changes', async () => {
         const prepOf = (today: string) => (
             <PrepView
                 activePlanId="one"
@@ -188,15 +190,15 @@ describe('switching what a changed checklist form belongs to', () => {
             />
         );
         vi.setSystemTime(new Date('2026-10-15T02:00:00Z'));
-        render(prepOf(PAST_PREP.date));
+        await render(prepOf(PAST_PREP.date));
         expect(container.textContent).toContain('4 of 7 done');
         expect(router.refresh).not.toHaveBeenCalled();
         act(() => root.unmount());
         root = createRoot(container);
         vi.setSystemTime(new Date('2026-10-15T14:00:00Z'));
-        render(prepOf(PAST_PREP.date));
+        await render(prepOf(PAST_PREP.date));
         expect(router.refresh).toHaveBeenCalledOnce();
-        render(prepOf(TODAY));
+        await render(prepOf(TODAY));
         expect(container.textContent).toContain('Today’s preparation');
         expect(container.textContent).toContain('0 of 7 done');
     });
@@ -215,12 +217,12 @@ describe('switching what a changed checklist form belongs to', () => {
             [...container.querySelectorAll('button')].find(
                 ({ textContent }) => textContent === 'Save',
             );
-        render(prepOf(PAST_PREP.date));
+        await render(prepOf(PAST_PREP.date));
         const field = container.querySelector('textarea');
         if (field === null) throw new Error('no notes');
         typeInto(field, 'Typed before midnight');
         await lazyPartsLoaded();
-        render(prepOf(TODAY));
+        await render(prepOf(TODAY));
         expect(notes()).toBe('Typed before midnight');
         expect(container.textContent).toContain('Preparation for 14 Oct 2026');
         expect(container.textContent).toContain('A new day has started');
@@ -237,7 +239,7 @@ describe('switching what a changed checklist form belongs to', () => {
     });
 
     it('asks before another plan restarts a started checklist', async () => {
-        renderChecklist();
+        await renderChecklist();
         click('[role="switch"]');
         await lazyPartsLoaded();
         chooseOtherPlan();
@@ -249,8 +251,8 @@ describe('switching what a changed checklist form belongs to', () => {
         expect(actions.setActiveTradingPlan).toHaveBeenCalledOnce();
     });
 
-    it('keeps a started checklist while a past assessment is open', () => {
-        renderChecklist();
+    it('keeps a started checklist while a past assessment is open', async () => {
+        await renderChecklist();
         click('[role="switch"]');
         click('.app-trade-checklist__history-item');
         expect(isAsking()).toBe(false);
@@ -262,8 +264,8 @@ describe('switching what a changed checklist form belongs to', () => {
         ).toBe('true');
     });
 
-    it('shows a past day as it was, without a form, and leads back to today', () => {
-        render(
+    it('shows a past day as it was, without a form, and leads back to today', async () => {
+        await render(
             <PrepView
                 activePlanId="one"
                 history={[PAST_PREP]}

@@ -20,6 +20,7 @@ import {
     typeInto,
 } from '~tests/unit/components/formDialog';
 import { chooseRowAction } from '~tests/unit/components/rowActionsMenu';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import StrategyLabPanel from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/StrategyLabPanel';
 import {
@@ -176,7 +177,7 @@ describe('StrategyLabPanel editors read CALCULATOR_SCALAR_BOUNDS (PT-53e)', () =
     let root: Root;
     let onUpdate: Mock<LabUpdate>;
 
-    beforeEach(() => {
+    beforeEach(async () => {
         vi.useFakeTimers();
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
         vi.stubGlobal('Worker', InlineToolsWorker);
@@ -209,6 +210,7 @@ describe('StrategyLabPanel editors read CALCULATOR_SCALAR_BOUNDS (PT-53e)', () =
                 />,
             );
         });
+        await lateWindows();
         flush();
     });
 
@@ -288,7 +290,7 @@ describe('StrategyLabPanel editors read CALCULATOR_SCALAR_BOUNDS (PT-53e)', () =
         }
     });
 
-    it('offers no Add scenario once the lab holds the most scenarios a link may carry (PT-53f)', () => {
+    it('offers no Add scenario once the lab holds the most scenarios a link may carry (PT-53f)', async () => {
         expect(addButton(container)?.disabled).toBe(false);
         act(() => {
             root.render(
@@ -318,6 +320,7 @@ describe('StrategyLabPanel editors read CALCULATOR_SCALAR_BOUNDS (PT-53e)', () =
                 />,
             );
         });
+        await lateWindows();
         expect(addButton(container)?.disabled).toBe(true);
     });
 
@@ -480,6 +483,7 @@ describe('StrategyLabPanel editors read CALCULATOR_SCALAR_BOUNDS (PT-53e)', () =
                 />,
             );
         });
+        await lateWindows();
         flush();
         expect(input(EditorField.StopPoints).disabled).toBe(true);
         await pickOption(dialogControl('Instrument'), InstrumentSymbol.MNQ);

@@ -1057,8 +1057,8 @@ describe('the applied eval ladder notice (F-14)', () => {
     it('is shown with the shared inputs form, the inputs summary and the edit dialog', () => {
         for (const file of [
             'CalculatorInputsForm.tsx',
+            'CheckedCalculatorInputs.tsx',
             'InputsSummary.tsx',
-            'EditInputsDialog.tsx',
         ]) {
             expect(
                 isPlainNoticeShown(path.join(COMPONENTS_ROOT, file), new Set()),

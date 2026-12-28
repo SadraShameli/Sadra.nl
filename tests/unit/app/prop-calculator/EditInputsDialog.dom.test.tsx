@@ -9,6 +9,7 @@ import {
     type Mock,
     vi,
 } from 'vitest';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import { EvalLadderScope } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/AppliedEvalLadderNotice';
 import { defaultCalculatorState } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/calculatorReducer';
@@ -80,7 +81,7 @@ describe('EditInputsDialog', () => {
     let container: HTMLDivElement;
     let root: Root;
 
-    function open(scope?: EvalLadderScope) {
+    async function open(scope?: EvalLadderScope) {
         act(() => {
             root.render(
                 scope === undefined ? (
@@ -90,6 +91,7 @@ describe('EditInputsDialog', () => {
                 ),
             );
         });
+        await lateWindows();
         act(() => {
             trigger().click();
         });
@@ -119,16 +121,17 @@ describe('EditInputsDialog', () => {
         vi.unstubAllGlobals();
     });
 
-    it('renders closed with only its trigger', () => {
+    it('renders closed with only its trigger', async () => {
         act(() => {
             root.render(<EditInputsDialog />);
         });
+        await lateWindows();
         expect(dialog()).toBeNull();
         expect(trigger().getAttribute('aria-haspopup')).toBe('dialog');
     });
 
-    it('opens from its trigger titled Edit inputs with its description', () => {
-        open();
+    it('opens from its trigger titled Edit inputs with its description', async () => {
+        await open();
         const opened = dialog();
         expect(opened).not.toBeNull();
         expect(opened?.querySelector('h2')?.textContent).toBe('Change inputs');
@@ -139,14 +142,14 @@ describe('EditInputsDialog', () => {
         expect(opened?.getAttribute('aria-describedby')).not.toBeNull();
     });
 
-    it('scrolls inside the viewport', () => {
-        open();
+    it('scrolls inside the viewport', async () => {
+        await open();
         expect(dialog()?.className).toContain('max-h-[calc(100dvh-2rem)]');
         expect(dialog()?.className).toContain('overflow-y-auto');
     });
 
-    it('keeps a Done button at the bottom that closes the window, and no cards inside it', () => {
-        open();
+    it('keeps a Done button at the bottom that closes the window, and no cards inside it', async () => {
+        await open();
         expect(dialog()?.querySelector('[data-slot="card"]')).toBeNull();
         const done = dialog()?.querySelector<HTMLButtonElement>(
             ':scope [data-slot="dialog-footer"] button',
@@ -158,8 +161,8 @@ describe('EditInputsDialog', () => {
         expect(dialog()).toBeNull();
     });
 
-    it('renders the shared inputs form', () => {
-        open();
+    it('renders the shared inputs form', async () => {
+        await open();
         expect(
             document.body.querySelector('#funded-horizon-days'),
         ).not.toBeNull();
@@ -169,7 +172,7 @@ describe('EditInputsDialog', () => {
     });
 
     it('returns focus to the trigger on close', async () => {
-        open();
+        await open();
         const closeButton = [
             ...(dialog()?.querySelectorAll('button') ?? []),
         ].find((button) => button.textContent.includes('Close'));
@@ -186,9 +189,9 @@ describe('EditInputsDialog', () => {
         expect(document.activeElement).toBe(trigger());
     });
 
-    it('says the ladder is applied by default', () => {
+    it('says the ladder is applied by default', async () => {
         harness.state = stateWithLadder();
-        open();
+        await open();
         const notice = dialog()?.querySelector(NOTICE);
         expect(notice?.textContent).toContain(APPLIED_LEAD);
         expect(notice?.textContent).not.toContain(NOT_USED_LEAD);
@@ -197,9 +200,9 @@ describe('EditInputsDialog', () => {
         );
     });
 
-    it('says the results do not use the ladder where the page ignores it, with no unaffordable rung row', () => {
+    it('says the results do not use the ladder where the page ignores it, with no unaffordable rung row', async () => {
         harness.state = stateWithLadder();
-        open(EvalLadderScope.NotUsedHere);
+        await open(EvalLadderScope.NotUsedHere);
         const notice = dialog()?.querySelector(NOTICE);
         expect(notice?.textContent).toContain(NOT_USED_LEAD);
         expect(notice?.textContent).not.toContain(APPLIED_LEAD);

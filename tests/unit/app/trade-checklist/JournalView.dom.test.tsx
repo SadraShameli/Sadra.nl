@@ -2,6 +2,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { typeInto } from '~tests/unit/components/formDialog';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import { JournalView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/JournalView';
 import type { StoredAssessment } from '~/lib/trading/storedAssessment';
@@ -98,7 +99,7 @@ describe('the journal assessments table', () => {
         vi.unstubAllGlobals();
     });
 
-    it('titles each assessment card with its grade and opens it with a click on its row', () => {
+    it('titles each assessment card with its grade and opens it with a click on its row', async () => {
         const row = assessment();
         act(() => {
             root.render(
@@ -108,6 +109,7 @@ describe('the journal assessments table', () => {
                 />,
             );
         });
+        await lateWindows();
         expect(
             container.querySelector(':scope tbody th[scope="row"]')
                 ?.textContent,
@@ -120,7 +122,7 @@ describe('the journal assessments table', () => {
     });
 
     describe('the search in the notes', () => {
-        beforeEach(() => {
+        beforeEach(async () => {
             vi.useFakeTimers();
             vi.spyOn(history, 'replaceState').mockImplementation(
                 (_state, _title, href) => {
@@ -136,6 +138,7 @@ describe('the journal assessments table', () => {
             act(() => {
                 root.render(<JournalView history={rows} plans={[]} />);
             });
+            await lateWindows();
         });
 
         afterEach(() => {
@@ -181,10 +184,11 @@ describe('the journal assessments table', () => {
         });
     }
 
-    function cellTexts(row: StoredAssessment): string[] {
+    async function cellTexts(row: StoredAssessment): Promise<string[]> {
         act(() => {
             root.render(<JournalView history={[row]} plans={[]} />);
         });
+        await lateWindows();
         return [...container.querySelectorAll(':scope tbody td')].map(
             (cell) =>
                 cell.querySelector(
@@ -193,35 +197,35 @@ describe('the journal assessments table', () => {
         );
     }
 
-    it('says that stored details could not be read instead of that none were entered', () => {
-        const texts = cellTexts(unreadable());
+    it('says that stored details could not be read instead of that none were entered', async () => {
+        const texts = await cellTexts(unreadable());
         expect(
             texts.filter((text) => text.includes('Could not be read')),
         ).toHaveLength(2);
         for (const text of NOT_ENTERED) expect(texts).not.toContain(text);
     });
 
-    it('does not call a trade outside every window when only the windows of its plan are unreadable', () => {
+    it('does not call a trade outside every window when only the windows of its plan are unreadable', async () => {
         const row = unreadable();
         const { context } = assessment().answers;
-        const texts = cellTexts({
+        const texts = await cellTexts({
             ...row,
             answers: { ...row.answers, context },
         } as StoredAssessment);
         expect(texts).not.toContain('Outside window');
     });
 
-    it('keeps the plain texts for a readable assessment without a window, flags or notes', () => {
+    it('keeps the plain texts for a readable assessment without a window, flags or notes', async () => {
         const row = assessment();
         const context = { ...row.answers.context, windowId: null };
         expect(
-            cellTexts(assessment({ answers: { ...row.answers, context } })),
+            await cellTexts(assessment({ answers: { ...row.answers, context } })),
         ).toEqual(expect.arrayContaining(NOT_ENTERED));
     });
 
     it('records the outcome of an assessment with unreadable details', async () => {
         const row = unreadable();
-        cellTexts(row);
+        await cellTexts(row);
         openFirstRow();
         act(() => buttonNamed('Record result').click());
         act(() => buttonNamed('Win').click());
@@ -237,10 +241,11 @@ describe('the journal assessments table', () => {
         );
     });
 
-    it('swaps the filters and table for a call to run the checklist before any assessment exists', () => {
+    it('swaps the filters and table for a call to run the checklist before any assessment exists', async () => {
         act(() => {
             root.render(<JournalView history={[]} plans={[]} />);
         });
+        await lateWindows();
         const links = [...container.querySelectorAll('a')].map((link) => [
             link.textContent,
             link.getAttribute('href'),
@@ -252,7 +257,7 @@ describe('the journal assessments table', () => {
         expect(container.querySelector('input')).toBeNull();
     });
 
-    function render(plans: { id: string; name: string }[]): void {
+    async function render(plans: { id: string; name: string }[]): Promise<void> {
         const history = Array.from({ length: 12 }, (_, index) =>
             assessment({
                 createdAt: new Date(Date.UTC(2026, 8, index + 1, 14)),
@@ -262,11 +267,12 @@ describe('the journal assessments table', () => {
         act(() => {
             root.render(<JournalView history={history} plans={plans} />);
         });
+        await lateWindows();
     }
 
-    it('shows the day chosen in the calendar in the date button, where it can be cleared', () => {
+    it('shows the day chosen in the calendar in the date button, where it can be cleared', async () => {
         address.query = 'date=2026-09-03';
-        render([]);
+        await render([]);
         expect(
             container.querySelector('button[aria-label="Date: 3 Sep 2026"]')
                 ?.textContent,
@@ -276,16 +282,16 @@ describe('the journal assessments table', () => {
         expect(container.textContent).toContain('1 of 12 trades');
     });
 
-    it('counts the assessments above the table only while they are filtered', () => {
-        render([]);
+    it('counts the assessments above the table only while they are filtered', async () => {
+        await render([]);
         expect(container.textContent).not.toContain('of 12 trades');
     });
 
-    it('offers the plan filter only with more than one plan', () => {
+    it('offers the plan filter only with more than one plan', async () => {
         const one = { id: 'one', name: 'One' };
-        render([one]);
+        await render([one]);
         expect(container.textContent).not.toContain('All plans');
-        render([one, { id: 'two', name: 'Two' }]);
+        await render([one, { id: 'two', name: 'Two' }]);
         expect(container.textContent).toContain('All plans');
     });
 });

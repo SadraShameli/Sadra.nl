@@ -1,6 +1,7 @@
 import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { lateWindows } from '~tests/unit/lateWindows';
 
 import { SpeedControl } from '~/app/[locale]/(app)/_components/Recording/SpeedControl';
 import { Calendar } from '~/components/ui/calendar';
@@ -99,8 +100,9 @@ describe('a control with words on it', () => {
                 <Calendar defaultMonth={new Date(2026, 9, 1)} mode="single" />
             ),
         },
-    ])('says those words in its name: $name', ({ part }) => {
+    ])('says those words in its name: $name', async ({ part }) => {
         act(() => root.render(part));
+        await lateWindows();
         const named = [
             ...container.querySelectorAll('button[aria-label]'),
         ].filter(({ textContent }) => textContent.trim() !== '');
