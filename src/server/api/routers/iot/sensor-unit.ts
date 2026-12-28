@@ -1,5 +1,5 @@
 import { TRPCError } from '@trpc/server';
-import { count, eq } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 
 import { errorText } from '~/lib/i18n/ErrorText';
 import {
@@ -42,25 +42,27 @@ export const sensorUnitRouter = createTRPCRouter({
     delete: adminProcedure
         .input(sensorUnitIdSchema)
         .mutation(async ({ ctx, input }) => {
-            const existing = await ctx.db.query.sensorUnit.findFirst({
-                where: (u, { eq: equals }) => equals(u.id, input.id),
-            });
+            const [existing] = await ctx.db
+                .select({
+                    usedBy: ctx.db.$count(
+                        sensor,
+                        eq(sensor.unit, sensorUnit.value),
+                    ),
+                    value: sensorUnit.value,
+                })
+                .from(sensorUnit)
+                .where(eq(sensorUnit.id, input.id));
             if (!existing) {
                 throw new TRPCError({
                     code: 'NOT_FOUND',
                     message: errorText('sensorHub.unitNotFound'),
                 });
             }
-            const [usage] = await ctx.db
-                .select({ n: count() })
-                .from(sensor)
-                .where(eq(sensor.unit, existing.value));
-            const usedBy = usage?.n ?? 0;
-            if (usedBy > 0) {
+            if (existing.usedBy > 0) {
                 throw new TRPCError({
                     code: 'CONFLICT',
                     message: errorText('sensorHub.unitInUse', {
-                        count: usedBy,
+                        count: existing.usedBy,
                         unit: existing.value,
                     }),
                 });
@@ -79,9 +81,16 @@ export const sensorUnitRouter = createTRPCRouter({
         .input(sensorUnitUpdateSchema)
         .mutation(async ({ ctx, input }) => {
             return ctx.db.transaction(async (tx) => {
-                const existing = await tx.query.sensorUnit.findFirst({
-                    where: (u, { eq: equals }) => equals(u.id, input.id),
-                });
+                const [existing, conflict] = await Promise.all([
+                    tx.query.sensorUnit.findFirst({
+                        where: (u, { eq: equals }) => equals(u.id, input.id),
+                    }),
+                    tx.query.sensorUnit.findFirst({
+                        columns: { id: true },
+                        where: (u, { eq: equals }) =>
+                            equals(u.value, input.value),
+                    }),
+                ]);
                 if (!existing) {
                     throw new TRPCError({
                         code: 'NOT_FOUND',
@@ -90,10 +99,6 @@ export const sensorUnitRouter = createTRPCRouter({
                 }
                 if (existing.value === input.value) return { ok: true };
 
-                const conflict = await tx.query.sensorUnit.findFirst({
-                    columns: { id: true },
-                    where: (u, { eq: equals }) => equals(u.value, input.value),
-                });
                 if (conflict) {
                     throw new TRPCError({
                         code: 'CONFLICT',

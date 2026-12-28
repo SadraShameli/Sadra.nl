@@ -48,7 +48,6 @@ import {
 } from '~/server/api/types/zod';
 import { db } from '~/server/db';
 import {
-    location,
     reading,
     sensor,
     sensorsToDevices,
@@ -243,27 +242,6 @@ const FIRST_GRANULARITY: Granularity = 'hour';
 
 const NO_READINGS = 'No readings could be found';
 
-async function assertSensorOnDevice(
-    context: ContextType,
-    device: { id: number; name: string },
-    sensorId: number,
-): Promise<void> {
-    const mapping = await context.db.query.sensorsToDevices.findFirst({
-        columns: { sensor_id: true },
-        where: (row) =>
-            and(eq(row.device_id, device.id), eq(row.sensor_id, sensorId)),
-    });
-    if (!mapping) {
-        throw new TRPCError({
-            code: 'BAD_REQUEST',
-            message: errorText('sensorHub.sensorNotOnDevice', {
-                device: device.name,
-                id: String(sensorId),
-            }),
-        });
-    }
-}
-
 function rankedBuckets(
     context: DatabaseContext,
     where: SQL | undefined,
@@ -374,15 +352,13 @@ async function readSeries(
     input: ReadingsQuery,
     context: DatabaseContext,
 ): Promise<Result<GetReadingsRecord[]>> {
-    const deviceFilter = await resolveDeviceFilter(
-        input.location_id,
-        input.device_id,
-        context,
-    );
+    const [deviceFilter, { from, to }] = await Promise.all([
+        resolveDeviceFilter(input.location_id, input.device_id, context),
+        resolveDateRange(input, context),
+    ]);
     if (deviceFilter.kind === DeviceFilterKind.UnknownDevice) {
         return { error: NO_READINGS };
     }
-    const { from, to } = await resolveDateRange(input, context);
 
     const sourceWhere = and(
         eq(reading.location_id, input.location_id),
@@ -459,10 +435,20 @@ export const readingRouter = createTRPCRouter({
     createAdmin: readingsAdminProcedure
         .input(adminReadingInputSchema)
         .mutation(async ({ ctx, input }) => {
-            const development = await ctx.db.query.device.findFirst({
-                columns: { id: true, location_id: true, name: true },
-                where: (d) => eq(d.id, input.deviceId),
-            });
+            const [development, mapping] = await Promise.all([
+                ctx.db.query.device.findFirst({
+                    columns: { id: true, location_id: true, name: true },
+                    where: (d) => eq(d.id, input.deviceId),
+                }),
+                ctx.db.query.sensorsToDevices.findFirst({
+                    columns: { sensor_id: true },
+                    where: (row) =>
+                        and(
+                            eq(row.device_id, input.deviceId),
+                            eq(row.sensor_id, input.sensorId),
+                        ),
+                }),
+            ]);
             if (!development)
                 throw new TRPCError({
                     code: 'NOT_FOUND',
@@ -470,7 +456,14 @@ export const readingRouter = createTRPCRouter({
                         id: String(input.deviceId),
                     }),
                 });
-            await assertSensorOnDevice(ctx, development, input.sensorId);
+            if (!mapping)
+                throw new TRPCError({
+                    code: 'BAD_REQUEST',
+                    message: errorText('sensorHub.sensorNotOnDevice', {
+                        device: development.name,
+                        id: String(input.sensorId),
+                    }),
+                });
             const [row] = await ctx.db
                 .insert(reading)
                 .values({
@@ -553,11 +546,6 @@ export const readingRouter = createTRPCRouter({
                 );
             }
 
-            const [loc] = await ctx.db
-                .select({ name: location.name })
-                .from(location)
-                .where(eq(location.id, ctx.device.location_id))
-                .limit(1);
             const threshold = ctx.device.loudness_threshold;
             const loudness = resolved.find((r) =>
                 r.name.toLowerCase().includes('loudness'),
@@ -578,7 +566,7 @@ export const readingRouter = createTRPCRouter({
                     (text, to) =>
                         new ReadingCreatedEmail(text, to, {
                             deviceName: ctx.device.name,
-                            locationName: loc?.name ?? undefined,
+                            locationName: ctx.device.location_name,
                             sensorReadings: resolved.map((r) => ({
                                 name: r.name,
                                 unit: r.unit,
@@ -599,7 +587,7 @@ export const readingRouter = createTRPCRouter({
                         (text, to) =>
                             new LoudnessAlertEmail(text, to, {
                                 deviceName: ctx.device.name,
-                                locationName: loc?.name ?? undefined,
+                                locationName: ctx.device.location_name,
                                 threshold,
                                 value: loudness.value,
                             }),

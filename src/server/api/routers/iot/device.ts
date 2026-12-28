@@ -43,6 +43,7 @@ async function getDevice(
     const result = await context.db.query.device.findFirst({
         columns: publicDeviceColumns,
         where: (device) => eq(device.device_id, input.device_id),
+        with: { sensorsToDevices: { columns: { sensor_id: true } } },
     });
 
     if (!result)
@@ -51,12 +52,10 @@ async function getDevice(
             status: 404,
         };
 
-    const sensorRows = await context.db.query.sensorsToDevices.findMany({
-        where: (row) => eq(row.device_id, result.id),
-    });
-    const sensors = sensorRows.map((sensor) => sensor.sensor_id);
+    const { sensorsToDevices: mappings, ...found } = result;
+    const sensors = mappings.map((mapping) => mapping.sensor_id);
 
-    return { data: { ...result, sensors: sensors } };
+    return { data: { ...found, sensors } };
 }
 
 function storedDate(value: string): Date | null {
@@ -120,20 +119,18 @@ export const deviceRouter = createTRPCRouter({
     getDeviceReadings: publicProcedure
         .input(deviceReadingsProperties)
         .query(async ({ ctx, input }) => {
-            const device = await getDevice(
-                { device_id: input.device.device_id },
-                ctx,
-            );
+            const [device, sensor] = await Promise.all([
+                getDevice({ device_id: input.device.device_id }, ctx),
+                input.sensor_id
+                    ? getSensor({ id: input.sensor_id }, ctx)
+                    : null,
+            ]);
 
             if (!device.data) {
                 return device;
             }
-
-            if (input.sensor_id) {
-                const sensor = await getSensor({ id: input.sensor_id }, ctx);
-                if (!sensor.data) {
-                    return sensor;
-                }
+            if (sensor !== null && !sensor.data) {
+                return sensor;
             }
 
             const readings = await ctx.db.query.reading.findMany({
