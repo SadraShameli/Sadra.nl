@@ -29,7 +29,7 @@ rootTest(
         await expect(title).toBeVisible();
         await expect(pending).toHaveCount(0);
         await expect(
-            mainContent.getByRole('button', { name: 'Add rule' }),
+            mainContent.locator('a[href="/profile/accounting/connections"]'),
         ).toBeVisible();
     },
 );

@@ -16,6 +16,7 @@ import {
     DialogTrigger,
 } from '~/components/ui/dialog';
 import { useLateWindow } from '~/components/useLateWindow';
+import { useOnLeave } from '~/components/useOnLeave';
 
 import { EvalLadderScope } from './AppliedEvalLadderNotice';
 
@@ -33,6 +34,7 @@ export function EditInputsDialog({
 }: EditInputsDialogProperties) {
     const t = useTranslations('propTools.inputsSummary');
     const [isOpen, setIsOpen] = useState(false);
+    useOnLeave(() => setIsOpen(false));
     const { Part: CheckedInputs } = useLateWindow(
         loadCheckedInputs,
         isOpen,

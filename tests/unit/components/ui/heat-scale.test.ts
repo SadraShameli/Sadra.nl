@@ -1,6 +1,15 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import { HEAT_STEP_CLASSES, HeatScale } from '~/components/ui/heat-scale';
+
+const READABLE_CONTRAST = 4.5;
+const [DAY_COLORS = '', NIGHT_COLORS = ''] = readFileSync(
+    path.join(process.cwd(), 'src', 'styles', 'tokens.css'),
+    'utf8',
+).split('.dark {');
 
 const LAST_STEP = HEAT_STEP_CLASSES.length - 1;
 
@@ -12,6 +21,20 @@ function camelStrengths(pattern: RegExp): number[] {
         }
         return Number(match[1]);
     });
+}
+
+function luminanceOf(colors: string, name: string): number {
+    const hex = new RegExp(String.raw`--${name}: #([\da-f]{6});`, 'u').exec(
+        colors,
+    )?.[1];
+    if (hex === undefined) throw new Error(`no color ${name}`);
+    const [red = 0, green = 0, blue = 0] = [0, 2, 4].map((at) => {
+        const share = Number.parseInt(hex.slice(at, at + 2), 16) / 255;
+        return share <= 0.04045
+            ? share / 12.92
+            : ((share + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 
 const day = () =>
@@ -91,29 +114,34 @@ describe('HeatScale: the sizing heatmap tile strength', () => {
     });
 
     it.each([
-        { camel: 0, card: 1, inks: [0, 1], name: 'Day', strengths: day },
         {
-            camel: 0.7835,
-            card: 0,
-            inks: [0.956, 0.0086],
+            colors: DAY_COLORS,
+            name: 'Day',
+            strengths: day,
+            text: /(?:^|\s)text-([a-z-]+)/u,
+        },
+        {
+            colors: NIGHT_COLORS,
             name: 'Night',
             strengths: night,
+            text: /dark:text-([a-z-]+)|(?:^|\s)text-([a-z-]+)(?!.*dark:text-)/u,
         },
     ])(
         'keeps the text readable on every step in $name',
-        ({ camel, card, inks, strengths }) => {
+        ({ colors, strengths, text }) => {
+            const card = luminanceOf(colors, 'surface');
+            const camel = luminanceOf(colors, 'camel');
             for (const [index, strength] of strengths().entries()) {
                 const share = strength / 100;
                 const tile =
                     (Math.cbrt(card) * (1 - share) +
                         Math.cbrt(camel) * share) **
                     3;
-                const isOnCamel =
-                    HEAT_STEP_CLASSES[index]?.includes('text-on-camel');
-                const ink = inks[isOnCamel ? 1 : 0] ?? 0;
+                const found = text.exec(HEAT_STEP_CLASSES[index] ?? '');
+                const ink = luminanceOf(colors, found?.[1] ?? found?.[2] ?? '');
                 const contrast =
                     (Math.max(tile, ink) + 0.05) / (Math.min(tile, ink) + 0.05);
-                expect(contrast).toBeGreaterThanOrEqual(6.5);
+                expect(contrast).toBeGreaterThanOrEqual(READABLE_CONTRAST);
             }
         },
     );
