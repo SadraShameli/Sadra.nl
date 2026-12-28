@@ -1,4 +1,5 @@
 import '~/styles/styles.css';
+import '~/styles/site.css';
 
 import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';

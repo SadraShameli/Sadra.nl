@@ -1,6 +1,7 @@
 'use client';
 
 import '~/styles/styles.css';
+import '~/styles/site.css';
 import { lazy, Suspense, useSyncExternalStore } from 'react';
 
 import { AnimatedPageTitle } from '~/components/AnimatedPageTitle';
