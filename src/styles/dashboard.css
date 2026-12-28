@@ -19,7 +19,7 @@ body[style*='visibility: hidden'] .recharts-tooltip-wrapper {
     display: none;
 }
 
-:where(html:not([data-dashboard='false'])) body:has(.app-dashboard) {
+:is(:where(html)[data-dashboard='true'] body, .app-dashboard) {
     --font-serif: var(--font-sans);
     --radius: 0.5rem;
     --sidebar: var(--surface-sunken);
@@ -251,7 +251,7 @@ body[style*='visibility: hidden'] .recharts-tooltip-wrapper {
     }
 }
 
-.dark:where(:not([data-dashboard='false'])) body:has(.app-dashboard) {
+:is(.dark[data-dashboard='true'] body, .dark .app-dashboard) {
     --ink-nav: var(--ink);
     --sidebar: var(--ground);
 }

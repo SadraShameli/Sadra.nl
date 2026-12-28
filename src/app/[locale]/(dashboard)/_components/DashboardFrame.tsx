@@ -16,6 +16,8 @@ const NARROW_QUERY = '(width < 1200px)';
 export const FOLDED_BEFORE_START_CLASS =
     'max-[1200px]:in-data-[starting=true]:hidden';
 
+const MARK_PAGE = `document.documentElement.dataset.${PageMark.Dashboard}='true'`;
+
 enum SidebarPreference {
     Collapsed = 'collapsed',
     Expanded = 'expanded',
@@ -50,6 +52,9 @@ export function DashboardFrame({ children }: { readonly children: ReactNode }) {
             }}
             open={choice ?? stored ?? !isNarrow}
         >
+            {isStarting && (
+                <script dangerouslySetInnerHTML={{ __html: MARK_PAGE }} />
+            )}
             {children}
         </SidebarProvider>
     );

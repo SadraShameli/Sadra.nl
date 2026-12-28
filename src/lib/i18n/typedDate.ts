@@ -24,19 +24,20 @@ const TEXT_SHAPES: readonly RegExp[] = [
 const PART_DIGITS = 2;
 const REFERENCE_YEAR = 2026;
 
+const MONTH_NAMERS = Object.values(Locale).flatMap((locale) =>
+    (['long', 'short'] as const).map(
+        (month) => new Intl.DateTimeFormat(locale, { month, timeZone: 'UTC' }),
+    ),
+);
+
 const MONTH_NAMES: readonly (readonly string[])[] = Array.from(
     { length: 12 },
     (_, month) =>
-        Object.values(Locale).flatMap((locale) =>
-            (['long', 'short'] as const).map((style) =>
-                new Intl.DateTimeFormat(locale, {
-                    month: style,
-                    timeZone: 'UTC',
-                })
-                    .format(new Date(Date.UTC(REFERENCE_YEAR, month, 1)))
-                    .toLowerCase()
-                    .replace('.', ''),
-            ),
+        MONTH_NAMERS.map((namer) =>
+            namer
+                .format(new Date(Date.UTC(REFERENCE_YEAR, month, 1)))
+                .toLowerCase()
+                .replace('.', ''),
         ),
 );
 

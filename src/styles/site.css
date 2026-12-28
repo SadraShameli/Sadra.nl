@@ -1,0 +1,11 @@
+@reference './styles.css';
+@import './home.css';
+@import './horizon.css';
+@import './objects.css';
+@import './object-card.css';
+@import './contact-legal.css';
+@import './auth.css';
+@import './dashboard.css';
+@import './focus.css';
+@import './transitions.css';
+@import './sonner.css';
