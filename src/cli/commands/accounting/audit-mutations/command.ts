@@ -15,6 +15,7 @@ import {
 } from '~/lib/accounting/providers/eboekhouden/resources';
 import type { LedgerResponse } from '~/lib/accounting/providers/eboekhouden/schemas';
 import { loadRuleSet } from '~/lib/accounting/rules/load';
+import { allInOrder } from '~/lib/allInOrder';
 import { accountingBankAccount, db, endDb } from '~/server/db';
 
 import { auditMutations, buildVendorBreakdown } from './audit';
@@ -78,43 +79,44 @@ const command = defineCommand({
                 const ledgersApi = new LedgersResource(client);
                 const mutationsApi = new MutationsResource(client);
 
-                const ledgerSpinner = startSpinner('Fetching ledgers');
-                const ledgers = await paginate(
-                    (offset) => ledgersApi.list({ limit: 500, offset }),
-                    500,
+                const listSpinner = startSpinner(
+                    'Fetching ledgers and listing mutations',
+                );
+                const [ledgers, bankAccounts, ruleSet, listed] =
+                    await allInOrder([
+                        paginate(
+                            (offset) => ledgersApi.list({ limit: 500, offset }),
+                            500,
+                        ),
+                        db
+                            .select()
+                            .from(accountingBankAccount)
+                            .where(
+                                eq(
+                                    accountingBankAccount.credentialId,
+                                    credentialRow.id,
+                                ),
+                            ),
+                        loadRuleSet(credentialRow.id, credentialRow.userId),
+                        paginate(
+                            (offset) =>
+                                mutationsApi.list({ limit: 2000, offset }),
+                            2000,
+                        ),
+                    ]);
+                const summaries = limit ? listed.slice(0, limit) : listed;
+                listSpinner.succeed(
+                    `${ledgers.length} ledger(s) fetched, ${summaries.length} mutation(s) found`,
                 );
                 const ledgerById = new Map<LedgerId, LedgerResponse>(
                     ledgers.map((l) => [l.id, l]),
                 );
-                ledgerSpinner.succeed(`${ledgers.length} ledger(s) fetched`);
 
-                const bankAccounts = await db
-                    .select()
-                    .from(accountingBankAccount)
-                    .where(
-                        eq(
-                            accountingBankAccount.credentialId,
-                            credentialRow.id,
-                        ),
-                    );
                 const bankLedgerIds = new Set(
                     bankAccounts.map((b) =>
                         LedgerId(String(Number(b.ledgerId))),
                     ),
                 );
-
-                const ruleSet = await loadRuleSet(
-                    credentialRow.id,
-                    credentialRow.userId,
-                );
-
-                const listSpinner = startSpinner('Listing mutations');
-                let summaries = await paginate(
-                    (offset) => mutationsApi.list({ limit: 2000, offset }),
-                    2000,
-                );
-                if (limit) summaries = summaries.slice(0, limit);
-                listSpinner.succeed(`${summaries.length} mutation(s) found`);
 
                 let completed = 0;
                 const detailSpinner = startSpinner(
