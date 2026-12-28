@@ -377,17 +377,8 @@ export async function setActiveTradingPlan(
         if (!all.some((p) => p.id === planId)) await redirectForMissingPlan();
         await tx
             .update(tradingPlans)
-            .set({ isActive: false })
+            .set({ isActive: eq(tradingPlans.id, planId) })
             .where(eq(tradingPlans.userId, userId));
-        await tx
-            .update(tradingPlans)
-            .set({ isActive: true })
-            .where(
-                and(
-                    eq(tradingPlans.id, planId),
-                    eq(tradingPlans.userId, userId),
-                ),
-            );
     });
     refresh();
     return undefined;
