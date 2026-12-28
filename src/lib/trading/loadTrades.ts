@@ -43,7 +43,7 @@ const JOURNAL_COLUMNS = {
     ),
 };
 
-export interface Journal {
+interface Journal {
     readonly history: JournalEntry[];
     readonly windows: JournalWindow[];
 }

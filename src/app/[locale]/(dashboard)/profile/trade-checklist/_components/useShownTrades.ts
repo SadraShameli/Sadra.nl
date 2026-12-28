@@ -6,7 +6,7 @@ import type { TradeOutcome, TradeSummary } from '~/lib/trading/JournalEntry';
 
 export type ShowOutcome = (id: string, outcome: TradeOutcome) => void;
 
-export interface Trades<Trade extends TradeSummary> {
+interface Trades<Trade extends TradeSummary> {
     readonly history: readonly Trade[];
     readonly total: number;
 }
