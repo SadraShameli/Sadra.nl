@@ -1,8 +1,8 @@
 import type { RowData } from '@tanstack/react-table';
 
+import { DataTableAlign } from '~/components/ui/data-table-align';
 import {
     columnNameOf,
-    DataTableAlign,
     DataTableCardPriority,
     type DataTableColumn,
     DataTableColumnKind,

@@ -639,8 +639,8 @@ function withMissingLast<TData extends RowData>(
 }
 
 export { dataTableExpanderColumn } from '~/components/ui/data-table-cells';
+export { DataTableAlign } from '~/components/ui/data-table-align';
 export {
-    DataTableAlign,
     DataTableCardPriority,
     type DataTableColumn,
     DataTableColumnKind,

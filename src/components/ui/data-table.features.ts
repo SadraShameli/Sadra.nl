@@ -33,6 +33,8 @@ import {
 } from '@tanstack/react-table';
 import type { ReactNode } from 'react';
 
+import { DataTableAlign } from '~/components/ui/data-table-align';
+
 export const DataTableFilterFunction = {
     ArrIncludes: 'arrIncludes',
     Equals: 'equals',
@@ -70,15 +72,6 @@ export const dataTableSortFns = {
     [DataTableSortFunction.Datetime]: sortFn_datetime,
     [DataTableSortFunction.Text]: sortFn_text,
 };
-
-export const DataTableAlign = {
-    Center: 'center',
-    End: 'end',
-    Start: 'start',
-} as const;
-
-export type DataTableAlign =
-    (typeof DataTableAlign)[keyof typeof DataTableAlign];
 
 export const DATA_TABLE_ALIGN_CLASS_NAME: Record<DataTableAlign, string> = {
     [DataTableAlign.Center]: 'text-center',
