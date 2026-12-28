@@ -10,6 +10,7 @@ import {
 import { EstimateText } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/EstimateText';
 import { ComputingFigure } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/FigureText';
 import { sentenceOf } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
+import { IntentLink } from '~/components/IntentLink';
 import { MissingValue } from '~/components/MissingValue';
 import { Badge } from '~/components/ui/badge';
 import InfoPopover from '~/components/ui/info-popover';
@@ -147,12 +148,12 @@ function NextActionText({
         case AccountAction.RequestPayout:
         case AccountAction.Retire: {
             return (
-                <Link
+                <IntentLink
                     className={LINK_CLASS}
                     href={routes.propCalculator.accounts.detail(accountId)}
                 >
                     {text}
-                </Link>
+                </IntentLink>
             );
         }
     }
