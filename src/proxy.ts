@@ -11,6 +11,7 @@ import {
     splitLocale,
 } from '~/lib/i18n/localePath';
 import { routing } from '~/lib/i18n/routing';
+import { keptPagesOf } from '~/lib/site/keptPages';
 import { MISSING_SEGMENT } from '~/lib/site/missingPage';
 import { isPrivatePath, loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
@@ -37,12 +38,20 @@ export default function proxy(request: NextRequest) {
         search,
         getSessionCookie(request, { cookiePrefix: authCookiePrefix }) !== null,
     );
-    return redirect === null
-        ? localize(request)
-        : NextResponse.redirect(
-              new URL(redirect.location, request.url),
-              redirect.status,
-          );
+    const response =
+        redirect === null
+            ? localize(request)
+            : NextResponse.redirect(
+                  new URL(redirect.location, request.url),
+                  redirect.status,
+              );
+    const isPrivate = isPrivatePath(splitLocale(pathname).pathname);
+    for (const [name, value] of Object.entries(
+        keptPagesOf(request, isPrivate),
+    )) {
+        response.headers.set(name, value);
+    }
+    return response;
 }
 
 export function proxyRedirect(
