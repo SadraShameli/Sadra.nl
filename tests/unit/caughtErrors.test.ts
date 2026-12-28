@@ -40,7 +40,7 @@ const BROWSER_CANNOT_PLAY_OR_DRAW = [
     'app/[locale]/(app)/_components/home/about/record/useSpotifyRecord.ts',
     'app/[locale]/(app)/_components/home/stage/useStage.ts',
     'components/AutoplayVideo.tsx',
-    'lib/site/atmosphere/openPointRenderer.ts',
+    'lib/site/atmosphere/openRenderer.ts',
 ];
 const EXPECTED_ANSWERS = [
     'lib/accounting/core/tellFailure.ts',

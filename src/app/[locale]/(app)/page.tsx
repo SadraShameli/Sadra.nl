@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 
+import { PageBackdrop } from '~/components/atmosphere/PageBackdrop';
 import { PageTransition } from '~/components/PageTransition';
 import { ScopedMessages } from '~/components/ScopedMessages';
 import { SerifPreload } from '~/components/SerifPreload';
 import { serverText } from '~/lib/i18n/serverText';
+import { Backdrop } from '~/lib/site/atmosphere/Backdrop';
 import { siteContent } from '~/lib/site/content';
 import { emphasisHeading } from '~/lib/site/emphasisHeading';
 import { homepageContent } from '~/lib/site/homepageContent';
@@ -41,6 +43,7 @@ export default async function HomePage() {
     return (
         <PageTransition>
             <SerifPreload />
+            <PageBackdrop backdrop={Backdrop.Silk} />
             <ScopedMessages namespaces={['sensorHub', 'site']}>
                 <main className="app-home overflow-x-clip">
                     <HeroStage />

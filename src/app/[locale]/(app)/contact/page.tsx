@@ -5,6 +5,7 @@ import { PageTransition } from '~/components/PageTransition';
 import { ScopedMessages } from '~/components/ScopedMessages';
 import { SerifItalicPreload } from '~/components/SerifPreload';
 import { serverText } from '~/lib/i18n/serverText';
+import { Backdrop } from '~/lib/site/atmosphere/Backdrop';
 import { siteContent } from '~/lib/site/content';
 import { buildPublicPageMetadata } from '~/lib/site/metadata';
 import { routes } from '~/lib/site/routes';
@@ -27,7 +28,7 @@ export default function ContactPage() {
     return (
         <PageTransition>
             <SerifItalicPreload />
-            <CapsulePage>
+            <CapsulePage backdrop={Backdrop.Glass}>
                 <ScopedMessages namespaces={['site']}>
                     <ContactCard />
                 </ScopedMessages>
