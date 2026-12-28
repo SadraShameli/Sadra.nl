@@ -3,6 +3,7 @@
 import { type FocusEvent, type ReactNode, useEffect, useState } from 'react';
 
 import { useShowBackdrop } from '~/components/atmosphere/backdropStore';
+import { PageScrollbar } from '~/components/PageScrollbar';
 import { PageMark, usePageMark } from '~/components/usePageMark';
 import { Backdrop } from '~/lib/site/atmosphere/Backdrop';
 
@@ -27,6 +28,7 @@ export function AuthStage({ children }: { readonly children: ReactNode }) {
             onFocus={preloadWithForm}
         >
             {children}
+            <PageScrollbar />
         </div>
     );
 }
