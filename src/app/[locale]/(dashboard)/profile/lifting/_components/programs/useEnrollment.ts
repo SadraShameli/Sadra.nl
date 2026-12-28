@@ -79,7 +79,12 @@ export function useProgramActions() {
     const queryClient = useQueryClient();
     const updateOptions = (toastOf: (input: EnrollmentUpdate) => ProgramToast) =>
         program.updateEnrollment.mutationOptions({
-            onError: reportFailure,
+            onError: (error) => {
+                reportFailure(error);
+                void queryClient.invalidateQueries(
+                    program.listMine.pathFilter(),
+                );
+            },
             onSuccess: (_data, input) => {
                 toast.success(t(toastOf(input)));
                 return queryClient.invalidateQueries(

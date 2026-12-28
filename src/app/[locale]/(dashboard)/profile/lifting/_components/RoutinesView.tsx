@@ -48,8 +48,9 @@ export function RoutinesView({
     useOnLeave(() => setEditing(null));
     const RoutineDialog = useLateWindow(
         loadRoutineDialog,
-        editing !== null,
-        () => setEditing(null),
+        editing,
+        setEditing,
+        null,
     );
     const routines = useQuery(api.lifting.routine.list.queryOptions());
     const removed = usePendingInputs(api.lifting.routine.delete);

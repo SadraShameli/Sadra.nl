@@ -276,7 +276,7 @@ export function ReadingsPanel() {
                     noun={t('sensors.noun')}
                     query={sensors}
                 />
-                {!readings.isPending && !scope.isActive && rows.length === 0 ? (
+                {!scope.isActive && readings.data?.length === 0 ? (
                     <ProfileCollectionEmpty
                         description={t('readings.emptyDescription')}
                         icon={Activity}

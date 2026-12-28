@@ -70,8 +70,9 @@ export function HistoryView() {
     useOnLeave(() => setEditing(null));
     const WorkoutEditDialog = useLateWindow(
         loadWorkoutEditDialog,
-        editing !== null,
-        () => setEditing(null),
+        editing,
+        setEditing,
+        null,
     );
     const settings = useQuery(api.lifting.settings.get.queryOptions());
     const unitWeight = settings.data?.unitWeight ?? 'kg';

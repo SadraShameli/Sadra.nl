@@ -14,7 +14,12 @@ export function AddExerciseButton() {
     const { t } = useText('lifting');
     const [isOpen, setIsOpen] = useState(false);
     useOnLeave(() => setIsOpen(false));
-    const ExerciseDialog = useLateWindow(loadExerciseDialog, isOpen, setIsOpen);
+    const ExerciseDialog = useLateWindow(
+        loadExerciseDialog,
+        isOpen,
+        setIsOpen,
+        false,
+    );
     return (
         <>
             <Button onClick={() => setIsOpen(true)} type="button">

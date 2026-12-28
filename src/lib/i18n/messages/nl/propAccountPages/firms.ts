@@ -22,7 +22,6 @@ export const dutchFirmsPageMessages: Translated<typeof firmsPageMessages> = {
     form: {
         changeStatus: 'Status wijzigen',
         chooseReason: 'Kies een reden',
-        couldNotSave: 'Opslaan is niet gelukt',
         description: 'Of je bij deze firm nog accounts koopt.',
         reason: 'Reden',
         save: 'Opslaan',

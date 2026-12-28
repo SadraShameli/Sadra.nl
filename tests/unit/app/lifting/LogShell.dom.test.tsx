@@ -207,7 +207,7 @@ describe('the workout log', () => {
         expect(harness.pushed).toEqual([]);
     });
 
-    it('goes to the history at once when a workout is finished', async () => {
+    it('goes to the history once the server has finished the workout', async () => {
         harness.active = openWorkout([loggedSet(new Date())]);
         render();
         await press('Finish');

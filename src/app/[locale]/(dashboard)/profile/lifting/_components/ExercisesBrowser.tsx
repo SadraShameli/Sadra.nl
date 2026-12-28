@@ -62,8 +62,9 @@ export function ExercisesBrowser() {
     useOnLeave(() => setEditing(null));
     const ExerciseDialog = useLateWindow(
         loadExerciseDialog,
-        editing !== null,
-        () => setEditing(null),
+        editing,
+        setEditing,
+        null,
     );
     const [isOnlyOwn, setIsOnlyOwn] = useState(false);
     const [search, setSearch] = useState('');

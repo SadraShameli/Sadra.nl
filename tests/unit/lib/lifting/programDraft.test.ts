@@ -231,14 +231,17 @@ describe('the weeks of a program', () => {
         expect(positionAfter(schedule, { day: 1, week: 1 })).toEqual({
             currentDay: 2,
             currentWeek: 1,
+            from: { day: 1, week: 1 },
         });
         expect(positionAfter(schedule, { day: 2, week: 1 })).toEqual({
             currentDay: 1,
             currentWeek: 2,
+            from: { day: 2, week: 1 },
         });
         expect(positionAfter(schedule, { day: 1, week: 2 })).toEqual({
             currentDay: 1,
             currentWeek: 2,
+            from: { day: 1, week: 2 },
             status: 'completed',
         });
     });

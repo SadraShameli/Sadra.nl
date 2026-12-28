@@ -24,6 +24,7 @@ import { ActivePlanRow } from './ActivePlanRow';
 import { AnalysisReport, type ReportPlan } from './AnalysisReport';
 import { HistoryPanel } from './HistoryPanel';
 import { useTradeDetails } from './journal/useTradeDetails';
+import { loadDetailDialog } from './loadDetailDialog';
 import { useShownTrades } from './useShownTrades';
 import { useTradesChanged } from './useTradesChanged';
 import { WizardStepper } from './WizardStepper';
@@ -64,11 +65,6 @@ const NEW_CHECKLIST: ChecklistState = {
     stage: ChecklistStage.Answering,
 };
 
-async function loadDetailDialog() {
-    const dialog = await import('./journal/AssessmentDetailDialog');
-    return dialog.AssessmentDetailDialog;
-}
-
 export function ChecklistShell({
     activePlan,
     gradeTallies,
@@ -95,8 +91,11 @@ export function ChecklistShell({
     const detailsOf = useTradeDetails();
     const tellTradesChanged = useTradesChanged();
     const opened = history.find(({ id }) => id === openedId) ?? null;
-    const DetailDialog = useLateWindow(loadDetailDialog, opened !== null, () =>
-        setOpenedId(null),
+    const DetailDialog = useLateWindow(
+        loadDetailDialog,
+        openedId,
+        setOpenedId,
+        null,
     );
 
     const handleDelete = (id: string) => {

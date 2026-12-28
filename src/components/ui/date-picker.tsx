@@ -118,6 +118,7 @@ export function DateRangePicker({
         loadRangeCalendar,
         isOpen,
         setIsOpen,
+        false,
     );
     const isShown = isOpen && RangeCalendar !== null;
     const chosen =

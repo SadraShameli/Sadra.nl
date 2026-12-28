@@ -299,10 +299,9 @@ function CopyButton({ id }: { readonly id: string }) {
     const copy = useMutation(
         api.lifting.program.cloneToCustom.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: ({ slug }) => {
+            onSuccess: () => {
                 toast.success(t('programs.cloned'));
-                router.push(routes.lifting.programEdit(slug));
-                return queryClient.invalidateQueries(
+                void queryClient.invalidateQueries(
                     api.lifting.program.listMine.pathFilter(),
                 );
             },
@@ -313,7 +312,15 @@ function CopyButton({ id }: { readonly id: string }) {
         <Button
             disabled={copy.isPending}
             onClick={() =>
-                askBeforeLosing(() => copy.mutate({ id }))
+                askBeforeLosing(() =>
+                    copy.mutate(
+                        { id },
+                        {
+                            onSuccess: ({ slug }) =>
+                                router.push(routes.lifting.programEdit(slug)),
+                        },
+                    ),
+                )
             }
             type="button"
             variant="outline"
@@ -337,10 +344,13 @@ function DeleteButton({
         <ConfirmDialog
             confirmLabel={common.t('actions.delete')}
             description={t('programs.deleteDescription')}
-            onConfirm={() => {
-                remove.mutate({ id });
-                router.push(routes.lifting.programs);
-            }}
+            isPending={remove.isPending}
+            onConfirm={() =>
+                remove.mutate(
+                    { id },
+                    { onSuccess: () => router.push(routes.lifting.programs) },
+                )
+            }
             title={t('programs.deleteTitle', { name })}
         >
             <Button type="button" variant="destructive">

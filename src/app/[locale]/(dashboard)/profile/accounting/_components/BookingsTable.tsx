@@ -118,8 +118,9 @@ export function BookingsTable({
     useOnLeave(() => setEditing(null));
     const BookingEditDialog = useLateWindow(
         loadBookingEditDialog,
-        editing !== null,
-        () => setEditing(null),
+        editing,
+        setEditing,
+        null,
     );
     const isPending = useIsPagePending();
     const hasSeveralCurrencies =

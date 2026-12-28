@@ -22,6 +22,7 @@ export function AddMeasurement() {
         loadMeasurementDialog,
         isOpen,
         setIsOpen,
+        false,
     );
     return (
         <Dialog

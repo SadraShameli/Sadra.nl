@@ -209,8 +209,9 @@ export default function StrategyLabPanel({
     useOnLeave(() => setEditing(null));
     const LabScenarioDialog = useLateWindow(
         loadLabScenarioDialog,
-        editing !== null,
-        () => setEditing(null),
+        editing,
+        setEditing,
+        null,
     );
     const [columnsPlace, setColumnsPlace] = useState<HTMLElement | null>(null);
 

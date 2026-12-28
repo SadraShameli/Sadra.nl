@@ -4,7 +4,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useLateWindow } from '~/components/useLateWindow';
 
-const toast = vi.hoisted(() => ({ error: vi.fn(), info: vi.fn() }));
+const toast = vi.hoisted(() => ({
+    error: vi.fn<
+        (text: string, options: { action: { onClick: () => void } }) => void
+    >(),
+    info: vi.fn(),
+}));
 
 vi.mock('sonner', () => ({ toast }));
 
@@ -16,7 +21,7 @@ const load = vi.fn<() => Promise<typeof Editor>>();
 
 function EditButton() {
     const [isOpen, setIsOpen] = useState(false);
-    const LateEditor = useLateWindow(load, isOpen, setIsOpen);
+    const LateEditor = useLateWindow(load, isOpen, setIsOpen, false);
     return (
         <>
             <button
@@ -90,5 +95,27 @@ describe('a window that loads after its page', () => {
         await settle(() => button().click());
         expect(button().getAttribute('aria-expanded')).toBe('false');
         expect(toast.error).toHaveBeenCalledOnce();
+    });
+
+    it('opens the same row when a second try brings the file', async () => {
+        function Rows() {
+            const [row, setRow] = useState<null | string>(null);
+            const LateEditor = useLateWindow(load, row, setRow, null);
+            return (
+                <>
+                    <button onClick={() => setRow('second')} type="button" />
+                    {row !== null && LateEditor !== null && <p>{row}</p>}
+                </>
+            );
+        }
+        load.mockRejectedValue(new Error('gone'));
+        await settle(() => root.render(<Rows />));
+        await settle(() => button().click());
+        expect(container.textContent).toBe('');
+        load.mockResolvedValue(Editor);
+        await settle(() =>
+            toast.error.mock.calls[0]?.[1].action.onClick(),
+        );
+        expect(container.textContent).toBe('second');
     });
 });

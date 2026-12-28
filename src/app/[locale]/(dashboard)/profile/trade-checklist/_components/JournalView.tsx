@@ -50,6 +50,7 @@ import {
     type JournalFilterState,
 } from './journal/JournalFilters';
 import { useTradeDetails } from './journal/useTradeDetails';
+import { loadDetailDialog } from './loadDetailDialog';
 import { useShownTrades } from './useShownTrades';
 
 const TYPING_PAUSE_MS = 250;
@@ -78,11 +79,6 @@ interface JournalViewProperties {
 
 interface Row extends JournalEntry {
     readonly notesSnippet: string;
-}
-
-async function loadDetailDialog() {
-    const dialog = await import('./journal/AssessmentDetailDialog');
-    return dialog.AssessmentDetailDialog;
 }
 
 export function JournalView(properties: JournalViewProperties) {
@@ -198,8 +194,9 @@ function JournalScreen({
     const selected = history.find(({ id }) => id === selectedId) ?? null;
     const DetailDialog = useLateWindow(
         loadDetailDialog,
-        selected !== null,
-        () => setSelectedId(null),
+        selectedId,
+        setSelectedId,
+        null,
     );
 
     const rows = useMemo(

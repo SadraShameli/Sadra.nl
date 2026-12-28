@@ -355,6 +355,9 @@ export type EnrollProgramInput = z.infer<typeof enrollProgramInputSchema>;
 export const updateUserProgramInputSchema = z.object({
     currentDay: z.number().int().min(1).max(7).optional(),
     currentWeek: z.number().int().min(1).max(52).optional(),
+    from: z
+        .object({ day: z.number().int(), week: z.number().int() })
+        .optional(),
     id: z.uuid(),
     oneRepMaxes: z
         .record(z.string(), z.number().positive().max(1500))

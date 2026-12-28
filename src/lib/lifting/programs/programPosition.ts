@@ -15,15 +15,20 @@ export interface ProgramProgress {
 export function positionAfter(
     schedule: ProgramSchedule,
     position: ProgramPosition,
-): Pick<UpdateUserProgramInput, 'currentDay' | 'currentWeek' | 'status'> {
+): Pick<
+    UpdateUserProgramInput,
+    'currentDay' | 'currentWeek' | 'from' | 'status'
+> {
     const { day, week } = positionWithin(schedule, position);
     const days = schedule.weeks[week - 1]?.days.length ?? 0;
-    if (day < days) return { currentDay: day + 1, currentWeek: week };
+    if (day < days)
+        return { currentDay: day + 1, currentWeek: week, from: position };
     return week < schedule.weeks.length
-        ? { currentDay: 1, currentWeek: week + 1 }
+        ? { currentDay: 1, currentWeek: week + 1, from: position }
         : {
               currentDay: day,
               currentWeek: week,
+              from: position,
               status: USER_PROGRAM_STATUS.COMPLETED,
           };
 }

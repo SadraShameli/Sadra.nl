@@ -31,6 +31,7 @@ import { isIsoDateInRange } from '~/lib/localDate';
 
 import { directedAmount, useDirectionLabel } from './DirectionBadge';
 import { DirectionFacet } from './DirectionFacet';
+import { loadRuleFormDialog } from './loadRuleFormDialog';
 import type { RuleFormDialogPrefill } from './RuleFormDialog';
 import { labelledColumn } from './tableColumns';
 
@@ -206,11 +207,6 @@ export function PerCounterpartTable({ result }: { result: ConversionResult }) {
     );
 }
 
-async function loadRuleFormDialog() {
-    const dialog = await import('./RuleFormDialog');
-    return dialog.RuleFormDialog;
-}
-
 export function UnknownsTable({
     credentialId,
     ledgerOptions,
@@ -229,8 +225,9 @@ export function UnknownsTable({
     useOnLeave(() => setRuleDialog(null));
     const RuleFormDialog = useLateWindow(
         loadRuleFormDialog,
-        ruleDialog !== null,
-        () => setRuleDialog(null),
+        ruleDialog,
+        setRuleDialog,
+        null,
     );
 
     const rows = useMemo(

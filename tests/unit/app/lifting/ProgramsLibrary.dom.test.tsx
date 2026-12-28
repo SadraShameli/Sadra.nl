@@ -178,7 +178,12 @@ describe('ProgramsLibrary active enrollment', () => {
         );
         act(() => button?.click());
         expect(harness.updated).toEqual([
-            { currentDay: 2, currentWeek: 1, id: ENROLLMENT_ID },
+            {
+                currentDay: 2,
+                currentWeek: 1,
+                from: { day: 1, week: 1 },
+                id: ENROLLMENT_ID,
+            },
         ]);
         expect(harness.listMineInvalidate).toHaveBeenCalledOnce();
         expect(container.textContent).toContain('Day 1: Upper');

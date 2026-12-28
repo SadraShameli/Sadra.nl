@@ -34,6 +34,7 @@ import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import type { BankAccountView } from './BankAccountFormDialog';
 import { useDirectionLabel } from './DirectionBadge';
+import { loadRuleFormDialog } from './loadRuleFormDialog';
 import { NoConnectionPanel } from './NoConnectionPanel';
 import type { RuleView } from './RuleFormDialog';
 import { RuleSearchText, useRuleSearchText } from './RuleSearchText';
@@ -48,11 +49,6 @@ const PLACEHOLDER_BANK_ACCOUNTS = 3;
 async function loadBankAccountFormDialog() {
     const dialog = await import('./BankAccountFormDialog');
     return dialog.BankAccountFormDialog;
-}
-
-async function loadRuleFormDialog() {
-    const dialog = await import('./RuleFormDialog');
-    return dialog.RuleFormDialog;
 }
 
 async function loadRuleOrderDialog() {
@@ -140,8 +136,9 @@ function BankAccountsCard({
     useOnLeave(() => setForm(null));
     const BankAccountFormDialog = useLateWindow(
         loadBankAccountFormDialog,
-        form !== null,
-        () => setForm(null),
+        form,
+        setForm,
+        null,
     );
 
     const allAccounts = useMemo(
@@ -301,13 +298,15 @@ function RulesCard({
     });
     const RuleFormDialog = useLateWindow(
         loadRuleFormDialog,
-        form !== null,
-        () => setForm(null),
+        form,
+        setForm,
+        null,
     );
     const RuleOrderDialog = useLateWindow(
         loadRuleOrderDialog,
         isOrdering,
         setIsOrdering,
+        false,
     );
 
     const allRules = useMemo(

@@ -48,7 +48,6 @@ import { type RouterOutputs, useTRPC } from '~/trpc/react';
 import { PENDING_WORKOUT } from './pendingRecords';
 import { setResultText, setTypeText, type SetUnits } from './setText';
 import { UnbrokenFacts } from './shared/UnbrokenFacts';
-import { useTrainingRefresh } from './useTrainingRefresh';
 
 type LoggedSet = WorkoutExercise['sets'][number];
 type WorkoutDetail = RouterOutputs['lifting']['workout']['get'];
@@ -295,13 +294,17 @@ function WorkoutActions({ workout }: { readonly workout: WorkoutDetail }) {
     const { format, t } = useText('lifting');
     const api = useTRPC();
     const router = useRouter();
-    const { refreshWorkouts } = useTrainingRefresh();
+    const queryClient = useQueryClient();
     const remove = useMutation(
         api.lifting.workout.delete.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: () => {
+            onSuccess: async () => {
                 toast.success(t('shared.workoutDeleted'));
-                return refreshWorkouts();
+                await queryClient.invalidateQueries({
+                    ...api.lifting.pathFilter(),
+                    refetchType: 'none',
+                });
+                router.push(routes.lifting.history);
             },
         }),
     );
@@ -312,10 +315,7 @@ function WorkoutActions({ workout }: { readonly workout: WorkoutDetail }) {
                 confirmLabel={t('shared.delete')}
                 description={t('shared.deleteWorkoutDescription')}
                 isPending={remove.isPending}
-                onConfirm={() => {
-                    remove.mutate({ id: workout.id });
-                    router.push(routes.lifting.history);
-                }}
+                onConfirm={() => remove.mutate({ id: workout.id })}
                 title={t('shared.deleteWorkoutTitle', {
                     date: format.date(workout.startedAt),
                     name: workoutName({ t }, workout),

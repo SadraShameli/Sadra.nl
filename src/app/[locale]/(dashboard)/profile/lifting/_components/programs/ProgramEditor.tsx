@@ -481,7 +481,7 @@ function useSaveProgram(
         onError: (error: { readonly message: string }) => {
             toast.error(error.message);
         },
-        onSuccess: ({ slug }: { readonly slug: string }) => {
+        onSuccess: () => {
             onSaved();
             toast.success(
                 t(
@@ -490,11 +490,15 @@ function useSaveProgram(
                         : 'programs.updatedToast',
                 ),
             );
-            router.push(routes.lifting.program(slug));
-            router.refresh();
-            return queryClient.invalidateQueries(
+            void queryClient.invalidateQueries(
                 api.lifting.program.pathFilter(),
             );
+        },
+    };
+    const openSaved = {
+        onSuccess: ({ slug }: { readonly slug: string }) => {
+            router.push(routes.lifting.program(slug));
+            router.refresh();
         },
     };
     const create = useMutation(
@@ -506,8 +510,8 @@ function useSaveProgram(
     return {
         isPending: create.isPending || update.isPending,
         run: (input: Parameters<typeof create.mutate>[0]) => {
-            if (program === undefined) create.mutate(input);
-            else update.mutate({ ...input, id: program.id });
+            if (program === undefined) create.mutate(input, openSaved);
+            else update.mutate({ ...input, id: program.id }, openSaved);
         },
     };
 }

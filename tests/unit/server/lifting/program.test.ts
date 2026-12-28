@@ -266,6 +266,20 @@ describe('resuming a paused program', () => {
         expect(writesOf(queries)).toHaveLength(1);
     });
 
+    it('refuses the next day of a program that moved on in another tab', async () => {
+        const { caller, queries } = callerWithEnrollment(false);
+        await expect(
+            caller.updateEnrollment({
+                currentDay: 3,
+                currentWeek: 1,
+                from: { day: 2, week: 1 },
+                id: ENROLLMENT_ID,
+            }),
+        ).rejects.toMatchObject({ code: 'CONFLICT' });
+        const [write] = writesOf(queries);
+        expect(write?.text).toMatch(/where .*"current_day" = .*"current_week" =/u);
+    });
+
     it('leaves the other program alone when only the maxes change', async () => {
         const { caller, queries } = callerWithEnrollment(true);
         await caller.updateEnrollment({ id: ENROLLMENT_ID, oneRepMaxes: {} });

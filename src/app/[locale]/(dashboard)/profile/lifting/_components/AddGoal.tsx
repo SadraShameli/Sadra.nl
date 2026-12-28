@@ -18,7 +18,7 @@ export function AddGoal() {
     const { t } = useText('lifting');
     const [isOpen, setIsOpen] = useState(false);
     useOnLeave(() => setIsOpen(false));
-    const GoalDialog = useLateWindow(loadGoalDialog, isOpen, setIsOpen);
+    const GoalDialog = useLateWindow(loadGoalDialog, isOpen, setIsOpen, false);
     return (
         <Dialog
             onOpenChange={setIsOpen}

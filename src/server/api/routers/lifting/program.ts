@@ -371,7 +371,7 @@ export const liftingProgramRouter = createTRPCRouter({
         .input(updateUserProgramInputSchema)
         .mutation(async ({ ctx, input }) =>
             ctx.db.transaction(async (tx) => {
-                const { id, ...rest } = input;
+                const { from, id, ...rest } = input;
                 const updatedAt = new Date();
                 const [updated] = await tx
                     .update(liftingUserProgram)
@@ -380,13 +380,25 @@ export const liftingProgramRouter = createTRPCRouter({
                         and(
                             eq(liftingUserProgram.id, id),
                             eq(liftingUserProgram.userId, ctx.userId),
+                            from &&
+                                and(
+                                    eq(liftingUserProgram.currentDay, from.day),
+                                    eq(
+                                        liftingUserProgram.currentWeek,
+                                        from.week,
+                                    ),
+                                ),
                         ),
                     )
                     .returning({ id: liftingUserProgram.id });
                 if (updated === undefined) {
                     throw new TRPCError({
-                        code: 'NOT_FOUND',
-                        message: errorText('lifting.enrollmentNotFound'),
+                        code: from === undefined ? 'NOT_FOUND' : 'CONFLICT',
+                        message: errorText(
+                            from === undefined
+                                ? 'lifting.enrollmentNotFound'
+                                : 'lifting.programMoved',
+                        ),
                     });
                 }
                 if (rest.status === USER_PROGRAM_STATUS.ACTIVE) {

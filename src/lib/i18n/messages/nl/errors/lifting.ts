@@ -26,6 +26,8 @@ export const dutchLiftingErrorMessages: Translated<
         'De meting kon niet worden opgeslagen. Probeer het opnieuw.',
     percentBetween: 'Vul een percentage in van 1 tot {max, number}',
     programDaysIncomplete: 'Geef elke dag minstens één oefening',
+    programMoved:
+        'Het programma was al verder. Kijk naar de dag die er nu staat en probeer het opnieuw.',
     programNotCloned:
         'Het programma kon niet worden gedupliceerd. Probeer het opnieuw.',
     programNotCreated:

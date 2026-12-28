@@ -177,8 +177,9 @@ export default function PortfolioPanel({
     useOnLeave(() => setEditing(null));
     const PortfolioEntryDialog = useLateWindow(
         loadPortfolioEntryDialog,
-        editing !== null,
-        () => setEditing(null),
+        editing,
+        setEditing,
+        null,
     );
 
     function saveEntry({ entry, isNew }: PortfolioEntryEdit) {
