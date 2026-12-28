@@ -6,6 +6,7 @@ export {
     AccountEventKind,
     type ImpliedEvalPass,
     impliedEvalPassOn,
+    ledgerEventDetailSchema,
     MAX_EVENT_CHANGES,
     MAX_EVENT_FIELD_LENGTH,
     MAX_EVENT_NOTE_LENGTH,

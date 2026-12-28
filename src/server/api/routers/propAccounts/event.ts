@@ -41,7 +41,10 @@ import {
     eventListSchema,
     eventRecordSchema,
 } from '~/lib/schemas/propAccounts';
-import { propAccountEventOutputSchema } from '~/lib/schemas/propRecordOutputs';
+import {
+    propAccountEventOutputSchema,
+    propLedgerEventOutputSchema,
+} from '~/lib/schemas/propRecordOutputs';
 import { createTRPCRouter } from '~/server/api/trpc';
 import { propAccount, propAccountEvent } from '~/server/db/schemas/prop';
 
@@ -62,7 +65,7 @@ const mutation = propMutationProcedure(PropRouterBucket.Event);
 export const propEventRouter = createTRPCRouter({
     list: propProcedure
         .input(eventListSchema)
-        .output(z.array(propAccountEventOutputSchema))
+        .output(z.array(propLedgerEventOutputSchema))
         .query(({ ctx, input }) =>
             new PropAccountRepo(ctx.db, ctx.userId).listEvents(input),
         ),

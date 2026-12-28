@@ -13,7 +13,7 @@ import {
     sql,
 } from 'drizzle-orm';
 import 'server-only';
-import { ZodError } from 'zod';
+import { type z, ZodError } from 'zod';
 
 import {
     errorText,
@@ -30,6 +30,7 @@ import {
     type AccountStage,
     AccountTracking,
     compareText,
+    ledgerEventDetailSchema,
     type PersonalRules,
     PlanKeyResolutionKind,
     readAccountEventDetail,
@@ -106,6 +107,16 @@ const SNAPSHOTS_PER_ACCOUNT = 2;
 
 const UNREADABLE_EVENT_DETAIL: AccountEventDetail = { changes: [], note: null };
 
+const LEDGER_EVENT_COLUMNS = {
+    accountId: propAccountEvent.accountId,
+    createdAt: propAccountEvent.createdAt,
+    detail: sql<unknown>`jsonb_strip_nulls(jsonb_build_object('bustCause', ${propAccountEvent.detail} -> 'bustCause'))`,
+    id: propAccountEvent.id,
+    kind: propAccountEvent.kind,
+    occurredOn: propAccountEvent.occurredOn,
+    userId: propAccountEvent.userId,
+};
+
 const ACCOUNT_REF_COLUMNS = {
     archivedAt: propAccount.archivedAt,
     id: propAccount.id,
@@ -144,6 +155,10 @@ export type OwnedAccountRef = Pick<
     'archivedAt' | 'id' | 'purchasedOn' | 'stage'
 >;
 
+type LedgerEvent = Omit<PropAccountEventRow, 'detail' | 'updatedAt'> & {
+    readonly detail: z.output<typeof ledgerEventDetailSchema>;
+};
+
 export type OwnedEvent = Omit<PropAccountEventRow, 'detail'> & {
     readonly detail: AccountEventDetail;
 };
@@ -159,6 +174,10 @@ export type PropDatabase = Pick<
     | 'transaction'
     | 'update'
 >;
+
+type StoredEvent = Pick<PropAccountEventRow, 'accountId' | 'id'> & {
+    readonly detail: unknown;
+};
 
 type ReadAccountColumns = Omit<PropAccountRow, 'optIns' | 'personalRules'> & {
     readonly hasCorruptTags?: boolean;
@@ -514,9 +533,9 @@ export class PropAccountRepo {
         );
     }
 
-    async listEvents(range: EventRange): Promise<OwnedEvent[]> {
+    async listEvents(range: EventRange): Promise<LedgerEvent[]> {
         const rows = await this.database
-            .select()
+            .select(LEDGER_EVENT_COLUMNS)
             .from(propAccountEvent)
             .where(
                 and(
@@ -536,6 +555,8 @@ export class PropAccountRepo {
             .limit(MAX_EVENT_LIST_ROWS + 1);
         return readableEvents(
             boundedRows(rows, MAX_EVENT_LIST_ROWS, PropRecord.Event),
+            (detail) => ledgerEventDetailSchema.parse(detail),
+            {},
         );
     }
 
@@ -557,6 +578,8 @@ export class PropAccountRepo {
             .limit(MAX_EVENT_LIST_ROWS + 1);
         return readableEvents(
             boundedRows(rows, MAX_EVENT_LIST_ROWS, PropRecord.Event),
+            readAccountEventDetail,
+            UNREADABLE_EVENT_DETAIL,
         );
     }
 
@@ -1242,13 +1265,7 @@ export function readAccount(row: PropAccountRow): OwnedAccount {
 }
 
 export function readEvent(row: PropAccountEventRow): OwnedEvent {
-    const detail = readStored(
-        PropRecord.Event,
-        () => readAccountEventDetail(row.detail),
-        row.id,
-        null,
-    );
-    return { ...row, detail };
+    return withReadDetail(row, readAccountEventDetail);
 }
 
 export async function withPlanRulesChanged<
@@ -1388,17 +1405,21 @@ function planReadIssues(stored: PropAccountRow): AccountReadIssue[] {
         : [];
 }
 
-function readableEvents(rows: readonly PropAccountEventRow[]): OwnedEvent[] {
+function readableEvents<Row extends StoredEvent, Detail>(
+    rows: readonly Row[],
+    read: (detail: unknown) => Detail,
+    unreadable: Detail,
+): (Omit<Row, 'detail'> & { readonly detail: Detail })[] {
     return rows.map((row) => {
         try {
-            return readEvent(row);
+            return withReadDetail(row, read);
         } catch (error) {
             if (!(error instanceof PropInvalidStoredRecordError)) throw error;
             captureError(error, {
                 fields: { accountId: row.accountId, eventId: row.id },
                 tag: CORRUPT_ROW_TAG,
             });
-            return { ...row, detail: UNREADABLE_EVENT_DETAIL };
+            return { ...row, detail: unreadable };
         }
     });
 }
@@ -1508,4 +1529,17 @@ function storedRecordRemedy(record: PropRecord): string {
             return errorText('propAccounts.storedRecord.remedyRulebook');
         }
     }
+}
+
+function withReadDetail<Row extends StoredEvent, Detail>(
+    row: Row,
+    read: (detail: unknown) => Detail,
+): Omit<Row, 'detail'> & { readonly detail: Detail } {
+    const detail = readStored(
+        PropRecord.Event,
+        () => read(row.detail),
+        row.id,
+        null,
+    );
+    return { ...row, detail };
 }
