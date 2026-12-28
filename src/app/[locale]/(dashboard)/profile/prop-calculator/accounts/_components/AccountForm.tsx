@@ -148,6 +148,7 @@ import {
     validateSnapshotDraft,
 } from './snapshotFieldRules';
 import { SnapshotFields } from './SnapshotFields';
+import { PropChange, useRefreshAfter } from './useRefreshAfter';
 import type { SnapshotPlausibilityContext } from './snapshotPlausibilityIssues';
 import {
     StoredFormValues,
@@ -2042,7 +2043,7 @@ function useAccountFormSubmit({
     const api = useTRPC();
     const router = useRouter();
     const endVisit = useEndVisit();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const create = useMutation(
         api.propAccounts.account.create.mutationOptions(),
     );
@@ -2175,7 +2176,7 @@ function useAccountFormSubmit({
             toast.error(errorMessage(error));
             return;
         } finally {
-            await queryClient.invalidateQueries(api.propAccounts.pathFilter());
+            void refreshAfter(PropChange.Anything);
         }
         form.reset(values);
         endVisit();
