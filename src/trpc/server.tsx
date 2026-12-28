@@ -1,7 +1,6 @@
 import 'server-only';
 import {
     dehydrate,
-    HydrationBoundary,
     type QueryExecuteOptions,
     type QueryKey,
 } from '@tanstack/react-query';
@@ -18,6 +17,7 @@ import { isFault } from '~/server/api/callerError';
 import { appRouter, createCaller } from '~/server/api/root';
 import { createTRPCContext } from '~/server/api/trpc';
 
+import { PageData } from './PageData';
 import { createQueryClient } from './query-client';
 
 const createContext = cache(async () => {
@@ -44,10 +44,10 @@ export const trpc = createTRPCOptionsProxy({
 export async function HydrateClient(properties: { children: ReactNode }) {
     const session = await getServerSession();
     return (
-        <HydrationBoundary state={dehydrate(getQueryClient())}>
+        <PageData state={dehydrate(getQueryClient())}>
             {session !== null && <ContentOwnerMark userId={session.user.id} />}
             {properties.children}
-        </HydrationBoundary>
+        </PageData>
     );
 }
 

@@ -41,6 +41,7 @@ import { calendarWeekStart } from '~/lib/lifting/localWeek';
 import { GOAL_STATUS, type GoalStatus } from '~/lib/lifting/types';
 import { routes } from '~/lib/site/routes';
 import { useTRPC } from '~/trpc/react';
+import { usePendingInputs } from '~/trpc/usePendingInputs';
 
 import { GoalCalendar } from './GoalCalendar';
 import {
@@ -87,9 +88,24 @@ export function GoalsView() {
     const settings = useQuery(api.lifting.settings.get.queryOptions());
     const today = useToday();
     const unitWeight = settings.data?.unitWeight ?? 'kg';
+    const achieved = usePendingInputs(api.lifting.goal.markAchieved);
+    const removed = usePendingInputs(api.lifting.goal.delete);
+    const updated = usePendingInputs(api.lifting.goal.update);
     const goals = useMemo<GoalRow[]>(
-        () => goalsQuery.data ?? [],
-        [goalsQuery.data],
+        () =>
+            (goalsQuery.data ?? [])
+                .filter((goal) => !removed.some(({ id }) => id === goal.id))
+                .map((goal) =>
+                    achieved.some(({ id }) => id === goal.id)
+                        ? { ...goal, status: GOAL_STATUS.ACHIEVED }
+                        : {
+                              ...goal,
+                              status:
+                                  updated.findLast(({ id }) => id === goal.id)
+                                      ?.status ?? goal.status,
+                          },
+                ),
+        [achieved, goalsQuery.data, removed, updated],
     );
 
     const invalidate = () =>
@@ -99,14 +115,14 @@ export function GoalsView() {
             onError: (error) => toast.error(error.message),
             onSuccess: () => {
                 toast.success(t('goals.achieved'));
-                void invalidate();
+                return invalidate();
             },
         }),
     );
     const update = useMutation(
         api.lifting.goal.update.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: () => void invalidate(),
+            onSuccess: invalidate,
         }),
     );
     const remove = useMutation(
@@ -114,7 +130,7 @@ export function GoalsView() {
             onError: (error) => toast.error(error.message),
             onSuccess: () => {
                 toast.success(t('goals.deleted'));
-                void invalidate();
+                return invalidate();
             },
         }),
     );
@@ -330,14 +346,21 @@ export function GoalsView() {
                         }),
                     }),
                 ],
-                isPendingOf: () =>
-                    markAchieved.isPending ||
-                    update.isPending ||
-                    remove.isPending,
+                isPendingOf: (goal) =>
+                    [...achieved, ...updated].some(({ id }) => id === goal.id),
                 labelOf: (goal) => `${goalName(text, goal)} ${targetOf(goal)}`,
             }),
         ];
-    }, [format, markAchieved, remove, t, unitWeight, update]);
+    }, [
+        achieved,
+        format,
+        markAchieved,
+        remove,
+        t,
+        unitWeight,
+        update,
+        updated,
+    ]);
 
     const notices = (
         <>

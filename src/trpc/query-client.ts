@@ -7,8 +7,15 @@ import SuperJSON from 'superjson';
 
 import type { AppRouter } from '~/server/api/root';
 
-const LIFTING_KEY = [['lifting']];
 const MAX_RETRIES = 3;
+const PROVIDER_QUERY_KEYS = [
+    [['accounting', 'fieldOptions']],
+    [['accounting', 'ledgers']],
+    [['accounting', 'mutations']],
+    [['accounting', 'taxCodes']],
+    [['accounting', 'transactions']],
+    [['accounting', 'visualizations']],
+];
 const TEMPORARY_CLIENT_STATUSES: ReadonlySet<number> = new Set([408, 429]);
 
 export function createQueryClient(): QueryClient {
@@ -24,7 +31,6 @@ export function createQueryClient(): QueryClient {
                 deserializeData: SuperJSON.deserialize,
             },
             queries: {
-                refetchOnMount: false,
                 refetchOnWindowFocus: false,
                 retry: (failureCount, error) =>
                     typeof window !== 'undefined' &&
@@ -34,9 +40,10 @@ export function createQueryClient(): QueryClient {
             },
         },
     });
-    client.setQueryDefaults(LIFTING_KEY, {
-        refetchOnMount: ({ state }) => state.isInvalidated,
-    });
+    for (const queryKey of PROVIDER_QUERY_KEYS)
+        client.setQueryDefaults(queryKey, {
+            refetchOnMount: ({ state }) => state.isInvalidated,
+        });
     return client;
 }
 
