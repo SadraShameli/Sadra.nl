@@ -8,6 +8,7 @@ import {
 } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
+import { currentPathname } from '~/lib/i18n/currentPathname';
 import { useText } from '~/lib/i18n/useText';
 import { useTRPC } from '~/trpc/react';
 
@@ -88,13 +89,14 @@ export function useAccountRemoval(
     const removal = useMutation(
         api.propAccounts.account.remove.mutationOptions({
             onError: reportError,
-            onSuccess: async (_result, { id }) => {
+            onMutate: currentPathname,
+            onSuccess: async (_result, { id }, pressedOn) => {
                 toast.success(
                     t('accounts.toast.deleted', {
                         account: labelOf(accounts, id),
                     }),
                 );
-                onDeleted?.();
+                if (pressedOn === currentPathname()) onDeleted?.();
                 const { account, dpAdvice, event, snapshot } = api.propAccounts;
                 const ofDeletedAccount: readonly QueryKey[] = [
                     account.get.queryKey({ id }),

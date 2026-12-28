@@ -1731,7 +1731,7 @@ function ReviewAccountNav({
                                 <Button
                                     aria-current={isActive ? 'step' : undefined}
                                     className={cn(
-                                        'h-auto w-full items-start justify-start gap-2 px-3 py-2 text-left',
+                                        'h-auto w-full items-start justify-start gap-2 rounded-md px-3 py-2 text-left',
                                         isActive && 'bg-muted',
                                     )}
                                     onClick={() => {

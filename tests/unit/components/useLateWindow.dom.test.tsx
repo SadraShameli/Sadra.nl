@@ -97,20 +97,48 @@ describe('a window that loads after its page', () => {
         expect(toast.error).toHaveBeenCalledOnce();
     });
 
-    it('opens the same row when a second try brings the file', async () => {
+    it('stays shut for somebody who went on typing', async () => {
+        const file = Promise.withResolvers<typeof Editor>();
+        load.mockReturnValue(file.promise);
+        await settle(() =>
+            root.render(
+                <>
+                    <EditButton />
+                    <input />
+                </>,
+            ),
+        );
+        await settle(() => button().click());
+        container.querySelector('input')?.focus();
+        await settle(() => file.resolve(Editor));
+        expect(container.textContent).toBe('Edit');
+    });
+
+    it('opens the last row pressed when a second try brings the file', async () => {
         function Rows() {
             const [row, setRow] = useState<null | string>(null);
             const LateEditor = useLateWindow(load, row, setRow, null);
             return (
                 <>
-                    <button onClick={() => setRow('second')} type="button" />
+                    {['first', 'second'].map((name) => (
+                        <button
+                            key={name}
+                            onClick={() => setRow(name)}
+                            type="button"
+                        />
+                    ))}
                     {row !== null && LateEditor !== null && <p>{row}</p>}
                 </>
             );
         }
-        load.mockRejectedValue(new Error('gone'));
+        load.mockRejectedValueOnce(new Error('gone'));
         await settle(() => root.render(<Rows />));
-        await settle(() => button().click());
+        const file = Promise.withResolvers<typeof Editor>();
+        load.mockReturnValue(file.promise);
+        for (const row of container.querySelectorAll('button'))
+            await settle(() => row.click());
+        load.mockRejectedValue(new Error('gone'));
+        await settle(() => file.reject(new Error('gone')));
         expect(container.textContent).toBe('');
         load.mockResolvedValue(Editor);
         await settle(() =>

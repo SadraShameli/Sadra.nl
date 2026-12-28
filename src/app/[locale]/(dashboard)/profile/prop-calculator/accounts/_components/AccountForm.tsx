@@ -47,6 +47,7 @@ import {
 import { SkeletonText } from '~/components/ui/skeleton';
 import { Textarea } from '~/components/ui/textarea';
 import { errorMessage } from '~/lib/errorMessage';
+import { currentPathname } from '~/lib/i18n/currentPathname';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { useRouter } from '~/lib/i18n/navigation';
 import { TypedNumberUnit } from '~/lib/i18n/typedNumber';
@@ -2157,6 +2158,7 @@ function useAccountFormSubmit({
             onWrong();
             return;
         }
+        const pressedOn = currentPathname();
         try {
             if (stored === null) {
                 const created = await create.mutateAsync(
@@ -2180,6 +2182,7 @@ function useAccountFormSubmit({
         }
         form.reset(values);
         endVisit();
+        if (pressedOn !== currentPathname()) return;
         router.push(
             stored === null
                 ? routes.propCalculator.accounts.index

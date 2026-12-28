@@ -12,8 +12,18 @@ interface DiscardOptions {
     readonly onError: (error: { readonly message: string }) => Promise<void>;
 }
 
+interface EndOptions {
+    readonly onMutate: () => string;
+    readonly onSuccess: (
+        data: unknown,
+        input: unknown,
+        pressedOn: string,
+    ) => unknown;
+}
+
 interface Harness {
     active: unknown;
+    readonly answer: PromiseWithResolvers<void>[];
     readonly discarded: unknown[];
     readonly ended: unknown[];
     readonly invalidate: () => Promise<void>;
@@ -31,6 +41,7 @@ interface StartOptions {
 
 const harness = vi.hoisted((): Harness => ({
     active: undefined,
+    answer: [],
     discarded: [],
     ended: [],
     invalidate: vi.fn(() => Promise.resolve()),
@@ -77,7 +88,20 @@ vi.mock('~/trpc/react', async () => {
                             },
                         }),
                     },
-                    end: recorded(harness.ended),
+                    end: {
+                        mutation: (options: EndOptions) => ({
+                            isPending: false,
+                            mutate: (input: unknown) => {
+                                harness.ended.push(input);
+                                const pressedOn = options.onMutate();
+                                const answer = Promise.withResolvers<void>();
+                                harness.answer.push(answer);
+                                void answer.promise.then(() =>
+                                    options.onSuccess({}, input, pressedOn),
+                                );
+                            },
+                        }),
+                    },
                     getActive: {
                         invalidate: harness.invalidate,
                         query: () => ({
@@ -157,6 +181,13 @@ async function press(label: string): Promise<void> {
     });
 }
 
+async function answerFinish(): Promise<void> {
+    await act(async () => {
+        harness.answer[0]?.resolve();
+        await Promise.resolve();
+    });
+}
+
 describe('the workout log', () => {
     let container: HTMLDivElement;
     let root: Root;
@@ -167,6 +198,7 @@ describe('the workout log', () => {
         harness.isFetching = false;
         harness.discarded.length = 0;
         vi.mocked(harness.invalidate).mockClear();
+        harness.answer.length = 0;
         harness.ended.length = 0;
         harness.pushed.length = 0;
         container = document.createElement('div');
@@ -214,7 +246,20 @@ describe('the workout log', () => {
         expect(harness.ended).toEqual([
             { endedAt: undefined, id: WORKOUT_ID },
         ]);
+        expect(harness.pushed).toEqual([]);
+        await answerFinish();
         expect(harness.pushed).toEqual([routes.lifting.history]);
+    });
+
+    it('leaves somebody alone who went elsewhere before the server finished it', async () => {
+        harness.active = openWorkout([loggedSet(new Date())]);
+        render();
+        await press('Finish');
+        window.history.replaceState(null, '', routes.contact);
+        await answerFinish();
+        window.history.replaceState(null, '', '/');
+        expect(harness.pushed).toEqual([]);
+        expect(harness.invalidate).toHaveBeenCalled();
     });
 
     it('asks to delete a workout without sets instead of keeping it', async () => {

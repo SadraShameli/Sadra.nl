@@ -18,7 +18,7 @@ export const liftingErrorMessages = {
     percentBetween: 'Enter a percentage from 1 to {max, number}',
     programDaysIncomplete: 'Give every day at least one exercise',
     programMoved:
-        'The program had already moved on. Look at the day shown now and try again.',
+        'The program was changed somewhere else. The page shows how it stands now.',
     programNotCloned: 'The program could not be duplicated. Try again.',
     programNotCreated: 'The program could not be added. Try again.',
     programNotFound: 'This program was not found. Reload the page.',

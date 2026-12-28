@@ -42,9 +42,19 @@ export function SmoothScroll({ children }: { readonly children: ReactNode }) {
     );
 }
 
+async function loadGlide() {
+    try {
+        const { default: Glide } = await import('lenis');
+        return Glide;
+    } catch (error) {
+        console.warn('The smooth scrolling could not be loaded:', error);
+        return null;
+    }
+}
+
 async function openGlide(signal: AbortSignal): Promise<Lenis | null> {
-    const { default: Glide } = await import('lenis');
-    if (signal.aborted) return null;
+    const Glide = await loadGlide();
+    if (signal.aborted || Glide === null) return null;
     const lenis = new Glide({
         allowNestedScroll: true,
         autoRaf: true,

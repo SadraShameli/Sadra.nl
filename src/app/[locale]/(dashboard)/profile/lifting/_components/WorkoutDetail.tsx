@@ -9,6 +9,7 @@ import type { z } from 'zod';
 
 import { PageCrumb } from '~/app/[locale]/(dashboard)/_components/PageCrumb';
 import { RoutineDraft } from '~/app/[locale]/(dashboard)/profile/lifting/_components/RoutineDraft';
+import { useTrainingRefresh } from '~/app/[locale]/(dashboard)/profile/lifting/_components/useTrainingRefresh';
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
 import { FormDialog } from '~/components/FormDialog';
 import { FormTextField } from '~/components/FormFields';
@@ -34,6 +35,7 @@ import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
 import { useOnLeave } from '~/components/useOnLeave';
+import { currentPathname } from '~/lib/i18n/currentPathname';
 import { Link, useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { DurationFormat, WeightUnit } from '~/lib/lifting/format';
@@ -295,11 +297,17 @@ function WorkoutActions({ workout }: { readonly workout: WorkoutDetail }) {
     const api = useTRPC();
     const router = useRouter();
     const queryClient = useQueryClient();
+    const { refreshWorkouts } = useTrainingRefresh();
     const remove = useMutation(
         api.lifting.workout.delete.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: async () => {
+            onMutate: currentPathname,
+            onSuccess: async (_deleted, _input, pressedOn) => {
                 toast.success(t('shared.workoutDeleted'));
+                if (pressedOn !== currentPathname()) {
+                    await refreshWorkouts();
+                    return;
+                }
                 await queryClient.invalidateQueries({
                     ...api.lifting.pathFilter(),
                     refetchType: 'none',

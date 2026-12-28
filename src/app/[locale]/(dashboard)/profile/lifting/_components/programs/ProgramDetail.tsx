@@ -181,7 +181,11 @@ export function ProgramDetail({
                         )}
                         {active === undefined ? (
                             <Button
-                                disabled={isBlocked || enroll.isPending}
+                                disabled={
+                                    isBlocked ||
+                                    enroll.isPending ||
+                                    advance.isPending
+                                }
                                 onClick={() => void submit()}
                                 type="button"
                             >

@@ -15,7 +15,10 @@ interface NativeSelectProperties {
     readonly options: readonly { label: string; value: number }[];
 }
 
-const harness = vi.hoisted(() => ({ rows: [] as unknown[] }));
+const harness = vi.hoisted(() => ({
+    removed: [] as { readonly id: number; readonly ids: readonly number[] }[],
+    rows: [] as unknown[],
+}));
 
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
@@ -52,6 +55,9 @@ vi.mock('~/components/FormFields', async (importOriginal) => ({
     },
 }));
 
+vi.mock('~/trpc/usePendingInputs', () => ({
+    usePendingInputs: () => harness.removed,
+}));
 vi.mock('~/trpc/react', async () => {
     const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
     const query = (data: unknown) => () => ({ data, isLoading: false });
@@ -171,6 +177,7 @@ describe('readings ticked for deletion', () => {
 
     afterEach(() => {
         act(() => root.unmount());
+        harness.removed = [];
         harness.rows = [];
         document.body.replaceChildren();
         vi.unstubAllGlobals();
@@ -196,6 +203,16 @@ describe('readings ticked for deletion', () => {
         harness.rows = readingsOf(1);
         render();
         expect(offered()).toContain('1');
+    });
+
+    it('are let go when the only reading is being deleted', () => {
+        harness.rows = readingsOf(1).slice(0, 1);
+        render();
+        tickFirst();
+        expect(offered()).toContain('1');
+        harness.removed = [{ id: 100, ids: [100] }];
+        render();
+        expect(offered()).toBeUndefined();
     });
 
     it('are let go when a search hides them', () => {

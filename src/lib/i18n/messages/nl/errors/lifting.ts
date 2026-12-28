@@ -27,7 +27,7 @@ export const dutchLiftingErrorMessages: Translated<
     percentBetween: 'Vul een percentage in van 1 tot {max, number}',
     programDaysIncomplete: 'Geef elke dag minstens één oefening',
     programMoved:
-        'Het programma was al verder. Kijk naar de dag die er nu staat en probeer het opnieuw.',
+        'Het programma is ergens anders veranderd. De pagina toont hoe het er nu voor staat.',
     programNotCloned:
         'Het programma kon niet worden gedupliceerd. Probeer het opnieuw.',
     programNotCreated:

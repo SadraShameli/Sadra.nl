@@ -7,6 +7,7 @@ import {
     useRef,
 } from 'react';
 
+import { isWriting } from '~/components/isWriting';
 import { useLoadedOnIntent } from '~/components/useLoadedOnIntent';
 
 export function useLateWindow<Properties, Choice>(
@@ -23,9 +24,14 @@ export function useLateWindow<Properties, Choice>(
             loadPart();
             return;
         }
-        asked.current = choice;
-        needPart((isShown) => choose(isShown ? asked.current : none));
+        needPart(
+            (isShown) => choose(isShown ? asked.current : none),
+            () => !isWriting(),
+        );
     });
+    useEffect(() => {
+        if (choice !== none) asked.current = choice;
+    }, [choice, none]);
     useEffect(() => prepare(), [isAsked]);
     return Part;
 }

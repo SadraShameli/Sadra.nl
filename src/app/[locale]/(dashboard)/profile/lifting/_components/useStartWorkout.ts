@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
+import { currentPathname } from '~/lib/i18n/currentPathname';
 import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
@@ -17,11 +18,13 @@ export function useStartWorkout(isOnLog: boolean) {
     return useMutation(
         lifting.workout.start.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: ({ resumed }, { routineId }) => {
+            onMutate: currentPathname,
+            onSuccess: ({ resumed }, { routineId }, pressedOn) => {
                 if (resumed && routineId !== undefined)
                     toast.info(t('log.stillOpen'));
-                if (!isOnLog) router.push(routes.lifting.log);
-                const refetchType = isOnLog ? 'active' : 'none';
+                const opensLog = !isOnLog && pressedOn === currentPathname();
+                if (opensLog) router.push(routes.lifting.log);
+                const refetchType = opensLog ? 'none' : 'active';
                 return invalidate(
                     { ...lifting.workout.pathFilter(), refetchType },
                     { ...lifting.analytics.pathFilter(), refetchType },

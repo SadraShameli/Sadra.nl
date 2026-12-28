@@ -1,7 +1,6 @@
 'use client';
 
 import {
-    useIsMutating,
     useMutation,
     useQuery,
     useQueryClient,
@@ -21,7 +20,7 @@ import { ConfirmDialog, ConfirmTone } from '~/components/ui/confirm-dialog';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
-import { useWarnBeforeUnload } from '~/components/useWarnBeforeUnload';
+import { currentPathname } from '~/lib/i18n/currentPathname';
 import { useRouter } from '~/lib/i18n/navigation';
 import { useText } from '~/lib/i18n/useText';
 import { DurationFormat } from '~/lib/lifting/format';
@@ -66,10 +65,6 @@ export function LogShell({
         }),
     );
     const shown = useShownWorkout(activeWorkout.data);
-    const unsentCount = useIsMutating({
-        predicate: ({ options }) => options.scope?.id === WORKOUT_LOG_SCOPE.id,
-    });
-    useWarnBeforeUnload(unsentCount > 0);
     const [rest, setRest] = useState<null | Rest>(null);
     const closeRest = useCallback(() => setRest(null), []);
     const startRest = (seconds: number) => {
@@ -207,8 +202,10 @@ function FinishButton({
     const finish = useMutation(
         api.lifting.workout.end.mutationOptions({
             onError: (error) => toast.error(error.message),
-            onSuccess: () => {
-                router.push(routes.lifting.history);
+            onMutate: currentPathname,
+            onSuccess: (_ended, _input, pressedOn) => {
+                if (pressedOn === currentPathname())
+                    router.push(routes.lifting.history);
                 return refreshSets();
             },
             scope: WORKOUT_LOG_SCOPE,
