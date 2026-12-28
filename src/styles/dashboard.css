@@ -251,7 +251,7 @@ body[style*='visibility: hidden'] .recharts-tooltip-wrapper {
     }
 }
 
-.dark[data-dashboard='true'] body {
+:is(.dark[data-dashboard='true'] body, .dark .app-dashboard) {
     --ink-nav: var(--ink);
     --sidebar: var(--ground);
 }
