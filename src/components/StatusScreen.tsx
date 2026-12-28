@@ -1,11 +1,13 @@
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
+import { PageBackdrop } from '~/components/atmosphere/PageBackdrop';
 import { ErrorNumber } from '~/components/ErrorNumber';
 import { ObjectCard, ObjectCardSize } from '~/components/ObjectCard';
 import { TryAgainButton } from '~/components/TryAgainButton';
 import { Button } from '~/components/ui/button';
 import { Link } from '~/lib/i18n/navigation';
+import { Backdrop } from '~/lib/site/atmosphere/Backdrop';
 import type { EmphasisHeading } from '~/lib/site/content';
 import { routes } from '~/lib/site/routes';
 
@@ -26,6 +28,7 @@ interface StatusCardProperties {
 export function StatusScreen(properties: StatusCardProperties) {
     return (
         <main className="app-status-screen min-h-[calc(100svh-var(--app-header-height,0px))] flex-1 px-4 py-16">
+            <PageBackdrop backdrop={Backdrop.Halftone} />
             <StatusCard {...properties} />
         </main>
     );

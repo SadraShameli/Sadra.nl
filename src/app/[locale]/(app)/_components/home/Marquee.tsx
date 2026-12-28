@@ -1,5 +1,3 @@
-import { ATMOSPHERE_FLOOR_PROPS } from '~/lib/site/atmosphere/AtmosphereFloor';
-
 const COPIES = 6;
 
 interface MarqueeWord {
@@ -13,7 +11,6 @@ export function Marquee({ words }: { readonly words: readonly MarqueeWord[] }) {
         <div
             aria-hidden
             className="relative overflow-hidden border-t border-line-faint text-[clamp(74px,12.5vw,200px)]"
-            {...ATMOSPHERE_FLOOR_PROPS}
         >
             <div className="flex w-max animate-marquee pt-[0.68em] pb-[0.4em] font-serif leading-none font-normal tracking-[-0.03em] whitespace-nowrap italic">
                 {loop.map(({ isHighlighted, text }, index) => (

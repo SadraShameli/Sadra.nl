@@ -1,4 +1,4 @@
-import { AtmosphereCanvas } from '~/components/atmosphere/AtmosphereCanvas';
+import { BackdropCanvas } from '~/components/atmosphere/BackdropCanvas';
 import { cn } from '~/lib/utilities';
 
 export function MeshBackground() {
@@ -13,7 +13,7 @@ export function MeshBackground() {
             <div className="absolute inset-0 opacity-50">
                 <div className="size-full mesh-dots" />
             </div>
-            <AtmosphereCanvas />
+            <BackdropCanvas />
         </div>
     );
 }
