@@ -12,6 +12,7 @@ import { deviceRouter } from '~/server/api/routers/iot/device';
 import { sensorRouter } from '~/server/api/routers/iot/sensor';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
+vi.mock('next/cache', () => ({ revalidateTag: vi.fn() }));
 vi.mock('~/environment', () => ({ environment: { NODE_ENV: 'test' } }));
 vi.mock('~/server/db', () => ({ db: {} }));
 vi.mock('~/lib/auth/server', () => ({

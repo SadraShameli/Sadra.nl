@@ -130,7 +130,7 @@ export const sensorRouter = createTRPCRouter({
             .from(sensorsToDevices);
     }),
 
-    setDeviceSensors: adminProcedure
+    setDeviceSensors: registryAdminProcedure
         .input(deviceSensorsInputSchema)
         .mutation(async ({ ctx, input }) => {
             await ctx.db.transaction(async (transaction) => {
