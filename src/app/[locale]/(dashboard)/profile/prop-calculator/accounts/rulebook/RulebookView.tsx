@@ -1,6 +1,6 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { RotateCcw } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
@@ -11,6 +11,10 @@ import {
     StoredFormValues,
     useAreStoredValuesPending,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/StoredFormValues';
+import {
+    PropChange,
+    useRefreshAfter,
+} from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
 import { DashboardPage, SaveBar } from '~/components/dashboard';
 import {
     useAskBeforeLosingChanges,
@@ -221,7 +225,7 @@ function RulebookForm({
 }) {
     const { t } = useText('propAccountPages.rulebook');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const upsert = useMutation(
         api.propAccounts.rulebook.upsert.mutationOptions(),
     );
@@ -279,10 +283,10 @@ function RulebookForm({
             );
             form.reset(rulebookToFormValues(saved));
             toast.success(t('actions.saved'));
+            void refreshAfter(PropChange.Rulebook);
         } catch (error) {
             toast.error(errorMessage(error));
-        } finally {
-            await queryClient.invalidateQueries(api.propAccounts.pathFilter());
+            void refreshAfter(PropChange.Anything);
         }
     }, openFirstWrongField);
 
@@ -336,10 +340,13 @@ function RulebookForm({
                     <ResetRulebookDialog
                         disabled={isSaving || isPending || isStandard}
                         onConfirm={() => {
+                            const entered = form.getValues();
+                            form.reset(DEFAULT_FORM_VALUES);
                             void rulebookReset.reset(() => {
-                                form.reset(
-                                    rulebookToFormValues(DEFAULT_RULEBOOK),
-                                );
+                                form.reset(rulebookToFormValues(stored));
+                                form.reset(entered, {
+                                    keepDefaultValues: true,
+                                });
                             });
                         }}
                     />
@@ -430,19 +437,19 @@ function RulebookForm({
 function useRulebookReset() {
     const { t } = useText('propAccountPages.rulebook');
     const api = useTRPC();
-    const queryClient = useQueryClient();
+    const refreshAfter = useRefreshAfter();
     const resetRulebook = useMutation(
         api.propAccounts.rulebook.reset.mutationOptions(),
     );
-    const reset = async (onReset?: () => void) => {
+    const reset = async (onRefused?: () => void) => {
         try {
             await resetRulebook.mutateAsync();
-            onReset?.();
             toast.success(t('reset.done'));
+            void refreshAfter(PropChange.Rulebook);
         } catch (error) {
+            onRefused?.();
             toast.error(errorMessage(error));
-        } finally {
-            await queryClient.invalidateQueries(api.propAccounts.pathFilter());
+            void refreshAfter(PropChange.Anything);
         }
     };
     return { isPending: resetRulebook.isPending, reset };
