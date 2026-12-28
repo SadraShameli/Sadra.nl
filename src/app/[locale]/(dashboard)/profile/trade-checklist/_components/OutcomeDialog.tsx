@@ -29,13 +29,15 @@ import {
     takenRiskSchema,
 } from '~/lib/schemas/trading';
 import { recordAssessmentOutcome } from '~/lib/trading/actions';
-import type { TradeAssessmentRow } from '~/lib/trading/types';
+import type { TradeOutcome } from '~/lib/trading/JournalEntry';
 import {
     EXECUTION_DEVIATION_VALUES,
     OUTCOME_VALUES,
 } from '~/lib/trading/types';
 import { zodResolver } from '~/lib/zodResolver';
 
+import type { ShowOutcome } from './useShownTrades';
+import { useTradesChanged } from './useTradesChanged';
 import { ChoiceCards } from './WizardFields';
 
 enum PlanFollowed {
@@ -66,21 +68,12 @@ const outcomeFormSchema = z
 interface OutcomeDialogProperties {
     readonly assessmentId: string;
     readonly onOpenChange: (isOpen: boolean) => void;
+    readonly onOutcome: ShowOutcome;
     readonly open: boolean;
-    readonly saved: null | SavedOutcome;
+    readonly saved: null | TradeOutcome;
 }
 
 type OutcomeValues = z.input<typeof outcomeFormSchema>;
-
-type SavedOutcome = Pick<
-    TradeAssessmentRow,
-    | 'actualRiskTaken'
-    | 'executionDeviations'
-    | 'followedPlan'
-    | 'outcome'
-    | 'outcomeNotes'
-    | 'outcomeR'
->;
 
 export function OutcomeDialog(properties: OutcomeDialogProperties) {
     const values = outcomeValuesOf(properties.saved);
@@ -101,6 +94,7 @@ function followedValue(isFollowed: boolean | null): null | PlanFollowed {
 function OutcomeFormDialog({
     assessmentId,
     onOpenChange,
+    onOutcome,
     open,
     saved,
     values: defaultValues,
@@ -108,6 +102,7 @@ function OutcomeFormDialog({
     type OutcomeAnswers = z.output<typeof outcomeFormSchema>;
     const { t } = useText('tradeChecklist');
     const [isSaving, startSave] = useTransition();
+    const tellTradesChanged = useTradesChanged();
     const form = useForm<OutcomeValues, unknown, OutcomeAnswers>({
         defaultValues,
         resolver: zodResolver(outcomeFormSchema),
@@ -119,27 +114,28 @@ function OutcomeFormDialog({
     const outcome = useWatch({ control: form.control, name: 'outcome' });
 
     const save = (answers: OutcomeAnswers) => {
+        const { outcomeNotes, ...outcome } = {
+            actualRiskTaken: answers.actualRisk,
+            executionDeviations:
+                answers.followedPlan === false && answers.deviations.length > 0
+                    ? answers.deviations
+                    : null,
+            followedPlan: answers.followedPlan,
+            outcome: answers.outcome,
+            outcomeNotes: answers.notes.trim() || null,
+            outcomeR: answers.outcomeR,
+        };
         startSave(async () => {
+            onOutcome(assessmentId, { ...outcome, outcomeNotes });
             try {
                 await answerOf(
                     recordAssessmentOutcome(
-                        {
-                            actualRiskTaken: answers.actualRisk,
-                            executionDeviations:
-                                answers.followedPlan === false &&
-                                answers.deviations.length > 0
-                                    ? answers.deviations
-                                    : null,
-                            followedPlan: answers.followedPlan,
-                            id: assessmentId,
-                            notes: answers.notes.trim() || null,
-                            outcome: answers.outcome,
-                            outcomeR: answers.outcomeR,
-                        },
+                        { ...outcome, id: assessmentId, notes: outcomeNotes },
                         pageOwner(),
                     ),
                 );
                 onOpenChange(false);
+                tellTradesChanged(assessmentId);
             } catch (error) {
                 reportActionFailure(error, t('outcome.saveFailed'));
             }
@@ -301,7 +297,7 @@ function OutcomeFormDialog({
     );
 }
 
-function outcomeValuesOf(saved: null | SavedOutcome): OutcomeValues {
+function outcomeValuesOf(saved: null | TradeOutcome): OutcomeValues {
     return {
         actualRisk: saved?.actualRiskTaken ?? NaN,
         deviations: [...(saved?.executionDeviations ?? [])],

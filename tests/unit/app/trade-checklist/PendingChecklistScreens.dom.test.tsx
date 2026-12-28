@@ -1,4 +1,3 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
@@ -10,6 +9,8 @@ import { PendingJournal } from '~/app/[locale]/(dashboard)/profile/trade-checkli
 import { PendingPrep } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/PrepView';
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 
+import { withTrades } from './withTrades';
+
 vi.mock('~/lib/trading/actions', () => ({}));
 vi.mock('next/navigation', () => ({
     useRouter: () => ({ refresh: vi.fn() }),
@@ -19,9 +20,7 @@ function firstPaint(screen: ReactNode): HTMLElement {
     const page = document.createElement('div');
     page.innerHTML = renderToString(
         <NavigationBlockerProvider>
-            <QueryClientProvider client={new QueryClient()}>
-                {screen}
-            </QueryClientProvider>
+            {withTrades(screen)}
         </NavigationBlockerProvider>,
     );
     return page;

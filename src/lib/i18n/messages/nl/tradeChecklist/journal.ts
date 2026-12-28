@@ -13,6 +13,7 @@ export const dutchTradeChecklistJournalMessages: Translated<
     assessments: 'Trades',
     componentScores: 'Scores per onderdeel',
     count: '{shown, number} van {total, number} trades',
+    details: 'de details van deze trade',
     deviatedFromPlan: 'Afgeweken van het plan',
     editOutcome: 'Resultaat bewerken',
     emptyDescription: 'Setups die je beoordeelt, verschijnen hier.',

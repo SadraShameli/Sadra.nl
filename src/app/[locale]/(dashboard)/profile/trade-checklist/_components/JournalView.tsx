@@ -1,5 +1,6 @@
 'use client';
 
+import { useQueryClient } from '@tanstack/react-query';
 import { ListChecks } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -34,22 +35,22 @@ import { useText } from '~/lib/i18n/useText';
 import { parseLocalDate } from '~/lib/localDate';
 import { routes } from '~/lib/site/routes';
 import { filterAssessments } from '~/lib/trading/analytics';
-import { planDateTime } from '~/lib/trading/planTime';
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
-import type { Outcome } from '~/lib/trading/types';
-
 import {
-    assessmentLabel,
-    MENTAL_FLAGS,
-    type MentalFlag,
-    OutcomeBadge,
-} from './AssessmentBadges';
+    JournalDetail,
+    type JournalEntry,
+    type JournalWindow,
+} from '~/lib/trading/JournalEntry';
+import { planDateTime } from '~/lib/trading/planTime';
+
+import { assessmentLabel, OutcomeBadge } from './AssessmentBadges';
 import {
     GRADES,
     isJournalFiltered,
     JournalFilters,
     type JournalFilterState,
 } from './journal/JournalFilters';
+import { useTradeDetails } from './journal/useTradeDetails';
+import { useShownTrades } from './useShownTrades';
 
 const TYPING_PAUSE_MS = 250;
 
@@ -70,23 +71,13 @@ const UNFILTERED_JOURNAL: JournalFilterState = {
 };
 
 interface JournalViewProperties {
-    history: StoredAssessment[];
+    history: JournalEntry[];
     plans: { id: string; name: string }[];
+    windows: JournalWindow[];
 }
 
-interface Row {
-    createdAt: Date | string;
-    grade: string;
-    hasReadableMental: boolean;
-    hasReadableNotes: boolean;
-    hasReadableWindow: boolean;
-    id: string;
-    mentalFlags: MentalFlag[];
-    notesSnippet: string;
-    outcome: null | Outcome;
-    outcomeR: null | number;
-    score: number;
-    windowLabel: null | string;
+interface Row extends JournalEntry {
+    readonly notesSnippet: string;
 }
 
 async function loadDetailDialog() {
@@ -151,6 +142,7 @@ export function PendingJournal() {
                 onStateChange={ignoreChange}
                 plans={[]}
                 state={UNFILTERED_JOURNAL}
+                windows={[]}
             />
         </PendingPage>
     );
@@ -180,11 +172,16 @@ function ignoreChange(): void {
     return;
 }
 
+function isReadable({ unreadable }: JournalEntry, detail: JournalDetail) {
+    return !unreadable.includes(detail);
+}
+
 function JournalScreen({
     history,
     onStateChange,
     plans,
     state,
+    windows,
 }: JournalViewProperties & {
     readonly onStateChange: (next: JournalFilterState) => void;
     readonly state: JournalFilterState;
@@ -192,6 +189,12 @@ function JournalScreen({
     const { format, t } = useText('tradeChecklist');
     const isPending = useIsPagePending();
     const [selectedId, setSelectedId] = useState<null | string>(null);
+    const { shown, showOutcome } = useShownTrades({
+        history,
+        total: history.length,
+    });
+    const queryClient = useQueryClient();
+    const detailsOf = useTradeDetails();
     const selected = history.find(({ id }) => id === selectedId) ?? null;
     const DetailDialog = useLateWindow(
         loadDetailDialog,
@@ -199,48 +202,19 @@ function JournalScreen({
         () => setSelectedId(null),
     );
 
-    const projected = useMemo(
+    const rows = useMemo(
         () =>
-            history.map((r) => {
-                const { context, finals, mental } = r.answers;
-                const mentalFlags = MENTAL_FLAGS.filter(
-                    (flag) => mental?.[flag] === true,
-                );
-                const notesSnippet = [finals?.notes, r.outcomeNotes ?? '']
+            shown.history.map((trade): Row => ({
+                ...trade,
+                notesSnippet: [trade.notes, trade.outcomeNotes ?? '']
                     .filter(Boolean)
-                    .join(' · ');
-                const windowLabel =
-                    r.planSnapshot.windows.find(
-                        (w) => w.id === context?.windowId,
-                    )?.label ?? null;
-                return {
-                    componentScores: r.result.componentScores,
-                    createdAt: r.createdAt,
-                    grade: r.grade,
-                    hasReadableMental: mental !== null,
-                    hasReadableNotes: finals !== null,
-                    hasReadableWindow:
-                        context !== null &&
-                        (context.windowId === null || windowLabel !== null),
-                    id: r.id,
-                    mentalFlags,
-                    notesSnippet,
-                    outcome: r.outcome,
-                    outcomeNotes: r.outcomeNotes,
-                    outcomeR: r.outcomeR,
-                    planId: r.planId,
-                    planSnapshotWindows: r.planSnapshot.windows,
-                    score: r.score,
-                    setupType: r.answers.state?.setupType ?? null,
-                    windowId: context?.windowId ?? null,
-                    windowLabel,
-                };
-            }),
-        [history],
+                    .join(' · '),
+            })),
+        [shown.history],
     );
 
     const filtered = useMemo(() => {
-        return filterAssessments(projected, {
+        return filterAssessments(rows, {
             dateFrom: state.dateFrom,
             dateTo: state.dateTo,
             grades: state.grades,
@@ -251,7 +225,7 @@ function JournalScreen({
             setupTypes: state.setupTypes,
             windowIds: state.windowIds,
         });
-    }, [projected, state]);
+    }, [rows, state]);
 
     const clear = () => onStateChange(UNFILTERED_JOURNAL);
 
@@ -333,7 +307,7 @@ function JournalScreen({
             {
                 accessorFn: (row) => row.windowLabel,
                 cell: ({ row }) =>
-                    row.original.hasReadableWindow ? (
+                    isReadable(row.original, JournalDetail.Window) ? (
                         <span
                             className={
                                 row.original.windowLabel === null
@@ -355,7 +329,7 @@ function JournalScreen({
             {
                 accessorFn: (row) => row.mentalFlags.length,
                 cell: ({ row }) =>
-                    row.original.hasReadableMental ? (
+                    isReadable(row.original, JournalDetail.Mental) ? (
                         row.original.mentalFlags.length === 0 ? (
                             <MissingValue />
                         ) : (
@@ -387,7 +361,7 @@ function JournalScreen({
                                 <bdi>{row.original.notesSnippet}</bdi>
                             </TooltipContent>
                         </Tooltip>
-                    ) : row.original.hasReadableNotes ? (
+                    ) : isReadable(row.original, JournalDetail.Notes) ? (
                         <MissingValue />
                     ) : (
                         <UnreadableDetail />
@@ -400,7 +374,6 @@ function JournalScreen({
         ],
         [format, t],
     );
-
 
     if (!isPending && history.length === 0) {
         return (
@@ -459,13 +432,16 @@ function JournalScreen({
                     <JournalFilters
                         onChange={onStateChange}
                         plans={plans}
-                        rows={projected}
                         state={state}
+                        windows={windows}
                     />
                 }
                 initialColumnVisibility={HIDDEN_AT_FIRST}
                 initialSorting={NEWEST_FIRST}
                 onResetFilters={clear}
+                onRowIntent={({ id }) =>
+                    void queryClient.prefetchQuery(detailsOf(id))
+                }
                 onRowOpen={(row) => setSelectedId(row.id)}
                 rowId={(r) => r.id}
                 search={{
@@ -479,10 +455,15 @@ function JournalScreen({
             {DetailDialog !== null && (
                 <DetailDialog
                     onClose={() => setSelectedId(null)}
+                    onOutcome={showOutcome}
                     planName={
                         plans.find(({ id }) => id === selected?.planId)?.name
                     }
-                    row={selected}
+                    stored={selected}
+                    trade={
+                        shown.history.find(({ id }) => id === selectedId) ??
+                        null
+                    }
                 />
             )}
         </ToolPanel>

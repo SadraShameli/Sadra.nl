@@ -14,21 +14,23 @@ import {
     tradeAssessmentRowSchema,
 } from '~/lib/schemas/tradingRows';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
-import type {
-    PartialAssessmentDetails,
-    StoredAssessment,
-} from '~/lib/trading/storedAssessment';
+import type { PartialAssessmentDetails } from '~/lib/trading/storedAssessment';
 import {
     type ExecutionDeviation,
     PREP_CHECK_KEYS,
     type PrepCheckKey,
     type PrepChecks,
-    type TradeAssessmentRow,
+    type TimeWindow,
     type TradingPlanRow,
     WEIGHT_CATEGORY_VALUES,
 } from '~/lib/trading/types';
 
 type AssessmentDetails = z.infer<typeof assessmentDetailsSchema>;
+
+type JournalAnswers = Pick<
+    PartialAssessmentDetails['answers'],
+    'context' | 'finals' | 'mental' | 'state'
+>;
 
 type Unparsed<Row, Key extends keyof Row> = Omit<Row, Key> &
     Record<Key, unknown>;
@@ -63,6 +65,18 @@ export function readExecutionDeviations(
     );
 }
 
+export function readJournalAnswers(
+    stored: Readonly<Record<keyof JournalAnswers, unknown>>,
+): JournalAnswers {
+    const { context, finals, mental, state } = answersSchema.shape;
+    return {
+        context: readOr(context, stored.context, null),
+        finals: readOr(finals, stored.finals, null),
+        mental: readOr(mental, stored.mental, null),
+        state: readOr(state, stored.state, null),
+    };
+}
+
 export function readOpenPrepChecks(stored: unknown): PrepCheckKey[] {
     const checks = readFields(stored);
     return PREP_CHECK_KEYS.filter(
@@ -70,10 +84,8 @@ export function readOpenPrepChecks(stored: unknown): PrepCheckKey[] {
     );
 }
 
-export function readStoredAssessment(
-    row: Unparsed<TradeAssessmentRow, keyof AssessmentDetails>,
-): StoredAssessment {
-    return { ...row, ...readAssessmentDetails(row) };
+export function readPlanWindows(stored: unknown): TimeWindow[] {
+    return readOr(windowsSchema, stored, []);
 }
 
 export function readStoredPlan(
@@ -129,26 +141,24 @@ function partialDetailsOf(
     const shape = answersSchema.shape;
     return {
         answers: {
+            ...readJournalAnswers({
+                context: answers.context,
+                finals: answers.finals,
+                mental: answers.mental,
+                state: answers.state,
+            }),
             bias: readOr(shape.bias, answers.bias, null),
-            context: readOr(shape.context, answers.context, null),
             dol: readOr(shape.dol, answers.dol, null),
             entry: readOr(shape.entry, answers.entry, null),
-            finals: readOr(shape.finals, answers.finals, null),
-            mental: readOr(shape.mental, answers.mental, null),
             rr: readOr(shape.rr, answers.rr, null),
             sl: readOr(shape.sl, answers.sl, null),
-            state: readOr(shape.state, answers.state, null),
         },
         executionDeviations: readExecutionDeviations(
             stored.executionDeviations,
         ),
         hasUnreadableDetails: true,
         planSnapshot: {
-            windows: readOr(
-                windowsSchema,
-                readFields(stored.planSnapshot).windows,
-                [],
-            ),
+            windows: readPlanWindows(readFields(stored.planSnapshot).windows),
         },
         result: {
             componentScores: readComponentScores(

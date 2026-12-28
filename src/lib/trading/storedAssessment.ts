@@ -21,16 +21,15 @@ export interface PartialAssessmentDetails {
     };
 }
 
-export type StoredAssessment = PartialAssessment | TradeAssessmentRow;
-
-type PartialAssessment = Omit<
-    TradeAssessmentRow,
-    keyof PartialAssessmentDetails
-> &
-    PartialAssessmentDetails;
+export type AssessmentDetails =
+    | Omit<PartialAssessmentDetails, 'executionDeviations'>
+    | Pick<TradeAssessmentRow, 'answers' | 'planSnapshot' | 'result'>;
 
 export function hasUnreadableDetails<Details extends object>(
     details: Details,
-): details is Extract<Details, PartialAssessmentDetails> {
+): details is Extract<
+    Details,
+    Pick<PartialAssessmentDetails, 'hasUnreadableDetails'>
+> {
     return 'hasUnreadableDetails' in details;
 }

@@ -1,12 +1,11 @@
 'use client';
 
+import { useQuery } from '@tanstack/react-query';
 import { Check, X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { Fragment, type ReactNode, useState } from 'react';
 
-import {
-    MENTAL_FLAGS,
-    recommendationLabel,
-} from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/AssessmentBadges';
+import { recommendationLabel } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/AssessmentBadges';
 import {
     ComponentScoreMeter,
     ComponentScoresNotScored,
@@ -17,6 +16,9 @@ import {
     ReasonKind,
     ReasonList,
 } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/ReasonListPanel';
+import type { ShowOutcome } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/useShownTrades';
+import { LoadedContent } from '~/components/LoadedContent';
+import { LoadingStatus } from '~/components/LoadingStatus';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { Badge } from '~/components/ui/badge';
@@ -30,20 +32,33 @@ import {
     DialogTitle,
 } from '~/components/ui/dialog';
 import { Separator } from '~/components/ui/separator';
+import { SkeletonText } from '~/components/ui/skeleton';
 import { useOnLeave } from '~/components/useOnLeave';
+import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import { readAssessmentText } from '~/lib/trading/AssessmentText';
 import { weightCategories } from '~/lib/trading/defaults';
 import { explainedResult } from '~/lib/trading/explainedResult';
+import type { TradeSummary } from '~/lib/trading/JournalEntry';
+import { shownAssessment } from '~/lib/trading/planText';
 import { planDateTime } from '~/lib/trading/planTime';
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
-import { hasUnreadableDetails } from '~/lib/trading/storedAssessment';
+import {
+    type AssessmentDetails,
+    hasUnreadableDetails,
+} from '~/lib/trading/storedAssessment';
+import { MENTAL_FLAGS } from '~/lib/trading/types';
 import { cn } from '~/lib/utilities';
 
+import { useTradeDetails } from './useTradeDetails';
+
+const PENDING_LINE_WIDTHS = ['w-40', 'w-full', 'w-5/6', 'w-2/3'] as const;
+
 interface AssessmentDetailDialogProperties {
-    onClose: () => void;
-    planName?: string | undefined;
-    row: null | StoredAssessment;
+    readonly onClose: () => void;
+    readonly onOutcome: ShowOutcome;
+    readonly planName?: string | undefined;
+    readonly stored: null | TradeSummary;
+    readonly trade: null | TradeSummary;
 }
 
 interface DialogSection {
@@ -53,61 +68,40 @@ interface DialogSection {
 }
 
 export function AssessmentDetailDialog({
-    onClose,
-    planName,
-    row,
+    stored,
+    trade,
+    ...properties
 }: AssessmentDetailDialogProperties) {
-    const { format, t } = useText('tradeChecklist');
-    const [isOutcomeOpen, setIsOutcomeOpen] = useState(false);
-    useOnLeave(() => setIsOutcomeOpen(false));
+    return (
+        stored !== null &&
+        trade !== null && (
+            <OpenedTrade {...properties} stored={stored} trade={trade} />
+        )
+    );
+}
 
-    if (!row) return null;
-
-    const { answers } = row;
-    const result = explainedResult(row);
-    const windowLabel = row.planSnapshot.windows.find(
-        (w) => w.id === answers.context?.windowId,
-    )?.label;
-    const isPartial = hasUnreadableDetails(row);
+function detailSections(
+    { format, t }: TextContext<'tradeChecklist'>,
+    trade: TradeSummary,
+    details: AssessmentDetails,
+): DialogSection[] {
+    const { answers } = details;
+    const result = explainedResult(details);
+    const isPartial = hasUnreadableDetails(details);
     const isScored = hasScoredComponents(result.componentScores);
     const isRuledOut = !isScored && result.redFlags.length > 0;
-    const deviations = row.executionDeviations ?? [];
+    const deviations = trade.executionDeviations ?? [];
     const mentalFlags = MENTAL_FLAGS.filter(
         (flag) => answers.mental?.[flag] === true,
     );
-    const plannedRisk = plannedRiskOf(row);
+    const plannedRisk = plannedRiskOf(details);
     const hasExecution =
         plannedRisk !== null ||
-        row.actualRiskTaken !== null ||
-        row.followedPlan !== null ||
+        trade.actualRiskTaken !== null ||
+        trade.followedPlan !== null ||
         deviations.length > 0;
 
-    const sections: DialogSection[] = [
-        {
-            content: (
-                <>
-                    <p className="m-0 text-sm">
-                        {t(
-                            row.outcome === null
-                                ? 'journal.outcomeOpen'
-                                : `labels.outcomes.${row.outcome}`,
-                        )}
-                        {typeof row.outcomeR === 'number' &&
-                            ` · ${format.r(row.outcomeR, 1)}`}
-                    </p>
-                    {row.outcomeNotes && (
-                        <p
-                            className="m-0 text-sm whitespace-pre-wrap text-muted-foreground"
-                            dir="auto"
-                        >
-                            {row.outcomeNotes}
-                        </p>
-                    )}
-                </>
-            ),
-            key: 'outcome',
-            title: t('shared.outcome'),
-        },
+    return [
         ...(answers.finals?.notes
             ? [
                   {
@@ -138,18 +132,18 @@ export function AssessmentDetailDialog({
                                       })}
                                   </p>
                               )}
-                              {row.actualRiskTaken !== null && (
+                              {trade.actualRiskTaken !== null && (
                                   <p className="m-0 text-sm">
                                       {t('journal.risked', {
                                           amount: format.wholeOrCentsCurrency(
-                                              row.actualRiskTaken,
+                                              trade.actualRiskTaken,
                                           ),
                                       })}
                                   </p>
                               )}
-                              {row.followedPlan !== null && (
+                              {trade.followedPlan !== null && (
                                   <p className="m-0 flex items-center gap-1.5 text-sm">
-                                      {row.followedPlan ? (
+                                      {trade.followedPlan ? (
                                           <Check
                                               aria-hidden
                                               className="size-4 text-ink-muted"
@@ -161,7 +155,7 @@ export function AssessmentDetailDialog({
                                           />
                                       )}
                                       {t(
-                                          row.followedPlan
+                                          trade.followedPlan
                                               ? 'analytics.followedPlan'
                                               : 'journal.deviatedFromPlan',
                                       )}
@@ -257,6 +251,36 @@ export function AssessmentDetailDialog({
             'improvements' in result ? result.improvements : [],
         ),
     ];
+}
+
+function OpenedTrade({
+    onClose,
+    onOutcome,
+    planName,
+    stored,
+    trade,
+}: Omit<AssessmentDetailDialogProperties, 'stored' | 'trade'> & {
+    readonly stored: TradeSummary;
+    readonly trade: TradeSummary;
+}) {
+    const text = useText('tradeChecklist');
+    const { format, t } = text;
+    const statusText = useTranslations('common.status');
+    const [isOutcomeOpen, setIsOutcomeOpen] = useState(false);
+    useOnLeave(() => setIsOutcomeOpen(false));
+    const query = useQuery(useTradeDetails()(trade.id));
+    const details =
+        query.data === undefined
+            ? undefined
+            : shownAssessment(text, query.data);
+    const context = details?.answers.context;
+    const windowLabel = details?.planSnapshot.windows.find(
+        ({ id }) => id === context?.windowId,
+    )?.label;
+    const sections = [
+        outcomeSection(text, trade),
+        ...(details === undefined ? [] : detailSections(text, trade, details)),
+    ];
 
     return (
         <Dialog onOpenChange={(open) => !open && onClose()} open>
@@ -268,24 +292,35 @@ export function AssessmentDetailDialog({
             >
                 <DialogHeader>
                     <DialogTitle className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
-                        <span className="font-serif text-3xl">{row.grade}</span>
-                        <span className="text-sm text-muted-foreground tabular-nums">
-                            {format.score(row.score)}
+                        <span className="font-serif text-3xl">
+                            {trade.grade}
                         </span>
-                        <Badge>
-                            {recommendationLabel(t, row.recommendation)}
-                        </Badge>
+                        <span className="text-sm text-muted-foreground tabular-nums">
+                            {format.score(trade.score)}
+                        </span>
+                        {!(details === undefined && query.isError) && (
+                            <Badge>
+                                {details === undefined ? (
+                                    <SkeletonText className="w-16" />
+                                ) : (
+                                    recommendationLabel(
+                                        t,
+                                        details.recommendation,
+                                    )
+                                )}
+                            </Badge>
+                        )}
                     </DialogTitle>
                     <DialogDescription className="text-xs">
-                        {planDateTime(format, row.createdAt)}
+                        {planDateTime(format, trade.createdAt)}
                         {windowLabel && (
                             <>
                                 {' · '}
                                 <bdi>{windowLabel}</bdi>
                             </>
                         )}
-                        {answers.context &&
-                            ` · ${t(`labels.accountTypes.${answers.context.accountType}`)}`}
+                        {context &&
+                            ` · ${t(`labels.accountTypes.${context.accountType}`)}`}
                         {planName !== undefined && (
                             <>
                                 {' · '}
@@ -295,7 +330,7 @@ export function AssessmentDetailDialog({
                     </DialogDescription>
                 </DialogHeader>
 
-                {isPartial && (
+                {details !== undefined && hasUnreadableDetails(details) && (
                     <StatusRow
                         detail={t('journal.partialDetail')}
                         title={t('journal.partialTitle')}
@@ -314,6 +349,24 @@ export function AssessmentDetailDialog({
                             </section>
                         </Fragment>
                     ))}
+                    <LoadedContent noun={t('journal.details')} query={query}>
+                        {details === undefined && (
+                            <>
+                                <Separator />
+                                <LoadingStatus>
+                                    {statusText('loading')}
+                                </LoadingStatus>
+                                <div className="flex flex-col gap-3 text-sm">
+                                    {PENDING_LINE_WIDTHS.map((width) => (
+                                        <SkeletonText
+                                            className={width}
+                                            key={width}
+                                        />
+                                    ))}
+                                </div>
+                            </>
+                        )}
+                    </LoadedContent>
                 </div>
                 <DialogFooter>
                     <Button
@@ -321,27 +374,59 @@ export function AssessmentDetailDialog({
                         type="button"
                     >
                         {t(
-                            row.outcome === null
+                            trade.outcome === null
                                 ? 'report.recordOutcome'
                                 : 'journal.editOutcome',
                         )}
                     </Button>
                 </DialogFooter>
                 <OutcomeDialog
-                    assessmentId={row.id}
+                    assessmentId={trade.id}
                     onOpenChange={setIsOutcomeOpen}
+                    onOutcome={onOutcome}
                     open={isOutcomeOpen}
-                    saved={row}
+                    saved={stored}
                 />
             </DialogContent>
         </Dialog>
     );
 }
 
-function plannedRiskOf(row: StoredAssessment): null | number {
-    if (hasUnreadableDetails(row)) return null;
-    const { evalDollars, fundedDollars } = row.planSnapshot.risk;
-    return row.answers.context.accountType === 'funded'
+function outcomeSection(
+    { format, t }: TextContext<'tradeChecklist'>,
+    trade: TradeSummary,
+): DialogSection {
+    return {
+        content: (
+            <>
+                <p className="m-0 text-sm">
+                    {t(
+                        trade.outcome === null
+                            ? 'journal.outcomeOpen'
+                            : `labels.outcomes.${trade.outcome}`,
+                    )}
+                    {typeof trade.outcomeR === 'number' &&
+                        ` · ${format.r(trade.outcomeR, 1)}`}
+                </p>
+                {trade.outcomeNotes && (
+                    <p
+                        className="m-0 text-sm whitespace-pre-wrap text-muted-foreground"
+                        dir="auto"
+                    >
+                        {trade.outcomeNotes}
+                    </p>
+                )}
+            </>
+        ),
+        key: 'outcome',
+        title: t('shared.outcome'),
+    };
+}
+
+function plannedRiskOf(details: AssessmentDetails): null | number {
+    if (hasUnreadableDetails(details)) return null;
+    const { evalDollars, fundedDollars } = details.planSnapshot.risk;
+    return details.answers.context.accountType === 'funded'
         ? fundedDollars
         : evalDollars;
 }

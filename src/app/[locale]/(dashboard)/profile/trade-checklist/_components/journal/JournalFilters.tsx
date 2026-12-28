@@ -1,15 +1,15 @@
 'use client';
 
-import { useMemo } from 'react';
-
-import {
-    MENTAL_FLAGS,
-    type MentalFlag,
-} from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/AssessmentBadges';
 import { FilterIsoDateRange } from '~/components/ui/filter-iso-date-range';
 import { FilterMultiSelect } from '~/components/ui/filter-multi-select';
 import { useText } from '~/lib/i18n/useText';
-import { OUTCOME_VALUES, SETUP_TYPE_VALUES } from '~/lib/trading/types';
+import type { JournalWindow } from '~/lib/trading/JournalEntry';
+import {
+    MENTAL_FLAGS,
+    type MentalFlag,
+    OUTCOME_VALUES,
+    SETUP_TYPE_VALUES,
+} from '~/lib/trading/types';
 
 export interface JournalFilterState {
     dateFrom: null | string;
@@ -45,8 +45,8 @@ const GRADE_OPTIONS = GRADES.map((value) => ({
 interface JournalFiltersProperties {
     onChange: (state: JournalFilterState) => void;
     plans: { id: string; name: string }[];
-    rows: { planSnapshotWindows: { id: string; label: string }[] }[];
     state: JournalFilterState;
+    windows: readonly JournalWindow[];
 }
 
 export function isJournalFiltered(state: JournalFilterState): boolean {
@@ -66,20 +66,10 @@ export function isJournalFiltered(state: JournalFilterState): boolean {
 export function JournalFilters({
     onChange,
     plans,
-    rows,
     state,
+    windows,
 }: JournalFiltersProperties) {
     const { t } = useText('tradeChecklist');
-    const windowOptions = useMemo(() => {
-        const seen = new Map<string, string>();
-        for (const r of rows) {
-            for (const w of r.planSnapshotWindows) {
-                if (!seen.has(w.id)) seen.set(w.id, w.label);
-            }
-        }
-        return [...seen].map(([value, label]) => ({ label, value }));
-    }, [rows]);
-
     return (
         <>
             <FilterIsoDateRange
@@ -127,11 +117,14 @@ export function JournalFilters({
                 placeholder={t('journal.allSetupTypes')}
                 selected={state.setupTypes}
             />
-            {windowOptions.length > 0 && (
+            {windows.length > 0 && (
                 <FilterMultiSelect
                     label={t('journal.window')}
                     onChange={(windowIds) => onChange({ ...state, windowIds })}
-                    options={windowOptions}
+                    options={windows.map(({ id, label }) => ({
+                        label,
+                        value: id,
+                    }))}
                     placeholder={t('journal.allWindows')}
                     selected={state.windowIds}
                 />

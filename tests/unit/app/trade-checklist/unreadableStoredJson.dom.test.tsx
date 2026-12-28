@@ -6,8 +6,10 @@ import { type FakeRow, readTable } from '~tests/unit/server/fakeDatabase';
 
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
+import { readAssessmentDetails } from '~/lib/trading/readStoredRecords';
 
 import { assessment } from './assessmentFixture';
+import { withTrades } from './withTrades';
 
 const USER_ID = 'trader';
 const NOW = new Date('2026-09-15T14:00:00Z');
@@ -62,7 +64,7 @@ const { default: PrepPage } =
 
 function assessmentRow(id: string, overrides: FakeRow = {}): FakeRow {
     const row = assessment();
-    return {
+    const stored = {
         actual_risk_taken: null,
         answers: row.answers,
         created_at: '2026-09-10T14:00:00.000Z',
@@ -82,6 +84,31 @@ function assessmentRow(id: string, overrides: FakeRow = {}): FakeRow {
         user_id: USER_ID,
         ...overrides,
     };
+    return {
+        ...stored,
+        ...fieldsOf(stored.answers),
+        windows: fieldsOf(stored.plan_snapshot).windows,
+    };
+}
+
+function detailsOf(row: FakeRow) {
+    const details = readAssessmentDetails({
+        answers: row.answers,
+        executionDeviations: row.execution_deviations,
+        planSnapshot: row.plan_snapshot,
+        result: row.result,
+    });
+    return {
+        ...details,
+        id: String(row.id),
+        recommendation: assessment().recommendation,
+    };
+}
+
+function fieldsOf(stored: unknown): FakeRow {
+    return typeof stored === 'object' && stored !== null
+        ? { ...stored }
+        : {};
 }
 
 function planRow(overrides: FakeRow = {}): FakeRow {
@@ -131,7 +158,9 @@ describe('trade checklist pages with one unreadable stored row', () => {
         const tree = await resolveServerTree(page);
         act(() => {
             root.render(
-                <NavigationBlockerProvider>{tree}</NavigationBlockerProvider>,
+                <NavigationBlockerProvider>
+                    {withTrades(tree, fake.assessments.map(detailsOf))}
+                </NavigationBlockerProvider>,
             );
         });
     }

@@ -19,6 +19,7 @@ import { outcomeTally } from '~/lib/trading/analytics';
 import { DEFAULT_PLAN } from '~/lib/trading/defaults';
 
 import { assessment } from './assessmentFixture';
+import { withTrades } from './withTrades';
 
 const toasts = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn() }));
 
@@ -60,15 +61,6 @@ const PLAN = {
     sortOrder: 0,
     updatedAt: new Date('2026-10-01T00:00:00Z'),
     userId: 'trader',
-};
-const CHECKS = {
-    accountRiskReset: false,
-    economicEventsChecked: false,
-    htfBiasConfirmed: false,
-    journalReviewed: false,
-    keyLevelsMarked: false,
-    mentalCheckIn: false,
-    setupPlanWritten: false,
 };
 
 function press(label: string) {
@@ -116,12 +108,11 @@ const CASES: readonly {
         view: (
             <PrepChecklist
                 date="2026-10-15"
-                initialChecks={CHECKS}
-                initialNotes=""
                 isDayOver={false}
-                isSaved={false}
+                onChange={vi.fn()}
                 onUnsavedChange={vi.fn()}
                 planId={null}
+                saved={null}
             />
         ),
     },
@@ -135,6 +126,7 @@ const CASES: readonly {
             <OutcomeDialog
                 assessmentId={ROW.id}
                 onOpenChange={vi.fn()}
+                onOutcome={vi.fn()}
                 open
                 saved={null}
             />
@@ -151,6 +143,7 @@ const CASES: readonly {
                 comparable={outcomeTally([])}
                 history={[]}
                 onChangeAnswers={vi.fn()}
+                onOutcome={vi.fn()}
                 onRestart={vi.fn()}
                 onSaved={vi.fn()}
                 plan={{ config: ROW.planSnapshot, id: 'plan', name: 'Plan' }}
@@ -210,7 +203,7 @@ describe('a trading action that fails', () => {
         act(() => {
             root.render(
                 <NavigationBlockerProvider>
-                    {failing.view}
+                    {withTrades(failing.view)}
                 </NavigationBlockerProvider>,
             );
         });

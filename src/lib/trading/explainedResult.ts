@@ -1,16 +1,16 @@
 import { scoreAssessment } from './scoring';
 import {
+    type AssessmentDetails,
     hasUnreadableDetails,
-    type StoredAssessment,
 } from './storedAssessment';
 import type { AssessmentResult, ComponentScore, WeightCategory } from './types';
 
 export function explainedResult(
-    row: StoredAssessment,
-): StoredAssessment['result'] {
-    if (hasUnreadableDetails(row)) return row.result;
-    const { result } = row;
-    const explained = scoreAssessment(row.planSnapshot, row.answers);
+    details: AssessmentDetails,
+): AssessmentDetails['result'] {
+    if (hasUnreadableDetails(details)) return details.result;
+    const { result } = details;
+    const explained = scoreAssessment(details.planSnapshot, details.answers);
     if (isRuledOut(explained) !== isRuledOut(result)) return result;
     const noted = (category: WeightCategory): ComponentScore => ({
         ...result.componentScores[category],

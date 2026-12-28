@@ -54,6 +54,13 @@ export const RECOMMENDATION_VALUES = [
     'hard-skip',
 ] as const;
 
+export const MENTAL_FLAGS = [
+    'hesitation',
+    'distracted',
+    'revengeOrFomo',
+    'boredomHunt',
+] as const;
+
 export const OUTCOME_VALUES = ['win', 'loss', 'breakeven', 'no-trade'] as const;
 
 export const WEIGHT_CATEGORY_VALUES = [
@@ -113,6 +120,8 @@ export type DolType = (typeof DOL_TYPE_VALUES)[number];
 export type ExecutionDeviation = (typeof EXECUTION_DEVIATION_VALUES)[number];
 
 export type Grade = (typeof GRADE_VALUES)[number];
+
+export type MentalFlag = (typeof MENTAL_FLAGS)[number];
 
 export type Outcome = (typeof OUTCOME_VALUES)[number];
 

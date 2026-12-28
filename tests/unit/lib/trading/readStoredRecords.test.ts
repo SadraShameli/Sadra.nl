@@ -8,7 +8,7 @@ import {
     readAssessmentText,
 } from '~/lib/trading/AssessmentText';
 import { shownAssessment } from '~/lib/trading/planText';
-import { readStoredAssessment } from '~/lib/trading/readStoredRecords';
+import { readAssessmentDetails } from '~/lib/trading/readStoredRecords';
 import { hasUnreadableDetails } from '~/lib/trading/storedAssessment';
 import { storedAssessmentResult } from '~/lib/trading/writeStoredAssessment';
 
@@ -30,19 +30,19 @@ const stored = storedAssessmentResult(result);
 describe('a stored assessment row', () => {
     it('stays readable when it was written before translations existed', () => {
         const { messages: _messages, ...plain } = stored;
-        const read = readStoredAssessment({ ...row, result: plain });
+        const read = readAssessmentDetails({ ...row, result: plain });
         expect(hasUnreadableDetails(read)).toBe(false);
         expect(read.result).toEqual(plain);
     });
 
     it('is shown in the language of the reader', () => {
-        const read = readStoredAssessment({ ...row, result: stored });
+        const read = readAssessmentDetails({ ...row, result: stored });
         expect(hasUnreadableDetails(read)).toBe(false);
         expect(read.result).toEqual(result);
     });
 
     it('is shown in the language of the reader when a part is damaged', () => {
-        const read = readStoredAssessment({
+        const read = readAssessmentDetails({
             ...row,
             answers: { ...row.answers, bias: 'damaged' },
             result: { ...stored, improvements: 'damaged' },
@@ -59,7 +59,7 @@ describe('a stored assessment row', () => {
     });
 
     it('keeps its sentences when the messages themselves are damaged', () => {
-        const read = readStoredAssessment({
+        const read = readAssessmentDetails({
             ...row,
             result: { ...stored, messages: 'damaged' },
         });
@@ -67,7 +67,7 @@ describe('a stored assessment row', () => {
     });
 
     it('translates the standard window names of a damaged row', () => {
-        const read = readStoredAssessment({
+        const read = readAssessmentDetails({
             ...row,
             planSnapshot: { windows: row.planSnapshot.windows },
         });

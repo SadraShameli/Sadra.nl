@@ -5,9 +5,11 @@ import { typeInto } from '~tests/unit/components/formDialog';
 import { lateWindows } from '~tests/unit/lateWindows';
 
 import { JournalView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/JournalView';
-import type { StoredAssessment } from '~/lib/trading/storedAssessment';
+import { JournalDetail, type JournalEntry } from '~/lib/trading/JournalEntry';
+import { readAssessmentDetails } from '~/lib/trading/readStoredRecords';
 
-import { assessment } from './assessmentFixture';
+import { assessment, journalEntry } from './assessmentFixture';
+import { withTrades } from './withTrades';
 
 const address = vi.hoisted(() => ({
     listeners: new Set<() => void>(),
@@ -59,24 +61,17 @@ function searchField(): HTMLInputElement {
     return field;
 }
 
-function unreadable(): StoredAssessment {
-    const row = assessment();
-    return {
-        ...row,
-        answers: {
-            bias: null,
-            context: null,
-            dol: null,
-            entry: null,
-            finals: null,
-            mental: null,
-            rr: null,
-            sl: null,
-            state: null,
-        },
-        hasUnreadableDetails: true,
-        planSnapshot: { windows: [] },
-    };
+function unreadable(): JournalEntry {
+    return journalEntry(assessment(), {
+        setupType: null,
+        unreadable: [
+            JournalDetail.Mental,
+            JournalDetail.Notes,
+            JournalDetail.Window,
+        ],
+        windowId: null,
+        windowLabel: null,
+    });
 }
 
 describe('the journal assessments table', () => {
@@ -103,10 +98,14 @@ describe('the journal assessments table', () => {
         const row = assessment();
         act(() => {
             root.render(
-                <JournalView
-                    history={[row]}
-                    plans={[{ id: 'old-plan', name: 'Old plan' }]}
-                />,
+                withTrades(
+                    <JournalView
+                        history={[journalEntry(row)]}
+                        plans={[{ id: 'old-plan', name: 'Old plan' }]}
+                        windows={[]}
+                    />,
+                    [row],
+                ),
             );
         });
         await lateWindows();
@@ -130,13 +129,19 @@ describe('the journal assessments table', () => {
                 },
             );
             const rows = Array.from({ length: 12 }, (_, index) =>
-                assessment({
-                    id: `row-${String(index)}`,
-                    outcomeNotes: index === 0 ? 'a late entry' : 'calm',
-                }),
+                journalEntry(
+                    assessment({
+                        id: `row-${String(index)}`,
+                        outcomeNotes: index === 0 ? 'a late entry' : 'calm',
+                    }),
+                ),
             );
             act(() => {
-                root.render(<JournalView history={rows} plans={[]} />);
+                root.render(
+                    withTrades(
+                        <JournalView history={rows} plans={[]} windows={[]} />,
+                    ),
+                );
             });
             await lateWindows();
         });
@@ -184,9 +189,21 @@ describe('the journal assessments table', () => {
         });
     }
 
-    async function cellTexts(row: StoredAssessment): Promise<string[]> {
+    async function cellTexts(row: JournalEntry): Promise<string[]> {
+        const { planSnapshot, recommendation } = assessment();
+        const details = readAssessmentDetails({
+            answers: {},
+            executionDeviations: null,
+            planSnapshot,
+            result: {},
+        });
         act(() => {
-            root.render(<JournalView history={[row]} plans={[]} />);
+            root.render(
+                withTrades(
+                    <JournalView history={[row]} plans={[]} windows={[]} />,
+                    [{ ...details, id: row.id, recommendation }],
+                ),
+            );
         });
         await lateWindows();
         return [...container.querySelectorAll(':scope tbody td')].map(
@@ -206,12 +223,12 @@ describe('the journal assessments table', () => {
     });
 
     it('does not call a trade outside every window when only the windows of its plan are unreadable', async () => {
-        const row = unreadable();
-        const { context } = assessment().answers;
-        const texts = await cellTexts({
-            ...row,
-            answers: { ...row.answers, context },
-        } as StoredAssessment);
+        const texts = await cellTexts(
+            journalEntry(assessment(), {
+                unreadable: [JournalDetail.Window],
+                windowLabel: null,
+            }),
+        );
         expect(texts).not.toContain('Outside window');
     });
 
@@ -219,7 +236,11 @@ describe('the journal assessments table', () => {
         const row = assessment();
         const context = { ...row.answers.context, windowId: null };
         expect(
-            await cellTexts(assessment({ answers: { ...row.answers, context } })),
+            await cellTexts(
+                journalEntry(
+                    assessment({ answers: { ...row.answers, context } }),
+                ),
+            ),
         ).toEqual(expect.arrayContaining(NOT_ENTERED));
     });
 
@@ -243,7 +264,9 @@ describe('the journal assessments table', () => {
 
     it('swaps the filters and table for a call to run the checklist before any assessment exists', async () => {
         act(() => {
-            root.render(<JournalView history={[]} plans={[]} />);
+            root.render(
+                withTrades(<JournalView history={[]} plans={[]} windows={[]} />),
+            );
         });
         await lateWindows();
         const links = [...container.querySelectorAll('a')].map((link) => [
@@ -259,13 +282,23 @@ describe('the journal assessments table', () => {
 
     async function render(plans: { id: string; name: string }[]): Promise<void> {
         const history = Array.from({ length: 12 }, (_, index) =>
-            assessment({
-                createdAt: new Date(Date.UTC(2026, 8, index + 1, 14)),
-                id: `row-${String(index)}`,
-            }),
+            journalEntry(
+                assessment({
+                    createdAt: new Date(Date.UTC(2026, 8, index + 1, 14)),
+                    id: `row-${String(index)}`,
+                }),
+            ),
         );
         act(() => {
-            root.render(<JournalView history={history} plans={plans} />);
+            root.render(
+                withTrades(
+                    <JournalView
+                        history={history}
+                        plans={plans}
+                        windows={[]}
+                    />,
+                ),
+            );
         });
         await lateWindows();
     }

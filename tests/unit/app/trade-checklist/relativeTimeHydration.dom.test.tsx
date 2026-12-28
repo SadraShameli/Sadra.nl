@@ -1,4 +1,4 @@
-import { act, type ReactElement } from 'react';
+import { act, type ReactNode } from 'react';
 import { hydrateRoot, type Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -7,7 +7,8 @@ import { withEnglishMessages } from '~tests/stubs/withMessages';
 import { HistoryPanel } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/HistoryPanel';
 import { JournalView } from '~/app/[locale]/(dashboard)/profile/trade-checklist/_components/JournalView';
 
-import { assessment } from './assessmentFixture';
+import { assessment, journalEntry } from './assessmentFixture';
+import { withTrades } from './withTrades';
 
 vi.mock('~/lib/trading/actions', () => ({}));
 vi.mock('next/navigation', () => ({
@@ -27,7 +28,7 @@ describe('relative assessment times', () => {
     let container: HTMLDivElement;
     let root: null | Root = null;
 
-    function hydrateAnHourLater(element: ReactElement): unknown[] {
+    function hydrateAnHourLater(element: ReactNode): unknown[] {
         vi.setSystemTime(SERVER_NOW);
         container.innerHTML = renderToString(element);
         vi.setSystemTime(CLIENT_NOW);
@@ -61,7 +62,13 @@ describe('relative assessment times', () => {
 
     it('hydrates the journal table without a mismatch when the page was rendered an hour earlier', () => {
         const errors = hydrateAnHourLater(
-            <JournalView history={[ROW]} plans={[]} />,
+            withTrades(
+                <JournalView
+                    history={[journalEntry(ROW)]}
+                    plans={[]}
+                    windows={[]}
+                />,
+            ),
         );
         expect(errors).toEqual([]);
         expect(container.textContent).toContain('18 Oct 2026, ');
@@ -71,9 +78,9 @@ describe('relative assessment times', () => {
         const errors = hydrateAnHourLater(
             <HistoryPanel
                 history={[ROW]}
-                isDeletePending={false}
                 onDelete={vi.fn()}
                 onDeleteAll={vi.fn()}
+                onIntent={vi.fn()}
                 onSelect={vi.fn()}
                 total={1}
             />,
