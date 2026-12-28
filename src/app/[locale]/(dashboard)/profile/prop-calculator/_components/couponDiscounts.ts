@@ -8,6 +8,18 @@ export interface CouponDiscountFields {
     resetDiscountPercent: number;
 }
 
+export function hasCouponDiscount(fields: CouponDiscountFields): boolean {
+    const activationDiscount = fields.linkActivationDiscount
+        ? fields.evalDiscountPercent
+        : fields.activationDiscountPercent;
+    return (
+        fields.evalDiscountPercent > 0 ||
+        activationDiscount > 0 ||
+        fields.monthlySubscriptionDiscountPercent > 0 ||
+        fields.resetDiscountPercent > 0
+    );
+}
+
 export function toCouponDiscounts(
     fields: CouponDiscountFields,
 ): CouponDiscounts {

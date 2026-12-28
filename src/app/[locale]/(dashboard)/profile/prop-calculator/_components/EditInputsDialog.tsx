@@ -2,8 +2,8 @@
 
 import { SlidersHorizontal } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 
-import { InfoNote } from '~/components/InfoNote';
 import { Button } from '~/components/ui/button';
 import {
     Dialog,
@@ -15,21 +15,30 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '~/components/ui/dialog';
+import { useLateWindow } from '~/components/useLateWindow';
 
 import { EvalLadderScope } from './AppliedEvalLadderNotice';
-import { CalculatorInputsForm } from './CalculatorInputsForm';
-import { InvalidInputsProvider, useHasInvalidInput } from './invalidInputs';
 
 interface EditInputsDialogProperties {
     evalLadderScope?: EvalLadderScope;
+}
+
+async function loadCheckedInputs() {
+    const form = await import('./CheckedCalculatorInputs');
+    return form.CheckedCalculatorInputs;
 }
 
 export function EditInputsDialog({
     evalLadderScope = EvalLadderScope.Applied,
 }: EditInputsDialogProperties) {
     const t = useTranslations('propTools.inputsSummary');
+    const [isOpen, setIsOpen] = useState(false);
+    const CheckedInputs = useLateWindow(loadCheckedInputs, isOpen, setIsOpen);
     return (
-        <Dialog>
+        <Dialog
+            onOpenChange={setIsOpen}
+            open={isOpen && CheckedInputs !== null}
+        >
             <DialogTrigger asChild>
                 <Button size="sm" variant="outline">
                     <SlidersHorizontal />
@@ -43,10 +52,9 @@ export function EditInputsDialog({
                         {t('editDescription')}
                     </DialogDescription>
                 </DialogHeader>
-                <InvalidInputsProvider>
-                    <CalculatorInputsForm evalLadderScope={evalLadderScope} />
-                    <InvalidInputNote />
-                </InvalidInputsProvider>
+                {CheckedInputs !== null && (
+                    <CheckedInputs evalLadderScope={evalLadderScope} />
+                )}
                 <DialogFooter>
                     <DialogClose asChild>
                         <Button type="button">{t('done')}</Button>
@@ -55,9 +63,4 @@ export function EditInputsDialog({
             </DialogContent>
         </Dialog>
     );
-}
-
-function InvalidInputNote() {
-    const t = useTranslations('propTools.inputsSummary');
-    return useHasInvalidInput() ? <InfoNote>{t('invalid')}</InfoNote> : null;
 }
