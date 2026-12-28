@@ -98,7 +98,7 @@ export function LogShell({
     if (!workout) {
         return (
             <EmptyStatePanel
-                action={<StartWorkoutButton />}
+                action={<StartWorkoutButton isOnLog />}
                 description={t('log.emptyDescription')}
                 icon={THING_ICON[Thing.Workout]}
                 title={t('log.emptyTitle')}

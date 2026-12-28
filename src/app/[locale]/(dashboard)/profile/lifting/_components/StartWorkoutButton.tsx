@@ -11,13 +11,15 @@ import { useStartWorkout } from './useStartWorkout';
 export function StartWorkoutButton({
     children,
     disabled = false,
+    isOnLog = false,
     routineId,
     ...properties
 }: Omit<ComponentProps<typeof Button>, 'asChild' | 'onClick' | 'type'> & {
+    readonly isOnLog?: boolean;
     readonly routineId?: string;
 }) {
     const { t } = useText('lifting');
-    const start = useStartWorkout();
+    const start = useStartWorkout(isOnLog);
     return (
         <Button
             {...properties}

@@ -22,12 +22,14 @@ const harness = vi.hoisted(() => ({
     enrollments: [] as unknown[],
     listMineInvalidate: vi.fn(() => Promise.resolve()),
     mutation:
-        (sink: unknown[], answer?: unknown) =>
-        (options?: { onSuccess?: (data: unknown) => unknown }) => ({
+        (sink: unknown[]) =>
+        (options?: {
+            onSuccess?: (data: unknown, input: unknown) => unknown;
+        }) => ({
             isPending: false,
             mutate: (input: unknown) => {
                 sink.push(input);
-                void options?.onSuccess?.(answer);
+                void options?.onSuccess?.({ ok: true }, input);
             },
         }),
     unenrolled: [] as unknown[],

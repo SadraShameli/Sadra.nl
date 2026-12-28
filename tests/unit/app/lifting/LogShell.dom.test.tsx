@@ -99,7 +99,7 @@ vi.mock('~/trpc/react', async () => {
                 lifting: {
                     workout: {
                         getActive: { invalidate: harness.invalidate },
-                        invalidate: vi.fn(),
+                        invalidate: harness.invalidate,
                     },
                 },
             }),
@@ -186,12 +186,21 @@ describe('the workout log', () => {
         );
     }
 
-    it('starts a workout at once and opens the log', async () => {
+    it('starts a workout at once and stays on the log', async () => {
         render();
         await press('Start workout');
-        await vi.waitFor(() =>
-            expect(harness.pushed).toEqual([routes.lifting.log]),
-        );
+        await vi.waitFor(() => expect(harness.invalidate).toHaveBeenCalled());
+        expect(harness.pushed).toEqual([]);
+    });
+
+    it('goes to the history at once when a workout is finished', async () => {
+        harness.active = openWorkout([loggedSet(new Date())]);
+        render();
+        await press('Finish');
+        expect(harness.ended).toEqual([
+            { endedAt: undefined, id: WORKOUT_ID },
+        ]);
+        expect(harness.pushed).toEqual([routes.lifting.history]);
     });
 
     it('asks to delete a workout without sets instead of keeping it', async () => {
