@@ -146,6 +146,7 @@ export function DevicesPanel() {
                 toast.success(t('devices.deleted'));
                 return invalidate(
                     api.device.pathFilter(),
+                    api.sensor.listDeviceMappings.pathFilter(),
                     api.location.getLocationDevices.pathFilter(),
                 );
             },

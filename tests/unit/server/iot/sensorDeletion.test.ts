@@ -8,6 +8,7 @@ import {
     writeTable,
 } from '~tests/unit/server/fakeDatabase';
 
+import { deviceRouter } from '~/server/api/routers/iot/device';
 import { sensorRouter } from '~/server/api/routers/iot/sensor';
 import { createCallerFactory, createTRPCRouter } from '~/server/api/trpc';
 
@@ -22,13 +23,14 @@ vi.mock('~/lib/notify', () => ({ scheduleFanOut: vi.fn() }));
 const ADMIN = {
     user: { email: 'admin@x.test', id: 'admin-1', role: 'admin' },
 };
+const DEVICE_TABLE = 'sadranl_device';
 const SENSOR_TABLE = 'sadranl_sensor';
 const MAPPING_TABLE = 'sadranl_sensors_to_devices';
 
 function adminCaller(respond: (query: IssuedQuery) => never[]) {
     const { database, queries } = createFakeDatabase(respond);
     const caller = createCallerFactory(
-        createTRPCRouter({ sensor: sensorRouter }),
+        createTRPCRouter({ device: deviceRouter, sensor: sensorRouter }),
     )({ db: database, headers: new Headers(), session: ADMIN as never });
     return { caller, queries };
 }
@@ -53,6 +55,21 @@ describe('sensor.delete', () => {
         expect(transactionSteps(queries)).toEqual([
             TransactionStep.Begin,
             TransactionStep.Rollback,
+        ]);
+    });
+});
+
+describe('device.delete', () => {
+    it('clears the sensors of a device before the device itself', async () => {
+        const { caller, queries } = adminCaller(() => []);
+        await caller.device.delete({ id: 5 });
+        expect(queries.flatMap((query) => writeTable(query) ?? [])).toEqual([
+            MAPPING_TABLE,
+            DEVICE_TABLE,
+        ]);
+        expect(transactionSteps(queries)).toEqual([
+            TransactionStep.Begin,
+            TransactionStep.Commit,
         ]);
     });
 });
