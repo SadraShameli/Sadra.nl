@@ -178,7 +178,11 @@ export function AccountingDashboard() {
     const savingBankAccounts = useIsMutating({
         mutationKey: api.accounting.bankAccounts.pathKey(),
     });
-    const isSavingSettings = savingRules + savingBankAccounts > 0;
+    const savingConnection = useIsMutating({
+        mutationKey: api.accounting.credentials.setActive.mutationKey(),
+    });
+    const isSavingSettings =
+        savingRules + savingBankAccounts + savingConnection > 0;
     const startDateId = useId();
     const startDateNoteId = useId();
     const todayDate = useToday();
