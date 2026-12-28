@@ -12,7 +12,7 @@ export function Marquee({ words }: { readonly words: readonly MarqueeWord[] }) {
     return (
         <div
             aria-hidden
-            className="relative overflow-hidden border-t border-line-faint text-[clamp(74px,12.5vw,200px)]"
+            className="relative overflow-hidden border-t border-line-faint text-[clamp(74px,12.5vw,200px)] [contain-intrinsic-height:auto_2.08em] [content-visibility:auto]"
             {...ATMOSPHERE_FLOOR_PROPS}
         >
             <div className="flex w-max animate-marquee pt-[0.68em] pb-[0.4em] font-serif leading-none font-normal tracking-[-0.03em] whitespace-nowrap italic">
