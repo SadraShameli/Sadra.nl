@@ -64,7 +64,7 @@ function Plates({ plates }: { readonly plates: readonly number[] }) {
         <span className="flex items-center gap-0.5">
             {plates.map((plate, index) => (
                 <span
-                    className="rounded-xs bg-ink-muted"
+                    className="rounded-[2px] bg-ink-muted"
                     key={`${plate}-${index}`}
                     style={plateSize(plate)}
                 />

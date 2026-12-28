@@ -21,7 +21,6 @@ body[style*='visibility: hidden'] .recharts-tooltip-wrapper {
 
 :is(:where(html)[data-dashboard='true'] body, .app-dashboard) {
     --font-serif: var(--font-sans);
-    --radius: 0.5rem;
     --sidebar: var(--surface-sunken);
 
     :is(.type-dashboard-title, .type-display-page) {
@@ -117,38 +116,6 @@ body[style*='visibility: hidden'] .recharts-tooltip-wrapper {
                 border: 0;
                 padding: 0;
             }
-        }
-    }
-
-    :is(
-        a[data-variant],
-        button[data-slot$='-trigger'],
-        button[data-variant],
-        [data-slot='button'],
-        [data-slot='input'],
-        [data-slot='select-trigger'],
-        [data-slot='skeleton']:not([class*='size-']),
-        [data-slot='tabs-list'],
-        [data-slot='tabs-trigger'],
-        [data-slot='textarea'],
-        [data-slot='toggle'],
-        [data-slot='toggle-group'],
-        [data-slot='toggle-group-item']
-    ) {
-        border-radius: calc(var(--radius) - 2px);
-    }
-
-    button[data-slot='toggle-group-item'][data-spacing='0'] {
-        --joined-radius: calc(var(--radius) - 2px);
-
-        border-radius: 0;
-
-        &:first-child {
-            border-radius: var(--joined-radius) 0 0 var(--joined-radius);
-        }
-
-        &:last-child {
-            border-radius: 0 var(--joined-radius) var(--joined-radius) 0;
         }
     }
 
