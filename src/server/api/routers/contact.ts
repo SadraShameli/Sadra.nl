@@ -38,15 +38,18 @@ export const contactRouter = createTRPCRouter({
             try {
                 const visitor = hashOf(ip);
                 if (await isWithinContactLimits(visitor, input.email)) {
+                    const [kind, full] = await Promise.all([
+                        contactKind(visitor),
+                        fullMailKinds(ctx.db),
+                    ]);
                     const message = new ContactFormEmail(
                         ROOT_EMAIL,
                         input.name,
                         input.email,
                         ip,
                         input.message,
-                        await contactKind(visitor),
+                        kind,
                     );
-                    const full = await fullMailKinds(ctx.db);
                     if (full.includes(message.kind)) {
                         throw new Error('There is no room for a message.');
                     }
