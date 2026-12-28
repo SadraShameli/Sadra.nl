@@ -4,7 +4,7 @@ import 'server-only';
 import { z } from 'zod';
 
 import { isAbortError } from '~/lib/abort';
-import { bookingTotals } from '~/lib/accounting/core/bookingTotals';
+import { totalsOfCents } from '~/lib/accounting/core/bookingTotals';
 import {
     ExplainedError,
     explanationOf,
@@ -149,7 +149,12 @@ async function loadCredentialOrThrow(
     userId: string,
 ): Promise<LoadedCredential> {
     const [row] = await db
-        .select()
+        .select({
+            ciphertext: accountingCredential.ciphertext,
+            kind: accountingCredential.kind,
+            label: accountingCredential.label,
+            meta: accountingCredential.meta,
+        })
         .from(accountingCredential)
         .where(
             and(
@@ -451,9 +456,16 @@ export const accountingRouter = createTRPCRouter({
             }),
         list: rootProcedure
             .input(credentialIdInputSchema)
-            .query(async ({ ctx, input }) => {
-                const rows = await ctx.db
-                    .select()
+            .query(({ ctx, input }) =>
+                ctx.db
+                    .select({
+                        currency: accountingBankAccount.currency,
+                        id: accountingBankAccount.id,
+                        ledger: {
+                            id: accountingBankAccount.ledgerId,
+                            label: accountingBankAccount.ledgerLabel,
+                        },
+                    })
                     .from(accountingBankAccount)
                     .where(
                         and(
@@ -464,13 +476,8 @@ export const accountingRouter = createTRPCRouter({
                             eq(accountingBankAccount.userId, ctx.userId),
                         ),
                     )
-                    .orderBy(asc(accountingBankAccount.currency));
-                return rows.map((r) => ({
-                    currency: r.currency,
-                    id: r.id,
-                    ledger: { id: r.ledgerId, label: r.ledgerLabel },
-                }));
-            }),
+                    .orderBy(asc(accountingBankAccount.currency)),
+            ),
         upsert: rootProcedure
             .input(bankAccountUpsertSchema)
             .mutation(async ({ ctx, input }) => {
@@ -751,19 +758,6 @@ export const accountingRouter = createTRPCRouter({
             }),
     }),
 
-    descriptors: rootProcedure.query(() =>
-        CredentialRegistry.instance.list().map((d) => ({
-            accountingProviderId: d.accountingProviderId ?? null,
-            descriptionKey: d.descriptionKey ?? null,
-            id: d.id,
-            label: d.label,
-            metaFields: d.metaFields,
-            role: d.role,
-            secret: d.secret,
-            transactionSourceId: d.transactionSourceId ?? null,
-        })),
-    ),
-
     fieldOptions: createTRPCRouter({
         load: rootProcedure
             .input(fieldOptionsLoadInputSchema)
@@ -961,7 +955,24 @@ export const accountingRouter = createTRPCRouter({
             .input(credentialIdInputSchema)
             .query(async ({ ctx, input }) => {
                 const rows = await ctx.db
-                    .select()
+                    .select({
+                        currency: accountingRule.currency,
+                        dateFrom: accountingRule.dateFrom,
+                        dateTo: accountingRule.dateTo,
+                        direction: accountingRule.direction,
+                        display: accountingRule.display,
+                        id: accountingRule.id,
+                        ledger: {
+                            id: accountingRule.ledgerId,
+                            label: accountingRule.ledgerLabel,
+                        },
+                        match: accountingRule.match,
+                        matchType: accountingRule.matchType,
+                        maxAmount: accountingRule.maxAmount,
+                        minAmount: accountingRule.minAmount,
+                        sortOrder: accountingRule.sortOrder,
+                        taxCode: accountingRule.vatCode,
+                    })
                     .from(accountingRule)
                     .where(
                         and(
@@ -970,21 +981,12 @@ export const accountingRouter = createTRPCRouter({
                         ),
                     )
                     .orderBy(...RULE_ORDER);
-                return rows.map((r) => ({
-                    currency: r.currency,
-                    dateFrom: r.dateFrom,
-                    dateTo: r.dateTo,
-                    direction: r.direction,
-                    display: r.display,
-                    id: r.id,
-                    ledger: { id: r.ledgerId, label: r.ledgerLabel },
-                    match: r.match,
-                    matchType: r.matchType,
-                    maxAmount: r.maxAmount,
-                    minAmount: r.minAmount,
-                    patternProblem: rulePatternProblem(r.matchType, r.match),
-                    sortOrder: r.sortOrder,
-                    taxCode: r.vatCode,
+                return rows.map((rule) => ({
+                    ...rule,
+                    patternProblem: rulePatternProblem(
+                        rule.matchType,
+                        rule.match,
+                    ),
                 }));
             }),
         reorder: rootProcedure
@@ -1103,7 +1105,6 @@ export const accountingRouter = createTRPCRouter({
                         : run.errorMessage,
                     isInterrupted,
                     postedEarlier: postedEarlier(
-                        run.bookings,
                         await accountingRunRepo.postedBefore(run),
                     ),
                 };
@@ -1133,14 +1134,14 @@ export const accountingRouter = createTRPCRouter({
                 return {
                     items: runs.map((r) => ({
                         accountingCredentialId: r.accountingCredentialId,
-                        bookingsCount: r.amounts.length,
+                        bookingsCount: r.booked.count,
                         createdAt: r.createdAt,
                         id: r.id,
                         isInterrupted: isInterruptedRun(r),
                         isUnconfirmed: isUnconfirmedRun(r),
                         startDate: r.startDate,
                         status: r.status,
-                        totals: bookingTotals(r.amounts),
+                        totals: totalsOfCents(r.booked),
                         unknownsCount: r.summary?.unknownsCount ?? null,
                     })),
                     totalCount,
@@ -1191,18 +1192,6 @@ export const accountingRouter = createTRPCRouter({
                 }
                 return { ok: true };
             }),
-    }),
-
-    summary: rootProcedure.query(async ({ ctx }) => {
-        const rows = await ctx.db
-            .select({ kind: accountingCredential.kind })
-            .from(accountingCredential)
-            .where(eq(accountingCredential.userId, ctx.userId));
-        const counts: Record<string, number> = {};
-        for (const row of rows) {
-            counts[row.kind] = (counts[row.kind] ?? 0) + 1;
-        }
-        return counts;
     }),
 
     taxCodes: createTRPCRouter({

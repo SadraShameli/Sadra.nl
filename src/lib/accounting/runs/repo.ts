@@ -18,6 +18,7 @@ import {
 } from 'drizzle-orm';
 import 'server-only';
 
+import type { BookedCents } from '~/lib/accounting/core/bookingTotals';
 import {
     ExplainedError,
     UnforeseenError,
@@ -36,7 +37,7 @@ import {
     type RunOutcomes,
     uncertainElsewhere,
 } from '~/lib/accounting/runs/outcomes';
-import type { PostedImport } from '~/lib/accounting/runs/postedEarlier';
+import type { PostedBooking } from '~/lib/accounting/runs/postedEarlier';
 import {
     interruptedBefore,
     isInterruptedRun,
@@ -67,11 +68,10 @@ const MONEY_IN = moneyOf(sql`entry.element ->> 'direction' = 'IN'`);
 
 const MONEY_OUT = moneyOf(sql`entry.element ->> 'direction' <> 'IN'`);
 
-const BOOKED_AMOUNTS = sql<
-    BookedAmount[]
->`(select coalesce(jsonb_agg(jsonb_build_object('amountEur', entry.element -> 'amountEur', 'direction', entry.element -> 'direction') order by entry.position), '[]'::jsonb) from jsonb_array_elements(${accountingRun.bookings}) with ordinality as entry(element, position))`.as(
-    'amounts',
-);
+const BOOKED =
+    sql<Booked>`(select jsonb_build_object('count', count(*), 'inCents', ${centsOf(sql`entry.element ->> 'direction' = 'IN'`)}, 'outCents', ${centsOf(sql`entry.element ->> 'direction' <> 'IN'`)}) from jsonb_array_elements(${accountingRun.bookings}) as entry(element))`.as(
+        'booked',
+    );
 
 const HAS_UNCERTAIN_BOOKING =
     sql<boolean>`exists (select 1 from jsonb_each(${accountingRun.outcomes}) as outcome(txn, value) where outcome.value -> 'mayBePosted' = 'true'::jsonb)`.as(
@@ -115,11 +115,13 @@ export interface AccountingRunListing extends Pick<
     | 'summary'
     | 'updatedAt'
 > {
-    readonly amounts: BookedAmount[];
+    readonly booked: Booked;
     readonly hasUncertainBooking: boolean;
 }
 
-export type BookedAmount = Pick<Booking, 'amountEur' | 'direction'>;
+export interface Booked extends BookedCents {
+    readonly count: number;
+}
 
 export interface CreateRunInput {
     accountingCredentialId: string | undefined;
@@ -281,7 +283,7 @@ export class AccountingRunRepo {
         const rows = await db
             .select({
                 accountingCredentialId: accountingRun.accountingCredentialId,
-                amounts: BOOKED_AMOUNTS,
+                booked: BOOKED,
                 createdAt: accountingRun.createdAt,
                 hasUncertainBooking: HAS_UNCERTAIN_BOOKING,
                 id: accountingRun.id,
@@ -294,6 +296,8 @@ export class AccountingRunRepo {
             .where(runListCondition(userId, options))
             .orderBy(
                 orderBy(RUN_SORT_EXPRESSIONS[options.sortBy ?? 'createdAt']),
+                desc(accountingRun.createdAt),
+                desc(accountingRun.id),
             )
             .limit(options.limit ?? 20)
             .offset(options.offset ?? 0);
@@ -310,25 +314,36 @@ export class AccountingRunRepo {
 
     async postedBefore({
         accountingCredentialId,
+        bookings,
         createdAt,
         userId,
-    }: AccountingRun): Promise<PostedImport[]> {
+    }: AccountingRun): Promise<PostedBooking[]> {
         if (accountingCredentialId === null) return [];
+        const ids = bookings.map(({ txnId }) => txnId);
+        const earlierId = sql<string>`entry.element ->> 'txnId'`;
         return db
             .select({
-                bookings: accountingRun.bookings,
-                createdAt: accountingRun.createdAt,
-                outcomes: accountingRun.outcomes,
+                importedAt: accountingRun.createdAt,
+                ledger: sql<string>`entry.element -> 'counterpartLedger' ->> 'label'`.as(
+                    'ledger',
+                ),
+                txnId: earlierId.as('txn_id'),
             })
             .from(accountingRun)
+            .innerJoinLateral(
+                sql`jsonb_array_elements(${accountingRun.bookings}) with ordinality as entry(element, position)`,
+                sql`true`,
+            )
             .where(
                 and(
                     runListCondition(userId, { accountingCredentialId }),
                     lt(accountingRun.createdAt, createdAt),
                     inArray(accountingRun.status, [...HOLDS_POSTED]),
+                    sql`${earlierId} = any(${sql.param(ids)}::text[])`,
+                    sql`${accountingRun.outcomes} -> (${earlierId}) ->> 'status' = ${POSTED_OUTCOME}`,
                 ),
             )
-            .orderBy(asc(accountingRun.createdAt));
+            .orderBy(asc(accountingRun.createdAt), sql`entry.position`);
     }
 
     async recentImports(
@@ -465,6 +480,10 @@ function assertNoRefundOut(
     if (direction === 'OUT' && isRefund === true) {
         throw new ExplainedError(errorText('accounting.refundOut'));
     }
+}
+
+function centsOf(condition: SQL): SQL {
+    return sql`coalesce(sum(floor((entry.element ->> 'amountEur')::float8 * 100 + 0.5)) filter (where ${condition}), 0)`;
 }
 
 function moneyOf(condition: SQL): SQL {

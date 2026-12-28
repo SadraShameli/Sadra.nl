@@ -37,8 +37,9 @@ export function toCents(amount: number): number {
 }
 export const Eur = {
     add: (a: Eur, b: Eur): Eur => add(a, b),
+    fromCents: (amount: number): Eur => dinero({ amount, currency: EUR }),
     fromNumber: (n: number): Eur =>
-        dinero({ amount: Math.round(n * 10 ** EUR.exponent), currency: EUR }),
+        Eur.fromCents(Math.round(n * 10 ** EUR.exponent)),
     subtract: (a: Eur, b: Eur): Eur => subtract(a, b),
     toNumber: (value: Eur): number => Number(toDecimal(value)),
     zero: (): Eur => dinero({ amount: 0, currency: EUR }),

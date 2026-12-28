@@ -200,12 +200,21 @@ async function loadRoutingConfig(
     );
     const [ruleSet, bankRows] = await Promise.all([
         loadRuleSet(credentialId, userId),
-        db.select().from(accountingBankAccount).where(bankAccountFilter),
+        db
+            .select({
+                currency: accountingBankAccount.currency,
+                ledger: {
+                    id: accountingBankAccount.ledgerId,
+                    label: accountingBankAccount.ledgerLabel,
+                },
+            })
+            .from(accountingBankAccount)
+            .where(bankAccountFilter),
     ]);
     return {
-        bankAccounts: bankRows.map((b) => ({
-            currency: currencyCodeSchema.parse(b.currency),
-            ledger: { id: b.ledgerId, label: b.ledgerLabel },
+        bankAccounts: bankRows.map(({ currency, ledger }) => ({
+            currency: currencyCodeSchema.parse(currency),
+            ledger,
         })),
         ruleSet,
     };
