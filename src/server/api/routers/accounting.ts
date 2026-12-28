@@ -77,6 +77,7 @@ import {
     readLedgerMovementReport,
     summarizeMutationHistory,
 } from '~/lib/accounting/visualization';
+import { allInOrder } from '~/lib/allInOrder';
 import { openSecret, sealSecret } from '~/lib/crypto/secrets';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { errorTextIn } from '~/lib/i18n/errorTextIn';
@@ -601,26 +602,15 @@ export const accountingRouter = createTRPCRouter({
                 const roleKinds = CredentialRegistry.instance
                     .listByRole(role)
                     .map((d) => d.id);
-                await ctx.db.transaction(async (tx) => {
-                    await tx
-                        .update(accountingCredential)
-                        .set({ isActive: false })
-                        .where(
-                            and(
-                                eq(accountingCredential.userId, ctx.userId),
-                                inArray(accountingCredential.kind, roleKinds),
-                            ),
-                        );
-                    await tx
-                        .update(accountingCredential)
-                        .set({ isActive: true })
-                        .where(
-                            and(
-                                eq(accountingCredential.id, input.id),
-                                eq(accountingCredential.userId, ctx.userId),
-                            ),
-                        );
-                });
+                await ctx.db
+                    .update(accountingCredential)
+                    .set({ isActive: eq(accountingCredential.id, input.id) })
+                    .where(
+                        and(
+                            eq(accountingCredential.userId, ctx.userId),
+                            inArray(accountingCredential.kind, roleKinds),
+                        ),
+                    );
                 return { ok: true };
             }),
         test: rootProcedure
@@ -907,16 +897,21 @@ export const accountingRouter = createTRPCRouter({
         create: rootProcedure
             .input(ruleCreateSchema)
             .mutation(async ({ ctx, input }) => {
-                await loadCredentialOrThrow(input.credentialId, ctx.userId);
-                const existing = await ctx.db
-                    .select({ sortOrder: accountingRule.sortOrder })
-                    .from(accountingRule)
-                    .where(
-                        and(
-                            eq(accountingRule.credentialId, input.credentialId),
-                            eq(accountingRule.userId, ctx.userId),
+                const [, existing] = await allInOrder([
+                    loadCredentialOrThrow(input.credentialId, ctx.userId),
+                    ctx.db
+                        .select({ sortOrder: accountingRule.sortOrder })
+                        .from(accountingRule)
+                        .where(
+                            and(
+                                eq(
+                                    accountingRule.credentialId,
+                                    input.credentialId,
+                                ),
+                                eq(accountingRule.userId, ctx.userId),
+                            ),
                         ),
-                    );
+                ]);
                 const lastPlace = Math.max(
                     -1,
                     ...existing.map(({ sortOrder }) => sortOrder),
@@ -1263,8 +1258,10 @@ export const accountingRouter = createTRPCRouter({
                     ctx.userId,
                     VisualizationRead.History,
                     async (session) => {
-                        const mutations = await session.listAllMutations();
-                        const ledgers = await session.listLedgers();
+                        const [mutations, ledgers] = await allInOrder([
+                            session.listAllMutations(),
+                            session.listLedgers(),
+                        ]);
                         return summarizeMutationHistory(
                             mutations,
                             ledgers,

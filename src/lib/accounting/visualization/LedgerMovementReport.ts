@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { mapWithConcurrency } from '~/lib/accounting/core/concurrency';
 import type { LedgerMovement } from '~/lib/accounting/core/LedgerMovement';
 import { ledgerMovementSchema } from '~/lib/accounting/core/LedgerMovement';
 import type { MutationDateRange } from '~/lib/accounting/providers/provider';
@@ -10,7 +11,7 @@ import {
     accountingDateRangeSchema,
 } from './AccountingPeriod';
 
-const PROVIDER_BATCH_SIZE = 4;
+const PERIODS_AT_ONCE = 4;
 
 const periodMovementsSchema = z.object({
     movements: z.array(ledgerMovementSchema),
@@ -49,30 +50,28 @@ export async function readLedgerMovementReport(
     ) => Promise<LedgerMovement[]>,
     signal?: AbortSignal,
 ): Promise<LedgerMovementReport> {
-    const report: LedgerMovementReport = [];
-    for (
-        let offset = 0;
-        offset < periods.length;
-        offset += PROVIDER_BATCH_SIZE
-    ) {
-        signal?.throwIfAborted();
-        const batch = periods.slice(offset, offset + PROVIDER_BATCH_SIZE);
-        const outcomes = await Promise.allSettled(
-            batch.map(async (period) => ({
-                ...period,
-                movements: await read(
-                    {
-                        dateFrom: period.from,
-                        dateTo: period.to,
-                    },
-                    signal,
-                ),
-            })),
-        );
-        for (const outcome of outcomes) {
-            if (outcome.status === 'rejected') throw outcome.reason;
-            report.push(outcome.value);
-        }
-    }
-    return report;
+    const failure = new AbortController();
+    const stopped =
+        signal === undefined
+            ? failure.signal
+            : AbortSignal.any([signal, failure.signal]);
+    const report = await mapWithConcurrency(
+        periods,
+        PERIODS_AT_ONCE,
+        async (period) => {
+            try {
+                stopped.throwIfAborted();
+                const movements = await read(
+                    { dateFrom: period.from, dateTo: period.to },
+                    stopped,
+                );
+                return { ...period, movements };
+            } catch (error) {
+                failure.abort(error);
+                return null;
+            }
+        },
+    );
+    failure.signal.throwIfAborted();
+    return report.filter((entry) => entry !== null);
 }
