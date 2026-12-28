@@ -1,7 +1,6 @@
 import 'server-only';
 import { z } from 'zod';
 
-import { allInOrder } from '~/lib/allInOrder';
 import {
     compareText,
     payoutDebitedOn,
@@ -64,12 +63,9 @@ export const propDpAdviceRouter = createTRPCRouter({
         .output(z.array(propDpAdviceOutputSchema))
         .query(async ({ ctx, input }) => {
             const repo = new PropAccountRepo(ctx.db, ctx.userId);
-            const [account, records] = await allInOrder([
-                repo.loadListedAccountOrThrow(input.id),
-                new DpAdviceRepo(ctx.db, ctx.userId).listForAccount(input.id),
-            ]);
-            if (records.length === 0) return [];
-            const [snapshots, payouts, accounts] = await Promise.all([
+            const account = await repo.loadListedAccountOrThrow(input.id);
+            const [records, snapshots, payouts, accounts] = await Promise.all([
+                new DpAdviceRepo(ctx.db, ctx.userId).listForAccount(account.id),
                 repo.latestSnapshots(),
                 repo.listPayouts(account.id),
                 withPlanRulesChanged([account]),

@@ -2,7 +2,6 @@ import { and, eq } from 'drizzle-orm';
 import 'server-only';
 import { z } from 'zod';
 
-import { allInOrder } from '~/lib/allInOrder';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { PropAccountRepo, PropQuotaGuard } from '~/lib/prop-accounts/server';
 import {
@@ -58,11 +57,8 @@ export const propExternalFirmRouter = createTRPCRouter({
         .mutation(({ ctx, input }) =>
             ctx.db.transaction(async (tx) => {
                 const repo = new PropAccountRepo(tx, ctx.userId);
-                const [firm, isInUse] = await allInOrder([
-                    repo.loadOwnedExternalFirmOrThrow(input.id),
-                    repo.isExternalFirmInUse(input.id),
-                ]);
-                if (isInUse) {
+                const firm = await repo.loadOwnedExternalFirmOrThrow(input.id);
+                if (await repo.isExternalFirmInUse(firm.id)) {
                     throw new PropMutationRejectionError(
                         PropMutationRejection.RecordInUse,
                         errorText('propAccounts.round.firmInUse', {

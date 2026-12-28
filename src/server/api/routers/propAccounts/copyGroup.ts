@@ -126,10 +126,8 @@ export const propCopyGroupRouter = createTRPCRouter({
         .mutation(({ ctx, input }) =>
             ctx.db.transaction(async (tx) => {
                 const repo = new PropAccountRepo(tx, ctx.userId);
-                const [group, members] = await allInOrder([
-                    repo.loadOwnedCopyGroupOrThrow(input.id),
-                    repo.listAccountRefsIn(input.id),
-                ]);
+                const group = await repo.loadOwnedCopyGroupOrThrow(input.id);
+                const members = await repo.listAccountRefsIn(group.id);
                 if (members.length > 0) {
                     const now = new Date();
                     await tx

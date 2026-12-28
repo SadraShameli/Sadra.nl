@@ -714,11 +714,9 @@ async function loadDpDatabaseTargets(input: {
     const { accountId, database, settings, store, today, userId } = input;
     const { PropAccountRepo } = await import('~/lib/prop-accounts/server');
     const repo = new PropAccountRepo(database, userId);
-    const [, accounts, events, payouts, snapshots, storedRulebook] =
-        await allInOrder([
-            accountId === null
-                ? Promise.resolve()
-                : repo.loadOwnedAccountOrThrow(accountId),
+    if (accountId !== null) await repo.loadOwnedAccountOrThrow(accountId);
+    const [accounts, events, payouts, snapshots, storedRulebook] =
+        await Promise.all([
             repo.listAccounts({ includeArchived: true }),
             repo.listEvents({ from: '0000-01-01', to: '9999-12-31' }),
             repo.listPayouts(),

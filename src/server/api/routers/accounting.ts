@@ -897,21 +897,16 @@ export const accountingRouter = createTRPCRouter({
         create: rootProcedure
             .input(ruleCreateSchema)
             .mutation(async ({ ctx, input }) => {
-                const [, existing] = await allInOrder([
-                    loadCredentialOrThrow(input.credentialId, ctx.userId),
-                    ctx.db
-                        .select({ sortOrder: accountingRule.sortOrder })
-                        .from(accountingRule)
-                        .where(
-                            and(
-                                eq(
-                                    accountingRule.credentialId,
-                                    input.credentialId,
-                                ),
-                                eq(accountingRule.userId, ctx.userId),
-                            ),
+                await loadCredentialOrThrow(input.credentialId, ctx.userId);
+                const existing = await ctx.db
+                    .select({ sortOrder: accountingRule.sortOrder })
+                    .from(accountingRule)
+                    .where(
+                        and(
+                            eq(accountingRule.credentialId, input.credentialId),
+                            eq(accountingRule.userId, ctx.userId),
                         ),
-                ]);
+                    );
                 const lastPlace = Math.max(
                     -1,
                     ...existing.map(({ sortOrder }) => sortOrder),

@@ -3,7 +3,6 @@ import type { z } from 'zod';
 import 'server-only';
 import { TRPCError } from '@trpc/server';
 
-import { allInOrder } from '~/lib/allInOrder';
 import {
     errorText,
     type ErrorTextList,
@@ -170,10 +169,8 @@ export async function assertCopyGroupAcceptsStages(
     joiningStages: readonly AccountStage[],
     movingAccountId: null | string,
 ): Promise<void> {
-    const [group, members] = await allInOrder([
-        repo.loadOwnedCopyGroupOrThrow(copyGroupId),
-        repo.listAccountRefsIn(copyGroupId),
-    ]);
+    const group = await repo.loadOwnedCopyGroupOrThrow(copyGroupId);
+    const members = await repo.listAccountRefsIn(copyGroupId);
     const memberStages = members
         .filter((member) => member.id !== movingAccountId)
         .map((member) => member.stage);
