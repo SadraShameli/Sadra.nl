@@ -16,7 +16,6 @@ import {
     StepList,
     StepRow,
 } from '~/components/dashboard';
-import { IntentLink } from '~/components/IntentLink';
 import { useIsPagePending } from '~/components/PendingPage';
 import { Button } from '~/components/ui/button';
 import { EmptyState, EmptyStateSize } from '~/components/ui/empty-state';
@@ -179,12 +178,12 @@ function AlertLine({ alert }: { readonly alert: OverviewAlert }) {
                     {alert.subjectLabel}
                 </span>
             ) : (
-                <IntentLink
+                <Link
                     className="font-medium text-ink underline underline-offset-4"
                     href={alert.href}
                 >
                     {alert.subjectLabel}
-                </IntentLink>
+                </Link>
             )}
             : {message}
         </>
