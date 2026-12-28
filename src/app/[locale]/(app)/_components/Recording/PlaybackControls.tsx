@@ -45,14 +45,14 @@ export function PlaybackControls({
         <div
             className={cn(
                 'app-recording__playback-controls',
-                'flex items-center justify-center gap-x-3 sm:gap-x-4',
+                'flex items-center justify-center gap-x-1 sm:gap-x-4',
             )}
         >
             <Button
                 aria-label={t('shuffle')}
                 aria-pressed={isShuffle}
                 className={cn(
-                    'app-recording__shuffle size-11 p-0 text-ink-muted hover:bg-surface-high hover:text-ink lg:size-9',
+                    'app-recording__shuffle size-9 p-0 text-ink-muted hover:bg-surface-high hover:text-ink sm:size-11 lg:size-9',
                     isShuffle && RECORDER_TOGGLE_ON_CLASS,
                 )}
                 data-state={isShuffle ? 'on' : 'off'}
@@ -116,7 +116,7 @@ export function PlaybackControls({
                 aria-label={t('repeat')}
                 aria-pressed={isRepeat}
                 className={cn(
-                    'app-recording__repeat size-11 p-0 text-ink-muted hover:bg-surface-high hover:text-ink lg:size-9',
+                    'app-recording__repeat size-9 p-0 text-ink-muted hover:bg-surface-high hover:text-ink sm:size-11 lg:size-9',
                     isRepeat && RECORDER_TOGGLE_ON_CLASS,
                 )}
                 data-state={isRepeat ? 'on' : 'off'}

@@ -82,7 +82,10 @@ export function VolumeControls({
                 <Slider
                     aria-label={t('volumeLevel')}
                     aria-valuetext={format.percent(volume, 0)}
-                    className={cn('app-recording__volume-slider', 'w-24')}
+                    className={cn(
+                        'app-recording__volume-slider',
+                        'max-w-24 min-w-0',
+                    )}
                     defaultValue={[1]}
                     disabled={!hasRecordings}
                     max={1}

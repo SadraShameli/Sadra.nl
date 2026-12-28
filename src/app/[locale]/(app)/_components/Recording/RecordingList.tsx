@@ -47,11 +47,11 @@ export function RecordingList({
 
     return (
         <div className={cn('app-recording__list', 'flex flex-col gap-3')}>
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 sm:flex-nowrap">
                 <p className="m-0 shrink-0 type-micro text-ink-muted">
                     {t('all')}
                 </p>
-                <div className="relative w-44 min-w-0">
+                <div className="relative w-full min-w-0 sm:w-44">
                     <Search className="pointer-events-none absolute top-1/2 left-2.5 size-3 -translate-y-1/2 text-muted-foreground" />
                     <Input
                         aria-label={t('search')}
