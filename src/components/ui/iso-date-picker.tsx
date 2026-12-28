@@ -5,7 +5,7 @@ import { CalendarIcon } from 'lucide-react';
 import * as React from 'react';
 
 import { Button } from '~/components/ui/button';
-import { Calendar, type CalendarWeekStart } from '~/components/ui/calendar';
+import type { CalendarWeekStart } from '~/components/ui/calendar';
 import { Input } from '~/components/ui/input';
 import {
     CALENDAR_POPOVER_CLASS,
@@ -14,6 +14,7 @@ import {
     PopoverContent,
     PopoverTrigger,
 } from '~/components/ui/popover';
+import { useLateWindow } from '~/components/useLateWindow';
 import { useOnLeave } from '~/components/useOnLeave';
 import { readTypedDate } from '~/lib/i18n/typedDate';
 import { useText } from '~/lib/i18n/useText';
@@ -21,6 +22,11 @@ import { parseLocalDate } from '~/lib/localDate';
 import { cn } from '~/lib/utilities';
 
 const ISO_DATE_FORMAT = 'yyyy-MM-dd';
+
+async function loadCalendar() {
+    const calendar = await import('~/components/ui/calendar');
+    return calendar.Calendar;
+}
 
 export function IsoDatePicker({
     'aria-describedby': ariaDescribedBy,
@@ -58,6 +64,7 @@ export function IsoDatePicker({
     const { format, t } = useText('common');
     const [isOpen, setIsOpen] = React.useState(false);
     useOnLeave(() => setIsOpen(false));
+    const Calendar = useLateWindow(loadCalendar, isOpen, setIsOpen);
     const [typed, setTyped] = React.useState<null | string>(null);
     const stored = value ?? '';
     const selected = parseLocalDate(stored);
@@ -65,7 +72,7 @@ export function IsoDatePicker({
     const maxDate = parseLocalDate(max);
     const written = selected === undefined ? stored : format.date(selected);
     return (
-        <Popover onOpenChange={setIsOpen} open={isOpen}>
+        <Popover onOpenChange={setIsOpen} open={isOpen && Calendar !== null}>
             <PopoverAnchor asChild>
                 <div className={cn('relative w-full', className)}>
                     <Input
@@ -119,24 +126,30 @@ export function IsoDatePicker({
                 aria-label={ariaLabel ?? t('datePicker.pickDate')}
                 className={CALENDAR_POPOVER_CLASS}
             >
-                <Calendar
-                    {...(selected && { defaultMonth: selected })}
-                    disabled={[
-                        ...(minDate === undefined ? [] : [{ before: minDate }]),
-                        ...(maxDate === undefined ? [] : [{ after: maxDate }]),
-                    ]}
-                    mode="single"
-                    onSelect={(date) => {
-                        onChange(
-                            date === undefined
-                                ? ''
-                                : formatDate(date, ISO_DATE_FORMAT),
-                        );
-                        setIsOpen(false);
-                    }}
-                    selected={selected}
-                    weekStartsOn={weekStartsOn}
-                />
+                {Calendar !== null && (
+                    <Calendar
+                        {...(selected && { defaultMonth: selected })}
+                        disabled={[
+                            ...(minDate === undefined
+                                ? []
+                                : [{ before: minDate }]),
+                            ...(maxDate === undefined
+                                ? []
+                                : [{ after: maxDate }]),
+                        ]}
+                        mode="single"
+                        onSelect={(date) => {
+                            onChange(
+                                date === undefined
+                                    ? ''
+                                    : formatDate(date, ISO_DATE_FORMAT),
+                            );
+                            setIsOpen(false);
+                        }}
+                        selected={selected}
+                        weekStartsOn={weekStartsOn}
+                    />
+                )}
             </PopoverContent>
         </Popover>
     );
