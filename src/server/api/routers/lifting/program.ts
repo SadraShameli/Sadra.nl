@@ -30,63 +30,20 @@ const NAME_LENGTH = 128;
 const SLUG_NAME_LENGTH = 80;
 
 export const liftingProgramRouter = createTRPCRouter({
-    advance: protectedProcedure
-        .input(idActionSchema)
-        .mutation(async ({ ctx, input }) => {
-            const enrollment = await ctx.db.query.liftingUserProgram.findFirst({
-                where: (u, { and: a, eq: equals }) =>
-                    a(equals(u.id, input.id), equals(u.userId, ctx.userId)),
-                with: { program: true },
-            });
-            if (!enrollment) {
-                throw new TRPCError({
-                    code: 'NOT_FOUND',
-                    message: errorText('lifting.enrollmentNotFound'),
-                });
-            }
-            const week =
-                enrollment.program.schedule.weeks[enrollment.currentWeek - 1];
-            if (!week) {
-                throw new TRPCError({
-                    code: 'BAD_REQUEST',
-                    message: errorText('lifting.programWeekInvalid'),
-                });
-            }
-            let nextDay = enrollment.currentDay + 1;
-            let nextWeek = enrollment.currentWeek;
-            let status = enrollment.status;
-            if (nextDay > week.days.length) {
-                nextDay = 1;
-                nextWeek += 1;
-            }
-            if (nextWeek > enrollment.program.schedule.weeks.length) {
-                status = USER_PROGRAM_STATUS.COMPLETED;
-                nextWeek = enrollment.program.schedule.weeks.length;
-                const finalWeek =
-                    enrollment.program.schedule.weeks[nextWeek - 1];
-                nextDay = finalWeek?.days.length ?? 1;
-            }
-            await ctx.db
-                .update(liftingUserProgram)
-                .set({
-                    currentDay: nextDay,
-                    currentWeek: nextWeek,
-                    status,
-                    updatedAt: new Date(),
-                })
-                .where(
-                    and(
-                        eq(liftingUserProgram.id, input.id),
-                        eq(liftingUserProgram.userId, ctx.userId),
-                    ),
-                );
-            return { currentDay: nextDay, currentWeek: nextWeek, status };
-        }),
-
     cloneToCustom: protectedProcedure
         .input(idActionSchema)
         .mutation(async ({ ctx, input }) => {
             const program = await ctx.db.query.liftingProgram.findFirst({
+                columns: {
+                    category: true,
+                    daysPerWeek: true,
+                    description: true,
+                    isOfficial: true,
+                    lengthWeeks: true,
+                    name: true,
+                    schedule: true,
+                    slug: true,
+                },
                 where: and(
                     eq(liftingProgram.id, input.id),
                     programVisibleTo(ctx.userId),
@@ -194,6 +151,7 @@ export const liftingProgramRouter = createTRPCRouter({
         .input(enrollProgramInputSchema)
         .mutation(async ({ ctx, input }) => {
             const program = await ctx.db.query.liftingProgram.findFirst({
+                columns: { id: true },
                 where: and(
                     eq(liftingProgram.id, input.programId),
                     programVisibleTo(ctx.userId),
@@ -231,6 +189,18 @@ export const liftingProgramRouter = createTRPCRouter({
         .input(exerciseSlugActionSchema)
         .query(async ({ ctx, input }) => {
             const row = await ctx.db.query.liftingProgram.findFirst({
+                columns: {
+                    category: true,
+                    daysPerWeek: true,
+                    description: true,
+                    id: true,
+                    isOfficial: true,
+                    lengthWeeks: true,
+                    name: true,
+                    schedule: true,
+                    slug: true,
+                    updatedAt: true,
+                },
                 where: and(
                     eq(liftingProgram.slug, input.slug),
                     programVisibleTo(ctx.userId),
@@ -248,16 +218,60 @@ export const liftingProgramRouter = createTRPCRouter({
     listMine: protectedProcedure.query(async ({ ctx }) => {
         const [owned, enrollments] = await Promise.all([
             ctx.db
-                .select()
+                .select({
+                    category: liftingProgram.category,
+                    daysPerWeek: liftingProgram.daysPerWeek,
+                    description: liftingProgram.description,
+                    id: liftingProgram.id,
+                    isOfficial: liftingProgram.isOfficial,
+                    lengthWeeks: liftingProgram.lengthWeeks,
+                    name: liftingProgram.name,
+                    slug: liftingProgram.slug,
+                })
                 .from(liftingProgram)
                 .where(eq(liftingProgram.ownerId, ctx.userId))
                 .orderBy(asc(liftingProgram.name)),
             ctx.db
-                .select()
+                .select({
+                    currentDay: liftingUserProgram.currentDay,
+                    currentWeek: liftingUserProgram.currentWeek,
+                    id: liftingUserProgram.id,
+                    oneRepMaxes: liftingUserProgram.oneRepMaxes,
+                    programId: liftingUserProgram.programId,
+                    startDate: liftingUserProgram.startDate,
+                    status: liftingUserProgram.status,
+                })
                 .from(liftingUserProgram)
                 .where(eq(liftingUserProgram.userId, ctx.userId)),
         ]);
         return { enrollments, owned };
+    }),
+
+    schedules: protectedProcedure.query(async ({ ctx }) => {
+        const followed = ctx.db
+            .select({ id: liftingUserProgram.programId })
+            .from(liftingUserProgram)
+            .where(
+                and(
+                    eq(liftingUserProgram.userId, ctx.userId),
+                    ne(
+                        liftingUserProgram.status,
+                        USER_PROGRAM_STATUS.COMPLETED,
+                    ),
+                ),
+            );
+        return ctx.db
+            .select({
+                programId: liftingProgram.id,
+                schedule: liftingProgram.schedule,
+            })
+            .from(liftingProgram)
+            .where(
+                and(
+                    inArray(liftingProgram.id, followed),
+                    programVisibleTo(ctx.userId),
+                ),
+            );
     }),
 
     unenroll: protectedProcedure

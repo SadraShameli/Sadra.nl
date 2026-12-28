@@ -20,8 +20,6 @@ export const liftingErrorMessages = {
     programNotCloned: 'The program could not be duplicated. Try again.',
     programNotCreated: 'The program could not be added. Try again.',
     programNotFound: 'This program was not found. Reload the page.',
-    programWeekInvalid:
-        'The program does not have this week. Choose another week.',
     repsFormat: 'Enter a number, or a range like 8-12',
     rirRange: 'Enter a number from 0 to 10',
     routineNotCreated: 'The routine could not be added. Try again.',

@@ -121,6 +121,7 @@ const SCREENS: readonly {
             <ProgramsLibrary
                 exerciseNames={{}}
                 officialPrograms={[OFFICIAL_PROGRAM]}
+                pendingSchedule={OFFICIAL_PROGRAM.schedule}
             />
         ),
         texts: [

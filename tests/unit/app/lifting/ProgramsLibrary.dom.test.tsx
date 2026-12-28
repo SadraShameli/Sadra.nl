@@ -16,7 +16,6 @@ const PROGRAM_NAME = 'Two day plan';
 const PROGRAM_HREF = '/profile/lifting/programs/two-day-plan';
 
 const harness = vi.hoisted(() => ({
-    advanced: [] as unknown[],
     deleted: [] as unknown[],
     enrollments: [] as unknown[],
     listMineInvalidate: vi.fn(() => Promise.resolve()),
@@ -84,11 +83,6 @@ vi.mock('~/trpc/react', async () => {
         procedures: {
             lifting: {
                 program: {
-                    advance: {
-                        mutation: mutation(harness.advanced, {
-                            status: 'active',
-                        }),
-                    },
                     deleteCustom: {
                         mutation: mutation(harness.deleted),
                     },
@@ -99,6 +93,13 @@ vi.mock('~/trpc/react', async () => {
                                 owned: [program],
                             },
                             isLoading: false,
+                        }),
+                    },
+                    schedules: {
+                        query: () => ({
+                            data: [
+                                { programId: program.id, schedule: program.schedule },
+                            ],
                         }),
                     },
                     unenroll: {
@@ -144,7 +145,6 @@ describe('ProgramsLibrary active enrollment', () => {
 
     beforeEach(() => {
         vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-        harness.advanced.length = 0;
         harness.deleted.length = 0;
         harness.enrollments = [ACTIVE];
         harness.listMineInvalidate.mockClear();
@@ -173,7 +173,9 @@ describe('ProgramsLibrary active enrollment', () => {
             (candidate) => candidate.textContent.includes('Mark day done'),
         );
         act(() => button?.click());
-        expect(harness.advanced).toEqual([{ id: ENROLLMENT_ID }]);
+        expect(harness.updated).toEqual([
+            { currentDay: 2, currentWeek: 1, id: ENROLLMENT_ID },
+        ]);
         expect(harness.listMineInvalidate).toHaveBeenCalledOnce();
         expect(container.textContent).toContain('Day 1: Upper');
         expect(container.textContent).toContain('3 × 5');

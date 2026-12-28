@@ -25,7 +25,6 @@ export function enrollmentActions(
             ? [
                   {
                       icon: Pause,
-                      isDisabled: pause.isPending,
                       kind: RowActionKind.Select,
                       label: t('programs.pause'),
                       onSelect: () =>
@@ -40,7 +39,6 @@ export function enrollmentActions(
             ? [
                   {
                       icon: Play,
-                      isDisabled: resume.isPending,
                       kind: RowActionKind.Select,
                       label: t('programs.resume'),
                       onSelect: () =>

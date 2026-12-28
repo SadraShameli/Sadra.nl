@@ -15,7 +15,7 @@ import {
     programDescription,
     programName,
 } from '~/lib/lifting/programs/BuiltInProgramText';
-import { USER_PROGRAM_STATUS } from '~/lib/lifting/types';
+import { type ProgramSchedule, USER_PROGRAM_STATUS } from '~/lib/lifting/types';
 import { useTRPC } from '~/trpc/react';
 
 import { ActiveProgram } from './programs/ActiveProgram';
@@ -29,25 +29,27 @@ import {
 import {
     type Enrollment,
     enrollmentIn,
-    type Program,
+    type ListedProgram,
+    useMyPrograms,
     useProgramActions,
 } from './programs/useEnrollment';
 
 export function ProgramsLibrary({
     exerciseNames,
     officialPrograms,
+    pendingSchedule,
 }: {
     readonly exerciseNames: ExerciseNames;
-    readonly officialPrograms: readonly Program[];
+    readonly officialPrograms: readonly ListedProgram[];
+    readonly pendingSchedule?: ProgramSchedule | undefined;
 }) {
     const { t } = useText('lifting');
     const api = useTRPC();
-    const mine = useQuery(api.lifting.program.listMine.queryOptions());
+    const { enrollments, mine, owned } = useMyPrograms();
+    const schedules = useQuery(api.lifting.program.schedules.queryOptions());
     const settings = useQuery(api.lifting.settings.get.queryOptions());
     const unitWeight = settings.data?.unitWeight ?? 'kg';
 
-    const enrollments = mine.data?.enrollments ?? [];
-    const owned = mine.data?.owned ?? [];
     const programs = new Map(
         [...officialPrograms, ...owned].map((program) => [program.id, program]),
     );
@@ -70,7 +72,10 @@ export function ProgramsLibrary({
 
     return (
         <div className="flex flex-col gap-6">
-            <LoadNotice noun={t('nouns.programs')} query={mine} />
+            <LoadNotice
+                noun={t('nouns.programs')}
+                query={mine.isError ? mine : schedules}
+            />
             <LoadNotice noun={t('nouns.unitSettings')} query={settings} />
             <ToolPanel title={t('programs.browse')}>
                 {officialPrograms.length === 0 ? (
@@ -103,6 +108,12 @@ export function ProgramsLibrary({
                                 key={enrollment.id}
                                 names={exerciseNames}
                                 program={program}
+                                schedule={
+                                    schedules.data?.find(
+                                        ({ programId }) =>
+                                            programId === program.id,
+                                    )?.schedule ?? pendingSchedule
+                                }
                                 unitWeight={unitWeight}
                             />
                         ))}
@@ -143,7 +154,7 @@ function OfficialProgram({
     program,
 }: {
     readonly isEnrolled: boolean;
-    readonly program: Program;
+    readonly program: ListedProgram;
 }) {
     const { t } = useText('lifting');
     const common = useText('common');
@@ -171,7 +182,7 @@ function OwnProgram({
 }: {
     readonly enrollment: Enrollment | undefined;
     readonly isOwned: boolean;
-    readonly program: Program;
+    readonly program: ListedProgram;
 }) {
     const text = useText('lifting');
     const { t } = text;
@@ -196,9 +207,6 @@ function OwnProgram({
                               )
                             : []),
                     ]}
-                    isPending={
-                        actions.remove.isPending || actions.unenroll.isPending
-                    }
                     label={name}
                 />
             }
@@ -233,9 +241,9 @@ function OwnProgram({
 }
 
 function programOf(
-    programs: ReadonlyMap<string, Program>,
+    programs: ReadonlyMap<string, ListedProgram>,
     enrollment: Enrollment,
-): readonly { readonly enrollment: Enrollment; readonly program: Program }[] {
+): readonly { readonly enrollment: Enrollment; readonly program: ListedProgram }[] {
     const program = programs.get(enrollment.programId);
     return program === undefined ? [] : [{ enrollment, program }];
 }

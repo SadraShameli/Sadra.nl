@@ -31,8 +31,6 @@ export const dutchLiftingErrorMessages: Translated<
     programNotCreated:
         'Het programma kon niet worden toegevoegd. Probeer het opnieuw.',
     programNotFound: 'Dit programma is niet gevonden. Herlaad de pagina.',
-    programWeekInvalid:
-        'Het programma heeft deze week niet. Kies een andere week.',
     repsFormat: 'Vul een getal in, of een bereik zoals 8-12',
     rirRange: 'Vul een getal van 0 tot 10 in',
     routineNotCreated:
