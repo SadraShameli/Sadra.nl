@@ -30,7 +30,7 @@ export default function AccountingRunDetailPage({
                 <Suspense
                     fallback={
                         <PendingPage>
-                            <RunDetail initial={undefined} />
+                            <RunDetail id={undefined} />
                         </PendingPage>
                     }
                 >
@@ -61,7 +61,7 @@ async function AccountingRunDetailContent({
     ]);
     return (
         <HydrateClient>
-            <RunDetail initial={run} />
+            <RunDetail id={run.id} />
         </HydrateClient>
     );
 }

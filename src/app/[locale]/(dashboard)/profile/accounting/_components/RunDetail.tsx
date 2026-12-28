@@ -15,11 +15,12 @@ import { Badge } from '~/components/ui/badge';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { SkeletonText } from '~/components/ui/skeleton';
 import { useDisplayDateTime } from '~/components/useDisplayDateTime';
+import type { RunId } from '~/lib/accounting/core/ids';
 import type { Booking, LedgerReference } from '~/lib/accounting/core/types';
 import type { RunStatus } from '~/lib/accounting/runs/types';
 import { useText } from '~/lib/i18n/useText';
 import { routes } from '~/lib/site/routes';
-import { type RouterOutputs, useTRPC } from '~/trpc/react';
+import { useTRPC } from '~/trpc/react';
 
 import { BookingsTable } from './BookingsTable';
 import { RunFigures } from './RunFigures';
@@ -35,8 +36,6 @@ import { useNewestEntry } from './useNewestEntry';
 import { type PostingCounts, useRunPosting } from './useRunPosting';
 import { useSentToast } from './useSentToast';
 
-type RunDetailData = RouterOutputs['accounting']['runs']['get'];
-
 const PUSHABLE_STATUSES: ReadonlySet<RunStatus> = new Set([
     'failed',
     'partial',
@@ -50,7 +49,7 @@ const NO_BREAK_SPACE = '\u{A0}';
 const STEADY_TITLE_CLASS =
     'md:**:data-[slot=card-header]:[&>div:first-child]:flex md:**:data-[slot=card-header]:[&>div:first-child]:min-h-9 md:**:data-[slot=card-header]:[&>div:first-child]:items-center';
 
-export function RunDetail({ initial }: { initial: RunDetailData | undefined }) {
+export function RunDetail({ id }: { readonly id: RunId | undefined }) {
     const { format, t } = useText('accounting.runs.detail');
     const pushText = useTranslations('accounting.runs.push');
     const label = useTranslations('accounting.labels');
@@ -60,11 +59,11 @@ export function RunDetail({ initial }: { initial: RunDetailData | undefined }) {
     const api = useTRPC();
     const runQ = useQuery(
         api.accounting.runs.get.queryOptions(
-            { id: initial?.id ?? '' },
-            { enabled: initial !== undefined },
+            { id: id ?? '' },
+            { enabled: id !== undefined },
         ),
     );
-    const run = runQ.data ?? initial;
+    const run = runQ.data;
 
     const { bookings, editBooking, isSaving } = useBookingEdits(
         run?.bookings ?? NO_BOOKINGS,
@@ -170,10 +169,7 @@ export function RunDetail({ initial }: { initial: RunDetailData | undefined }) {
                 }
             />
             <div className="flex flex-col gap-6">
-                <LoadNotice
-                    noun={loads('run')}
-                    query={{ ...runQ, data: run }}
-                />
+                <LoadNotice noun={loads('run')} query={runQ} />
                 <LoadNotice noun={loads('connections')} query={credentialsQ} />
                 <LoadNotice noun={loads('rules')} query={rulesQ} />
 

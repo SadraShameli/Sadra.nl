@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { createTRPCClient, routerType } from '@trpc/client';
 import { createTRPCOptionsProxy } from '@trpc/tanstack-react-query';
-import { act, type ComponentProps } from 'react';
+import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -24,6 +24,7 @@ import { CredentialId, LedgerId, RunId } from '~/lib/accounting/core/ids';
 import { formatDisplayDateTime } from '~/lib/format';
 import type { AppRouter } from '~/server/api/root';
 import { createQueryClient } from '~/trpc/query-client';
+import type { RouterOutputs } from '~/trpc/react';
 
 import { AnsweringTrpc } from './AnsweringTrpc';
 
@@ -32,7 +33,7 @@ interface BookingUpdate {
     readonly txnId: string;
 }
 
-type Run = NonNullable<ComponentProps<typeof RunDetail>['initial']>;
+type Run = RouterOutputs['accounting']['runs']['get'];
 
 const toast = vi.hoisted(() => ({
     error: vi.fn(),
@@ -215,7 +216,7 @@ describe('posting from the run page', () => {
             root.render(
                 <AnsweringTrpc answer={answer} client={client}>
                     <HydrationBoundary state={sent}>
-                        <RunDetail initial={run} />
+                        <RunDetail id={run.id} />
                     </HydrationBoundary>
                 </AnsweringTrpc>,
             );

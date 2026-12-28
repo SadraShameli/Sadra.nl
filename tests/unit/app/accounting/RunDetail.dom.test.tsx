@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { act, type ComponentProps } from 'react';
+import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -19,8 +19,9 @@ import {
 } from '~/lib/accounting/core/ids';
 import { formatDisplayDateTime } from '~/lib/format';
 import { routes } from '~/lib/site/routes';
+import type { RouterOutputs } from '~/trpc/react';
 
-type Run = NonNullable<ComponentProps<typeof RunDetail>['initial']>;
+type Run = RouterOutputs['accounting']['runs']['get'];
 
 const harness = vi.hoisted(() => {
     const page: { run: unknown } = { run: null };
@@ -180,7 +181,7 @@ describe('the run page', () => {
         act(() => {
             root.render(
                 <QueryClientProvider client={client}>
-                    <RunDetail initial={run} />
+                    <RunDetail id={run.id} />
                 </QueryClientProvider>,
             );
         });
