@@ -5,9 +5,8 @@ import {
     desc,
     eq,
     gte,
-    inArray,
     isNull,
-    or,
+    min,
     type SQL,
     sql,
 } from 'drizzle-orm';
@@ -136,11 +135,15 @@ async function loadAssessments(
 ): Promise<OverviewAssessment[]> {
     const isOwn = eq(tradeAssessments.userId, userId);
     const newest = db
-        .select({ id: tradeAssessments.id })
+        .select({ createdAt: tradeAssessments.createdAt })
         .from(tradeAssessments)
         .where(isOwn)
         .orderBy(desc(tradeAssessments.createdAt))
-        .limit(SHOWN_TRADES);
+        .limit(SHOWN_TRADES)
+        .as('newest');
+    const oldestShown = db
+        .select({ createdAt: min(newest.createdAt) })
+        .from(newest);
     const rows = await db
         .select({
             createdAt: tradeAssessments.createdAt,
@@ -155,9 +158,9 @@ async function loadAssessments(
         .where(
             and(
                 isOwn,
-                or(
-                    gte(tradeAssessments.createdAt, since),
-                    inArray(tradeAssessments.id, newest),
+                gte(
+                    tradeAssessments.createdAt,
+                    sql`least(${since}::timestamptz, ${oldestShown})`,
                 ),
             ),
         )
