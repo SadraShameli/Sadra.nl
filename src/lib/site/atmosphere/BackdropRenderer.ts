@@ -1,6 +1,6 @@
 import type { ColorMode } from '~/lib/theme';
 
-import type { Backdrop } from './Backdrop';
+import { Backdrop } from './Backdrop';
 import { backdropColors } from './BackdropColors';
 import {
     BACKDROP_FRAGMENT_SHADER,
@@ -9,6 +9,7 @@ import {
 import { linkedProgram } from './glProgram';
 import { clearCanvas, pixelRatio } from './PointCloud';
 
+const SOFT_PIXEL_RATIO = 1;
 const ONE_TRIANGLE = new Float32Array([-1, -1, 3, -1, -1, 3]);
 
 export interface BackdropFrame {
@@ -27,7 +28,7 @@ export class BackdropRenderer {
     constructor(
         private readonly canvas: HTMLCanvasElement,
         private readonly gl: WebGL2RenderingContext,
-        backdrop: Backdrop,
+        private readonly backdrop: Backdrop,
         mode: ColorMode,
         isNight: boolean,
     ) {
@@ -53,6 +54,12 @@ export class BackdropRenderer {
         gl.uniform3fv(uniform('uColors'), backdropColors(backdrop, mode));
     }
 
+    private pixelRatio(): number {
+        return this.backdrop === Backdrop.Silk
+            ? SOFT_PIXEL_RATIO
+            : pixelRatio();
+    }
+
     dispose(): void {
         clearCanvas(this.canvas, this.gl);
         this.gl.deleteBuffer(this.buffer);
@@ -61,10 +68,11 @@ export class BackdropRenderer {
 
     draw({ fade, seconds }: BackdropFrame): void {
         const { canvas, gl } = this;
-        clearCanvas(canvas, gl);
+        const ratio = this.pixelRatio();
+        clearCanvas(canvas, gl, ratio);
         if (fade === 0) return;
         gl.uniform1f(this.fade, fade);
-        gl.uniform1f(this.pixels, pixelRatio());
+        gl.uniform1f(this.pixels, ratio);
         gl.uniform1f(this.time, seconds);
         gl.uniform2f(this.view, canvas.clientWidth, canvas.clientHeight);
         gl.drawArrays(gl.TRIANGLES, 0, 3);

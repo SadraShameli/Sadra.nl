@@ -130,12 +130,13 @@ const vec3 PATCHES[6] = vec3[6](
 vec3 paint(vec2 pixel) {
     vec2 spot = pixel / uView;
     float wave = TURN * uTime / WAVE_SECONDS;
+    vec2 bend = 0.08 * vec2(noise(spot * 1.9), noise(spot * 1.9 + 9.0));
     float total = 0.0;
     float place = 0.0;
     for (int index = 0; index < 6; index++) {
         float seed = float(index);
         vec2 middle = PATCHES[index].xy + 0.05 * vec2(sin(wave + seed * 2.1), cos(wave * 0.8 + seed * 1.3));
-        vec2 away = spot - middle + 0.08 * vec2(noise(spot * 1.9 + seed), noise(spot * 1.9 + seed + 9.0));
+        vec2 away = spot - middle + bend;
         float weight = exp(-dot(away, away) / 0.075);
         total += weight;
         place += weight * PATCHES[index].z;

@@ -71,9 +71,10 @@ export class PointCloud<Uniform extends string> {
 export function clearCanvas(
     canvas: HTMLCanvasElement,
     gl: WebGL2RenderingContext,
+    ratio = pixelRatio(),
 ): void {
-    const width = Math.round(canvas.clientWidth * pixelRatio());
-    const height = Math.round(canvas.clientHeight * pixelRatio());
+    const width = Math.round(canvas.clientWidth * ratio);
+    const height = Math.round(canvas.clientHeight * ratio);
     if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
