@@ -1,7 +1,8 @@
 import { z } from 'zod';
 
 import { FirmId } from '~/lib/prop-calculator/core/FirmId';
-import { fraction, fractionSchema } from '~/lib/prop-calculator/core/lib/units';
+import { fraction } from '~/lib/prop-calculator/core/lib/units';
+import { fractionSchema } from '~/lib/prop-calculator/core/lib/unitSchemas';
 import {
     EdgeShape,
     TradeCostBasis,

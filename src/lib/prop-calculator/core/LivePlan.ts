@@ -28,8 +28,8 @@ import {
     type Fraction0to1,
     isAtOrBelowWithinCentTolerance,
     ONE_CENT,
-    payoutRequestSizeSchema,
 } from './lib/units';
+import { payoutRequestSizeSchema } from './lib/unitSchemas';
 import {
     createInitialLiveAccountState,
     type LiveAccountState,
