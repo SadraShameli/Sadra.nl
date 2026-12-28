@@ -2,6 +2,7 @@ import { and, eq } from 'drizzle-orm';
 import 'server-only';
 import { z } from 'zod';
 
+import { allInOrder } from '~/lib/allInOrder';
 import {
     PropAccountRepo,
     PropQuotaGuard,
@@ -55,14 +56,18 @@ export const propCopyGroupRouter = createTRPCRouter({
                         stored,
                         ModeledOperation.CopyGroup,
                     );
-                    await assertCopyGroupAcceptsStages(
-                        repo,
-                        input.copyGroupId,
-                        [stored.stage],
-                        stored.id,
-                    );
                 }
-                await quotas.assertWithin(PropQuota.Events, 1);
+                await allInOrder([
+                    input.copyGroupId === null
+                        ? Promise.resolve()
+                        : assertCopyGroupAcceptsStages(
+                              repo,
+                              input.copyGroupId,
+                              [stored.stage],
+                              stored.id,
+                          ),
+                    quotas.assertWithin(PropQuota.Events, 1),
+                ]);
                 const now = new Date();
                 const [row] = await tx
                     .update(propAccount)
@@ -121,8 +126,10 @@ export const propCopyGroupRouter = createTRPCRouter({
         .mutation(({ ctx, input }) =>
             ctx.db.transaction(async (tx) => {
                 const repo = new PropAccountRepo(tx, ctx.userId);
-                const group = await repo.loadOwnedCopyGroupOrThrow(input.id);
-                const members = await repo.listAccountRefsIn(group.id);
+                const [group, members] = await allInOrder([
+                    repo.loadOwnedCopyGroupOrThrow(input.id),
+                    repo.listAccountRefsIn(input.id),
+                ]);
                 if (members.length > 0) {
                     const now = new Date();
                     await tx

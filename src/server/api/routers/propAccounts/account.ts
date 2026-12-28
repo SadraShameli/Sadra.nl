@@ -2,6 +2,7 @@ import { and, eq } from 'drizzle-orm';
 import 'server-only';
 import { z } from 'zod';
 
+import { allInOrder } from '~/lib/allInOrder';
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';
 import {
     type AccountEventChange,
@@ -375,14 +376,19 @@ export const propAccountRouter = createTRPCRouter({
                 const isPurchaseMoved =
                     input.purchasedOn !== stored.purchasedOn;
                 if (isPurchaseMoved) {
+                    const [earliestEventOn, earliestViolationOn] =
+                        await allInOrder([
+                            repo.earliestLifecycleEventOn(stored.id),
+                            repo.earliestViolationOn(stored.id),
+                        ]);
                     assertPurchaseBefore(
                         input.purchasedOn,
-                        await repo.earliestLifecycleEventOn(stored.id),
+                        earliestEventOn,
                         PurchaseBound.LifecycleEvent,
                     );
                     assertPurchaseBefore(
                         input.purchasedOn,
-                        await repo.earliestViolationOn(stored.id),
+                        earliestViolationOn,
                         PurchaseBound.RuleViolation,
                     );
                 }
@@ -475,16 +481,18 @@ export const propAccountRouter = createTRPCRouter({
                 assertLiveStartsDocumented([
                     { account: values, label: stored.label, plan },
                 ]);
-                await assertUpgradeKeepsAccount(repo, stored, input, plan);
-                await assertStoredSnapshotsFit(
-                    repo,
-                    tx,
-                    ctx.userId,
-                    upgraded,
-                    plan,
-                );
-                await assertFundedBeforeLifecycle(repo, stored, plan);
-                await quotas.assertWithin(PropQuota.Events, 1);
+                await allInOrder([
+                    assertUpgradeKeepsAccount(repo, stored, input, plan),
+                    assertStoredSnapshotsFit(
+                        repo,
+                        tx,
+                        ctx.userId,
+                        upgraded,
+                        plan,
+                    ),
+                    assertFundedBeforeLifecycle(repo, stored, plan),
+                    quotas.assertWithin(PropQuota.Events, 1),
+                ]);
                 const now = new Date();
                 const planRulesFingerprintValue =
                     await planRulesFingerprint(plan);
@@ -761,11 +769,13 @@ async function insertAccounts(
     rows: readonly AccountCreateInput[],
 ): Promise<OwnedAccount[]> {
     const repo = new PropAccountRepo(tx, userId);
-    await assertExternalFirmOwned(repo, externalFirmIdsOf(rows));
-    await assertReplacedAccountsOwned(
-        repo,
-        rows.flatMap((row) => row.replacesAccountId ?? []),
-    );
+    await allInOrder([
+        assertExternalFirmOwned(repo, externalFirmIdsOf(rows)),
+        assertReplacedAccountsOwned(
+            repo,
+            rows.flatMap((row) => row.replacesAccountId ?? []),
+        ),
+    ]);
     const roundIds = new Set(rows.flatMap((row) => row.roundId ?? []));
     for (const roundId of roundIds) {
         const round = await loadOpenOwnedRoundOrThrow(repo, roundId);
@@ -777,18 +787,20 @@ async function insertAccounts(
         }
     }
     const groupIds = new Set(rows.flatMap((row) => row.copyGroupId ?? []));
-    for (const groupId of groupIds) {
-        await assertOwnedCopyGroupAcceptsStages(
-            repo,
-            groupId,
-            rows
-                .filter((row) => row.copyGroupId === groupId)
-                .map((row) => row.stage),
-            null,
-        );
-    }
-    await quotas.assertWithin(PropQuota.Accounts, rows.length);
-    await quotas.assertWithin(PropQuota.Events, rows.length);
+    await allInOrder([
+        ...Array.from(groupIds, (groupId) =>
+            assertOwnedCopyGroupAcceptsStages(
+                repo,
+                groupId,
+                rows
+                    .filter((row) => row.copyGroupId === groupId)
+                    .map((row) => row.stage),
+                null,
+            ),
+        ),
+        quotas.assertWithin(PropQuota.Accounts, rows.length),
+        quotas.assertWithin(PropQuota.Events, rows.length),
+    ]);
     const fingerprints = await Promise.all(rows.map(rowPlanRulesFingerprint));
     const created = await tx
         .insert(propAccount)

@@ -2,6 +2,7 @@ import { and, eq } from 'drizzle-orm';
 import 'server-only';
 import { z } from 'zod';
 
+import { allInOrder } from '~/lib/allInOrder';
 import { PropAccountRepo, PropQuotaGuard } from '~/lib/prop-accounts/server';
 import { PropQuota, PropRecord } from '~/lib/schemas/propAccountOutputs';
 import {
@@ -40,13 +41,15 @@ export const propDecisionRouter = createTRPCRouter({
                 );
                 assertModeledForOperation(account, ModeledOperation.PlanRules);
                 assertStageMatchesAccount(account, input.stage);
-                if (input.snapshotId !== null) {
-                    await repo.loadOwnedSnapshotOrThrow(
-                        input.snapshotId,
-                        input.accountId,
-                    );
-                }
-                await quotas.assertWithin(PropQuota.Decisions, 1);
+                await allInOrder([
+                    input.snapshotId === null
+                        ? Promise.resolve()
+                        : repo.loadOwnedSnapshotOrThrow(
+                              input.snapshotId,
+                              input.accountId,
+                          ),
+                    quotas.assertWithin(PropQuota.Decisions, 1),
+                ]);
                 const [row] = await tx
                     .insert(propSizingDecision)
                     .values({ ...input, userId: ctx.userId })

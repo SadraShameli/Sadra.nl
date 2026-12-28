@@ -2,6 +2,7 @@ import { and, eq, ne } from 'drizzle-orm';
 import 'server-only';
 import { z } from 'zod';
 
+import { allInOrder } from '~/lib/allInOrder';
 import { errorText, errorTextList } from '~/lib/i18n/ErrorText';
 import {
     compareText,
@@ -63,12 +64,10 @@ export const propViolationRouter = createTRPCRouter({
                         repo.loadOwnedAccountRefOrThrow(input.accountId, true),
                     errorText('propAccounts.notOwned.violationAccount'),
                 );
-                await assertViolationLinks(repo, account, input);
-                const existing = await existingDecisionViolation(
-                    tx,
-                    ctx.userId,
-                    input,
-                );
+                const [, existing] = await allInOrder([
+                    assertViolationLinks(repo, account, input),
+                    existingDecisionViolation(tx, ctx.userId, input),
+                ]);
                 if (existing !== null) return existing;
                 await quotas.assertWithin(PropQuota.Violations, 1);
                 const [row] = await tx
@@ -122,13 +121,15 @@ export const propViolationRouter = createTRPCRouter({
                     violation.accountId,
                     true,
                 );
-                await assertViolationLinks(repo, account, input);
-                const duplicate = await existingDecisionViolation(
-                    tx,
-                    ctx.userId,
-                    { ...input, accountId: violation.accountId },
-                    violation.id,
-                );
+                const [, duplicate] = await allInOrder([
+                    assertViolationLinks(repo, account, input),
+                    existingDecisionViolation(
+                        tx,
+                        ctx.userId,
+                        { ...input, accountId: violation.accountId },
+                        violation.id,
+                    ),
+                ]);
                 if (duplicate !== null) {
                     const kind = errorText(
                         `propAccounts.ruleViolationKind.${input.kind}`,

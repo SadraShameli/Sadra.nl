@@ -35,12 +35,7 @@ export const propEdgeRouter = createTRPCRouter({
         .input(edgeRangeSchema)
         .output(edgeReportSchema)
         .query(async ({ ctx, input }) => {
-            const rulebook =
-                (await new PropAccountRepo(
-                    ctx.db,
-                    ctx.userId,
-                ).loadRulebookParameters()) ?? DEFAULT_RULEBOOK;
-            const rows = await ctx.db
+            const storedTrades = ctx.db
                 .select({
                     createdAt: tradeAssessments.createdAt,
                     grade: tradeAssessments.grade,
@@ -66,6 +61,11 @@ export const propEdgeRouter = createTRPCRouter({
                 )
                 .orderBy(desc(tradeAssessments.createdAt))
                 .limit(MAX_EDGE_TRADES + 1);
+            const [storedRulebook, rows] = await Promise.all([
+                new PropAccountRepo(ctx.db, ctx.userId).loadRulebookParameters(),
+                storedTrades,
+            ]);
+            const rulebook = storedRulebook ?? DEFAULT_RULEBOOK;
             return {
                 summary: edgeSummary(
                     rows.slice(0, MAX_EDGE_TRADES),

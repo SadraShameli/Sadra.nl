@@ -2,6 +2,7 @@ import { and, eq, inArray } from 'drizzle-orm';
 import 'server-only';
 import { z } from 'zod';
 
+import { allInOrder } from '~/lib/allInOrder';
 import { errorText } from '~/lib/i18n/ErrorText';
 import {
     type AccountEventChange,
@@ -119,10 +120,14 @@ export const propEventRouter = createTRPCRouter({
                         { account: stored, label: stored.label, plan },
                     ]);
                 }
+                const [latestEventOn, impliedPassOn] = await allInOrder([
+                    repo.latestLifecycleEventOn(stored.id),
+                    impliedPassBound(repo, stored, facts),
+                ]);
                 assertInOrder(
                     stored,
-                    await repo.latestLifecycleEventOn(stored.id),
-                    await impliedPassBound(repo, stored, facts),
+                    latestEventOn,
+                    impliedPassOn,
                     input.occurredOn,
                 );
                 const movedLive: MovedLiveAccount = {
@@ -463,13 +468,14 @@ async function suspensionsOf({
             );
         }
     }
-    for (const sibling of siblings) {
-        assertInOrder(
-            sibling.account,
-            await repo.latestLifecycleEventOn(sibling.account.id),
-            await impliedPassBound(repo, sibling.account, sibling.facts),
-            occurredOn,
-        );
-    }
+    await allInOrder(
+        siblings.map(async ({ account, facts }) => {
+            const [latestEventOn, impliedPassOn] = await allInOrder([
+                repo.latestLifecycleEventOn(account.id),
+                impliedPassBound(repo, account, facts),
+            ]);
+            assertInOrder(account, latestEventOn, impliedPassOn, occurredOn);
+        }),
+    );
     return siblings.map((sibling) => ({ account: sibling.account }));
 }
