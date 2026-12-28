@@ -5,6 +5,7 @@ import {
     pageMetadata,
     readPageName,
 } from '~/app/[locale]/(dashboard)/_components/readPageName';
+import { SessionHydrator } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SessionHydrator';
 import { ACCOUNT_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import { AccountsPageHeader } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/AccountsPageHeader';
 import {
@@ -52,7 +53,7 @@ export default async function PropAccountsFirmsPage() {
 }
 
 async function PropAccountsFirmsContent() {
-    await requireSessionUser(
+    const user = await requireSessionUser(
         loginRedirectFor(routes.propCalculator.accounts.firms),
     );
     await Promise.all([
@@ -69,6 +70,7 @@ async function PropAccountsFirmsContent() {
     ]);
     return (
         <HydrateClient>
+            <SessionHydrator session={{ user: { id: user.id } }} />
             <FirmsView />
         </HydrateClient>
     );

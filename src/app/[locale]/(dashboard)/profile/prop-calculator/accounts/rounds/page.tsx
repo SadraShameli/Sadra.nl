@@ -5,6 +5,7 @@ import {
     pageMetadata,
     readPageName,
 } from '~/app/[locale]/(dashboard)/_components/readPageName';
+import { SessionHydrator } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/SessionHydrator';
 import { ACCOUNT_LIST_INPUT } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/accountListFilters';
 import {
     EVENT_LIST_INPUT,
@@ -53,7 +54,7 @@ async function PropAccountsRoundsContent({
 }: {
     readonly title: string;
 }) {
-    await requireSessionUser(
+    const user = await requireSessionUser(
         loginRedirectFor(routes.propCalculator.accounts.rounds),
     );
     await Promise.all([
@@ -71,6 +72,7 @@ async function PropAccountsRoundsContent({
     ]);
     return (
         <HydrateClient>
+            <SessionHydrator session={{ user: { id: user.id } }} />
             <RoundsView title={title} />
         </HydrateClient>
     );
