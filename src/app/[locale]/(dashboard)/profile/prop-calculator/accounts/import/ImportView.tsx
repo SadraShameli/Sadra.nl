@@ -24,11 +24,11 @@ import {
     ErrorNoticeTitle,
     QueryErrorNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
+import { messageWithConsequence } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
 import {
     PropChange,
     useRefreshAfter,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/useRefreshAfter';
-import { messageWithConsequence } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/sentenceText';
 import { useHoldUnsaved } from '~/components/NavigationBlocker';
 import { useIsPagePending } from '~/components/PendingPage';
 import { RetryFailedLoads } from '~/components/RetryFailedLoads';

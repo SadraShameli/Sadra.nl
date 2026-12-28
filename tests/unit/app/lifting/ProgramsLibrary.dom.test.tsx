@@ -102,7 +102,10 @@ vi.mock('~/trpc/react', async () => {
                     schedules: {
                         query: () => ({
                             data: [
-                                { programId: program.id, schedule: program.schedule },
+                                {
+                                    programId: program.id,
+                                    schedule: program.schedule,
+                                },
                             ],
                         }),
                     },

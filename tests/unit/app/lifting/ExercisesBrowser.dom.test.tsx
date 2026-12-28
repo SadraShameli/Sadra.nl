@@ -27,15 +27,7 @@ vi.mock('~/trpc/react', async () => {
             variables: undefined,
         }),
     });
-    const exercise = {
-        equipment: 'barbell',
-        force: 'push',
-        instructions: 'Lie face down.',
-        mechanic: 'compound',
-        primaryMuscle: 'chest',
-        secondaryMuscles: ['triceps'],
-        tags: ['garage'],
-    };
+    const exercise = { equipment: 'barbell', primaryMuscle: 'chest' };
     return trpcDoubleReact({
         procedures: {
             lifting: {
@@ -50,6 +42,13 @@ vi.mock('~/trpc/react', async () => {
                                     id: 'own',
                                     isCustom: true,
                                     name: 'Garage press',
+                                    own: {
+                                        force: 'push',
+                                        instructions: 'Lie face down.',
+                                        mechanic: 'compound',
+                                        secondaryMuscles: ['triceps'],
+                                        tags: ['garage'],
+                                    },
                                     slug: 'garage-press',
                                 },
                                 {
@@ -57,6 +56,7 @@ vi.mock('~/trpc/react', async () => {
                                     id: 'library',
                                     isCustom: false,
                                     name: 'Barbell Bench Press',
+                                    own: null,
                                     slug: 'barbell-bench-press',
                                 },
                             ].flatMap((row) =>
@@ -66,6 +66,7 @@ vi.mock('~/trpc/react', async () => {
                                           ...row,
                                           id: `${row.id}-${String(index)}`,
                                           isCustom: false,
+                                          own: null,
                                       })),
                             ),
                             isError: false,

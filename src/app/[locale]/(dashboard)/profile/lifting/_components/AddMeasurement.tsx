@@ -18,7 +18,7 @@ export function AddMeasurement() {
     const { t } = useText('lifting');
     const [isOpen, setIsOpen] = useState(false);
     useOnLeave(() => setIsOpen(false));
-    const MeasurementDialog = useLateWindow(
+    const { Part: MeasurementDialog } = useLateWindow(
         loadMeasurementDialog,
         isOpen,
         setIsOpen,

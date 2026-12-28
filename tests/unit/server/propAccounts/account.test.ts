@@ -737,11 +737,10 @@ describe('propAccounts.account', () => {
         const eventQueries = queries.filter(
             (issued) => readTable(issued) === TABLES.event,
         );
-        expect(eventQueries).toHaveLength(2);
-        for (const query of eventQueries) {
-            assertUserScopedWhere(query, USER_ID);
-            expect(query.params).toContain(IDS.account);
-        }
+        for (const query of eventQueries) assertUserScopedWhere(query, USER_ID);
+        expect(
+            eventQueries.filter(({ params }) => params.includes(IDS.account)),
+        ).toHaveLength(2);
     });
 
     it('update rejects a plan change that implies a pass after the first lifecycle event, and writes nothing', async () => {

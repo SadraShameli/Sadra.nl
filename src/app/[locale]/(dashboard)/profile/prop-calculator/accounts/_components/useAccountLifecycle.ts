@@ -12,8 +12,8 @@ import { currentPathname } from '~/lib/i18n/currentPathname';
 import { useText } from '~/lib/i18n/useText';
 import { useTRPC } from '~/trpc/react';
 
-import { PropChange, useRefreshAfter } from './useRefreshAfter';
 import { usePendingIds } from './usePendingIds';
+import { PropChange, useRefreshAfter } from './useRefreshAfter';
 
 export interface LifecycleAccount extends ArchivableAccount {
     readonly label: string;

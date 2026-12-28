@@ -3,13 +3,13 @@ import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
+import { DataTableAlign } from '~/components/ui/data-table-align';
 import {
     cardPartsOf,
     cellTextClassOf,
     isLongInCards,
     isNumberColumn,
 } from '~/components/ui/data-table-layout';
-import { DataTableAlign } from '~/components/ui/data-table-align';
 import {
     DataTableCardPriority,
     type DataTableColumn,

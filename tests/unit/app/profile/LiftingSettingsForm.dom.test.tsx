@@ -84,7 +84,7 @@ describe('LiftingSettingsForm', () => {
         act(() => {
             root.render(
                 <NavigationBlockerProvider>
-                    <LiftingSettingsForm initial={INITIAL as never} />
+                    <LiftingSettingsForm initial={INITIAL} />
                 </NavigationBlockerProvider>,
             );
         });
@@ -238,7 +238,7 @@ describe('LiftingSettingsForm', () => {
     it('names every chosen unit and the week start in the server markup', () => {
         const html = renderToString(
             <NavigationBlockerProvider>
-                <LiftingSettingsForm initial={INITIAL as never} />
+                <LiftingSettingsForm initial={INITIAL} />
             </NavigationBlockerProvider>,
         );
         const holder = document.createElement('div');
@@ -256,7 +256,7 @@ describe('LiftingSettingsForm', () => {
                     Locale.Dutch,
                     ['profile'],
                     <NavigationBlockerProvider>
-                        <LiftingSettingsForm initial={INITIAL as never} />
+                        <LiftingSettingsForm initial={INITIAL} />
                     </NavigationBlockerProvider>,
                 ),
             );

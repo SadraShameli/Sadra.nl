@@ -72,9 +72,7 @@ export function AcceptRiskButton({
         >
             <Button
                 disabled={
-                    suggestion === null ||
-                    decisions === undefined ||
-                    isAccepted
+                    suggestion === null || decisions === undefined || isAccepted
                 }
                 size="sm"
                 type="button"

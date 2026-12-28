@@ -47,11 +47,7 @@ import {
     serialIdSchema,
 } from '~/server/api/types/zod';
 import { db } from '~/server/db';
-import {
-    reading,
-    sensor,
-    sensorsToDevices,
-} from '~/server/db/schemas/iot';
+import { reading, sensor, sensorsToDevices } from '~/server/db/schemas/iot';
 import { IotCacheTag } from '~/server/iot/iotCache';
 
 import { readingsAdminProcedure } from './iotAdminProcedures';

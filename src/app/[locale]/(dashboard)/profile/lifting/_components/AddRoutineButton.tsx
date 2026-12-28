@@ -14,7 +14,7 @@ export function AddRoutineButton() {
     const { t } = useText('lifting');
     const [isOpen, setIsOpen] = useState(false);
     useOnLeave(() => setIsOpen(false));
-    const RoutineDialog = useLateWindow(
+    const { Part: RoutineDialog } = useLateWindow(
         loadRoutineDialog,
         isOpen,
         setIsOpen,

@@ -20,11 +20,11 @@ import {
     feeKindLabel,
     payoutStatusLabel,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/recordLabels';
-import { usePendingIds } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/usePendingIds';
 import {
     ErrorNoticeTitle,
     QueryErrorNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
+import { usePendingIds } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/usePendingIds';
 import {
     PropChange,
     useRefreshAfter,

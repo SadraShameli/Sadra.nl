@@ -40,7 +40,8 @@ export function AccountActionsMenu({
     useOnLeave(() => setAsked(null));
     const isArchived = archiving.isArchived(account);
     const isPending =
-        archiving.isPendingFor(account.id) || removal.removedIds.has(account.id);
+        archiving.isPendingFor(account.id) ||
+        removal.removedIds.has(account.id);
     const stopAsking = (isOpen: boolean) => {
         if (!isOpen) setAsked(null);
     };

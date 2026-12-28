@@ -116,7 +116,7 @@ export function BookingsTable({
     const [dateRange, setDateRange] = useState<DateRange | undefined>();
     const [editing, setEditing] = useState<Booking | null>(null);
     useOnLeave(() => setEditing(null));
-    const BookingEditDialog = useLateWindow(
+    const { Part: BookingEditDialog } = useLateWindow(
         loadBookingEditDialog,
         editing,
         setEditing,

@@ -144,7 +144,11 @@ describe('ExerciseCard', () => {
 
     it('shows and stores the same weight after a change from kg to lb', async () => {
         renderCard(vi.fn(() => vi.fn()));
-        renderCard(vi.fn(() => vi.fn()), null, 'lb');
+        renderCard(
+            vi.fn(() => vi.fn()),
+            null,
+            'lb',
+        );
         const [weight] = container.querySelectorAll('input');
         expect(weight?.value).toBe('220.46');
         await act(async () => {
@@ -205,7 +209,10 @@ describe('ExerciseCard', () => {
     });
 
     it('says how many sets are done and what the last one was', () => {
-        renderCard(vi.fn(() => vi.fn()), new Date('2026-10-18T09:00:00Z'));
+        renderCard(
+            vi.fn(() => vi.fn()),
+            new Date('2026-10-18T09:00:00Z'),
+        );
         expect(container.textContent).toContain(
             '1 of 1 set done · Last set: 100 kg × 5',
         );

@@ -67,6 +67,8 @@ describe('the assessment detail dialog', () => {
     });
 
     function renderRow(row: TradeAssessmentRow, planName?: string): string {
+        act(() => root.unmount());
+        root = createRoot(container);
         act(() => {
             root.render(
                 withTrades(

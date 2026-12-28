@@ -325,8 +325,7 @@ export function PayoutsSection({
                     />
                     <GrossOnlyPayoutsNote
                         count={
-                            summarizeCash([], query.data ?? [])
-                                .grossOnlyPayouts
+                            summarizeCash([], query.data ?? []).grossOnlyPayouts
                         }
                     />
                 </>

@@ -277,7 +277,9 @@ describe('resuming a paused program', () => {
             }),
         ).rejects.toMatchObject({ code: 'CONFLICT' });
         const [write] = writesOf(queries);
-        expect(write?.text).toMatch(/where .*"current_day" = .*"current_week" =/u);
+        expect(write?.text).toMatch(
+            /where .*"current_day" = .*"current_week" =/u,
+        );
     });
 
     it('leaves the other program alone when only the maxes change', async () => {

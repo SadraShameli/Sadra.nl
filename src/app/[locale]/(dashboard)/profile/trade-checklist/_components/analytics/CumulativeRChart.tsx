@@ -11,8 +11,8 @@ import { rTicks } from '~/components/ui/chart/tick-text';
 import { dayTime } from '~/components/ui/chart/time-axis';
 import { useText } from '~/lib/i18n/useText';
 import {
-    cumulativeRSeries,
     type AnalyzedAssessment,
+    cumulativeRSeries,
 } from '~/lib/trading/analytics';
 import { planDateTime } from '~/lib/trading/planTime';
 

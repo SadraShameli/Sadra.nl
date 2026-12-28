@@ -127,9 +127,7 @@ function AccountScenarios({
     const { t } = toolsText;
     const api = useTRPC();
     const queryClient = useQueryClient();
-    const listQuery = useQuery(
-        api.propAccounts.scenario.list.queryOptions(),
-    );
+    const listQuery = useQuery(api.propAccounts.scenario.list.queryOptions());
     const refresh = () =>
         queryClient.invalidateQueries(
             api.propAccounts.scenario.list.pathFilter(),

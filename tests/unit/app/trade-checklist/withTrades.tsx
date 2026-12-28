@@ -1,5 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query';
-import { createTRPCClient } from '@trpc/client';
+import { createTRPCClient, routerType } from '@trpc/client';
 import { createTRPCOptionsProxy } from '@trpc/tanstack-react-query';
 import type { ReactNode } from 'react';
 
@@ -19,7 +19,10 @@ export function withTrades(
     trades: readonly OpenedTrade[] = [],
 ): ReactNode {
     const queryClient = createQueryClient();
-    const trpcClient = createTRPCClient<AppRouter>({ links: [] });
+    const trpcClient = createTRPCClient({
+        links: [],
+        router: routerType<AppRouter>(),
+    });
     const api = createTRPCOptionsProxy<AppRouter>({
         client: trpcClient,
         queryClient,

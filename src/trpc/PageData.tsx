@@ -16,12 +16,13 @@ export function PageData({
     readonly state: DehydratedState;
 }) {
     const client = useQueryClient();
-    useMemo(() => {
+    const hydrated = useMemo(() => {
         const cache = client.getQueryCache();
         const unseen = state.queries.filter(
             ({ queryHash }) => cache.get(queryHash)?.getObserversCount() === 0,
         );
         hydrate(client, { queries: unseen });
+        return state;
     }, [client, state]);
-    return <HydrationBoundary state={state}>{children}</HydrationBoundary>;
+    return <HydrationBoundary state={hydrated}>{children}</HydrationBoundary>;
 }

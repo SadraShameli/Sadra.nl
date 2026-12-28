@@ -265,7 +265,9 @@ describe('the journal assessments table', () => {
     it('swaps the filters and table for a call to run the checklist before any assessment exists', async () => {
         act(() => {
             root.render(
-                withTrades(<JournalView history={[]} plans={[]} windows={[]} />),
+                withTrades(
+                    <JournalView history={[]} plans={[]} windows={[]} />,
+                ),
             );
         });
         await lateWindows();
@@ -280,7 +282,9 @@ describe('the journal assessments table', () => {
         expect(container.querySelector('input')).toBeNull();
     });
 
-    async function render(plans: { id: string; name: string }[]): Promise<void> {
+    async function render(
+        plans: { id: string; name: string }[],
+    ): Promise<void> {
         const history = Array.from({ length: 12 }, (_, index) =>
             journalEntry(
                 assessment({

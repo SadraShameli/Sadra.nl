@@ -600,10 +600,9 @@ function routineExerciseId(
 function workoutTotals(database: typeof db) {
     return database
         .select({
-            recordCount:
-                sql<number>`count(*) filter (where ${liftingSet.isPr})`
-                    .mapWith(Number)
-                    .as('record_count'),
+            recordCount: sql<number>`count(*) filter (where ${liftingSet.isPr})`
+                .mapWith(Number)
+                .as('record_count'),
             setCount: count().as('set_count'),
             volumeKg:
                 sql<number>`coalesce(sum(${liftingSet.weightKg}::double precision * ${liftingSet.reps}), 0)`

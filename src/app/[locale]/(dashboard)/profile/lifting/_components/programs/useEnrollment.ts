@@ -49,7 +49,8 @@ export function useMyPrograms() {
             updated.reduce(
                 enrollmentsAfter,
                 (mine.data?.enrollments ?? []).filter(
-                    (enrollment) => !left.some(({ id }) => id === enrollment.id),
+                    (enrollment) =>
+                        !left.some(({ id }) => id === enrollment.id),
                 ),
             ),
         [left, mine.data, updated],
@@ -77,7 +78,9 @@ export function useProgramActions() {
     const t = useTranslations('lifting');
     const { program } = useTRPC().lifting;
     const queryClient = useQueryClient();
-    const updateOptions = (toastOf: (input: EnrollmentUpdate) => ProgramToast) =>
+    const updateOptions = (
+        toastOf: (input: EnrollmentUpdate) => ProgramToast,
+    ) =>
         program.updateEnrollment.mutationOptions({
             onError: (error) => {
                 reportFailure(error);

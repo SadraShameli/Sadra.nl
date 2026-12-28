@@ -24,7 +24,9 @@ export function withPendingChanges<
 ): ShownDocument<Version>[] {
     const copies = duplicated.flatMap(({ id: copiedId }, index) =>
         documents
-            .filter(({ versions }) => versions.some(({ id }) => id === copiedId))
+            .filter(({ versions }) =>
+                versions.some(({ id }) => id === copiedId),
+            )
             .map(({ id, versions }) => ({
                 id: `${id}-copy-${index}`,
                 isPending: true,

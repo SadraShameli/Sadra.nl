@@ -227,7 +227,9 @@ export function LocationsPanel() {
                     <EditLocationDialog
                         initial={editing}
                         onClose={() => setEditing(null)}
-                        onSubmit={(v) => update.mutate({ ...v, id: editing.id })}
+                        onSubmit={(v) =>
+                            update.mutate({ ...v, id: editing.id })
+                        }
                         pending={update.isPending}
                     />
                 )}

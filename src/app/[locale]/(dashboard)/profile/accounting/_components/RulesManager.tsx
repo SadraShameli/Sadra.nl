@@ -134,7 +134,7 @@ function BankAccountsCard({
 
     const [form, setForm] = useState<'new' | BankAccountView | null>(null);
     useOnLeave(() => setForm(null));
-    const BankAccountFormDialog = useLateWindow(
+    const { Part: BankAccountFormDialog } = useLateWindow(
         loadBankAccountFormDialog,
         form,
         setForm,
@@ -296,13 +296,13 @@ function RulesCard({
         setForm(null);
         setIsOrdering(false);
     });
-    const RuleFormDialog = useLateWindow(
+    const { Part: RuleFormDialog } = useLateWindow(
         loadRuleFormDialog,
         form,
         setForm,
         null,
     );
-    const RuleOrderDialog = useLateWindow(
+    const { Part: RuleOrderDialog } = useLateWindow(
         loadRuleOrderDialog,
         isOrdering,
         setIsOrdering,

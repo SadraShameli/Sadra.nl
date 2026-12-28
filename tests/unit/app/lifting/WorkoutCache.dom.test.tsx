@@ -8,11 +8,13 @@ import { WorkoutDetailView } from '~/app/[locale]/(dashboard)/profile/lifting/_c
 import { WorkoutEditDialog } from '~/app/[locale]/(dashboard)/profile/lifting/_components/WorkoutEditDialog';
 import { TooltipProvider } from '~/components/ui/tooltip';
 
-const harness = vi.hoisted(() => ({
-    getOptions: [] as unknown[],
-    invalidated: [] as string[],
-    workout: undefined as unknown,
-}));
+const harness = vi.hoisted(
+    (): { getOptions: unknown[]; invalidated: string[]; workout: unknown } => ({
+        getOptions: [],
+        invalidated: [],
+        workout: undefined,
+    }),
+);
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));

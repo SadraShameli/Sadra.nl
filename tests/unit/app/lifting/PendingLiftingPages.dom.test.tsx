@@ -12,9 +12,7 @@ import { ExercisesBrowser } from '~/app/[locale]/(dashboard)/profile/lifting/_co
 import { GoalsView } from '~/app/[locale]/(dashboard)/profile/lifting/_components/GoalsView';
 import { HistoryView } from '~/app/[locale]/(dashboard)/profile/lifting/_components/HistoryView';
 import { LogShell } from '~/app/[locale]/(dashboard)/profile/lifting/_components/log/LogShell';
-import {
-    PENDING_SETTINGS,
-} from '~/app/[locale]/(dashboard)/profile/lifting/_components/pendingRecords';
+import { PENDING_SETTINGS } from '~/app/[locale]/(dashboard)/profile/lifting/_components/pendingRecords';
 import { PendingProgram } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/PendingProgram';
 import { ProgramDetail } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/ProgramDetail';
 import { ProgramEditor } from '~/app/[locale]/(dashboard)/profile/lifting/_components/programs/ProgramEditor';

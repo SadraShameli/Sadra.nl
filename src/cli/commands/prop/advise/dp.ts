@@ -751,7 +751,9 @@ async function loadDpDatabaseTargets(input: {
             if (hasUnreadablePersonalRules(account)) {
                 return skippedLoad(label, DpSkipReason.PersonalRulesUnreadable);
             }
-            const entry = states.find((state) => state.accountId === account.id);
+            const entry = states.find(
+                (state) => state.accountId === account.id,
+            );
             if (entry === undefined) {
                 return skippedLoad(
                     label,

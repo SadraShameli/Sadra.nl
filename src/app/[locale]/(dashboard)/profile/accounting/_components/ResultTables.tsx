@@ -223,7 +223,7 @@ export function UnknownsTable({
         null,
     );
     useOnLeave(() => setRuleDialog(null));
-    const RuleFormDialog = useLateWindow(
+    const { Part: RuleFormDialog } = useLateWindow(
         loadRuleFormDialog,
         ruleDialog,
         setRuleDialog,

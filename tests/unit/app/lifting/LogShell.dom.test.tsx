@@ -1,3 +1,4 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { toast } from 'sonner';
@@ -23,7 +24,7 @@ interface EndOptions {
 
 interface Harness {
     active: unknown;
-    readonly answer: PromiseWithResolvers<void>[];
+    readonly answer: PromiseWithResolvers<undefined>[];
     readonly discarded: unknown[];
     readonly ended: unknown[];
     readonly invalidate: () => Promise<void>;
@@ -94,7 +95,8 @@ vi.mock('~/trpc/react', async () => {
                             mutate: (input: unknown) => {
                                 harness.ended.push(input);
                                 const pressedOn = options.onMutate();
-                                const answer = Promise.withResolvers<void>();
+                                const answer =
+                                    Promise.withResolvers<undefined>();
                                 harness.answer.push(answer);
                                 void answer.promise.then(() =>
                                     options.onSuccess({}, input, pressedOn),
@@ -183,13 +185,14 @@ async function press(label: string): Promise<void> {
 
 async function answerFinish(): Promise<void> {
     await act(async () => {
-        harness.answer[0]?.resolve();
+        harness.answer[0]?.resolve(undefined);
         await Promise.resolve();
     });
 }
 
 describe('the workout log', () => {
     let container: HTMLDivElement;
+    let client: QueryClient;
     let root: Root;
 
     beforeEach(() => {
@@ -203,6 +206,7 @@ describe('the workout log', () => {
         harness.pushed.length = 0;
         container = document.createElement('div');
         document.body.append(container);
+        client = new QueryClient();
         root = createRoot(container);
     });
 
@@ -215,9 +219,11 @@ describe('the workout log', () => {
     function render(): void {
         act(() =>
             root.render(
-                <TooltipProvider>
-                    <LogShell initialSettings={PENDING_SETTINGS} />
-                </TooltipProvider>,
+                <QueryClientProvider client={client}>
+                    <TooltipProvider>
+                        <LogShell initialSettings={PENDING_SETTINGS} />
+                    </TooltipProvider>
+                </QueryClientProvider>,
             ),
         );
     }
@@ -243,9 +249,7 @@ describe('the workout log', () => {
         harness.active = openWorkout([loggedSet(new Date())]);
         render();
         await press('Finish');
-        expect(harness.ended).toEqual([
-            { endedAt: undefined, id: WORKOUT_ID },
-        ]);
+        expect(harness.ended).toEqual([{ endedAt: undefined, id: WORKOUT_ID }]);
         expect(harness.pushed).toEqual([]);
         await answerFinish();
         expect(harness.pushed).toEqual([routes.lifting.history]);

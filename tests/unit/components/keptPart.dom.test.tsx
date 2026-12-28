@@ -17,7 +17,7 @@ it('loads once for all charts and stands at once in the next one', async () => {
     const load = vi.fn(() => Promise.resolve(Plot));
     const usePlot = keptPart(load);
     function Chart() {
-        const LatePlot = usePlot();
+        const { Part: LatePlot } = usePlot();
         return LatePlot === null ? <span>waiting</span> : <LatePlot />;
     }
     const container = document.createElement('div');
@@ -50,7 +50,7 @@ it('asks again for the next chart after a file that stayed away', async () => {
         .mockRejectedValueOnce(new Error('gone'));
     const usePlot = keptPart(load);
     function Chart() {
-        const LatePlot = usePlot();
+        const { Part: LatePlot } = usePlot();
         return LatePlot === null ? <span>waiting</span> : <LatePlot />;
     }
     const container = document.createElement('div');

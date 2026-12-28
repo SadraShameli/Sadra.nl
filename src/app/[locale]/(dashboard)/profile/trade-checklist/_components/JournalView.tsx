@@ -1,6 +1,6 @@
 'use client';
 
-import { useQueryClient } from '@tanstack/react-query';
+import { noop, useQueryClient } from '@tanstack/react-query';
 import { ListChecks } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -192,7 +192,7 @@ function JournalScreen({
     const queryClient = useQueryClient();
     const detailsOf = useTradeDetails();
     const selected = history.find(({ id }) => id === selectedId) ?? null;
-    const DetailDialog = useLateWindow(
+    const { Part: DetailDialog } = useLateWindow(
         loadDetailDialog,
         selectedId,
         setSelectedId,
@@ -437,7 +437,7 @@ function JournalScreen({
                 initialSorting={NEWEST_FIRST}
                 onResetFilters={clear}
                 onRowIntent={({ id }) =>
-                    void queryClient.prefetchQuery(detailsOf(id))
+                    void queryClient.query(detailsOf(id)).catch(noop)
                 }
                 onRowOpen={(row) => setSelectedId(row.id)}
                 rowId={(r) => r.id}

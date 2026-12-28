@@ -35,6 +35,7 @@ vi.mock('next/link', () => ({
     default: ({ children }: { children: unknown }) => children,
 }));
 vi.mock('next/navigation', () => ({
+    unstable_rethrow: vi.fn(),
     useRouter: () => ({ refresh: vi.fn() }),
 }));
 
@@ -198,7 +199,7 @@ describe('ChecklistShell history', () => {
     });
 
     it('takes a deleted assessment away at once and brings it back when the server refuses', async () => {
-        const answer = Promise.withResolvers<void>();
+        const answer = Promise.withResolvers<undefined>();
         actions.deleteAssessment.mockReturnValueOnce(answer.promise);
         const row = assessment();
         await render([row, assessment({ id: 'other' })]);

@@ -21,6 +21,7 @@ import {
     SortableItem,
     SortableItemHandle,
 } from '~/components/ui/sortable';
+
 import type { RuleView } from './RuleFormDialog';
 import { RuleSearchText, useRuleSearchText } from './RuleSearchText';
 

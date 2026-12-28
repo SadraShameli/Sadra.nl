@@ -62,7 +62,10 @@ export const propEdgeRouter = createTRPCRouter({
                 .orderBy(desc(tradeAssessments.createdAt))
                 .limit(MAX_EDGE_TRADES + 1);
             const [storedRulebook, rows] = await Promise.all([
-                new PropAccountRepo(ctx.db, ctx.userId).loadRulebookParameters(),
+                new PropAccountRepo(
+                    ctx.db,
+                    ctx.userId,
+                ).loadRulebookParameters(),
                 storedTrades,
             ]);
             const rulebook = storedRulebook ?? DEFAULT_RULEBOOK;

@@ -65,8 +65,8 @@ function setOf(
 }
 
 function shownSets(changes: Partial<WorkoutChanges>, workout = WORKOUT) {
-    return workoutWithChanges(workout, { ...NO_CHANGES, ...changes }).exercises
-        .flatMap(({ sets }) => sets)
+    return workoutWithChanges(workout, { ...NO_CHANGES, ...changes })
+        .exercises.flatMap(({ sets }) => sets)
         .map(({ completedAt, id, order, weightKg }) => ({
             id,
             isDone: completedAt !== null,

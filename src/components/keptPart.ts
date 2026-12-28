@@ -4,7 +4,7 @@ import { latePart } from '~/components/latePart';
 
 export function keptPart<Properties extends object>(
     load: () => Promise<ComponentType<Properties>>,
-): () => ComponentType<Properties> | null {
+): () => { readonly Part: ComponentType<Properties> | null } {
     const listeners = new Set<() => void>();
     let shown: ComponentType<Properties> | null = null;
     let isLoading = false;
@@ -38,7 +38,9 @@ export function keptPart<Properties extends object>(
     };
 
     return function useKeptPart() {
-        return useSyncExternalStore(subscribe, () => shown, nothingYet);
+        return {
+            Part: useSyncExternalStore(subscribe, () => shown, nothingYet),
+        };
     };
 }
 

@@ -230,7 +230,12 @@ function useSaveExercise(
                 ),
             );
             onSaved();
-            const { analytics, exercise: exercises, goal, workout } = api.lifting;
+            const {
+                analytics,
+                exercise: exercises,
+                goal,
+                workout,
+            } = api.lifting;
             return invalidate(
                 exercises.list.pathFilter(),
                 ...(exercise === undefined

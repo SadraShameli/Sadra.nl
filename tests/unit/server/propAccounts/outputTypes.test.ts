@@ -522,47 +522,31 @@ describe('propAccounts output schemas', () => {
         expectTypeOf<
             PropAccountRow['firmId']
         >().toEqualTypeOf<null | StoredFirmId>();
-        expectTypeOf<
-            z.infer<typeof propAccountOutputSchema>
-        >().toExtend<
+        expectTypeOf<z.infer<typeof propAccountOutputSchema>>().toExtend<
             Omit<PropAccountRow, 'createdAt' | 'updatedAt'>
         >();
         expectTypeOf<
             z.infer<typeof propAccountSnapshotOutputSchema>
-        >().toExtend<
-            Omit<PropAccountSnapshotRow, 'updatedAt'>
-        >();
-        expectTypeOf<
-            z.infer<typeof propPayoutOutputSchema>
-        >().toExtend<
+        >().toExtend<Omit<PropAccountSnapshotRow, 'updatedAt'>>();
+        expectTypeOf<z.infer<typeof propPayoutOutputSchema>>().toExtend<
             Omit<PropPayoutRow, 'createdAt' | 'updatedAt'>
         >();
-        expectTypeOf<
-            z.infer<typeof propFeeOutputSchema>
-        >().toExtend<
+        expectTypeOf<z.infer<typeof propFeeOutputSchema>>().toExtend<
             Omit<PropFeeRow, 'createdAt' | 'updatedAt'>
         >();
-        expectTypeOf<
-            z.infer<typeof propAccountEventOutputSchema>
-        >().toExtend<
+        expectTypeOf<z.infer<typeof propAccountEventOutputSchema>>().toExtend<
             Omit<PropAccountEventRow, 'updatedAt'>
         >();
-        expectTypeOf<
-            z.infer<typeof propCopyGroupOutputSchema>
-        >().toExtend<
+        expectTypeOf<z.infer<typeof propCopyGroupOutputSchema>>().toExtend<
             Omit<PropCopyGroupRow, 'createdAt' | 'updatedAt'>
         >();
-        expectTypeOf<
-            z.infer<typeof propSizingDecisionOutputSchema>
-        >().toExtend<
+        expectTypeOf<z.infer<typeof propSizingDecisionOutputSchema>>().toExtend<
             Omit<PropSizingDecisionRow, 'updatedAt'>
         >();
         expectTypeOf<
             z.infer<typeof propDpAdviceOutputSchema>
         >().toExtend<PropDpAdviceRow>();
-        expectTypeOf<
-            z.infer<typeof propSavedScenarioOutputSchema>
-        >().toExtend<
+        expectTypeOf<z.infer<typeof propSavedScenarioOutputSchema>>().toExtend<
             Omit<PropSavedScenarioRow, 'createdAt'>
         >();
         expectTypeOf<
@@ -570,29 +554,19 @@ describe('propAccounts output schemas', () => {
         >().toExtend<
             Omit<PropBankrollTransferRow, 'createdAt' | 'updatedAt'>
         >();
-        expectTypeOf<
-            z.infer<typeof propExternalFirmOutputSchema>
-        >().toExtend<
+        expectTypeOf<z.infer<typeof propExternalFirmOutputSchema>>().toExtend<
             Omit<PropExternalFirmRow, 'createdAt' | 'updatedAt'>
         >();
-        expectTypeOf<
-            z.infer<typeof propRoundOutputSchema>
-        >().toExtend<
+        expectTypeOf<z.infer<typeof propRoundOutputSchema>>().toExtend<
             Omit<PropRoundRow, 'createdAt' | 'updatedAt'>
         >();
-        expectTypeOf<
-            z.infer<typeof propFirmEngagementOutputSchema>
-        >().toExtend<
+        expectTypeOf<z.infer<typeof propFirmEngagementOutputSchema>>().toExtend<
             Omit<PropFirmEngagementRow, 'createdAt' | 'updatedAt'>
         >();
-        expectTypeOf<
-            z.infer<typeof propFirmStatementOutputSchema>
-        >().toExtend<
+        expectTypeOf<z.infer<typeof propFirmStatementOutputSchema>>().toExtend<
             Omit<PropFirmStatementRow, 'createdAt' | 'updatedAt'>
         >();
-        expectTypeOf<
-            z.infer<typeof propRuleViolationOutputSchema>
-        >().toExtend<
+        expectTypeOf<z.infer<typeof propRuleViolationOutputSchema>>().toExtend<
             Omit<PropRuleViolationRow, 'createdAt' | 'updatedAt'>
         >();
     });

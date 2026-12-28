@@ -18,12 +18,14 @@ export function AddGoal() {
     const { t } = useText('lifting');
     const [isOpen, setIsOpen] = useState(false);
     useOnLeave(() => setIsOpen(false));
-    const GoalDialog = useLateWindow(loadGoalDialog, isOpen, setIsOpen, false);
+    const { Part: GoalDialog } = useLateWindow(
+        loadGoalDialog,
+        isOpen,
+        setIsOpen,
+        false,
+    );
     return (
-        <Dialog
-            onOpenChange={setIsOpen}
-            open={isOpen && GoalDialog !== null}
-        >
+        <Dialog onOpenChange={setIsOpen} open={isOpen && GoalDialog !== null}>
             <DialogTrigger asChild>
                 <Button type="button">
                     <Plus />

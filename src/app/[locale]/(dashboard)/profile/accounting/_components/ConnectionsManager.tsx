@@ -44,13 +44,13 @@ import {
     useDisplayDateTime,
 } from '~/components/useDisplayDateTime';
 import { useOnLeave } from '~/components/useOnLeave';
+import type { CredentialKind } from '~/lib/accounting/credentials/CredentialKind';
 import type { CredentialDescriptor } from '~/lib/accounting/credentials/index';
 import {
     CredentialRegistry,
     CredentialRole,
     MetaFieldType,
 } from '~/lib/accounting/credentials/index';
-import type { CredentialKind } from '~/lib/accounting/credentials/CredentialKind';
 import { errorMessage } from '~/lib/errorMessage';
 import { sentenceOf } from '~/lib/i18n/sentenceOf';
 import {

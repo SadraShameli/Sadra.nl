@@ -30,7 +30,7 @@ import { useText } from '~/lib/i18n/useText';
 import { cn } from '~/lib/utilities';
 
 import type { ChartRow } from './AccountingPlot';
-import { MetricKey, MetricStyle } from './MetricKey';
+import { type MetricKey, MetricStyle } from './MetricKey';
 import { MetricUnit, MetricValue } from './MetricValue';
 
 export { MetricKey, MetricStyle } from './MetricKey';
@@ -83,7 +83,7 @@ export function AccountingChart<T extends AccountingChartPeriod>({
 }) {
     const { t } = useText('accounting.visualizations.chart');
     const isPending = useIsPagePending();
-    const AccountingPlot = useAccountingPlot();
+    const { Part: AccountingPlot } = useAccountingPlot();
     const headingId = useId();
     const descriptionId = useId();
     const patternPrefix = useId();

@@ -60,7 +60,7 @@ export function ExercisesBrowser() {
     const invalidate = useInvalidate();
     const [editing, setEditing] = useState<EditedExercise | null>(null);
     useOnLeave(() => setEditing(null));
-    const ExerciseDialog = useLateWindow(
+    const { Part: ExerciseDialog } = useLateWindow(
         loadExerciseDialog,
         editing,
         setEditing,

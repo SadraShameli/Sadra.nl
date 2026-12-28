@@ -66,7 +66,8 @@ export function withRecentTool(
 
 function knownTools(entries: readonly unknown[]): readonly ToolId[] {
     const known = entries.flatMap((entry) => {
-        const tool = typeof entry === 'string' ? parseEnum(ToolId, entry) : null;
+        const tool =
+            typeof entry === 'string' ? parseEnum(ToolId, entry) : null;
         return tool === null ? [] : [tool];
     });
     return [...new Set(known)];

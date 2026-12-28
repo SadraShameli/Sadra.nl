@@ -1,10 +1,6 @@
 'use client';
 
-import {
-    useIsMutating,
-    useQuery,
-    useQueryClient,
-} from '@tanstack/react-query';
+import { useIsMutating, useQuery, useQueryClient } from '@tanstack/react-query';
 import { addDays } from 'date-fns';
 import { AlertCircle, ChevronDown, Download, StopCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';

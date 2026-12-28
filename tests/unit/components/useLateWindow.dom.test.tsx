@@ -21,7 +21,7 @@ const load = vi.fn<() => Promise<typeof Editor>>();
 
 function EditButton() {
     const [isOpen, setIsOpen] = useState(false);
-    const LateEditor = useLateWindow(load, isOpen, setIsOpen, false);
+    const { Part: LateEditor } = useLateWindow(load, isOpen, setIsOpen, false);
     return (
         <>
             <button
@@ -117,7 +117,7 @@ describe('a window that loads after its page', () => {
     it('opens the last row pressed when a second try brings the file', async () => {
         function Rows() {
             const [row, setRow] = useState<null | string>(null);
-            const LateEditor = useLateWindow(load, row, setRow, null);
+            const { Part: LateEditor } = useLateWindow(load, row, setRow, null);
             return (
                 <>
                     {['first', 'second'].map((name) => (
@@ -141,9 +141,7 @@ describe('a window that loads after its page', () => {
         await settle(() => file.reject(new Error('gone')));
         expect(container.textContent).toBe('');
         load.mockResolvedValue(Editor);
-        await settle(() =>
-            toast.error.mock.calls[0]?.[1].action.onClick(),
-        );
+        await settle(() => toast.error.mock.calls[0]?.[1].action.onClick());
         expect(container.textContent).toBe('second');
     });
 });

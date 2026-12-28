@@ -10,9 +10,7 @@ test('the contact page is whole in its frame on a direct visit', async ({
         page,
         async () => {
             await page.goto('/contact');
-            await expect(
-                page.getByRole('heading', { level: 1 }),
-            ).toBeVisible();
+            await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
             await expect(
                 page.locator('[data-slot="pending-page"]'),
             ).toHaveCount(0);

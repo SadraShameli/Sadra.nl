@@ -16,8 +16,11 @@ function pause(): Promise<void> {
 
 it('starts the next period as soon as one of four is read', async () => {
     const slow = Promise.withResolvers<LedgerMovement[]>();
-    const read = vi.fn(({ dateFrom }: { readonly dateFrom?: string | undefined }) =>
-        dateFrom === PERIODS[0]?.from ? slow.promise : Promise.resolve<LedgerMovement[]>([]),
+    const read = vi.fn(
+        ({ dateFrom }: { readonly dateFrom?: string | undefined }) =>
+            dateFrom === PERIODS[0]?.from
+                ? slow.promise
+                : Promise.resolve<LedgerMovement[]>([]),
     );
     const report = readLedgerMovementReport(PERIODS, read);
     expect(read).toHaveBeenCalledTimes(4);
@@ -32,10 +35,11 @@ it('starts the next period as soon as one of four is read', async () => {
 
 it('reads nothing more after a failure, and ends what still runs first', async () => {
     const running = Promise.withResolvers<LedgerMovement[]>();
-    const read = vi.fn(({ dateFrom }: { readonly dateFrom?: string | undefined }) =>
-        dateFrom === PERIODS[1]?.from
-            ? Promise.reject(new Error('refused'))
-            : running.promise,
+    const read = vi.fn(
+        ({ dateFrom }: { readonly dateFrom?: string | undefined }) =>
+            dateFrom === PERIODS[1]?.from
+                ? Promise.reject(new Error('refused'))
+                : running.promise,
     );
     const onFailure = vi.fn();
     const report = readLedgerMovementReport(PERIODS, read).catch(onFailure);

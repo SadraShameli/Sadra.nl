@@ -104,7 +104,10 @@ export function ActiveProgram({
                     schedule && (
                         <>
                             <ProgramProgressBar
-                                position={{ day: currentDay, week: currentWeek }}
+                                position={{
+                                    day: currentDay,
+                                    week: currentWeek,
+                                }}
                                 schedule={schedule}
                             />
                             <Button

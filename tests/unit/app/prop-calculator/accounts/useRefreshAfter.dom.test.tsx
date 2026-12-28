@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { createTRPCClient } from '@trpc/client';
+import { createTRPCClient, routerType } from '@trpc/client';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
@@ -115,7 +115,10 @@ it.each(Object.values(PropChange))(
                 <QueryClientProvider client={queryClient}>
                     <TRPCProvider
                         queryClient={queryClient}
-                        trpcClient={createTRPCClient<AppRouter>({ links: [] })}
+                        trpcClient={createTRPCClient({
+                            links: [],
+                            router: routerType<AppRouter>(),
+                        })}
                     >
                         <Probe />
                     </TRPCProvider>

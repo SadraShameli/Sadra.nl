@@ -207,7 +207,7 @@ export default function StrategyLabPanel({
         .find((gap) => gap !== null);
     const [editing, setEditing] = useState<LabScenarioEdit | null>(null);
     useOnLeave(() => setEditing(null));
-    const LabScenarioDialog = useLateWindow(
+    const { Part: LabScenarioDialog } = useLateWindow(
         loadLabScenarioDialog,
         editing,
         setEditing,

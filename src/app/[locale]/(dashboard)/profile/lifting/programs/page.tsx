@@ -22,9 +22,7 @@ import {
     loadExerciseNames,
     loadOfficialExerciseNames,
 } from '~/lib/lifting/loadExerciseNames';
-import {
-    loadOfficialPrograms,
-} from '~/lib/lifting/OfficialCatalog';
+import { loadOfficialPrograms } from '~/lib/lifting/OfficialCatalog';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
 import { routes } from '~/lib/site/routes';
 import { HydrateClient, prefetch, trpc } from '~/trpc/server';

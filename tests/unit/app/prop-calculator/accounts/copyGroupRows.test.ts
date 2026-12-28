@@ -528,9 +528,7 @@ describe('copyGroupNameError', () => {
 });
 
 describe('changedCopyGroupRows', () => {
-    const rowsAfter = (
-        changes: Parameters<typeof changedCopyGroupRows>[4],
-    ) => {
+    const rowsAfter = (changes: Parameters<typeof changedCopyGroupRows>[4]) => {
         const { groups, unassigned } = changedCopyGroupRows(
             ACCOUNT_DETAIL_TEXT,
             ACCOUNTS_TEXT,

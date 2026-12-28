@@ -49,7 +49,7 @@ it('knows a change while it runs and forgets it when it is refused', async () =>
                 {['a', 'b'].map((id) => (
                     <button key={id} onClick={() => mutate({ id })} />
                 ))}
-                <p>{pending.map(({ id }) => id).join()}</p>
+                <p>{pending.map(({ id }) => id).join(',')}</p>
             </>
         );
     }

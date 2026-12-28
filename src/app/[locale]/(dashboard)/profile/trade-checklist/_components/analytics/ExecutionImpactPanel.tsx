@@ -21,9 +21,9 @@ import { SkeletonText } from '~/components/ui/skeleton';
 import type { TextContext } from '~/lib/i18n/Translator';
 import { useText } from '~/lib/i18n/useText';
 import {
+    type AnalyzedAssessment,
     deviationFrequency,
     executionImpactByGrade,
-    type AnalyzedAssessment,
 } from '~/lib/trading/analytics';
 import { cn } from '~/lib/utilities';
 

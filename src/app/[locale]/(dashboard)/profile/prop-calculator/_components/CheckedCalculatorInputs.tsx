@@ -4,8 +4,8 @@ import { useTranslations } from 'next-intl';
 
 import { InfoNote } from '~/components/InfoNote';
 
-import { CalculatorInputsForm } from './CalculatorInputsForm';
 import type { EvalLadderScope } from './AppliedEvalLadderNotice';
+import { CalculatorInputsForm } from './CalculatorInputsForm';
 import { InvalidInputsProvider, useHasInvalidInput } from './invalidInputs';
 
 export function CheckedCalculatorInputs({

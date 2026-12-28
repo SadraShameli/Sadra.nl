@@ -16,10 +16,7 @@ import { DatePicker, DateRangePicker } from '~/components/ui/date-picker';
 import { Locale } from '~/lib/i18n/Locale';
 import { localeFormat } from '~/lib/i18n/LocaleFormat';
 
-import {
-    assessment,
-    journalEntry,
-} from './trade-checklist/assessmentFixture';
+import { assessment, journalEntry } from './trade-checklist/assessmentFixture';
 
 const LATE_EVENING = new Date('2026-12-22T03:30:00Z');
 const NOW = new Date('2026-12-24T02:00:00Z');

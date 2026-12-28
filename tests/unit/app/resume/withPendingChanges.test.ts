@@ -28,15 +28,14 @@ function titlesOf(
 
 describe('the changes to resume documents that still run', () => {
     it('take a document away with all its languages', () => {
-        expect(titlesOf({ deleted: [{ id: 'nl' }] })).toEqual([
-            ['Designer'],
-        ]);
+        expect(titlesOf({ deleted: [{ id: 'nl' }] })).toEqual([['Designer']]);
     });
 
     it('take one language away and leave the other', () => {
-        expect(titlesOf({ deletedLanguages: [{ id: 'nl' }] })).toEqual(
-            [['Developer'], ['Designer']],
-        );
+        expect(titlesOf({ deletedLanguages: [{ id: 'nl' }] })).toEqual([
+            ['Developer'],
+            ['Designer'],
+        ]);
     });
 
     it('add a copy below for every press, locked until it is stored', () => {

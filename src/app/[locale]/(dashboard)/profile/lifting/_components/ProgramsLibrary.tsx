@@ -243,7 +243,10 @@ function OwnProgram({
 function programOf(
     programs: ReadonlyMap<string, ListedProgram>,
     enrollment: Enrollment,
-): readonly { readonly enrollment: Enrollment; readonly program: ListedProgram }[] {
+): readonly {
+    readonly enrollment: Enrollment;
+    readonly program: ListedProgram;
+}[] {
     const program = programs.get(enrollment.programId);
     return program === undefined ? [] : [{ enrollment, program }];
 }

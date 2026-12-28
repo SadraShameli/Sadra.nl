@@ -1,5 +1,7 @@
 export async function allInOrder<Results extends readonly unknown[]>(
-    waits: readonly [...{ [Index in keyof Results]: PromiseLike<Results[Index]> }],
+    waits: readonly [
+        ...{ [Index in keyof Results]: PromiseLike<Results[Index]> },
+    ],
 ): Promise<Results>;
 export async function allInOrder(
     waits: readonly PromiseLike<unknown>[],

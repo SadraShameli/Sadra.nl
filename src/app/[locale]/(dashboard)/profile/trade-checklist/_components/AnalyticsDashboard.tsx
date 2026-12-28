@@ -14,7 +14,7 @@ import { EmptyStatePanel } from '~/components/ui/empty-state';
 import { FilterSelect } from '~/components/ui/filter-select';
 import { Link } from '~/lib/i18n/navigation';
 import { routes } from '~/lib/site/routes';
-import { hasOutcome, type AnalyzedAssessment } from '~/lib/trading/analytics';
+import { type AnalyzedAssessment, hasOutcome } from '~/lib/trading/analytics';
 import type { WeightCategory } from '~/lib/trading/types';
 import { cn } from '~/lib/utilities';
 

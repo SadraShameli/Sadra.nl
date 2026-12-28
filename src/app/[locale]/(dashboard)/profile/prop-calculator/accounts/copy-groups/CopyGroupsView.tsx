@@ -27,8 +27,8 @@ import {
     EVENT_LIST_INPUT,
     LEDGER_LIST_INPUT,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/overview/portfolioListInputs';
-import { usePendingIds } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/usePendingIds';
 import { LoadFailuresNotice } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
+import { usePendingIds } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/usePendingIds';
 import {
     PropChange,
     useRefreshAfter,
@@ -366,10 +366,7 @@ function DeleteGroupDialog({
     const memberCount = row.members.length + row.otherMembers.length;
     const remove = useMutation(
         api.propAccounts.copyGroup.remove.mutationOptions({
-            onError: (error) => {
-                isDeletedReference.current = false;
-                toast.error(error.message);
-            },
+            onError: (error) => toast.error(error.message),
             onSuccess: () => {
                 toast.success(t('delete.deleted', { name: group.name }));
                 return refreshAfter(PropChange.CopyGroupRemoved);
@@ -391,7 +388,14 @@ function DeleteGroupDialog({
             }}
             onConfirm={() => {
                 isDeletedReference.current = true;
-                remove.mutate({ id: group.id });
+                remove.mutate(
+                    { id: group.id },
+                    {
+                        onError: () => {
+                            isDeletedReference.current = false;
+                        },
+                    },
+                );
             }}
             title={t('delete.title', { name: group.name })}
         >

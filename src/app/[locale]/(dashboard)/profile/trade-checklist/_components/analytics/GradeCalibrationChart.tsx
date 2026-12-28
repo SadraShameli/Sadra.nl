@@ -8,8 +8,8 @@ import { useIsPagePending } from '~/components/PendingPage';
 import { ChartEmpty } from '~/components/ui/chart/chart-empty';
 import { useText } from '~/lib/i18n/useText';
 import {
-    gradeCalibration,
     type AnalyzedAssessment,
+    gradeCalibration,
 } from '~/lib/trading/analytics';
 
 import { OutcomeChart } from './OutcomeChart';

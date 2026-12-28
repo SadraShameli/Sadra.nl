@@ -94,8 +94,7 @@ const NEWEST_FIRST = [{ desc: true, id: ViolationsSectionColumn.Date }];
 
 export type ViolationDecisionOption = Pick<DecisionRow, 'decidedOn' | 'id'>;
 
-type DecisionRow =
-    RouterOutputs['propAccounts']['decision']['list'][number];
+type DecisionRow = RouterOutputs['propAccounts']['decision']['list'][number];
 
 type ViolationRow = RouterOutputs['propAccounts']['violation']['list'][number];
 

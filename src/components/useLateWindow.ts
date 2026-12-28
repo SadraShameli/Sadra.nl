@@ -1,21 +1,20 @@
 'use client';
 
-import {
-    type ComponentType,
-    useEffect,
-    useEffectEvent,
-    useRef,
-} from 'react';
+import { type ComponentType, useEffect, useEffectEvent, useRef } from 'react';
 
 import { isWriting } from '~/components/isWriting';
 import { useLoadedOnIntent } from '~/components/useLoadedOnIntent';
+
+interface LatePart<Properties> {
+    readonly Part: ComponentType<Properties> | null;
+}
 
 export function useLateWindow<Properties, Choice>(
     load: () => Promise<ComponentType<Properties>>,
     choice: Choice,
     choose: (choice: Choice) => void,
     none: Choice,
-): ComponentType<Properties> | null {
+): LatePart<Properties> {
     const { loadPart, needPart, Part } = useLoadedOnIntent(load);
     const asked = useRef(choice);
     const isAsked = choice !== none;
@@ -33,5 +32,5 @@ export function useLateWindow<Properties, Choice>(
         if (choice !== none) asked.current = choice;
     }, [choice, none]);
     useEffect(() => prepare(), [isAsked]);
-    return Part;
+    return { Part };
 }

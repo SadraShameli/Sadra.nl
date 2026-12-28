@@ -1961,9 +1961,7 @@ describe('AdvicePanel (PT-34, F-131, F-132)', () => {
         it('flags a proposed risk above the documented rung after a loss without offering to log a violation for a trade not placed', () => {
             const risk = documentedRisk();
             answerEverything({
-                'decision.list': answer([
-                    decisionOf('decision-1', null),
-                ]),
+                'decision.list': answer([decisionOf('decision-1', null)]),
             });
             readyWith(valuesFor(risk));
 

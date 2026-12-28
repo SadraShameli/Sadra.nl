@@ -2,6 +2,7 @@ import { act, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resolveServerTree } from '~tests/unit/app/resolveServerTree';
+import { lateWindows } from '~tests/unit/lateWindows';
 import { type FakeRow, readTable } from '~tests/unit/server/fakeDatabase';
 
 import { NavigationBlockerProvider } from '~/components/NavigationBlocker';
@@ -106,9 +107,7 @@ function detailsOf(row: FakeRow) {
 }
 
 function fieldsOf(stored: unknown): FakeRow {
-    return typeof stored === 'object' && stored !== null
-        ? { ...stored }
-        : {};
+    return typeof stored === 'object' && stored !== null ? { ...stored } : {};
 }
 
 function planRow(overrides: FakeRow = {}): FakeRow {
@@ -218,6 +217,7 @@ describe('trade checklist pages with one unreadable stored row', () => {
             act(() => {
                 rows[1]?.click();
             });
+            await lateWindows();
             const dialog = document.querySelector('[role="dialog"]');
             expect(dialog?.textContent).toContain(DETAILS_UNREADABLE);
             expect(dialog?.textContent).not.toContain('Not scored');
@@ -240,6 +240,7 @@ describe('trade checklist pages with one unreadable stored row', () => {
             act(() => {
                 rows[1]?.click();
             });
+            await lateWindows();
             expect(
                 document.querySelector('[role="dialog"]')?.textContent,
             ).toContain(DETAILS_UNREADABLE);

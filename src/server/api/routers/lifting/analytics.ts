@@ -1,13 +1,5 @@
 import 'server-only';
-import {
-    and,
-    asc,
-    desc,
-    eq,
-    gte,
-    isNotNull,
-    lt,
-} from 'drizzle-orm';
+import { and, asc, desc, eq, gte, isNotNull, lt } from 'drizzle-orm';
 
 import { rangeEnd } from '~/lib/lifting/date-range';
 import { oneRepMaxCalculator } from '~/lib/lifting/math/one-rep-max';

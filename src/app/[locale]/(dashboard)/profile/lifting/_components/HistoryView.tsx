@@ -1,10 +1,6 @@
 'use client';
 
-import {
-    useMutation,
-    useMutationState,
-    useQuery,
-} from '@tanstack/react-query';
+import { useMutation, useMutationState, useQuery } from '@tanstack/react-query';
 import { endOfDay, startOfDay } from 'date-fns';
 import { useMemo, useState } from 'react';
 import type { DateRange } from 'react-day-picker';
@@ -68,7 +64,7 @@ export function HistoryView() {
     const [dateRange, setDateRange] = useState<DateRange | undefined>();
     const [editing, setEditing] = useState<null | WorkoutRow>(null);
     useOnLeave(() => setEditing(null));
-    const WorkoutEditDialog = useLateWindow(
+    const { Part: WorkoutEditDialog } = useLateWindow(
         loadWorkoutEditDialog,
         editing,
         setEditing,
@@ -98,7 +94,9 @@ export function HistoryView() {
     const rows = useMemo(
         () =>
             (workouts.data ?? [])
-                .filter((workout) => !removed.some(({ id }) => id === workout.id))
+                .filter(
+                    (workout) => !removed.some(({ id }) => id === workout.id),
+                )
                 .map((workout) => ({
                     ...workout,
                     endedAt:

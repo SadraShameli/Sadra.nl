@@ -62,7 +62,12 @@ export function IsoDatePicker({
     const { format, t } = useText('common');
     const [isOpen, setIsOpen] = React.useState(false);
     useOnLeave(() => setIsOpen(false));
-    const Calendar = useLateWindow(loadCalendar, isOpen, setIsOpen, false);
+    const { Part: Calendar } = useLateWindow(
+        loadCalendar,
+        isOpen,
+        setIsOpen,
+        false,
+    );
     const [typed, setTyped] = React.useState<null | string>(null);
     const stored = value ?? '';
     const selected = parseLocalDate(stored);

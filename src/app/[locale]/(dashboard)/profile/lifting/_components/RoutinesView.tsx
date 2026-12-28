@@ -46,7 +46,7 @@ export function RoutinesView({
     const api = useTRPC();
     const [editing, setEditing] = useState<EditedRoutine | null>(null);
     useOnLeave(() => setEditing(null));
-    const RoutineDialog = useLateWindow(
+    const { Part: RoutineDialog } = useLateWindow(
         loadRoutineDialog,
         editing,
         setEditing,

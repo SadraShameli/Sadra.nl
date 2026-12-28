@@ -45,7 +45,7 @@ const FILTER_OPTION_METHODS = new Set([
 
 const QUERY_OPTION_METHODS = new Set(['infiniteQueryOptions', 'queryOptions']);
 
-const KEY_METHODS = new Set(['mutationKey', 'pathKey', 'queryKey']);
+const KEY_METHODS = new Set(['pathKey', 'queryKey']);
 
 const MISSING_QUERY_CLIENT_MESSAGE = 'No QueryClient set';
 
@@ -220,6 +220,7 @@ function operationProxy(path: readonly string[]): unknown {
                         { kind: 'mutation', options, path },
                     );
             }
+            if (key === 'mutationKey') return () => [path];
             if (KEY_METHODS.has(key)) {
                 return (input?: unknown) =>
                     tag([path, input], {

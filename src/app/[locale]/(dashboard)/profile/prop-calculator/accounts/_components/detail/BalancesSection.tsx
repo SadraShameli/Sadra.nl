@@ -84,9 +84,7 @@ export function BalancesSection({
     readonly query: ListQuery<BalanceRow>;
 }) {
     const { t } = useText('propAccountDetail');
-    const removedIds = usePendingIds(
-        useTRPC().propAccounts.snapshot.remove,
-    );
+    const removedIds = usePendingIds(useTRPC().propAccounts.snapshot.remove);
     const rows = query.data?.filter((row) => !removedIds.has(row.id));
     const isPending = isListPending(query);
     return (

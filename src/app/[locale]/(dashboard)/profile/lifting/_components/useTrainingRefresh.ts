@@ -15,9 +15,6 @@ export function useTrainingRefresh() {
     return {
         refreshSets,
         refreshWorkouts: () =>
-            Promise.all([
-                refreshSets(),
-                invalidate(routine.list.pathFilter()),
-            ]),
+            Promise.all([refreshSets(), invalidate(routine.list.pathFilter())]),
     };
 }

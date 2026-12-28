@@ -55,16 +55,15 @@ async function TradeChecklistContent() {
     const userId = user.id;
 
     const text = await serverText('tradeChecklist');
-    const [storedPlans, gradeTallies, history, [counted]] =
-        await Promise.all([
-            loadTradingPlans(userId),
-            loadGradeTallies(userId),
-            loadRecentTrades(userId, RECENT_ASSESSMENT_LIMIT),
-            db
-                .select({ total: count().as('total') })
-                .from(tradeAssessments)
-                .where(eq(tradeAssessments.userId, userId)),
-        ]);
+    const [storedPlans, gradeTallies, history, [counted]] = await Promise.all([
+        loadTradingPlans(userId),
+        loadGradeTallies(userId),
+        loadRecentTrades(userId, RECENT_ASSESSMENT_LIMIT),
+        db
+            .select({ total: count().as('total') })
+            .from(tradeAssessments)
+            .where(eq(tradeAssessments.userId, userId)),
+    ]);
 
     const plans = storedPlans.map((plan) => shownPlan(text, plan));
 

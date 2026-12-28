@@ -66,9 +66,7 @@ async function OpenTabActionPlaceholder({
 }
 
 function openTabOf(
-    query: Awaited<
-        PageProps<'/[locale]/profile/sensor-hub'>['searchParams']
-    >,
+    query: Awaited<PageProps<'/[locale]/profile/sensor-hub'>['searchParams']>,
 ): SensorHubTabId {
     const requested = query[SENSOR_HUB_TAB_PARAMETER];
     return (

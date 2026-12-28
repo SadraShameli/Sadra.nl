@@ -33,7 +33,7 @@ export function EditInputsDialog({
 }: EditInputsDialogProperties) {
     const t = useTranslations('propTools.inputsSummary');
     const [isOpen, setIsOpen] = useState(false);
-    const CheckedInputs = useLateWindow(
+    const { Part: CheckedInputs } = useLateWindow(
         loadCheckedInputs,
         isOpen,
         setIsOpen,

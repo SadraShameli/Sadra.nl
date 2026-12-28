@@ -702,7 +702,9 @@ export function outcomeDistribution(rows: AnalyzedAssessment[]): {
     );
 }
 
-export function outcomeTally(rows: readonly AnalyzedAssessment[]): OutcomeTally {
+export function outcomeTally(
+    rows: readonly AnalyzedAssessment[],
+): OutcomeTally {
     const outcomes = rows.filter((r) => hasOutcome(r));
     const withR = outcomes.filter((r) => hasOutcomeR(r));
     const wins = winsIn(outcomes);

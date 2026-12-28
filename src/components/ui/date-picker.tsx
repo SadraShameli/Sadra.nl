@@ -114,7 +114,7 @@ export function DateRangePicker({
     const isWide = useDoesMediaMatch(WIDE_SCREEN);
     const [isOpen, setIsOpen] = React.useState(false);
     useOnLeave(() => setIsOpen(false));
-    const RangeCalendar = useLateWindow(
+    const { Part: RangeCalendar } = useLateWindow(
         loadRangeCalendar,
         isOpen,
         setIsOpen,

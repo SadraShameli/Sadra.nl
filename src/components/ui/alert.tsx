@@ -7,7 +7,7 @@ import type { TitleTag } from '~/components/ui/title-tag';
 import { cn } from '~/lib/utilities';
 
 const alertVariants = cva(
-    'relative w-full rounded-lg border p-4 max-md:[&>svg~[data-slot=button]]:mt-3 max-md:[&>svg~[data-slot=button]]:ml-6.5 md:has-[>svg]:has-[>[data-slot=button]]:pr-40 md:[&>svg~[data-slot=button]]:absolute md:[&>svg~[data-slot=button]]:top-1/2 md:[&>svg~[data-slot=button]]:right-4 md:[&>svg~[data-slot=button]]:m-0 md:[&>svg~[data-slot=button]]:-translate-y-1/2 [&>svg]:absolute [&>svg]:top-4 [&>svg]:left-4 [&>svg]:size-4 [&>svg]:text-foreground [&>svg:has(+[data-slot=alert-description])]:top-4.5 [&>svg~*:not([data-slot=button])]:pl-6.5',
+    'relative w-full rounded-lg border p-4 md:has-[>svg]:has-[>[data-slot=button]]:pr-40 [&>svg]:absolute [&>svg]:top-4 [&>svg]:left-4 [&>svg]:size-4 [&>svg]:text-foreground [&>svg:has(+[data-slot=alert-description])]:top-4.5 [&>svg~*:not([data-slot=button])]:pl-6.5 max-md:[&>svg~[data-slot=button]]:mt-3 max-md:[&>svg~[data-slot=button]]:ml-6.5 md:[&>svg~[data-slot=button]]:absolute md:[&>svg~[data-slot=button]]:top-1/2 md:[&>svg~[data-slot=button]]:right-4 md:[&>svg~[data-slot=button]]:m-0 md:[&>svg~[data-slot=button]]:-translate-y-1/2',
     {
         defaultVariants: {
             variant: 'default',

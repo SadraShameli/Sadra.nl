@@ -223,10 +223,7 @@ describe('TradingPlanTab row menu', () => {
             renderPlans([...plans]);
         }
         expect(toasts.success).toHaveBeenCalledTimes(2);
-        expect(harness.replaced).toEqual([
-            '?plan=plan-a',
-            '?plan=plan-a',
-        ]);
+        expect(harness.replaced).toEqual(['?plan=plan-a', '?plan=plan-a']);
     });
 
     it('deletes a plan only after confirming and never the last one', async () => {

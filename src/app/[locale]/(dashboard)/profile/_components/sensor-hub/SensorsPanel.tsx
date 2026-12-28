@@ -300,9 +300,7 @@ export function SensorsPanel() {
                     <SensorDialog
                         initial={null}
                         onClose={() => setNewOpen(false)}
-                        onSubmit={(v) =>
-                            create.mutate(v)
-                        }
+                        onSubmit={(v) => create.mutate(v)}
                         pending={create.isPending}
                         units={unitOptions}
                         unitsQuery={units}
@@ -615,9 +613,7 @@ function UnitsManagerDialog({
                 {renaming && (
                     <RenameUnitDialog
                         onClose={() => setRenaming(null)}
-                        onSubmit={(values) =>
-                            rename.mutate(values)
-                        }
+                        onSubmit={(values) => rename.mutate(values)}
                         pending={rename.isPending}
                         unit={renaming}
                     />

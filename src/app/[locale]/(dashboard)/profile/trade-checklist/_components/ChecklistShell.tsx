@@ -1,6 +1,6 @@
 'use client';
 
-import { useQueryClient } from '@tanstack/react-query';
+import { noop, useQueryClient } from '@tanstack/react-query';
 import { useState, useTransition } from 'react';
 
 import { DefaultedPlanNotice } from '~/components/DefaultedPlanNotice';
@@ -91,7 +91,7 @@ export function ChecklistShell({
     const detailsOf = useTradeDetails();
     const tellTradesChanged = useTradesChanged();
     const opened = history.find(({ id }) => id === openedId) ?? null;
-    const DetailDialog = useLateWindow(
+    const { Part: DetailDialog } = useLateWindow(
         loadDetailDialog,
         openedId,
         setOpenedId,
@@ -143,7 +143,7 @@ export function ChecklistShell({
             onDelete={handleDelete}
             onDeleteAll={handleDeleteAll}
             onIntent={({ id }) =>
-                void queryClient.prefetchQuery(detailsOf(id))
+                void queryClient.query(detailsOf(id)).catch(noop)
             }
             onSelect={({ id }) => setOpenedId(id)}
             total={shown.total}

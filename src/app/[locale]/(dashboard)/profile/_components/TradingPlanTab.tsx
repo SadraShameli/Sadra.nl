@@ -413,11 +413,7 @@ function PlanRow({
     );
 
     return (
-        <SortableItem
-            asChild
-            disabled={plan.isCopy === true}
-            value={plan.id}
-        >
+        <SortableItem asChild disabled={plan.isCopy === true} value={plan.id}>
             <TableRow
                 className="app-profile__plan-row relative bg-card data-dragging:z-10"
                 data-state={plan.isActive ? 'active' : undefined}
@@ -640,7 +636,9 @@ function withoutPlan(plans: ShownPlan[], planId: string): ShownPlan[] {
     const left = plans.filter(({ id }) => id !== planId);
     const [next] = left
         .filter(({ isCopy }) => isCopy !== true)
-        .toSorted((a, b) => a.sortOrder - b.sortOrder || (a.id < b.id ? -1 : 1));
+        .toSorted(
+            (a, b) => a.sortOrder - b.sortOrder || (a.id < b.id ? -1 : 1),
+        );
     const isActiveGone = plans.some(
         ({ id, isActive }) => id === planId && isActive,
     );

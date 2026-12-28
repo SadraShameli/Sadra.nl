@@ -362,16 +362,7 @@ export function DevicesPanel() {
                 labelOf: (device) => device.name,
             }),
         ],
-        [
-            del,
-            deviceNames,
-            format,
-            issue,
-            locationNames,
-            revoke,
-            revoked,
-            t,
-        ],
+        [del, deviceNames, format, issue, locationNames, revoke, revoked, t],
     );
 
     return (

@@ -81,9 +81,8 @@ interface AccountChange {
     readonly done: string;
     readonly failed: string;
     readonly run: () => Promise<{
-        readonly error: null | Parameters<
-            ReturnType<typeof useAuthErrorText>
-        >[0];
+        readonly error:
+            null | Parameters<ReturnType<typeof useAuthErrorText>>[0];
     }>;
 }
 

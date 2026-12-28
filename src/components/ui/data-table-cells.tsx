@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+import { DataTableAlign } from '~/components/ui/data-table-align';
 import {
     cellTextClassOf,
     DATA_TABLE_CARD_CLASS,
@@ -19,7 +20,6 @@ import {
     isLongInCards,
     isNumberColumn,
 } from '~/components/ui/data-table-layout';
-import { DataTableAlign } from '~/components/ui/data-table-align';
 import {
     columnNameOf,
     DATA_TABLE_ALIGN_CLASS_NAME,

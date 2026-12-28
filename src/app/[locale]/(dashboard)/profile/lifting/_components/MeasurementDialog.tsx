@@ -41,7 +41,11 @@ const EXAMPLE_VALUES: Readonly<Record<MeasurementUnit, number>> = {
     lb: 175,
 };
 
-export function MeasurementDialog({ onClose }: { readonly onClose: () => void }) {
+export function MeasurementDialog({
+    onClose,
+}: {
+    readonly onClose: () => void;
+}) {
     const { t } = useText('lifting');
     const api = useTRPC();
     const refreshMeasurements = useMeasurementRefresh();

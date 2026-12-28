@@ -194,8 +194,7 @@ const ALERTS_IN_NEXT_ACTION: Partial<
 
 type AccountEventRow = RouterOutputs['propAccounts']['event']['list'][number];
 
-type DecisionRow =
-    RouterOutputs['propAccounts']['decision']['list'][number];
+type DecisionRow = RouterOutputs['propAccounts']['decision']['list'][number];
 
 type ReadyState = Extract<
     StateCardView,

@@ -1,10 +1,6 @@
 'use client';
 
-import {
-    useMutation,
-    useQuery,
-    useQueryClient,
-} from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Flag } from 'lucide-react';
 import { useCallback, useState, useSyncExternalStore } from 'react';
 import { toast } from 'sonner';

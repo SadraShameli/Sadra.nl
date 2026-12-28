@@ -23,9 +23,10 @@ rootTest(
         });
 
         await expect(
-            page
-                .locator('#main-content')
-                .getByRole('button', { exact: true, name: 'Read transactions' }),
+            page.locator('#main-content').getByRole('button', {
+                exact: true,
+                name: 'Read transactions',
+            }),
         ).toBeVisible();
     },
 );

@@ -175,7 +175,7 @@ export default function PortfolioPanel({
 
     const [editing, setEditing] = useState<null | PortfolioEntryEdit>(null);
     useOnLeave(() => setEditing(null));
-    const PortfolioEntryDialog = useLateWindow(
+    const { Part: PortfolioEntryDialog } = useLateWindow(
         loadPortfolioEntryDialog,
         editing,
         setEditing,
