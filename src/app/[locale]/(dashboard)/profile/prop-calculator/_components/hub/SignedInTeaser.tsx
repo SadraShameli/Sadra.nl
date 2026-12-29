@@ -1,7 +1,7 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { useEffect, useMemo } from 'react';
+import { useLayoutEffect, useMemo } from 'react';
 
 import { useTodayIsoDate } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/useTodayIsoDate';
 import {
@@ -192,7 +192,7 @@ export default function SignedInTeaser({
     ]);
 
     const setup = summary?.setup ?? null;
-    useEffect(() => {
+    useLayoutEffect(() => {
         onSetupChange(setup);
         return () => onSetupChange(null);
     }, [onSetupChange, setup]);
