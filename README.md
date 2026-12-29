@@ -50,7 +50,7 @@ docker compose --project-directory . -f docker/docker-compose.yml exec -T databa
 
 ### Turnstile
 
-With `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`, [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) guards the contact form, logging in with a password, signing up, and every request for an email with a link or code. Without both, the forms work without it; with one of the two, the site does not start. The build writes the site key into the pages and the content security policy, so build again after changing it. When Cloudflare cannot be reached, these forms refuse, and logging in with Google or GitHub still works. The server also checks the host name and the action, which Cloudflare's test keys do not return, so use a widget of your own for a trial.
+With `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`, [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) guards the contact form, logging in with a password, signing up, and every request for an email with a link or code. Without both, the forms work without it; with one of the two, a deploy stops at its first step, and a site started by hand answers every request with an error. The build writes the site key into the pages and the content security policy, so build again after changing it. When Cloudflare cannot be reached, these forms refuse, and logging in with Google or GitHub still works. The server also checks the host name and the action, which Cloudflare's test keys do not return, so use a widget of your own for a trial.
 
 ### Production runtime
 

@@ -72,8 +72,9 @@ services:
             LETTERMINT_PROJECT_TOKEN: ${LETTERMINT_PROJECT_TOKEN:?set the Lettermint token}
             LOG_LEVEL: ${LOG_LEVEL:-info}
             NEXT_PUBLIC_SERVER_URL: https://${SITE_HOST:?set the public host name, such as example.org}
-            TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
-            TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+            # One key without the other stops the deploy at its first step.
+            TURNSTILE_SECRET_KEY: ${TURNSTILE_SITE_KEY:+${TURNSTILE_SECRET_KEY:?set both Turnstile keys or neither}}
+            TURNSTILE_SITE_KEY: ${TURNSTILE_SECRET_KEY:+${TURNSTILE_SITE_KEY:?set both Turnstile keys or neither}}
         tmpfs:
             - /tmp:size=64m
         volumes:
