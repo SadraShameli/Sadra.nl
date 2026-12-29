@@ -2,8 +2,8 @@ import { getCurrentScope } from '@sentry/nextjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { startServerReports } from '~/lib/observability/server-sentry';
-import { addressOfVisitor } from '~/lib/observability/visitorAddress';
 import { takeReports } from '~/lib/observability/tunnel';
+import { addressOfVisitor } from '~/lib/observability/visitorAddress';
 
 const OWN = 'https://invented@errors.example.test/1';
 const SITE = 'https://site.example.test';

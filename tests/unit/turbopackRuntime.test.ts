@@ -23,11 +23,15 @@ it.each([
     'lets Sentry change the build only with an address to report to: %j',
     async (dsn, times) => {
         vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', dsn);
+        vi.stubEnv('TURNSTILE_SITE_KEY', '');
         vi.resetModules();
         withSentryConfig.mockClear();
         try {
             const { default: config } = await import('../../next.config.js');
-            expect(config.env).toEqual({ NEXT_PUBLIC_SENTRY_DSN: dsn });
+            expect(config.env).toEqual({
+                NEXT_PUBLIC_SENTRY_DSN: dsn,
+                TURNSTILE_SITE_KEY: '',
+            });
             expect(withSentryConfig).toHaveBeenCalledTimes(times);
             for (const [, options] of withSentryConfig.mock.calls) {
                 expect(options).toMatchObject({
