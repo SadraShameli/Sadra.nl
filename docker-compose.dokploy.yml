@@ -1,2 +1,5 @@
-include:
-    - set-the-command-from-README.md-under-Advanced-in-Dokploy
+# Dokploy writes the rows of its Domains tab into this file. `web` has no image
+# here, so that Dokploy's own command fails before it touches a container.
+services:
+    web:
+        labels: []

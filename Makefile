@@ -30,15 +30,15 @@ install:
 	@if [ ! -f .env ]; then cp .env.example .env && echo "Created .env from .env.example"; fi
 	bun install
 	@echo "Starting PostgreSQL..."
-	docker compose up -d --wait postgres
-	@docker compose exec -T postgres psql -U sadra -d postgres -c "ALTER ROLE sadra WITH PASSWORD 'sadra';" >/dev/null 2>&1 || true
+	docker compose up -d --wait database
+	@docker compose exec -T database psql -U sadra -d postgres -c "ALTER ROLE sadra WITH PASSWORD 'sadra';" >/dev/null 2>&1 || true
 	@set -a && . ./.env && set +a && \
 		url="$${DATABASE_URL%%\?*}" && \
 		db="$${url##*/}" && \
 		db="$${db%%$$'\r'}" && \
 		{ [ -n "$$db" ] || { echo "Set DATABASE_URL in .env first."; exit 1; }; } && \
-		docker compose exec -T postgres psql -U sadra -d postgres -tc "SELECT 1 FROM pg_database WHERE datname = '$$db'" | grep -q 1 || \
-		docker compose exec -T postgres psql -U sadra -d postgres -c "CREATE DATABASE \"$$db\";"
+		docker compose exec -T database psql -U sadra -d postgres -tc "SELECT 1 FROM pg_database WHERE datname = '$$db'" | grep -q 1 || \
+		docker compose exec -T database psql -U sadra -d postgres -c "CREATE DATABASE \"$$db\";"
 	@echo "Applying database schema (drizzle push)..."
 	bun run db:push
 	@echo ""
@@ -46,7 +46,7 @@ install:
 
 up:
 	@echo "Starting PostgreSQL..."
-	docker compose up -d --wait postgres
+	docker compose up -d --wait database
 	@echo "Starting dev server..."
 	bun run dev
 
@@ -58,7 +58,7 @@ down:
 restart:
 	@echo "Restarting PostgreSQL..."
 	docker compose --profile pgadmin down
-	docker compose up -d --wait postgres
+	docker compose up -d --wait database
 	@echo "PostgreSQL restarted"
 
 reset:
@@ -71,11 +71,11 @@ pgadmin:
 	docker compose up -d pgadmin
 	@echo "pgAdmin is on http://$$(docker compose port pgadmin 80)"
 	@echo "  Login:    admin@example.com / admin_password"
-	@echo "  Database: host postgres, port 5432, user sadra, password sadra"
+	@echo "  Database: host database, port 5432, user sadra, password sadra"
 
 logs:
 	@echo "PostgreSQL logs (press Ctrl+C to exit):"
-	docker compose logs -f postgres
+	docker compose logs -f database
 
 status:
 	@echo "Container Status:"
