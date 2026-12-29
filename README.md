@@ -130,7 +130,7 @@ Some integration tests are skipped until you name what they need in the same way
 
 ## Production deployment
 
-The site and its PostgreSQL database run as one Compose service in Dokploy, defined in [docker-compose.production.yml](docker-compose.production.yml). Every push to `release`, so every merged pull request, makes GitHub call the Dokploy webhook of that service. Dokploy runs the four steps of step 4 below: it builds the image, starts the database if it is not running, applies the pending migrations with `migrate`, and only then puts the new site in the place of the old one. The build needs no database. When one of the first three steps fails, the old site keeps running; the deployment log in Dokploy says why.
+The site and its PostgreSQL database run as one Compose service in Dokploy, defined in [docker-compose.production.yml](docker-compose.production.yml). Every push to `release`, so every merged pull request, makes GitHub call the Dokploy webhook of that service. Dokploy runs the four steps of the command [below](#setting-up-another-server): it builds the image, starts the database if it is not running, applies the pending migrations with `migrate`, and only then puts the new site in the place of the old one. The build needs no database. When one of the first three steps fails, the old site keeps running; the deployment log in Dokploy says why.
 
 Until the new site starts, the old one works on the new tables. So a migration only adds: what is no longer used goes in a later release. A migration that builds an index on a large table or changes its columns holds up the running site until it is done. A new site that builds but does not start leaves the site offline, because the old container is gone by then; the next release repairs it.
 
@@ -147,32 +147,37 @@ After a build, `bun run weight` compares the JavaScript of every page with [scri
 These steps are for a server that has no database of this site yet. For the server that is already live, see [Moving the live server](#moving-the-live-server).
 
 1. Point the A record of the host name at the server, and its `www` name too. Add no AAAA record: Docker often hides the address of IPv6 visitors, and the request limits then count them all as one visitor.
-2. In Dokploy, create a **Compose** service of type **Docker Compose**, connect this repository and set **Compose Path** to `./docker-compose.dokploy.yml`. Leave the **Domains** tab empty, because the production file holds the routes, and leave **Isolated Deployments** off. Traefik also packs the pages, in Brotli with gzip for old browsers; the labels are meant for Traefik 3.8.3, so look at the version of an older server first.
-3. On the server, make the network that the site shares with Traefik alone, and the volume of the database. `<app>` is the application name Dokploy shows. Nothing Dokploy does with the service removes this volume. Its **Clean unused volumes** does: it runs `docker volume prune --all`, which deletes every volume without a container, so never use it while the database is away.
+2. In Dokploy, create a **Compose** service of type **Docker Compose**, connect this repository and set **Compose Path** to `./docker-compose.dokploy.yml`. Turn **Isolated Deployments** on, under **Advanced**: Dokploy then puts `web` on a network named after the application, which only Traefik shares. The addresses come from the **Domains** tab (step 5). Traefik also packs the pages, in Brotli with gzip for old browsers; the labels are meant for Traefik 3.8.3, so look at the version of an older server first.
+3. On the server, make the volume of the database. Nothing Dokploy does with the service removes this volume. Its **Clean unused volumes** does: it runs `docker volume prune --all`, which deletes every volume without a container, so never use it while the database is away.
 
     ```sh
-    docker network create --attachable <app>
-    docker network connect <app> dokploy-traefik
     docker volume create sadra-nl-postgres19
     ```
 
 4. Set the command under **Advanced**. Dokploy keeps it in its own database, and puts `docker` in front of it:
 
     ```
-    compose -p <app> -f docker-compose.production.yml build migrate && docker compose -p <app> -f docker-compose.production.yml up -d --wait --wait-timeout 300 --no-recreate database && docker compose -p <app> -f docker-compose.production.yml run --rm --no-deps -T migrate && docker compose -p <app> -f docker-compose.production.yml up -d --wait --wait-timeout 600 --remove-orphans
+    compose -p <app> -f docker-compose.production.yml -f ./docker-compose.dokploy.yml build migrate && docker compose -p <app> -f docker-compose.production.yml -f ./docker-compose.dokploy.yml up -d --wait --wait-timeout 300 --no-recreate database && docker compose -p <app> -f docker-compose.production.yml -f ./docker-compose.dokploy.yml run --rm --no-deps -T migrate && docker compose -p <app> -f docker-compose.production.yml -f ./docker-compose.dokploy.yml up -d --wait --wait-timeout 600 --remove-orphans
     ```
 
-    Without this command every deploy stops at once, before it builds anything: `docker-compose.dokploy.yml` asks for a file that does not exist, on purpose, and the name of that file says what to do. Dokploy's own command would take the old site away before the migration has run. No variable switches this off, and the missing file should stay missing. An earlier command of this README is not stopped, because it names the production file itself. So when the command changes here, set the new one in Dokploy before that release is merged.
+    `<app>` is the application name Dokploy shows. The second file is the one of **Compose Path**, where Dokploy writes the routes. Without this command every deploy stops at once, before it builds anything: `web` in that file has neither an image nor a build. Dokploy's own command would take the old site away before the migration has run. No variable switches this off, so keep the file that way. An earlier command of this README is not stopped, because it names the production file itself, and one without the second file leaves the site without routes. So when the command changes here, set the new one in Dokploy before that release is merged.
 
-5. Fill in the **Environment** tab: `SITE_HOST` (the host name without `https://`), `POSTGRES_PASSWORD` and `SITE_DATABASE_PASSWORD` (each its own `openssl rand -hex 32`; the database keeps the first `POSTGRES_PASSWORD` it was made with), `AUTH_SECRET` and `LETTERMINT_PROJECT_TOKEN`. The sign-in providers, `EMAIL_FROM` (`Name <address>`, on a domain that Lettermint has verified), `LOG_LEVEL` and `SENTRY_DSN`, where [error reports](#error-reports) go, are optional. A change of `SENTRY_DSN` counts from the next deploy, because the build writes it into the site. With `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` the build uploads source maps, so error reports show the original code; the token is a build secret and stays out of the image. A new token alone changes nothing, because Docker takes the build from its cache: it counts from the next commit. The login page is built with the sign-in providers, so deploy again after changing them. Set `TRAEFIK_ENABLE` to `false` until the DNS records point at the server: Let's Encrypt blocks a host name for an hour after five failed attempts at a certificate. `AUTH_SECRET` also encrypts the stored accounting credentials, so a new value makes them unreadable.
-6. Deploy once. `migrate` fails on the empty database, because the first tables predate the migrations. Restore a full dump, the `drizzle` schema included, and deploy again:
+5. Once the DNS records point at the server, add two rows in the **Domains** tab: Let's Encrypt blocks a host name for an hour after five failed attempts at a certificate. Both have service `web`, path `/`, port `3000`, **HTTPS** on and certificate **Let's Encrypt**. The second one only redirects to the first. Type the middlewares in this order. A change in this tab counts from the next deploy.
+
+    | Host              | Middlewares                      |
+    | ----------------- | -------------------------------- |
+    | `<SITE_HOST>`     | `sadra-nl-pack`, `sadra-nl-plain` |
+    | `www.<SITE_HOST>` | `sadra-nl-www`                   |
+
+6. Fill in the **Environment** tab: `SITE_HOST` (the host name without `https://`, the same as in the first row of step 5), `POSTGRES_PASSWORD` and `SITE_DATABASE_PASSWORD` (each its own `openssl rand -hex 32`; the database keeps the first `POSTGRES_PASSWORD` it was made with), `AUTH_SECRET` and `LETTERMINT_PROJECT_TOKEN`. The sign-in providers, `EMAIL_FROM` (`Name <address>`, on a domain that Lettermint has verified), `LOG_LEVEL` and `SENTRY_DSN`, where [error reports](#error-reports) go, are optional. A change of `SENTRY_DSN` counts from the next deploy, because the build writes it into the site. With `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` the build uploads source maps, so error reports show the original code; the token is a build secret and stays out of the image. A new token alone changes nothing, because Docker takes the build from its cache: it counts from the next commit. The login page is built with the sign-in providers, so deploy again after changing them. `AUTH_SECRET` also encrypts the stored accounting credentials, so a new value makes them unreadable.
+7. Deploy once. `migrate` fails on the empty database, because the first tables predate the migrations. Restore a full dump, the `drizzle` schema included, and deploy again:
 
     ```sh
     docker exec -i "$(docker ps -q --filter label=com.docker.compose.project=<app> --filter label=com.docker.compose.service=database)" pg_restore --username=sadra --dbname=sadra --clean --if-exists --no-owner --no-acl --single-transaction < database.dump
     ```
 
-7. Turn on **Auto Deploy** and add the webhook address Dokploy shows to the repository on GitHub, for push events with content type `application/json`.
-8. Add a daily backup of the `database` service in Dokploy, to an encrypted destination in the EU: it holds the only copy of the data, and the privacy policy promises that no backup is kept longer than 45 days.
+8. Turn on **Auto Deploy** and add the webhook address Dokploy shows to the repository on GitHub, for push events with content type `application/json`.
+9. Add a daily backup of the `database` service in Dokploy, to an encrypted destination in the EU: it holds the only copy of the data, and the privacy policy promises that no backup is kept longer than 45 days.
 
 ### Moving the live server
 
@@ -186,7 +191,7 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
 
     _Way back:_ nothing has changed.
 
-2. **Prepare Dokploy.** Turn **Auto Deploy** off. Set the command of step 4 above. Add `SITE_DATABASE_PASSWORD` (`openssl rand -hex 32`). Leave `POSTGRES_PASSWORD` as it is: a new value does not change the existing database, and `migrate` could no longer log in. Leave `RESEND_API_KEY` too: the old site needs it until it is gone. Make a backup now.
+2. **Prepare Dokploy.** Turn **Auto Deploy** off. Turn **Isolated Deployments** on, add the two rows of step 5 above and set the command of step 4. Add `SITE_DATABASE_PASSWORD` (`openssl rand -hex 32`). Leave `POSTGRES_PASSWORD` as it is: a new value does not change the existing database, and `migrate` could no longer log in. Leave `RESEND_API_KEY` too: the old site needs it until it is gone. Make a backup now.
 
     _Check:_ the backup is in the list, and `docker network inspect <app>` shows `dokploy-traefik`.
 
@@ -311,7 +316,7 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
 
     _Way back:_ there is none without loss. The old volume holds the data of step 6 and nothing after it, so a fault from here on is repaired with a new release.
 
-10. **Finish.** Turn **Auto Deploy** and **Daily Docker Cleanup** on again, and make a backup by hand. **Isolated Deployments** can go off now; the network stays. Remove `RESEND_API_KEY`: this release sends through Lettermint alone.
+10. **Finish.** Turn **Auto Deploy** and **Daily Docker Cleanup** on again, and make a backup by hand. Remove `RESEND_API_KEY`: this release sends through Lettermint alone.
 
     Then run the booking rules once, from a checkout of this release on your own computer. This release starts to remember which rules an e-Boekhouden credential was given, and this first run only lists what is missing there; it adds nothing to a credential that has rules. The database publishes no port, but the server itself reaches it. On the server, in the shell of step 4, print its address:
 
@@ -352,7 +357,7 @@ What happens when a step was forgotten or done too early. "Stays online" holds w
 | Situation                                                 | What a deploy does                                                                                           | Site                       |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------------------------- |
 | No `SITE_DATABASE_PASSWORD`                               | Stops before the build, and names the variable                                                               | Stays online               |
-| Dokploy's own command                                     | Stops before the build; the name of the missing file says what to do                                         | Stays online               |
+| Dokploy's own command                                     | Stops before the build: `web` has no image                                                                   | Stays online               |
 | No volume `sadra-nl-postgres19`                           | Stops after the build, before it touches a container                                                         | Stays online               |
 | The volume exists but is empty                            | `migrate` stops it: the running database is not on that volume                                               | Stays online               |
 | The copy was made while the site ran                      | The same. Remove the volume and copy again with the site stopped, or every write since the copy is lost      | Stays online               |

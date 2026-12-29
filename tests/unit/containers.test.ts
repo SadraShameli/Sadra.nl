@@ -1,9 +1,10 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-const COMPOSE = 'docker compose -p <app> -f docker-compose.production.yml';
+const COMPOSE =
+    'docker compose -p <app> -f docker-compose.production.yml -f docker-compose.dokploy.yml';
 const DEPLOY_STEPS = [
     'build migrate',
     'up -d --wait --wait-timeout 300 --no-recreate database',
@@ -79,12 +80,10 @@ describe('the database on the server', () => {
     });
 
     it('is never touched by a deploy without the command of the README', () => {
-        const [, missing = ''] =
-            /^include:\n {4}- (\S+)\n$/u.exec(
-                textOf('docker-compose.dokploy.yml'),
-            ) ?? [];
-        expect(missing).toContain('README.md');
-        expect(existsSync(path.join(process.cwd(), missing))).toBe(false);
+        const override = textOf('docker-compose.dokploy.yml');
+        expect(override.replaceAll(/^#.*\n/gmu, '')).toBe(
+            'services:\n    web:\n        labels: []\n',
+        );
         expect(textOf('README.md')).toContain(DEPLOY_STEPS);
     });
 

@@ -79,34 +79,17 @@ services:
         depends_on:
             migrate:
                 condition: service_completed_successfully
+        # Isolated Deployments in Dokploy adds the network that Traefik is on.
         networks:
             - backend
-            - edge
         stop_grace_period: 60s
+        # Dokploy's Domains tab makes the routes and names these middlewares.
         labels:
-            - traefik.enable=${TRAEFIK_ENABLE:-true}
-            - traefik.docker.network=${APP_NAME:?Dokploy sets the name of the service}
-            - traefik.http.services.sadra-nl.loadbalancer.server.port=3000
-            - traefik.http.routers.sadra-nl.rule=Host(`${SITE_HOST}`)
-            - traefik.http.routers.sadra-nl.entrypoints=websecure
-            - traefik.http.routers.sadra-nl.tls.certresolver=letsencrypt
-            - traefik.http.routers.sadra-nl.middlewares=sadra-nl-pack,sadra-nl-plain
-            - traefik.http.routers.sadra-nl.service=sadra-nl
+            - traefik.enable=true
             - traefik.http.middlewares.sadra-nl-pack.compress.encodings=br,gzip
             - traefik.http.middlewares.sadra-nl-pack.compress.includedcontenttypes=text/html,text/css,text/javascript,application/javascript,text/x-component,application/json,application/manifest+json,application/xml,application/rss+xml,text/plain,image/svg+xml,image/x-icon
             - traefik.http.middlewares.sadra-nl-pack.compress.minresponsebodybytes=1
             - traefik.http.middlewares.sadra-nl-plain.headers.customrequestheaders.Accept-Encoding=identity
-            - traefik.http.routers.sadra-nl-www.rule=Host(`www.${SITE_HOST}`)
-            - traefik.http.routers.sadra-nl-www.entrypoints=websecure
-            - traefik.http.routers.sadra-nl-www.tls.certresolver=letsencrypt
-            - traefik.http.routers.sadra-nl-www.middlewares=sadra-nl-www
-            - traefik.http.routers.sadra-nl-www.service=noop@internal
-            - traefik.http.routers.sadra-nl-http.rule=Host(`${SITE_HOST}`) || Host(`www.${SITE_HOST}`)
-            - traefik.http.routers.sadra-nl-http.entrypoints=web
-            - traefik.http.routers.sadra-nl-http.middlewares=sadra-nl-https
-            - traefik.http.routers.sadra-nl-http.service=noop@internal
-            - traefik.http.middlewares.sadra-nl-https.redirectscheme.scheme=https
-            - traefik.http.middlewares.sadra-nl-https.redirectscheme.permanent=true
             - traefik.http.middlewares.sadra-nl-www.redirectregex.regex=^https://www\.(.*)
             - traefik.http.middlewares.sadra-nl-www.redirectregex.replacement=https://$${1}
             - traefik.http.middlewares.sadra-nl-www.redirectregex.permanent=true
@@ -179,9 +162,6 @@ secrets:
 networks:
     backend:
         internal: true
-    edge:
-        external: true
-        name: ${APP_NAME}
 
 volumes:
     database:
