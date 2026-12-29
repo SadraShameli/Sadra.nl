@@ -152,7 +152,7 @@ export const siteMessages = {
             },
             errorReports: {
                 name: 'Error reports and logs',
-                text: 'When something breaks, a report goes to Sentry with the error, the page, the kind of browser you use, your IP address and, if you are logged in, your account ID. Of one visit in ten, Sentry also gets how fast the pages loaded. Your visit is never recorded. My server logs note errors, logins and account changes with your account ID.',
+                text: 'When something breaks, a report goes to Sentry with the error, the page, the kind of browser you use, your IP address and, if you are logged in, your account ID. Of one visit in ten, Sentry also gets how fast the pages loaded. What you do on a page is never recorded. My server logs note errors, logins and account changes with your account ID.',
             },
             lifting: {
                 name: 'Lifting log',
@@ -204,7 +204,7 @@ export const siteMessages = {
         recipients: {
             body: 'The company I rent the server from hosts the site and its database. Sentry receives error reports and loading times, and Backblaze stores the encrypted backups. Lettermint sends my emails from the EU and keeps them for 28 days. My own mailbox is at Google, so contact messages and the notice of a new account go there. Google or GitHub is involved only if you log in with it.',
             cloudflare:
-                'All traffic to and from this site passes through Cloudflare, which protects it against attacks and abuse and makes it faster. So Cloudflare processes your IP address, your requests and what you send in forms. The forms for contact, signing up, logging in with a password and asking for an email also use Cloudflare Turnstile, which tells from signals of your browser and connection that you are not a bot; Cloudflare also uses those signals to improve that check. Cloudflare is a US company with a worldwide network, so this data can leave the EU. For transfers to the United States it relies on its certification under the EU-U.S. Data Privacy Framework, and for other transfers on the standard contractual clauses of the European Commission.',
+                'All traffic to and from this site passes through Cloudflare, which protects it against attacks and abuse and makes it faster. So Cloudflare processes your IP address, your requests and what you send in forms. The forms for contact, signing up, logging in with a password and asking for an email also use Cloudflare Turnstile, which tells from signals of your browser and connection that you are not a bot; Cloudflare also uses those signals to improve that check. Cloudflare also measures how fast pages load and how often they are visited, without cookies and without following you. Cloudflare is a US company with a worldwide network, so this data can leave the EU. For transfers to the United States it relies on its certification under the EU-U.S. Data Privacy Framework, and for other transfers on the standard contractual clauses of the European Commission.',
             spotify:
                 'The homepage has a Spotify player. It loads from Spotify when you scroll towards it, so Spotify sees your IP address and browser even if you don’t press play.',
             title: 'Who receives data',
