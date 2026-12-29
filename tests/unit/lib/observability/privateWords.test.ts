@@ -12,6 +12,7 @@ import { MoneybirdApiError } from '~/lib/accounting/providers/moneybird/errors';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { captureError } from '~/lib/observability/logger';
 import { startServerReports } from '~/lib/observability/server-sentry';
+import { addressOfVisitor } from '~/lib/observability/visitorAddress';
 import { AccountRowShapeError } from '~/lib/prop-accounts/core/AccountTracking';
 import { PropInvalidStoredRecordError } from '~/lib/prop-accounts/server/PropAccountRepo';
 import { IsoDateError } from '~/lib/prop-calculator/core/lib/isoDate';
@@ -38,7 +39,7 @@ function refusalOf(vatCode: string): unknown {
 
 beforeAll(async () => {
     receiver = await ReportReceiver.start();
-    startServerReports(receiver.dsn);
+    startServerReports(receiver.dsn, addressOfVisitor);
 });
 
 afterEach(() => {

@@ -2,6 +2,7 @@ import { getCurrentScope } from '@sentry/nextjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { startServerReports } from '~/lib/observability/server-sentry';
+import { addressOfVisitor } from '~/lib/observability/visitorAddress';
 import { takeReports } from '~/lib/observability/tunnel';
 
 const OWN = 'https://invented@errors.example.test/1';
@@ -26,7 +27,7 @@ const send =
     >();
 const visitorOf = vi.fn<(headers: Headers) => Promise<null | string>>();
 
-let door = takeReports({ visitorOf });
+let door = takeReports({ addressOf: addressOfVisitor, visitorOf });
 
 function envelope(more: object = BROKEN, type = 'event', dsn = OWN): string {
     return [{ dsn }, { type }, more]
@@ -76,7 +77,7 @@ beforeEach(() => {
     vi.stubEnv('SENTRY_RELEASE', RELEASE);
     getCurrentScope().setClient(undefined);
     visitorOf.mockReset().mockResolvedValue(null);
-    door = takeReports({ visitorOf });
+    door = takeReports({ addressOf: addressOfVisitor, visitorOf });
     send.mockReset().mockImplementation(() =>
         Promise.resolve(
             new Response('{"id":"invented"}', {
@@ -100,7 +101,7 @@ afterEach(() => {
 
 describe('a report of a visitor', () => {
     beforeEach(() => {
-        startServerReports(OWN);
+        startServerReports(OWN, addressOfVisitor);
     });
 
     it('goes to our own address at Sentry', async () => {
@@ -282,8 +283,12 @@ describe('a recording', () => {
     }
 
     beforeEach(() => {
-        startServerReports(OWN);
-        door = takeReports({ hasRecordings: true, visitorOf });
+        startServerReports(OWN, addressOfVisitor);
+        door = takeReports({
+            addressOf: addressOfVisitor,
+            hasRecordings: true,
+            visitorOf,
+        });
     });
 
     it('goes on byte for byte, but names only whom the server knows', async () => {
@@ -318,7 +323,7 @@ describe('a recording', () => {
     });
 
     it('stays here where a site has none', async () => {
-        door = takeReports({ visitorOf });
+        door = takeReports({ addressOf: addressOfVisitor, visitorOf });
 
         expect((await post(recording())).status).not.toBe(200);
         expect(send).not.toHaveBeenCalled();
@@ -330,7 +335,7 @@ describe('many reports', () => {
 
     beforeEach(() => {
         vi.useFakeTimers({ toFake: ['Date'] });
-        startServerReports(OWN);
+        startServerReports(OWN, addressOfVisitor);
     });
 
     afterEach(() => {
@@ -393,7 +398,7 @@ describe('many reports', () => {
 describe('a Sentry that never answers', () => {
     beforeEach(() => {
         vi.useFakeTimers();
-        startServerReports(OWN);
+        startServerReports(OWN, addressOfVisitor);
     });
 
     afterEach(() => {
@@ -433,7 +438,7 @@ describe('nothing goes to Sentry', () => {
     });
 
     it('without an address of our own', async () => {
-        startServerReports(OWN);
+        startServerReports(OWN, addressOfVisitor);
         vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', '');
 
         expect((await post()).status).toBe(404);
@@ -444,7 +449,7 @@ describe('nothing goes to Sentry', () => {
     });
 
     it('for the address of somebody else', async () => {
-        startServerReports(OWN);
+        startServerReports(OWN, addressOfVisitor);
         const other = 'https://other@errors.example.test/2';
 
         expect((await post(envelope(BROKEN, 'event', other))).status).toBe(403);
@@ -455,7 +460,7 @@ describe('nothing goes to Sentry', () => {
         ['another site by its own word', { 'sec-fetch-site': 'cross-site' }],
         ['no page', { origin: 'null' }],
     ])('from %s, and it is not even read', async (_, headers) => {
-        startServerReports(OWN);
+        startServerReports(OWN, addressOfVisitor);
         const read = vi.spyOn(Request.prototype, 'arrayBuffer');
 
         expect((await post(envelope(), headers)).status).toBe(403);
@@ -466,14 +471,14 @@ describe('nothing goes to Sentry', () => {
         [0, 411],
         [200_001, 413],
     ])('with a length of %s', async (bytes, status) => {
-        startServerReports(OWN);
+        startServerReports(OWN, addressOfVisitor);
         const headers = { 'content-length': String(bytes) };
 
         expect((await post(envelope(), headers)).status).toBe(status);
     });
 
     it('when it cannot be read', async () => {
-        startServerReports(OWN);
+        startServerReports(OWN, addressOfVisitor);
         const broken = `${JSON.stringify({ dsn: OWN })}\n{"type":"event"}\n{`;
 
         expect((await post(broken)).status).toBe(400);

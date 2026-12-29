@@ -5,8 +5,6 @@ import type {
     StackFrame,
 } from '@sentry/bun';
 
-import { visitorAddress } from './visitorAddress.ts';
-
 type SpanReport = Parameters<NonNullable<BunOptions['beforeSendSpan']>>[0];
 type Integration = Extract<
     BunOptions['integrations'],
@@ -42,7 +40,7 @@ type ReportOptions = Pick<
 >;
 
 interface Cleaning {
-    readonly addressHeader?: string;
+    readonly addressOf?: (headers: Headers) => null | string;
     readonly addressWords?: readonly string[];
     readonly hasWords: boolean;
 }
@@ -78,7 +76,6 @@ const MOST_ERRORS = 10;
 const MOST_FRAMES = 50;
 const MOST_IMAGES = 100;
 const HIDDEN = '*';
-const FORWARDED = 'x-forwarded-for';
 const ERRORS_AT_ONCE = 20;
 const AT_ONCE_MS = 10 * 60 * 1000;
 const PATTERN_PART =
@@ -299,7 +296,7 @@ export function cleanReport(
     report: ErrorReport,
     cleaning: Cleaning,
 ): ErrorReport {
-    const { addressHeader = FORWARDED, addressWords, hasWords } = cleaning;
+    const { addressOf, addressWords, hasWords } = cleaning;
     const {
         debug_meta: meta,
         exception,
@@ -321,7 +318,7 @@ export function cleanReport(
         ]),
         ...cleanSampling(report),
         contexts: cleanContexts(report),
-        user: cleanPerson(report, addressHeader),
+        user: cleanPerson(report, addressOf),
         ...(meta?.images && {
             debug_meta: {
                 images: meta.images.slice(0, MOST_IMAGES).flatMap((image) => {
@@ -623,10 +620,10 @@ function cleanFailure(
 
 function cleanPerson(
     { sdkProcessingMetadata, user }: ErrorReport,
-    addressHeader: string,
+    addressOf: Cleaning['addressOf'],
 ): Person {
     const { headers = {} } = sdkProcessingMetadata?.normalizedRequest ?? {};
-    const address = visitorAddress(headers[addressHeader]);
+    const address = addressOf?.(new Headers(headers)) ?? null;
     return {
         ...(user?.id !== undefined && { id: user.id }),
         ...(address !== null && { ip_address: address }),

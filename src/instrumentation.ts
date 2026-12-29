@@ -27,7 +27,12 @@ export async function register(): Promise<void> {
     if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
         const { startServerReports } =
             await import('~/lib/observability/server-sentry');
-        startServerReports(process.env.NEXT_PUBLIC_SENTRY_DSN);
+        const { addressOfVisitor } =
+            await import('~/lib/observability/visitorAddress');
+        startServerReports(
+            process.env.NEXT_PUBLIC_SENTRY_DSN,
+            addressOfVisitor,
+        );
     }
     const { checkImageLibrary } = await import('~/server/imageLibrary');
     void checkImageLibrary();

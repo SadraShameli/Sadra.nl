@@ -68,7 +68,7 @@ Errors go to [Sentry](https://sentry.io) when the build has an address in `NEXT_
 
 A report holds the kind of error, its cleaned words, its place in the code, the page, the version, the account ID, the internet address and the kind of browser, and Sentry gets the times of one visit in ten, so it shows about a tenth of the visits. The error page shows a number, which the report has as `request`. The same fault is told once in ten minutes, with `times` saying how often it came. Every number has its report, except when more than 20 errors come in ten minutes; the log of the `web` container has every one, as `digest`.
 
-`src/lib/observability/` holds the files that every project of the owner shares, letter for letter: `scrub.ts`, `repeats.ts`, `browser-reports.ts`, `browser-sentry.ts`, `server-sentry.ts`, `tunnel.ts` and `visitorAddress.ts`. Change them in all projects or not at all; only `choices.ts` differs. What belongs to this site:
+`src/lib/observability/` holds the files that every project of the owner shares, letter for letter: `scrub.ts`, `repeats.ts`, `browser-reports.ts`, `browser-sentry.ts`, `server-sentry.ts` and `tunnel.ts`. Change them in all projects or not at all; only `choices.ts` differs. What belongs to this site:
 
 - A caught error that nobody expected goes to `captureError` in `logger.ts`, which writes it in the log and reports it. Its `fields` stay in the log.
 - An expected answer, such as a refused key or booking, is no error. In the accounting code `tellFailure` decides that.

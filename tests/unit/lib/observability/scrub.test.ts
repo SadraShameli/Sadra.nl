@@ -13,6 +13,7 @@ import {
     reportOptions,
     withAbsoluteFilename,
 } from '~/lib/observability/scrub';
+import { addressOfVisitor } from '~/lib/observability/visitorAddress';
 
 type SpanReport = Parameters<NonNullable<BunOptions['beforeSendSpan']>>[0];
 
@@ -196,14 +197,17 @@ describe('a report', () => {
     });
 
     it('knows a person by the account and the address, and by nothing else', () => {
-        expect(cleanReport(FULL, { hasWords: true }).user).toEqual({
+        expect(
+            cleanReport(FULL, { addressOf: addressOfVisitor, hasWords: true })
+                .user,
+        ).toEqual({
             id: 'k3Jx0Zq',
             ip_address: VISITOR,
         });
         expect(cleanReport(reportWith(), { hasWords: true }).user).toEqual({});
     });
 
-    it('reads the address from the one header its project names', () => {
+    it('reads the address as its project says', () => {
         const { user } = cleanReport(
             {
                 ...FULL,
@@ -216,7 +220,10 @@ describe('a report', () => {
                     },
                 },
             },
-            { addressHeader: 'x-visitor-ip', hasWords: true },
+            {
+                addressOf: (headers) => headers.get('x-visitor-ip'),
+                hasWords: true,
+            },
         );
 
         expect(user?.ip_address).toBe(VISITOR);

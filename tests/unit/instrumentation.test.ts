@@ -59,7 +59,10 @@ it('starts the reports first and passes on what breaks', async () => {
     await startOn('nodejs');
     await breakOn('nodejs');
 
-    expect(reports.startServerReports).toHaveBeenCalledExactlyOnceWith(DSN);
+    expect(reports.startServerReports).toHaveBeenCalledExactlyOnceWith(
+        DSN,
+        expect.any(Function),
+    );
     expect(reports.startServerReports).toHaveBeenCalledBefore(
         checkImageLibrary,
     );

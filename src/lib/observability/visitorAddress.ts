@@ -42,14 +42,17 @@ export function visitorAddress(forwarded?: null | string): null | string {
     return bitsOf(address) === '' ? null : address;
 }
 
+export function addressOfVisitor(headers: Headers): null | string {
+    return visitorAddress(headers.get('x-forwarded-for'));
+}
+
 function binary(numbers: number[], width: number): string {
     return numbers
         .map((number) => number.toString(2).padStart(width, '0'))
         .join('');
 }
 
-// The 32 or 128 bits of an address, or nothing when it is none. No `node:net`:
-// this file is in the browser's bundle too.
+// The 32 or 128 bits of an address, or nothing when it is none.
 function bitsOf(address: string): string {
     if (IPV4.test(address)) {
         const bytes = address.split('.').map(Number);
