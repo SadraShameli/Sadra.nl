@@ -24,6 +24,15 @@ const dockerfile = textOf('Dockerfile');
 const local = textOf('docker-compose.yml');
 const production = textOf('docker-compose.production.yml');
 
+function entriesOf(file: string, section: string): string[] {
+    const [, rest = ''] = `\n${file}`.split(`\n${section}:\n`);
+    const [body = ''] = rest.split(/\n(?=\S)/u);
+    return Array.from(
+        body.matchAll(/^ {4}([\w-]+):/gmu),
+        ([, name = '']) => name,
+    );
+}
+
 function imagesOf(file: string): string[] {
     return Array.from(file.matchAll(IMAGE), ([, image = '']) => image);
 }
@@ -67,10 +76,59 @@ describe('the containers', () => {
     });
 });
 
+describe('the names on the server', () => {
+    const files = [production, textOf('docker-compose.dokploy.yml')];
+    const all = files.join('\n');
+    const found = (pattern: RegExp): string[] =>
+        Array.from(all.matchAll(pattern), ([, name = '']) => name);
+
+    it('belong to the application that Dokploy names', () => {
+        expect(production).toMatch(/^name: \$\{APP_NAME\}$/mu);
+        expect(all).not.toContain('container_name');
+        for (const name of found(/^ +name: (.+)$/gmu).slice(1))
+            expect(name).toMatch(/^\$\{APP_NAME\}(?:_[a-z\d]+)*$/u);
+        for (const image of found(/^ +image: (.+)$/gmu))
+            expect(image).toMatch(
+                /@sha256:|^localhost\/\$\{APP_NAME[^}]*\}\/[a-z]+:current$/u,
+            );
+        for (const name of found(
+            /traefik\.http\.(?:routers|services|middlewares)\.([^.=]+)/gu,
+        ))
+            expect(name).toMatch(/^\$\{APP_NAME\}-[a-z]+$/u);
+    });
+
+    it('are the short names that Compose puts the project in front of', () => {
+        for (const file of files) {
+            for (const service of entriesOf(file, 'services'))
+                expect(['web', 'migrate', 'database', 'redis']).toContain(
+                    service,
+                );
+            for (const section of ['networks', 'volumes'])
+                for (const name of entriesOf(file, section))
+                    expect(name).toMatch(/^[a-z\d]+(?:_[a-z\d]+)*$/u);
+        }
+        for (const service of entriesOf(production, 'services')) {
+            if (serviceOf(service).includes('image: postgres:'))
+                expect(service).toBe('database');
+            if (serviceOf(service).includes('image: redis:'))
+                expect(service).toBe('redis');
+        }
+    });
+
+    it('leave no volume and no alias without one', () => {
+        for (const volumes of found(/^ {8}volumes:\n((?: {12}.*\n)+)/gmu))
+            for (const volume of volumes.trimEnd().split('\n'))
+                expect(volume).toMatch(/^ +- [a-z\d_]+:\//u);
+        for (const aliases of found(/^ +aliases:\n((?: +- .*\n)+)/gmu))
+            for (const alias of aliases.trimEnd().split('\n'))
+                expect(alias).toMatch(/- (?:sadra-nl|\$\{APP_NAME\})-/u);
+    });
+});
+
 describe('the database on the server', () => {
     it('keeps its data in a volume that no deploy can remove', () => {
         expect(production).toMatch(
-            /^ {4}database:\n {8}external: true\n {8}name: sadra-nl-postgres19$/mu,
+            /^ {4}database:\n {8}external: true\n {8}name: \$\{APP_NAME\}_postgres19_data$/mu,
         );
     });
 

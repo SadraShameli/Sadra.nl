@@ -1,4 +1,4 @@
-name: sadra-nl-production
+name: ${APP_NAME}
 
 x-service-defaults: &service-defaults
     restart: unless-stopped
@@ -13,7 +13,7 @@ x-service-defaults: &service-defaults
 
 x-app: &app
     <<: *service-defaults
-    image: localhost/sadra-nl/web:current
+    image: localhost/${APP_NAME:?Dokploy sets the name of the service}/web:current
     pull_policy: never
     init: true
     read_only: true
@@ -86,13 +86,13 @@ services:
         # Dokploy's Domains tab makes the routes and names these middlewares.
         labels:
             - traefik.enable=true
-            - traefik.http.middlewares.sadra-nl-pack.compress.encodings=br,gzip
-            - traefik.http.middlewares.sadra-nl-pack.compress.includedcontenttypes=text/html,text/css,text/javascript,application/javascript,text/x-component,application/json,application/manifest+json,application/xml,application/rss+xml,text/plain,image/svg+xml,image/x-icon
-            - traefik.http.middlewares.sadra-nl-pack.compress.minresponsebodybytes=1
-            - traefik.http.middlewares.sadra-nl-plain.headers.customrequestheaders.Accept-Encoding=identity
-            - traefik.http.middlewares.sadra-nl-www.redirectregex.regex=^https://www\.(.*)
-            - traefik.http.middlewares.sadra-nl-www.redirectregex.replacement=https://$${1}
-            - traefik.http.middlewares.sadra-nl-www.redirectregex.permanent=true
+            - traefik.http.middlewares.${APP_NAME}-pack.compress.encodings=br,gzip
+            - traefik.http.middlewares.${APP_NAME}-pack.compress.includedcontenttypes=text/html,text/css,text/javascript,application/javascript,text/x-component,application/json,application/manifest+json,application/xml,application/rss+xml,text/plain,image/svg+xml,image/x-icon
+            - traefik.http.middlewares.${APP_NAME}-pack.compress.minresponsebodybytes=1
+            - traefik.http.middlewares.${APP_NAME}-plain.headers.customrequestheaders.Accept-Encoding=identity
+            - traefik.http.middlewares.${APP_NAME}-www.redirectregex.regex=^https://www\.(.*)
+            - traefik.http.middlewares.${APP_NAME}-www.redirectregex.replacement=https://$${1}
+            - traefik.http.middlewares.${APP_NAME}-www.redirectregex.permanent=true
         deploy:
             resources:
                 limits:
@@ -166,5 +166,5 @@ networks:
 volumes:
     database:
         external: true
-        name: sadra-nl-postgres19
+        name: ${APP_NAME}_postgres19_data
     image_cache:
