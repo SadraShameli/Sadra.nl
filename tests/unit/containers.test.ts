@@ -114,6 +114,34 @@ describe('the names on the server', () => {
     });
 });
 
+describe('the route on the server', () => {
+    const web = serviceOf('web');
+    const labelOf = (name: string): string =>
+        new RegExp(`- traefik\\.http\\.${name}=(.+)\n`, 'u').exec(web)?.[1] ??
+        '';
+
+    it('takes its host and who may come in from the environment', () => {
+        for (const router of ['web', 'http'])
+            expect(
+                labelOf(`routers\\.\\$\\{APP_NAME\\}-${router}\\.rule`),
+            ).toBe('Host(`${SITE_HOST}`)');
+        expect(web).toContain('sourcerange=${CLOUDFLARE_ADDRESSES:?');
+        expect(production).not.toMatch(/\d+\.\d+\.\d+\.\d+\/\d+/u);
+    });
+
+    it('lets nobody in around Cloudflare', () => {
+        for (const router of ['web', 'http'])
+            expect(
+                labelOf(`routers\\.\\$\\{APP_NAME\\}-${router}\\.middlewares`),
+            ).toMatch(/^\$\{APP_NAME\}-cloudflare,/u);
+    });
+
+    it('is on the network that Traefik shares', () => {
+        expect(web).toContain('- traefik.docker.network=${APP_NAME}\n');
+        expect(web).toMatch(/networks:\n +- backend\n +- edge\n/u);
+    });
+});
+
 describe('the command of a deploy', () => {
     const command =
         /^compose -p .+$/mu.exec(textOf('docker/README.md'))?.[0] ?? '';
