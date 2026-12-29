@@ -95,9 +95,6 @@ services:
             - traefik.http.middlewares.${APP_NAME}-pack.compress.includedcontenttypes=text/html,text/css,text/javascript,application/javascript,text/x-component,application/json,application/manifest+json,application/xml,application/rss+xml,text/plain,image/svg+xml,image/x-icon
             - traefik.http.middlewares.${APP_NAME}-pack.compress.minresponsebodybytes=1
             - traefik.http.middlewares.${APP_NAME}-plain.headers.customrequestheaders.Accept-Encoding=identity
-            - traefik.http.middlewares.${APP_NAME}-www.redirectregex.regex=^https://www\.(.*)
-            - traefik.http.middlewares.${APP_NAME}-www.redirectregex.replacement=https://$${1}
-            - traefik.http.middlewares.${APP_NAME}-www.redirectregex.permanent=true
         deploy:
             resources:
                 limits:

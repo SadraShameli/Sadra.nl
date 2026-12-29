@@ -151,7 +151,7 @@ After a build, `bun run weight` compares the JavaScript of every page with [scri
 
 These steps are for a server that has no database of this site yet. For the server that is already live, see [Moving the live server](#moving-the-live-server).
 
-1. Point the A record of the host name at the server, and its `www` name too. Add no AAAA record: Docker often hides the address of IPv6 visitors, and the request limits then count them all as one visitor. Behind Cloudflare's proxy, Traefik must first trust the forwarded headers of the [ranges of Cloudflare](src/lib/observability/visitorAddress.ts), and of nobody else; without that every visitor counts as Cloudflare.
+1. Point the A record of the host name at the server. Add no AAAA record: Docker often hides the address of IPv6 visitors, and the request limits then count them all as one visitor. Behind Cloudflare's proxy, Traefik must first trust the forwarded headers of the [ranges of Cloudflare](src/lib/observability/visitorAddress.ts), and of nobody else; without that every visitor counts as Cloudflare.
 2. In Dokploy, create a **Compose** service of type **Docker Compose**, connect this repository through the **GitHub** App with branch `release`, and set **Compose Path** to `./docker/docker-compose.dokploy.yml`. Leave **Randomize** off and the suffix empty. Turn **Isolated Deployments** on: Dokploy then puts `web` on a network named after the application, which only Traefik shares. The addresses come from the **Domains** tab (step 5). Traefik also packs the pages, in Brotli with gzip for old browsers; the labels are meant for Traefik 3.8.3, so look at the version of an older server first.
 3. On the server, make the volume of the database. `<app>` is the application name Dokploy shows. Nothing Dokploy does with the service removes this volume. Its **Clean unused volumes** does: it runs `docker volume prune --all`, which deletes every volume without a container, so never use it while the database is away.
 
@@ -161,14 +161,9 @@ These steps are for a server that has no database of this site yet. For the serv
 
 4. Set [the deploy command](docker/README.md#deploy-command) under **Advanced**.
 
-5. Once the DNS records point at the server, add two rows in the **Domains** tab: Let's Encrypt blocks a host name for an hour after five failed attempts at a certificate. Both have service `web`, path `/`, port `3000`, **HTTPS** on and certificate **Let's Encrypt**. The second one only redirects to the first. Type the middlewares in this order. A change in this tab counts from the next deploy.
+5. Once the DNS record points at the server, add one row in the **Domains** tab: Let's Encrypt blocks a host name for an hour after five failed attempts at a certificate. It has service `web`, host `<SITE_HOST>`, path `/`, port `3000`, **HTTPS** on, certificate **Let's Encrypt** and the middlewares `<app>-pack` and `<app>-plain`, typed in this order. A change in this tab counts from the next deploy.
 
-    | Host              | Middlewares                 |
-    | ----------------- | --------------------------- |
-    | `<SITE_HOST>`     | `<app>-pack`, `<app>-plain` |
-    | `www.<SITE_HOST>` | `<app>-www`                 |
-
-6. Fill in the **Environment** tab: `SITE_HOST` (the host name without `https://`, the same as in the first row of step 5), `POSTGRES_PASSWORD` and `SITE_DATABASE_PASSWORD` (each its own `openssl rand -hex 32`; the database keeps the first `POSTGRES_PASSWORD` it was made with), `AUTH_SECRET` and `LETTERMINT_PROJECT_TOKEN`. The [Turnstile](#turnstile) keys, the sign-in providers, `EMAIL_FROM` (`Name <address>`, on a domain that Lettermint has verified), `LOG_LEVEL` and `SENTRY_DSN`, where [error reports](#error-reports) go, are optional. A change of `SENTRY_DSN` counts from the next deploy, because the build writes it into the site. With `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` the build uploads source maps, so error reports show the original code; the token is a build secret and stays out of the image. A new token alone changes nothing, because Docker takes the build from its cache: it counts from the next commit. The login page is built with the sign-in providers, so deploy again after changing them. `AUTH_SECRET` also encrypts the stored accounting credentials, so a new value makes them unreadable.
+6. Fill in the **Environment** tab: `SITE_HOST` (the host name without `https://`, the same as in step 5), `POSTGRES_PASSWORD` and `SITE_DATABASE_PASSWORD` (each its own `openssl rand -hex 32`; the database keeps the first `POSTGRES_PASSWORD` it was made with), `AUTH_SECRET` and `LETTERMINT_PROJECT_TOKEN`. The [Turnstile](#turnstile) keys, the sign-in providers, `EMAIL_FROM` (`Name <address>`, on a domain that Lettermint has verified), `LOG_LEVEL` and `SENTRY_DSN`, where [error reports](#error-reports) go, are optional. A change of `SENTRY_DSN` counts from the next deploy, because the build writes it into the site. With `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` the build uploads source maps, so error reports show the original code; the token is a build secret and stays out of the image. A new token alone changes nothing, because Docker takes the build from its cache: it counts from the next commit. The login page is built with the sign-in providers, so deploy again after changing them. `AUTH_SECRET` also encrypts the stored accounting credentials, so a new value makes them unreadable.
 7. Deploy once. `migrate` fails on the empty database, because the first tables predate the migrations. Restore a full dump, the `drizzle` schema included, and deploy again:
 
     ```sh
@@ -190,7 +185,7 @@ Until step 5 the site is online. From step 5 until step 9 it is offline, and wha
 
     _Way back:_ nothing has changed.
 
-2. **Prepare Dokploy.** Turn **Auto Deploy** off. Turn **Isolated Deployments** on, add the two rows of step 5 above and set the command of step 4. Add `SITE_DATABASE_PASSWORD` (`openssl rand -hex 32`) if it is not there yet. Leave `POSTGRES_PASSWORD` as it is: a new value does not change the existing database, and `migrate` could no longer log in. Leave `RESEND_API_KEY` too: the old site needs it until it is gone. Make a backup now.
+2. **Prepare Dokploy.** Turn **Auto Deploy** off. Turn **Isolated Deployments** on, add the row of step 5 above and set the command of step 4. Add `SITE_DATABASE_PASSWORD` (`openssl rand -hex 32`) if it is not there yet. Leave `POSTGRES_PASSWORD` as it is: a new value does not change the existing database, and `migrate` could no longer log in. Leave `RESEND_API_KEY` too: the old site needs it until it is gone. Make a backup now.
 
     _Check:_ the backup is in the list, and `docker network inspect <app>` shows `dokploy-traefik`.
 
