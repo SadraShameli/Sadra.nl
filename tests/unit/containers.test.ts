@@ -4,7 +4,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const COMPOSE =
-    'docker compose -p <app> -f docker-compose.production.yml -f docker-compose.dokploy.yml';
+    'docker compose -p <app> -f docker/docker-compose.production.yml -f docker/docker-compose.dokploy.yml';
 const DEPLOY_STEPS = [
     'build migrate',
     'up -d --wait --wait-timeout 300 --no-recreate database',
@@ -20,9 +20,9 @@ const PINNED = /^[^:@]+:[^:@]+@sha256:[\da-f]{64}$/u;
 const POSTGRES = /postgres:\S+/u;
 const PUBLISHED_PORT = /^ +- \S+:\d+$/gmu;
 
-const dockerfile = textOf('Dockerfile');
-const local = textOf('docker-compose.yml');
-const production = textOf('docker-compose.production.yml');
+const dockerfile = textOf('docker/web/Dockerfile');
+const local = textOf('docker/docker-compose.yml');
+const production = textOf('docker/docker-compose.production.yml');
 
 function entriesOf(file: string, section: string): string[] {
     const [, rest = ''] = `\n${file}`.split(`\n${section}:\n`);
@@ -77,7 +77,7 @@ describe('the containers', () => {
 });
 
 describe('the names on the server', () => {
-    const files = [production, textOf('docker-compose.dokploy.yml')];
+    const files = [production, textOf('docker/docker-compose.dokploy.yml')];
     const all = files.join('\n');
     const found = (pattern: RegExp): string[] =>
         Array.from(all.matchAll(pattern), ([, name = '']) => name);
@@ -138,11 +138,11 @@ describe('the database on the server', () => {
     });
 
     it('is never touched by a deploy without the command of the README', () => {
-        const override = textOf('docker-compose.dokploy.yml');
+        const override = textOf('docker/docker-compose.dokploy.yml');
         expect(override.replaceAll(/^#.*\n/gmu, '')).toBe(
             'services:\n    web:\n        labels: []\n',
         );
-        expect(textOf('README.md')).toContain(DEPLOY_STEPS);
+        expect(textOf('docker/README.md')).toContain(DEPLOY_STEPS);
     });
 
     it('lets only the migration in as its owner', () => {

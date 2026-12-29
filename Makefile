@@ -1,3 +1,6 @@
+# The project folder stays the root, where .env is.
+COMPOSE := docker compose --project-directory . -f docker/docker-compose.yml
+
 .PHONY: help install up down restart reset pgadmin logs status dev build info clean clean-all
 
 help:
@@ -30,15 +33,15 @@ install:
 	@if [ ! -f .env ]; then cp .env.example .env && echo "Created .env from .env.example"; fi
 	bun install
 	@echo "Starting PostgreSQL..."
-	docker compose up -d --wait database
-	@docker compose exec -T database psql -U sadra -d postgres -c "ALTER ROLE sadra WITH PASSWORD 'sadra';" >/dev/null 2>&1 || true
+	$(COMPOSE) up -d --wait database
+	@$(COMPOSE) exec -T database psql -U sadra -d postgres -c "ALTER ROLE sadra WITH PASSWORD 'sadra';" >/dev/null 2>&1 || true
 	@set -a && . ./.env && set +a && \
 		url="$${DATABASE_URL%%\?*}" && \
 		db="$${url##*/}" && \
 		db="$${db%%$$'\r'}" && \
 		{ [ -n "$$db" ] || { echo "Set DATABASE_URL in .env first."; exit 1; }; } && \
-		docker compose exec -T database psql -U sadra -d postgres -tc "SELECT 1 FROM pg_database WHERE datname = '$$db'" | grep -q 1 || \
-		docker compose exec -T database psql -U sadra -d postgres -c "CREATE DATABASE \"$$db\";"
+		$(COMPOSE) exec -T database psql -U sadra -d postgres -tc "SELECT 1 FROM pg_database WHERE datname = '$$db'" | grep -q 1 || \
+		$(COMPOSE) exec -T database psql -U sadra -d postgres -c "CREATE DATABASE \"$$db\";"
 	@echo "Applying database schema (drizzle push)..."
 	bun run db:push
 	@echo ""
@@ -46,40 +49,40 @@ install:
 
 up:
 	@echo "Starting PostgreSQL..."
-	docker compose up -d --wait database
+	$(COMPOSE) up -d --wait database
 	@echo "Starting dev server..."
 	bun run dev
 
 down:
 	@echo "Stopping containers..."
-	docker compose --profile pgadmin down
+	$(COMPOSE) --profile pgadmin down
 	@echo "Containers stopped"
 
 restart:
 	@echo "Restarting PostgreSQL..."
-	docker compose --profile pgadmin down
-	docker compose up -d --wait database
+	$(COMPOSE) --profile pgadmin down
+	$(COMPOSE) up -d --wait database
 	@echo "PostgreSQL restarted"
 
 reset:
 	@printf 'This deletes the local database and everything in it. Type yes to go on: '
 	@read -r answer; [ "$$answer" = yes ] || { echo "Nothing was deleted."; exit 1; }
-	docker compose --profile pgadmin down --volumes
+	$(COMPOSE) --profile pgadmin down --volumes
 	@echo "Database deleted. Run 'make install' to make an empty one"
 
 pgadmin:
-	docker compose up -d pgadmin
-	@echo "pgAdmin is on http://$$(docker compose port pgadmin 80)"
+	$(COMPOSE) up -d pgadmin
+	@echo "pgAdmin is on http://$$($(COMPOSE) port pgadmin 80)"
 	@echo "  Login:    admin@example.com / admin_password"
 	@echo "  Database: host database, port 5432, user sadra, password sadra"
 
 logs:
 	@echo "PostgreSQL logs (press Ctrl+C to exit):"
-	docker compose logs -f database
+	$(COMPOSE) logs -f database
 
 status:
 	@echo "Container Status:"
-	@docker compose --profile pgadmin ps
+	@$(COMPOSE) --profile pgadmin ps
 
 dev:
 	@echo "Starting dev server..."
@@ -93,10 +96,10 @@ info:
 	@echo "Current Configuration:"
 	@echo ""
 	@echo "Files:"
-	@ls -lah docker-compose.yml .env .env.local Makefile 2>/dev/null | awk '{print "  " $$9 " (" $$5 ")"}'
+	@ls -lah docker/docker-compose.yml .env .env.local Makefile 2>/dev/null | awk '{print "  " $$9 " (" $$5 ")"}'
 	@echo ""
 	@echo "Docker Containers:"
-	@docker compose --profile pgadmin ps --all
+	@$(COMPOSE) --profile pgadmin ps --all
 	@echo ""
 	@echo "Environment Variables:"
 	@grep -v '^#' .env | grep -v '^$$' | sed 's/=.*/=/g' | sed 's/^/  /'

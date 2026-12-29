@@ -19,17 +19,17 @@ make install
 bun run dev
 ```
 
-`make install` copies [the environment example](.env.example) to `.env` when there is none, installs the Bun dependencies, starts the PostgreSQL service of [docker-compose.yml](docker-compose.yml) and applies the Drizzle schema. The example starts the site as it is; only sending mail and signing in with GitHub or Google need values of your own. Open <http://localhost:3200>. A phone on the same Wi-Fi opens the site at the address of this machine, such as `http://192.168.1.10:3200`. The database answers to this machine alone. `make pgadmin` starts pgAdmin, `make down` stops the containers, and `make reset` deletes the local database after a question. The [Makefile](Makefile) has the other local targets.
+`make install` copies [the environment example](.env.example) to `.env` when there is none, installs the Bun dependencies, starts the PostgreSQL service of [docker/docker-compose.yml](docker/docker-compose.yml) and applies the Drizzle schema. The example starts the site as it is; only sending mail and signing in with GitHub or Google need values of your own. Open <http://localhost:3200>. A phone on the same Wi-Fi opens the site at the address of this machine, such as `http://192.168.1.10:3200`. The database answers to this machine alone. `make pgadmin` starts pgAdmin, `make down` stops the containers, and `make reset` deletes the local database after a question. The [Makefile](Makefile) has the other local targets.
 
 A second checkout runs beside the first one with values of its own in `.env`: `COMPOSE_PROJECT_NAME` for its containers and its database, `PORT`, `DATABASE_PORT` and `PGADMIN_PORT`, and the same ports in `NEXT_PUBLIC_SERVER_URL` and `DATABASE_URL`. An `.env` from before these ports still names 3000 and 5432 in those two addresses, while the site and the database now start on 3200 and 5532: change the addresses, or set `PORT=3000` and `DATABASE_PORT=5432`. GitHub and Google only accept a sign-in from an address that is registered with them, such as `http://localhost:3200/api/auth/callback/google`.
 
 `bun run db:push` refuses every database that is not on this machine. The hosted database changes through migrations alone. Try a new one on a copy first, with a dump of the hosted database:
 
 ```sh
-docker compose exec -T postgres createdb --username=sadra trial
-docker compose exec -T postgres pg_restore --username=sadra --dbname=trial --no-owner --no-acl --single-transaction < database.dump
+docker compose --project-directory . -f docker/docker-compose.yml exec -T database createdb --username=sadra trial
+docker compose --project-directory . -f docker/docker-compose.yml exec -T database pg_restore --username=sadra --dbname=trial --no-owner --no-acl --single-transaction < database.dump
 DATABASE_URL=postgresql://sadra:sadra@localhost:5532/trial bun run db:migrate
-docker compose exec -T postgres dropdb --username=sadra trial
+docker compose --project-directory . -f docker/docker-compose.yml exec -T database dropdb --username=sadra trial
 ```
 
 `bun run db:seed` fills the local database with samples and can run twice. It knows the database of the hosted site by its address or, behind a tunnel, by the login `site` that a deploy makes there. Nothing runs on that one without `--live`, and with it only the seeds that `bun run cli seed list` marks `(also live)`, so name them: `bun run db:seed lifting --live`. **That login is the only sign behind a tunnel.** Where it is not there yet, a tunnel to the live database counts as local, and every sample would go in: before the first deploy of the release that brings the login, after a way back to the [old volume](#moving-the-live-server), and on a new server until `migrate` has gone through once. Open no tunnel to the live database then. A dump restored here has no such login and rightly counts as local. A migration here with `SITE_DATABASE_PASSWORD` set makes it, and then the local database counts as the hosted one until `drop owned by site; drop role site;`.
@@ -53,9 +53,9 @@ docker compose exec -T postgres dropdb --username=sadra trial
 
 The executable embeds the site assets and server routes. With an address for [error reports](#error-reports), the build uses Sentry's Bun plugin to instrument bundled modules before compiling them. Next.js installs its clock hook on a writable Date subclass because AOT protects built-in prototypes. The embedded filesystem is read-only, so the standalone server uses memory for revalidation and keeps optimised images in `image-cache` beside the executable. The native image library stays on disk in `node_modules/@img`: inside the executable, Bun would first unpack it to `/tmp`, and where that folder is read-only or mounted `noexec` every photo would silently go out in its original size. When the library does not load, the log and Sentry get an error tagged `images`.
 
-The hosted site runs this executable: the [Dockerfile](Dockerfile) builds it for Linux.
+The hosted site runs this executable: the [Dockerfile](docker/web/Dockerfile) builds it for Linux.
 
-`patches/` changes one line in the types of `use-intl`: with `exactOptionalPropertyTypes`, version 4.16.2 refuses the values of every text with a `select`. It changes nothing that runs. When a newer version accepts them without it, delete the folder, `patchedDependencies` in `package.json` and `COPY patches` in the Dockerfile.
+`patches/` changes one line in the types of `use-intl`: with `exactOptionalPropertyTypes`, version 4.16.2 refuses the values of every text with a `select`. It changes nothing that runs. When a newer version accepts them without it, delete the folder, `patchedDependencies` in `package.json` and `COPY patches` in that Dockerfile.
 
 ### Error reports
 
@@ -130,7 +130,7 @@ Some integration tests are skipped until you name what they need in the same way
 
 ## Production deployment
 
-The site and its PostgreSQL database run as one Compose service in Dokploy, defined in [docker-compose.production.yml](docker-compose.production.yml). Every push to `release`, so every merged pull request, makes GitHub call the Dokploy webhook of that service. Dokploy runs the four steps of the command [below](#setting-up-another-server): it builds the image, starts the database if it is not running, applies the pending migrations with `migrate`, and only then puts the new site in the place of the old one. The build needs no database. When one of the first three steps fails, the old site keeps running; the deployment log in Dokploy says why.
+The site and its PostgreSQL database run as one Compose service in Dokploy, defined in [docker/docker-compose.production.yml](docker/docker-compose.production.yml); [docker/README.md](docker/README.md) lists the files, the names on the server and the deploy command. Every push to `release`, so every merged pull request, makes GitHub call the Dokploy webhook of that service. Dokploy runs the four steps of [the deploy command](docker/README.md#deploy-command): it builds the image, starts the database if it is not running, applies the pending migrations with `migrate`, and only then puts the new site in the place of the old one. The build needs no database. When one of the first three steps fails, the old site keeps running; the deployment log in Dokploy says why.
 
 Until the new site starts, the old one works on the new tables. So a migration only adds: what is no longer used goes in a later release. A migration that builds an index on a large table or changes its columns holds up the running site until it is done. A new site that builds but does not start leaves the site offline, because the old container is gone by then; the next release repairs it.
 
@@ -138,53 +138,32 @@ The site logs in to PostgreSQL as `site`, a role that reads and writes rows and 
 
 A release that changes the `database` service leaves the running database alone until the last step, which replaces it together with the site. `migrate` first checks that the running database stands in the volume the release names, and stops the deploy when it does not. A database container that a deploy left unhealthy is not replaced by the next one: remove it by hand first.
 
-**Never revert the `volumes` of [docker-compose.production.yml](docker-compose.production.yml), also not as part of a larger `git revert`.** Before the [move](#moving-the-live-server) the database stood in a volume with another name. A revert mounts that one again, and the site then shows the data of that day without any error.
+**Never revert the `volumes` of [docker/docker-compose.production.yml](docker/docker-compose.production.yml), also not as part of a larger `git revert`.** Before the [move](#moving-the-live-server) the database stood in a volume with another name. A revert mounts that one again, and the site then shows the data of that day without any error.
 
 After a build, `bun run weight` compares the JavaScript of every page with [scripts/pageWeight.json](scripts/pageWeight.json) and names the pages that grew by more than 5%. `bun run weight:save` stores the new sizes when the growth is meant. Nothing runs it by itself.
-
-### Names
-
-The server holds other applications too, so every name follows one pattern. `<app>` is the application name Dokploy shows, `APP_NAME` in the Compose file. [The container test](tests/unit/containers.test.ts) checks the production files.
-
-| What                                | Name                             |
-| ----------------------------------- | -------------------------------- |
-| Compose project                     | `<app>`                          |
-| Service                             | `web`, `migrate`, `database`     |
-| Container, made by Compose          | `<app>-<service>-1`              |
-| Network shared with Traefik         | `<app>`                          |
-| Other network or volume             | `<app>_<what>`                   |
-| Image built here                    | `localhost/<app>/<part>:current` |
-| Traefik router, service, middleware | `<app>-<purpose>`                |
-| Network alias                       | starts with the project's name   |
-
-Never set `container_name`. A volume with data that exists nowhere else is `external`, with its full name. The routers and services that the **Domains** tab writes are named by Dokploy.
 
 ### Setting up another server
 
 These steps are for a server that has no database of this site yet. For the server that is already live, see [Moving the live server](#moving-the-live-server).
 
 1. Point the A record of the host name at the server, and its `www` name too. Add no AAAA record: Docker often hides the address of IPv6 visitors, and the request limits then count them all as one visitor.
-2. In Dokploy, create a **Compose** service of type **Docker Compose**, connect this repository and set **Compose Path** to `./docker-compose.dokploy.yml`. Turn **Isolated Deployments** on: Dokploy then puts `web` on a network named after the application, which only Traefik shares. The addresses come from the **Domains** tab (step 5). Traefik also packs the pages, in Brotli with gzip for old browsers; the labels are meant for Traefik 3.8.3, so look at the version of an older server first.
+2. In Dokploy, create a **Compose** service of type **Docker Compose**, connect this repository and set **Compose Path** to `./docker/docker-compose.dokploy.yml`. Turn **Isolated Deployments** on: Dokploy then puts `web` on a network named after the application, which only Traefik shares. The addresses come from the **Domains** tab (step 5). Traefik also packs the pages, in Brotli with gzip for old browsers; the labels are meant for Traefik 3.8.3, so look at the version of an older server first.
 3. On the server, make the volume of the database. `<app>` is the application name Dokploy shows. Nothing Dokploy does with the service removes this volume. Its **Clean unused volumes** does: it runs `docker volume prune --all`, which deletes every volume without a container, so never use it while the database is away.
 
     ```sh
     docker volume create <app>_postgres19_data
     ```
 
-4. Set the command under **Advanced**. Dokploy keeps it in its own database, and puts `docker` in front of it:
-
-    ```
-    compose -p <app> -f docker-compose.production.yml -f docker-compose.dokploy.yml build migrate && docker compose -p <app> -f docker-compose.production.yml -f docker-compose.dokploy.yml up -d --wait --wait-timeout 300 --no-recreate database && docker compose -p <app> -f docker-compose.production.yml -f docker-compose.dokploy.yml run --rm --no-deps -T migrate && docker compose -p <app> -f docker-compose.production.yml -f docker-compose.dokploy.yml up -d --wait --wait-timeout 600 --remove-orphans
-    ```
+4. Set [the deploy command](docker/README.md#deploy-command) under **Advanced**. Dokploy keeps it in its own database, and puts `docker` in front of it.
 
     The second file is the one of **Compose Path**, where Dokploy writes the routes. Without this command every deploy stops at once, before it builds anything: `web` in that file has neither an image nor a build. Dokploy's own command would take the old site away before the migration has run. No variable switches this off, so keep the file that way. An earlier command of this README is not stopped, because it names the production file itself, and one without the second file leaves the site without routes. So when the command changes here, set the new one in Dokploy before that release is merged.
 
 5. Once the DNS records point at the server, add two rows in the **Domains** tab: Let's Encrypt blocks a host name for an hour after five failed attempts at a certificate. Both have service `web`, path `/`, port `3000`, **HTTPS** on and certificate **Let's Encrypt**. The second one only redirects to the first. Type the middlewares in this order. A change in this tab counts from the next deploy.
 
-    | Host              | Middlewares                   |
-    | ----------------- | ----------------------------- |
-    | `<SITE_HOST>`     | `<app>-pack`, `<app>-plain`   |
-    | `www.<SITE_HOST>` | `<app>-www`                   |
+    | Host              | Middlewares                 |
+    | ----------------- | --------------------------- |
+    | `<SITE_HOST>`     | `<app>-pack`, `<app>-plain` |
+    | `www.<SITE_HOST>` | `<app>-www`                 |
 
 6. Fill in the **Environment** tab: `SITE_HOST` (the host name without `https://`, the same as in the first row of step 5), `POSTGRES_PASSWORD` and `SITE_DATABASE_PASSWORD` (each its own `openssl rand -hex 32`; the database keeps the first `POSTGRES_PASSWORD` it was made with), `AUTH_SECRET` and `LETTERMINT_PROJECT_TOKEN`. The sign-in providers, `EMAIL_FROM` (`Name <address>`, on a domain that Lettermint has verified), `LOG_LEVEL` and `SENTRY_DSN`, where [error reports](#error-reports) go, are optional. A change of `SENTRY_DSN` counts from the next deploy, because the build writes it into the site. With `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` the build uploads source maps, so error reports show the original code; the token is a build secret and stays out of the image. A new token alone changes nothing, because Docker takes the build from its cache: it counts from the next commit. The login page is built with the sign-in providers, so deploy again after changing them. `AUTH_SECRET` also encrypts the stored accounting credentials, so a new value makes them unreadable.
 7. Deploy once. `migrate` fails on the empty database, because the first tables predate the migrations. Restore a full dump, the `drizzle` schema included, and deploy again:
