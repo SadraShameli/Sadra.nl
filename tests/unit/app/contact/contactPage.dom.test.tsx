@@ -18,6 +18,14 @@ const sendMessage = vi.hoisted(() =>
     vi.fn<(input: ContactInput) => Promise<{ ok: boolean }>>(),
 );
 
+vi.mock('next/script', async () => {
+    const { useEffect } = await import('react');
+    function useReadyScript({ onReady }: { readonly onReady: () => void }) {
+        useEffect(() => onReady(), [onReady]);
+        return null;
+    }
+    return { default: useReadyScript };
+});
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('~/trpc/browserClient', () => ({
     createBrowserClient: () => ({
@@ -121,6 +129,7 @@ afterEach(async () => {
     await unmountAll();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
 });
 
 describe('contact page', () => {
@@ -128,6 +137,42 @@ describe('contact page', () => {
         await openPage();
         expect(document.querySelectorAll('a')).toHaveLength(0);
         expect(document.body.getHTML()).not.toContain('wa.me');
+    });
+
+    it('sends only once the captcha is solved, and asks for a new token', async () => {
+        vi.stubEnv('TURNSTILE_SITE_KEY', 'invented-site-key');
+        let solve: (token: string) => void = () => undefined;
+        const reset = vi.fn();
+        const remove = vi.fn();
+        vi.stubGlobal('turnstile', {
+            remove,
+            render: (
+                _place: HTMLElement,
+                settings: { action: string; callback: typeof solve },
+            ) => {
+                expect(settings.action).toBe('contact');
+                solve = settings.callback;
+                return 'widget';
+            },
+            reset,
+        });
+        await openPage();
+
+        await sendValidMessage();
+        expect(sendMessage).not.toHaveBeenCalled();
+        expect(document.body.textContent).toContain(
+            'The security check is not finished yet.',
+        );
+
+        await act(async () => {
+            solve('token');
+            await settle();
+        });
+        await submitForm();
+        expect(sendMessage.mock.calls[0]?.[0]).toMatchObject({
+            captcha: 'token',
+        });
+        expect(reset).toHaveBeenCalledExactlyOnceWith('widget');
     });
 
     it('writes the message on the letter while the visitor types', async () => {

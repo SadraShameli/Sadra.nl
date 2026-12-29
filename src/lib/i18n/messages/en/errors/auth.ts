@@ -1,9 +1,13 @@
+import { captchaErrorMessages } from './captcha';
+
 export const authErrorMessages = {
     codeIncomplete: 'Enter all {digits, number} digits',
     codes: {
         ACCOUNT_NOT_FOUND: 'This account was not found.',
         BANNED_USER:
             'Your account has been blocked. Get in touch if you think this is a mistake.',
+        CAPTCHA_FAILED: captchaErrorMessages.refused,
+        CAPTCHA_UNAVAILABLE: captchaErrorMessages.unreachable,
         CREDENTIAL_ACCOUNT_NOT_FOUND: 'This account has no password.',
         EMAIL_CAN_NOT_BE_UPDATED:
             'This email address cannot be used. Try another one.',

@@ -1,12 +1,16 @@
 import type { authErrorMessages } from '~/lib/i18n/messages/en/errors/auth';
 import type { Translated } from '~/lib/i18n/messages/Translated';
 
+import { dutchCaptchaErrorMessages } from './captcha';
+
 export const dutchAuthErrorMessages: Translated<typeof authErrorMessages> = {
     codeIncomplete: 'Vul alle {digits, number} cijfers in',
     codes: {
         ACCOUNT_NOT_FOUND: 'Dit account is niet gevonden.',
         BANNED_USER:
             'Je account is geblokkeerd. Neem contact op als je denkt dat dit niet klopt.',
+        CAPTCHA_FAILED: dutchCaptchaErrorMessages.refused,
+        CAPTCHA_UNAVAILABLE: dutchCaptchaErrorMessages.unreachable,
         CREDENTIAL_ACCOUNT_NOT_FOUND: 'Dit account heeft geen wachtwoord.',
         EMAIL_CAN_NOT_BE_UPDATED:
             'Dit e-mailadres kan niet worden gebruikt. Probeer een ander.',

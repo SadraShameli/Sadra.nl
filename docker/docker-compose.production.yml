@@ -33,6 +33,7 @@ services:
                 NEXT_PUBLIC_SERVER_URL: https://${SITE_HOST:?set the public host name, such as example.org}
                 SENTRY_ORG: ${SENTRY_ORG:-}
                 SENTRY_PROJECT: ${SENTRY_PROJECT:-}
+                TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
             secrets:
                 - SENTRY_AUTH_TOKEN
         command: ['bun', 'migrate.js']
@@ -71,6 +72,8 @@ services:
             LETTERMINT_PROJECT_TOKEN: ${LETTERMINT_PROJECT_TOKEN:?set the Lettermint token}
             LOG_LEVEL: ${LOG_LEVEL:-info}
             NEXT_PUBLIC_SERVER_URL: https://${SITE_HOST:?set the public host name, such as example.org}
+            TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+            TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
         tmpfs:
             - /tmp:size=64m
         volumes:

@@ -22,6 +22,7 @@ import {
 } from '~/lib/auth/authMail';
 import { authBackgroundTasks } from '~/lib/auth/backgroundTasks';
 import { authBaseUrl } from '~/lib/auth/baseUrl';
+import { captchaGuard } from '~/lib/auth/captchaGuard';
 import { authCookiePrefix } from '~/lib/auth/cookiePrefix';
 import { authDatabaseAdapter } from '~/lib/auth/databaseAdapter';
 import { authEmailAndPasswordOptions } from '~/lib/auth/emailAndPasswordOptions';
@@ -180,6 +181,8 @@ export const auth = betterAuth({
         linkErrorRedirect(),
         admin(adminPluginOptions),
         sessionRateLimit(isWithinRateLimit),
+        // Before the mail limit, which counts what it lets through.
+        captchaGuard(),
         mailRequestLimit({
             canSend: () => mailSettings() !== null,
             consume: isWithinRateLimit,

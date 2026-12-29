@@ -44,7 +44,10 @@ it('loads a section with only its own texts and errors', async () => {
     const section = await sectionCatalog(Locale.Dutch, ['site']);
     const { errors: sharedErrors } = sharedCatalog(dutch);
     expect(section).toEqual({
-        errors: { contact: dutch.errors.contact },
+        errors: {
+            captcha: dutch.errors.captcha,
+            contact: dutch.errors.contact,
+        },
         site: dutch.site,
     });
     expect(sharedErrors).toEqual({

@@ -43,9 +43,14 @@ docker compose --project-directory . -f docker/docker-compose.yml exec -T databa
 | Required application settings | `DATABASE_URL`, `AUTH_SECRET`, `NEXT_PUBLIC_SERVER_URL`                                         |
 | Optional sign-in providers    | `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`                  |
 | [Email](#email)               | `LETTERMINT_PROJECT_TOKEN`, `EMAIL_FROM`, `LETTERMINT_URL`                                      |
+| [Turnstile](#turnstile)       | `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`                                                    |
 | Logging                       | `LOG_LEVEL`, `NODE_ENV`                                                                         |
 | Local ports and containers    | `PORT`, `DATABASE_PORT`, `PGADMIN_PORT`, `COMPOSE_PROJECT_NAME`                                 |
 | Error reports, build only     | `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_AUTH_TOKEN`, `SENTRY_RELEASE` |
+
+### Turnstile
+
+With `TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`, [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) guards the contact form, logging in with a password, signing up, and every request for an email with a link or code. Without both, the forms work without it; with one of the two, the site does not start. The build writes the site key into the pages and the content security policy, so build again after changing it. When Cloudflare cannot be reached, these forms refuse, and logging in with Google or GitHub still works. The server also checks the host name and the action, which Cloudflare's test keys do not return, so use a widget of your own for a trial.
 
 ### Production runtime
 
@@ -165,7 +170,7 @@ These steps are for a server that has no database of this site yet. For the serv
     | `<SITE_HOST>`     | `<app>-pack`, `<app>-plain` |
     | `www.<SITE_HOST>` | `<app>-www`                 |
 
-6. Fill in the **Environment** tab: `SITE_HOST` (the host name without `https://`, the same as in the first row of step 5), `POSTGRES_PASSWORD` and `SITE_DATABASE_PASSWORD` (each its own `openssl rand -hex 32`; the database keeps the first `POSTGRES_PASSWORD` it was made with), `AUTH_SECRET` and `LETTERMINT_PROJECT_TOKEN`. The sign-in providers, `EMAIL_FROM` (`Name <address>`, on a domain that Lettermint has verified), `LOG_LEVEL` and `SENTRY_DSN`, where [error reports](#error-reports) go, are optional. A change of `SENTRY_DSN` counts from the next deploy, because the build writes it into the site. With `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` the build uploads source maps, so error reports show the original code; the token is a build secret and stays out of the image. A new token alone changes nothing, because Docker takes the build from its cache: it counts from the next commit. The login page is built with the sign-in providers, so deploy again after changing them. `AUTH_SECRET` also encrypts the stored accounting credentials, so a new value makes them unreadable.
+6. Fill in the **Environment** tab: `SITE_HOST` (the host name without `https://`, the same as in the first row of step 5), `POSTGRES_PASSWORD` and `SITE_DATABASE_PASSWORD` (each its own `openssl rand -hex 32`; the database keeps the first `POSTGRES_PASSWORD` it was made with), `AUTH_SECRET` and `LETTERMINT_PROJECT_TOKEN`. The [Turnstile](#turnstile) keys, the sign-in providers, `EMAIL_FROM` (`Name <address>`, on a domain that Lettermint has verified), `LOG_LEVEL` and `SENTRY_DSN`, where [error reports](#error-reports) go, are optional. A change of `SENTRY_DSN` counts from the next deploy, because the build writes it into the site. With `SENTRY_ORG`, `SENTRY_PROJECT` and `SENTRY_AUTH_TOKEN` the build uploads source maps, so error reports show the original code; the token is a build secret and stays out of the image. A new token alone changes nothing, because Docker takes the build from its cache: it counts from the next commit. The login page is built with the sign-in providers, so deploy again after changing them. `AUTH_SECRET` also encrypts the stored accounting credentials, so a new value makes them unreadable.
 7. Deploy once. `migrate` fails on the empty database, because the first tables predate the migrations. Restore a full dump, the `drizzle` schema included, and deploy again:
 
     ```sh
