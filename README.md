@@ -135,7 +135,7 @@ Some integration tests are skipped until you name what they need in the same way
 
 ## Production deployment
 
-The site and its PostgreSQL database run as one Compose service in Dokploy, defined in [docker/docker-compose.production.yml](docker/docker-compose.production.yml); [docker/README.md](docker/README.md) lists the files, the names on the server and the deploy command. Every push to `release`, so every merged pull request, makes GitHub call the Dokploy webhook of that service. Dokploy runs the four steps of [the deploy command](docker/README.md#deploy-command): it builds the image, starts the database if it is not running, applies the pending migrations with `migrate`, and only then puts the new site in the place of the old one. The build needs no database. When one of the first three steps fails, the old site keeps running; the deployment log in Dokploy says why.
+The site and its PostgreSQL database run as one Compose service in Dokploy, defined in [docker/docker-compose.production.yml](docker/docker-compose.production.yml); [docker/README.md](docker/README.md) lists the files, the names on the server and the deploy command. Dokploy's GitHub App deploys every push to `release`, so every merged pull request. Dokploy runs the four steps of [the deploy command](docker/README.md#deploy-command): it builds the image, starts the database if it is not running, applies the pending migrations with `migrate`, and only then puts the new site in the place of the old one. The build needs no database. When one of the first three steps fails, the old site keeps running; the deployment log in Dokploy says why.
 
 Until the new site starts, the old one works on the new tables. So a migration only adds: what is no longer used goes in a later release. A migration that builds an index on a large table or changes its columns holds up the running site until it is done. A new site that builds but does not start leaves the site offline, because the old container is gone by then; the next release repairs it.
 
@@ -152,16 +152,14 @@ After a build, `bun run weight` compares the JavaScript of every page with [scri
 These steps are for a server that has no database of this site yet. For the server that is already live, see [Moving the live server](#moving-the-live-server).
 
 1. Point the A record of the host name at the server, and its `www` name too. Add no AAAA record: Docker often hides the address of IPv6 visitors, and the request limits then count them all as one visitor. Behind Cloudflare's proxy, Traefik must first trust the forwarded headers of the [ranges of Cloudflare](src/lib/observability/visitorAddress.ts), and of nobody else; without that every visitor counts as Cloudflare.
-2. In Dokploy, create a **Compose** service of type **Docker Compose**, connect this repository and set **Compose Path** to `./docker/docker-compose.dokploy.yml`. Turn **Isolated Deployments** on: Dokploy then puts `web` on a network named after the application, which only Traefik shares. The addresses come from the **Domains** tab (step 5). Traefik also packs the pages, in Brotli with gzip for old browsers; the labels are meant for Traefik 3.8.3, so look at the version of an older server first.
+2. In Dokploy, create a **Compose** service of type **Docker Compose**, connect this repository through the **GitHub** App with branch `release`, and set **Compose Path** to `./docker/docker-compose.dokploy.yml`. Leave **Randomize** off and the suffix empty. Turn **Isolated Deployments** on: Dokploy then puts `web` on a network named after the application, which only Traefik shares. The addresses come from the **Domains** tab (step 5). Traefik also packs the pages, in Brotli with gzip for old browsers; the labels are meant for Traefik 3.8.3, so look at the version of an older server first.
 3. On the server, make the volume of the database. `<app>` is the application name Dokploy shows. Nothing Dokploy does with the service removes this volume. Its **Clean unused volumes** does: it runs `docker volume prune --all`, which deletes every volume without a container, so never use it while the database is away.
 
     ```sh
     docker volume create <app>_postgres19_data
     ```
 
-4. Set [the deploy command](docker/README.md#deploy-command) under **Advanced**. Dokploy keeps it in its own database, and puts `docker` in front of it.
-
-    The second file is the one of **Compose Path**, where Dokploy writes the routes. Without this command every deploy stops at once, before it builds anything: `web` in that file has neither an image nor a build. Dokploy's own command would take the old site away before the migration has run. No variable switches this off, so keep the file that way. An earlier command of this README is not stopped, because it names the production file itself, and one without the second file leaves the site without routes. So when the command changes here, set the new one in Dokploy before that release is merged.
+4. Set [the deploy command](docker/README.md#deploy-command) under **Advanced**.
 
 5. Once the DNS records point at the server, add two rows in the **Domains** tab: Let's Encrypt blocks a host name for an hour after five failed attempts at a certificate. Both have service `web`, path `/`, port `3000`, **HTTPS** on and certificate **Let's Encrypt**. The second one only redirects to the first. Type the middlewares in this order. A change in this tab counts from the next deploy.
 
@@ -177,7 +175,7 @@ These steps are for a server that has no database of this site yet. For the serv
     docker exec -i "$(docker ps -q --filter label=com.docker.compose.project=<app> --filter label=com.docker.compose.service=database)" pg_restore --username=sadra --dbname=sadra --clean --if-exists --no-owner --no-acl --single-transaction < database.dump
     ```
 
-8. Turn on **Auto Deploy** and add the webhook address Dokploy shows to the repository on GitHub, for push events with content type `application/json`.
+8. Turn on **Auto Deploy**. The GitHub App needs no webhook of its own.
 9. Add a daily backup of the `database` service in Dokploy, to an encrypted destination in the EU: it holds the only copy of the data, and the privacy policy promises that no backup is kept longer than 45 days.
 
 ### Moving the live server

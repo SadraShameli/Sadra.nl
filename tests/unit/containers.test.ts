@@ -1,19 +1,9 @@
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-const COMPOSE =
-    'docker compose -p <app> -f docker/docker-compose.production.yml -f docker/docker-compose.dokploy.yml';
-const DEPLOY_STEPS = [
-    'build migrate',
-    'up -d --wait --wait-timeout 300 --no-recreate database',
-    'run --rm --no-deps -T migrate',
-    'up -d --wait --wait-timeout 600 --remove-orphans',
-]
-    .map((step) => `${COMPOSE} ${step}`)
-    .join(' && ')
-    .slice('docker '.length);
 const IMAGE = /^(?:ARG \w+=| +image: )(?!localhost\/)(\S+)$/gmu;
 const OWNER_ADDRESS = 'postgresql://sadra:';
 const PINNED = /^[^:@]+:[^:@]+@sha256:[\da-f]{64}$/u;
@@ -125,6 +115,44 @@ describe('the names on the server', () => {
     });
 });
 
+describe('the command of a deploy', () => {
+    const MARK = /--env-file docker\/(deploy-command-\w+\.env) /gu;
+    const command =
+        /^compose -p .+$/mu.exec(textOf('docker/README.md'))?.[0] ?? '';
+    const steps = command.split(' && docker ');
+
+    it('stops at its first step when it is an old one', () => {
+        const digest = createHash('sha256')
+            .update(command.replaceAll(MARK, ''))
+            .digest('hex')
+            .slice(0, 12);
+        const name = `deploy-command-${digest}.env`;
+
+        for (const step of steps)
+            expect(Array.from(step.matchAll(MARK), ([, file]) => file)).toEqual(
+                [name],
+            );
+        expect(
+            readdirSync('docker').filter((file) =>
+                file.startsWith('deploy-command'),
+            ),
+        ).toEqual([name]);
+        expect(textOf(`docker/${name}`)).toBe(`DEPLOY_STEPS=${digest}\n`);
+    });
+
+    it('builds and migrates before it replaces the site', () => {
+        expect(
+            steps.map((step) => step.split('docker-compose.dokploy.yml ')[1]),
+        ).toEqual([
+            'build',
+            'up -d --wait --wait-timeout 300 --no-recreate database',
+            'run --rm --no-deps -T migrate',
+            'up -d --wait --wait-timeout 600 --remove-orphans',
+        ]);
+        expect(command).not.toMatch(/[;|`$(){}\\]/u);
+    });
+});
+
 describe('the database on the server', () => {
     it('keeps its data in a volume that no deploy can remove', () => {
         expect(production).toMatch(
@@ -137,12 +165,11 @@ describe('the database on the server', () => {
         expect(serviceOf('migrate')).toContain('DATABASE_FOLDER: /database\n');
     });
 
-    it('is never touched by a deploy without the command of the README', () => {
+    it('is never touched by the command that Dokploy would run itself', () => {
         const override = textOf('docker/docker-compose.dokploy.yml');
         expect(override.replaceAll(/^#.*\n/gmu, '')).toBe(
             'services:\n    web:\n        labels: []\n',
         );
-        expect(textOf('docker/README.md')).toContain(DEPLOY_STEPS);
     });
 
     it('lets only the migration in as its owner', () => {
