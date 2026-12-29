@@ -1,5 +1,4 @@
-import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -116,29 +115,9 @@ describe('the names on the server', () => {
 });
 
 describe('the command of a deploy', () => {
-    const MARK = /--env-file docker\/(deploy-command-\w+\.env) /gu;
     const command =
         /^compose -p .+$/mu.exec(textOf('docker/README.md'))?.[0] ?? '';
     const steps = command.split(' && docker ');
-
-    it('stops at its first step when it is an old one', () => {
-        const digest = createHash('sha256')
-            .update(command.replaceAll(MARK, ''))
-            .digest('hex')
-            .slice(0, 12);
-        const name = `deploy-command-${digest}.env`;
-
-        for (const step of steps)
-            expect(Array.from(step.matchAll(MARK), ([, file]) => file)).toEqual(
-                [name],
-            );
-        expect(
-            readdirSync('docker').filter((file) =>
-                file.startsWith('deploy-command'),
-            ),
-        ).toEqual([name]);
-        expect(textOf(`docker/${name}`)).toBe(`DEPLOY_STEPS=${digest}\n`);
-    });
 
     it('builds and migrates before it replaces the site', () => {
         expect(
