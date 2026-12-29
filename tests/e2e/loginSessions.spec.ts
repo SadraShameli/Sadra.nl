@@ -10,7 +10,7 @@ import { settle } from './support/sitePages';
 import { SITE_DATABASE_URL } from './support/testSites';
 
 test.use({
-    extraHTTPHeaders: { 'x-real-ip': '198.51.100.1' },
+    extraHTTPHeaders: { 'x-forwarded-for': '198.51.100.1' },
     screenshot: 'off',
     trace: 'off',
     video: 'off',

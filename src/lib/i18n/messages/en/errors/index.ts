@@ -1,5 +1,6 @@
 import { accountingErrorMessages } from './accounting';
 import { authErrorMessages } from './auth';
+import { captchaErrorMessages } from './captcha';
 import { contactErrorMessages } from './contact';
 import { liftingErrorMessages } from './lifting';
 import { propAccountsErrorMessages } from './propAccounts';
@@ -14,6 +15,7 @@ import { validationErrorMessages } from './validation';
 export const errorsMessages = {
     accounting: accountingErrorMessages,
     auth: authErrorMessages,
+    captcha: captchaErrorMessages,
     contact: contactErrorMessages,
     lifting: liftingErrorMessages,
     propAccounts: propAccountsErrorMessages,

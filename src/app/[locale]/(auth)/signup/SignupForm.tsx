@@ -14,6 +14,7 @@ import { savePendingEmail } from '~/app/[locale]/(auth)/_components/pendingEmail
 import { SubmitButton } from '~/app/[locale]/(auth)/_components/SubmitButton';
 import { useAuthAttempt } from '~/app/[locale]/(auth)/_components/useAuthAttempt';
 import { useConfirmRecheck } from '~/app/[locale]/(auth)/_components/useConfirmRecheck';
+import { useCaptcha } from '~/components/captcha/useCaptcha';
 import { FormPasswordField, FormTextField } from '~/components/FormTextFields';
 import { ObjectCardNotice } from '~/components/ObjectCardNotice';
 import { MemberCard } from '~/components/objects';
@@ -23,6 +24,7 @@ import { askAuth } from '~/lib/auth/askAuth';
 import { EmailLink } from '~/lib/auth/EmailLink';
 import { isListedPasswordError } from '~/lib/auth/passwordRules';
 import { useAuthErrorText } from '~/lib/auth/useAuthErrorText';
+import { CaptchaAction, withCaptcha } from '~/lib/captcha/captcha';
 import { Link, useRouter } from '~/lib/i18n/navigation';
 import { useMailLinkPath } from '~/lib/i18n/useMailLinkPath';
 import { lazyResolver } from '~/lib/lazyResolver';
@@ -46,6 +48,7 @@ export function SignupForm({
     const mailLinkPath = useMailLinkPath();
     const router = useRouter();
     const attempt = useAuthAttempt();
+    const captcha = useCaptcha(CaptchaAction.SignUp);
     const form = useForm<SignupInput>({
         defaultValues: { confirm: '', email: '', name: '', password: '' },
         resolver: signupResolver,
@@ -68,12 +71,18 @@ export function SignupForm({
     const signUp = (data: SignupInput) =>
         attempt.run(async () => {
             if (data.password !== data.confirm) return differ;
+            const token = captcha.take();
+            if (token === null) {
+                attempt.refuse(null);
+                return null;
+            }
             const { error } = await askAuth((client) =>
                 client.signUp.email({
                     callbackURL: mailLinkPath(currentCallbackUrl()),
                     email: data.email,
                     name: data.name,
                     password: data.password,
+                    ...withCaptcha(token),
                 }),
             );
             if (error) return authErrorText(error, t('signup.failed'));
@@ -145,6 +154,7 @@ export function SignupForm({
                     label={t('fields.confirmPassword')}
                     name="confirm"
                 />
+                {captcha.widget}
                 <ObjectCardNotice>{attempt.failure}</ObjectCardNotice>
                 <SubmitButton
                     isPending={attempt.isPending}

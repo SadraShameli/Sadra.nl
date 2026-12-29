@@ -46,7 +46,7 @@ async function login(
             data: { email, password },
             headers: {
                 origin,
-                'x-real-ip': `${TEST_NETWORK}.${String(logins)}`,
+                'x-forwarded-for': `${TEST_NETWORK}.${String(logins)}`,
             },
         },
     );

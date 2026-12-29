@@ -2,8 +2,13 @@ import { TRPCError } from '@trpc/server';
 import { getIP } from 'better-auth/api';
 import { milliseconds } from 'date-fns';
 
-import { authIpAddressOptions } from '~/lib/auth/rateLimitOptions';
+import {
+    authIpAddressOptions,
+    visitorHeaders,
+} from '~/lib/auth/rateLimitOptions';
 import { ROOT_EMAIL } from '~/lib/auth/roles';
+import { CaptchaAction } from '~/lib/captcha/captcha';
+import { CaptchaVerdict, verifyCaptcha } from '~/lib/captcha/verifyCaptcha';
 import { hashOf } from '~/lib/crypto/hashOf';
 import { ContactFormEmail, fullMailKinds, keepMail } from '~/lib/email';
 import { EmailKind } from '~/lib/email/EmailKind';
@@ -31,8 +36,27 @@ export const contactRouter = createTRPCRouter({
         .mutation(async ({ ctx, input }) => {
             if (input.honeypot) return { ok: true };
 
+            const verdict = await verifyCaptcha(
+                input.captcha,
+                CaptchaAction.Contact,
+                ctx.headers,
+            );
+            if (verdict !== CaptchaVerdict.Passed) {
+                throw new TRPCError(
+                    verdict === CaptchaVerdict.Refused
+                        ? {
+                              code: 'FORBIDDEN',
+                              message: errorText('captcha.refused'),
+                          }
+                        : {
+                              code: 'SERVICE_UNAVAILABLE',
+                              message: errorText('contact.sendFailed'),
+                          },
+                );
+            }
+
             const ip =
-                getIP(ctx.headers, {
+                getIP(visitorHeaders(ctx.headers), {
                     advanced: { ipAddress: authIpAddressOptions },
                 }) ?? 'unknown';
             try {

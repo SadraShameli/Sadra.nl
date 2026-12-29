@@ -3,10 +3,12 @@
 import { useTranslations } from 'next-intl';
 import { useForm, type UseFormReturn, useWatch } from 'react-hook-form';
 
+import { type Captcha, useCaptcha } from '~/components/captcha/useCaptcha';
 import { FormTextField } from '~/components/FormTextFields';
 import { ObjectCardNotice } from '~/components/ObjectCardNotice';
 import { useOnLeave } from '~/components/useOnLeave';
 import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
+import { CAPTCHA_ACTION_OF_LINK } from '~/lib/captcha/captcha';
 import { lazyResolver } from '~/lib/lazyResolver';
 import type { ForgotPasswordInput } from '~/lib/schemas/auth';
 
@@ -22,6 +24,7 @@ const forgotPasswordResolver = lazyResolver<ForgotPasswordInput>(async () => {
 
 export interface EmailRequest {
     readonly attempt: AuthAttempt;
+    readonly captcha: Captcha;
     readonly email: string;
     readonly form: UseFormReturn<ForgotPasswordInput>;
     readonly send: (input: ForgotPasswordInput) => void;
@@ -30,7 +33,7 @@ export interface EmailRequest {
 export function EmailRequestForm({
     label,
     pendingLabel,
-    request: { attempt, form, send },
+    request: { attempt, captcha, form, send },
 }: {
     readonly label: string;
     readonly pendingLabel: string;
@@ -54,6 +57,7 @@ export function EmailRequestForm({
                 placeholder={t('emailPlaceholder')}
                 type="email"
             />
+            {captcha.widget}
             <ObjectCardNotice>{attempt.failure}</ObjectCardNotice>
             <SubmitButton
                 isPending={attempt.isPending}
@@ -70,6 +74,7 @@ export function useEmailRequest(
 ): EmailRequest {
     const attempt = useAuthAttempt();
     const sendEmailLink = useSendEmailLink();
+    const captcha = useCaptcha(CAPTCHA_ACTION_OF_LINK[link]);
     const form = useForm<ForgotPasswordInput>({
         defaultValues: { email: '' },
         resolver: forgotPasswordResolver,
@@ -78,11 +83,17 @@ export function useEmailRequest(
     useOnLeave(attempt.reset);
     return {
         attempt,
+        captcha,
         email,
         form,
         send: (input) =>
             attempt.run(async () => {
-                const failure = await sendEmailLink(link, input.email);
+                const token = captcha.take();
+                if (token === null) {
+                    attempt.refuse(null);
+                    return null;
+                }
+                const failure = await sendEmailLink(link, input.email, token);
                 if (failure === null) onSent?.();
                 return failure;
             }),

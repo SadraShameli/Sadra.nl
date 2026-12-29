@@ -17,6 +17,7 @@ ARG AUTH_GITHUB_ID
 ARG AUTH_GOOGLE_ID
 ARG SENTRY_ORG
 ARG SENTRY_PROJECT
+ARG TURNSTILE_SITE_KEY
 RUN --mount=type=cache,id=sadra-nl-next,sharing=locked,target=/app/.next/cache \
     --mount=type=secret,id=SENTRY_AUTH_TOKEN,env=SENTRY_AUTH_TOKEN \
     AUTH_GITHUB_SECRET="${AUTH_GITHUB_ID:+build}" \
@@ -24,6 +25,7 @@ RUN --mount=type=cache,id=sadra-nl-next,sharing=locked,target=/app/.next/cache \
     AUTH_SECRET="$(head -c 32 /dev/urandom | base64)" \
     DATABASE_URL=postgresql://build@localhost/build \
     LETTERMINT_PROJECT_TOKEN=build \
+    TURNSTILE_SECRET_KEY="${TURNSTILE_SITE_KEY:+build}" \
     bun run build
 RUN test -z "$(find .next/static -name '*.map' -print -quit)"
 RUN bun build --target=bun --outdir=dist src/server/db/migrate.ts

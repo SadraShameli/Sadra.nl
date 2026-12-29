@@ -14,13 +14,12 @@
 .stylelintrc.js
 .vercel
 .vscode
-Dockerfile
 LICENSE
 Makefile
 THIRD_PARTY_NOTICES
 components.json
 coverage
-docker-compose*.yml
+docker
 knip.json
 node_modules
 playwright-report

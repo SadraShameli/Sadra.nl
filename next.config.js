@@ -9,18 +9,23 @@ import './src/environment.js';
 const isAotBuild = process.env.SITE_AOT === '1';
 const isProduction = process.env.NODE_ENV === 'production';
 
+// The build writes the site key into the pages, and allows Turnstile with it.
+const turnstileSiteKey = process.env.TURNSTILE_SITE_KEY ?? '';
+const TURNSTILE =
+    turnstileSiteKey === '' ? '' : ' https://challenges.cloudflare.com';
+
 const SPOTIFY_PLAYER_SCRIPTS =
     "'unsafe-eval' https://open.spotify.com https://embed-cdn.spotifycdn.com";
 
 const ContentSecurityPolicy = [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline' ${SPOTIFY_PLAYER_SCRIPTS}`,
+    `script-src 'self' 'unsafe-inline' ${SPOTIFY_PLAYER_SCRIPTS}${TURNSTILE}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://avatars.githubusercontent.com https://lh3.googleusercontent.com",
     "font-src 'self' data:",
     "media-src 'self' blob:",
     "connect-src 'self'",
-    "frame-src 'self' https://open.spotify.com https://www.youtube.com",
+    `frame-src 'self' https://open.spotify.com https://www.youtube.com${TURNSTILE}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -106,7 +111,10 @@ const withNextIntl = createNextIntlPlugin('./src/lib/i18n/request.ts');
 
 const nextConfig = withNextIntl({
     ...config,
-    env: { NEXT_PUBLIC_SENTRY_DSN: reportsTo },
+    env: {
+        NEXT_PUBLIC_SENTRY_DSN: reportsTo,
+        TURNSTILE_SITE_KEY: turnstileSiteKey,
+    },
 });
 
 export default reportsTo === ''

@@ -43,3 +43,16 @@ it('names the account that asks in reports', async () => {
     await POST(requestTo('/sign-out', 'user-b'));
     expect(nameMember).toHaveBeenCalledExactlyOnceWith('user-b');
 });
+
+it('hands the login library the address it read itself', async () => {
+    await POST(
+        new Request('https://example.test/api/auth/sign-in/email', {
+            headers: {
+                'x-forwarded-for': '198.51.100.1, 192.0.2.7, 172.64.0.1',
+                'x-visitor-address': '198.51.100.1',
+            },
+        }),
+    );
+    const [[request]] = answered.mock.calls as unknown as [[Request]];
+    expect(request.headers.get('x-visitor-address')).toBe('192.0.2.7');
+});

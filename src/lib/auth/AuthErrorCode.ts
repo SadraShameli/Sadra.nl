@@ -1,5 +1,7 @@
 export enum AuthErrorCode {
     AccountNotFound = 'ACCOUNT_NOT_FOUND',
+    CaptchaFailed = 'CAPTCHA_FAILED',
+    CaptchaUnavailable = 'CAPTCHA_UNAVAILABLE',
     CredentialAccountNotFound = 'CREDENTIAL_ACCOUNT_NOT_FOUND',
     EmailCannotBeUpdated = 'EMAIL_CAN_NOT_BE_UPDATED',
     EmailNotVerified = 'EMAIL_NOT_VERIFIED',

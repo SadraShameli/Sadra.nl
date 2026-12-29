@@ -3,6 +3,7 @@ import type { Translated } from '~/lib/i18n/messages/Translated';
 
 import { dutchAccountingErrorMessages } from './accounting';
 import { dutchAuthErrorMessages } from './auth';
+import { dutchCaptchaErrorMessages } from './captcha';
 import { dutchContactErrorMessages } from './contact';
 import { dutchLiftingErrorMessages } from './lifting';
 import { dutchPropAccountsErrorMessages } from './propAccounts';
@@ -17,6 +18,7 @@ import { dutchValidationErrorMessages } from './validation';
 export const dutchErrorsMessages: Translated<typeof errorsMessages> = {
     accounting: dutchAccountingErrorMessages,
     auth: dutchAuthErrorMessages,
+    captcha: dutchCaptchaErrorMessages,
     contact: dutchContactErrorMessages,
     lifting: dutchLiftingErrorMessages,
     propAccounts: dutchPropAccountsErrorMessages,

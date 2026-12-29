@@ -25,6 +25,8 @@ export const environment = createEnv({
         NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN,
         NEXT_PUBLIC_SERVER_URL: process.env.NEXT_PUBLIC_SERVER_URL,
         NODE_ENV: process.env.NODE_ENV,
+        TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY,
+        TURNSTILE_SITE_KEY: process.env.TURNSTILE_SITE_KEY,
     },
 
     server: {
@@ -43,6 +45,20 @@ export const environment = createEnv({
         NODE_ENV: z
             .enum(['development', 'test', 'production'])
             .default('development'),
+        TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
+        TURNSTILE_SITE_KEY: z.string().min(1).optional(),
     },
+    createFinalSchema: (shape) =>
+        z
+            .object(shape)
+            .refine(
+                (values) =>
+                    (values.TURNSTILE_SITE_KEY === undefined) ===
+                    (values.TURNSTILE_SECRET_KEY === undefined),
+                {
+                    error: 'Set both Turnstile keys or neither. The build takes the site key, so build again after a change.',
+                    path: ['TURNSTILE_SECRET_KEY'],
+                },
+            ),
     skipValidation: !!process.env.SKIP_ENV_VALIDATION,
 });

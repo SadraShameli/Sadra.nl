@@ -7,6 +7,7 @@ import {
     authRateLimitOptions,
     sessionBucketKey,
     sessionRateLimit,
+    withVisitorAddress,
 } from '~/lib/auth/rateLimitOptions';
 
 const SIGN_IN_ATTEMPTS = 4;
@@ -44,7 +45,9 @@ describe('authRateLimitOptions', () => {
 
         const statuses: number[] = [];
         for (let attempt = 0; attempt < SIGN_IN_ATTEMPTS; attempt += 1) {
-            const response = await auth.handler(signInRequest());
+            const response = await auth.handler(
+                withVisitorAddress(signInRequest()),
+            );
             statuses.push(response.status);
         }
 
@@ -81,12 +84,14 @@ it('resets the session budget during continuous browsing and rejects bursts', as
     });
     const check = async () => {
         const response = await auth.handler(
-            new Request('http://localhost:3000/api/auth/get-session', {
-                headers: {
-                    cookie: 'better-auth.session_token=invalid',
-                    'x-real-ip': '198.51.100.4',
-                },
-            }),
+            withVisitorAddress(
+                new Request('http://localhost:3000/api/auth/get-session', {
+                    headers: {
+                        cookie: 'better-auth.session_token=invalid',
+                        'x-forwarded-for': '198.51.100.4',
+                    },
+                }),
+            ),
         );
         return response.status;
     };
@@ -129,9 +134,11 @@ it('retries session admission only when the pool could not establish a connectio
         secret: 'rate-limit-test-secret-0123456789',
     });
     const response = await auth.handler(
-        new Request('http://localhost:3000/api/auth/get-session', {
-            headers: { cookie: 'better-auth.session_token=invalid' },
-        }),
+        withVisitorAddress(
+            new Request('http://localhost:3000/api/auth/get-session', {
+                headers: { cookie: 'better-auth.session_token=invalid' },
+            }),
+        ),
     );
     expect(response.status).toBe(200);
     expect(consume).toHaveBeenCalledTimes(2);
@@ -173,9 +180,11 @@ it('does not charge cookie-free page visits to the signed-in session budget', as
     });
     const check = (cookie: string) =>
         auth.handler(
-            new Request('http://localhost:3000/api/auth/get-session', {
-                headers: { cookie, 'x-real-ip': '198.51.100.4' },
-            }),
+            withVisitorAddress(
+                new Request('http://localhost:3000/api/auth/get-session', {
+                    headers: { cookie, 'x-forwarded-for': '198.51.100.4' },
+                }),
+            ),
         );
     const anonymous = await check('some-other-app.session_token=unrelated');
     expect(anonymous.status).toBe(200);

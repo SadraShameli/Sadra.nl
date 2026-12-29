@@ -24,7 +24,8 @@ services:
     migrate:
         <<: *app
         build:
-            context: .
+            context: ..
+            dockerfile: docker/web/Dockerfile
             args:
                 AUTH_GITHUB_ID: ${AUTH_GITHUB_ID:-}
                 AUTH_GOOGLE_ID: ${AUTH_GOOGLE_ID:-}
@@ -32,6 +33,7 @@ services:
                 NEXT_PUBLIC_SERVER_URL: https://${SITE_HOST:?set the public host name, such as example.org}
                 SENTRY_ORG: ${SENTRY_ORG:-}
                 SENTRY_PROJECT: ${SENTRY_PROJECT:-}
+                TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
             secrets:
                 - SENTRY_AUTH_TOKEN
         command: ['bun', 'migrate.js']
@@ -70,6 +72,9 @@ services:
             LETTERMINT_PROJECT_TOKEN: ${LETTERMINT_PROJECT_TOKEN:?set the Lettermint token}
             LOG_LEVEL: ${LOG_LEVEL:-info}
             NEXT_PUBLIC_SERVER_URL: https://${SITE_HOST:?set the public host name, such as example.org}
+            # One key without the other stops the deploy at its first step.
+            TURNSTILE_SECRET_KEY: ${TURNSTILE_SITE_KEY:+${TURNSTILE_SECRET_KEY:?set both Turnstile keys or neither}}
+            TURNSTILE_SITE_KEY: ${TURNSTILE_SECRET_KEY:+${TURNSTILE_SITE_KEY:?set both Turnstile keys or neither}}
         tmpfs:
             - /tmp:size=64m
         volumes:
@@ -90,9 +95,6 @@ services:
             - traefik.http.middlewares.${APP_NAME}-pack.compress.includedcontenttypes=text/html,text/css,text/javascript,application/javascript,text/x-component,application/json,application/manifest+json,application/xml,application/rss+xml,text/plain,image/svg+xml,image/x-icon
             - traefik.http.middlewares.${APP_NAME}-pack.compress.minresponsebodybytes=1
             - traefik.http.middlewares.${APP_NAME}-plain.headers.customrequestheaders.Accept-Encoding=identity
-            - traefik.http.middlewares.${APP_NAME}-www.redirectregex.regex=^https://www\.(.*)
-            - traefik.http.middlewares.${APP_NAME}-www.redirectregex.replacement=https://$${1}
-            - traefik.http.middlewares.${APP_NAME}-www.redirectregex.permanent=true
         deploy:
             resources:
                 limits:

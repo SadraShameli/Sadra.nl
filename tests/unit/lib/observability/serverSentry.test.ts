@@ -15,6 +15,7 @@ import {
     reportRequestError,
     startServerReports,
 } from '~/lib/observability/server-sentry';
+import { addressOfVisitor } from '~/lib/observability/visitorAddress';
 
 const SECRETS = {
     cookie: 'invented-session-value',
@@ -82,7 +83,7 @@ afterAll(async () => {
 
 beforeEach(() => {
     getCurrentScope().setClient(undefined);
-    startServerReports(receiver.dsn);
+    startServerReports(receiver.dsn, addressOfVisitor);
 });
 
 async function visitAll(path: string): Promise<readonly SentItem[]> {

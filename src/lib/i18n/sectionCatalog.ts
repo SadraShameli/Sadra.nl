@@ -28,7 +28,7 @@ export const SHARED_ERRORS = ['trpc', 'validation'] as const;
 const SECTION_ERRORS: Readonly<Record<ScopedNamespace, readonly ErrorGroup[]>> =
     {
         accounting: ['accounting'],
-        auth: ['auth'],
+        auth: ['auth', 'captcha'],
         lifting: ['lifting'],
         profile: ['auth', 'lifting', 'sensorHub', 'trading'],
         propAccountDetail: ['propAccounts', 'propEngine', 'propTools'],
@@ -40,7 +40,7 @@ const SECTION_ERRORS: Readonly<Record<ScopedNamespace, readonly ErrorGroup[]>> =
         propTools: ['propEngine', 'propTools'],
         resume: ['resume'],
         sensorHub: ['sensorHub'],
-        site: ['contact'],
+        site: ['captcha', 'contact'],
         tradeChecklist: ['trading'],
     };
 
@@ -53,6 +53,10 @@ const ERROR_LOADERS: Loaders<Messages['errors'], ErrorGroup> = {
         auth: async () => {
             const catalog = await import('./messages/nl/errors/auth');
             return catalog.dutchAuthErrorMessages;
+        },
+        captcha: async () => {
+            const catalog = await import('./messages/nl/errors/captcha');
+            return catalog.dutchCaptchaErrorMessages;
         },
         contact: async () => {
             const catalog = await import('./messages/nl/errors/contact');
@@ -95,6 +99,10 @@ const ERROR_LOADERS: Loaders<Messages['errors'], ErrorGroup> = {
         auth: async () => {
             const catalog = await import('./messages/en/errors/auth');
             return catalog.authErrorMessages;
+        },
+        captcha: async () => {
+            const catalog = await import('./messages/en/errors/captcha');
+            return catalog.captchaErrorMessages;
         },
         contact: async () => {
             const catalog = await import('./messages/en/errors/contact');

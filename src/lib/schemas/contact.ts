@@ -8,6 +8,7 @@ const ONE_LINE = /^[^\p{Cc}\p{Zl}\p{Zp}]*$/u;
 const ADDRESS = z.email(errorText('contact.email')).max(256);
 
 export const contactInputSchema = z.object({
+    captcha: z.string().optional(),
     email: z
         .string()
         .trim()

@@ -59,7 +59,10 @@ it('starts the reports first and passes on what breaks', async () => {
     await startOn('nodejs');
     await breakOn('nodejs');
 
-    expect(reports.startServerReports).toHaveBeenCalledExactlyOnceWith(DSN);
+    expect(reports.startServerReports).toHaveBeenCalledExactlyOnceWith(
+        DSN,
+        expect.any(Function),
+    );
     expect(reports.startServerReports).toHaveBeenCalledBefore(
         checkImageLibrary,
     );
@@ -72,7 +75,7 @@ it('lets a posting to the bookkeeping end before it stops, within the time Docke
     const [endsWithinMs] = endWithoutWaiting.mock.calls[0] ?? [];
     const [, seconds] =
         /stop_grace_period: (\d+)s/u.exec(
-            readFileSync('docker-compose.production.yml', 'utf8'),
+            readFileSync('docker/docker-compose.production.yml', 'utf8'),
         ) ?? [];
     expect(endsWithinMs).toBeGreaterThan(STOP_AFTER_MS);
     expect(endsWithinMs).toBeLessThan(Number(seconds) * 1000);

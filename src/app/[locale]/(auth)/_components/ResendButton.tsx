@@ -5,7 +5,9 @@ import { RotateCw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState, useTransition } from 'react';
 
+import { useCaptcha } from '~/components/captcha/useCaptcha';
 import { Button } from '~/components/ui/button';
+import { CAPTCHA_ACTION_OF_LINK } from '~/lib/captcha/captcha';
 import type { MessageKey } from '~/lib/i18n/Translator';
 
 import type { PendingEmail } from './pendingEmail';
@@ -24,6 +26,7 @@ export function ResendButton({
 }) {
     const t = useTranslations('auth.sendLink');
     const sendEmailLink = useSendEmailLink();
+    const captcha = useCaptcha(CAPTCHA_ACTION_OF_LINK[link]);
     const [isPending, startTransition] = useTransition();
     const [isPaused, setIsPaused] = useState(false);
 
@@ -36,15 +39,18 @@ export function ResendButton({
     const isWaiting = isPending || isPaused;
     const resend = () => {
         if (isWaiting) return;
+        const token = captcha.take();
+        if (token === null) return;
         onSend();
         startTransition(async () => {
-            const failure = await sendEmailLink(link, email);
+            const failure = await sendEmailLink(link, email, token);
             if (failure === null) setIsPaused(true);
             else onFailure(failure);
         });
     };
     return (
         <>
+            {captcha.widget}
             <Button
                 aria-disabled={isWaiting}
                 className="app-auth__resend"

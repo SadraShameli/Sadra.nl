@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 import { type UseFormReturn, useFormState } from 'react-hook-form';
 
+import { useCaptcha } from '~/components/captcha/useCaptcha';
 import { FormControlField, FormTextField } from '~/components/FormTextFields';
 import { useBlockNavigationWhile } from '~/components/NavigationBlocker';
 import { ObjectCardNotice } from '~/components/ObjectCardNotice';
@@ -15,6 +16,7 @@ import { Spinner } from '~/components/ui/spinner';
 import { Textarea } from '~/components/ui/textarea';
 import { useOnDiscard } from '~/components/useOnDiscard';
 import { useTypedFieldChecks } from '~/components/useTypedFieldChecks';
+import { CaptchaAction } from '~/lib/captcha/captcha';
 import type { ContactInput } from '~/lib/schemas/contact';
 
 import { preloadMessageForm } from './useSendMessage';
@@ -40,13 +42,17 @@ export function ContactForm({
     useBlockNavigationWhile(isDirty);
     useOnDiscard(() => reset());
     const typedFieldChecks = useTypedFieldChecks(form);
+    const captcha = useCaptcha(CaptchaAction.Contact);
 
     useEffect(() => {
         if (startsAtMessage) setFocus('message');
     }, [setFocus, startsAtMessage]);
 
     const submit = handleSubmit((input) => {
-        if (!isPending) onSend(input);
+        if (isPending) return;
+        const token = captcha.take();
+        if (token === null) onRefuse();
+        else onSend(token === '' ? input : { ...input, captcha: token });
     }, onRefuse);
 
     return (
@@ -107,6 +113,7 @@ export function ContactForm({
                     />
                 </Label>
             </div>
+            {captcha.widget}
             <ObjectCardNotice>{failure}</ObjectCardNotice>
             <Button
                 aria-disabled={isPending}

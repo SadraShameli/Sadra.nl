@@ -3,6 +3,7 @@ import { toNextJsHandler } from 'better-auth/next-js';
 import { AuthErrorCode } from '~/lib/auth/AuthErrorCode';
 import { withMailChoice } from '~/lib/auth/mailChoice';
 import { PAGE_OWNER_HEADER } from '~/lib/auth/pageOwner';
+import { withVisitorAddress } from '~/lib/auth/rateLimitOptions';
 import { auth } from '~/lib/auth/server';
 import { nameMember } from '~/lib/observability/serverReports';
 
@@ -14,13 +15,13 @@ export async function GET(request: Request): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (!pathname.endsWith(SESSION_PATH) && (await isOfSomebodyElse(request)))
         return sessionChanged();
-    return withMailChoice(() => handlers.GET(request));
+    return withMailChoice(() => handlers.GET(withVisitorAddress(request)));
 }
 
 export async function POST(request: Request): Promise<Response> {
     return (await isOfSomebodyElse(request))
         ? sessionChanged()
-        : withMailChoice(() => handlers.POST(request));
+        : withMailChoice(() => handlers.POST(withVisitorAddress(request)));
 }
 
 async function isOfSomebodyElse({ headers }: Request): Promise<boolean> {

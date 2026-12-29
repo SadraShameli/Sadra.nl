@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { textOf } from '~tests/stubs/renderedEmail';
 
+import { CaptchaVerdict } from '~/lib/captcha/verifyCaptcha';
 import { hashOf } from '~/lib/crypto/hashOf';
 import { EmailKind } from '~/lib/email/EmailKind';
 import type { EmailMessage } from '~/lib/email/message';
@@ -37,8 +38,15 @@ vi.mock('~/lib/observability/rate-limit', () => ({
     isWithinRateLimit: mocks.isWithinRateLimit,
 }));
 
+const verifyCaptcha = vi.hoisted(() => vi.fn());
+
+vi.mock('~/lib/captcha/verifyCaptcha', async (original) => ({
+    ...(await original<object>()),
+    verifyCaptcha,
+}));
+
 const CLIENT_IP = '198.51.100.4';
-const HEADERS = { 'x-real-ip': CLIENT_IP };
+const HEADERS = { 'x-forwarded-for': CLIENT_IP };
 const KEY_COLUMN_LENGTH = 128;
 const MESSAGE = {
     email: 'nina@example.com',
@@ -57,7 +65,7 @@ function limitedKeys(): Record<string, string> {
 }
 
 function send(
-    input: Partial<typeof MESSAGE> = {},
+    input: Partial<typeof MESSAGE> & { captcha?: string } = {},
     headers: HeadersInit = HEADERS,
 ) {
     return createCallerFactory(contactRouter)({
@@ -72,6 +80,7 @@ beforeEach(() => {
     mocks.isWithinRateLimit.mockResolvedValue(true);
     mocks.fullMailKinds.mockResolvedValue([]);
     mocks.keepMail.mockResolvedValue(true);
+    verifyCaptcha.mockResolvedValue(CaptchaVerdict.Passed);
 });
 
 describe('contact.send', () => {
@@ -94,12 +103,30 @@ describe('contact.send', () => {
         expect(mocks.isWithinRateLimit).not.toHaveBeenCalled();
     });
 
+    it.each([
+        [CaptchaVerdict.Refused, 'FORBIDDEN'],
+        [CaptchaVerdict.Unreachable, 'SERVICE_UNAVAILABLE'],
+    ])('takes nothing when the captcha is %s', async (verdict, code) => {
+        verifyCaptcha.mockResolvedValue(verdict);
+
+        await expect(send({ captcha: 'token' })).rejects.toMatchObject({
+            code,
+        });
+        expect(verifyCaptcha).toHaveBeenCalledExactlyOnceWith(
+            'token',
+            'contact',
+            expect.any(Headers),
+        );
+        expect(mocks.keepMail).not.toHaveBeenCalled();
+        expect(mocks.isWithinRateLimit).not.toHaveBeenCalled();
+    });
+
     it('keys the address limit on the real client address, not on a forged hop', async () => {
         await send(
             {},
             {
                 'x-forwarded-for': `203.0.113.9, ${CLIENT_IP}`,
-                'x-real-ip': CLIENT_IP,
+                'x-real-ip': '203.0.113.9',
             },
         );
         expect(limitedKeys()['contact:ip']).toBe(hashOf(CLIENT_IP));
