@@ -367,10 +367,14 @@ describe('many reports', () => {
     );
 
     it('of all visitors together stop too, and the log says so', async () => {
-        await postMany(300, (sent) => `192.0.2.${String(sent)}`);
+        await postMany(
+            300,
+            (sent) =>
+                `198.18.${String(Math.floor(sent / 250))}.${String(sent % 250)}`,
+        );
 
-        expect((await postFrom('late', times)).status).toBe(429);
-        expect((await postFrom('later', times)).status).toBe(429);
+        expect((await postFrom('192.0.2.201', times)).status).toBe(429);
+        expect((await postFrom('192.0.2.202', times)).status).toBe(429);
         expect(send).toHaveBeenCalledTimes(300);
         expect(console.warn).toHaveBeenCalledOnce();
     });

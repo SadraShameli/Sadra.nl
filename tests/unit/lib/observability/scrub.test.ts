@@ -11,7 +11,6 @@ import {
     holdsData,
     limitOf,
     reportOptions,
-    visitorAddress,
     withAbsoluteFilename,
 } from '~/lib/observability/scrub';
 
@@ -580,18 +579,6 @@ describe('an address', () => {
         expect(
             cleanText('No https://x.test/klant/noor or /klant/noor?q=1', WORDS),
         ).toBe('No /*/* or /*/*');
-    });
-});
-
-describe('the address of a visitor', () => {
-    it.each([
-        [VISITOR, VISITOR],
-        [`198.51.100.1, ${VISITOR}`, VISITOR],
-        ['', null],
-        [null, null],
-        [undefined, null],
-    ])('is the last one the proxy names: %s', (forwarded, address) => {
-        expect(visitorAddress(forwarded)).toBe(address);
     });
 });
 

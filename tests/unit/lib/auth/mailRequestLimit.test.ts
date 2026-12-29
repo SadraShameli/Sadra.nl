@@ -10,6 +10,7 @@ import { mailRequestLimit } from '~/lib/auth/mailRequestLimit';
 import {
     authIpAddressOptions,
     authRateLimitOptions,
+    withVisitorAddress,
 } from '~/lib/auth/rateLimitOptions';
 import { EmailKind } from '~/lib/email/EmailKind';
 
@@ -85,7 +86,7 @@ async function setUp(canSend = true) {
     for (const user of tables.user) user.emailVerified = true;
     sent.length = 0;
     const ask = (request: Request) =>
-        withMailChoice(() => auth.handler(request));
+        withMailChoice(() => auth.handler(withVisitorAddress(request)));
     const get = (url: string) => ask(new Request(url));
     const post = (path: string, body: object, ip: string, cookie = '') =>
         ask(
@@ -95,7 +96,7 @@ async function setUp(canSend = true) {
                     'content-type': 'application/json',
                     cookie,
                     origin: BASE,
-                    'x-real-ip': ip,
+                    'x-forwarded-for': ip,
                 },
                 method: 'POST',
             }),

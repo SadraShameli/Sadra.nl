@@ -68,7 +68,7 @@ async function askAuth(
             ...headers,
             'content-type': 'application/json',
             origin: baseURL,
-            'x-real-ip': address,
+            'x-forwarded-for': address,
         },
         method: 'POST',
     });

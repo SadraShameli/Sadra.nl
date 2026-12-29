@@ -2,7 +2,10 @@ import { TRPCError } from '@trpc/server';
 import { getIP } from 'better-auth/api';
 import { milliseconds } from 'date-fns';
 
-import { authIpAddressOptions } from '~/lib/auth/rateLimitOptions';
+import {
+    authIpAddressOptions,
+    visitorHeaders,
+} from '~/lib/auth/rateLimitOptions';
 import { ROOT_EMAIL } from '~/lib/auth/roles';
 import { hashOf } from '~/lib/crypto/hashOf';
 import { ContactFormEmail, fullMailKinds, keepMail } from '~/lib/email';
@@ -32,7 +35,7 @@ export const contactRouter = createTRPCRouter({
             if (input.honeypot) return { ok: true };
 
             const ip =
-                getIP(ctx.headers, {
+                getIP(visitorHeaders(ctx.headers), {
                     advanced: { ipAddress: authIpAddressOptions },
                 }) ?? 'unknown';
             try {

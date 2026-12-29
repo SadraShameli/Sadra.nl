@@ -38,7 +38,7 @@ vi.mock('~/lib/observability/rate-limit', () => ({
 }));
 
 const CLIENT_IP = '198.51.100.4';
-const HEADERS = { 'x-real-ip': CLIENT_IP };
+const HEADERS = { 'x-forwarded-for': CLIENT_IP };
 const KEY_COLUMN_LENGTH = 128;
 const MESSAGE = {
     email: 'nina@example.com',
@@ -99,7 +99,7 @@ describe('contact.send', () => {
             {},
             {
                 'x-forwarded-for': `203.0.113.9, ${CLIENT_IP}`,
-                'x-real-ip': CLIENT_IP,
+                'x-real-ip': '203.0.113.9',
             },
         );
         expect(limitedKeys()['contact:ip']).toBe(hashOf(CLIENT_IP));

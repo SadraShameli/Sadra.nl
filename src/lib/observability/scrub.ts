@@ -5,6 +5,8 @@ import type {
     StackFrame,
 } from '@sentry/bun';
 
+import { visitorAddress } from './visitorAddress.ts';
+
 type SpanReport = Parameters<NonNullable<BunOptions['beforeSendSpan']>>[0];
 type Integration = Extract<
     BunOptions['integrations'],
@@ -434,11 +436,6 @@ export function placesOf(thrown: unknown): string[] {
                 PLACE.test(line) &&
                 !said.has(line.trim()),
         );
-}
-
-export function visitorAddress(forwarded?: null | string): null | string {
-    const address = forwarded?.split(',').at(-1)?.trim() ?? '';
-    return address === '' ? null : address;
 }
 
 export function cleanLogLine(line: string): string {

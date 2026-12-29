@@ -3,6 +3,7 @@ import { APIError, createAuthMiddleware, getIP } from 'better-auth/api';
 
 import { hashOf } from '~/lib/crypto/hashOf';
 import type { isWithinRateLimit } from '~/lib/observability/rate-limit';
+import { visitorAddress } from '~/lib/observability/visitorAddress';
 import { retryOnPoolConnectionTimeout } from '~/server/db/retryOnPoolConnectionTimeout';
 
 const SESSION_PATH = '/get-session';
@@ -81,8 +82,24 @@ export function authRateLimitOptions(isEnabled: boolean) {
     } satisfies BetterAuthOptions['rateLimit'];
 }
 
+// Better Auth reads a header of ours: its own trusted proxies setting would walk
+// further left than the one step `visitorAddress` takes.
+const VISITOR_HEADER = 'x-visitor-address';
+
 export const authIpAddressOptions = {
-    ipAddressHeaders: ['x-real-ip', 'x-forwarded-for'],
+    ipAddressHeaders: [VISITOR_HEADER],
 } satisfies NonNullable<
     NonNullable<BetterAuthOptions['advanced']>['ipAddress']
 >;
+
+export function visitorHeaders(headers: Headers): Headers {
+    const own = new Headers(headers);
+    const address = visitorAddress(headers.get('x-forwarded-for'));
+    if (address === null) own.delete(VISITOR_HEADER);
+    else own.set(VISITOR_HEADER, address);
+    return own;
+}
+
+export function withVisitorAddress(request: Request): Request {
+    return new Request(request, { headers: visitorHeaders(request.headers) });
+}
