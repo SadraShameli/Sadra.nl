@@ -207,6 +207,8 @@ export const dutchSiteMessages: Translated<typeof siteMessages> = {
         },
         recipients: {
             body: 'De site en de database staan bij het bedrijf waar ik de server huur. Sentry ontvangt foutmeldingen en laadtijden, en Backblaze bewaart de versleutelde back-ups. Lettermint verstuurt mijn e-mails vanuit de EU en bewaart ze 28 dagen. Mijn eigen mailbox staat bij Google, dus contactberichten en de melding van een nieuw account komen daar terecht. Google of GitHub is alleen betrokken als je daarmee inlogt.',
+            cloudflare:
+                'Al het verkeer van en naar deze site loopt via Cloudflare, dat de site beschermt tegen aanvallen en misbruik en haar sneller maakt. Cloudflare verwerkt dus je IP-adres, je verzoeken en wat je in formulieren verstuurt. De formulieren voor contact, registreren, inloggen met een wachtwoord en het aanvragen van een e-mail gebruiken ook Cloudflare Turnstile, dat aan signalen van je browser en verbinding ziet dat je geen bot bent; Cloudflare gebruikt die signalen ook om die controle te verbeteren. Cloudflare is een Amerikaans bedrijf met een wereldwijd netwerk, dus deze gegevens kunnen de EU verlaten. Voor doorgifte naar de Verenigde Staten steunt het op zijn certificering onder het EU-VS-kader voor gegevensbescherming (Data Privacy Framework), en voor andere doorgifte op de standaardcontractbepalingen van de Europese Commissie.',
             spotify:
                 'Op de homepage staat een Spotify-speler. Die wordt bij Spotify geladen als je ernaartoe scrolt, dus Spotify ziet je IP-adres en browser, ook als je niet op afspelen drukt.',
             title: 'Wie gegevens ontvangt',
