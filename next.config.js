@@ -17,9 +17,13 @@ const TURNSTILE =
 const SPOTIFY_PLAYER_SCRIPTS =
     "'unsafe-eval' https://open.spotify.com https://embed-cdn.spotifycdn.com";
 
+// Cloudflare's proxy adds this script to the pages. Its address carries a version
+// after `beacon.min.js`, which the exact path in Cloudflare's docs would not match.
+const WEB_ANALYTICS = 'https://static.cloudflareinsights.com';
+
 const ContentSecurityPolicy = [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline' ${SPOTIFY_PLAYER_SCRIPTS}${TURNSTILE}`,
+    `script-src 'self' 'unsafe-inline' ${SPOTIFY_PLAYER_SCRIPTS} ${WEB_ANALYTICS}${TURNSTILE}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https://avatars.githubusercontent.com https://lh3.googleusercontent.com",
     "font-src 'self' data:",
