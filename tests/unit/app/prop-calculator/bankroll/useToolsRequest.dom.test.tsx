@@ -1,4 +1,4 @@
-import { act, StrictMode } from 'react';
+import { act, Activity, StrictMode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -90,5 +90,50 @@ describe('useToolsRequest', () => {
         });
         expect(FakeWorker.instances).toHaveLength(2);
         expect(liveWorkers()).toHaveLength(1);
+    });
+
+    describe('on a page that is left and comes back', () => {
+        const latest: Latest = { current: null };
+
+        function show(mode: 'hidden' | 'visible') {
+            act(() => {
+                root.render(
+                    <Activity mode={mode}>
+                        <Harness latest={latest} requestKey="a" />
+                    </Activity>,
+                );
+            });
+        }
+
+        function finish() {
+            const [worker] = liveWorkers();
+            const request = worker?.posted[0] as { runId: number };
+            act(() => {
+                worker?.emit('message', projectionResult(request.runId));
+            });
+        }
+
+        it('keeps a finished result and does not calculate again', () => {
+            show('visible');
+            finish();
+            show('hidden');
+            show('visible');
+            expect(FakeWorker.instances).toHaveLength(1);
+            expect(latest.current?.state.phase).toBe(
+                ToolsWorkerPhase.Succeeded,
+            );
+        });
+
+        it('starts again what was not finished', () => {
+            show('visible');
+            show('hidden');
+            expect(liveWorkers()).toHaveLength(0);
+            show('visible');
+            expect(liveWorkers()).toHaveLength(1);
+            finish();
+            expect(latest.current?.state.phase).toBe(
+                ToolsWorkerPhase.Succeeded,
+            );
+        });
     });
 });

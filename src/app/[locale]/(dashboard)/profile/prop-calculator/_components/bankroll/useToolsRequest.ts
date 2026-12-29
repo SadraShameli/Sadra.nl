@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useEffectEvent, useRef } from 'react';
 
 import { useIsComputationHeld } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_components/ComputationHold';
 import {
@@ -19,12 +19,12 @@ export function useToolsRequest(
     const runIdReference = useRef(0);
     const requestedKeyReference = useRef<null | string>(null);
 
-    useEffect(
-        () => () => {
+    const forgetUnfinished = useEffectEvent(() => {
+        if (worker.state.phase !== ToolsWorkerPhase.Succeeded) {
             requestedKeyReference.current = null;
-        },
-        [],
-    );
+        }
+    });
+    useEffect(() => () => forgetUnfinished(), []);
 
     useEffect(() => {
         if (
