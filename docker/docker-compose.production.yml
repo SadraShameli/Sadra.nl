@@ -108,6 +108,28 @@ services:
         command:
             - postgres
             - -c
+            - shared_buffers=512MB
+            - -c
+            - effective_cache_size=1GB
+            - -c
+            - work_mem=8MB
+            - -c
+            - maintenance_work_mem=96MB
+            - -c
+            - max_connections=100
+            - -c
+            - random_page_cost=1.1
+            - -c
+            - jit=off
+            - -c
+            - wal_compression=on
+            - -c
+            - max_wal_size=1GB
+            - -c
+            - checkpoint_completion_target=0.9
+            - -c
+            - idle_in_transaction_session_timeout=60s
+            - -c
             - log_error_verbosity=terse
             - -c
             - log_min_error_statement=panic
@@ -120,7 +142,7 @@ services:
             POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C --locale-provider=builtin --builtin-locale=C.UTF-8
             POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set a password of letters and digits only}
             POSTGRES_USER: sadra
-        shm_size: 128m
+        shm_size: 256m
         volumes:
             - database:/var/lib/postgresql
         cap_drop:
@@ -154,7 +176,7 @@ services:
             resources:
                 limits:
                     cpus: '1.0'
-                    memory: 512M
+                    memory: 1280M
                     pids: 256
 
 secrets:
