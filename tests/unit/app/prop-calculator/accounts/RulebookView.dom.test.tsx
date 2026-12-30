@@ -319,13 +319,12 @@ describe('RulebookView import preview', () => {
         const button = buttonNamed('From trading plan');
         if (button === undefined) throw new Error('no import button');
         click(button);
-        await act(async () => {
-            await new Promise((resolve) => setTimeout(resolve, 20));
+        await vi.waitFor(() => {
+            expect(document.activeElement).toBe(
+                inputLabelled('Days between rounds'),
+            );
         });
         expect(document.querySelector('[role="dialog"]')).toBeNull();
-        expect(document.activeElement).toBe(
-            inputLabelled('Days between rounds'),
-        );
     });
 
     it('fills the form from the trading plan without saving it', () => {
@@ -368,12 +367,13 @@ describe('RulebookView import preview', () => {
             requireButton(container, 'Save rulebook').click();
             await new Promise((resolve) => setTimeout(resolve, 0));
         });
-        await act(async () => {
-            await new Promise((resolve) => setTimeout(resolve, 20));
+        await vi.waitFor(() => {
+            expect(document.activeElement).toBe(
+                inputLabelled('Increase per step'),
+            );
         });
         expect(harness.upsert).not.toHaveBeenCalled();
         expect(container.textContent).toContain('2 fields need your attention');
-        expect(document.activeElement).toBe(inputLabelled('Increase per step'));
     });
 });
 
