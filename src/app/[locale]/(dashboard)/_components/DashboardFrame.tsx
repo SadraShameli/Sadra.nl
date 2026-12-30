@@ -2,8 +2,9 @@
 
 import { type ReactNode, useState, useSyncExternalStore } from 'react';
 
+import { MAIN_CONTENT_ID } from '~/app/[locale]/(app)/_components/mainContent';
 import { useCoverAtmosphere } from '~/components/atmosphere/atmosphereCover';
-import { SidebarProvider } from '~/components/ui/sidebar';
+import { SidebarInset, SidebarProvider } from '~/components/ui/sidebar';
 import { useDoesMediaMatch } from '~/components/useDoesMediaMatch';
 import { useIsClient } from '~/components/useIsClient';
 import { PageMark, usePageMark } from '~/components/usePageMark';
@@ -24,7 +25,15 @@ enum SidebarPreference {
     Expanded = 'expanded',
 }
 
-export function DashboardFrame({ children }: { readonly children: ReactNode }) {
+export function DashboardFrame({
+    children,
+    header,
+    sidebar,
+}: {
+    readonly children: ReactNode;
+    readonly header: ReactNode;
+    readonly sidebar: ReactNode;
+}) {
     useCoverAtmosphere();
     usePageMark(PageMark.Dashboard);
     const stored = useSyncExternalStore(
@@ -57,7 +66,21 @@ export function DashboardFrame({ children }: { readonly children: ReactNode }) {
             {isStarting && (
                 <script dangerouslySetInnerHTML={{ __html: MARK_PAGE }} />
             )}
-            {children}
+            {sidebar}
+            <div className="@container/workspace flex min-h-0 min-w-0 flex-1 flex-col bg-ground lg:my-2 lg:mr-2 lg:overflow-hidden lg:rounded-xl lg:border lg:border-line print:m-0 print:overflow-visible! print:border-0">
+                {header}
+                <SidebarInset
+                    className="min-h-0 min-w-0 bg-ground px-4 pt-5 outline-none [--bars-above:3.5rem] md:px-8 md:pt-7 lg:[scrollbar-gutter:stable] lg:overflow-y-auto lg:px-0 lg:[--bars-above:0px] print:block print:overflow-visible! print:p-0!"
+                    id={MAIN_CONTENT_ID}
+                    tabIndex={-1}
+                >
+                    <div className="contents lg:block lg:shrink-0 lg:overflow-x-clip lg:pl-8 print:contents!">
+                        <div className="w-full min-w-0 shrink-0 pb-10 has-data-[slot=save-bar]:pb-0 lg:w-[calc(100cqi-4rem)] print:pb-0!">
+                            {children}
+                        </div>
+                    </div>
+                </SidebarInset>
+            </div>
         </SidebarProvider>
     );
 }

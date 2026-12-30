@@ -2,7 +2,7 @@
 
 import { ArrowUpRight, Menu, PanelLeft } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { type ReactNode, Suspense } from 'react';
+import { type ReactNode, Suspense, use } from 'react';
 
 import { LanguagePicker } from '~/app/[locale]/(app)/_components/LanguagePicker';
 import { ColorModeToggle } from '~/components/ColorModeToggle';
@@ -17,6 +17,7 @@ import {
     BreadcrumbSeparator,
 } from '~/components/ui/breadcrumb';
 import { Button } from '~/components/ui/button';
+import { Separator } from '~/components/ui/separator';
 import { useSidebar } from '~/components/ui/sidebar';
 import type { AppRoute } from '~/lib/i18n/AppRoute';
 import { usePathname } from '~/lib/i18n/navigation';
@@ -24,6 +25,7 @@ import { parseSameOriginRoute, routes } from '~/lib/site/routes';
 import { cn } from '~/lib/utilities';
 
 import { loadMenuDialog, prepareDialog } from './dashboardDialogs';
+import type { DashboardUser } from './DashboardUser';
 import { dashboardLocation } from './navigationItems';
 import { usePublishedCrumb } from './pageCrumbStore';
 
@@ -32,12 +34,15 @@ interface Crumb {
     readonly name: string;
 }
 
-export function DashboardTopbar() {
+interface TopbarProperties {
+    readonly user: Promise<DashboardUser | null>;
+}
+export function DashboardTopbar({ user }: TopbarProperties) {
     const t = useTranslations('profile.shell');
     const { toggleSidebar } = useSidebar();
     return (
         <header className="app-dashboard__topbar sticky top-0 z-20 flex h-14 shrink-0 items-center border-b border-line bg-ground px-4 lg:h-12 lg:px-6 print:hidden">
-            <div className="mx-auto flex w-full max-w-328 min-w-0 items-center gap-2">
+            <div className="flex w-full min-w-0 items-center gap-2 lg:gap-3">
                 <Button
                     aria-label={t('openNavigation')}
                     className="-ml-2 size-10 text-ink-muted lg:hidden"
@@ -60,6 +65,10 @@ export function DashboardTopbar() {
                 >
                     <PanelLeft aria-hidden />
                 </Button>
+                <Separator
+                    className="hidden data-[orientation=vertical]:h-4 lg:block"
+                    orientation="vertical"
+                />
                 <Suspense fallback={null}>
                     <DashboardCrumbs />
                 </Suspense>
@@ -83,8 +92,9 @@ export function DashboardTopbar() {
                             />
                         </BlockableLink>
                     </Button>
-                    <LanguagePicker className="h-10 text-ink-muted lg:h-8" />
-                    <ColorModeToggle className="size-10 text-ink-muted lg:size-8" />
+                    <Suspense fallback={null}>
+                        <VisitorActions user={user} />
+                    </Suspense>
                 </div>
             </div>
         </header>
@@ -127,7 +137,7 @@ function CurrentCrumb({
 }) {
     const visibility = cn(
         'transition-opacity duration-150 motion-reduce:transition-none',
-        !useIsPageTitlePassed() && 'opacity-0',
+        !useIsPageTitlePassed() && 'max-lg:opacity-0',
     );
     return (
         <>
@@ -191,6 +201,16 @@ function ParentCrumb({
                     </BlockableLink>
                 </BreadcrumbLink>
             </BreadcrumbItem>
+        </>
+    );
+}
+
+function VisitorActions({ user }: TopbarProperties) {
+    if (use(user) !== null) return null;
+    return (
+        <>
+            <LanguagePicker className="h-10 text-ink-muted lg:h-8" />
+            <ColorModeToggle className="size-10 text-ink-muted lg:size-8" />
         </>
     );
 }

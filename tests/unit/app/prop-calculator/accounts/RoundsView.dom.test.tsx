@@ -781,7 +781,7 @@ describe('RoundsView', () => {
         harness.queries.set('account.list', failed('accounts down'));
         render();
         expect(container.textContent).toContain('accounts down');
-        expect(container.querySelector('.animate-pulse')).toBeNull();
+        expect(container.querySelector('[data-slot="skeleton"]')).toBeNull();
     });
 
     it.each([

@@ -15,6 +15,7 @@ import {
     DATA_TABLE_ROW_TONE_CLASS,
     type DataTableCardParts,
 } from '~/components/ui/data-table-layout';
+import { ROW_LINK_SELECTOR } from '~/components/ui/data-table-row-link';
 import type {
     DataTableColumn,
     DataTableRow,
@@ -41,8 +42,6 @@ const OPENABLE_ROW_CLASS =
 
 const INTERACTIVE_SELECTOR =
     'a, button, input, label, select, textarea, [role="button"], [role="checkbox"], [role="switch"]';
-
-const ROW_LINK_SELECTOR = '[data-row-open], [data-lead] a[href]';
 
 const CARD_TOGGLE_SELECTOR = '[data-slot="card-toggle"]';
 

@@ -17,7 +17,7 @@ export const accountingErrorMessages = {
         posted: 'Already posted. Change it in your accounting software.',
         posting: 'This import is being posted right now.',
         uncertain:
-            'This booking may already be posted. Post the import again first.',
+            'This booking may already be posted. Editing is locked until its status is confirmed.',
     },
     bookingNotUpdated: 'The booking could not be changed. Try again.',
     choose: {

@@ -57,6 +57,7 @@ import {
     prepareDialog,
 } from './dashboardDialogs';
 import { FOLDED_BEFORE_START_CLASS } from './DashboardFrame';
+import { DashboardShortcuts } from './DashboardShortcuts';
 import {
     DashboardToolPages,
     NAVIGATION_TEXT_CLASS,
@@ -85,6 +86,7 @@ const EVERYONE_GROUPS = sidebarGroupsFor(ROLE.USER);
 export function DashboardNavigation({ user }: SignedInProperties) {
     const t = useTranslations('profile');
     const { isMobile } = useSidebar();
+    const [isHelpOpen, setHelpOpen] = useState(false);
     const palette = useDialogOnDemand(loadCommandPalette);
     const paletteHint = usePaletteHint();
     const search = useOpenedPart();
@@ -102,6 +104,8 @@ export function DashboardNavigation({ user }: SignedInProperties) {
         <DashboardUserContext value={user}>
             <Suspense fallback={null}>
                 <NavigationDialogs
+                    isHelpOpen={isHelpOpen}
+                    setHelpOpen={setHelpOpen}
                     onSearch={() => void openPalette()}
                     Palette={palette.Dialog}
                     search={search}
@@ -114,16 +118,16 @@ export function DashboardNavigation({ user }: SignedInProperties) {
             {!isMobile && (
                 <Sidebar
                     aria-label={t('shell.profile')}
-                    className="border-line print:hidden"
+                    className="print:hidden"
                     collapsible="icon"
                     role="navigation"
-                    variant="sidebar"
+                    variant="inset"
                 >
-                    <SidebarHeader className="gap-1">
-                        <div className="relative mb-1">
+                    <SidebarHeader className="px-1 pt-1.5 group-data-[collapsible=icon]:px-1.5">
+                        <div className="relative">
                             <Button
                                 aria-label={t('search.placeholder')}
-                                className="h-8.5 w-full justify-start px-3! font-normal text-ink-muted group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0! max-[1200px]:in-data-[starting=true]:justify-center max-[1200px]:in-data-[starting=true]:px-0!"
+                                className="h-(--control-height) w-full justify-start px-3! font-normal text-ink-muted group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0! max-[1200px]:in-data-[starting=true]:justify-center max-[1200px]:in-data-[starting=true]:px-0!"
                                 onClick={() => void openPalette()}
                                 onFocus={() =>
                                     prepareDialog(loadCommandPalette)
@@ -147,7 +151,7 @@ export function DashboardNavigation({ user }: SignedInProperties) {
                             <Kbd
                                 aria-hidden
                                 className={cn(
-                                    'pointer-events-none absolute inset-y-0 right-3 my-auto bg-transparent group-data-[collapsible=icon]:hidden',
+                                    'pointer-events-none absolute inset-y-0 right-3 my-auto bg-transparent p-0 font-mono font-normal group-data-[collapsible=icon]:hidden',
                                     FOLDED_BEFORE_START_CLASS,
                                 )}
                             >
@@ -157,7 +161,7 @@ export function DashboardNavigation({ user }: SignedInProperties) {
                     </SidebarHeader>
                     <SidebarContent
                         className={cn(
-                            'scrollbar-none px-2 pb-1 group-data-[collapsible=icon]:overflow-auto',
+                            'scrollbar-none px-1 pb-1 group-data-[collapsible=icon]:overflow-auto group-data-[collapsible=icon]:px-1.5',
                             hasMoreBelow && MORE_BELOW_CLASS,
                         )}
                         ref={list}
@@ -171,9 +175,12 @@ export function DashboardNavigation({ user }: SignedInProperties) {
                             <StaffGroups user={user} />
                         </Suspense>
                     </SidebarContent>
-                    <SidebarFooter className="border-t border-line">
+                    <SidebarFooter className="mx-1 border-t border-line px-0 group-data-[collapsible=icon]:mx-1.5">
                         <Suspense fallback={<DashboardAccountMenuSkeleton />}>
-                            <SignedInAccountMenu user={user} />
+                            <SignedInAccountMenu
+                                user={user}
+                                onHelp={() => setHelpOpen(true)}
+                            />
                         </Suspense>
                     </SidebarFooter>
                 </Sidebar>
@@ -183,11 +190,15 @@ export function DashboardNavigation({ user }: SignedInProperties) {
 }
 
 function NavigationDialogs({
+    isHelpOpen,
+    setHelpOpen,
     onSearch,
     Palette,
     search,
     user,
 }: SignedInProperties & {
+    readonly isHelpOpen: boolean;
+    readonly setHelpOpen: (open: boolean) => void;
     readonly onSearch: () => void;
     readonly Palette: ComponentType<
         ComponentProps<typeof DashboardCommandPalette>
@@ -211,6 +222,11 @@ function NavigationDialogs({
     }, [demand, isMenuMissing, setIsMenuOpen]);
     return (
         <>
+            <DashboardShortcuts
+                groups={groups}
+                isOpen={isHelpOpen}
+                onOpenChange={setHelpOpen}
+            />
             {Palette !== null && (
                 <Palette
                     groups={groups}
@@ -222,7 +238,8 @@ function NavigationDialogs({
                 <Menu
                     groups={groups}
                     isOpen={isMenuOpen}
-                    isVisitor={known === null}
+                    user={known}
+                    onHelp={() => setHelpOpen(true)}
                     onSearch={onSearch}
                 />
             )}
@@ -410,8 +427,11 @@ function sidebarGroupsFor(role: Role): readonly DashboardGroup[] {
     }));
 }
 
-function SignedInAccountMenu({ user }: SignedInProperties) {
-    return <DashboardAccountMenu user={use(user)} />;
+function SignedInAccountMenu({
+    user,
+    onHelp,
+}: SignedInProperties & { readonly onHelp: () => void }) {
+    return <DashboardAccountMenu onHelp={onHelp} user={use(user)} />;
 }
 
 function StaffGroups({ user }: SignedInProperties) {

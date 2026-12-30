@@ -55,7 +55,7 @@ const CommandDialog = ({
         <Dialog {...properties}>
             <DialogContent
                 className={cn(
-                    'top-[12dvh] bottom-auto my-0 overflow-hidden p-0 [--dialog-gap:0px] [--dialog-pad:--spacing(4)]',
+                    'overflow-hidden p-0 [--dialog-gap:0px] [--dialog-pad:--spacing(4)] sm:max-w-xl',
                     showCloseButton &&
                         '**:data-[slot=command-input-wrapper]:pr-11 **:data-[slot=dialog-close]:top-2 **:data-[slot=dialog-close]:right-2',
                     className,

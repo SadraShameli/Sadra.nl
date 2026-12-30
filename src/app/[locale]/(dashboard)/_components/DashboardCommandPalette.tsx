@@ -15,6 +15,12 @@ import {
 } from '~/components/ui/command';
 
 import { useCalculatorQuery } from './calculatorQuery';
+import {
+    dashboardPages,
+    SearchHints,
+    shortcutFor,
+    ShortcutKeys,
+} from './DashboardShortcuts';
 import type {
     DashboardGroup,
     DashboardItem,
@@ -51,7 +57,7 @@ export function DashboardCommandPalette({
                         key={group.id}
                     >
                         {group.items.flatMap((entry) =>
-                            palettePages(entry, query).map((page) => (
+                            dashboardPages(entry, query).map((page) => (
                                 <PaletteItem
                                     entry={entry}
                                     key={page?.href ?? entry.href}
@@ -63,6 +69,9 @@ export function DashboardCommandPalette({
                     </CommandGroup>
                 ))}
             </CommandList>
+            <div className="shrink-0 border-t border-line px-4 py-3">
+                <SearchHints />
+            </div>
         </CommandDialog>
     );
 }
@@ -79,6 +88,7 @@ function PaletteItem({
     const navigation = useTranslations('navigation');
     const t = useTranslations('profile.navigation.items');
     const item = useRef<HTMLDivElement>(null);
+    const keys = shortcutFor(entry, page);
     const tool = t(entry.label);
     const name = page === null ? tool : navigation(page.labelKey);
     return (
@@ -106,16 +116,7 @@ function PaletteItem({
                     </span>
                 )}
             </span>
+            {keys && <ShortcutKeys keys={keys} />}
         </CommandItem>
     );
-}
-
-function palettePages(
-    entry: DashboardItem,
-    query: string,
-): readonly (DashboardPageLink | null)[] {
-    const pages = entry.pages(query);
-    return pages.some((page) => page.href === entry.href)
-        ? pages
-        : [null, ...pages];
 }

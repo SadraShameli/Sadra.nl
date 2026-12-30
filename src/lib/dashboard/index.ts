@@ -11,6 +11,6 @@ export {
     SHOWN_TRADES,
     SHOWN_WORKOUTS,
 } from './overview';
-export { OverviewPeriod } from './OverviewPeriod';
+export { OverviewPeriod, periodSpan, isWeeklyPeriod } from './OverviewPeriod';
 export { type PeriodSummary, summarizePeriod } from './PeriodSummary';
 export { resultCalendar, type ResultCell } from './ResultCalendar';

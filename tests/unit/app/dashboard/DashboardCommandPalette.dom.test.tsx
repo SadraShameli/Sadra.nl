@@ -80,7 +80,11 @@ async function answer(label: string): Promise<void> {
 async function chooseHistory(): Promise<void> {
     const option = [
         ...document.querySelectorAll<HTMLElement>('[cmdk-item]'),
-    ].find((node) => node.textContent === 'HistoryLifting tracker');
+    ].find(
+        (node) =>
+            node.querySelector(':scope > span')?.textContent ===
+            'HistoryLifting tracker',
+    );
     if (option === undefined) throw new TypeError('no history option');
     await act(async () => {
         option.click();
@@ -171,13 +175,14 @@ describe('DashboardCommandPalette', () => {
             expect(option.querySelector('a')?.hasAttribute('inert')).toBe(true);
             expect(option.querySelector('a')?.textContent).toBe('');
             expect(option.textContent).not.toBe('');
+            expect(option.querySelectorAll('[data-slot=kbd]')).toHaveLength(2);
         }
     });
 
     it('names the first page of a tool once, and the tool behind its other pages', async () => {
         await render(false);
         const options = [...document.querySelectorAll('[cmdk-item]')].map(
-            (node) => node.textContent,
+            (node) => node.querySelector(':scope > span')?.textContent,
         );
         expect(options).toContain('Prop accounts');
         expect(options).toContain('LedgerProp accounts');

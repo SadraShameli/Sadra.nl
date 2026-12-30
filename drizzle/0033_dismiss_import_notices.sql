@@ -1,0 +1,1 @@
+ALTER TABLE "sadranl_accounting_importer_run" ADD COLUMN "is_notice_dismissed" boolean DEFAULT false NOT NULL;

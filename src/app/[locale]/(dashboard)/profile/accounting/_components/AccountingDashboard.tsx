@@ -1,11 +1,16 @@
 'use client';
 
-import { useIsMutating, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+    useIsMutating,
+    useMutation,
+    useQuery,
+    useQueryClient,
+} from '@tanstack/react-query';
 import { addDays } from 'date-fns';
 import { AlertCircle, ChevronDown, Download, StopCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import dynamic from 'next/dynamic';
-import { type ReactNode, useId, useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 
 import { ChartSkeleton } from '~/components/ChartSkeleton';
 import { latePart } from '~/components/latePart';
@@ -24,21 +29,18 @@ import {
     CollapsibleContent,
     CollapsibleTrigger,
 } from '~/components/ui/collapsible';
-import { EmptyState } from '~/components/ui/empty-state';
 import {
-    Field,
-    FieldDescription,
-    FieldError,
-    FieldLabel,
-    FieldLegend,
-    FieldSet,
-} from '~/components/ui/field';
+    DropdownMenu,
+    DropdownMenuCheckboxItem,
+    DropdownMenuContent,
+    DropdownMenuTrigger,
+} from '~/components/ui/dropdown-menu';
+import { EmptyState } from '~/components/ui/empty-state';
+import { Field, FieldError, FieldLabel } from '~/components/ui/field';
 import { FIELD_SURFACE_CLASS } from '~/components/ui/field-surface';
 import { FilePicker } from '~/components/ui/file-picker';
 import { IsoDatePicker } from '~/components/ui/iso-date-picker';
-import { Label } from '~/components/ui/label';
 import { SkeletonText } from '~/components/ui/skeleton';
-import { Switch } from '~/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '~/components/ui/tabs';
 import { useOnDiscard } from '~/components/useOnDiscard';
 import { useToday } from '~/components/useToday';
@@ -136,14 +138,9 @@ async function loadFileContent(
     );
 }
 
-const PLACEHOLDER_SOURCES = ['first', 'second'] as const;
-
 const IDLE_STAGE_STATE = { status: 'idle' as const };
 
 const startOfYear = (day: Date) => `${String(day.getFullYear())}-01-01`;
-
-const SOURCE_LINE_CLASS =
-    'flex min-h-9.5 items-center justify-between gap-3 md:min-h-8.5';
 
 const dayAfter = (iso: string): string | undefined => {
     const date = parseLocalDate(iso);
@@ -180,7 +177,8 @@ export function AccountingDashboard() {
     const isSavingSettings =
         savingRules + savingBankAccounts + savingConnection > 0;
     const startDateId = useId();
-    const startDateNoteId = useId();
+    const sourcesId = useId();
+
     const todayDate = useToday();
     const today = todayDate && localIsoDate(todayDate);
     const [isChecked, setIsChecked] = useState(false);
@@ -370,13 +368,26 @@ export function AccountingDashboard() {
             ),
         ]);
     };
+    const selectedSources = sources.filter(({ id }) =>
+        apiCredentialIds.includes(id),
+    );
+    const sourceLabel =
+        selectedSources.length === 0
+            ? t('chooseSources')
+            : selectedSources.length === 1
+              ? selectedSources[0]?.label
+              : selectedSources.length === sources.length
+                ? t('allSources')
+                : t('selectedSources', {
+                      count: String(selectedSources.length),
+                  });
     const hasStarted = stream.running || stream.events.length > 0;
 
     return (
         <div className="flex flex-col gap-6">
             <Card>
                 <CardContent className="flex flex-col gap-5">
-                    <div className="grid items-start gap-5 md:grid-cols-[13rem_minmax(0,1fr)]">
+                    <div className="grid w-full max-w-2xl grid-cols-1 items-start gap-5 md:grid-cols-2">
                         <Field data-invalid={isChecked && isStartDateWrong}>
                             <FieldLabel htmlFor={startDateId}>
                                 {t('startDate')}
@@ -390,7 +401,7 @@ export function AccountingDashboard() {
                                         aria-busy="true"
                                         className={cn(
                                             FIELD_SURFACE_CLASS,
-                                            'flex h-10 items-center px-3 md:h-9',
+                                            'flex h-(--control-height) items-center px-3',
                                         )}
                                     >
                                         <SkeletonText />
@@ -398,7 +409,6 @@ export function AccountingDashboard() {
                                 </>
                             ) : (
                                 <IsoDatePicker
-                                    aria-describedby={startDateNoteId}
                                     aria-invalid={isChecked && isStartDateWrong}
                                     id={startDateId}
                                     max={today}
@@ -413,79 +423,120 @@ export function AccountingDashboard() {
                                         : t('startDateInFuture')}
                                 </FieldError>
                             )}
-                            <FieldDescription id={startDateNoteId}>
-                                {t('startDateNote')}
-                            </FieldDescription>
                         </Field>
 
-                        <FieldSet className="min-w-0 gap-3">
-                            <FieldLegend
-                                className="mb-2 data-[variant=label]:text-sm/snug"
-                                variant="label"
-                            >
+                        <Field
+                            className="min-w-0"
+                            data-invalid={
+                                isChecked && apiCredentialIds.length === 0
+                            }
+                        >
+                            <FieldLabel htmlFor={sourcesId}>
                                 {t('sources')}
-                            </FieldLegend>
+                            </FieldLabel>
                             <LoadNotice
                                 noun={loads('connections')}
                                 query={connections}
                             />
-                            {(isLoading || sources.length > 0) && (
-                                <ul
-                                    aria-busy={isLoading || undefined}
-                                    className="m-0 flex list-none flex-wrap items-start gap-3 p-0"
-                                >
-                                    {isLoading &&
-                                        PLACEHOLDER_SOURCES.map((id) => (
-                                            <SourceItem key={id}>
-                                                <div
-                                                    className={
-                                                        SOURCE_LINE_CLASS
+                            {isLoading ? (
+                                <SkeletonText className="w-36" />
+                            ) : (
+                                sources.length > 0 && (
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                            <Button
+                                                type="button"
+                                                variant="outline"
+                                                id={sourcesId}
+                                                className={cn(
+                                                    FIELD_SURFACE_CLASS,
+                                                    'w-full justify-between px-3 font-normal',
+                                                )}
+                                                aria-label={t('sources')}
+                                                aria-describedby={
+                                                    sourcesId + '-value'
+                                                }
+                                                aria-invalid={
+                                                    isChecked &&
+                                                    apiCredentialIds.length ===
+                                                        0
+                                                }
+                                            >
+                                                <span
+                                                    id={sourcesId + '-value'}
+                                                    className="truncate"
+                                                >
+                                                    {sourceLabel}
+                                                </span>
+                                                <ChevronDown aria-hidden />
+                                            </Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent
+                                            align="start"
+                                            className="w-(--radix-dropdown-menu-trigger-width)"
+                                        >
+                                            {sources.map((s) => (
+                                                <DropdownMenuCheckboxItem
+                                                    key={s.id}
+                                                    checked={apiCredentialIds.includes(
+                                                        s.id,
+                                                    )}
+                                                    onSelect={(event) =>
+                                                        event.preventDefault()
+                                                    }
+                                                    onCheckedChange={(
+                                                        checked,
+                                                    ) =>
+                                                        toggleSource(
+                                                            s.id,
+                                                            checked,
+                                                        )
                                                     }
                                                 >
-                                                    <SkeletonText className="w-36" />
-                                                    <SkeletonText className="w-8" />
-                                                </div>
-                                            </SourceItem>
-                                        ))}
-                                    {sources.map((s) => (
-                                        <SourceOption
-                                            file={fileContents.get(s.id)}
-                                            isChecked={apiCredentialIds.includes(
-                                                s.id,
-                                            )}
-                                            isFile={fileSourceIds.has(s.id)}
-                                            isPayerNeeded={payerSourceIds.has(
-                                                s.id,
-                                            )}
-                                            key={s.id}
-                                            onFile={(file) => {
-                                                void loadFileContent(
-                                                    file,
-                                                    s.id,
-                                                    setFileContents,
-                                                );
-                                            }}
-                                            onPayerChange={(payer) =>
-                                                changePayer(s.id, payer)
-                                            }
-                                            onToggle={(isOn) =>
-                                                toggleSource(s.id, isOn)
-                                            }
-                                            payer={payers.get(s.id)}
-                                            problem={
-                                                isChecked
-                                                    ? sourceProblems.get(s.id)
-                                                    : undefined
-                                            }
-                                            source={s}
-                                        />
-                                    ))}
-                                </ul>
+                                                    {s.label}
+                                                </DropdownMenuCheckboxItem>
+                                            ))}
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
+                                )
                             )}
                             {isChecked && apiCredentialIds.length === 0 && (
                                 <FieldError>{t('noSource')}</FieldError>
                             )}
-                        </FieldSet>
+                        </Field>
+                        <ul className="col-span-full m-0 grid list-none grid-cols-subgrid items-start gap-y-5 p-0 empty:hidden">
+                            {selectedSources
+                                .filter(
+                                    (s) =>
+                                        fileSourceIds.has(s.id) ||
+                                        payerSourceIds.has(s.id),
+                                )
+                                .map((s) => (
+                                    <SourceOption
+                                        file={fileContents.get(s.id)}
+                                        isFile={fileSourceIds.has(s.id)}
+                                        isPayerNeeded={payerSourceIds.has(s.id)}
+                                        key={s.id}
+                                        onFile={(file) => {
+                                            void loadFileContent(
+                                                file,
+                                                s.id,
+                                                setFileContents,
+                                            );
+                                        }}
+                                        onPayerChange={(payer) =>
+                                            changePayer(s.id, payer)
+                                        }
+                                        payer={payers.get(s.id)}
+                                        problem={
+                                            isChecked
+                                                ? sourceProblems.get(s.id)
+                                                : undefined
+                                        }
+                                        source={s}
+                                    />
+                                ))}
+                        </ul>
                     </div>
                     <LoadNotice
                         noun={loads('latestBooking')}
@@ -495,9 +546,9 @@ export function AccountingDashboard() {
                         noun={loads('earlierImports')}
                         query={unreadImportQuery}
                     />
-                    {unreadImportQuery.data?.map((unread, index) => (
+                    {unreadImportQuery.data?.map((unread) => (
                         <UnreadImportNotice
-                            key={index}
+                            key={unread.runId}
                             onStart={setStartDate}
                             unread={unread}
                         />
@@ -860,88 +911,77 @@ function RunProgress({
     );
 }
 
-function SourceItem({ children }: { readonly children: ReactNode }) {
-    return (
-        <li className="flex max-w-full min-w-0 flex-col gap-3 rounded-md border border-line-hover bg-background px-3 max-md:w-full">
-            {children}
-        </li>
-    );
-}
-
 function SourceOption({
     file,
-    isChecked,
     isFile,
     isPayerNeeded,
     onFile,
     onPayerChange,
-    onToggle,
     payer,
     problem,
     source,
 }: {
     readonly file: LoadedFile | undefined;
-    readonly isChecked: boolean;
     readonly isFile: boolean;
     readonly isPayerNeeded: boolean;
     readonly onFile: (file: File) => void;
     readonly onPayerChange: (payer: string | undefined) => void;
-    readonly onToggle: (isChecked: boolean) => void;
     readonly payer: string | undefined;
     readonly problem: SourceProblem | undefined;
     readonly source: { readonly id: string; readonly label: string };
 }) {
     const t = useTranslations('accounting.runs.plan');
     return (
-        <SourceItem>
-            <Label
-                className={cn(
-                    SOURCE_LINE_CLASS,
-                    'cursor-pointer font-normal text-ink',
+        <li className="flex min-w-0 flex-col gap-4">
+            <Field>
+                <FieldLabel
+                    htmlFor={isFile ? `source-file-${source.id}` : undefined}
+                >
+                    {source.label}
+                </FieldLabel>
+                {isFile && (
+                    <FilePicker
+                        accept=".csv"
+                        aria-invalid={problem === SourceProblem.File}
+                        buttonLabel={t(file ? 'changeCsv' : 'chooseCsv')}
+                        fileName={file?.name ?? null}
+                        id={`source-file-${source.id}`}
+                        onFile={onFile}
+                    />
                 )}
-            >
-                <span className="min-w-0 py-1.5 wrap-anywhere">
-                    <bdi>{source.label}</bdi>
-                </span>
-                <Switch checked={isChecked} onCheckedChange={onToggle} />
-            </Label>
-            {isChecked && isFile && (
-                <FilePicker
-                    accept=".csv"
-                    aria-invalid={problem === SourceProblem.File}
-                    buttonLabel={t(file ? 'changeCsv' : 'chooseCsv')}
-                    className="pb-3"
-                    fileName={file?.name ?? null}
-                    id={`source-file-${source.id}`}
-                    onFile={onFile}
+            </Field>
+            {isPayerNeeded && (
+                <CounterpartNameSelect
+                    label={t('payingFirm')}
+                    onChange={onPayerChange}
+                    value={payer}
                 />
             )}
-            {isChecked && isPayerNeeded && (
-                <div className="pb-3">
-                    <CounterpartNameSelect
-                        label={t('payingFirm')}
-                        onChange={onPayerChange}
-                        value={payer}
-                    />
-                </div>
-            )}
             {problem !== undefined && (
-                <FieldError className="pb-3">
-                    {t(`problems.${problem}`)}
-                </FieldError>
+                <FieldError>{t(`problems.${problem}`)}</FieldError>
             )}
-        </SourceItem>
+        </li>
     );
 }
 
 function UnreadImportNotice({
     onStart,
-    unread: { failedSources, skippedNoBank, startDate, unknownNames },
+    unread: { runId, failedSources, skippedNoBank, startDate, unknownNames },
 }: {
     readonly onStart: (startDate: string) => void;
     readonly unread: UnreadImport;
 }) {
     const { format, t } = useText('accounting.runs.plan.unread');
+    const api = useTRPC();
+    const client = useQueryClient();
+    const dismiss = useMutation(
+        api.accounting.runs.dismissNotice.mutationOptions({
+            onSuccess: () =>
+                client.invalidateQueries(
+                    api.accounting.runs.unread.pathFilter(),
+                ),
+        }),
+    );
     const date = format.date(startDate);
     const reasons = [
         ...(unknownNames > 0
@@ -957,14 +997,28 @@ function UnreadImportNotice({
     return (
         <StatusRow
             actions={
-                <Button
-                    onClick={() => onStart(startDate)}
-                    size="sm"
-                    type="button"
-                    variant="outline"
-                >
-                    {t('startFrom', { date })}
-                </Button>
+                <div className="flex flex-wrap gap-2">
+                    <Button
+                        disabled={dismiss.isPending}
+                        onClick={() => dismiss.mutate({ id: runId })}
+                        size="sm"
+                        type="button"
+                        variant="capsule"
+                    >
+                        {t('dismiss')}
+                    </Button>
+                    <Button
+                        onClick={() => onStart(startDate)}
+                        size="sm"
+                        type="button"
+                        variant="outline"
+                    >
+                        {t('startFrom', { date })}
+                    </Button>
+                    {dismiss.isError && (
+                        <FieldError>{t('dismissFailed')}</FieldError>
+                    )}
+                </div>
             }
             detail={sentenceOf(format.conjunctionList(reasons))}
             title={t('title', { date })}

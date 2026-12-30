@@ -114,6 +114,11 @@ export function errorTextTranslator(
     return translate;
 }
 
+export function readErrorText(text: string) {
+    const match = errorTextCodec.find(text);
+    return match?.before === '' && match.after === '' ? match : null;
+}
+
 export function isErrorText(text: string): boolean {
     return errorTextCodec.find(text) !== null;
 }

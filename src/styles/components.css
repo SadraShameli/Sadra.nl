@@ -7,6 +7,38 @@
 }
 
 @layer components {
+    :is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
+        scrollbar-width: thin;
+
+        @supports selector(::-webkit-scrollbar) {
+            scrollbar-color: auto;
+            scrollbar-width: auto;
+
+            & > * {
+                scrollbar-color: var(--border) transparent;
+            }
+
+            &::-webkit-scrollbar {
+                width: 12px;
+            }
+
+            &::-webkit-scrollbar-track:vertical {
+                margin-block: var(--radius-xl);
+            }
+
+            &::-webkit-scrollbar-thumb {
+                background: var(--border);
+                background-clip: padding-box;
+                border: 3px solid transparent;
+                border-radius: 999px;
+            }
+
+            &::-webkit-scrollbar-thumb:hover {
+                background-color: var(--muted-foreground);
+            }
+        }
+    }
+
     .page-scrollbar {
         display: none;
     }

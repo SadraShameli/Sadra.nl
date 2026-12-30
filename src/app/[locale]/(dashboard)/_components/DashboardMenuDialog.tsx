@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronRight, LogOut, Search } from 'lucide-react';
+import { ChevronRight, Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { BlockableLink } from '~/components/NavigationBlocker';
@@ -19,10 +19,11 @@ import {
     DialogTitle,
 } from '~/components/ui/dialog';
 import { useSidebar } from '~/components/ui/sidebar';
-import { useSignOut } from '~/lib/auth/useSignOut';
 import { usePathname } from '~/lib/i18n/navigation';
 
+import { DashboardAccountMenu } from './DashboardAccountMenu';
 import { DashboardToolPages } from './DashboardToolPages';
+import type { DashboardUser } from './DashboardUser';
 import {
     type DashboardGroup,
     DashboardGroupId,
@@ -39,21 +40,23 @@ const ROW_CLASS =
 export function DashboardMenuDialog({
     groups,
     isOpen,
-    isVisitor,
+    user,
+    onHelp,
     onSearch,
 }: {
     readonly groups: readonly DashboardGroup[];
     readonly isOpen: boolean;
-    readonly isVisitor: boolean;
+    readonly user: DashboardUser | null;
+    readonly onHelp: () => void;
     readonly onSearch: () => void;
 }) {
     const t = useTranslations('profile');
     const { setIsOpen } = useSidebar().mobileMenu;
-    const { isPending, label: signOutLabel, signOut } = useSignOut();
+    const isVisitor = user === null;
     const location = dashboardLocation(usePathname());
     return (
         <Dialog onOpenChange={setIsOpen} open={isOpen}>
-            <DialogContent className="max-h-[85svh] [--dialog-gap:--spacing(3)] [--dialog-pad:--spacing(5)]">
+            <DialogContent className="[--dialog-gap:--spacing(3)] [--dialog-pad:--spacing(5)]">
                 <DialogHeader>
                     <DialogTitle>{t('shell.menu')}</DialogTitle>
                     <DialogDescription className="sr-only">
@@ -110,16 +113,13 @@ export function DashboardMenuDialog({
                     {isVisitor ? (
                         <VisitorButtons onChoose={() => setIsOpen(false)} />
                     ) : (
-                        <Button
-                            className="w-full"
-                            disabled={isPending}
-                            onClick={signOut}
-                            type="button"
-                            variant="outline"
-                        >
-                            <LogOut aria-hidden />
-                            {signOutLabel}
-                        </Button>
+                        <DashboardAccountMenu
+                            user={user}
+                            onHelp={() => {
+                                setIsOpen(false);
+                                onHelp();
+                            }}
+                        />
                     )}
                 </DialogFooter>
             </DialogContent>

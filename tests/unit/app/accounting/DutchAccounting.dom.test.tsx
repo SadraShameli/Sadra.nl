@@ -13,6 +13,7 @@ import type { ImportEvent } from '~/lib/accounting/runner-types';
 import { errorText } from '~/lib/i18n/ErrorText';
 import { Locale } from '~/lib/i18n/Locale';
 
+import { expandFirstBooking } from './expandFirstBooking';
 import { PostingHarness } from './PostingHarness';
 
 const harness = vi.hoisted(() => ({
@@ -198,6 +199,7 @@ describe('the accounting screens in Dutch', () => {
         renderPushPanel();
 
         expect(container.textContent).toContain('Mislukt');
+        expandFirstBooking(container);
         expect(container.textContent).toContain(
             'Mogelijk dubbel: Moneybird heeft al mutatie 77',
         );
@@ -250,6 +252,7 @@ describe('the accounting screens in Dutch', () => {
         renderPushPanel();
 
         expect(container.textContent).toContain('Mislukt');
+        expandFirstBooking(container);
         expect(container.textContent).not.toContain('Request timed out');
         expect(container.textContent).toContain('Het antwoord duurde te lang.');
     });
@@ -260,6 +263,7 @@ describe('the accounting screens in Dutch', () => {
         };
         renderPushPanel();
 
+        expandFirstBooking(container);
         expect(container.textContent).toContain('Request timed out.');
     });
 });

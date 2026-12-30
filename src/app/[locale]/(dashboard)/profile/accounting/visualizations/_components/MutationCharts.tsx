@@ -48,24 +48,7 @@ export function AccountingBookingCharts({
             value: (point) => point.count,
         },
     ];
-    const invoiceMetrics: readonly AccountingMetric<MutationPeriod>[] = [
-        {
-            key: MetricKey.Sales,
-            label: t('salesInvoices'),
-            look: SeriesLook.Solid,
-            style: MetricStyle.Bar,
-            unit: MetricUnit.Euros,
-            value: (point) => point.sales,
-        },
-        {
-            key: MetricKey.Purchases,
-            label: t('purchaseInvoices'),
-            look: SeriesLook.Solid,
-            style: MetricStyle.Bar,
-            unit: MetricUnit.Euros,
-            value: (point) => point.purchases,
-        },
-    ];
+    const invoiceMetrics = useInvoiceMetrics();
     const ledgerById = new Map(
         history.ledgerNames.map((ledger) => [ledger.id, ledger]),
     );
@@ -254,4 +237,26 @@ export function AccountingOverview({
             )}
         </div>
     );
+}
+
+export function useInvoiceMetrics(): readonly AccountingMetric<MutationPeriod>[] {
+    const { t } = useText('accounting.visualizations.bookings');
+    return [
+        {
+            key: MetricKey.Sales,
+            label: t('salesInvoices'),
+            look: SeriesLook.Solid,
+            style: MetricStyle.Bar,
+            unit: MetricUnit.Euros,
+            value: (point) => point.sales,
+        },
+        {
+            key: MetricKey.Purchases,
+            label: t('purchaseInvoices'),
+            look: SeriesLook.Solid,
+            style: MetricStyle.Bar,
+            unit: MetricUnit.Euros,
+            value: (point) => point.purchases,
+        },
+    ];
 }

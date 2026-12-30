@@ -87,10 +87,11 @@ export function cellClassOf<TData extends RowData>({
     readonly isOpen: boolean;
     readonly value: unknown;
 }): string {
-    const align = alignOf(column);
+    const align = alignOf(column, id === cardParts.firstId);
     const isLead = id === cardParts.leadId;
     return cn(
         align && DATA_TABLE_ALIGN_CLASS_NAME[align],
+        id === cardParts.firstId && isNumberColumn(column) && 'tabular-nums',
         isLead && DATA_TABLE_FIXED_CLASS.lead,
         column.meta?.isRowActions === true && DATA_TABLE_FIXED_CLASS.actions,
         isCards && [
@@ -136,7 +137,7 @@ export function DataTableHead<TData extends RowData>({
 }) {
     const { column } = header;
     const { isHeaderHidden, isRowActions, label } = column.columnDef.meta ?? {};
-    const align = alignOf(column.columnDef);
+    const align = alignOf(column.columnDef, header.index === 0);
     const title =
         label ?? flexRender(column.columnDef.header, header.getContext());
     const headingClass = headingClassOf(columnNameOf(column.columnDef));
@@ -245,7 +246,9 @@ export function phoneLabelOf<TData extends RowData>(
 
 function alignOf<TData extends RowData>(
     column: DataTableColumn<TData>,
+    isFirst: boolean,
 ): DataTableAlign | undefined {
+    if (isFirst && isNumberColumn(column)) return DataTableAlign.Start;
     return isNumberColumn(column) ? DataTableAlign.End : column.meta?.align;
 }
 

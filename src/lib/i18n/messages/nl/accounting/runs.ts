@@ -44,6 +44,9 @@ export const dutchRunMessages: Translated<typeof runMessages> = {
         warn: 'Waarschuwing',
     },
     plan: {
+        allSources: 'Alle bronnen',
+        chooseSources: 'Kies bronnen',
+        selectedSources: '{count} geselecteerd',
         abort: 'Afbreken',
         changeCsv: 'Andere CSV',
         chooseCsv: 'CSV kiezen',
@@ -59,9 +62,9 @@ export const dutchRunMessages: Translated<typeof runMessages> = {
         startDate: 'Startdatum',
         startDateInFuture:
             'Deze datum ligt in de toekomst. Kies vandaag of een eerdere dag.',
-        startDateNote:
-            'Oudere transacties worden niet gelezen. Wat je met de hand hebt ingevoerd, kan dubbel worden geboekt.',
         unread: {
+            dismiss: 'Negeren',
+            dismissFailed: 'Negeren is mislukt. Probeer het opnieuw.',
             failedSources:
                 '{count, plural, one {# bron kon} other {# bronnen konden}} niet worden gelezen',
             skippedNoBank:
@@ -96,7 +99,7 @@ export const dutchRunMessages: Translated<typeof runMessages> = {
             'Wat je met de hand hebt ingevoerd, kan dubbel worden geboekt.',
         nonePosted:
             '{count, plural, one {De boeking is} other {De # boekingen zijn}} nog niet geboekt.',
-        partly: '{posted, number} geboekt{failed, plural, =0 {} other {, # mislukt}}{unconfirmed, plural, =0 {} other {, # niet bevestigd}}. De reden staat onder elke boeking.',
+        partly: '{posted, number} geboekt{failed, plural, =0 {} other {, # mislukt}}{unconfirmed, plural, =0 {} other {, # niet bevestigd}}. Klap een boeking open om de reden te zien.',
         postDescription:
             'Ze komen meteen in {target} te staan. Wijzigen of verwijderen kan daarna alleen daar.',
         postingNow: 'Wordt nu geboekt: {posted, number} van {total, number}.',

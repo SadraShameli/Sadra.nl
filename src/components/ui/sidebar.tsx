@@ -35,7 +35,7 @@ import { cn } from '~/lib/utilities';
 const COMPACT_LAYOUT_QUERY = '(width < 1024px)';
 const SIDEBAR_WIDTH = '244px';
 const SIDEBAR_WIDTH_MOBILE = '18rem';
-const SIDEBAR_WIDTH_ICON = '3rem';
+const SIDEBAR_WIDTH_ICON = '3.75rem';
 const SIDEBAR_KEYBOARD_SHORTCUT = 'b';
 
 type SidebarContextProps = {
@@ -118,9 +118,7 @@ function Sidebar({
                     'relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-linear',
                     'group-data-[collapsible=offcanvas]:w-0',
                     'group-data-[side=right]:rotate-180',
-                    variant === 'floating' || variant === 'inset'
-                        ? 'group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]'
-                        : 'group-data-[collapsible=icon]:w-(--sidebar-width-icon)',
+                    'group-data-[collapsible=icon]:w-(--sidebar-width-icon)',
                 )}
                 data-slot="sidebar-gap"
             />
@@ -131,7 +129,7 @@ function Sidebar({
                         ? 'left-0 group-data-[collapsible=offcanvas]:-left-(--sidebar-width)'
                         : 'right-0 group-data-[collapsible=offcanvas]:-right-(--sidebar-width)',
                     variant === 'floating' || variant === 'inset'
-                        ? 'p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]'
+                        ? 'p-2 group-data-[collapsible=icon]:w-(--sidebar-width-icon)'
                         : 'group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l',
                     className,
                 )}

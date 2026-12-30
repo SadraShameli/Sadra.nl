@@ -12,12 +12,14 @@ import {
     editRowAction,
     rowActionsColumn,
 } from '~/components/RowActionsMenu';
+import { RowExplanation } from '~/components/RowExplanation';
 import { ToolPanel } from '~/components/ToolPanel';
 import { Button } from '~/components/ui/button';
 import {
     DataTable,
     DataTableCardPriority,
     type DataTableColumn,
+    dataTableExpanderColumn,
     DataTableFilterFunction,
 } from '~/components/ui/data-table';
 import { DataTableFacetSelect } from '~/components/ui/data-table-facet-select';
@@ -326,8 +328,10 @@ function RulesCard({
         [allRules],
     );
 
+    const hasProblems = allRules.some((rule) => rule.patternProblem !== null);
     const columns = useMemo<DataTableColumn<RuleView>[]>(
         () => [
+            ...(hasProblems ? [dataTableExpanderColumn<RuleView>()] : []),
             {
                 accessorFn: ({ id }) => placeById.get(id),
                 header: t('place'),
@@ -388,7 +392,16 @@ function RulesCard({
                 labelOf: searchTextOf,
             }),
         ],
-        [directionLabel, format, labelOf, placeById, remove, searchTextOf, t],
+        [
+            directionLabel,
+            format,
+            hasProblems,
+            labelOf,
+            placeById,
+            remove,
+            searchTextOf,
+            t,
+        ],
     );
 
     return (
@@ -448,11 +461,19 @@ function RulesCard({
                         initialSorting={[{ desc: false, id: 'place' }]}
                         isLoading={rulesQ.isPending}
                         rowId={(r) => r.id}
-                        rowNote={({ patternProblem }) =>
+                        getRowCanExpand={({ original }) =>
+                            original.patternProblem !== null
+                        }
+                        renderExpanded={({ original: { patternProblem } }) =>
                             patternProblem === null ? null : (
-                                <p className="m-0 text-sm text-pretty text-ink-muted">
-                                    {sentenceOf(translateError(patternProblem))}
-                                </p>
+                                <RowExplanation
+                                    title={t('needsFix')}
+                                    reasons={[
+                                        sentenceOf(
+                                            translateError(patternProblem),
+                                        ),
+                                    ]}
+                                />
                             )
                         }
                     />

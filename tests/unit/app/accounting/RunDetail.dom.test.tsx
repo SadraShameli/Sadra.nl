@@ -21,6 +21,8 @@ import { formatDisplayDateTime } from '~/lib/format';
 import { routes } from '~/lib/site/routes';
 import type { RouterOutputs } from '~/trpc/react';
 
+import { expandFirstBooking } from './expandFirstBooking';
+
 type Run = RouterOutputs['accounting']['runs']['get'];
 
 const harness = vi.hoisted(() => {
@@ -284,6 +286,7 @@ describe('the run page', () => {
             '2 posted, 1 left to post (1 failed).',
         );
         expect(container.textContent).not.toContain('Posting 3 bookings');
+        expandFirstBooking(container);
         expect(container.textContent).toContain(
             'The ledger account is blocked.',
         );
@@ -407,6 +410,10 @@ describe('the run page', () => {
                 status: 'failed',
             }),
         );
+        expect(container.textContent).not.toContain(
+            'It may be there. Post again in 10 minutes.',
+        );
+        expandFirstBooking(container);
         expect(container.textContent).toContain(
             'It may be there. Post again in 10 minutes.',
         );

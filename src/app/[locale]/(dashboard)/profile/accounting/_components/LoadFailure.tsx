@@ -18,13 +18,10 @@ export function LoadFailure({
     const failureText = useFailureText();
     const hasAnswer = error?.data !== undefined && error.data !== null;
     return (
-        <div className="flex flex-col gap-2">
-            <LoadErrorNotice noun={noun} onRetry={() => void refetch()} />
-            {hasAnswer && (
-                <p className="m-0 text-sm text-pretty text-ink-muted">
-                    {failureText(error.message)}
-                </p>
-            )}
-        </div>
+        <LoadErrorNotice
+            noun={noun}
+            detail={hasAnswer ? failureText(error.message) : undefined}
+            onRetry={() => void refetch()}
+        />
     );
 }

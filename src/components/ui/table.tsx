@@ -158,7 +158,7 @@ function TableRow({ className, ...properties }: React.ComponentProps<'tr'>) {
     return (
         <tr
             className={cn(
-                'border-b border-line-faint transition-colors hover:bg-muted data-[state=selected]:bg-surface-high',
+                'border-b border-line-faint hover:bg-muted data-[state=selected]:bg-surface-high',
                 className,
             )}
             data-slot="table-row"

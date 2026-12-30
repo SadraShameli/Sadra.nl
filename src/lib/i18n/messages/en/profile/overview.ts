@@ -15,6 +15,13 @@ export const profileOverviewMessages = {
         stillOpen: '{name} is still open',
         title: 'To do',
     },
+    business: {
+        updating: 'Updating…',
+        title: 'Business',
+        view: 'View accounting',
+        empty: 'No entries in this period',
+        connect: 'Connect your accounting software',
+    },
     calendar: {
         day: '{date}: {result}',
         description:

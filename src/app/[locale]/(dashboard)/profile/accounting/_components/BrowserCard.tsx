@@ -13,7 +13,7 @@ export function BrowserCard({
         <Card className="min-w-0">
             <CardContent className="flex flex-col gap-4">
                 {connections !== undefined && (
-                    <p className="m-0 flex flex-wrap gap-x-4 text-sm text-ink-muted">
+                    <p className="m-0 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-muted">
                         {connections}
                     </p>
                 )}

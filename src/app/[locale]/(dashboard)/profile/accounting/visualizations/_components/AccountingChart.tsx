@@ -1,7 +1,7 @@
 'use client';
 
 import { ChartNoAxesColumn, ChevronDown } from 'lucide-react';
-import { Suspense, useId, useState } from 'react';
+import { type ReactNode, Suspense, useId, useState } from 'react';
 
 import { ChartSize, ChartSkeleton } from '~/components/ChartSkeleton';
 import { SegmentedSwitch } from '~/components/dashboard';
@@ -35,7 +35,7 @@ import { MetricUnit, MetricValue } from './MetricValue';
 
 export { MetricKey, MetricStyle } from './MetricKey';
 
-const useAccountingPlot = keptPart(async () => {
+export const useAccountingPlot = keptPart(async () => {
     const plot = await import('./AccountingPlot');
     return plot.AccountingPlot;
 });
@@ -70,7 +70,7 @@ export function AccountingChart<T extends AccountingChartPeriod>({
     tableMetrics = [],
     title,
 }: {
-    readonly description: string;
+    readonly description: ReactNode;
     readonly metrics: readonly AccountingMetric<T>[];
     readonly points: readonly T[];
     readonly scaledWith?: readonly AccountingMetric<T>[];

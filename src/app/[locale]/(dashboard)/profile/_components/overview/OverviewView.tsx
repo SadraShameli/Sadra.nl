@@ -1,10 +1,12 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 
-import { DashboardPage } from '~/components/dashboard';
-import { PendingPage, useIsPagePending } from '~/components/PendingPage';
-import { SkeletonText } from '~/components/ui/skeleton';
+import { DashboardGrid, DashboardPage } from '~/components/dashboard';
+import { latePart } from '~/components/latePart';
+import { PanelErrorBoundary } from '~/components/PanelErrorBoundary';
+import { PendingPage } from '~/components/PendingPage';
+import { ScopedMessages } from '~/components/ScopedMessages';
 import { ToolbarSelect } from '~/components/ui/toolbar-select';
 import {
     OverviewPeriod,
@@ -14,6 +16,7 @@ import {
 import { useText } from '~/lib/i18n/useText';
 import { parseEnum } from '~/lib/utilities';
 
+import { BusinessFrame, PendingBusinessCharts } from './BusinessFrame';
 import { LatestTradesPanel } from './LatestTradesPanel';
 import { LiftingPanel } from './LiftingPanel';
 import { NeedsYouPanel } from './NeedsYouPanel';
@@ -23,44 +26,38 @@ import { PeriodChartPanel } from './PeriodChartPanel';
 import { ResultCalendarPanel } from './ResultCalendarPanel';
 import { useCurrentMinute } from './useCurrentMinute';
 
-const PERIODS = Object.values(OverviewPeriod);
+const BusinessOverview = lazy(
+    latePart(
+        async () =>
+            (
+                await import('~/app/[locale]/(dashboard)/profile/accounting/visualizations/_components/BusinessOverview')
+            ).BusinessOverview,
+    ),
+);
 
-const UNKNOWN_OVERVIEW: ProfileOverview = {
-    assessments: [],
-    attention: [],
-    isPlanToReview: false,
-    payouts: [],
-    prep: null,
-    program: null,
-    propAccounts: { active: 0, stages: '' },
-    record: null,
-    unitWeight: 'kg',
-    workouts: [],
-};
+const PERIODS = Object.values(OverviewPeriod);
 
 const NO_DAY_YET = new Date(0);
 
 export function OverviewView({
+    canViewAccounting = false,
     overview,
 }: {
+    readonly canViewAccounting?: boolean;
     readonly overview: ProfileOverview;
 }) {
     const { format, t } = useText('profile.overview');
-    const minute = useCurrentMinute();
-    const isPending = useIsPagePending();
-    const now = isPending ? null : minute;
+    const now = useCurrentMinute();
     const [period, setPeriod] = useState(OverviewPeriod.Days28);
     const summary = useMemo(
         () => summarizePeriod(overview, period, now ?? NO_DAY_YET),
         [now, overview, period],
     );
     const isLoading = now === null;
-    const hasTrades = isPending || overview.assessments.length > 0;
-    const hasWorkouts = isPending || overview.workouts.length > 0;
+    const hasTrades = overview.assessments.length > 0;
+    const hasWorkouts = overview.workouts.length > 0;
     const hasAccounts =
-        isPending ||
-        overview.propAccounts.active > 0 ||
-        overview.payouts.length > 0;
+        overview.propAccounts.active > 0 || overview.payouts.length > 0;
     const hasFigures = hasTrades || hasWorkouts || hasAccounts;
     const measures = [
         ...(hasTrades
@@ -71,7 +68,7 @@ export function OverviewView({
     return (
         <DashboardPage
             actions={
-                hasFigures && (
+                (hasFigures || canViewAccounting) && (
                     <ToolbarSelect
                         label={t('period')}
                         onValueChange={(value) =>
@@ -88,15 +85,13 @@ export function OverviewView({
                 )
             }
             description={
-                hasFigures ? (
-                    isLoading ? (
-                        <SkeletonText className="w-72" />
-                    ) : (
-                        t('lead', { date: format.weekdayDateTitle(now) })
-                    )
-                ) : (
-                    t('welcome')
-                )
+                canViewAccounting
+                    ? null
+                    : hasFigures
+                      ? isLoading
+                          ? null
+                          : t('lead', { date: format.weekdayDateTitle(now) })
+                      : t('welcome')
             }
             title={t('title')}
         >
@@ -111,6 +106,30 @@ export function OverviewView({
                         summary={summary}
                     />
                 )}
+                {canViewAccounting && (
+                    <PanelErrorBoundary section={t('business.title')}>
+                        {now === null ? (
+                            <BusinessFrame>
+                                <PendingBusinessCharts />
+                            </BusinessFrame>
+                        ) : (
+                            <Suspense
+                                fallback={
+                                    <BusinessFrame>
+                                        <PendingBusinessCharts />
+                                    </BusinessFrame>
+                                }
+                            >
+                                <ScopedMessages namespaces={['accounting']}>
+                                    <BusinessOverview
+                                        now={now}
+                                        period={period}
+                                    />
+                                </ScopedMessages>
+                            </Suspense>
+                        )}
+                    </PanelErrorBoundary>
+                )}
                 {measures.length > 0 && (
                     <PeriodChartPanel
                         isLoading={isLoading}
@@ -118,7 +137,7 @@ export function OverviewView({
                         summary={summary}
                     />
                 )}
-                <div className="grid items-start gap-6 lg:grid-cols-2">
+                <DashboardGrid>
                     <NeedsYouPanel
                         entries={overview.attention}
                         isPlanToReview={overview.isPlanToReview}
@@ -132,7 +151,7 @@ export function OverviewView({
                         unitWeight={overview.unitWeight}
                         workouts={overview.workouts}
                     />
-                </div>
+                </DashboardGrid>
                 {hasTrades && (
                     <ResultCalendarPanel
                         assessments={overview.assessments}
@@ -149,9 +168,12 @@ export function OverviewView({
 }
 
 export function PendingOverview() {
+    const { t } = useText('profile.overview');
     return (
         <PendingPage>
-            <OverviewView overview={UNKNOWN_OVERVIEW} />
+            <DashboardPage title={t('title')} description={null}>
+                {null}
+            </DashboardPage>
         </PendingPage>
     );
 }

@@ -1,10 +1,8 @@
 export const connectionMessages = {
     active: {
         set: {
-            accounting:
-                'Accounting: <connection>{descriptor} · {label}</connection>',
-            transactions:
-                'Source: <connection>{descriptor} · {label}</connection>',
+            accounting: 'Accounting',
+            transactions: 'Source',
         },
         unset: {
             accounting: 'No accounting connection set.',
@@ -54,7 +52,7 @@ export const connectionMessages = {
     manager: {
         activated: '{label} is now active.',
         active: 'Active',
-        added: 'Added {date}',
+        added: 'Added',
         close: 'Close',
         deleted: 'Connection deleted.',
         deleteDescription:
@@ -65,14 +63,12 @@ export const connectionMessages = {
             'Add a bank, card or accounting connection to start importing.',
         emptyTitle: 'No connections yet',
         inactive: 'Inactive',
-        lastUsed: 'Last used {date}',
+        lastUsed: 'Last used',
         metaValue: '{label}: {value}',
         neverUsed: 'Never used',
         sectionDescription: {
-            accounting:
-                'Where bookings are posted. The active one is used for every import.',
-            transactions:
-                'Where transactions come from: your banks, cards and CSV files.',
+            accounting: 'Imports post to the active connection.',
+            transactions: 'Banks, cards and CSV files used for imports.',
         },
         sectionTitle: {
             accounting: 'Accounting',

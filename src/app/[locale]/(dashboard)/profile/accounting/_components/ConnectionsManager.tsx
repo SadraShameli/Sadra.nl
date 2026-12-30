@@ -4,9 +4,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
     AlertCircle,
     CheckCircle2,
+    FileSpreadsheet,
     KeyRound,
+    Landmark,
     Star,
     TriangleAlert,
+    Wallet,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useMemo, useState } from 'react';
@@ -14,6 +17,7 @@ import { useForm, useFormState, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
 
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
+import { DetailList, DetailListLayout } from '~/components/DetailList';
 import { FormDialog } from '~/components/FormDialog';
 import { LoadNotice } from '~/components/LoadedContent';
 import { LoadingStatus } from '~/components/LoadingStatus';
@@ -24,7 +28,6 @@ import {
     RowActionKind,
     RowActionsMenu,
 } from '~/components/RowActionsMenu';
-import { SampledText } from '~/components/SampledText';
 import { ToolPanel } from '~/components/ToolPanel';
 import { Alert, AlertDescription } from '~/components/ui/alert';
 import { Badge } from '~/components/ui/badge';
@@ -37,7 +40,8 @@ import {
     DialogTitle,
 } from '~/components/ui/dialog';
 import { EmptyStatePanel } from '~/components/ui/empty-state';
-import { SkeletonText } from '~/components/ui/skeleton';
+import { Item, ItemMedia } from '~/components/ui/item';
+import { Skeleton, SkeletonText } from '~/components/ui/skeleton';
 import { Spinner } from '~/components/ui/spinner';
 import {
     useDisplayDate,
@@ -92,13 +96,6 @@ const PLACEHOLDER_ROWS: Readonly<Record<CredentialRole, readonly string[]>> = {
 
 export function ConnectionsManager() {
     const t = useTranslations('accounting.connections.manager');
-    const credentialText = useTranslations(
-        'accounting.connections.credentials',
-    );
-    const pendingFacts: Readonly<Record<CredentialRole, string>> = {
-        [CredentialRole.Accounting]: `eBoekhouden · ${credentialText('eboekhoudenSource')}: sadranl`,
-        [CredentialRole.Transactions]: `Wise · ${credentialText('wiseIncoming')} · ${credentialText('wiseProfile')}: 12345678`,
-    };
     const loads = useTranslations('accounting.labels.loads');
     const formatDate = useDisplayDate();
     const formatDateTime = useDisplayDateTime();
@@ -228,18 +225,26 @@ export function ConnectionsManager() {
         ];
         return (
             <ConnectionRow
-                dates={[
-                    t('added', { date: formatDate(cred.createdAt) }),
+                icon={
+                    descriptor?.role === CredentialRole.Accounting ? (
+                        <Landmark aria-hidden />
+                    ) : descriptor?.transactionSourceKind === 'file' ? (
+                        <FileSpreadsheet aria-hidden />
+                    ) : (
+                        <Wallet aria-hidden />
+                    )
+                }
+                added={formatDate(cred.createdAt)}
+                lastUsed={
                     cred.lastUsedAt
-                        ? t('lastUsed', {
-                              date: formatDateTime(cred.lastUsedAt),
-                          })
-                        : t('neverUsed'),
-                ]}
+                        ? formatDateTime(cred.lastUsedAt)
+                        : t('neverUsed')
+                }
                 facts={
                     <ConnectionFacts
                         descriptor={descriptor}
                         kind={cred.kind}
+                        name={cred.label}
                         meta={cred.meta}
                     />
                 }
@@ -257,10 +262,11 @@ export function ConnectionsManager() {
                         <StatusBadge
                             tone={
                                 isActive
-                                    ? StatusBadgeTone.Neutral
+                                    ? StatusBadgeTone.Attention
                                     : StatusBadgeTone.Quiet
                             }
                         >
+                            {isActive && <CheckCircle2 aria-hidden />}
                             {t(isActive ? 'active' : 'inactive')}
                         </StatusBadge>
                         {isDeleting && <Spinner className="size-3" />}
@@ -331,25 +337,22 @@ export function ConnectionsManager() {
                             {credentialsQ.isPending &&
                                 PLACEHOLDER_ROWS[role].map((row) => (
                                     <ConnectionRow
-                                        dates={[
-                                            t('added', { date: '28 Oct 2025' }),
-                                            t('lastUsed', {
-                                                date: '24 Dec 2026, 08:41',
-                                            }),
-                                        ].map((text) => (
-                                            <SampledText key={text}>
-                                                {text}
-                                            </SampledText>
-                                        ))}
+                                        icon={<Skeleton className="size-5" />}
+                                        added={
+                                            <SkeletonText className="w-20" />
+                                        }
+                                        lastUsed={
+                                            <SkeletonText className="w-28" />
+                                        }
                                         facts={
-                                            <SampledText>
-                                                {pendingFacts[role]}
-                                            </SampledText>
+                                            <SkeletonText className="w-24" />
                                         }
                                         isPending
                                         key={row}
                                         label={<SkeletonText />}
-                                        menu={<SkeletonText className="w-4" />}
+                                        menu={
+                                            <Skeleton className="size-8 rounded-full" />
+                                        }
                                         status={
                                             <Badge className="h-5.5">
                                                 <SkeletonText className="w-10" />
@@ -382,10 +385,12 @@ export function ConnectionsManager() {
 
 function ConnectionFacts({
     descriptor,
+    name,
     kind,
     meta,
 }: {
     readonly descriptor: CredentialDescriptor | undefined;
+    readonly name: string;
     readonly kind: string;
     readonly meta: Record<string, unknown>;
 }) {
@@ -404,11 +409,28 @@ function ConnectionFacts({
             value !== field.defaultValue;
         return isKnown ? [t('metaValue', { label, value: String(value) })] : [];
     });
-    return [descriptor?.label ?? kind, ...settings].join(' · ');
+    return (
+        <>
+            {(settings.length === 0 || name !== descriptor?.label) && (
+                <bdi>{descriptor?.label ?? kind}</bdi>
+            )}
+            {settings.map((setting) => (
+                <Badge
+                    key={setting}
+                    variant="outline"
+                    className="max-w-full rounded-md px-2.5 py-1 font-normal wrap-anywhere whitespace-normal text-ink-muted"
+                >
+                    <bdi>{setting}</bdi>
+                </Badge>
+            ))}
+        </>
+    );
 }
 
 function ConnectionRow({
-    dates,
+    icon,
+    added,
+    lastUsed,
     facts,
     isPending = false,
     label,
@@ -417,7 +439,9 @@ function ConnectionRow({
     test,
     testing,
 }: {
-    readonly dates: readonly ReactNode[];
+    readonly icon: ReactNode;
+    readonly added: ReactNode;
+    readonly lastUsed: ReactNode;
     readonly facts: ReactNode;
     readonly isPending?: boolean;
     readonly label: ReactNode;
@@ -426,35 +450,60 @@ function ConnectionRow({
     readonly test?: ReactNode;
     readonly testing?: ReactNode;
 }) {
+    const t = useTranslations('accounting.connections.manager');
     return (
-        <li
-            aria-busy={isPending || undefined}
-            className="flex items-start justify-between gap-4 border-b border-line-faint py-4 first:pt-0 last:border-b-0 last:pb-0"
+        <Item
+            asChild
+            className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 rounded-none border-0 border-b border-line-faint px-0 py-5 first:pt-0 last:border-b-0 last:pb-0 lg:grid-cols-[auto_minmax(0,1fr)_minmax(20rem,42%)_auto] lg:gap-x-5"
         >
-            <div className="flex min-w-0 flex-col gap-1">
-                <div className="flex items-center gap-2">
-                    <span className="min-w-0 type-small font-medium wrap-anywhere text-ink">
-                        {label}
-                    </span>
-                    {status}
+            <li aria-busy={isPending || undefined}>
+                <ItemMedia
+                    variant="icon"
+                    className="size-10 rounded-full border-0 bg-muted text-ink-muted [&_svg]:size-5"
+                >
+                    {icon}
+                </ItemMedia>
+                <div className="flex min-w-0 flex-col gap-2">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="min-w-0 font-medium wrap-anywhere text-ink">
+                            {label}
+                        </span>
+                        {status}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm wrap-anywhere text-ink-muted">
+                        {facts}
+                    </div>
                 </div>
-                <div className="text-sm text-pretty text-ink-muted">
-                    {facts}
+                <DetailList
+                    layout={DetailListLayout.Grid}
+                    className="col-span-full row-start-2 min-w-0 grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3 tabular-nums md:pl-13 lg:col-span-1 lg:col-start-3 lg:row-start-1 lg:pl-0"
+                    items={[
+                        { id: 'added', label: t('added'), value: added },
+                        {
+                            id: 'lastUsed',
+                            label: t('lastUsed'),
+                            value: lastUsed,
+                        },
+                    ]}
+                />
+                <div className="col-start-3 row-start-1 max-md:pr-1 lg:col-start-4">
+                    {menu}
                 </div>
-                <div className="flex flex-col text-xs text-ink-muted md:flex-row md:gap-3">
-                    {dates.map((date, index) => (
-                        <span key={index}>{date}</span>
-                    ))}
-                </div>
-                {testing}
+                {testing && (
+                    <div className="col-span-full md:pl-13 lg:pl-15">
+                        {testing}
+                    </div>
+                )}
                 {!isPending && (
-                    <div className="empty:hidden" role="status">
+                    <div
+                        className="col-span-full empty:hidden md:pl-13 lg:pl-15"
+                        role="status"
+                    >
                         {test}
                     </div>
                 )}
-            </div>
-            {menu}
-        </li>
+            </li>
+        </Item>
     );
 }
 

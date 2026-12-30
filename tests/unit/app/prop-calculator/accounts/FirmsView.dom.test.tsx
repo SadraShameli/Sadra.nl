@@ -437,7 +437,7 @@ describe('FirmsView', () => {
         harness.queries.set('account.list', failed('accounts down'));
         render();
         expect(container.textContent).toContain('accounts down');
-        expect(container.querySelector('.animate-pulse')).toBeNull();
+        expect(container.querySelector('[data-slot="skeleton"]')).toBeNull();
     });
 
     it.each(['account.list', 'externalFirm.list', 'rulebook.get'])(
@@ -646,7 +646,7 @@ describe('FirmsView', () => {
         expect(withInfoTexts(container)).toContain(
             '2 accounts went live after 1 payout.',
         );
-        expect(container.querySelector('.animate-pulse')).toBeNull();
+        expect(container.querySelector('[data-slot="skeleton"]')).toBeNull();
     });
 
     it('gives a ledger-only firm a transfer-rate row stating why no rate exists', () => {

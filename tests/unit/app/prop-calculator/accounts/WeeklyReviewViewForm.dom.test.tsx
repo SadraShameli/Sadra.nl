@@ -995,7 +995,9 @@ describe('WeeklyReviewView form', () => {
             root.render(<GuardedReview />);
         });
         expect(container.textContent).not.toContain('Eval one');
-        expect(container.querySelector('.animate-pulse')).not.toBeNull();
+        expect(
+            container.querySelector('[data-slot="skeleton"]'),
+        ).not.toBeNull();
     });
 
     it('asks before typed balances are left behind', () => {

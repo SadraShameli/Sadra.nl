@@ -4,6 +4,7 @@ import { ChartNoAxesColumn } from 'lucide-react';
 import { type ReactNode, useMemo } from 'react';
 
 import { MissingValue } from '~/components/MissingValue';
+import { NoteList } from '~/components/NoteList';
 import { PanelSubheading } from '~/components/PanelSubheading';
 import { SampledSentence } from '~/components/SampledText';
 import { knownCaption, StatStrip } from '~/components/StatStrip';
@@ -223,9 +224,9 @@ export default function TailRiskPanel({
                     {t('tailRisk.lossProbability')}
                 </PanelSubheading>
                 {notes.length > 0 && (
-                    <p className="m-0 text-sm text-pretty text-ink-muted">
-                        {notes.join(' ')}
-                    </p>
+                    <div className="text-sm text-pretty text-ink-muted">
+                        <NoteList notes={notes} />
+                    </div>
                 )}
                 {reached?.length !== 0 && (
                     <TailRiskTable hasLoss={canLoseSmallest} rows={reached} />

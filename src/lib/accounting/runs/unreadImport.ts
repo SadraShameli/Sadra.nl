@@ -7,6 +7,8 @@ import type {
 const MOST_SHOWN = 3;
 
 export interface ImportRecord {
+    readonly id: string;
+    readonly isNoticeDismissed: boolean;
     readonly apiCredentialIds: readonly string[];
     readonly startDate: string;
     readonly status: RunStatus;
@@ -14,10 +16,13 @@ export interface ImportRecord {
 }
 
 export interface UnreadImport extends UnreadTransactions {
+    readonly runId: string;
     readonly startDate: string;
 }
 
 interface ReadImport {
+    readonly id: string;
+    readonly isNoticeDismissed: boolean;
     readonly failed: readonly string[];
     readonly isFinished: boolean;
     readonly read: ReadonlySet<string>;
@@ -53,10 +58,23 @@ export function unreadImports(
         const unknownNames = leftOut('unknownsCount');
         return failedSources + skippedNoBank + unknownNames === 0
             ? []
-            : { failedSources, skippedNoBank, startDate, unknownNames };
+            : {
+                  runId: record.id,
+                  failedSources,
+                  skippedNoBank,
+                  startDate,
+                  unknownNames,
+              };
     });
-    const shown = unread.filter((item, index) =>
-        unread.slice(0, index).every((newer) => !isSameGap(newer, item)),
+    const dismissed = new Set(
+        imports
+            .filter((record) => record.isNoticeDismissed)
+            .map((record) => record.id),
+    );
+    const shown = unread.filter(
+        (item, index) =>
+            !dismissed.has(item.runId) &&
+            unread.slice(0, index).every((newer) => !isSameGap(newer, item)),
     );
     return [
         ...shown.filter(({ failedSources }) => failedSources > 0),
@@ -75,6 +93,8 @@ function isSameGap(a: UnreadImport, b: UnreadImport): boolean {
 
 function readImportOf({
     apiCredentialIds,
+    id,
+    isNoticeDismissed,
     startDate,
     status,
     summary,
@@ -85,6 +105,8 @@ function readImportOf({
     return [
         {
             failed,
+            id,
+            isNoticeDismissed,
             isFinished: status === 'posted' || summary.bookingsCount === 0,
             read: new Set(chosen.filter((id) => !failed.includes(id))),
             startDate,

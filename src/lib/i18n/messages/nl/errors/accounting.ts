@@ -22,7 +22,7 @@ export const dutchAccountingErrorMessages: Translated<
         posted: 'Al geboekt. Wijzig de boeking in je boekhoudpakket.',
         posting: 'Deze import wordt nu geboekt.',
         uncertain:
-            'Deze boeking is misschien al geboekt. Boek eerst de import opnieuw.',
+            'Deze boeking is misschien al geboekt. Je kunt haar pas wijzigen als de status is bevestigd.',
     },
     bookingNotUpdated:
         'De boeking kon niet worden gewijzigd. Probeer het opnieuw.',

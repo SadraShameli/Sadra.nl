@@ -58,7 +58,13 @@ describe('the animated background', () => {
     it('draws every frame on a public page and none where a page covers it', () => {
         expect(framesOn(<p>Home</p>)).toBeGreaterThan(8);
         expect(framesOn(<AuthStage>Log in</AuthStage>)).toBe(0);
-        expect(framesOn(<DashboardFrame>Overview</DashboardFrame>)).toBe(0);
+        expect(
+            framesOn(
+                <DashboardFrame header={null} sidebar={null}>
+                    Overview
+                </DashboardFrame>,
+            ),
+        ).toBe(0);
         expect(framesOn(<p>Home</p>)).toBeGreaterThan(8);
     });
 });

@@ -17,6 +17,7 @@ import type { ConversionResult } from '~/lib/accounting/core/types';
 import { createQueryClient } from '~/trpc/query-client';
 
 import { AnsweringTrpc } from './AnsweringTrpc';
+import { expandFirstBooking } from './expandFirstBooking';
 
 interface BookingUpdate {
     readonly patch: object;
@@ -134,6 +135,7 @@ describe('the bookings on the import page', () => {
             case 'accounting.runs.unread': {
                 return [
                     {
+                        runId: 'one',
                         failedSources: 0,
                         skippedNoBank: 2,
                         startDate: '2026-09-01',
@@ -311,7 +313,8 @@ describe('the bookings on the import page', () => {
             },
         };
         await read();
-        expect(container.textContent).toContain('on 4600 Software.');
+        expandFirstBooking(container);
+        expect(container.textContent).toContain('Previous ledger4600 Software');
         expect(button('Post to Main').disabled).toBe(false);
     });
 });

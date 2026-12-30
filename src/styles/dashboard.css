@@ -21,20 +21,92 @@ body[style*='visibility: hidden'] .recharts-tooltip-wrapper {
 
 :is(:where(html)[data-dashboard='true'] body, .app-dashboard) {
     --font-serif: var(--font-sans);
+    --control-height: 2rem;
+    --control-compact: 1.75rem;
+    --table-heading-height: 2.75rem;
+    --task-width: 27.5rem;
     --sidebar: var(--surface-sunken);
+
+    letter-spacing: -0.006em;
+
+    [data-slot='sidebar-menu-button'][aria-current='page'],
+    [data-slot='sidebar-menu-sub-button'][aria-current='page'] {
+        background: var(--sidebar-accent);
+        color: var(--ink);
+        font-weight: 550;
+    }
+
+    @media (width < 64rem), (pointer: coarse) {
+        --control-height: 2.75rem;
+        --control-compact: 2.75rem;
+    }
+
+    [data-button-size='default']:not(.h-auto, [data-variant='link']),
+    [data-slot='input']:not(.h-auto),
+    [data-slot='iso-date-input'],
+    [data-slot='input-group']:not(:has(textarea)),
+    .app-dashboard__segmented [data-slot='toggle-group-item'] {
+        height: var(--control-height);
+    }
+
+    [data-button-size='sm']:not(.h-auto, [data-variant='link']) {
+        font-size: 0.8125rem;
+        height: var(--control-compact);
+    }
+
+    [data-slot='select-trigger'] {
+        height: auto;
+        min-height: var(--control-height);
+        padding-block: 0.25rem;
+    }
+
+    [data-slot='data-table-toolbar'] [data-button-size='sm'] {
+        height: var(--control-height);
+    }
+
+    [data-slot='dialog-content'],
+    [data-slot='alert-dialog-content'] {
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+    }
+
+    [data-slot='dialog-title'],
+    [data-slot='alert-dialog-title'] {
+        font-size: 1.125rem;
+        letter-spacing: -0.015em;
+        line-height: 1.625rem;
+    }
+
+    [data-slot='dialog-header'] {
+        gap: 0.25rem;
+    }
+
+    [data-slot='data-table-frame'] [data-slot='table-head'] {
+        height: var(--table-heading-height);
+    }
+
+    @media (width >= 64rem) {
+        [data-slot='data-table-frame']
+            :is([data-slot='table-cell'], [data-slot='table-row-header']):not(
+                .h-auto,
+                [colspan]
+            ) {
+            height: 3.5rem;
+        }
+    }
 
     :is(.type-dashboard-title, .type-display-page) {
         font-size: 24px;
         font-weight: 600;
-        letter-spacing: -0.04em;
+        letter-spacing: -0.02em;
         line-height: 32px;
     }
 
     :is(.type-dashboard-section, .type-display-item, .type-display-section) {
-        font-size: 16px;
+        font-size: 18px;
         font-weight: 600;
-        letter-spacing: -0.02em;
-        line-height: 24px;
+        letter-spacing: -0.015em;
+        line-height: 26px;
     }
 
     .type-display-figure {

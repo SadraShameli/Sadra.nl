@@ -25,6 +25,7 @@ import {
     QueryErrorNotice,
 } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/QueryErrorNotice';
 import { useIsPagePending } from '~/components/PendingPage';
+import { RowExplanation } from '~/components/RowExplanation';
 import { StaleDataNotice } from '~/components/StaleDataNotice';
 import { StatusRow, StatusTone } from '~/components/StatusRow';
 import { ToolPanel } from '~/components/ToolPanel';
@@ -36,6 +37,7 @@ import {
     DataTableCardPriority,
     type DataTableColumn,
     DataTableColumnKind,
+    dataTableExpanderColumn,
     DataTableKind,
     DataTableSubject,
 } from '~/components/ui/data-table';
@@ -365,8 +367,9 @@ function hasRanking({ listed, ranked }: NextSlotModel): boolean {
 function listedColumnsOf(
     { format, t }: NextSlotText,
     toolsT: ToolsText['t'],
-    isProvisional: boolean,
+    model: NextSlotModel | null,
 ): DataTableColumn<NextSlotListedRow>[] {
+    const isProvisional = model?.isProvisional !== false;
     const figure = (
         id:
             | ListedColumn.CycleNet
@@ -388,6 +391,9 @@ function listedColumnsOf(
         meta: { cardPriority, kind: DataTableColumnKind.Number },
     });
     return [
+        ...(model?.listed.some((row) => row.reasons.length > 0)
+            ? [dataTableExpanderColumn<NextSlotListedRow>()]
+            : []),
         {
             accessorFn: (row) => `${row.firm} ${row.plan}`,
             cell: ({ row: { original: row } }) => (
@@ -468,24 +474,21 @@ function ListedSection({
             title={t(isRankingShown ? 'listed.others' : 'listed.all')}
         >
             <DataTable
-                columns={listedColumnsOf(
-                    text,
-                    toolsT,
-                    model?.isProvisional !== false,
-                )}
+                columns={listedColumnsOf(text, toolsT, model)}
                 data={[...(model?.listed ?? [])]}
                 initialSorting={[{ desc: true, id: ListedColumn.MonthlyNet }]}
                 isLoading={model === null}
                 kind={DataTableKind.Comparison}
                 labelledBy="next-slot-listed"
                 rowId={(row) => row.key}
-                rowNote={({ reasons }) =>
-                    reasons.length === 0 ? null : (
-                        <span className="text-ink-muted">
-                            {reasons.join(' ')}
-                        </span>
-                    )
-                }
+                getRowCanExpand={({ original }) => original.reasons.length > 0}
+                renderExpanded={({ original }) => (
+                    <RowExplanation
+                        isInformational
+                        title={t('listed.why')}
+                        reasons={original.reasons}
+                    />
+                )}
                 searchSubject={DataTableSubject.Plans}
                 skeletonRows={DATA_TABLE_PAGE_SIZE}
             />

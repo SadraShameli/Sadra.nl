@@ -37,11 +37,13 @@ export function NeedsYouPanel({
     const { t } = useText('profile.overview.attention');
     useFreshPlanDay(now, prep?.date);
     const openPrep = prep !== null && prep.openChecks.length > 0 ? prep : null;
+    const count =
+        entries.length + Number(isPlanToReview) + Number(openPrep !== null);
     return (
         <OverviewPanel title={t('title')}>
-            {now === null ? (
-                <PendingOverviewRows />
-            ) : isPlanToReview || openPrep !== null || entries.length > 0 ? (
+            {now === null && count > 0 ? (
+                <PendingOverviewRows count={count} />
+            ) : now !== null && count > 0 ? (
                 <OverviewRows>
                     {isPlanToReview && (
                         <DashboardRow

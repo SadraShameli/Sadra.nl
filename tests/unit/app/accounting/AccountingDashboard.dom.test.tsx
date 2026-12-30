@@ -79,6 +79,7 @@ vi.mock('~/trpc/react', async () => {
                             isError: false,
                         }),
                     },
+                    dismissNotice: { mutation: () => ({ mutate: vi.fn() }) },
                     unread: {
                         query: () => ({ data: harness.unread, isError: false }),
                     },
@@ -164,28 +165,17 @@ describe('the new run start date', () => {
         )?.value;
     }
 
-    it('says next to the date that older transactions are not read', () => {
-        harness.latestDate = { data: '2026-10-06', isPending: false };
-        render();
-        const note = container
-            .querySelector(':scope [data-slot="iso-date-input"]')
-            ?.getAttribute('aria-describedby');
-        expect(
-            container.querySelector(`#${CSS.escape(note ?? '')}`)?.textContent,
-        ).toBe(
-            'Older transactions are not read. Entries made by hand can be booked twice.',
-        );
-    });
-
     it('says which import left transactions out and goes back only when asked', () => {
         harness.unread = [
             {
+                runId: 'one',
                 failedSources: 1,
                 skippedNoBank: 0,
                 startDate: '2026-09-01',
                 unknownNames: 3,
             },
             {
+                runId: 'two',
                 failedSources: 0,
                 skippedNoBank: 2,
                 startDate: '2026-08-01',
@@ -323,6 +313,50 @@ describe('the new run start date', () => {
         );
     });
 
+    it('summarizes selected sources and shows a separate upload for each CSV source', () => {
+        const { credentials } = harness;
+        harness.credentials = {
+            ...credentials,
+            data: [
+                ...credentials.data,
+                { id: 'plane', kind: 'plane', isActive: false, label: 'Plane' },
+                { id: 'rise', kind: 'rise', isActive: false, label: 'Rise' },
+            ],
+        };
+        try {
+            harness.latestDate = { data: '2026-10-06', isPending: false };
+            render();
+            const trigger = container.querySelector('[aria-label="Sources"]');
+            act(() => {
+                trigger?.dispatchEvent(
+                    new KeyboardEvent('keydown', {
+                        key: 'Enter',
+                        bubbles: true,
+                    }),
+                );
+            });
+            for (const label of ['Plane', 'Rise']) {
+                const option = [
+                    ...document.querySelectorAll<HTMLElement>(
+                        '[role=menuitemcheckbox]',
+                    ),
+                ].find((item) => item.textContent === label);
+                act(() => {
+                    option?.click();
+                });
+                expect(trigger?.textContent).toBe(
+                    label === 'Plane' ? '2 selected' : 'All sources',
+                );
+            }
+            expect(container.querySelectorAll('input[type=file]')).toHaveLength(
+                2,
+            );
+            expect(container.textContent).toContain('Paying firm');
+        } finally {
+            harness.credentials = credentials;
+        }
+    });
+
     it('forgets a chosen file once leaving without it was confirmed', async () => {
         const { credentials } = harness;
         harness.credentials = {
@@ -361,8 +395,16 @@ describe('the new run start date', () => {
         vi.stubGlobal('fetch', request);
         render();
         act(() => {
-            container
-                .querySelector<HTMLElement>(':scope [role="switch"]')
+            container.querySelector('[aria-label="Sources"]')?.dispatchEvent(
+                new KeyboardEvent('keydown', {
+                    key: 'Enter',
+                    bubbles: true,
+                }),
+            );
+        });
+        act(() => {
+            document
+                .querySelector<HTMLElement>('[role="menuitemcheckbox"]')
                 ?.click();
         });
         act(() => {

@@ -15,6 +15,7 @@ import { ToolsWorkerPhase } from '~/app/[locale]/(dashboard)/profile/prop-calcul
 import { ToolsResponseKind } from '~/app/[locale]/(dashboard)/profile/prop-calculator/_workers/toolsWorkerMessages';
 import { PendingSentence } from '~/app/[locale]/(dashboard)/profile/prop-calculator/accounts/_components/PendingSentence';
 import { InfoNote } from '~/components/InfoNote';
+import { NoteList } from '~/components/NoteList';
 import { ToolPanel } from '~/components/ToolPanel';
 import { Alert, AlertDescription } from '~/components/ui/alert';
 import { Badge } from '~/components/ui/badge';
@@ -277,7 +278,11 @@ export default function CopySplitSection() {
                         skeletonRows={parsed.inputs?.splits.length}
                     />
                 )}
-                {notes.length > 0 && <InfoNote>{notes.join(' ')}</InfoNote>}
+                {notes.length > 0 && (
+                    <InfoNote>
+                        <NoteList notes={notes} />
+                    </InfoNote>
+                )}
             </ToolPanel>
         </section>
     );

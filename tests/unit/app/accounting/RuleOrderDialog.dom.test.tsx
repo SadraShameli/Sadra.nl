@@ -77,6 +77,12 @@ describe('the order of the booking rules', () => {
             );
         });
         expect(dialogButton('Save').disabled).toBe(true);
+        const first = document.querySelector('ol li');
+        const handle = first?.querySelector(
+            '[data-slot="sortable-item-handle"]',
+        );
+        expect(handle?.textContent).toBe('1amazonamazon');
+        expect(handle?.getAttribute('aria-label')).toContain('amazon');
         act(() => harness.move?.([rules[2], rules[0], rules[1]]));
         act(() => dialogButton('Save').click());
         expect(onSave).toHaveBeenCalledExactlyOnceWith([

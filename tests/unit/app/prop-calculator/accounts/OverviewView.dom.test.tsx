@@ -1182,7 +1182,9 @@ describe('OverviewView', () => {
         expect(container.textContent).not.toContain(
             'The accounts could not be loaded',
         );
-        expect(container.querySelectorAll('.animate-pulse')).toHaveLength(0);
+        expect(
+            container.querySelectorAll('[data-slot="skeleton"]'),
+        ).toHaveLength(0);
         expect(
             labelledSections().map(
                 (section) => headingOf(section)?.textContent,

@@ -141,8 +141,9 @@ describe('the connections manager rows', () => {
     it('uses the Dutch date during hydration and the local date afterwards', () => {
         const html = renderToString(connectionsManager());
         expect(html).toContain('2 Oct 2026');
-        expect(container.textContent).toContain(
-            `Added ${formatDisplayDate('2026-10-01T23:30:00Z')}`,
+        expect(container.querySelector('dt')?.textContent).toBe('Added');
+        expect(container.querySelector('dd')?.textContent).toBe(
+            formatDisplayDate('2026-10-01T23:30:00Z'),
         );
     });
 
