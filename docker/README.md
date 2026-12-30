@@ -24,7 +24,7 @@ The server holds other applications too, so every name follows one pattern. `<ap
 | Traefik router, service, middleware | `<app>-<purpose>`                |
 | Network alias                       | starts with the project's name   |
 
-Never set `container_name`. A volume with data that exists nowhere else is `external`, with its full name. The routers and services that the **Domains** tab writes are named by Dokploy.
+Never set `container_name`. A volume with data that exists nowhere else is `external`, with its full name. The **Domains** tab in Dokploy stays empty: the routes are labels in `docker-compose.production.yml`.
 
 ## Deploy command
 
