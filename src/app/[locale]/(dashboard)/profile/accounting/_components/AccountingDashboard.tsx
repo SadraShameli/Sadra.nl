@@ -431,7 +431,10 @@ export function AccountingDashboard() {
                                 isChecked && apiCredentialIds.length === 0
                             }
                         >
-                            <FieldLabel htmlFor={sourcesId}>
+                            <FieldLabel
+                                htmlFor={sourcesId}
+                                id={sourcesId + '-label'}
+                            >
                                 {t('sources')}
                             </FieldLabel>
                             <LoadNotice
@@ -452,10 +455,7 @@ export function AccountingDashboard() {
                                                     FIELD_SURFACE_CLASS,
                                                     'w-full justify-between px-3 font-normal',
                                                 )}
-                                                aria-label={t('sources')}
-                                                aria-describedby={
-                                                    sourcesId + '-value'
-                                                }
+                                                aria-labelledby={`${sourcesId}-label ${sourcesId}-value`}
                                                 aria-invalid={
                                                     isChecked &&
                                                     apiCredentialIds.length ===

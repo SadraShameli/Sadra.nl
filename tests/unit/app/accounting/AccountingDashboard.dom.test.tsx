@@ -326,7 +326,9 @@ describe('the new run start date', () => {
         try {
             harness.latestDate = { data: '2026-10-06', isPending: false };
             render();
-            const trigger = container.querySelector('[aria-label="Sources"]');
+            const trigger = container.querySelector(
+                'button[aria-labelledby$="-value"]',
+            );
             act(() => {
                 trigger?.dispatchEvent(
                     new KeyboardEvent('keydown', {
@@ -335,6 +337,9 @@ describe('the new run start date', () => {
                     }),
                 );
             });
+            expect(trigger?.getAttribute('aria-labelledby')).toBe(
+                `${trigger?.id}-label ${trigger?.id}-value`,
+            );
             for (const label of ['Plane', 'Rise']) {
                 const option = [
                     ...document.querySelectorAll<HTMLElement>(
@@ -395,12 +400,14 @@ describe('the new run start date', () => {
         vi.stubGlobal('fetch', request);
         render();
         act(() => {
-            container.querySelector('[aria-label="Sources"]')?.dispatchEvent(
-                new KeyboardEvent('keydown', {
-                    key: 'Enter',
-                    bubbles: true,
-                }),
-            );
+            container
+                .querySelector('button[aria-labelledby$="-value"]')
+                ?.dispatchEvent(
+                    new KeyboardEvent('keydown', {
+                        key: 'Enter',
+                        bubbles: true,
+                    }),
+                );
         });
         act(() => {
             document
