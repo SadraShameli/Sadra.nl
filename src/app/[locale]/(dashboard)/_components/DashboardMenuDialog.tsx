@@ -166,7 +166,7 @@ function MenuRow({
                     <CollapsibleTrigger asChild>
                         <Button
                             aria-label={t('shell.pagesOf', { tool: label })}
-                            className="-mr-2 shrink-0 text-ink-muted"
+                            className="shrink-0 text-ink-muted"
                             size="icon-tap"
                             type="button"
                             variant="ghost"

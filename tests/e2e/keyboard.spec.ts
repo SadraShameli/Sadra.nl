@@ -71,6 +71,8 @@ for (const route of PUBLIC_ROUTES)
     test(`Tab reaches every part of ${route}`, async ({ page }) => {
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await openRoute(page, route, DEFAULT_LOCALE);
+        if (route === routes.auth.code)
+            await expect(page).toHaveURL(routes.auth.emailLink);
         await walkPage(page);
     });
 
