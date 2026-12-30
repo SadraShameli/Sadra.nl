@@ -41,7 +41,7 @@ export const DATA_TABLE_EDGE_CLASS =
     'relative data-more-right:after:pointer-events-none data-more-right:after:absolute data-more-right:after:inset-y-0 data-more-right:after:right-0 data-more-right:after:z-3 data-more-right:after:w-8 data-more-right:after:bg-linear-to-l data-more-right:after:from-surface data-more-right:after:to-transparent print:after:hidden';
 
 export const DATA_TABLE_HEADER_CLASS =
-    'sticky top-14 z-5 lg:-top-7 [&_tr]:border-b-0 [&_th]:shadow-[inset_0_-1px_0_var(--line)] print:static in-[[role=dialog]]:top-0';
+    'sticky top-14 z-5 lg:top-0 [&_tr]:border-b-0 [&_th]:shadow-[inset_0_-1px_0_var(--line)] print:static in-[[role=dialog]]:top-0';
 
 export const DATA_TABLE_UNDER_HEADER_CLASS =
     '[--bars-above:calc(var(--bars-over-table)+var(--table-heading-height,2.5rem))]';

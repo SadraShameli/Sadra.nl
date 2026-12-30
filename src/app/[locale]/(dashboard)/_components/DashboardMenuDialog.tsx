@@ -56,8 +56,8 @@ export function DashboardMenuDialog({
     const location = dashboardLocation(usePathname());
     return (
         <Dialog onOpenChange={setIsOpen} open={isOpen}>
-            <DialogContent className="[--dialog-gap:--spacing(3)] [--dialog-pad:--spacing(5)]">
-                <DialogHeader>
+            <DialogContent className="overflow-hidden [--dialog-gap:--spacing(3)] [--dialog-pad:--spacing(5)]">
+                <DialogHeader className="after:hidden">
                     <DialogTitle>{t('shell.menu')}</DialogTitle>
                     <DialogDescription className="sr-only">
                         {t('shell.menuDescription')}
@@ -75,7 +75,10 @@ export function DashboardMenuDialog({
                         {t('search.title')}
                     </Button>
                 </DialogHeader>
-                <nav aria-label={t('shell.profile')} className="text-sm">
+                <nav
+                    aria-label={t('shell.profile')}
+                    className="-mx-1 min-h-0 overflow-y-auto overscroll-contain px-1 py-1 text-sm [--bars-above:0px] [--bars-below:0px]"
+                >
                     {groups.map((group) => (
                         <section
                             aria-label={t(`navigation.groups.${group.id}`)}
@@ -109,7 +112,7 @@ export function DashboardMenuDialog({
                         </section>
                     ))}
                 </nav>
-                <DialogFooter>
+                <DialogFooter className="before:hidden">
                     {isVisitor ? (
                         <VisitorButtons onChoose={() => setIsOpen(false)} />
                     ) : (
