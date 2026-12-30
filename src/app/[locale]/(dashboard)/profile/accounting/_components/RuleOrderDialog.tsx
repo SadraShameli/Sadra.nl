@@ -68,7 +68,12 @@ export function RuleOrderDialog({
                 </div>
 
                 <Sortable
-                    getItemLabel={searchTextOf}
+                    getItemLabel={(rule) =>
+                        t('identity', {
+                            match: searchTextOf(rule),
+                            counterpart: rule.display,
+                        })
+                    }
                     getItemValue={({ id }) => id}
                     onValueChange={setOrdered}
                     value={ordered}
@@ -84,6 +89,8 @@ export function RuleOrderDialog({
                                     <li>
                                         <SortableItemHandle
                                             aria-label={t('drag', {
+                                                position: index + 1,
+                                                counterpart: rule.display,
                                                 match: searchTextOf(rule),
                                             })}
                                             className={cn(

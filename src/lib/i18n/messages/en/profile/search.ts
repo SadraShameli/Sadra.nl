@@ -1,6 +1,7 @@
 export const profileSearchMessages = {
     inLists: 'In tables',
     moveRow: 'Next or previous linked row',
+    characters: 'Character shortcuts',
     shortcuts: 'Keyboard shortcuts',
     theme: 'Theme',
     language: 'Language',

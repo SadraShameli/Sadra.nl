@@ -64,7 +64,11 @@ describe('the order of the booking rules', () => {
     it('saves every rule in the order it was dragged into and closes at once', () => {
         const onClose = vi.fn();
         const onSave = vi.fn();
-        const rules = [rule('amazon', 0), rule('bol', 1), rule('coolblue', 2)];
+        const rules = [
+            { ...rule('amazon', 0), display: 'Books' },
+            { ...rule('bol', 1), match: 'amazon', display: 'Retail' },
+            rule('coolblue', 2),
+        ];
         act(() => {
             root.render(
                 <Dialog open>
@@ -81,8 +85,15 @@ describe('the order of the booking rules', () => {
         const handle = first?.querySelector(
             '[data-slot="sortable-item-handle"]',
         );
-        expect(handle?.textContent).toBe('1amazonamazon');
-        expect(handle?.getAttribute('aria-label')).toContain('amazon');
+        expect(handle?.textContent).toBe('1amazonBooks');
+        expect(handle?.getAttribute('aria-label')).toBe(
+            'Move rule 1: amazon to Books',
+        );
+        expect(
+            document
+                .querySelector('ol li:nth-child(2) button')
+                ?.getAttribute('aria-label'),
+        ).toBe('Move rule 2: amazon to Retail');
         act(() => harness.move?.([rules[2], rules[0], rules[1]]));
         act(() => dialogButton('Save').click());
         expect(onSave).toHaveBeenCalledExactlyOnceWith([

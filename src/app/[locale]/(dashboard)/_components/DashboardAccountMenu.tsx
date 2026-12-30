@@ -43,6 +43,7 @@ import { useSwitchLanguage } from '~/lib/i18n/useSwitchLanguage';
 import { routes } from '~/lib/site/routes';
 import { cn } from '~/lib/utilities';
 
+import { useCharacterShortcuts } from './characterShortcuts';
 import type { DashboardUser } from './DashboardUser';
 import { VisitorButtons } from './VisitorButtons';
 
@@ -59,6 +60,7 @@ export function DashboardAccountMenu({
     const t = useTranslations('profile.shell');
     const { isPending, label: signOutLabel, signOut } = useSignOut();
     const search = useTranslations('profile.search');
+    const enabled = useCharacterShortcuts();
     const items = useTranslations('profile.navigation.items');
     const accountText = useTranslations('navigation.account');
     const menu = useOpenedPart();
@@ -131,7 +133,7 @@ export function DashboardAccountMenu({
                 <DropdownMenuItem onSelect={onHelp}>
                     <Keyboard aria-hidden />
                     {search('shortcuts')}
-                    <Kbd className="ml-auto">?</Kbd>
+                    {enabled && <Kbd className="ml-auto">?</Kbd>}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem disabled={isPending} onSelect={signOut}>

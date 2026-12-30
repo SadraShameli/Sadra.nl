@@ -13,10 +13,16 @@ import {
     DialogTitle,
 } from '~/components/ui/dialog';
 import { Kbd, KbdGroup } from '~/components/ui/kbd';
+import { Label } from '~/components/ui/label';
+import { Switch } from '~/components/ui/switch';
 import { isPageCovered } from '~/lib/auth/pageCover';
 import { useRouter } from '~/lib/i18n/navigation';
 
 import { useCalculatorQuery } from './calculatorQuery';
+import {
+    setCharacterShortcuts,
+    useCharacterShortcuts,
+} from './characterShortcuts';
 import type {
     DashboardGroup,
     DashboardItem,
@@ -194,6 +200,7 @@ export function DashboardShortcuts({
     const t = useTranslations('profile');
     const nav = useTranslations('navigation');
     const hint = usePaletteHint();
+    const enabled = useCharacterShortcuts();
     const links = groups.flatMap((group) =>
         group.items.flatMap((entry) =>
             dashboardPages(entry, query).map((page) => ({
@@ -229,8 +236,6 @@ export function DashboardShortcuts({
                 event.defaultPrevented ||
                 event.isComposing ||
                 event.repeat ||
-                event.metaKey ||
-                event.ctrlKey ||
                 event.altKey ||
                 isPageCovered() ||
                 document.querySelector(
@@ -242,6 +247,14 @@ export function DashboardShortcuts({
                     ))
             )
                 return;
+            if (event.ctrlKey || event.metaKey) {
+                if (event.key === '/') {
+                    event.preventDefault();
+                    handle('?');
+                }
+                return;
+            }
+            if (!enabled) return;
             const key = event.key.toUpperCase();
             if (key === '?' || previous) {
                 if (handle(key === '?' ? key : previous + key))
@@ -255,7 +268,7 @@ export function DashboardShortcuts({
         }
         window.addEventListener('keydown', keydown);
         return () => window.removeEventListener('keydown', keydown);
-    }, []);
+    }, [enabled]);
     if (!isOpen) return null;
     return (
         <Dialog open={isOpen} onOpenChange={onOpenChange}>
@@ -265,6 +278,13 @@ export function DashboardShortcuts({
             >
                 <DialogHeader>
                     <DialogTitle>{t('search.shortcuts')}</DialogTitle>
+                    <Label className="mt-2 flex items-center gap-3">
+                        <Switch
+                            checked={enabled}
+                            onCheckedChange={setCharacterShortcuts}
+                        />
+                        {t('search.characters')}
+                    </Label>
                 </DialogHeader>
                 <div className="grid gap-6 border-t border-line pt-5 text-sm sm:grid-cols-2">
                     <div className="space-y-3">
@@ -281,64 +301,72 @@ export function DashboardShortcuts({
                         </div>
                         <div className="flex justify-between">
                             {t('search.shortcuts')}
-                            <Kbd>?</Kbd>
+                            <Kbd>{enabled ? '?' : hint.replace('K', '/')}</Kbd>
                         </div>
                         <p className="pt-4 text-xs text-ink-muted">
                             {t('search.inSearch')}
                         </p>
                         <SearchHints />
-                        <p className="pt-4 text-xs text-ink-muted">
-                            {t('search.inLists')}
-                        </p>
-                        <div className="flex justify-between">
-                            {t('search.moveRow')}
-                            <KbdGroup>
-                                <Kbd>J</Kbd>
-                                <Kbd>K</Kbd>
-                            </KbdGroup>
-                        </div>
-                        <div className="flex justify-between">
-                            {t('search.open')}
-                            <Kbd>↵</Kbd>
-                        </div>
-                        <div className="flex justify-between">
-                            {t('search.title')}
-                            <Kbd>/</Kbd>
-                        </div>
-                    </div>
-                    <div className="space-y-3">
-                        <p className="text-xs text-ink-muted">
-                            {t('search.go')}
-                        </p>
-                        {links.map(
-                            ({ entry, page, keys }) =>
-                                keys && (
-                                    <div
-                                        className="flex items-center justify-between gap-2"
-                                        key={page?.href ?? entry.href}
-                                    >
-                                        <span>
-                                            {page === null
-                                                ? t(
-                                                      `navigation.items.${entry.label}`,
-                                                  )
-                                                : nav(page.labelKey)}
-                                            {page && (
-                                                <span className="ml-2 text-xs text-ink-muted">
-                                                    {t(
-                                                        `navigation.items.${entry.label}`,
-                                                    )}
-                                                </span>
-                                            )}
-                                        </span>
-                                        <ShortcutKeys
-                                            keys={keys}
-                                            separator={t('search.followedBy')}
-                                        />
-                                    </div>
-                                ),
+                        {enabled && (
+                            <>
+                                <p className="pt-4 text-xs text-ink-muted">
+                                    {t('search.inLists')}
+                                </p>
+                                <div className="flex justify-between">
+                                    {t('search.moveRow')}
+                                    <KbdGroup>
+                                        <Kbd>J</Kbd>
+                                        <Kbd>K</Kbd>
+                                    </KbdGroup>
+                                </div>
+                                <div className="flex justify-between">
+                                    {t('search.open')}
+                                    <Kbd>↵</Kbd>
+                                </div>
+                                <div className="flex justify-between">
+                                    {t('search.title')}
+                                    <Kbd>/</Kbd>
+                                </div>
+                            </>
                         )}
                     </div>
+                    {enabled && (
+                        <div className="space-y-3">
+                            <p className="text-xs text-ink-muted">
+                                {t('search.go')}
+                            </p>
+                            {links.map(
+                                ({ entry, page, keys }) =>
+                                    keys && (
+                                        <div
+                                            className="flex items-center justify-between gap-2"
+                                            key={page?.href ?? entry.href}
+                                        >
+                                            <span>
+                                                {page === null
+                                                    ? t(
+                                                          `navigation.items.${entry.label}`,
+                                                      )
+                                                    : nav(page.labelKey)}
+                                                {page && (
+                                                    <span className="ml-2 text-xs text-ink-muted">
+                                                        {t(
+                                                            `navigation.items.${entry.label}`,
+                                                        )}
+                                                    </span>
+                                                )}
+                                            </span>
+                                            <ShortcutKeys
+                                                keys={keys}
+                                                separator={t(
+                                                    'search.followedBy',
+                                                )}
+                                            />
+                                        </div>
+                                    ),
+                            )}
+                        </div>
+                    )}
                 </div>
             </DialogContent>
         </Dialog>

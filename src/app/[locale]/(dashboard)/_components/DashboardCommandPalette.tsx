@@ -15,6 +15,7 @@ import {
 } from '~/components/ui/command';
 
 import { useCalculatorQuery } from './calculatorQuery';
+import { useCharacterShortcuts } from './characterShortcuts';
 import {
     dashboardPages,
     SearchHints,
@@ -39,6 +40,7 @@ export function DashboardCommandPalette({
 }) {
     const t = useTranslations('profile');
     const query = useCalculatorQuery();
+    const enabled = useCharacterShortcuts();
 
     return (
         <CommandDialog
@@ -59,6 +61,9 @@ export function DashboardCommandPalette({
                         {group.items.flatMap((entry) =>
                             dashboardPages(entry, query).map((page) => (
                                 <PaletteItem
+                                    keys={
+                                        enabled ? shortcutFor(entry, page) : ''
+                                    }
                                     entry={entry}
                                     key={page?.href ?? entry.href}
                                     onChoose={() => onOpenChange(false)}
@@ -77,10 +82,12 @@ export function DashboardCommandPalette({
 }
 
 function PaletteItem({
+    keys,
     entry,
     onChoose,
     page,
 }: {
+    readonly keys: string;
     readonly entry: DashboardItem;
     readonly onChoose: () => void;
     readonly page: DashboardPageLink | null;
@@ -88,7 +95,7 @@ function PaletteItem({
     const navigation = useTranslations('navigation');
     const t = useTranslations('profile.navigation.items');
     const item = useRef<HTMLDivElement>(null);
-    const keys = shortcutFor(entry, page);
+
     const tool = t(entry.label);
     const name = page === null ? tool : navigation(page.labelKey);
     return (

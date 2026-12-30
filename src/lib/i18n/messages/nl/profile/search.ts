@@ -6,6 +6,7 @@ export const dutchProfileSearchMessages: Translated<
 > = {
     inLists: 'In tabellen',
     moveRow: 'Volgende of vorige gekoppelde rij',
+    characters: 'Sneltoetsen zonder combinatietoets',
     shortcuts: 'Sneltoetsen',
     theme: 'Thema',
     language: 'Taal',

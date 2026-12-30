@@ -43,6 +43,34 @@ function shownDates(...newestFirst: readonly ImportRecord[]): string[] {
 }
 
 describe('unreadImports', () => {
+    it.each(['failure', 'bank', 'name'])(
+        'keeps another source visible after dismissing a same-date %s notice',
+        (kind) => {
+            const record = (id: string) => ({
+                ...importFrom(
+                    '2026-01-01',
+                    {
+                        sourceIds: [id],
+                        failedSourceIds: kind === 'failure' ? [id] : [],
+                        skippedNoBank: kind === 'bank' ? 1 : 0,
+                        unknownsCount: kind === 'name' ? 1 : 0,
+                    },
+                    'partial',
+                ),
+                id,
+            });
+            expect(
+                unreadImports(
+                    [
+                        { ...record('wise'), isNoticeDismissed: true },
+                        record('csv'),
+                    ],
+                    CONNECTIONS,
+                ).map((item) => item.runId),
+            ).toEqual(['csv']);
+        },
+    );
+
     it('keeps dismissed gaps hidden but allows a new import with the same gap', () => {
         const older = importFrom('2026-01-01', WISE_FAILED);
         const dismissed = { ...older, id: 'second', isNoticeDismissed: true };

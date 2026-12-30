@@ -300,6 +300,49 @@ describe('the dashboard navigation', () => {
         expect(new Set(keys).size).toBe(keys.length);
     });
 
+    it('turns off character shortcuts while keeping modified help available', async () => {
+        await render(Locale.English);
+        const press = (key: string, ctrlKey = false) =>
+            act(() => {
+                window.dispatchEvent(
+                    new KeyboardEvent('keydown', {
+                        key,
+                        ctrlKey,
+                        bubbles: true,
+                    }),
+                );
+            });
+        press('?');
+        await shown('[role=switch]');
+        const toggle = () =>
+            act(() => {
+                document
+                    .querySelector<HTMLButtonElement>('[role=switch]')
+                    ?.click();
+            });
+        toggle();
+        expect(
+            document
+                .querySelector('[role=switch]')
+                ?.getAttribute('aria-checked'),
+        ).toBe('false');
+        act(() =>
+            document
+                .querySelector<HTMLButtonElement>('[data-slot=dialog-close]')
+                ?.click(),
+        );
+        await gone('[role=dialog]');
+        press('?');
+        expect(document.querySelector('[role=dialog]')).toBeNull();
+        press('/', true);
+        await shown('[role=switch]');
+        expect(
+            document
+                .querySelector('[role=switch]')
+                ?.getAttribute('aria-checked'),
+        ).toBe('false');
+        toggle();
+    });
     it('opens the search with the keyboard and closes it again', async () => {
         await render(Locale.English);
         await pressShortcut();
