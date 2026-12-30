@@ -84,7 +84,12 @@ async function openAccount(page: Page, origin: string): Promise<void> {
     await login(page.context(), origin);
     await page.goto(`${origin}/profile/account`);
     await settle(page);
-    await expect(page.getByText(EMAIL).first()).toBeVisible();
+    const email = page.locator('main input[autocomplete="email"]');
+    await expect(email).toBeVisible();
+    await expect(email).toHaveValue(EMAIL);
+    await expect(page.locator('[data-sidebar="footer"]')).not.toContainText(
+        EMAIL,
+    );
 }
 
 async function returnToWindow(page: Page): Promise<void> {
@@ -107,6 +112,9 @@ async function endSessions(page: Page, origin: string): Promise<void> {
 }
 
 async function expectNothingPrivate(page: Page): Promise<void> {
+    await expect(page.locator(`input[value="${EMAIL}"]`)).toHaveCount(0, {
+        timeout: GONE_WITHIN_MS,
+    });
     await expect(page.getByText(EMAIL)).toHaveCount(0, {
         timeout: GONE_WITHIN_MS,
     });
@@ -189,6 +197,7 @@ test('an older tab changes nothing once somebody else has logged in', async ({
         .getByRole('button', { exact: true, name: 'Save' })
         .click();
     await answer;
+    await expect(page.locator(`input[value="${EMAIL}"]`)).toHaveCount(0);
     await expect(page.getByText(EMAIL)).toHaveCount(0);
     expect(await nameOf(page.context(), origin)).toBe(ROOT_ACCOUNT.name);
     const probe = await browser.newContext();
