@@ -271,7 +271,7 @@ function stateWith(patch: Partial<CalculatorState>): CalculatorState {
 }
 
 const BASE_RESULT_PLACEHOLDER =
-    '.app-prop-calculator__section-simulator .animate-pulse, .app-prop-calculator__section-charts .animate-pulse';
+    '.app-prop-calculator__section-simulator [data-slot="skeleton"], .app-prop-calculator__section-charts [data-slot="skeleton"]';
 
 describe('refused sizing in the web panels (PT-11f)', () => {
     let container: HTMLDivElement;
@@ -391,7 +391,9 @@ describe('refused sizing in the web panels (PT-11f)', () => {
             provide(stateWith({}));
             await render(<SimulatorView />);
             expect(notices()).toEqual([]);
-            expect(container.querySelector('.animate-pulse')).not.toBeNull();
+            expect(
+                container.querySelector('[data-slot="skeleton"]'),
+            ).not.toBeNull();
         });
 
         it('the simulator page shows a failure message, not a skeleton, when a run for the current inputs gave no result', async () => {
@@ -415,7 +417,9 @@ describe('refused sizing in the web panels (PT-11f)', () => {
             });
             await render(<SimulatorView />);
             expect(notices()).toEqual([]);
-            expect(container.querySelector('.animate-pulse')).not.toBeNull();
+            expect(
+                container.querySelector('[data-slot="skeleton"]'),
+            ).not.toBeNull();
         });
 
         it('the analysis page shows the engine error of the current run once (PT-11g)', async () => {
@@ -433,7 +437,9 @@ describe('refused sizing in the web panels (PT-11f)', () => {
             provide(stateWith({}));
             await render(<AnalysisView />);
             expect(notices()).toEqual([]);
-            expect(container.querySelector('.animate-pulse')).not.toBeNull();
+            expect(
+                container.querySelector('[data-slot="skeleton"]'),
+            ).not.toBeNull();
         });
     });
 

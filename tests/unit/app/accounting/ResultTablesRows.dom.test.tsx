@@ -17,10 +17,14 @@ import { lateWindows } from '~tests/unit/lateWindows';
 
 import { BookingsTable } from '~/app/[locale]/(dashboard)/profile/accounting/_components/BookingsTable';
 import { UnknownsTable } from '~/app/[locale]/(dashboard)/profile/accounting/_components/ResultTables';
+import { BookingPostingState } from '~/app/[locale]/(dashboard)/profile/accounting/_components/useRunPosting';
 import { currencyCodeSchema } from '~/lib/accounting/core/currency';
 import { isoDateSchema } from '~/lib/accounting/core/date';
 import { LedgerId } from '~/lib/accounting/core/ids';
 import type { Booking, ConversionResult } from '~/lib/accounting/core/types';
+import { errorText, errorTextList } from '~/lib/i18n/ErrorText';
+
+import { expandFirstBooking } from './expandFirstBooking';
 
 vi.mock('~/trpc/react', async () => {
     const { trpcDoubleReact } = await import('~tests/stubs/trpcDouble');
@@ -275,6 +279,80 @@ describe('the run result rows', () => {
         ]);
     });
 
+    it('groups matching entries and keeps the reference copyable without conflicting retry advice', async () => {
+        const reason = errorText('accounting.posting.notSent', {
+            label: 'eBoekhouden',
+            reason: errorTextList(
+                [
+                    errorText('accounting.posting.severalMutations', {
+                        count: '2',
+                        txnId: BOOKING.txnId,
+                        ids: '1180, 1264',
+                    }),
+                ],
+                '',
+            ),
+        });
+        act(() =>
+            root.render(
+                <BookingsTable
+                    bookingLocks={{
+                        'card-1': errorText('accounting.bookingLock.uncertain'),
+                    }}
+                    bookings={[{ ...BOOKING, notes: ['EUR'] }]}
+                    credentialId="books"
+                    ledgerOptions={[SOFTWARE]}
+                    onEdit={vi.fn()}
+                    rules={[]}
+                    postedEarlier={{
+                        'card-1': {
+                            importedAt: new Date('2026-11-15T15:54:00Z'),
+                            ledger: '0002 Trading Software',
+                        },
+                    }}
+                    postings={
+                        new Map([
+                            [
+                                'card-1',
+                                {
+                                    state: BookingPostingState.Unconfirmed,
+                                    reason,
+                                },
+                            ],
+                        ])
+                    }
+                />,
+            ),
+        );
+        await lateWindows();
+        expandFirstBooking(container);
+        const issue = container.querySelector('[data-slot=alert]');
+        expect(issue?.textContent).toContain(
+            'Duplicate reference in eBoekhouden',
+        );
+        expect(
+            [...(issue?.querySelectorAll('[data-slot=badge]') ?? [])].map(
+                (badge) => badge.textContent,
+            ),
+        ).toEqual(['1180', '1264']);
+        expect(container.textContent).not.toContain(
+            'Post the import again first',
+        );
+        expect(container.querySelector('dl')?.textContent).toContain(
+            '0002 Trading Software',
+        );
+        const writeText = vi.fn().mockResolvedValue(undefined);
+        vi.stubGlobal('navigator', { clipboard: { writeText } });
+        await act(async () => {
+            container
+                .querySelector<HTMLButtonElement>(
+                    '[aria-label="Copy reference"]',
+                )
+                ?.click();
+            await Promise.resolve();
+        });
+        expect(writeText).toHaveBeenCalledWith(BOOKING.txnId);
+    });
     it('keeps a locked booking from being edited and says why', async () => {
         const reason = 'This booking is already posted.';
         act(() => {

@@ -83,7 +83,8 @@ export const dutchRuleMessages: Translated<typeof ruleMessages> = {
     order: {
         description:
             'De eerste regel die past, telt. Sleep een regel naar een andere plek.',
-        drag: 'Verplaats de regel voor “{match}”',
+        drag: 'Verplaats regel {position, number}: {match} naar {counterpart}',
+        identity: '{match} ({counterpart})',
         save: 'Opslaan',
         title: 'Volgorde',
     },

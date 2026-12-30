@@ -33,17 +33,20 @@ afterEach(async () => {
     vi.unstubAllGlobals();
 });
 
-it('names an account without a name by its address', async () => {
-    const user = { ...NORA, name: ' ' };
-    await render(
-        <SidebarProvider>
-            <DashboardAccountMenu user={user} />
-        </SidebarProvider>,
-    );
-    expect(spokenText(document.querySelector('button'))).toBe(
-        'Account menu for nora@example.test nora@example.test',
-    );
-});
+it.each([' ', NORA.email])(
+    'keeps the email private when the name is %s',
+    async (name) => {
+        const user = { ...NORA, name };
+        await render(
+            <SidebarProvider>
+                <DashboardAccountMenu user={user} />
+            </SidebarProvider>,
+        );
+        expect(spokenText(document.querySelector('button'))).toBe(
+            'Account menu for Account',
+        );
+    },
+);
 
 it('holds the place of the account with the same row', async () => {
     await render(
@@ -57,5 +60,5 @@ it('holds the place of the account with the same row', async () => {
     ].map((avatar) => avatar.parentElement);
     expect(pending?.textContent).toBe('');
     expect(pending?.children.length).toBe(known?.children.length);
-    expect(pending?.querySelectorAll('[data-slot="skeleton"]')).toHaveLength(2);
+    expect(pending?.querySelectorAll('[data-slot="skeleton"]')).toHaveLength(1);
 });

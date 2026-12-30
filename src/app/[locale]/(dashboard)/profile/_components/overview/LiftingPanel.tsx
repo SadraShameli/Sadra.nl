@@ -47,14 +47,20 @@ export function LiftingPanel({
     const isEmpty = latest.length === 0 && record === null && program === null;
     return (
         <OverviewPanel href={routes.lifting.index} title={t('lifting.title')}>
-            {now === null ? (
-                <PendingOverviewRows />
-            ) : isEmpty ? (
+            {isEmpty ? (
                 <EmptyState
                     action={<StartWorkoutButton />}
                     description={t('lifting.emptyHint')}
                     icon={THING_ICON[Thing.Workout]}
                     title={t('lifting.emptyTitle')}
+                />
+            ) : now === null ? (
+                <PendingOverviewRows
+                    count={
+                        latest.length +
+                        Number(program !== null) +
+                        Number(record !== null)
+                    }
                 />
             ) : (
                 <OverviewRows>

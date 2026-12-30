@@ -10,7 +10,6 @@ import {
     TaxCodeLoadNotice,
 } from '~/app/[locale]/(dashboard)/profile/accounting/_components/AccountingLoadNotices';
 import { StatusBadge, StatusBadgeTone } from '~/components/dashboard';
-import { DetailList } from '~/components/DetailList';
 import { useIsPagePending } from '~/components/PendingPage';
 import { editRowAction, rowActionsColumn } from '~/components/RowActionsMenu';
 import {
@@ -30,7 +29,6 @@ import {
     TooltipContent,
     TooltipTrigger,
 } from '~/components/ui/tooltip';
-import { useDisplayDateTime } from '~/components/useDisplayDateTime';
 import { useLateWindow } from '~/components/useLateWindow';
 import { useOnLeave } from '~/components/useOnLeave';
 import type { Booking, LedgerReference } from '~/lib/accounting/core/types';
@@ -38,13 +36,12 @@ import type { EarlierPosting } from '~/lib/accounting/runs/postedEarlier';
 import { useErrorText, useText } from '~/lib/i18n/useText';
 import { isIsoDateInRange } from '~/lib/localDate';
 
+import { BookingDetail } from './BookingDetail';
 import type { PurchaseRule } from './BookingEditDialog';
-import { ConversionNotes } from './ConversionNotes';
 import { directedAmount, useDirectionLabel } from './DirectionBadge';
 import { DirectionFacet } from './DirectionFacet';
 import { LedgerCombobox } from './LedgerCombobox';
 import { labelledColumn } from './tableColumns';
-import { useFailureText } from './useFailureText';
 import { type BookingPosting, BookingPostingState } from './useRunPosting';
 import { useTaxCodes } from './useTaxCodes';
 
@@ -308,6 +305,7 @@ export function BookingsTable({
                 renderExpanded={(row) => (
                     <BookingDetail
                         booking={row.original}
+                        earlier={postedEarlier[row.original.txnId]}
                         hasReference={row
                             .getVisibleCells()
                             .every(
@@ -318,21 +316,6 @@ export function BookingsTable({
                     />
                 )}
                 rowId={(r) => r.txnId}
-                rowNote={({ txnId }) => {
-                    const reason = postings.get(txnId)?.reason;
-                    const earlier = postedEarlier[txnId];
-                    return reason === undefined &&
-                        earlier === undefined ? null : (
-                        <>
-                            {reason !== undefined && (
-                                <FailureNote reason={reason} />
-                            )}
-                            {earlier !== undefined && (
-                                <EarlierNote earlier={earlier} />
-                            )}
-                        </>
-                    );
-                }}
                 totalRows={bookings.length}
             />
             <Dialog
@@ -354,65 +337,6 @@ export function BookingsTable({
                 )}
             </Dialog>
         </BookingLedgerContext>
-    );
-}
-
-function BookingDetail({
-    booking,
-    hasReference,
-    lock,
-    posting,
-}: {
-    readonly booking: Booking;
-    readonly hasReference: boolean;
-    readonly lock: string | undefined;
-    readonly posting: BookingPosting | undefined;
-}) {
-    const t = useTranslations('accounting.bookings.table');
-    const translateError = useErrorText();
-    return (
-        <div className="flex flex-col gap-2 py-3 text-sm whitespace-normal md:pl-9">
-            <DetailList
-                className="gap-y-2 md:grid-cols-[max-content_minmax(0,1fr)]"
-                items={[
-                    ...(booking.notes.length === 0
-                        ? []
-                        : [
-                              {
-                                  id: 'conversion',
-                                  label: t('conversion'),
-                                  value: (
-                                      <ConversionNotes notes={booking.notes} />
-                                  ),
-                              },
-                          ]),
-                    ...(posting?.externalId === undefined
-                        ? []
-                        : [
-                              {
-                                  id: 'externalId',
-                                  label: t('externalId'),
-                                  value: posting.externalId,
-                              },
-                          ]),
-                    ...(hasReference
-                        ? [
-                              {
-                                  id: 'reference',
-                                  label: t('reference'),
-                                  value: booking.txnId,
-                              },
-                          ]
-                        : []),
-                ]}
-                label={t('detailsOf', {
-                    counterpart: booking.counterpartName,
-                })}
-            />
-            {lock !== undefined && (
-                <p className="m-0 text-ink-muted">{translateError(lock)}</p>
-            )}
-        </div>
     );
 }
 
@@ -438,28 +362,6 @@ function BookingLedgerCell({
             options={options}
             value={booking.counterpartLedger}
         />
-    );
-}
-
-function EarlierNote({ earlier }: { readonly earlier: EarlierPosting }) {
-    const t = useTranslations('accounting.bookings.table');
-    const formatDateTime = useDisplayDateTime();
-    return (
-        <p className="m-0 text-sm text-pretty text-ink-muted">
-            {t('postedEarlier', {
-                date: formatDateTime(earlier.importedAt),
-                ledger: earlier.ledger,
-            })}
-        </p>
-    );
-}
-
-function FailureNote({ reason }: { readonly reason: string }) {
-    const failureText = useFailureText();
-    return (
-        <p className="m-0 text-sm text-pretty text-ink-muted">
-            {failureText(reason)}
-        </p>
     );
 }
 

@@ -170,7 +170,7 @@ function PositionSizeBar({
     const missing = <MissingValue />;
     return (
         <StatStrip
-            className="sticky bottom-0 z-10 -mx-4 rounded-none border-x-0 border-b-0 bg-ground pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden"
+            className="sticky bottom-0 z-10 -mx-4 rounded-none border-x-0 border-b-0 bg-ground pb-[env(safe-area-inset-bottom)] md:-mx-8 lg:hidden print:hidden"
             items={[
                 {
                     id: 'bar-contracts',

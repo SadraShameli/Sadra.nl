@@ -4,10 +4,8 @@ import type { Translated } from '~/lib/i18n/messages/Translated';
 export const dutchConnectionMessages: Translated<typeof connectionMessages> = {
     active: {
         set: {
-            accounting:
-                'Boekhouding: <connection>{descriptor} · {label}</connection>',
-            transactions:
-                'Bron: <connection>{descriptor} · {label}</connection>',
+            accounting: 'Boekhouding',
+            transactions: 'Bron',
         },
         unset: {
             accounting: 'Geen boekhoudkoppeling ingesteld.',
@@ -57,7 +55,7 @@ export const dutchConnectionMessages: Translated<typeof connectionMessages> = {
     manager: {
         activated: '{label} is nu actief.',
         active: 'Actief',
-        added: 'Toegevoegd {date}',
+        added: 'Toegevoegd',
         close: 'Sluiten',
         deleted: 'Koppeling verwijderd.',
         deleteDescription:
@@ -68,14 +66,12 @@ export const dutchConnectionMessages: Translated<typeof connectionMessages> = {
             'Voeg een bank-, kaart- of boekhoudkoppeling toe om te beginnen met importeren.',
         emptyTitle: 'Nog geen koppelingen',
         inactive: 'Niet actief',
-        lastUsed: 'Laatst gebruikt {date}',
+        lastUsed: 'Laatst gebruikt',
         metaValue: '{label}: {value}',
         neverUsed: 'Nooit gebruikt',
         sectionDescription: {
-            accounting:
-                'Hier komen je boekingen terecht. De actieve koppeling wordt voor elke import gebruikt.',
-            transactions:
-                'Hier komen je transacties vandaan: je banken, kaarten en CSV-bestanden.',
+            accounting: 'Importen worden geboekt via de actieve koppeling.',
+            transactions: 'Banken, kaarten en CSV-bestanden voor je importen.',
         },
         sectionTitle: {
             accounting: 'Boekhouding',

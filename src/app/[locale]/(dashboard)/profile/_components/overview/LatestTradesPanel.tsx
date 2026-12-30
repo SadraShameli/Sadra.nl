@@ -95,7 +95,7 @@ export function LatestTradesPanel({
     );
     return (
         <OverviewPanel href={routes.tradeChecklist.journal} title={t('title')}>
-            {now !== null && assessments.length === 0 ? (
+            {assessments.length === 0 ? (
                 <EmptyState
                     action={
                         <Button asChild>
@@ -119,7 +119,7 @@ export function LatestTradesPanel({
                     isLoading={now === null}
                     kind={DataTableKind.Comparison}
                     rowId={({ id }) => id}
-                    skeletonRows={SHOWN_TRADES}
+                    skeletonRows={Math.min(assessments.length, SHOWN_TRADES)}
                     tableClassName="md:[&_th]:first:w-28 md:[&_th:nth-child(2)]:w-32"
                 />
             )}

@@ -248,9 +248,13 @@ describe('the rules manager rows', () => {
                 ...container.querySelectorAll(':scope tbody th[scope="row"]'),
             ].map((cell) => cell.textContent);
             expect(cells).toEqual(['EUR', 'amazonNeeds a fix', 'bol']);
-            expect(
-                container.querySelector('[data-slot="row-note"]')?.textContent,
-            ).toBe(REASON);
+            expect(container.textContent).not.toContain(REASON);
+            const toggles = container.querySelectorAll<HTMLButtonElement>(
+                'tbody button[aria-expanded="false"]:not([aria-haspopup],[data-slot="card-toggle"])',
+            );
+            expect(toggles).toHaveLength(1);
+            act(() => toggles[0]?.click());
+            expect(container.textContent).toContain(REASON);
         });
 
         it('shows the reason under the match field until the pattern is changed', () => {

@@ -13,7 +13,7 @@ export function SiteThemeProvider({
             attribute="class"
             defaultTheme={DEFAULT_COLOR_MODE}
             disableTransitionOnChange
-            enableSystem={false}
+            enableSystem
         >
             {children}
         </ThemeProvider>

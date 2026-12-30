@@ -6,12 +6,15 @@ import { cn } from '~/lib/utilities';
 export enum DetailListLayout {
     Columns = 'columns',
     Stacked = 'stacked',
+    Grid = 'grid',
     Wide = 'wide',
 }
 
 const LAYOUT_CLASS: Readonly<Record<DetailListLayout, string>> = {
     [DetailListLayout.Columns]:
         'md:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] md:gap-x-6 md:gap-y-2',
+    [DetailListLayout.Grid]:
+        'grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-x-6 gap-y-4 [&_dt]:max-w-none [&_dt]:text-xs',
     [DetailListLayout.Stacked]: '',
     [DetailListLayout.Wide]:
         'md:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] md:gap-x-6 md:gap-y-2',
@@ -21,12 +24,14 @@ const LINE_CLASS = 'flex min-w-0 items-baseline justify-between gap-x-4';
 
 const VALUE_CLASS: Readonly<Record<DetailListLayout, string>> = {
     [DetailListLayout.Columns]: 'text-right md:text-left',
+    [DetailListLayout.Grid]: 'text-left',
     [DetailListLayout.Stacked]: 'text-right',
     [DetailListLayout.Wide]: 'text-right md:text-left',
 };
 
 const ITEM_CLASS: Readonly<Record<DetailListLayout, string>> = {
     [DetailListLayout.Columns]: `${LINE_CLASS} md:contents`,
+    [DetailListLayout.Grid]: 'flex min-w-0 flex-col gap-1',
     [DetailListLayout.Stacked]: `${LINE_CLASS} md:grid md:grid-cols-[auto_minmax(min-content,1fr)]`,
     [DetailListLayout.Wide]: `${LINE_CLASS} md:contents`,
 };

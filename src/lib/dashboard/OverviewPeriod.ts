@@ -31,7 +31,7 @@ interface PeriodLayout {
 const PERIOD_LAYOUTS: Readonly<Record<OverviewPeriod, PeriodLayout>> = {
     [OverviewPeriod.Days7]: { days: 7, isWeekly: false },
     [OverviewPeriod.Days28]: { days: 28, isWeekly: true },
-    [OverviewPeriod.Days90]: { days: 91, isWeekly: true },
+    [OverviewPeriod.Days90]: { days: 90, isWeekly: true },
 };
 
 export function isWeeklyPeriod(period: OverviewPeriod): boolean {

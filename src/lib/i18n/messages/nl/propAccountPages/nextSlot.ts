@@ -92,6 +92,7 @@ export const dutchNextSlotPageMessages: Translated<
     },
     lead: 'Welk account je nu het beste kunt kopen.',
     listed: {
+        why: 'Waarom dit plan buiten de ranglijst valt',
         all: 'Alle plannen',
         description: 'Wat elk plan gemiddeld oplevert met je regelboek.',
         others: 'Andere plannen',

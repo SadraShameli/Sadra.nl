@@ -72,7 +72,19 @@ export const dutchBookingMessages: Translated<typeof bookingMessages> = {
         ledger: 'Grootboekrekening',
         ledgerOf: 'Grootboekrekening van {counterpart}',
         noun: 'boekingen',
-        postedEarlier: 'Al geboekt met de import van {date}, op {ledger}.',
+        postedEarlier: 'Vorige import',
+        earlierLedger: 'Vorige grootboekrekening',
+        copyReference: 'Kenmerk kopiëren',
+        copied: 'Kenmerk gekopieerd',
+        copyFailed: 'Kopiëren van het kenmerk is mislukt.',
+        checkBooking: 'Controleer deze boeking',
+        duplicateTitle:
+            'Dubbel kenmerk in {provider}. Deze keer niets verstuurd.',
+        duplicateUnconfirmed:
+            'Dubbel kenmerk in {provider}. Boeking niet bevestigd.',
+        duplicateAction:
+            'Vergelijk deze mutaties en verwijder alleen de dubbele voordat je het opnieuw probeert.',
+        matches: 'Gevonden mutaties',
         reference: 'Kenmerk',
         row: '{counterpart}, {date}',
         savedAtOnce: 'Je keuze wordt meteen opgeslagen.',

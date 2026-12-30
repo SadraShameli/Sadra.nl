@@ -20,6 +20,13 @@ export const dutchProfileOverviewMessages: Translated<
         stillOpen: '{name} staat nog open',
         title: 'Te doen',
     },
+    business: {
+        updating: 'Bijwerken…',
+        title: 'Bedrijf',
+        view: 'Bekijk boekhouding',
+        empty: 'Geen boekingen in deze periode',
+        connect: 'Koppel je boekhoudprogramma',
+    },
     calendar: {
         day: '{date}: {result}',
         description:

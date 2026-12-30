@@ -20,7 +20,7 @@ export function ResultsBar({
 }) {
     const { format, t } = useText('propTools');
     return (
-        <div className="app-prop-calculator__results-bar sticky bottom-0 z-10 -mx-4 bg-ground pb-[env(safe-area-inset-bottom)] lg:hidden print:hidden">
+        <div className="app-prop-calculator__results-bar sticky bottom-0 z-10 -mx-4 bg-ground pb-[env(safe-area-inset-bottom)] md:-mx-8 lg:hidden print:hidden">
             {isOutdated && (
                 <p className="m-0 border-t border-line px-4 py-2 text-xs text-ink-muted">
                     {t('results.outdatedShort')}

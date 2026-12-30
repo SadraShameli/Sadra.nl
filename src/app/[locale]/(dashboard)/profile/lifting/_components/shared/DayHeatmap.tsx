@@ -119,11 +119,7 @@ export function PendingDayHeatmap({
     return (
         <HeatmapFrame weekStart={weekStart}>
             {Array.from({ length: HEATMAP_WEEKS }, (_week, week) => (
-                <div
-                    className={cn(WEEK_CLASS, 'animate-pulse')}
-                    data-slot="skeleton"
-                    key={week}
-                >
+                <div className={WEEK_CLASS} data-slot="skeleton" key={week}>
                     <MonthName />
                     {WEEKDAYS_FROM[weekStart].map((day) => (
                         <div

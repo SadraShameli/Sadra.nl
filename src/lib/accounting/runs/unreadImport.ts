@@ -7,6 +7,8 @@ import type {
 const MOST_SHOWN = 3;
 
 export interface ImportRecord {
+    readonly id: string;
+    readonly isNoticeDismissed: boolean;
     readonly apiCredentialIds: readonly string[];
     readonly startDate: string;
     readonly status: RunStatus;
@@ -14,10 +16,13 @@ export interface ImportRecord {
 }
 
 export interface UnreadImport extends UnreadTransactions {
+    readonly runId: string;
     readonly startDate: string;
 }
 
 interface ReadImport {
+    readonly id: string;
+    readonly isNoticeDismissed: boolean;
     readonly failed: readonly string[];
     readonly isFinished: boolean;
     readonly read: ReadonlySet<string>;
@@ -33,9 +38,11 @@ export function unreadImports(
     const imports = newestFirst.flatMap((record) => readImportOf(record));
     const known = (ids: Iterable<string>) =>
         [...ids].filter((id) => connectionIds.has(id));
-    const unread = imports.flatMap((record, index) => {
+    const unread: UnreadImport[] = [];
+    const seen = new Set<string>();
+    for (const [index, record] of imports.entries()) {
         const { failed, read, startDate, status, summary } = record;
-        if (status !== 'partial' && status !== 'posted') return [];
+        if (status !== 'partial' && status !== 'posted') continue;
         const later = imports
             .slice(0, index)
             .filter((next) => next.isFinished && next.startDate <= startDate);
@@ -46,35 +53,42 @@ export function unreadImports(
             sameSources.some((next) => next.summary[key] === 0)
                 ? 0
                 : summary[key];
-        const failedSources = known(failed).filter((id) =>
+        const unresolved = known(failed).filter((id) =>
             later.every((next) => !next.read.has(id)),
-        ).length;
+        );
         const skippedNoBank = leftOut('skippedNoBank');
         const unknownNames = leftOut('unknownsCount');
-        return failedSources + skippedNoBank + unknownNames === 0
-            ? []
-            : { failedSources, skippedNoBank, startDate, unknownNames };
-    });
-    const shown = unread.filter((item, index) =>
-        unread.slice(0, index).every((newer) => !isSameGap(newer, item)),
-    );
+        if (unresolved.length + skippedNoBank + unknownNames === 0) continue;
+        const gap = JSON.stringify([
+            startDate,
+            unresolved.toSorted(),
+            skippedNoBank > 0,
+            unknownNames > 0,
+            skippedNoBank > 0 || unknownNames > 0
+                ? [...read, ...failed].toSorted()
+                : [],
+        ]);
+        if (seen.has(gap)) continue;
+        seen.add(gap);
+        if (!record.isNoticeDismissed)
+            unread.push({
+                runId: record.id,
+                failedSources: unresolved.length,
+                skippedNoBank,
+                startDate,
+                unknownNames,
+            });
+    }
     return [
-        ...shown.filter(({ failedSources }) => failedSources > 0),
-        ...shown.filter(({ failedSources }) => failedSources === 0),
+        ...unread.filter(({ failedSources }) => failedSources > 0),
+        ...unread.filter(({ failedSources }) => failedSources === 0),
     ].slice(0, MOST_SHOWN);
-}
-
-function isSameGap(a: UnreadImport, b: UnreadImport): boolean {
-    return (
-        a.startDate === b.startDate &&
-        a.failedSources === b.failedSources &&
-        a.skippedNoBank > 0 === b.skippedNoBank > 0 &&
-        a.unknownNames > 0 === b.unknownNames > 0
-    );
 }
 
 function readImportOf({
     apiCredentialIds,
+    id,
+    isNoticeDismissed,
     startDate,
     status,
     summary,
@@ -85,6 +99,8 @@ function readImportOf({
     return [
         {
             failed,
+            id,
+            isNoticeDismissed,
             isFinished: status === 'posted' || summary.bookingsCount === 0,
             read: new Set(chosen.filter((id) => !failed.includes(id))),
             startDate,

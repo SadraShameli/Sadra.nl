@@ -100,7 +100,7 @@ vi.mock(
 );
 
 const NOTICE = '.app-prop-calculator__simulation-failure';
-const SKELETON = '.animate-pulse';
+const SKELETON = '[data-slot="skeleton"]';
 
 function apexPlan(): Plan {
     const firm = ALL_FIRMS.find((candidate) => candidate.id === FirmId.Apex);

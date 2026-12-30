@@ -15,6 +15,13 @@ import {
 } from '~/components/ui/command';
 
 import { useCalculatorQuery } from './calculatorQuery';
+import { useCharacterShortcuts } from './characterShortcuts';
+import {
+    dashboardPages,
+    SearchHints,
+    shortcutFor,
+    ShortcutKeys,
+} from './DashboardShortcuts';
 import type {
     DashboardGroup,
     DashboardItem,
@@ -33,6 +40,7 @@ export function DashboardCommandPalette({
 }) {
     const t = useTranslations('profile');
     const query = useCalculatorQuery();
+    const enabled = useCharacterShortcuts();
 
     return (
         <CommandDialog
@@ -51,8 +59,11 @@ export function DashboardCommandPalette({
                         key={group.id}
                     >
                         {group.items.flatMap((entry) =>
-                            palettePages(entry, query).map((page) => (
+                            dashboardPages(entry, query).map((page) => (
                                 <PaletteItem
+                                    keys={
+                                        enabled ? shortcutFor(entry, page) : ''
+                                    }
                                     entry={entry}
                                     key={page?.href ?? entry.href}
                                     onChoose={() => onOpenChange(false)}
@@ -63,15 +74,20 @@ export function DashboardCommandPalette({
                     </CommandGroup>
                 ))}
             </CommandList>
+            <div className="shrink-0 border-t border-line px-4 py-3">
+                <SearchHints />
+            </div>
         </CommandDialog>
     );
 }
 
 function PaletteItem({
+    keys,
     entry,
     onChoose,
     page,
 }: {
+    readonly keys: string;
     readonly entry: DashboardItem;
     readonly onChoose: () => void;
     readonly page: DashboardPageLink | null;
@@ -79,6 +95,7 @@ function PaletteItem({
     const navigation = useTranslations('navigation');
     const t = useTranslations('profile.navigation.items');
     const item = useRef<HTMLDivElement>(null);
+
     const tool = t(entry.label);
     const name = page === null ? tool : navigation(page.labelKey);
     return (
@@ -106,16 +123,7 @@ function PaletteItem({
                     </span>
                 )}
             </span>
+            {keys && <ShortcutKeys keys={keys} />}
         </CommandItem>
     );
-}
-
-function palettePages(
-    entry: DashboardItem,
-    query: string,
-): readonly (DashboardPageLink | null)[] {
-    const pages = entry.pages(query);
-    return pages.some((page) => page.href === entry.href)
-        ? pages
-        : [null, ...pages];
 }

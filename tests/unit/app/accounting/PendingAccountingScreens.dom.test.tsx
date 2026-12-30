@@ -41,19 +41,19 @@ const SCREENS: readonly {
     },
     {
         headings: [],
-        known: ['Source: ', 'Accounting: ', 'In and out', 'Counterpart'],
+        known: ['Source', 'Accounting', 'In and out', 'Counterpart'],
         name: 'transactions',
         view: <TransactionsBrowser />,
     },
     {
         headings: [],
-        known: ['Accounting: ', 'All kinds', 'Amount'],
+        known: ['Accounting', 'All kinds', 'Amount'],
         name: 'mutations',
         view: <MutationsBrowser />,
     },
     {
         headings: [],
-        known: ['Accounting: ', 'All categories', 'Code'],
+        known: ['Accounting', 'All categories', 'Code'],
         name: 'ledgers',
         view: <LedgersBrowser />,
     },
@@ -65,7 +65,10 @@ const SCREENS: readonly {
     },
     {
         headings: ['Accounting', 'Transaction sources'],
-        known: ['Where bookings are posted.', 'your banks, cards'],
+        known: [
+            'Imports post to the active connection.',
+            'Banks, cards and CSV files',
+        ],
         name: 'connections',
         view: <ConnectionsManager />,
     },

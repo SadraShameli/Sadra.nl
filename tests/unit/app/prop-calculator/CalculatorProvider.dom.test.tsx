@@ -88,7 +88,7 @@ vi.mock('~/trpc/react', async () => {
 });
 
 const BASE_RESULT_PLACEHOLDER =
-    '.app-prop-calculator__section-simulator .animate-pulse, .app-prop-calculator__section-charts .animate-pulse';
+    '.app-prop-calculator__section-simulator [data-slot="skeleton"], .app-prop-calculator__section-charts [data-slot="skeleton"]';
 const NOTICE = '.app-prop-calculator__simulation-failure';
 const ENGINE_FAILURES = [
     [

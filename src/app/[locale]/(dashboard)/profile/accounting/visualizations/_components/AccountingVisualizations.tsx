@@ -38,6 +38,7 @@ import { useText } from '~/lib/i18n/useText';
 import { abortableQueryTransport, useTRPC } from '~/trpc/react';
 
 import { AccountingDateControls } from './AccountingDateControls';
+import { ANALYTICS_QUERY_OPTIONS } from './analyticsQueryOptions';
 import {
     AccountingBookedFlowCharts,
     AccountingLedgerCharts,
@@ -84,11 +85,6 @@ const PLACEHOLDER_HISTORY: MutationHistory = {
     ledgerNames: [],
 };
 const PLACEHOLDER_QUERY: StaleCheckQuery = { data: undefined, error: null };
-const ANALYTICS_QUERY_OPTIONS = {
-    refetchOnWindowFocus: false,
-    retry: false,
-    staleTime: 300_000,
-};
 const visualizationTabSchema = z.enum(VisualizationTab);
 const TABS = [
     VisualizationTab.Overview,

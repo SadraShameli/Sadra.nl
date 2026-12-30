@@ -100,6 +100,7 @@ import {
     accountingBankAccount,
     accountingCredential,
     accountingRule,
+    accountingRun,
     db,
 } from '~/server/db';
 import { positionById } from '~/server/db/integerById';
@@ -1083,6 +1084,23 @@ export const accountingRouter = createTRPCRouter({
     }),
 
     runs: createTRPCRouter({
+        dismissNotice: rootProcedure
+            .input(idInputSchema)
+            .output(z.boolean())
+            .mutation(async ({ ctx, input }) => {
+                const [updated] = await ctx.db
+                    .update(accountingRun)
+                    .set({ isNoticeDismissed: true })
+                    .where(
+                        and(
+                            eq(accountingRun.userId, ctx.userId),
+                            eq(accountingRun.id, input.id),
+                        ),
+                    )
+                    .returning({ id: accountingRun.id });
+                if (!updated) throw new TRPCError({ code: 'NOT_FOUND' });
+                return true;
+            }),
         get: rootProcedure
             .input(idInputSchema)
             .query(async ({ ctx, input }) => {

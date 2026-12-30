@@ -27,7 +27,7 @@ export function SaveBar({
             className={cn(
                 'flex flex-wrap items-center gap-2 print:hidden',
                 !isInCard &&
-                    'app-dashboard__save-bar sticky bottom-0 z-10 -mx-4 border-t border-line bg-ground px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:-mx-6 lg:px-6',
+                    'app-dashboard__save-bar sticky bottom-0 z-10 -mx-4 border-t border-line bg-ground px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:-mx-8 md:px-8',
             )}
             data-slot={isInCard ? undefined : 'save-bar'}
         >

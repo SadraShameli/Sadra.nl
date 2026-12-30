@@ -27,6 +27,7 @@ import { createQueryClient } from '~/trpc/query-client';
 import type { RouterOutputs } from '~/trpc/react';
 
 import { AnsweringTrpc } from './AnsweringTrpc';
+import { expandFirstBooking } from './expandFirstBooking';
 
 interface BookingUpdate {
     readonly patch: Partial<Run['bookings'][number]>;
@@ -373,13 +374,15 @@ describe('posting from the run page', () => {
         );
 
         expect(rowOf('Topstep')).toContain('Not confirmed');
+        expect(container.textContent).not.toContain('It may be there.');
+        expandFirstBooking(container);
         expect(container.textContent).toContain('It may be there.');
         expect(container.textContent).toContain(
             '1 posted, 1 not confirmed yet.',
         );
         expect(container.textContent).not.toMatch(/failed/iu);
         expect(toast.warning).toHaveBeenCalledExactlyOnceWith(
-            'Posted 1, 1 not confirmed. The reason is below each booking.',
+            'Posted 1, 1 not confirmed. Expand a booking to see why.',
         );
     });
 
@@ -514,6 +517,8 @@ describe('posting from the run page', () => {
         await post(droppedConnection);
 
         expect(rowOf('Apex')).toContain('Failed');
+        expect(container.textContent).not.toContain('The ledger is blocked.');
+        expandFirstBooking(container);
         expect(container.textContent).toContain('The ledger is blocked.');
         expect(container.textContent).toContain(
             '1 posted, 1 left to post (1 failed).',
@@ -592,7 +597,7 @@ describe('posting from the run page', () => {
         expect(read.mock.calls.length).toBeGreaterThan(before);
     });
 
-    it('says in the row that an earlier import posted the booking, and on which ledger', async () => {
+    it('says in the details that an earlier import posted the booking, and on which ledger', async () => {
         saved = {
             ...PLANNED,
             postedEarlier: {
@@ -603,10 +608,12 @@ describe('posting from the run page', () => {
             },
         };
         await open(saved);
+        expect(container.textContent).not.toContain('Previous import');
+        expandFirstBooking(container);
         expect(container.textContent).toContain(
-            `Already posted by the import of ${formatDisplayDateTime(new Date('2026-09-05T09:30:00Z'))}, on 4600 Software.`,
+            `Previous import${formatDisplayDateTime(new Date('2026-09-05T09:30:00Z'))}Previous ledger4600 Software`,
         );
-        expect(container.textContent.split('Already posted')).toHaveLength(2);
+        expect(container.textContent.split('Previous import')).toHaveLength(2);
         expect(container.textContent).toContain(
             'The 2 bookings are not posted yet.',
         );

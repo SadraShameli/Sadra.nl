@@ -139,7 +139,7 @@ describe('a shape that stands in', () => {
     });
 
     it('says so for a list', () => {
-        render(<PendingOverviewRows />);
+        render(<PendingOverviewRows count={2} />);
         expect(container.firstElementChild?.getAttribute('aria-busy')).toBe(
             'true',
         );

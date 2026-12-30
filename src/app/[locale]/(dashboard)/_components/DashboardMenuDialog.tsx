@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronRight, LogOut, Search } from 'lucide-react';
+import { ChevronRight, Search } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { BlockableLink } from '~/components/NavigationBlocker';
@@ -19,10 +19,11 @@ import {
     DialogTitle,
 } from '~/components/ui/dialog';
 import { useSidebar } from '~/components/ui/sidebar';
-import { useSignOut } from '~/lib/auth/useSignOut';
 import { usePathname } from '~/lib/i18n/navigation';
 
+import { DashboardAccountMenu } from './DashboardAccountMenu';
 import { DashboardToolPages } from './DashboardToolPages';
+import type { DashboardUser } from './DashboardUser';
 import {
     type DashboardGroup,
     DashboardGroupId,
@@ -39,22 +40,24 @@ const ROW_CLASS =
 export function DashboardMenuDialog({
     groups,
     isOpen,
-    isVisitor,
+    user,
+    onHelp,
     onSearch,
 }: {
     readonly groups: readonly DashboardGroup[];
     readonly isOpen: boolean;
-    readonly isVisitor: boolean;
+    readonly user: DashboardUser | null;
+    readonly onHelp: () => void;
     readonly onSearch: () => void;
 }) {
     const t = useTranslations('profile');
     const { setIsOpen } = useSidebar().mobileMenu;
-    const { isPending, label: signOutLabel, signOut } = useSignOut();
+    const isVisitor = user === null;
     const location = dashboardLocation(usePathname());
     return (
         <Dialog onOpenChange={setIsOpen} open={isOpen}>
-            <DialogContent className="max-h-[85svh] [--dialog-gap:--spacing(3)] [--dialog-pad:--spacing(5)]">
-                <DialogHeader>
+            <DialogContent className="overflow-hidden [--dialog-gap:--spacing(3)] [--dialog-pad:--spacing(5)]">
+                <DialogHeader className="after:hidden">
                     <DialogTitle>{t('shell.menu')}</DialogTitle>
                     <DialogDescription className="sr-only">
                         {t('shell.menuDescription')}
@@ -72,7 +75,10 @@ export function DashboardMenuDialog({
                         {t('search.title')}
                     </Button>
                 </DialogHeader>
-                <nav aria-label={t('shell.profile')} className="text-sm">
+                <nav
+                    aria-label={t('shell.profile')}
+                    className="-mx-1 min-h-0 overflow-y-auto overscroll-contain px-1 py-1 text-sm [--bars-above:0px] [--bars-below:0px]"
+                >
                     {groups.map((group) => (
                         <section
                             aria-label={t(`navigation.groups.${group.id}`)}
@@ -106,20 +112,17 @@ export function DashboardMenuDialog({
                         </section>
                     ))}
                 </nav>
-                <DialogFooter>
+                <DialogFooter className="before:hidden">
                     {isVisitor ? (
                         <VisitorButtons onChoose={() => setIsOpen(false)} />
                     ) : (
-                        <Button
-                            className="w-full"
-                            disabled={isPending}
-                            onClick={signOut}
-                            type="button"
-                            variant="outline"
-                        >
-                            <LogOut aria-hidden />
-                            {signOutLabel}
-                        </Button>
+                        <DashboardAccountMenu
+                            user={user}
+                            onHelp={() => {
+                                setIsOpen(false);
+                                onHelp();
+                            }}
+                        />
                     )}
                 </DialogFooter>
             </DialogContent>
@@ -163,7 +166,7 @@ function MenuRow({
                     <CollapsibleTrigger asChild>
                         <Button
                             aria-label={t('shell.pagesOf', { tool: label })}
-                            className="-mr-2 shrink-0 text-ink-muted"
+                            className="shrink-0 text-ink-muted"
                             size="icon-tap"
                             type="button"
                             variant="ghost"

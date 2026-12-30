@@ -78,7 +78,8 @@ export const ruleMessages = {
     order: {
         description:
             'The first rule that matches wins. Drag a rule to another place.',
-        drag: 'Move the rule for “{match}”',
+        drag: 'Move rule {position, number}: {match} to {counterpart}',
+        identity: '{match} ({counterpart})',
         save: 'Save',
         title: 'Change order',
     },

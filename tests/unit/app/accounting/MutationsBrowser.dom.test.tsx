@@ -228,6 +228,18 @@ describe('the mutations table', () => {
             render();
         });
 
+        it('keeps amounts right aligned after the description column', () => {
+            expect(headers(container).slice(0, 2)).toEqual([
+                'Description',
+                'Amount',
+            ]);
+            expect(
+                container
+                    .querySelector('tbody tr:first-child > :nth-child(2)')
+                    ?.classList.contains('text-right'),
+            ).toBe(true);
+        });
+
         it('finds the entries that were already drawn by their ledger', () => {
             receiveLedgers();
             searchForBank();
@@ -266,7 +278,20 @@ describe('the mutations table', () => {
 
     it('shows each amount in euros and hides the columns no row fills', () => {
         render();
-        expect(headers(container)).toContain('Amount');
+        expect(headers(container)[0]).toBe('Amount');
+        expect(
+            container
+                .querySelector('thead th:first-child')
+                ?.classList.contains('text-left'),
+        ).toBe(true);
+        expect(
+            container
+                .querySelector('tbody tr:first-child > :first-child')
+                ?.classList.contains('text-left'),
+        ).toBe(true);
+        expect(container.querySelector('[data-slot=badge]')?.textContent).toBe(
+            'Main',
+        );
         expect(headers(container)).not.toContain('Description');
         expect(headers(container)).not.toContain('Reference');
         expect(container.querySelector('tbody')?.textContent).toContain(

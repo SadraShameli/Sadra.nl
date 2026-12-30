@@ -70,9 +70,11 @@ function shell(locale: Locale, user: Promise<DashboardUser | null>): ReactNode {
         ['profile'],
         <QueryClientProvider client={new QueryClient()}>
             <NavigationBlockerProvider>
-                <DashboardFrame>
-                    <DashboardNavigation user={user} />
-                    <DashboardTopbar />
+                <DashboardFrame
+                    sidebar={<DashboardNavigation user={user} />}
+                    header={<DashboardTopbar user={user} />}
+                >
+                    {null}
                 </DashboardFrame>
             </NavigationBlockerProvider>
         </QueryClientProvider>,
@@ -151,6 +153,30 @@ describe('the dashboard navigation', () => {
         vi.unstubAllGlobals();
     });
 
+    it('keeps one workspace main inside the inset frame when collapsing the sidebar', async () => {
+        await render(Locale.English);
+        const sidebar = container.querySelector('[data-slot=sidebar]');
+        const main = container.querySelector('main');
+        expect(sidebar?.getAttribute('data-variant')).toBe('inset');
+        expect(main?.getAttribute('data-slot')).toBe('sidebar-inset');
+        const previous = sidebar?.getAttribute('data-state');
+        act(() =>
+            container
+                .querySelector<HTMLButtonElement>(
+                    '[aria-label="Toggle sidebar"]',
+                )
+                ?.click(),
+        );
+        expect(sidebar?.getAttribute('data-state')).not.toBe(previous);
+        expect(container.querySelector('main')).toBe(main);
+        act(() =>
+            container
+                .querySelector<HTMLButtonElement>(
+                    '[aria-label="Toggle sidebar"]',
+                )
+                ?.click(),
+        );
+    });
     it('lists every page in English', async () => {
         await render(Locale.English);
         expect(navigationLinks()).toEqual([
@@ -165,7 +191,7 @@ describe('the dashboard navigation', () => {
             'CVs',
         ]);
         expect(container.querySelector('header')?.textContent).toBe(
-            'Lifting trackerSettingsView siteen',
+            'Lifting trackerSettingsView site',
         );
     });
 
@@ -185,12 +211,12 @@ describe('the dashboard navigation', () => {
         expect(container.textContent).not.toContain('Werkruimte');
         expect(container.textContent).toContain('Beheer');
         expect(container.querySelector('header')?.textContent).toBe(
-            'KrachttrainingInstellingenNaar de sitenl',
+            'KrachttrainingInstellingenNaar de site',
         );
     });
 
-    it('offers the language picker beside the other actions of the top bar', async () => {
-        await render(Locale.Dutch);
+    it('keeps the language picker in the top bar for visitors', async () => {
+        await render(Locale.Dutch, { user: null });
         const picker = container.querySelector(
             ':scope header [aria-label="Taal: Nederlands, NL"]',
         );
@@ -213,7 +239,9 @@ describe('the dashboard navigation', () => {
         await shown('[role="dialog"]');
         const menu = document.querySelector('[role="dialog"]');
         expect(menu?.textContent).toContain('Overzicht');
-        expect(menu?.textContent).toContain('Uitloggen');
+        expect(
+            menu?.querySelector('[data-sidebar=menu-button]'),
+        ).not.toBeNull();
         expect(labels('[role="dialog"] nav')).toEqual(['Profiel']);
         expect(
             menu?.querySelector(
@@ -249,6 +277,72 @@ describe('the dashboard navigation', () => {
         await shown('[cmdk-input]');
     });
 
+    it('opens shortcut help outside text fields and lists distinct keys', async () => {
+        await render(Locale.English);
+        const input = document.createElement('input');
+        container.append(input);
+        const help = () =>
+            new KeyboardEvent('keydown', { key: '?', bubbles: true });
+        act(() => {
+            input.dispatchEvent(help());
+        });
+        expect(document.querySelector('[role=dialog]')).toBeNull();
+        act(() => {
+            window.dispatchEvent(help());
+        });
+        await shown('[role=dialog]');
+        const dialog = document.querySelector('[role=dialog]');
+        expect(dialog?.textContent).toContain('Keyboard shortcuts');
+        const keys = [
+            ...document.querySelectorAll('[role=dialog] [data-slot=kbd-group]'),
+        ].map((group) => group.textContent);
+        expect(keys).toContain('GthenD');
+        expect(new Set(keys).size).toBe(keys.length);
+    });
+
+    it('turns off character shortcuts while keeping modified help available', async () => {
+        await render(Locale.English);
+        const press = (key: string, ctrlKey = false) =>
+            act(() => {
+                window.dispatchEvent(
+                    new KeyboardEvent('keydown', {
+                        key,
+                        ctrlKey,
+                        bubbles: true,
+                    }),
+                );
+            });
+        press('?');
+        await shown('[role=switch]');
+        const toggle = () =>
+            act(() => {
+                document
+                    .querySelector<HTMLButtonElement>('[role=switch]')
+                    ?.click();
+            });
+        toggle();
+        expect(
+            document
+                .querySelector('[role=switch]')
+                ?.getAttribute('aria-checked'),
+        ).toBe('false');
+        act(() =>
+            document
+                .querySelector<HTMLButtonElement>('[data-slot=dialog-close]')
+                ?.click(),
+        );
+        await gone('[role=dialog]');
+        press('?');
+        expect(document.querySelector('[role=dialog]')).toBeNull();
+        press('/', true);
+        await shown('[role=switch]');
+        expect(
+            document
+                .querySelector('[role=switch]')
+                ?.getAttribute('aria-checked'),
+        ).toBe('false');
+        toggle();
+    });
     it('opens the search with the keyboard and closes it again', async () => {
         await render(Locale.English);
         await pressShortcut();
@@ -280,6 +374,25 @@ describe('the dashboard navigation', () => {
             );
         });
         await shown('[role="menu"]');
+        const menu = document.querySelector('[role="menu"]');
+        expect(menu?.textContent).not.toContain('View site');
+        expect(menu?.textContent).not.toContain(ROOT_USER.email);
+        expect(container.textContent).not.toContain(ROOT_USER.email);
+        expect(
+            container.querySelector('[data-sidebar="header"]')?.textContent,
+        ).not.toContain('sadra.nl');
+        expect(
+            container
+                .querySelector('header a[aria-label="View site"]')
+                ?.getAttribute('href'),
+        ).toBe(routes.home);
+        for (const label of [
+            'Language',
+            'Theme',
+            'Keyboard shortcuts',
+            'Log out',
+        ])
+            expect(menu?.textContent).toContain(label);
         await goTo(routes.profile.index, false);
         await gone('[role="menu"]');
     });
@@ -362,7 +475,7 @@ describe('the dashboard navigation', () => {
             'Booking rules',
         ]);
         expect(container.querySelector('header')?.textContent).toBe(
-            'AccountingBooking rulesView siteen',
+            'AccountingBooking rulesView site',
         );
     });
 
@@ -370,7 +483,7 @@ describe('the dashboard navigation', () => {
         navigation.pathname = routes.profile.index;
         await render(Locale.English);
         expect(container.querySelector('header')?.textContent).toBe(
-            'OverviewView siteen',
+            'OverviewView site',
         );
         const toggle = container.querySelector<HTMLButtonElement>(
             ':scope [aria-label="Pages of Trade checklist"]',

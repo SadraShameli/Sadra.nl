@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl';
 import type * as React from 'react';
 
 import { Button } from '~/components/ui/button';
+import { DIALOG_SIZE_CLASS } from '~/components/ui/dialog-size';
 import { showFocused } from '~/components/ui/show-focused';
 import { useClosedOnLeave } from '~/components/ui/use-closed-on-leave';
 import { useReturnFocus } from '~/components/ui/use-return-focus';
@@ -50,9 +51,10 @@ function DialogContent({
             <DialogPrimitive.Content
                 {...focus}
                 className={cn(
-                    'fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] flex-col gap-(--dialog-gap) overflow-y-auto overscroll-contain rounded-xl border border-border bg-card p-(--dialog-pad) text-card-foreground shadow-2xl duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:max-w-lg',
+                    'z-50 flex flex-col gap-(--dialog-gap) rounded-xl border border-border bg-card p-(--dialog-pad) text-card-foreground shadow-2xl duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:max-w-[var(--task-width,32rem)]',
                     '[--dialog-gap:--spacing(4)] [--dialog-pad:--spacing(6)]',
                     'has-data-[slot=dialog-footer]:[--bars-below:5rem] has-data-[slot=dialog-header]:[--bars-above:7rem]',
+                    DIALOG_SIZE_CLASS,
                     className,
                 )}
                 data-slot="dialog-content"

@@ -205,7 +205,7 @@ const { PayoutPlannerView } =
 
 const BASE_OPTIMUM = buildBaseOptimum();
 const FIX_FIELD_TEXT = 'Correct the marked field to see the result.';
-const SKELETON = '.animate-pulse';
+const SKELETON = '[data-slot="skeleton"]';
 const SETTLE_MS = 1000;
 const READY_QUERY = [
     `${PayoutPlannerUrlParameter.Plan}=tpt-50000`,

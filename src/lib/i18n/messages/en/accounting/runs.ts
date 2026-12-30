@@ -41,6 +41,9 @@ export const runMessages = {
         warn: 'Warning',
     },
     plan: {
+        allSources: 'All sources',
+        chooseSources: 'Choose sources',
+        selectedSources: '{count} selected',
         abort: 'Abort',
         changeCsv: 'Change CSV',
         chooseCsv: 'Choose CSV',
@@ -56,9 +59,9 @@ export const runMessages = {
         startDate: 'Start date',
         startDateInFuture:
             'This date is in the future. Choose today or an earlier day.',
-        startDateNote:
-            'Older transactions are not read. Entries made by hand can be booked twice.',
         unread: {
+            dismiss: 'Dismiss',
+            dismissFailed: 'Could not dismiss this notice. Try again.',
             failedSources:
                 '{count, plural, one {# source} other {# sources}} could not be read',
             skippedNoBank:
@@ -92,7 +95,7 @@ export const runMessages = {
         handWarning: 'Entries made by hand can be booked twice.',
         nonePosted:
             '{count, plural, one {The booking is} other {The # bookings are}} not posted yet.',
-        partly: 'Posted {posted, number}{failed, plural, =0 {} other {, # failed}}{unconfirmed, plural, =0 {} other {, # not confirmed}}. The reason is below each booking.',
+        partly: 'Posted {posted, number}{failed, plural, =0 {} other {, # failed}}{unconfirmed, plural, =0 {} other {, # not confirmed}}. Expand a booking to see why.',
         postDescription:
             'They are added to {target} right away. You can only change or delete them there.',
         postingNow: 'Posting now: {posted, number} of {total, number}.',

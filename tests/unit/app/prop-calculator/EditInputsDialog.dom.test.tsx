@@ -144,7 +144,7 @@ describe('EditInputsDialog', () => {
 
     it('scrolls inside the viewport', async () => {
         await open();
-        expect(dialog()?.className).toContain('max-h-[calc(100dvh-2rem)]');
+        expect(dialog()?.className).toContain('max-h-[min(75dvh,44rem)]');
         expect(dialog()?.className).toContain('overflow-y-auto');
     });
 

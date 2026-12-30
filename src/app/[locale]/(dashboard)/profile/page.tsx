@@ -5,6 +5,7 @@ import { pageMetadata } from '~/app/[locale]/(dashboard)/_components/readPageNam
 import { ScopedMessages } from '~/components/ScopedMessages';
 import { ContentOwnerMark } from '~/lib/auth/ContentOwnerMark';
 import { requireSessionUser } from '~/lib/auth/guards';
+import { isRoot } from '~/lib/auth/roles';
 import { loadProfileOverview } from '~/lib/dashboard/loadProfileOverview';
 import { serverText } from '~/lib/i18n/serverText';
 import { loginRedirectFor } from '~/lib/site/privateRoutes';
@@ -49,7 +50,10 @@ async function OverviewContent() {
     return (
         <>
             <ContentOwnerMark userId={user.id} />
-            <OverviewView overview={overview} />
+            <OverviewView
+                canViewAccounting={isRoot(user.role)}
+                overview={overview}
+            />
         </>
     );
 }

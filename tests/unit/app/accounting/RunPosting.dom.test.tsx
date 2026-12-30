@@ -7,6 +7,7 @@ import { isoDateSchema } from '~/lib/accounting/core/date';
 import { LedgerId } from '~/lib/accounting/core/ids';
 import type { Booking } from '~/lib/accounting/core/types';
 
+import { expandFirstBooking } from './expandFirstBooking';
 import { PostingHarness } from './PostingHarness';
 
 const stream = vi.hoisted(() => ({
@@ -121,7 +122,7 @@ describe('posting an import', () => {
         expect(text.match(/Waiting/gu)).toHaveLength(2);
     });
 
-    it('puts a failed booking first, with its whole reason below it', () => {
+    it('puts a failed booking first, with its whole reason in the details', () => {
         const reason =
             'Not sent: this booking may already be there. Try again in 10 minutes.';
         stream.run = {
@@ -130,12 +131,15 @@ describe('posting an import', () => {
                 'card-2': { error: reason, status: 'failed' },
             },
         };
-        const rows = [...render().querySelectorAll(':scope tbody tr')].map(
+        const container = render();
+        const rows = [...container.querySelectorAll(':scope tbody tr')].map(
             ({ textContent }) => textContent,
         );
         expect(rows[0]).toContain('Failed');
-        expect(rows[1]).toBe(reason);
-        expect(rows[2]).toContain('Posted');
+        expect(rows[1]).toContain('Posted');
+        expect(container.textContent).not.toContain(reason);
+        expandFirstBooking(container);
+        expect(container.textContent).toContain(reason);
     });
 
     it('reports only what this send posted, not what an earlier one did', () => {
@@ -169,11 +173,14 @@ describe('posting an import', () => {
                 },
             },
         };
-        const rows = [...render().querySelectorAll(':scope tbody tr')].map(
+        const container = render();
+        const rows = [...container.querySelectorAll(':scope tbody tr')].map(
             ({ textContent }) => textContent,
         );
         expect(rows[0]).toContain('Not confirmed');
-        expect(rows[1]).toBe('It may be there.');
+        expect(container.textContent).not.toContain('It may be there.');
+        expandFirstBooking(container);
+        expect(container.textContent).toContain('It may be there.');
         expect(rows.join('')).not.toContain('Failed');
     });
 

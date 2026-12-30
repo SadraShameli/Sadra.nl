@@ -49,6 +49,8 @@ interface AccountChange {
 
 type AccountPart = MessageKey<'profile.account.parts'>;
 
+const ACCOUNT_ROW_CLASS = 'max-w-xs md:max-w-[41rem]';
+
 export function AccountDetailsForm({
     currentName,
     email,
@@ -193,13 +195,18 @@ export function AccountDetailsForm({
 
     return (
         <form
-            className="app-profile__account-form"
+            className="app-profile__account-form min-w-0"
             method="post"
             noValidate
             onSubmit={form.handleSubmit(save)}
         >
-            <ToolPanel description={t('emailHint')} title={t('profile')}>
-                <FieldRow>
+            <ToolPanel
+                className="gap-4"
+                contentClassName="gap-4"
+                description={t('emailHint')}
+                title={t('profile')}
+            >
+                <FieldRow className={ACCOUNT_ROW_CLASS}>
                     <Controller
                         control={form.control}
                         name="name"
@@ -240,36 +247,40 @@ export function AccountDetailsForm({
                         )}
                     />
                 </FieldRow>
-                <div className="flex flex-col gap-4 border-t border-line pt-5">
+                <div className="flex flex-col gap-4 border-t border-line pt-4">
                     <div>
                         <PanelSubheading>{t('password')}</PanelSubheading>
                         {hasPassword && (
-                            <p className="m-0 mt-1 text-sm text-ink-muted">
+                            <p className="m-0 mt-1.5 text-sm text-ink-muted">
                                 {t('passwordHint')}
                             </p>
                         )}
                     </div>
                     {hasPassword ? (
-                        <FieldRow columns={3}>
-                            <FormPasswordField
-                                autoComplete="current-password"
-                                control={form.control}
-                                label={t('currentPassword')}
-                                name="current"
-                            />
-                            <FormPasswordField
-                                autoComplete="new-password"
-                                control={form.control}
-                                label={t('newPassword')}
-                                name="password"
-                            />
-                            <FormPasswordField
-                                autoComplete="new-password"
-                                control={form.control}
-                                label={t('confirmPassword')}
-                                name="confirm"
-                            />
-                        </FieldRow>
+                        <div className="flex flex-col gap-4">
+                            <FieldRow className={ACCOUNT_ROW_CLASS}>
+                                <FormPasswordField
+                                    autoComplete="current-password"
+                                    control={form.control}
+                                    label={t('currentPassword')}
+                                    name="current"
+                                />
+                            </FieldRow>
+                            <FieldRow className={ACCOUNT_ROW_CLASS}>
+                                <FormPasswordField
+                                    autoComplete="new-password"
+                                    control={form.control}
+                                    label={t('newPassword')}
+                                    name="password"
+                                />
+                                <FormPasswordField
+                                    autoComplete="new-password"
+                                    control={form.control}
+                                    label={t('confirmPassword')}
+                                    name="confirm"
+                                />
+                            </FieldRow>
+                        </div>
                     ) : (
                         <FieldDescription>
                             {email ? (
@@ -291,7 +302,7 @@ export function AccountDetailsForm({
                         </FieldDescription>
                     )}
                 </div>
-                <div className="border-t border-line pt-5">
+                <div className="border-t border-line pt-4">
                     <ProfileFormFooter
                         isDirty={form.formState.isDirty}
                         isPending={pending}

@@ -158,21 +158,15 @@ describe('OverviewView', () => {
         return container.textContent;
     }
 
-    it('keeps the title and headings on screen while the data loads', () => {
+    it('keeps the page title without guessing which panels will load', () => {
         act(() => root.render(<PendingOverview />));
-        for (const expected of [
-            'Overview',
-            'Last 28 days',
-            'Win rate',
-            'Paid out',
-            'To do',
-            'Lifting',
-            'Result per day',
-            'Latest trades',
-        ]) {
-            expect(container.textContent).toContain(expected);
-        }
-        expect(skeletons(container)).toBeGreaterThan(0);
+        expect(container.textContent).toContain('Overview');
+        expect(container.querySelector('[data-slot=card]')).toBeNull();
+        expect(container.textContent).not.toMatch(
+            /Win rate|Paid out|Result per day/u,
+        );
+        expect(skeletons(container)).toBe(0);
+        expect(container.querySelector('header p')).toBeNull();
         for (const wrong of ['$0', 'Nothing to do', 'No trades yet', '1970']) {
             expect(container.textContent).not.toContain(wrong);
         }

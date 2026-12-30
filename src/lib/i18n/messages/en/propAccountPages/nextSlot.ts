@@ -87,6 +87,7 @@ export const nextSlotPageMessages = {
     },
     lead: 'Which account to buy next.',
     listed: {
+        why: 'Why this plan is outside the ranking',
         all: 'All plans',
         description: 'What each plan earns on average with your rulebook.',
         others: 'Other plans',

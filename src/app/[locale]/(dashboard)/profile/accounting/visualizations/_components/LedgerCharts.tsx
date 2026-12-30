@@ -488,7 +488,7 @@ function ignoreChange(): void {
     return;
 }
 
-function ledgerMetrics(
+export function ledgerMetrics(
     t: LedgerText,
 ): Readonly<Record<LedgerMetricName, AccountingMetric<LedgerPeriod>>> {
     return {

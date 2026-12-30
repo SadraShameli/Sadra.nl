@@ -69,7 +69,19 @@ export const bookingMessages = {
         ledger: 'Ledger',
         ledgerOf: 'Ledger of {counterpart}',
         noun: 'bookings',
-        postedEarlier: 'Already posted by the import of {date}, on {ledger}.',
+        postedEarlier: 'Previous import',
+        earlierLedger: 'Previous ledger',
+        copyReference: 'Copy reference',
+        copied: 'Reference copied',
+        copyFailed: 'Could not copy the reference.',
+        checkBooking: 'Check this booking',
+        duplicateTitle:
+            'Duplicate reference in {provider}. Nothing sent this time.',
+        duplicateUnconfirmed:
+            'Duplicate reference in {provider}. Posting unconfirmed.',
+        duplicateAction:
+            'Compare these entries and remove only the duplicates before retrying.',
+        matches: 'Matching entries',
         reference: 'Reference',
         row: '{counterpart}, {date}',
         savedAtOnce: 'Your choice is saved right away.',

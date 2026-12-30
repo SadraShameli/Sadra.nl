@@ -172,6 +172,9 @@ export const accountingRun = createTable(
             .notNull(),
         errorMessage: text('error_message'),
         id: uuid('id').primaryKey().defaultRandom(),
+        isNoticeDismissed: boolean('is_notice_dismissed')
+            .default(false)
+            .notNull(),
         outcomes: jsonb('outcomes')
             .$type<Record<string, RunOutcome>>()
             .default({})

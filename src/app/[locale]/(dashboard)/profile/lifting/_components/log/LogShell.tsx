@@ -340,7 +340,7 @@ function WorkoutBar({
         now !== undefined && now - startedAt > FORGOTTEN_AFTER_MS;
     return (
         <div
-            className="sticky top-14 z-10 -mx-4 flex items-center justify-between gap-4 border-y border-line bg-ground px-4 py-3 [--bars-above:3.5rem] lg:-top-6 lg:-mx-6 lg:px-6 lg:[--bars-above:0px]"
+            className="sticky top-14 z-10 -mx-4 flex items-center justify-between gap-4 border-y border-line bg-ground px-4 py-3 [--bars-above:3.5rem] md:-mx-8 md:px-8 lg:top-0 lg:[--bars-above:0px]"
             data-slot="workout-bar"
         >
             <div className="flex min-w-0 flex-col gap-0.5">

@@ -354,6 +354,8 @@ export class AccountingRunRepo {
         const rows = await db
             .select({
                 apiCredentialIds: accountingRun.apiCredentialIds,
+                id: accountingRun.id,
+                isNoticeDismissed: accountingRun.isNoticeDismissed,
                 startDate: accountingRun.startDate,
                 status: accountingRun.status,
                 summary: accountingRun.summary,

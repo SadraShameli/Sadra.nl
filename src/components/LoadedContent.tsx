@@ -4,7 +4,7 @@ import { TriangleAlert } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
-import { Alert, AlertDescription } from '~/components/ui/alert';
+import { Alert, AlertDescription, AlertTitle } from '~/components/ui/alert';
 import { Button } from '~/components/ui/button';
 
 export interface LoadedQuery {
@@ -39,27 +39,37 @@ export function LoadedContent({
 
 export function LoadErrorNotice({
     className,
+    detail,
     isRefresh = false,
     noun,
     onRetry,
 }: {
     readonly className?: string | undefined;
+    readonly detail?: string | undefined;
     readonly isRefresh?: boolean;
     readonly noun: string;
     readonly onRetry: () => void;
 }) {
     const t = useTranslations('common');
+    const message = t(
+        isRefresh ? 'loadNotice.refreshFailed' : 'loadNotice.loadFailed',
+        { noun },
+    );
     return (
         <Alert className={className} variant="destructive">
             <TriangleAlert aria-hidden />
-            <AlertDescription>
-                {t(
-                    isRefresh
-                        ? 'loadNotice.refreshFailed'
-                        : 'loadNotice.loadFailed',
-                    { noun },
-                )}
-            </AlertDescription>
+            {detail ? (
+                <>
+                    <AlertTitle className="text-sm leading-snug">
+                        {message}
+                    </AlertTitle>
+                    <AlertDescription className="wrap-anywhere text-ink-muted">
+                        {detail}
+                    </AlertDescription>
+                </>
+            ) : (
+                <AlertDescription>{message}</AlertDescription>
+            )}
             <Button onClick={onRetry} size="sm" type="button" variant="outline">
                 {t('actions.tryAgain')}
             </Button>

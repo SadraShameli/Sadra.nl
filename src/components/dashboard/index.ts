@@ -1,3 +1,4 @@
+export { DashboardGrid } from './DashboardGrid';
 export { DashboardActions, DashboardPage } from './DashboardPage';
 export { DashboardRow } from './DashboardRow';
 export { SaveBar } from './SaveBar';
